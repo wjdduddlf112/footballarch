@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const base=process.argv[2];
+assert.ok(base,'baseline path required');
+const read=(y,root='.')=>JSON.parse(fs.readFileSync(path.join(root,'data',`worldcup-${y}.json`),'utf8'));
+const years=[2002,2006,2010,2014,2018,2022], expected=[298,38,43,39,833,687];
+let count=0,held=0;
+for(const [i,y] of years.entries()){
+ const d=read(y),b=read(y,base),a=d.audit.worldCupHistoricalPatch;
+ assert.equal(d.participants.length,32);assert.equal(new Set(d.participants).size,32);
+ assert.equal(d.matches.length,64);assert.equal(d.groups.length,8);
+ assert.equal(d.evaluatedClubs.length,16);
+ assert.equal(d.matches.filter(m=>m.round==='group').length,48);
+ assert.equal(d.groups.flatMap(g=>g.table.filter(r=>r.qualified)).length,16);
+ assert.equal(d.players.length,b.players.length);
+ assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
+ assert.deepEqual(d.bestXi,b.bestXi);assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
+ assert.ok(d.bestXi.every(x=>d.players.some(p=>p.id===x.playerId)));
+ assert.equal(d.meta.status,'draft_unapproved');assert.equal(a.status,'DRAFT');
+ assert.equal(a.changes.length,expected[i]);count+=a.changes.length;held+=a.held.length;
+ assert.ok(a.changes.every(c=>c.sources.every(s=>a.sources[s])));
+ assert.deepEqual(d.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]),b.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]));
+ for(const g of d.groups){
+  assert.equal(g.table.length,4);
+  const ms=d.matches.filter(m=>m.group===g.code);assert.equal(ms.length,6);
+  for(const r of g.table){let wins=0,draws=0,losses=0,gf=0,ga=0;
+   for(const m of ms.filter(m=>[m.home,m.away].includes(r.club))){const [f,a]=m.home===r.club?[m.homeGoals,m.awayGoals]:[m.awayGoals,m.homeGoals];gf+=f;ga+=a;if(f>a)wins++;else if(f===a)draws++;else losses++}
+   assert.deepEqual([r.played,r.wins,r.draws,r.losses,r.gf,r.ga,r.gd,r.points],[3,wins,draws,losses,gf,ga,gf-ga,wins*3+draws]);
+  }
+ }
+ for(const m of d.matches){const et=m.extraTime||m.goldenGoal||m.durationNominalMinutes>90;
+  if(et){assert.ok(m.scoreAtRegulation);assert.ok(m.scoreAtRegulation.home<=m.homeGoals&&m.scoreAtRegulation.away<=m.awayGoals);}
+  if(m.penaltyShootout){assert.equal(m.homeGoals,m.awayGoals);assert.notEqual(m.penaltyShootout.home,m.penaltyShootout.away);}
+ }
+ assert.equal(d.matches.reduce((s,m)=>s+m.homeGoals+m.awayGoals,0),a.validation.goals);
+ for(const p of d.players){assert.ok(p.starts<=p.appearances);assert.ok(p.goals>=0);if(p.goalsConceded!=null)assert.ok(p.goalsConceded>=0);}
+ if(y===2002){assert.deepEqual(d.matches.filter(m=>m.goldenGoalMinute).map(m=>m.goldenGoalMinute).sort((a,b)=>a-b),[94,104,117]);for(const [id,min] of [['wc-ger-carsten-ramelow',355],['wc-par-13',112],['wc-ita-francesco-totti',345]]){const p=d.players.find(p=>p.id===id);assert.equal(p.minutes,min);assert.equal(p.redCards,1)}}
+ if(y===2018){const h=d.groups.find(g=>g.code==='H').table;assert.deepEqual(h.filter(r=>['JPN','SEN'].includes(r.club)).map(r=>[r.club,r.rank,r.fairPlayPoints]),[['JPN',2,-4],['SEN',3,-6]]);}
+ if(y===2022){const p=d.players.find(p=>p.id==='wc22-por-07');assert.equal(p.clubAtOpening,'Manchester United FC');assert.equal(p.clubAtTournament,'Free agent');assert.equal(a.held.find(h=>h.fields.includes('minutes')).differences.length,194);}
+ console.log(y,'passed',a.changes.length,'changes',a.held.length,'held');
+}
+assert.equal(count,1938);assert.equal(held,14);
+assert.deepEqual(fs.readFileSync('data/worldcup-2026.json'),fs.readFileSync(path.join(base,'data/worldcup-2026.json')));
+console.log('All historical structures and unchanged 2026 data passed');
