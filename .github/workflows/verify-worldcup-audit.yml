@@ -1,0 +1,78 @@
+name: Verify historical World Cup audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - 'data/worldcup-*.json'
+      - 'assets/worldcup.js'
+      - 'worldcup.html'
+      - 'scripts/*worldcup*'
+      - '.github/workflows/verify-worldcup-audit.yml'
+permissions:
+  contents: read
+  pages: read
+jobs:
+  worldcup-audit:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify historical structures and unchanged 2026
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/wc-baseline" "$BASE_SHA"
+          node --check assets/worldcup.js
+          node scripts/verify-worldcup-audit.mjs "$RUNNER_TEMP/wc-baseline"
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wc-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/wc-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser regression
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/wc-http.log" 2>&1 &
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/wc-browser/node_modules/playwright/index.mjs"
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
+          node scripts/smoke-worldcup-audit.mjs
+  worldcup-pages:
+    if: github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.ref == 'audit/worldcup-2002-2022'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify deployed commit and files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          SITE: https://wjdduddlf112.github.io/footballarch
+        run: |
+          for i in {1..60}; do
+            if gh api repos/${{ github.repository }}/pages/builds/latest --jq '.status+" "+.commit' | grep -Fx "built $MERGE_SHA"; then break; fi
+            sleep 10
+          done
+          gh api repos/${{ github.repository }}/pages/builds/latest --jq '.status+" "+.commit' | grep -Fx "built $MERGE_SHA"
+          for file in assets/worldcup.js worldcup.html data/worldcup-{2002,2006,2010,2014,2018,2022,2026}.json; do
+            curl -fsSL "$SITE/$file?audit=$MERGE_SHA" -o "$RUNNER_TEMP/wc-live"
+            cmp "$file" "$RUNNER_TEMP/wc-live"
+          done
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wc-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/wc-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify actual GitHub Pages screens
+        env:
+          SITE: https://wjdduddlf112.github.io/footballarch
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/wc-browser/node_modules/playwright/index.mjs"
+          node scripts/smoke-worldcup-audit.mjs
