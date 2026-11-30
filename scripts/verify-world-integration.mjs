@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {aggregateWorld, worldClassTiers} from '../assets/hall-of-fame.mjs';
+import {gunzipSync} from 'node:zlib';
+import {aggregateWorld, worldClassTiers, worldTiers} from '../assets/hall-of-fame.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const expected = Array.from({length: 27}, (_, index) => {
@@ -26,13 +27,14 @@ function verifyTotals(result) {
   assert.equal(result.summary.worldClassSelections, result.records.reduce((sum, r) => sum + r.worldClassCount, 0));
 }
 
+const publicStatuses = new Set(['approved', 'published_review']);
 function report(result) {
   const top = (which, count) => result[which].map(r => ({id: r.id, name: r.nameOriginal, count: r[count]}));
   return {
     ...result.summary,
     worldClassTop: top('worldClassTop', 'worldClassCount'),
     bestXiTop: top('bestXiTop', 'bestXiCount'),
-    unavailable: result.seasonStatus.filter(s => s.worldClass !== 'approved' || s.bestXi !== 'approved'),
+    unavailable: result.seasonStatus.filter(s => !publicStatuses.has(s.worldClass) || !publicStatuses.has(s.bestXi)),
     issues: result.issues,
   };
 }
@@ -76,7 +78,47 @@ const result = aggregateWorld(base);
 verifyTotals(result);
 assert.deepEqual(result.issues, [], 'Approved WORLD structure');
 for (const s of result.seasonStatus) if (s.worldClass === 'approved') verifySourceReferences(s.season, base.seasons[s.season].candidates);
-console.log(JSON.stringify({approvedSource: report(result)}, null, 2));
+if (base.meta.candidateRatingsFile) {
+  const grades = JSON.parse(gunzipSync(readFileSync('data/' + base.meta.candidateRatingsFile)));
+  assert.equal(grades.schemaVersion, 1);
+  assert.equal(grades.baselineCommit, base.meta.baselineCommit);
+  assert.deepEqual(grades.columns, ['playerId', 'primaryPosition', 'worldTier', 'worldPositionRank', 'estimateConfidence']);
+  const publishedSeasons = Object.keys(grades.seasons).sort();
+  assert.deepEqual(publishedSeasons, expected);
+  let totalGrades = 0, estimates = 0;
+  for (const season of publishedSeasons) {
+    const entry = base.seasons[season];
+    const rows = grades.seasons[season];
+    const ids = new Set();
+    const selected = new Set();
+    let estimateCount = 0;
+    for (const [id, position, tier, rank, confidence] of rows) {
+      assert.ok(Object.hasOwn(grades.players, id) && !ids.has(id), season + ' candidate identity ' + id);
+      ids.add(id);
+      assert.ok(worldTiers.includes(tier), season + ' candidate tier ' + id);
+      assert.ok(position === null ? rank === null : Number.isInteger(rank) && rank > 0);
+      if (worldClassTiers.includes(tier)) selected.add(id);
+      if (confidence !== null) {
+        assert.ok(['limited', 'moderate'].includes(confidence) && !selected.has(id));
+        estimateCount++;
+      }
+    }
+    assert.deepEqual(selected, new Set(entry.worldClass.rankings.map(row => row.playerId)));
+    assert.ok(entry.bestXi.slots.every(row => selected.has(row.playerId)));
+    assert.deepEqual(entry.reviewCoverage, {
+      candidateCount: rows.length, gradedCount: rows.length, ungradedCount: 0,
+      worldClassCount: selected.size, estimatedCount: estimateCount,
+    });
+    totalGrades += rows.length;
+    estimates += estimateCount;
+  }
+  assert.equal(totalGrades, base.meta.assessmentCounts.candidateRows);
+  assert.equal(estimates, base.meta.assessmentCounts.comparativeEstimates);
+  assert.equal(result.summary.worldClassSeasons, publishedSeasons.length);
+  assert.equal(result.summary.bestXiSelections, publishedSeasons.length * 11);
+  assert.equal(result.summary.inducted, base.meta.assessmentCounts.hallOfFamePlayers);
+}
+console.log(JSON.stringify({publishedSource: report(result)}, null, 2));
 
 const paths = process.argv.slice(2);
 if (paths.length) {

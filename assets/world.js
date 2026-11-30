@@ -8,7 +8,7 @@ let db, season, tab=q.get("view")==="xi"?"xi":"class", position="ALL";
 const content=$("world-content"),status=$("world-status");
 const empty=(title,note)=>'<div class="world-empty"><strong>'+escape(title)+'</strong><span>'+escape(note)+'</span></div>';
 const table=(headers,rows)=>'<div class="table-scroll"><table class="datagrid"><thead><tr>'+headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
-const labels={not_started:"평가 예정",draft_unapproved:"DRAFT · 미승인",approved:"APPROVED",evidence_pending:"검증 대기"};
+const labels={not_started:"평가 예정",draft_unapproved:"DRAFT · 미승인",approved:"APPROVED",published_review:"시즌 평가 반영",evidence_pending:"검증 대기"};
 const player=id=>db.players[id]||{};
 const name=id=>{const p=player(id);return '<strong>'+escape(p.nameKo||p.nameOriginal||id)+'</strong><span class="world-player-original">'+escape(p.nameOriginal)+'</span>'};
 const rankRows=s=>(db.seasons[s]?.worldClass?.rankings||[]);
@@ -23,7 +23,9 @@ function drawWorld(){
  if(tab==="class"){
    const all=rankRows(season);
    const filters='<div class="world-filter" aria-label="포지션 필터">'+["ALL",...positions].map(p=>'<button type="button" class="pill '+(p===position?"active":"")+'" aria-pressed="'+(p===position)+'" data-world-pos="'+p+'">'+p+'</button>').join("")+'</div>';
-   let body=filters;
+   const coverage=data.reviewCoverage;
+   const assessmentNote=coverage?'<p class="world-note">후보 '+escape(coverage.gradedCount)+'명 평가 · 시즌 기록 기반 B권 추정 '+escape(coverage.estimatedCount)+'명 · <a href="./data/world-candidate-ratings.json.gz" download>전체 후보 티어 다운로드 (JSON.GZ)</a></p>':"";
+   let body=assessmentNote+filters;
    const groups=(position==="ALL"?positions:[position]).map(p=>({p,rows:all.filter(v=>v.position===p).sort((a,b)=>a.rank-b.rank)})).filter(g=>g.rows.length);
    if(!groups.length)body+=empty(wc.status==="not_started"?"World Class 평가 예정":"선정 기록 없음",wc.status==="not_started"?"선수 검증 완료 후 세계 랭킹을 등록합니다.":"현재 필터에 해당하는 선수가 없습니다.");
    else for(const g of groups)body+='<section class="world-group"><h3>'+g.p+' · '+g.rows.length+'명</h3>'+table([wc.status==="draft_unapproved"?"DRAFT ORDER":"RANK","PLAYER","WORLD TIER","CLUB","DATE OF BIRTH"],g.rows.map(v=>[escape(v.rank),name(v.playerId),escape(v.tier),escape(v.club),escape(player(v.playerId).born)]))+'</section>';
