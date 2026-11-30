@@ -40,9 +40,9 @@ function renderDetails(record) {
 
 function renderHall({summary, inducted, worldClassTop, bestXiTop, issues}) {
   const complete = summary.worldClassSeasons === summary.totalSeasons && summary.bestXiSeasons === summary.totalSeasons && summary.totalSeasons > 0 && !issues.length;
-  status.textContent = complete ? '확정 데이터' : '확정 기록 집계 중';
+  status.textContent = complete ? '시즌 평가 반영' : '시즌 기록 집계 중';
   const metrics = [
-    ['확정 World Class 시즌', summary.worldClassSeasons + ' / ' + summary.totalSeasons],
+    ['World Class 평가 시즌', summary.worldClassSeasons + ' / ' + summary.totalSeasons],
     ['World Class 선정 선수', summary.worldClassPlayers],
     ['헌액 선수', summary.inducted],
     ['최다 World Class 선정', worldClassTop[0]?.worldClassCount ?? '—'],
@@ -54,8 +54,8 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop, issues}) {
   const counts = field => [...new Set(inducted.map(record => record[field]))].sort((a, b) => b - a)
     .map(count => [count, count + '회']);
   content.innerHTML = '<section class="panel"><div class="cards">' + metrics.map(metric).join('') + '</div>' +
-    '<p class="world-note">확정 Best XI ' + summary.bestXiSeasons + ' / ' + summary.totalSeasons +
-    '시즌 · 확정된 World Class만 헌액에 집계합니다.</p>' +
+    '<p class="world-note">Best XI ' + summary.bestXiSeasons + ' / ' + summary.totalSeasons +
+    '시즌 · World Class 누적 5시즌 이상을 헌액에 집계합니다.</p>' +
     (issues.length ? '<p class="world-note">집계 검증 항목 ' + issues.length + '건이 보류 중입니다.</p>' : '') +
     '<div class="world-hof-controls">' +
     '<label><span>선수명 검색</span><input id="hof-search" type="search" placeholder="한글명 또는 원어명"></label>' +

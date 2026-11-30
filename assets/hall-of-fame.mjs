@@ -9,7 +9,7 @@ const formations = {
   '4-2-3-1': ['LB LCB RCB RB', 'LDM RDM', 'LAM CAM RAM', 'ST'],
   '4-3-3': ['LB LCB RCB RB', 'LCM DM RCM', 'LW ST RW'],
 };
-const statusValues = ['not_started', 'evidence_pending', 'draft_unapproved', 'approved'];
+const statusValues = ['not_started', 'evidence_pending', 'draft_unapproved', 'approved', 'published_review'];
 const seasonFormat = /^(\d{4})-(\d{2})$/;
 
 export function normalizeText(value) {
@@ -193,9 +193,15 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
       seasonStatus.push({season, worldClass: 'held', bestXi: 'held'});
       continue;
     }
-    const accept = status => status === 'approved' || (includeDrafts && status === 'draft_unapproved');
+    const accept = status => status === 'approved' || status === 'published_review' ||
+      (includeDrafts && status === 'draft_unapproved');
     const wcRows = accept(wcStatus) ? readWorldClass(season, entry, resolve, issues, wcStatus === 'approved') : null;
-    const xiRows = accept(xiStatus) ? readBestXi(season, entry.bestXi, resolve, issues) : null;
+    let xiRows = accept(xiStatus) ? readBestXi(season, entry.bestXi, resolve, issues) : null;
+    if (xiRows && db.meta?.bestXi?.requiresWorldClass &&
+        (!wcRows || [...xiRows.keys()].some(id => !wcRows.has(id)))) {
+      issues.push({code: 'best_xi_outside_world_class', season});
+      xiRows = null;
+    }
     seasonStatus.push({
       season,
       worldClass: accept(wcStatus) && !wcRows ? 'held' : wcStatus,
@@ -241,7 +247,8 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
     counts[value] = (counts[value] ?? 0) + 1;
     return counts;
   }, {});
-  const counted = status => status === 'approved' || (includeDrafts && status === 'draft_unapproved');
+  const counted = status => status === 'approved' || status === 'published_review' ||
+    (includeDrafts && status === 'draft_unapproved');
   return {
     records, inducted, worldClassTop, bestXiTop, seasonStatus, issues,
     summary: {
