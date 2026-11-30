@@ -1,11 +1,12 @@
-# World archive schema (v1)
+# WORLD archive schema (v1)
 
-Source: `data/world-index.json`. No league, UEFA, or World Cup records are changed by this module.
-- `players`: dictionary keyed by stable cross-competition player ID. Each value contains `nameKo`, `nameOriginal`, `born` (YYYY-MM-DD). Reconcile identities before evaluation.
-- `seasons[season].worldClass`: `status` (not_started / evidence_pending / draft_unapproved / approved), `rankings` array of objects with `playerId`, `position`, `rank`, `club` (original name), `evidence` and `rationale` as needed. Unique player per season, contiguous ranks within each position, no new tier, no quota. Existing S through A- form the candidate pool, not automatic inclusion. Current and previous two seasons weighted 50/30/20 as qualitative guidance.
-- `seasons[season].bestXi`: same status values, `formation` (e.g. 4-4-2), `slots` array of exactly 11 distinct player IDs when evaluated; each slot has `playerId`, `position`, `club`, `x`, `y` (pitch percentages, attacking goal at top), and optional evidence/rationale. Current-season performance only; World Class selection is not required.
-- Hall of Fame: automatically computed, cumulative 5 distinct World Class seasons, no consecutive requirement. Includes draft selections as provisional; unassessed seasons do not count. Best XI counts are independent. No manual induction record.
-- Never label a draft as approved without user approval. Empty arrays with not_started are not actual negative selection results.
-- Scope: 1999-00 to 2025-26. No future-season data or placeholder players.
+The source is `data/world-index.json`. WORLD uses the single-season assessment. Domestic and European competition ratings retain their separate three-season assessment.
 
-World page: `world.html?season=1999-00&view=class` or `view=xi`. Hall of Fame: `hall-of-fame.html`.
+- `players` is a dictionary of stable player IDs with `nameKo`, `nameOriginal` and `born` in YYYY-MM-DD format. An optional `playerAliases` dictionary maps a superseded ID to `{playerId, evidence}`. Both IDs must resolve to player records with the same verified birth date. Use a direct mapping to the canonical ID and record the evidence for the name or registration change. Same-name players with different dates remain distinct.
+- Each `seasons[season]` has `worldClass` and `bestXi` objects. Their statuses are `not_started`, `evidence_pending`, `draft_unapproved` or `approved`. An empty placeholder represents an unassessed season.
+- A completed World Class entry includes `candidates` at the season level. Each candidate has `playerId`, `primaryPosition`, `worldTier`, `worldClass` and the archive references for competition tiers and clubs. Then `worldClass.rankings` contains the selected `{playerId, position, rank, club, tier}` rows. The world tiers S, A+, A0 and A- qualify. Competition tier values in source records are independent of `worldTier`.
+- The Best XI includes a `formation` and 11 `slots` with `playerId`, `position` (the tactical slot), optional equivalent `slot`, `primaryPosition`, `club`, and pitch coordinates `x` and `y`. The attacking goal is at the top. The validator checks supported layouts in `assets/hall-of-fame.mjs`. A new formation requires its slot layout there.
+- The Hall of Fame page derives its data from approved selections at load time. Each World Class season counts once. Five seasons qualify regardless of gaps or XI count. XI counts are sourced independently from approved XI data. The displayed position is the most frequent World Class position, using the archive position order as a tie-break. The default display order uses WC count, S, A+, A0, XI count, then original name.
+- An approved season with unresolved identities, inconsistent selections or invalid formation structure is held for correction. Draft entries retain their existing statuses and are excluded from induction. The verifier can separately inspect the 27-season draft exports for coverage and source-reference issues.
+
+Run `node --test scripts/test-hall-of-fame.mjs` and `node scripts/verify-world-integration.mjs` from the repository root. To validate draft exports without writing files, pass the three JSON paths to the second command. It reports structure checks, remaining candidate assessments and identity conflicts separately from the approved totals.
