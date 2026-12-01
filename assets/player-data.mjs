@@ -73,7 +73,7 @@ export function directorySearch(directory,text,position = "all") {
     else if (tokens.includes(q) || names.some(n => n.startsWith(q))) rank = 2;
     else if ([...names,...aliases].some(n => n.includes(q))) rank = 3;
     else if (words.every(word => tags.some(n => n.includes(word)))) rank = 4;
-    else if (words.length === 1 && tokens.some(n => near(q,n))) rank = 5;
+    else if (words.every(word => tokens.some(token => token === word || near(word,token)))) rank = 5;
     else continue;
     buckets[rank].push(player);
   }

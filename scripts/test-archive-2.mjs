@@ -136,3 +136,60 @@ test("historical asset editions are non-overlapping, attributed and present", ()
     assert(row.license && row.credit && /^https:\/\//.test(row.source) && existsSync(new URL("../" + row.image,import.meta.url)));
   }
 });
+
+test("player identity revisions are reproducible and preserve selection totals", () => {
+  const directory = read("data/players/search.json");
+  const master = read("data/player-master.json");
+  const redirects = read("data/players/redirects.json");
+  const get = id => read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+  const expected = Object.fromEntries(Object.entries(master).flatMap(([id,entry]) => entry.previousIds.map(old => [old,id])));
+  assert.deepEqual(redirects,expected);
+  for (const [old,id] of Object.entries(redirects)) {
+    assert(!Object.hasOwn(redirects,id));
+    assert.equal(get(old),undefined);
+    assert(get(id)?.born === master[id].born);
+  }
+  const id = "world-cristianoronaldo-1985-02-05";
+  assert.equal(redirects["p-014b7850ab174734a9d1"],id);
+  const player = get(id);
+  for (const query of ["호날두","CR7","Cristiano Ronaldo dos Santos Aveiro","Cristano Ronaldo"]) {
+    const results = directorySearch(directory,query);
+    assert.equal(results.filter(row => row[0] === id).length,1,query);
+    assert.equal(results[0][0],id,query);
+  }
+  assert.notEqual(directorySearch(directory,"Rolando")[0][0],id);
+  assert.equal(player.records.length,42);
+  assert(player.records.some(r => r.season === "2018-19" && r.competition === "seriea"));
+  assert(player.records.some(r => r.season === "2018-19" && r.competition === "ucl"));
+  assert.equal(player.selections.length,new Set(player.selections.map(s => s.season)).size);
+  assert.equal(player.hallOfFame,true);
+  const directoryIds = new Set(directory[0].map(p => p[0]));
+  for (const [id,career] of Object.entries(read("data/early-careers.json"))) {
+    assert(directoryIds.has(id),id);
+    assert.match(career.source,/^https:\/\//);
+    assert(career.spells.every(s => s.from < 1999 && s.through >= s.from && s.clubPage),id);
+    assert((career.seasons || []).every(r => Number(r.season.slice(0,4)) < 1999 &&
+      Number.isInteger(r.appearances) && Number.isInteger(r.goals) && r.appearances >= 0 && r.goals >= 0),id);
+  }
+});
+
+test("published image catalogs resolve to attributed local files", () => {
+  const flags = read("data/countries.json"), images = read("data/emblems.json");
+  const portraits = read("data/portraits.json"), clubs = read("data/clubs.json");
+  const ids = new Set(read("data/players/search.json")[0].map(p => p[0]));
+  const local = row => {
+    assert.match(row.source,/^https:\/\//);
+    assert(existsSync(new URL("../" + row.image,import.meta.url)),row.image);
+  };
+  for (const row of Object.values(flags)) local(row);
+  assert.equal(Object.keys(images.cupSymbols).length,7);
+  assert.equal(new Set(Object.values(images.cupSymbols).map(r => r.image)).size,7);
+  for (const row of Object.values(images.cupSymbols)) { local(row); assert(row.license); }
+  for (const row of Object.values(clubs).filter(row => row.image)) local(row);
+  for (const [id,row] of Object.entries(portraits)) {
+    assert(ids.has(id),id);
+    assert(row.license && row.credit,id);
+    local(row);
+  }
+  assert.notEqual(flags.SCG.image,flags.SRB.image);
+});

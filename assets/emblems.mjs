@@ -42,7 +42,7 @@ function reference(team) {
   return clubs[team?.id] || names.get(normalizeName(team?.name)) || names.get(normalizeName(team?.id));
 }
 export function teamName(team) {
-  return team?.nameKo || reference(team)?.nameKo || team?.name || team?.id || "—";
+  return reference(team)?.nameKo || team?.nameKo || team?.name || team?.id || "—";
 }
 
 const startYear = season => Number(String(season).slice(0,4));

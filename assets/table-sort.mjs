@@ -38,6 +38,7 @@ export function installTableSorting({tiers,positions}) {
       if (["선정 이력","출처"].includes(head.textContent)) continue;
       const button = document.createElement("button");
       button.type = "button"; button.className = "sort-column"; button.textContent = head.textContent;
+      button.setAttribute("aria-label",head.textContent);
       head.replaceChildren(button); head.scope = "col";
     }
     const state = active.get(key(table));
