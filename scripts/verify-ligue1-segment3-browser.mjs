@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
+import {waitForArchiveBuild} from "./verify-live-season.mjs";
 import {profileLink} from "../assets/archive.mjs";
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base=(process.env.TARGET_BASE||"http://127.0.0.1:8877").replace(/\/$/,"");
+if (process.env.LIVE === "1") await waitForArchiveBuild(base + "/");
 const seasons=Array.from({length:9},(_,i)=>`${2017+i}-${String(2018+i).slice(-2)}`);
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,headless:true,args:["--no-sandbox"]});
 try{
