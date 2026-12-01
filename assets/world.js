@@ -1,11 +1,16 @@
 import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge} from "./archive.mjs";
-import {crest, loadEmblems, teamName} from "./emblems.mjs";
+import {crest, loadEmblems, resolveClub, teamName} from "./emblems.mjs";
 import {teamMarkup} from "./season.mjs";
 
 const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
 let db, teams, season, view, position = "ALL";
-const club = label => teams[normalizeName(label)] || {id:label,name:label};
+const club = label => {
+  const source = {id:label,name:label}, resolved = resolveClub(source);
+  if (resolved !== source || label.includes(" / ")) return resolved;
+  const legacy = teams[normalizeName(label)];
+  return legacy ? resolveClub({...legacy,name:label}) : source;
+};
 const team = label => teamMarkup(club(label), season);
 const person = id => db.players[id] || {};
 const name = id => {

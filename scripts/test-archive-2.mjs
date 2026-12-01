@@ -3,6 +3,7 @@ import {existsSync, readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
 import {ageAt, ageReference, archivedSelection, eligible, matchesAge, normalizeTier, playerStats, positionLineup, tiers} from "../assets/archive.mjs";
 import {editionFor} from "../assets/emblems.mjs";
+import {createClubResolver} from "../assets/club-identity.mjs";
 import {directorySearch, playerBucket} from "../assets/player-data.mjs";
 import {matchKey, round, tournamentModel} from "../assets/tournament.mjs";
 
@@ -192,4 +193,24 @@ test("published image catalogs resolve to attributed local files", () => {
     local(row);
   }
   assert.notEqual(flags.SCG.image,flags.SRB.image);
+});
+
+
+test("canonical clubs reconcile aliases without changing season IDs or combining homonyms", () => {
+  const catalog=read("data/clubs.json"), registry=read("data/club-master.json"), r=createClubResolver(catalog,registry);
+  for(const [alias,id] of Object.entries(registry.aliasToCanonical)) {
+    assert(catalog[alias] && catalog[id]); assert(!registry.aliasToCanonical[id]); assert.equal(r.idFor({id:alias}),id);
+  }
+  assert.equal(r.idFor({id:"barca"}),"barcelona");
+  assert.equal(r.idFor({id:"maccabi",name:"Maccabi Haifa FC"}),"maccabi-haifa");
+  assert.equal(r.idFor({id:"maccabi",name:"Maccabi Tel-Aviv FC"}),"maccabi-tel-aviv");
+  assert.equal(r.idFor({id:"maccabi"}),null);
+  assert(r.blocked({id:"maccabi-tel-aviv"},"./assets/collection/clubs/7b9d6a2cbedda259.webp"));
+  assert(!r.blocked({id:"maccabi-haifa"},catalog["maccabi-haifa"].image));
+  assert.equal(r.parts({name:"Real Madrid / Real Madrid CF"}).length,1);
+  assert.equal(r.parts({name:"Manchester City FC / Eintracht Frankfurt"}).length,2);
+  const world=read("data/world-index.json");
+  for(const season of Object.values(world.seasons)) for(const row of [...season.worldClass.rankings,...season.bestXi.slots]) {
+    assert(r.parts({name:row.club}).every(team=>r.idFor(team)),row.club);
+  }
 });

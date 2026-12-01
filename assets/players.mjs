@@ -1,5 +1,5 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers} from "./archive.mjs";
-import {loadEmblems, loadPhotos, nationality, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
+import {clubKey, loadEmblems, loadPhotos, nationality, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs";
 import {teamMarkup} from "./season.mjs";
 
@@ -98,7 +98,7 @@ async function profile() {
   const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos()]);
   if (!player) { content.innerHTML = heading("선수 기록 없음","선수 데이터베이스에서 이름을 검색할 수 있습니다.") + '<a class="pill" href="./players.html">Player Database</a>'; return; }
   const label = player.nameKo || player.nameOriginal;
-  const teams = [...new Map(player.records.filter(r => r.competition !== "worldcup").map(r => [r.team,r])).values()];
+  const teams = [...new Map(player.records.filter(r => r.competition !== "worldcup").map(r => [clubKey({id:r.teamId,name:r.team,nameKo:r.teamKo}),r])).values()];
   const peak = player.records.filter(r => r.tier).reduce((best,row) => Math.min(best,tiers.indexOf(row.tier)),Infinity);
   const compare = new URLSearchParams({p1:player.id});
   document.title = label + " · Football Archive";
@@ -175,19 +175,19 @@ function careerSummary(entry) {
   if (all) for (const s of player.selections) years.add(s.season);
   const cups = [...new Set(records.filter(r => r.competition === "worldcup").map(r => r.season))].sort();
   const periods = [...years].sort(), clubs = new Map();
-  function add(label,markup,period) {
-    if (!clubs.has(label)) clubs.set(label,{markup,periods:new Set()});
-    clubs.get(label).periods.add(period);
+  function add(label,markup,period,key=label) {
+    if (!clubs.has(key)) clubs.set(key,{markup,periods:new Set()});
+    clubs.get(key).periods.add(period);
   }
   for (const r of records.filter(r => r.competition !== "worldcup")) {
-    add(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}),team(r),r.season);
+    add(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}),team(r),r.season,clubKey({id:r.teamId,name:r.team,nameKo:r.teamKo}));
   }
   if (all) for (const s of player.earlyCareer?.spells || []) {
-    add(teamName({name:s.clubPage}),teamMarkup({name:s.clubPage},s.from),s.from + "–" + s.through);
+    add(teamName({name:s.clubPage}),teamMarkup({name:s.clubPage},s.from),s.from + "–" + s.through,clubKey({name:s.clubPage}));
   }
   if (all) for (const s of player.selections) {
     const label = teamName(s.club);
-    if (label !== "—") add(label,teamMarkup(s.club,s.season),s.season);
+    if (label !== "—") add(label,teamMarkup(s.club,s.season),s.season,clubKey(s.club));
   }
   const clubsHtml = [...clubs.values()].map(c => '<span class="career-club">' + c.markup +
     '<small>' + escape([...c.periods].sort().join(", ")) + '</small></span>').join("");
