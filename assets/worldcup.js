@@ -2,18 +2,18 @@ import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
 } from "./archive.mjs";
-import {competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs";
 import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
 import {mountTournament, scorerData} from "./tournament.mjs";
 
 const themes = {
-  2002:{hosts:[["🇰🇷","대한민국"],["🇯🇵","일본"]]},
-  2006:{hosts:[["🇩🇪","독일"]]},
-  2010:{hosts:[["🇿🇦","남아프리카공화국"]]},
-  2014:{hosts:[["🇧🇷","브라질"]]},
-  2018:{hosts:[["🇷🇺","러시아"]]},
-  2022:{hosts:[["🇶🇦","카타르"]]},
-  2026:{hosts:[["🇨🇦","캐나다"],["🇲🇽","멕시코"],["🇺🇸","미국"]]}
+  2002:{hosts:[["KOR","대한민국"],["JPN","일본"]]},
+  2006:{hosts:[["GER","독일"]]},
+  2010:{hosts:[["RSA","남아프리카공화국"]]},
+  2014:{hosts:[["BRA","브라질"]]},
+  2018:{hosts:[["RUS","러시아"]]},
+  2022:{hosts:[["QAT","카타르"]]},
+  2026:{hosts:[["CAN","캐나다"],["MEX","멕시코"],["USA","미국"]]}
 };
 const tabs = ["overview","best","top","players","groups","knockout","stats"];
 const content = document.getElementById("content");
@@ -40,7 +40,7 @@ function xi(detail) {
 }
 
 function overview() {
-  const hosts = themes[year].hosts.map(([flag, name]) => `<span><span aria-hidden="true">${flag}</span> ${name}</span>`).join(" · ");
+  const hosts = themes[year].hosts.map(([id,nameKo]) => teamMarkup({id,nameKo},year,{country:true})).join("");
   const awards = data.awards;
   const awardTable = [
     ["Golden Ball", awards.goldenBall], ["Golden Boot", [awards.goldenBoot, awards.goldenBootGoals != null ? awards.goldenBootGoals + "골" : ""].filter(Boolean).join(" · ")],
@@ -50,7 +50,7 @@ function overview() {
   const shortlist = data.players.filter(topClass);
   const countries = data.participants.map(id => typeof id === "string" ? id : id.club ?? id.id);
   return `<section class="panel worldcup-edition"><div class="worldcup-edition-logo">${competitionLogo("worldcup",year)}</div>
-      <div><h2>${year} FIFA World Cup</h2><p class="worldcup-hosts">${hosts}</p><p>${escape(data.meta.startDate)} – ${escape(data.meta.endDate)}</p></div>
+      <div class="worldcup-edition-info"><p class="worldcup-hosts">${hosts}</p><p>${escape(data.meta.startDate)} – ${escape(data.meta.endDate)}</p></div>${cupSymbol(year)}
     </section>
     <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
     ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>

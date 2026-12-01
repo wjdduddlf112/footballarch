@@ -1,7 +1,7 @@
 import {escape, normalizeName} from "./archive.mjs";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
-let clubs = {}, countries = {}, portraits = {};
+let clubs = {}, portraits = {};
 const names = new Map(), nations = new Map();
 let loading, photoRequest;
 async function json(file) {
@@ -10,20 +10,27 @@ async function json(file) {
   return response.json();
 }
 
-export function loadEmblems() {
-  loading ||= Promise.all([json("emblems"),json("clubs"),json("countries")]).then(values => {
-    [assets,clubs,countries] = values;
+let clubRequest, nationRequest;
+export function loadEmblems({catalog = true} = {}) {
+  loading ||= json("emblems").then(value => { assets = value; }).catch(() => { loading = null; });
+  if (!catalog) return loading;
+  clubRequest ||= json("clubs").then(value => {
+    clubs = value;
+    names.clear();
     for (const [id,c] of Object.entries(clubs)) {
       for (const label of [id,c.name,c.nameKo,...c.aliases].filter(Boolean)) {
         const key = normalizeName(label), old = names.get(key);
         if (!old || (!old.image && c.image)) names.set(key,c);
       }
     }
-    for (const [id,c] of Object.entries(countries)) {
+  }).catch(() => { clubRequest = null; });
+  nationRequest ||= json("countries").then(value => {
+    nations.clear();
+    for (const [id,c] of Object.entries(value)) {
       for (const label of [id,c.nameKo,...c.names]) nations.set(normalizeName(label),{id,...c});
     }
-  }).catch(() => { loading = null; });
-  return loading;
+  }).catch(() => { nationRequest = null; });
+  return Promise.all([loading,clubRequest,nationRequest]);
 }
 
 export function loadPhotos() {
@@ -74,8 +81,7 @@ export function crest(team,season,{country = false} = {}) {
   }
   const historical = teamEdition(team,season), saved = reference(team);
   const cached = url => url && url === saved?.source && saved.image ? saved.image : url;
-  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).map(cached),
-    ...(team?.crestBackupUrls || []),saved?.image],short,"archive-crest",32,{tone:historical?.tone});
+  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),saved?.image],short,"archive-crest",32,{tone:historical?.tone});
 }
 
 export function nationality(name) {

@@ -2,7 +2,7 @@ import {
   ageAt, ageReference, archivedSelection, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
 } from "./archive.mjs";
-import {competitionLogo, crest, loadEmblems, teamName} from "./emblems.mjs";
+import {competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
 import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
 import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs";
 
@@ -37,7 +37,6 @@ const label = () => st.league === "uel" ? Number(st.season.slice(0, 4)) < 2009 ?
   competitionGroups[st.domain].find(([id]) => id === st.league)[1];
 const club = id => data?.teamIndex.get(id) || {id, name:id};
 const team = id => teamMarkup(club(id), st.season);
-const teamCrest = id => crest(club(id), st.season);
 const age = player => ageAt(player.born, ageReference(st.league, st.season, data.meta));
 const filter = () => {
   if (!filtersByTab.has(st.tab)) filtersByTab.set(st.tab, defaults());
@@ -133,7 +132,7 @@ function syncHeader() {
   $("season").innerHTML = escOptions(available.map(s => [s,s.replace("-", "–")]), st.season);
   $("heading").textContent = label();
   $("subheading").textContent = epoch();
-  $("page-logo").innerHTML = competitionLogo(st.league, st.season);
+  $("page-logo").innerHTML = competitionLogo(st.league, st.season, data?.meta);
   $("floatingSeasonLabel").textContent = epoch();
   document.querySelectorAll("[data-season-step]").forEach(button => {
     const target = available[available.indexOf(st.season) + Number(button.dataset.seasonStep)];
@@ -254,7 +253,7 @@ function standings(rows = data.standings || [], full = false){
   const adminStay=r.outcome==="retained_administrative";
   const euroStatus=r.competition?comp(r.competition):"";
   const stat=down?'<span class="relegation-chip">↓ '+(r.outcome==="relegated_administrative"?"행정 강등":"강등")+'</span>':adminStay?'<span class="retention-chip">잔류 · 행정</span>':r.relegationPlayoffResult?.result==="won"?'<span class="retention-chip">잔류 · 플레이오프 '+esc(r.relegationPlayoffResult.aggregateFor)+'–'+esc(r.relegationPlayoffResult.aggregateAgainst)+'</span>':euroStatus;
-  return '<tr class="'+(down?"table-relegated":"")+'"><td><b>'+esc(r.rank)+'</b></td><td><div style="display:flex;align-items:center;gap:8px">'+teamCrest(r.club)+esc(teamName(club(r.club)))+championStatus(r)+'</div></td><td>'+esc(r.played)+'</td><td>'+esc(r.wins)+'</td><td>'+esc(r.draws)+'</td><td>'+esc(r.losses)+'</td><td>'+esc(r.goalsFor)+'</td><td>'+esc(r.goalsAgainst)+'</td><td>'+esc(r.gd)+'</td><td><b>'+esc(r.points)+'</b></td><td>'+stat+'</td></tr>';
+  return '<tr class="'+(down?"table-relegated":"")+'"><td><b>'+esc(r.rank)+'</b></td><td><div style="display:flex;align-items:center;gap:8px">'+team(r.club)+championStatus(r)+'</div></td><td>'+esc(r.played)+'</td><td>'+esc(r.wins)+'</td><td>'+esc(r.draws)+'</td><td>'+esc(r.losses)+'</td><td>'+esc(r.goalsFor)+'</td><td>'+esc(r.goalsAgainst)+'</td><td>'+esc(r.gd)+'</td><td><b>'+esc(r.points)+'</b></td><td>'+stat+'</td></tr>';
  }).join("");
  return content+'</tbody></table></div>'+(full ? '</section>' : '');
 }
@@ -282,14 +281,25 @@ const homeSections = [
   ["players","Players", [["Player Database","./players.html"],["Player Search","./players.html?search=1"],["Player Comparison","./compare.html"]]]
 ];
 
+const collectionIcons = {
+  "World Class":'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',
+  "World Best XI":'<path d="M7 4h10v7a5 5 0 0 1-10 0V4ZM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 4v4m-4 0h8"/>',
+  "Hall of Fame":'<circle cx="12" cy="14" r="5"/><path d="M9 10 6 4h5l2 5m2 1 3-6h-5m-1 8v4"/>',
+  "Player Database":'<path d="M5 4h14v16H5zM8 4v16"/><circle cx="13.5" cy="9" r="2"/><path d="M10.5 16a3 3 0 0 1 6 0"/>',
+  "Player Search":'<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
+  "Player Comparison":'<path d="M3.5 5h7v14h-7zM13.5 5h7v14h-7zM6 9h2m-2 4h2m8-4h2m-2 4h2"/>'
+};
+function collectionIcon(title) {
+  return '<svg class="collection-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + collectionIcons[title] + '</svg>';
+}
+
 function home() {
   return `<section class="home-intro"><div><p>Digital Football Collection</p><h1>Football Archive</h1>
-    <p class="home-tagline">축구의 한 시대를, 한 시즌씩 기록하다.</p>
-    <a class="pill" href="./?league=premierleague&season=2005-06&view=formation">2005–06 Premier League Best XI</a></div>
+    <p class="home-range">1999–00 ~ 2025–26</p></div>
     <img src="./assets/football-archive-emblem.svg" width="218" height="218" alt="">
     </section>${homeSections.map(([id,name,items]) => `<section class="collection-section" id="${id}">
       <h2>${name}</h2><div class="collection-grid">${items.map(([title,href,competition,season]) =>
-        `<a class="collection-entry" href="${href}">${competition ? competitionLogo(competition,season) : ""}<strong>${esc(title)}</strong></a>`).join("")}</div></section>`).join("")}`;
+        `<a class="collection-entry" href="${href}">${competition ? competitionLogo(competition,season) : collectionIcon(title)}<strong>${esc(title)}</strong></a>`).join("")}</div></section>`).join("")}`;
 }
 
 function render() {
@@ -357,7 +367,7 @@ function route() {
     ++request;
     st = next;
     render();
-    loadEmblems().then(() => { if (st.home) render(); });
+    loadEmblems({catalog:false}).then(() => { if (st.home) render(); });
   } else if (st && !st.home && st.league === next.league && st.season === next.season && data) {
     st = next;
     render();

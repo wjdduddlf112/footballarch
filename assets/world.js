@@ -59,7 +59,7 @@ function draw() {
   const groups = (position === "ALL" ? positions : [position]).map(pos => {
     const rows = worldClass.rankings.filter(v => v.position === pos).sort((a,b) => a.rank - b.rank);
     return !rows.length ? "" : `<section class="panel"><h2>${pos}</h2>${gridTable(["순위","선수","세계 티어","구단","생년월일"],
-      rows.map(row => [escape(row.rank),name(row.playerId),tierBadge(row.tier),team(row.club),escape(person(row.playerId).born)]))}</section>`;
+      rows.map(row => [escape(row.rank),name(row.playerId),tierBadge(row.tier),team(row.club),escape(person(row.playerId).born)]),{fixed:true})}</section>`;
   }).join("");
   content.innerHTML = controls + (groups || '<p class="empty">선정 기록 없음</p>');
 }

@@ -1,5 +1,8 @@
+import {installTableSorting} from "./table-sort.mjs";
+
 export const tiers = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
 export const positions = ["GK", "CB", "LB", "RB", "DM", "CM", "CAM", "LW", "RW", "ST"];
+if (typeof document !== "undefined") installTableSorting({tiers,positions});
 export const domestic = {premierleague:"Premier League", laliga:"La Liga", seriea:"Serie A", bundesliga:"Bundesliga", ligue1:"Ligue 1"};
 export const european = {ucl:"UEFA Champions League", uel:"UEFA Cup / Europa League", uecl:"UEFA Conference League"};
 export const competitions = {...domestic, ...european, worldcup:"FIFA World Cup", world:"World Collection"};
@@ -128,8 +131,12 @@ export function pitch(formation, slots) {
       ${tierBadge(slot.tier)}</a>`).join("")}</div>`;
 }
 
-export function gridTable(headings, rows) {
-  return `<div class="table-scroll" tabindex="0"><table class="datagrid"><thead><tr>${headings.map(label =>
+export function gridTable(headings, rows, {sortable = true, fixed = false} = {}) {
+  const widths = {"선수":190,"구단":170,"국가대표팀":155,"생년월일":116,"주 포지션":85,"전술 위치":86,"포지션":77,"순위":66,"세계 티어":88,"티어":74};
+  const columns = fixed ? headings.map(h => widths[h] || 92) : [];
+  const layout = fixed ? ' style="table-layout:fixed;min-width:' + columns.reduce((a,b) => a+b,0) + 'px"' : "";
+  const group = fixed ? '<colgroup>' + columns.map(w => '<col style="width:' + w + 'px">').join("") + '</colgroup>' : "";
+  return `<div class="table-scroll" tabindex="0"><table class="datagrid" ${sortable ? "" : "data-static"}${layout}>${group}<thead><tr>${headings.map(label =>
     `<th scope="col">${escape(label)}</th>`).join("")}</tr></thead><tbody>${rows.map(row =>
     `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }

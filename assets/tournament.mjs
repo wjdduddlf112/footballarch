@@ -85,32 +85,42 @@ export function matchNotes(m) {
   ].filter(Boolean);
 }
 
-function matchDetails(match, scorer) {
+function matchDetails(match, scorer, team) {
   const source = scorer?.source || match.source;
+  const venue = [match.venue || match.stadium,match.city].filter(Boolean).join(" · ");
+  const report = /^https:\/\//.test(source || "");
+  if (!scorer && !venue && !report) return "";
   const details = scorer ? scorer.goals.length ? `<ol>${scorer.goals.map(goal =>
-    `<li><b>${escape(goal.minute)}′</b> ${escape(goal.name)} · ${escape(goal.team)}${goal.penalty ? " · PK" : ""}${goal.ownGoal ? " · 자책골" : ""}</li>`).join("")}</ol>` :
-    '<p>경기 중 득점 없음</p>' : '<p class="muted">득점자 기록 없음</p>';
-  return `<details class="match-details"><summary>경기 상세</summary>${details}${/^https:\/\//.test(source || "") ?
-    `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">경기 기록 출처</a>` : ""}</details>`;
+    `<li><b>${escape(goal.minute)}′</b> ${escape(goal.name)} · ${team(goal.team)}${goal.penalty ? " · PK" : ""}${goal.ownGoal ? " · 자책골" : ""}</li>`).join("")}</ol>` :
+    '<p>경기 중 득점 없음</p>' : "";
+  return `<details class="match-details"><summary aria-label="경기 상세">상세</summary>
+    <div class="match-detail-content">${venue ? `<p>${escape(venue)}${match.neutral ? " · 중립" : ""}</p>` : ""}
+    ${details}${report ? `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">경기 기록 출처</a>` : ""}</div></details>`;
 }
 
-export function matchMarkup(m, team, scorers = {}) {
+export function matchMarkup(m,team,scorers = {},leg = "") {
   const notes = matchNotes(m);
-  const venue = [m.venue || m.stadium, m.city].filter(Boolean).join(" · ");
-  return `<article class="match-row" data-match-id="${escape(m.id || matchKey(m))}"><div class="match-date">${escape(m.date || m.scheduledDate)}${venue ? `<small>${escape(venue)}${m.neutral ? " · 중립" : ""}</small>` : ""}</div>
+  const date = m.date || m.scheduledDate;
+  return `<article class="match-row" data-match-id="${escape(m.id || matchKey(m))}">
+    <div class="match-date">${leg ? `<span>${escape(leg)}</span>` : ""}<time datetime="${escape(date)}" title="${escape(date)}">${escape(date?.slice(5).replace("-","."))}</time></div>
     <div class="match-score">${team(m.home)}<strong>${escape(isCancelled(m) ? "—" : score(result(m)))}</strong>${team(m.away)}</div>
-    ${notes.length ? `<div class="match-notes">${escape(notes.join(" · "))}</div>` : ""}${matchDetails(m, scorers[matchKey(m)])}</article>`;
+    ${matchDetails(m,scorers[matchKey(m)],team)}
+    ${notes.length ? `<div class="match-notes">${escape(notes.join(" · "))}</div>` : ""}</article>`;
 }
 
-function tieMarkup(tie, team, scorers) {
-  if (isCancelled(tie)) return `<p class="muted small" data-cancelled-tie>${team(tie.home)} · ${team(tie.away)} · UEFA 결정에 따른 취소${tie.winner ? " · 진출 " + team(tie.winner) : ""}</p>`;
-  if (tie.legs.length === 1 && !tie.aggregate) return matchMarkup(tie.legs[0], team, scorers);
+function tieMarkup(tie,team,scorers) {
+  if (isCancelled(tie)) return `<article class="tie" data-cancelled-tie>${team(tie.home)} · ${team(tie.away)} · UEFA 결정에 따른 취소${tie.winner ? " · 진출 " + team(tie.winner) : ""}</article>`;
+  const winner = tie.winner ? "진출 " + team(tie.winner) : "";
+  if (tie.legs.length === 1 && !tie.aggregate) {
+    return `<article class="single-tie">${matchMarkup(tie.legs[0],team,scorers)}${winner ? `<p class="tie-status">${winner}</p>` : ""}</article>`;
+  }
   const aggregate = tie.aggregate ?? [tie.homeGoals,tie.awayGoals];
   const pk = score(penalties(tie));
+  const summary = [tie.legs.length > 1 && "합산",pk !== "—" && "승부차기 " + pk,
+    tie.awayGoalsRule === true && "원정 다득점",tie.disqualification && "실격",winner].filter(Boolean);
   return `<article class="tie"><div class="tie-head"><div class="match-score">${team(tie.home)}<strong>${score(pair(aggregate))}</strong>${team(tie.away)}</div>
-    <p class="muted small">${tie.legs.length > 1 ? "합산" : ""}${tie.winner ? " · 진출 " + team(tie.winner) : ""}
-    ${tie.awayGoalsRule === true ? " · 원정 다득점" : ""}${pk !== "—" ? " · 승부차기 " + pk : ""}${tie.disqualification ? " · 실격" : ""}</p></div>
-    ${tie.legs.map((match, i) => `<div class="tie-leg"><span class="muted small">${i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기"}</span>${matchMarkup(match, team, scorers)}</div>`).join("")}</article>`;
+    ${summary.length ? `<p class="tie-status">${summary.join(" · ")}</p>` : ""}</div>
+    ${tie.legs.map((match,i) => matchMarkup(match,team,scorers,i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기")).join("")}</article>`;
 }
 
 function bracket(model, team) {
@@ -191,7 +201,7 @@ export function mountTournament(container, data, {team, teamName, initial, state
       (leagueTable?.length ? `<section class="panel"><h2>리그 페이즈</h2>${standings(leagueTable, team)}</section>` : "") +
       groupTables.map(group => `<details class="panel" ${groupTables.length === 1 ? "open" : ""}><summary>${escape(groupTitle(group))}</summary>${standings(group.table || group.standings || [], team)}${group.tieBreakNote ? `<p class="small muted">${escape(group.tieBreakNote)}</p>` : ""}</details>`).join("") +
       `<section class="panel"><div class="section-heading"><h2>경기 결과</h2><span class="muted small">${subset.length} / ${model.matches.length}경기</span></div>
-        ${ties.map(tie => tieMarkup(tie, team, scorers)).join("")}${visible.slice(0, limit).map(m => matchMarkup(m, team, scorers)).join("")}
+        <div class="match-cards">${ties.map(tie => tieMarkup(tie, team, scorers)).join("")}${visible.slice(0, limit).map(m => matchMarkup(m, team, scorers)).join("")}</div>
         ${visible.length > limit ? '<button class="pill" type="button" data-more>경기 더 보기</button>' : ""}
         ${!subset.length ? '<p class="empty">조건에 맞는 경기 없음</p>' : ""}</section>`;
     container.querySelector("[data-more]")?.addEventListener("click", () => { state.limit = limit + 40; update(); });
