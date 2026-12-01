@@ -61,12 +61,12 @@ export function teamEdition(team,season,country) {
 export function competitionEdition(id,season) { return editionFor(assets.competitions[id],season); }
 
 const missingPhoto = '<span class="player-photo photo-placeholder" aria-label="등록 사진 없음"></span>';
-function fallback(short) {
-  return '<span class="crest-fallback" aria-hidden="true">' + escape(short) + '</span>';
+function fallback(short, classes) {
+  return '<span class="' + escape(classes) + ' crest-fallback" aria-hidden="true">' + escape(short) + '</span>';
 }
 function image(urls,short,classes,size,{tone,title} = {}) {
   const [src,...rest] = [...new Set(urls.filter(url => typeof url === "string" && /^(?:https:\/\/|\.\/assets\/)/.test(url)))];
-  if (!src) return classes === "player-photo" ? missingPhoto : fallback(short);
+  if (!src) return classes === "player-photo" ? missingPhoto : fallback(short,classes);
   return `<img class="${classes}" width="${size}" height="${size}" src="${escape(src)}" alt="" loading="lazy" decoding="async"
     ${tone ? 'data-emblem-tone="' + escape(tone) + '"' : ""} ${title ? 'title="' + escape(title) + '"' : ""}
     data-image-fallback="${escape(short)}"${rest.length ? ' data-candidates="' + escape(JSON.stringify(rest)) + '"' : ""}>`;
@@ -116,6 +116,6 @@ if (typeof document !== "undefined") document.addEventListener("error", event =>
     img.removeAttribute("data-emblem-tone");
     img.src = next;
   } else {
-    img.outerHTML = img.classList.contains("player-photo") ? missingPhoto : fallback(img.dataset.imageFallback);
+    img.outerHTML = img.classList.contains("player-photo") ? missingPhoto : fallback(img.dataset.imageFallback,img.className);
   }
 },true);

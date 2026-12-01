@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
 import {ageAt, ageReference, archivedSelection, eligible, matchesAge, normalizeTier, playerStats, positionLineup, tiers} from "../assets/archive.mjs";
-import {editionFor} from "../assets/emblems.mjs";
+import {editionFor, crest, competitionLogo} from "../assets/emblems.mjs";
 import {directorySearch, playerBucket} from "../assets/player-data.mjs";
 import {matchKey, round, tournamentModel} from "../assets/tournament.mjs";
 
@@ -192,4 +192,22 @@ test("published image catalogs resolve to attributed local files", () => {
     local(row);
   }
   assert.notEqual(flags.SCG.image,flags.SRB.image);
+});
+
+
+test("missing club, flag and competition images keep their layout class", () => {
+  assert.match(crest({id:"nonexistent-test-club"}, "2000-01"), /class="archive-crest crest-fallback"/);
+  assert.match(crest({id:"nonexistent-test-country"}, "2000-01", {country:true}), /class="archive-flag crest-fallback"/);
+  assert.match(competitionLogo("nonexistent-test-competition", "2000-01"), /class="competition-logo crest-fallback"/);
+});
+
+test("user-confirmed identity standard preserves distinct homonyms and unique source identities", () => {
+  const {players} = read("data/player-dob-standard.json");
+  assert.equal(players.length,34);
+  assert.equal(new Set(players.map(p=>p.canonicalProfileId)).size,34);
+  const all = players.flatMap(p=>p.sourceProfiles.map(q=>q.id));
+  assert.equal(new Set(all).size,all.length);
+  assert.deepEqual(players.filter(p=>p.name==="Vitinha").map(p=>p.born).sort(),["2000-02-13","2000-03-15"]);
+  assert.deepEqual(players.filter(p=>p.name==="Pablo García").map(p=>p.born).sort(),["1977-05-11","2006-06-13"]);
+  assert.equal(players.find(p=>p.name==="Ronaldo Nazário").born,"1976-09-18");
 });
