@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import {chromium} from "playwright";
+import {profileLink} from "../assets/archive.mjs";
+const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base=(process.env.TARGET_BASE||"http://127.0.0.1:8877").replace(/\/$/,"");
 const seasons=Array.from({length:9},(_,i)=>`${2017+i}-${String(2018+i).slice(-2)}`);
-const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,headless:true,args:["--no-sandbox"]});
 try{
  for(const season of seasons){
   const d=JSON.parse(readFileSync(new URL(`../data/ligue1-${season}.json`,import.meta.url)));
@@ -24,24 +25,22 @@ try{
   page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+`/?league=ligue1&season=${season}&audit=${Date.now()}`,{waitUntil:"domcontentloaded",timeout:60000});
-   await page.waitForFunction(()=>document.querySelector("#stateTag")?.textContent==="DRAFT",{timeout:45000});
-   assert.ok((await page.locator("#heading").innerText()).replaceAll("–","-").includes(season));
-   await page.locator('[data-tab="overview"]').click();
-   if(!await page.locator("#candidate-pool").count())await page.locator('[data-action="candidates"]').click();
-   assert.equal(await page.locator("#candidate-pool tbody tr").count(),d.players.length,season+" candidate rows");
-   const headers=await page.locator("#candidate-pool thead th").allTextContents();
-   for(const label of ["APPS","MINS","GOALS","GA (GK)","ASSISTS","ASSIST SOURCE"])assert.ok(headers.includes(label),season+" missing "+label);
-   for(const p of d.players){
-    const row=page.locator(`#candidate-pool tr[data-player="${p.id}"]`);
+   await page.locator(".archive-pitch").waitFor({timeout:45000});
+   assert.ok((await page.locator("#subheading").innerText()).replaceAll("–","-").includes(season));
+   await page.locator('[data-tab="tiers"]').click();
+   await page.locator('[data-tier-view="positions"]').click();
+   assert.equal(await page.locator("#content tbody tr").count(),d.players.length,season+" ranking rows");
+   for(const player of d.players){
+    const href=profileLink(player.id,"ligue1-"+season);
+    const row=page.locator(`#content tr:has(a[href="${href}"])`);
+    const headers=await row.locator("xpath=ancestor::table").locator("thead th").allTextContents();
     const cells=await row.locator("td").allTextContents();
-    for(const [col,val] of [["BORN",p.born],["STARTS",p.starts??p.leagueStarts],["APPS",p.leagueAppearances],["MINS",p.leagueMinutes],["GOALS",p.leagueGoals],["GA (GK)",p.position==="GK"?p.leagueGoalsConceded:null],["ASSISTS",p.leagueAssists],["ASSIST SOURCE",p.leagueAssists==null?null:p.leagueAssistProvider]]){
-     assert.equal(cells[headers.indexOf(col)],String(val??"—"),season+" "+p.id+" "+col);
+    for(const [col,val] of [["생년월일",player.born],["선발",player.leagueStarts],["출전",player.leagueAppearances],
+      ["시간 (분)",player.leagueMinutes],["득점",player.leagueGoals],["실점 (GK)",player.position==="GK"?player.leagueGoalsConceded:null],["도움",player.leagueAssists]]){
+     if(val!=null)assert.equal(cells[headers.indexOf(col)],String(val),season+" "+player.id+" "+col);
+     else if(headers.includes(col))assert.equal(cells[headers.indexOf(col)],"—",season+" "+player.id+" "+col);
     }
    }
-   await page.locator("#allTiersTab").click();
-   await page.locator(".tier-directory-head").waitFor({timeout:20000});
-   await page.locator('[data-tier-view="positions"]').click();
-   assert.equal(await page.locator(".tier-directory-section tbody tr").count(),d.players.length,season+" ranking rows");
    await page.locator('[data-tab="formation"]').click();
    const marks=await page.locator(".pitch .slot-label").allTextContents();
    assert.equal(marks.length,11,season+" pitch slots");
@@ -50,12 +49,12 @@ try{
    const wanted=d.bestXi.map(x=>{const p=d.players.find(p=>p.id===x.playerId);return p.nameKo||p.name;}).sort();
    assert.deepEqual(marks.sort(),wanted,season+" pitch selection");
    assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11,season+" XI details");
-   assert.deepEqual((await page.locator(".xi-detail-list tbody tr").evaluateAll(rows=>rows.map(row=>row.dataset.player))).sort(),d.bestXi.map(x=>x.playerId).sort(),season+" XI detail IDs");
-   assert.ok((await page.locator(".xi-detail-list thead").innerText()).includes("실제 주 포지션"));
+   assert.deepEqual((await page.locator(".xi-detail-list a.player-link").evaluateAll(links=>links.map(link=>new URL(link.href).searchParams.get("id")))).sort(),d.bestXi.map(x=>x.playerId).sort(),season+" XI detail IDs");
+   assert.ok((await page.locator(".xi-detail-list thead").innerText()).includes("주 포지션"));
    await page.locator('[data-tab="table"]').click();
    assert.equal(await page.locator("#content table.datagrid tbody tr").count(),d.standings.length,season+" standings");
    await page.locator('[data-tab="stats"]').click();
-   assert.ok((await page.locator("#content").innerText()).includes("Matching Players"));
+   assert.ok((await page.locator("#content").innerText()).includes("필터 결과 "+d.players.length+"명"));
    assert.deepEqual(errors,[]);
    console.log(JSON.stringify({season,result:"PASS",players:d.players.length,formation:d.meta.formation,distinctPitchPlayers:11,standings:d.standings.length,statsAndSources:"matched",base}));
   }finally{await page.close();}

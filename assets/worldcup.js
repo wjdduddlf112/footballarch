@@ -1,27 +1,200 @@
-(function(){"use strict";
-const $=s=>document.querySelector(s), esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"], tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"], tierLabel=t=>({A:"A0",B:"B0",C:"C0"}[t]||t||"미평가"), tabs=["overview","groups","knockout","best","top","players","stats"];
-const params=new URLSearchParams(location.search),years=[2002,2006,2010,2014,2018,2022,2026];let year=years.includes(Number(params.get("year")))?Number(params.get("year")):2002;let d,view=params.get("view")||"overview",country="all",position="all",search="";
-const club=id=>d.clubs.find(c=>c.id===id), nation=id=>{const c=club(id);return c?'<span style="display:inline-flex;align-items:center;gap:7px"><img width="25" height="16" style="object-fit:contain" alt="" src="'+esc(c.crestUrl)+'">'+esc(c.name)+'</span>':esc(id)}, panel=(title,body)=>'<section class="panel" style="margin-bottom:15px"><h2>'+esc(title)+'</h2>'+body+'</section>', table=(heads,rows)=>'<div class="table-scroll"><table class="datagrid"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>', note=year===2026?'<p class="muted">32개국 평가 후보 DRAFT. FotMob 선발 위치 및 실제 교체 상대를 기준으로 주 포지션을 추정했으며 경기 중 전술 변화의 추적 기록은 아닙니다. 평점과 출전량·개인 통계 기반 잠정 평가. 일부 티어 및 위치 근거는 검토 대기.</p>':'<p class="muted">16개국 포지션별 후보 및 순위 DRAFT. 출전·선발·명목 출전시간은 경기별 명단에서 산출. 생년월일과 출전·선발은 자료 대조, 소속 구단은 당시 엔트리 자료 참조. 경기별 포지션 기록을 대조했으며 세부 위치 미기재 및 전술 매핑은 편집 판단입니다. 티어·순위·Best XI는 사용자 승인 전 DRAFT입니다. 월드컵 본선 성과만 반영합니다.</p>';
-const metrics=items=>'<div class="cards">'+items.map(([k,v])=>'<div class="metric"><span class="name">'+esc(k)+'</span><span class="value">'+esc(v)+'</span></div>').join("")+'</div>';
-function scorePair(v){return v? v.home+" : "+v.away:"—"}
-function mt(ms){const historical=year!==2026||!!d.audit?.worldCup2026Review;return table(["DATE","HOME","SCORE","AWAY","WINNER",...(historical?["VENUE","90 MIN","EXTRA TIME / GG","PENALTIES"]:[])],ms.map(m=>{const et=m.extraTime||m.goldenGoal||m.durationNominalMinutes>90,reg=m.scoreAtRegulation||(!et?{home:m.homeGoals,away:m.awayGoals}:null);return [esc(m.date),nation(m.home),esc(m.homeGoals+" : "+m.awayGoals+(m.penaltyShootout?" (PK "+m.penaltyShootout.home+"–"+m.penaltyShootout.away+")":m.goldenGoal||m.goldenGoalMinute?" (GG)":et?" (AET)":"")),nation(m.away),m.winner?nation(m.winner):"—",...(historical?[esc([m.stadium,m.city].filter(Boolean).join(" · ")||"—"),esc(scorePair(reg)),esc(et?(reg?(m.homeGoals-reg.home)+" : "+(m.awayGoals-reg.away):"—")+(m.goldenGoalMinute?" · GG "+m.goldenGoalMinute+"′":" · AET "+(m.durationNominalMinutes??120)+"′"):"—"),esc(scorePair(m.penaltyShootout))]:[])]}))}
-function groupPage(){return d.groups.map(g=>panel("Group "+g.code,table(["#","COUNTRY","P","W","D","L","GF","GA","GD","PTS","Q",...(year!==2026&&g.table.some(r=>r.fairPlayPoints!=null)?["FAIR PLAY"]:[])],g.table.map(r=>[r.rank,nation(r.club),r.played,r.wins,r.draws,r.losses,r.gf,r.ga,r.gd,r.points,r.qualified?"✓":"—",...(year!==2026&&g.table.some(r=>r.fairPlayPoints!=null)?[esc(r.fairPlayPoints)]:[])]))+(g.tieBreakNote?'<p class="muted">'+esc(g.tieBreakNote)+'</p>':'')+'<details><summary>조별 경기 6경기</summary>'+mt(d.matches.filter(m=>m.group===g.code))+'</details>')).join("")}
-function knockout(){return Object.entries({...(year===2026?{round_of_32:"Round of 32"}:{}),round_of_16:"Round of 16",quarter_final:"Quarter-finals",semi_final:"Semi-finals",third_place:"Third place",final:"Final"}).map(([r,t])=>panel(t,mt(d.matches.filter(m=>m.round===r)))).join("")}
-function statCells(p){return [esc(p.goals),esc(p.position==="GK"?p.goalsConceded:null),esc(p.assists),esc(p.assistsProvider)]}
-function players(rows){return table(["POS","RANK","한글명","PLAYER","COUNTRY","CLUB ("+d.meta.year+")","DOB","APPS","STARTS","MIN",...(year===2026?["FIFA MIN (incl. stoppage)"]:[]),"GOALS","GK CONCEDED","ASSISTS","ASSISTS PROVIDER","ROLE","TIER"],rows.map(p=>[esc(p.position),esc(p.rank),'<button class="pill" data-player="'+esc(p.id)+'">'+esc(p.nameKo)+'</button>',esc(p.nameOriginal),nation(p.club),esc(p.clubAtTournament)+(p.clubAtOpening&&p.clubAtOpening!==p.clubAtTournament?'<br><small>Opening: '+esc(p.clubAtOpening)+'</small>':''),esc(p.born),esc(p.appearances),esc(p.starts),esc(p.minutes),...(year===2026?[esc(p.officialMinutesIncludingStoppage)]:[]),...statCells(p),esc(p.role==="starter"?"주전":"후보"),esc(tierLabel(p.tier))]))}
-function ordered(rows){return rows.slice().sort((a,b)=>positions.indexOf(a.position)-positions.indexOf(b.position)||(a.rank??999)-(b.rank??999))}
-function filters(){return '<div class="filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><select id="country"><option value="all">전체 국가</option>'+d.evaluatedClubs.map(c=>'<option value="'+c+'" '+(country===c?"selected":"")+'>'+esc(club(c).name)+'</option>').join("")+'</select><select id="position"><option value="all">전체 포지션</option>'+positions.map(p=>'<option '+(position===p?"selected":"")+'>'+p+'</option>').join("")+'</select><input id="search" placeholder="선수 검색" value="'+esc(search)+'"></div>'}
-function filtered(){return ordered(d.players.filter(p=>(country==="all"||p.club===country)&&(position==="all"||p.position===position)&&[p.nameKo,p.nameOriginal,p.clubAtTournament].join(" ").toLowerCase().includes(search.toLowerCase())))}
-function render(){if(!d)return;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));let body="";
-if(view==="groups")body=groupPage();
-else if(view==="knockout")body=knockout();
-else if(view==="best"){const xi=d.bestXi.map(x=>d.players.find(p=>p.id===x.playerId)).filter(Boolean);const rows=d.bestXiReview.formation.includes("diamond")?[["ST","ST"],["CAM"],["CM","CM"],["DM"],["LB","CB","CB","RB"],["GK"]]:d.bestXiReview.formation==="4-2-3-1"?[["ST"],["LW","CAM","RW"],["DM","CM"],["LB","CB","CB","RB"],["GK"]]:[["ST","ST"],["LW","CM","DM","RW"],["LB","CB","CB","RB"],["GK"]];if(d.bestXiReview.formation==="4-3-3"){rows.splice(0,rows.length,["LW","ST","RW"],["CM","DM","CM"],["LB","CB","CB","RB"],["GK"]);}const available=d.bestXi.map(x=>({slot:x.position,player:d.players.find(p=>p.id===x.playerId)})).filter(x=>x.player);body=panel("Best XI · "+esc(d.bestXiReview.formation)+" · DRAFT",'<div style="background:#153d36;border:1px solid #64748b;border-radius:12px;padding:24px 10px;max-width:780px;margin:auto">'+rows.map(row=>'<div style="display:flex;justify-content:space-evenly;gap:8px;margin:20px 0">'+row.map(pos=>{let i=available.findIndex(x=>x.slot===pos);if(i<0)return "";let p=available.splice(i,1)[0].player;return '<button class="pill" style="white-space:normal;text-align:center;min-width:72px;padding:10px" data-player="'+esc(p.id)+'">'+esc(pos)+' · '+esc(tierLabel(p.tier))+'<br>'+esc(p.nameKo)+'<br><small>POS: '+esc(p.position)+' · '+esc(club(p.club).name)+'</small></button>'}).join("")+'</div>').join("")+'</div><p class="muted">'+esc(d.bestXiReview.basis||d.bestXiReview.note)+'</p>'+players(ordered(xi)));}
-else if(view==="top")body=panel("World Cup Elite · S / A+",note+players(ordered(d.players.filter(p=>["S","A+"].includes(p.tier)))))+panel("Competition Top Class · S to A-",players(ordered(d.players.filter(p=>tiers.indexOf(p.tier)>=0&&tiers.indexOf(p.tier)<=3))));
-else if(view==="players")body=panel("선수 후보 및 포지션별 잠정 순서",(year===2022?'<p class="muted">2022: 전 경기 위치 기록 기반. 윙백·측면 미드필더 매핑과 일부 시간 구간은 정규화·편집 판단 포함. 티어는 DRAFT.</p>':note)+filters()+'<div id="playerRows">'+players(filtered())+'</div>');
-else if(view==="stats")body=metrics([["Matches",d.matches.length],["Goals",d.meta.verification.totalGoals],["Candidates (draft)",d.players.length]])+panel("Tier distribution",table(["TIER","COUNT"],tiers.map(t=>[tierLabel(t),d.players.filter(p=>p.tier===t).length])))+panel("Verification",(year===2022?'<p class="muted">2022: FIFA 공식 명단과 출전·포지션 데이터 기반. 생년월일 및 출전 교차검증 범위는 아래 통계 참조. 개인 평가와 실제 배포 검증은 추가 확인 대상.</p>':note)+table(["FIELD","COUNT"],[["Birth date present",d.players.filter(p=>p.born).length],["Club present",d.players.filter(p=>p.clubAtTournament).length],["Starts computed",d.players.filter(p=>p.starts!==null).length],["Minutes computed",d.players.filter(p=>p.minutes!==null).length],["Candidate list","Draft"],["Birth dates checked / compared",d.meta.verification.birthDateCrosschecked],["Resolved birth dates",d.meta.verification.birthDateResolvedCount??"—"],["Disputed birth dates",d.meta.verification.birthDateDisputed?.length??"—"],["Club references checked",d.meta.verification.clubSquadReferenceChecked],["Independent club audit",year===2022?"FIFA squad pages transcribed":d.meta.verification.clubIndependentlyVerified?"Checked":"Pending"],["Appearance / starts matched",d.meta.verification.appearanceIndependentMatches],["Minutes comparison (exact / compared)",d.meta.verification.minuteDatasetCompared?d.meta.verification.minuteDatasetExactMatches+" / "+d.meta.verification.minuteDatasetCompared:"—"],["Match position records present",(year===2022||year===2026)?d.meta.verification.positionVerifiedCount:d.players.length],["Generic-only position codes",d.meta.verification.positionGenericOnly.length],["Tactical position mappings",d.meta.verification.positionTacticalMappings.length],...(year===2026?[["Position unresolved (pool)",d.meta.verification.positionUnresolved.length],["Position proxy used",d.meta.verification.positionProxyCount],["Korean name editorial",d.meta.verification.koreanNamesEditorial],["Unrated (evidence pending)",d.meta.verification.tierPending.length],["Round of 32 countries",d.evaluatedClubs.length],["FIFA score total checked",d.meta.verification.totalGoalsOfficialCrosscheck]]:[]),["Live site check","Pending"],["Best XI",d.bestXi.length]]));
-else body=metrics([["Countries",d.participants.length],["Matches",d.matches.length],["Evaluated countries",d.evaluatedClubs.length]])+panel("Final placements",table(["#","COUNTRY"],d.placements.map((id,i)=>[i+1,nation(id)])))+panel("Individual awards",table(["AWARD","PLAYER"],[["Golden Ball",esc(d.awards.goldenBall)],["Silver Ball",esc(d.awards.silverBall)],["Bronze Ball",esc(d.awards.bronzeBall)],["Golden Boot",esc(d.awards.goldenBoot+" · "+d.awards.goldenBootGoals+" goals")],...(d.awards.bestGoalkeeper?[[d.awards.bestGoalkeeperAwardName||"Best Goalkeeper",esc(d.awards.bestGoalkeeper)]]:[]),...(d.awards.bestYoungPlayer?[["Best Young Player",esc(d.awards.bestYoungPlayer)+(d.awards.bestYoungPlayerAwardStatus?" · "+esc(d.awards.bestYoungPlayerAwardStatus):"")]]:[])]))+panel("National teams · eligible",table(["COUNTRY","FORMATION (provisional)","CANDIDATES (draft)"],d.evaluatedClubs.map(c=>[nation(c),esc(d.teamFormations[c].formation),'<button class="pill" data-country="'+c+'">'+d.players.filter(p=>p.club===c).length+'명 보기</button>'])))+panel("Review status",note+'<p>경기 결과 및 순위표는 역사적 경기 기록으로 재계산. 선수 데이터 교차검증 범위는 Statistics 탭에 표시합니다. 실제 배포 주소 접속 검증은 미완료입니다.</p><p>'+d.meta.sources.map((s,i)=>'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(" · ")+'</p>');
-if(d.audit?.worldCupHistoricalPatch){const audit=d.audit.worldCupHistoricalPatch;body+=panel("Historical audit · DRAFT",'<p class="muted">객관적 기록 수정 반영. 후보·티어·순위·Best XI는 DRAFT이며 아래 항목은 추가 확인 대상입니다.</p>'+table(["HELD FIELD","REASON"],audit.held.map(h=>[esc(h.fields.join(", ")),esc(h.reason)])));}if(d.audit?.worldCup2026Review){const a=d.audit.worldCup2026Review;body+=panel("2026 audit · DRAFT",'<p class="muted">경기 104개 및 조별 순위 48행 대조. FIFA 집계(추가시간 포함)와 명목 출전시간은 별도 표시. 전술·평가는 잠정 상태.</p>'+table(["HELD FIELD","COUNT","REASON"],a.held.map(h=>[esc(h.field),esc(h.count),esc(h.reason)])));}$("#content").innerHTML=body; if(view==="players"){ $("#country").onchange=e=>{country=e.target.value;$("#playerRows").innerHTML=players(filtered())};$("#position").onchange=e=>{position=e.target.value;$("#playerRows").innerHTML=players(filtered())};$("#search").oninput=e=>{search=e.target.value;$("#playerRows").innerHTML=players(filtered())};}}
-function navigate(v){view=tabs.includes(v)?v:"overview";history.replaceState(null,"","?year="+year+"&view="+view);render()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-view],[data-country],[data-player]");if(!b||!d)return;if(b.dataset.view)navigate(b.dataset.view);else if(b.dataset.country){country=b.dataset.country;position="all";search="";navigate("players")}else{const p=d.players.find(x=>x.id===b.dataset.player);if(!p)return;const modal=document.createElement("dialog");modal.style.cssText="max-width:min(600px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:20px";modal.innerHTML='<h2>'+esc(p.nameKo)+' · '+esc(p.nameOriginal)+'</h2><p>'+esc(p.nationalTeam)+' · '+esc(p.clubAtTournament)+' · '+esc(p.born)+'</p><p>'+esc(p.position)+' · '+esc(tierLabel(p.tier))+' (DRAFT)</p>'+(table(['GOALS','GK CONCEDED','ASSISTS','ASSISTS PROVIDER'],[statCells(p)])+(p.assistsSource?'<p>Assist source: '+esc(p.assistsSource)+'</p>':'')+(p.clubAtOpening?'<p>대회 개막일: '+esc(p.clubAtOpening)+' · 첫 경기 당시: '+esc(p.clubAtTournament)+'</p>':'')+(year===2026?'<p>명목 출전시간: '+esc(p.minutes)+' · FIFA 추가시간 포함: '+esc(p.officialMinutesIncludingStoppage)+'</p>':'')+(p.goalsConcededSource?'<p>GK conceded source: '+esc(p.goalsConcededSource)+'</p>':''))+'<p>'+esc(p.evidence)+'</p><p>경기별 포지션 코드(분): '+esc(Object.entries(p.positionSource?.minutesByCode||{}).map(([k,n])=>k+': '+n).join(', '))+'</p><p class="muted">경기별 라인업과 독립 출전 자료 대조. 소속 명단 참조 및 생년월일 출처 대조; 세부 포지션과 평가는 편집 판단 포함.</p><p>'+p.source.map((s,i)=>'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(" · ")+'</p><form method="dialog"><button class="pill">닫기</button></form>';document.body.append(modal);modal.addEventListener("close",()=>modal.remove());modal.showModal()}});
-$("#year").value=String(year);$("#year").onchange=e=>{const selected=Number(e.target.value);if(years.includes(selected))location.href="?year="+selected+"&view="+view;};fetch("./data/worldcup-"+year+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{d=x;document.title="FIFA World Cup "+d.meta.year+" · Football Archive";$("#wc-heading").textContent=d.meta.year+" FIFA World Cup";$("#wc-eyebrow").textContent="FIFA WORLD CUP · "+d.meta.season;$("#wc-subtitle").textContent=d.meta.host.join(" · ")+" · "+d.meta.startDate+" – "+d.meta.endDate;navigate(view)}).catch(e=>{$("#content").textContent="데이터 로드 실패: "+e.message});
-})();
+import {
+  ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
+  positions, seasonLink, tiers, worldCupYears
+} from "./archive.mjs";
+import {competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
+import {mountTournament, scorerData} from "./tournament.mjs";
+
+const themes = {
+  2002:{hosts:[["🇰🇷","대한민국"],["🇯🇵","일본"]]},
+  2006:{hosts:[["🇩🇪","독일"]]},
+  2010:{hosts:[["🇿🇦","남아프리카공화국"]]},
+  2014:{hosts:[["🇧🇷","브라질"]]},
+  2018:{hosts:[["🇷🇺","러시아"]]},
+  2022:{hosts:[["🇶🇦","카타르"]]},
+  2026:{hosts:[["🇨🇦","캐나다"],["🇲🇽","멕시코"],["🇺🇸","미국"]]}
+};
+const tabs = ["overview","best","top","players","groups","knockout","stats"];
+const content = document.getElementById("content");
+const defaults = () => ({position:"all", club:"all", tier:"all", age:"all", search:""});
+const filters = new Map();
+const states = {groups:{}, knockout:{}};
+let year, view, data, teams, request = 0, goals;
+const context = () => "worldcup-" + year;
+const team = id => teamMarkup(teams.get(id) || {id}, year, {country:true, flags:true});
+const age = player => ageAt(player.born, data.meta.startDate);
+const state = () => {
+  if (!filters.has(view)) filters.set(view, defaults());
+  return filters.get(view);
+};
+const section = (name, inner, action = "") => `<section class="panel"><div class="section-heading"><h2>${escape(name)}</h2>${action}</div>${inner}</section>`;
+const button = (name, view) => `<button class="pill" type="button" data-view="${view}">${escape(name)}</button>`;
+const card = (name, value) => `<div class="metric"><span class="name">${escape(name)}</span><strong class="value">${value}</strong></div>`;
+const options = (items, selected) => items.map(([id, label]) =>
+  `<option value="${escape(id)}"${id === selected ? " selected" : ""}>${escape(label)}</option>`).join("");
+const playerTable = rows => seasonPlayerTable(rows, {data, team, competition:"worldcup", context:context()});
+
+function xi(detail) {
+  return seasonBestXi({data, team, findTeam:id => teams.get(id), season:year, competition:"worldcup", context:context(), detail});
+}
+
+function overview() {
+  const hosts = themes[year].hosts.map(([flag, name]) => `<span><span aria-hidden="true">${flag}</span> ${name}</span>`).join(" · ");
+  const awards = data.awards;
+  const awardTable = [
+    ["Golden Ball", awards.goldenBall], ["Golden Boot", [awards.goldenBoot, awards.goldenBootGoals != null ? awards.goldenBootGoals + "골" : ""].filter(Boolean).join(" · ")],
+    [awards.bestGoalkeeperAwardName || (year <= 2006 ? "Lev Yashin Award" : "Golden Glove"), awards.bestGoalkeeper],
+    ["Silver Ball", awards.silverBall], ["Bronze Ball", awards.bronzeBall], ["Best Young Player", awards.bestYoungPlayer]
+  ].filter(([, value]) => value);
+  const shortlist = data.players.filter(topClass);
+  const countries = data.participants.map(id => typeof id === "string" ? id : id.club ?? id.id);
+  return `<section class="panel worldcup-edition"><div class="worldcup-edition-logo">${competitionLogo("worldcup",year)}</div>
+      <div><h2>${year} FIFA World Cup</h2><p class="worldcup-hosts">${hosts}</p><p>${escape(data.meta.startDate)} – ${escape(data.meta.endDate)}</p></div>
+    </section>
+    <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
+    ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>
+    ${xi(false)}
+    ${section("World Cup Top Class", playerTable(shortlist.slice(0,8)), button("전체 보기","top"))}
+    ${section("포지션별 선수 순위", '<div class="pills">' + positions.map(pos => `<button type="button" class="pill" data-position-link="${pos}">${pos}</button>`).join("") + "</div>", button("All Tiers","players"))}
+    ${section("대회 결과", '<div class="pills">' + button("조별리그","groups") + button("토너먼트","knockout") + "</div>")}
+    ${section("개인상", gridTable(["시상","선수"], awardTable.map(row => row.map(escape))))}
+    ${section("참가국", '<div class="participant-grid">' + countries.map(team).join("") + '</div>')}
+    ${section("Statistics", "", button("통계 보기","stats"))}`;
+}
+
+function filterRows(all) {
+  const f = state(), search = normalizeName(f.search);
+  return all.filter(p => (f.position === "all" || f.position === p.position) &&
+    (f.club === "all" || f.club === p.club) && (f.tier === "all" || f.tier === normalizeTier(p.tier)) &&
+    matchesAge(age(p), f.age) && (!search || [p.nameKo,p.nameOriginal,p.nationalTeam,p.clubAtTournament].some(x => normalizeName(x).includes(search))))
+    .sort((a,b) => positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity));
+}
+
+function filterControls(all) {
+  const f = state();
+  const status = view === "stats";
+  const select = (name,label,items) => `<label>${label}<select data-filter="${name}">${options([["all","전체"],...items],f[name])}</select></label>`;
+  const byName = new Map(all.map(p => [p.club,teamName(teams.get(p.club))]));
+  return `<div class="toolbar archive-toolbar">
+    ${select("position","포지션",positions.map(pos => [pos,pos]))}
+    ${select("club","국가대표팀",[...byName].sort((a,b) => a[1].localeCompare(b[1],"ko")))}
+    ${select("tier","티어",(view === "top" ? tiers.slice(0,4) : tiers).map(tier => [tier,tier]))}
+    ${status ? select("age","나이",[["22","22세 이하"],["23","23–27세"],["28","28–32세"],["33","33세 이상"]]) :
+      `<label>선수 검색<input data-filter="search" type="search" value="${escape(f.search)}"></label>`}
+    <button class="pill" type="button" data-reset>초기화</button></div>`;
+}
+
+function stats() {
+  const all = data.players, subset = filterRows(all);
+  return section("Statistics", `<p class="muted small">평가 대상 ${all.length}명 · 필터 결과 ${subset.length}명 · 개막일 기준 ${escape(data.meta.startDate)}</p>` +
+    filterControls(all)) + distributions(subset, age, team, archivedSelection(data), topClass, "국가별 분포");
+}
+
+function playerDirectory() {
+  const all = view === "top" ? data.players.filter(topClass) : data.players, visible = filterRows(all);
+  return section(view === "top" ? "World Cup Top Class" : "All Tiers · 포지션별 순위",
+    filterControls(all) + playerTable(visible), `<small>${visible.length} / ${all.length}명</small>`);
+}
+
+function render() {
+  document.querySelectorAll(".main-nav [data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === view);
+    btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+  });
+  if (!data) return;
+  if (view === "groups" || view === "knockout") {
+    const seq = request, active = view;
+    const draw = () => mountTournament(content, data, {team, teamName:id => {
+      const entry = teams.get(id);
+      return [entry?.name,entry?.nameKo,id].filter(Boolean).join(" ");
+    }, initial:view, state:states[view], scorers:goals});
+    if (goals) { draw(); return; }
+    content.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
+    scorerData(context()).then(records => {
+      if (seq !== request || view !== active) return;
+      goals = records;
+      draw();
+    });
+    return;
+  }
+  content.innerHTML = ({overview, best:() => xi(true), top:playerDirectory, players:playerDirectory, stats})[view]();
+}
+
+function navigate(next) {
+  view = next;
+  history.pushState(null, "", seasonLink("worldcup",year,view));
+  render();
+  window.scrollTo(0,0);
+}
+
+function filterChange(control) {
+  const field = control.dataset.filter;
+  state()[field] = control.value;
+  const caret = field === "search" ? control.selectionStart : null;
+  render();
+  const next = content.querySelector('[data-filter="' + field + '"]');
+  next?.focus({preventScroll:true});
+  if (caret !== null) next?.setSelectionRange(caret,caret);
+}
+
+document.addEventListener("click", event => {
+  const change = event.target.closest("[data-view],[data-position-link],[data-reset],[data-year-step]");
+  if (!change) return;
+  if (change.dataset.view) navigate(change.dataset.view);
+  if (change.dataset.positionLink) {
+    filters.set("players", {...defaults(), position:change.dataset.positionLink});
+    navigate("players");
+  }
+  if (change.hasAttribute("data-reset")) { filters.delete(view); render(); content.querySelector("[data-reset]")?.focus(); }
+  if (change.dataset.yearStep) changeYear(worldCupYears[worldCupYears.indexOf(year) + Number(change.dataset.yearStep)]);
+});
+content.addEventListener("change", event => { if (event.target.tagName === "SELECT" && event.target.dataset.filter) filterChange(event.target); });
+content.addEventListener("input", event => { if (event.target.dataset.filter === "search") filterChange(event.target); });
+document.getElementById("year").innerHTML = options(worldCupYears.map(y => [y, y + " · " + themes[y].hosts.map(([,name]) => name).join("·")]));
+document.getElementById("year").addEventListener("change", event => changeYear(Number(event.target.value)));
+
+function changeYear(next) {
+  if (!worldCupYears.includes(next)) return;
+  history.pushState(null,"",seasonLink("worldcup",next,view));
+  loadRoute();
+}
+
+async function loadRoute() {
+  const q = new URLSearchParams(location.search), next = Number(q.get("year"));
+  const old = year;
+  year = worldCupYears.includes(next) ? next : worldCupYears[0];
+  view = tabs.includes(q.get("view")) ? q.get("view") : "overview";
+  if (year === old && data) { render(); return; }
+  const seq = ++request, scroll = window.scrollY;
+  data = null;
+  goals = null;
+  states.groups = {};
+  states.knockout = {};
+  document.body.dataset.cupYear = year;
+  document.getElementById("year").value = year;
+  document.querySelector(".pagehead h1").textContent = year + " FIFA World Cup";
+  document.title = year + " FIFA World Cup · Football Archive";
+  document.querySelectorAll("[data-year-step]").forEach(btn => {
+    btn.disabled = !worldCupYears[worldCupYears.indexOf(year) + Number(btn.dataset.yearStep)];
+  });
+  content.innerHTML = '<p class="empty">대회 기록을 불러오는 중입니다.</p>';
+  try {
+    const [result] = await Promise.all([fetch("./data/" + context() + ".json").then(response => {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }), loadEmblems()]);
+    if (seq !== request) return;
+    data = result;
+    teams = new Map(data.clubs.map(entry => [entry.id,entry]));
+    for (const filter of filters.values()) if (!teams.has(filter.club)) filter.club = "all";
+    render();
+    window.scrollTo(0,scroll);
+  } catch (error) {
+    if (seq !== request) return;
+    content.innerHTML = '<p class="empty">대회 기록을 불러올 수 없습니다.</p>';
+    console.error(error);
+  }
+}
+window.addEventListener("popstate",loadRoute);
+loadRoute();

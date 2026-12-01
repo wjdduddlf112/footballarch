@@ -1,0 +1,156 @@
+import {createHash} from "node:crypto";
+import {mkdirSync, readdirSync, readFileSync, writeFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {
+  ageAt, ageReference, archivedSelection, eligible, normalizeName, normalizeTier,
+  playerStats, positions, validDate
+} from "../assets/archive.mjs";
+import {aggregateWorld} from "../assets/hall-of-fame.mjs";
+import {playerBucket} from "../assets/player-data.mjs";
+
+const seasonPattern = /^(laliga|premierleague|seriea|bundesliga|ligue1|ucl|uel|uecl)-(\d{4}-\d{2})\.json$|^(worldcup)-(\d{4})\.json$/;
+const root = fileURLToPath(new URL("../data/", import.meta.url));
+const out = new URL("../data/players/", import.meta.url);
+const read = file => JSON.parse(readFileSync(root + file,"utf8"));
+const write = (file,value) => writeFileSync(new URL(file, out), JSON.stringify(value) + "\n");
+for (const dir of ["aliases","profiles"]) mkdirSync(new URL(dir,out), {recursive:true});
+
+function buildDirectory() {
+  const world = read("world-index.json"), hall = aggregateWorld(world);
+  const worldAliases = world.playerAliases || {};
+  const profiles = new Map(), known = new Map(), aliases = new Map(), stats = {seasonFiles:0, records:0, withoutBirthDate:0, ambiguous:0};
+  const nameOf = p => p.nameOriginal || p.originalName || p.name;
+  const identity = (name, born) => validDate(born) && normalizeName(name) ? normalizeName(name) + "|" + born : null;
+  const namesFor = p => [p.nameKo, nameOf(p), ...(p.verifiedAliases || [])].filter(value => typeof value === "string" && value);
+  const hash = text => createHash("sha256").update(text).digest("hex").slice(0,20);
+  function profile(id, p) {
+    if (!profiles.has(id)) profiles.set(id, {
+      id, nameKo:p.nameKo || p.name || nameOf(p), nameOriginal:nameOf(p), born:validDate(p.born) ? p.born : null,
+      aliases:new Set(), countries:new Set(), country:null, records:[], selections:[], hallOfFame:false
+    });
+    return profiles.get(id);
+  }
+  const worldIds = Object.keys(world.players);
+  for (const id of worldIds) {
+    const canonical = worldAliases[id]?.playerId ?? id;
+    const p = world.players[id], c = profile(canonical,world.players[canonical] || p);
+    const key = identity(nameOf(p),p.born);
+    if (key) {
+      if (!known.has(key)) known.set(key,new Set());
+      known.get(key).add(canonical);
+    }
+    for (const name of namesFor(p)) c.aliases.add(name);
+    aliases.set("world:" + id, canonical);
+  }
+
+  const teamAliases = new Map();
+  const leagueSources = [];
+  for (const file of readdirSync(root).sort()) {
+    const match = file.match(seasonPattern);
+    if (!match) continue;
+    const [,clubCompetition,clubSeason,cup,cupYear] = match;
+    leagueSources.push([file,clubCompetition || cup,clubSeason || cupYear]);
+  }
+
+  for (const [file,competition,season] of leagueSources) {
+    const d = read(file), context = file.slice(0,-5);
+    stats.seasonFiles++;
+    const teams = new Map((d.clubs || []).map(club => [club.id,club]));
+    for (const c of teams.values()) {
+      if (competition === "worldcup") continue;
+      for (const name of [c.name,c.nameKo,c.nameOriginal,c.id]) {
+        const key = normalizeName(name);
+        if (!key) continue;
+        if (!teamAliases.has(key)) teamAliases.set(key,new Map());
+        teamAliases.get(key).set(c.id, {id:c.id, name:c.name, nameKo:c.nameKo});
+      }
+    }
+    const selected = new Map(archivedSelection(d).map(slot => [slot.id,slot]));
+    const sourcePlayers = (d.players || []).filter(p => eligible(p) || selected.has(p.id));
+    const identityCounts = new Map();
+    for (const p of sourcePlayers) {
+      const key = identity(nameOf(p),p.born);
+      if (key) identityCounts.set(key,(identityCounts.get(key) || 0) + 1);
+    }
+    for (const p of sourcePlayers) {
+      const key = identity(nameOf(p),p.born), worldMatches = known.get(key);
+      const ambiguous = identityCounts.get(key) > 1 || worldMatches?.size > 1;
+      if (ambiguous) stats.ambiguous++;
+      if (!validDate(p.born)) stats.withoutBirthDate++;
+      const playerId = !ambiguous && worldMatches?.size === 1 ? [...worldMatches][0] :
+        "p-" + hash(key && !ambiguous ? key : context + ":" + p.id);
+      const entry = profile(playerId,p);
+      aliases.set(context + ":" + p.id, playerId);
+      for (const name of namesFor(p)) entry.aliases.add(name);
+      if (p.nationality && typeof p.nationality === "string") entry.country ||= p.nationality;
+      if (competition === "worldcup" && p.nationalTeam) entry.countries.add(p.nationalTeam);
+      const team = teams.get(p.club);
+      const tier = normalizeTier(p.tier);
+      const top = ["S","A+","A","A-"].includes(tier);
+      const lineup = selected.get(p.id);
+      const record = {
+        competition, season, sourceId:p.id, teamId:p.club, team:team?.name || p.clubNameOriginal || p.club,
+        teamKo:team?.nameKo, flag:competition === "worldcup" ? team?.flag : undefined, clubAtTournament:p.clubAtTournament,
+        position:p.position, tier, rank:p.rank ?? null, age:ageAt(p.born,ageReference(competition,season,d.meta)),
+        stats:playerStats(p,d,competition), top, xi:lineup?.label
+      };
+      const sources = (p.sources || p.source || []).filter?.(source => typeof source === "string" && /^https:\/\//.test(source)) || [];
+      if (sources[0]) record.source = sources[0];
+      entry.records.push(record);
+      stats.records++;
+    }
+  }
+
+  const inducted = new Set(hall.inducted.map(record => record.id));
+  for (const [season, value] of Object.entries(world.seasons)) {
+    const worldClass = new Map(value.worldClass.rankings.map(row => [worldAliases[row.playerId]?.playerId || row.playerId,row]));
+    const worldXi = new Map(value.bestXi.slots.map(row => [worldAliases[row.playerId]?.playerId || row.playerId,row]));
+    for (const id of new Set([...worldClass.keys(),...worldXi.keys()])) {
+      const entry = profiles.get(id), wc = worldClass.get(id), xi = worldXi.get(id);
+      if (!entry) throw new Error("Unresolved World record: " + id);
+      const label = (wc || xi).club;
+      const matches = teamAliases.get(normalizeName(label));
+      const clubInSeason = entry.records.find(r => r.season === season && r.competition !== "worldcup" &&
+        (normalizeName(r.team) === normalizeName(label) || normalizeName(r.teamKo) === normalizeName(label)));
+      const worldClub = clubInSeason ? {id:clubInSeason.teamId, name:clubInSeason.team, nameKo:clubInSeason.teamKo} :
+        matches?.size === 1 ? [...matches.values()][0] : {id:label,name:label};
+      entry.selections.push({season, club:worldClub, tier:normalizeTier(wc?.tier), position:wc?.position ?? xi?.primaryPosition,
+        rank:wc?.rank, worldClass:!!wc, xi:xi?.slot || xi?.position});
+        entry.hallOfFame = inducted.has(id);
+    }
+  }
+
+  const worldTeams = Object.fromEntries([...teamAliases].filter(([,items]) => items.size === 1).map(([key,items]) => [key, [...items.values()][0]]));
+  const exportProfiles = [...profiles.values()].map(p => {
+    const country = p.country || (p.countries.size === 1 ? [...p.countries][0] : null);
+    const tally = new Map();
+    for (const {position} of p.records.length ? p.records : p.selections) tally.set(position,(tally.get(position) || 0) + 1);
+    const primary = [...tally].sort((a,b) => b[1] - a[1] || positions.indexOf(a[0]) - positions.indexOf(b[0]))[0]?.[0] ?? null;
+    p.records.sort((a,b) => Number(b.season.slice(0,4)) - Number(a.season.slice(0,4)) || a.competition.localeCompare(b.competition));
+    p.selections.reverse();
+    return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
+      country, nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
+  });
+  exportProfiles.sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en") || a.id.localeCompare(b.id));
+
+  const clubNames = [...new Set(exportProfiles.flatMap(p => p.records.flatMap(r => [r.team,r.teamKo,r.clubAtTournament].filter(Boolean))))].sort();
+  const clubNumbers = new Map(clubNames.map((name,i) => [name,i]));
+  const search = exportProfiles.map(p => [p.id,p.nameKo,p.nameOriginal,p.born,p.country,positions.indexOf(p.primary),
+    p.aliases.length ? p.aliases : null,[...new Set(p.records.flatMap(r => [r.team,r.teamKo,r.clubAtTournament].filter(Boolean).map(name => clubNumbers.get(name))))]]);
+  return {exportProfiles,aliases,search:[search,clubNames],worldTeams,stats};
+}
+
+function shard(entries,path) {
+  const files = Array.from({length:128}, () => ({}));
+  for (const [id,data] of entries) files[parseInt(playerBucket(id),16)][id] = data;
+  for (let i = 0; i < files.length; i++) write(path + "/" + i.toString(16).padStart(2,"0") + ".json", files[i]);
+}
+
+const {exportProfiles,aliases,search,worldTeams,stats} = buildDirectory();
+shard(exportProfiles.map(player => [player.id,player]),"profiles");
+shard(aliases,"aliases");
+write("search.json",search);
+write("world-teams.json",worldTeams);
+write("coverage.json",{...stats, players:exportProfiles.length, linkedRecords:aliases.size});
+console.log(JSON.stringify({...stats,players:exportProfiles.length,linkedRecords:aliases.size}));

@@ -1,46 +1,21 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101922">
-<meta name="description" content="Football Archive — 5대 리그와 UEFA 클럽 대회의 역사적 선수 평가 아카이브.">
-<title>FOOTBALL ARCHIVE · Historical League Best</title>
-<link rel="icon" type="image/svg+xml" href="./assets/football-archive-emblem.svg">
-<link rel="stylesheet" href="./assets/app.css?v=20261030-dark-logo-legibility">
-<script src="./assets/app.js?v=world-tier-labels" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Football Archive — Digital Football Collection</title>
+  <link rel="icon" href="./assets/football-archive-emblem.svg">
+  <link rel="stylesheet" href="./assets/app.css?v=2">
+  <script type="module" src="./assets/site.mjs"></script>
+  <script type="module" src="./assets/app.js"></script>
 </head>
-<body>
-<div id="app">
-<header class="site-header">
-  <div class="header-top">
-    <a class="brand" href="./" aria-label="Football Archive">
-      <img class="brand-symbol brand-logo" src="./assets/football-archive-emblem.svg" alt="" width="50" height="50">
-      <span><strong>FOOTBALL ARCHIVE</strong><small>HISTORICAL PLAYER RATINGS</small></span>
-    </a>
-    <div class="switchers" aria-label="대회와 시즌 선택">
-      <a class="header-home" href="./" aria-label="메인 홈페이지로 돌아가기">← HOME</a><a class="header-home" href="./worldcup.html">FIFA World Cup</a><a class="header-home" href="./world.html">WORLD</a><a class="header-home" href="./hall-of-fame.html">HALL OF FAME</a>
-      <label><span>구분</span><select id="domain"><option value="domestic">Domestic Leagues</option><option value="europe">UEFA Competitions</option></select></label>
-      <label><span>대회</span><select id="league"></select></label>
-      <label><span>시즌</span><select id="season"></select></label>
-    </div>
-  </div>
-  <nav class="main-nav" aria-label="화면 선택">
-    <button type="button" data-tab="overview" class="active">Overview</button>
-    <button type="button" data-tab="formation">Best XI</button>
-    <button type="button" data-tab="top">Top Class</button>
-    <button type="button" data-tab="tiers" id="allTiersTab" style="display:none">All Tiers</button>
-    
-    <button type="button" data-tab="table">League Table</button>
-    <button type="button" data-tab="stats">Statistics</button>
-  </nav>
-</header>
-<main class="shell">
-  <div class="pagehead"><div class="pagehead-details"><div class="eyebrow" id="eyebrow">HISTORICAL FOOTBALL ARCHIVE</div><div class="pagehead-season-nav"><button type="button" class="title-season-arrow" data-season-step="-1" aria-label="이전 시즌" title="이전 시즌">←</button><h1 id="heading">Football Archive</h1><button type="button" class="title-season-arrow" data-season-step="1" aria-label="다음 시즌" title="다음 시즌">→</button></div><p id="subheading">시즌별 선수 평가 기록을 불러오는 중입니다.</p></div><span id="stateTag" class="status">Loading</span></div>
-<div class="floating-season-nav" role="group" aria-label="화면을 스크롤하면서 시즌 이동"><button type="button" data-season-step="-1" aria-label="이전 시즌" title="이전 시즌">←</button><span id="floatingSeasonLabel">1999–00</span><button type="button" data-season-step="1" aria-label="다음 시즌" title="다음 시즌">→</button></div>
-  <div id="content" aria-live="polite"><div class="empty"><strong>데이터를 불러오는 중입니다.</strong></div></div>
+<body class="is-home">
+<header class="site-header"><div data-site-navigation></div><div class="switchers"><label>구분<select id="domain"><option value="domestic">Domestic Leagues</option><option value="europe">European Competitions</option></select></label><label>대회<select id="league"></select></label><label>시즌<select id="season"></select></label></div><nav class="main-nav" aria-label="화면 선택"><button type="button" data-tab="overview">Overview</button><button type="button" data-tab="formation">Best XI</button><button type="button" data-tab="top">Top Class</button><button type="button" data-tab="tiers">All Tiers</button><button type="button" data-tab="table">League Table</button><button type="button" data-tab="stats">Statistics</button></nav></header><main class="shell">
+  <header class="pagehead season-heading"><div id="page-logo"></div><div><h1 id="heading">Football Archive</h1><p id="subheading"></p></div><div class="season-nav"><button type="button" class="title-season-arrow" data-season-step="-1" aria-label="이전 시즌">‹</button><button type="button" class="title-season-arrow" data-season-step="1" aria-label="다음 시즌">›</button></div></header>
+  <div class="floating-season-nav" aria-label="시즌 이동"><button type="button" class="title-season-arrow" data-season-step="-1" aria-label="이전 시즌">‹</button><span id="floatingSeasonLabel"></span><button type="button" class="title-season-arrow" data-season-step="1" aria-label="다음 시즌">›</button></div>
+  <div id="content"><p class="empty">기록을 불러오는 중입니다.</p></div>
 </main>
-<footer class="site-footer">FOOTBALL ARCHIVE</footer>
-</div>
+<footer class="site-footer">Football Archive · Digital Football Collection</footer>
 </body>
 </html>

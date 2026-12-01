@@ -1,0 +1,138 @@
+import assert from "node:assert/strict";
+import {existsSync, readdirSync, readFileSync} from "node:fs";
+import {test} from "node:test";
+import {ageAt, ageReference, archivedSelection, eligible, matchesAge, normalizeTier, playerStats, positionLineup, tiers} from "../assets/archive.mjs";
+import {editionFor} from "../assets/emblems.mjs";
+import {directorySearch, playerBucket} from "../assets/player-data.mjs";
+import {matchKey, round, tournamentModel} from "../assets/tournament.mjs";
+
+const read = path => JSON.parse(readFileSync(new URL("../" + path,import.meta.url)));
+const sources = readdirSync(new URL("../data",import.meta.url)).filter(name =>
+  /^(laliga|premierleague|seriea|bundesliga|ligue1|ucl|uel|uecl)-\d{4}-\d{2}\.json$|^worldcup-\d{4}\.json$/.test(name));
+
+test("age checks exact dates and keeps unknown ages out of every band", () => {
+  for (const date of [undefined,null,"1980-02-30","1999-00-01","2027-01-31","1999"]) {
+    const result = ageAt(date,"2006-06-30");
+    assert.equal(result,null);
+    for (const band of ["22","23","28","33"]) assert.equal(matchesAge(result,band),false);
+  }
+  assert.equal(ageAt("1980-03-21","2006-06-30"),26);
+  assert.equal(ageAt("1980-07-01","2006-06-30"),25);
+  assert.equal(ageReference("ucl","1999-00"),"2000-06-30");
+  assert.equal(ageReference("worldcup",2002,{startDate:"2002-05-31"}),"2002-05-31");
+});
+
+test("display tiers and missing statistics preserve source distinctions", () => {
+  assert.deepEqual(["A0","B0","C0","S",null].map(normalizeTier),["A","B","C","S",null]);
+  const data = {meta:{season:"2005-06"}};
+  const player = {leagueGoals:0,leagueAssists:null,threeSeasonReview:{records:{"2005-06":{assists:4}}}};
+  assert.deepEqual(playerStats(player,data,"premierleague"),{goals:0});
+});
+
+test("all season player links, lineup slots, competitions and stats resolve", () => {
+  const shards = name => Object.assign({},...readdirSync(new URL("../data/players/" + name,import.meta.url))
+    .map(file => read("data/players/" + name + "/" + file)));
+  const profiles = shards("profiles"), aliases = shards("aliases");
+  const directory = read("data/players/search.json"), coverage = read("data/players/coverage.json");
+  const world = read("data/world-index.json");
+  const sourceKeys = new Set(), matchSources = new Map();
+  let records = 0, lineups = 0, twoLegAggregates = 0;
+  for (const file of sources) {
+    const data = read("data/" + file), context = file.slice(0,-5);
+    const competition = context.split("-")[0], season = competition === "worldcup" ? String(data.meta.year) : data.meta.season;
+    assert(Array.isArray(data.players) && Array.isArray(data.clubs),file);
+    assert.equal(new Set(data.players.map(p => p.id)).size,data.players.length,file);
+    const selection = archivedSelection(data), picked = new Set(selection.map(slot => slot.id));
+    assert.equal(selection.length,(data.bestXi || []).length,file);
+    if (selection.length) {
+      lineups++;
+      const layout = positionLineup(data.meta.formation || data.bestXiReview?.formation,selection);
+      assert.equal(layout.length,11,file);
+      assert.equal(new Set(layout.map(slot => slot.id)).size,11,file);
+      assert.equal(new Set(layout.map(slot => slot.x + "|" + slot.y)).size,11,file);
+      assert(layout.every(slot => slot.primary && slot.label && slot.x >= 0 && slot.x <= 100 && slot.y >= 0 && slot.y <= 100),file);
+    }
+    for (const p of data.players.filter(p => eligible(p) || picked.has(p.id))) {
+      const key = context + ":" + p.id, id = aliases[key], profile = profiles[id];
+      sourceKeys.add(key);
+      assert(profile,key);
+      const record = profile.records.find(r => r.competition === competition && r.season === season && r.sourceId === p.id);
+      assert(record,key);
+      assert.deepEqual(record.stats,playerStats(p,data,competition),key);
+      assert.equal(record.teamId,p.club,key);
+      assert.equal(record.position,p.position,key);
+      assert.equal(record.rank,p.rank ?? null,key);
+      assert.equal(record.tier,normalizeTier(p.tier),key);
+      assert(record.tier == null || tiers.includes(record.tier),key);
+      assert.equal(record.age,ageAt(p.born,ageReference(competition,season,data.meta)),key);
+      records++;
+    }
+    if (!data.matches?.length) continue;
+    const model = tournamentModel(data);
+    assert.deepEqual(model.matches.map(matchKey).sort(),data.matches.map(matchKey).sort(),context);
+    assert.equal(new Set(model.matches.map(m => round(m.round))).size,model.rounds.filter(r => model.matches.some(m => round(m.round) === r)).length,context);
+    for (const tie of model.ties.filter(tie => tie.legs.length === 2)) {
+      const total = tie.aggregate ?? [tie.homeGoals,tie.awayGoals];
+      if (!Array.isArray(total) || !total.every(Number.isInteger)) continue;
+      const calculated = [0,0];
+      for (const leg of tie.legs) {
+        const [home,away] = leg.score ?? [leg.homeGoals,leg.awayGoals];
+        const side = leg.home === tie.home ? 0 : 1;
+        calculated[side] += home;
+        calculated[1-side] += away;
+      }
+      assert.deepEqual(calculated,total,[context,tie.phase,tie.home,tie.away].join(" "));
+      twoLegAggregates++;
+    }
+    matchSources.set(context,new Map(data.matches.map(match => [matchKey(match),match])));
+  }
+  for (const id of Object.keys(world.players)) {
+    assert(profiles[aliases["world:" + id]],id);
+    sourceKeys.add("world:" + id);
+  }
+  assert.equal(sourceKeys.size,Object.keys(aliases).length);
+  assert.equal(records,coverage.records);
+  assert.equal(lineups,201);
+  assert(twoLegAggregates >= 1700);
+  assert.equal(Object.keys(profiles).length,directory[0].length);
+  assert(directory[0].every(([id]) => profiles[id]));
+  const [ronaldinho] = directorySearch(directory,"Ronaldinho");
+  assert.equal(ronaldinho[0],directorySearch(directory,"호나우지뉴")[0][0]);
+  assert(profiles[ronaldinho[0]].records.some(r => r.season === "2003-04" && r.competition === "laliga"));
+  assert(profiles[ronaldinho[0]].records.some(r => r.season === "2005-06" && r.competition === "laliga"));
+  assert.equal(read("data/players/profiles/" + playerBucket(ronaldinho[0]) + ".json")[ronaldinho[0]].born,"1980-03-21");
+
+  const manifest = read("data/scorers/index.json");
+  for (const [season, entry] of Object.entries(manifest)) {
+    const goals = entry.covered ? read("data/scorers/" + season + ".json") : {};
+    const matches = matchSources.get(season) || new Map();
+    assert.equal(Object.keys(goals).length,entry.covered,season);
+    assert.equal(matches.size,entry.covered + entry.unconfirmed,season);
+    for (const [key, {source,goals:events}] of Object.entries(goals)) {
+      const match = matches.get(key);
+      assert.match(source,/^https:\/\//);
+      assert(match,key);
+      assert(events.every(g => g.name && /^\d+(?:\+\d+)?$/.test(g.minute) && [match.home,match.away].includes(g.team)),key);
+      assert.equal(events.filter(goal => goal.team === match.home).length,match.homeGoals,key);
+      assert.equal(events.filter(goal => goal.team === match.away).length,match.awayGoals,key);
+    }
+  }
+});
+
+test("historical asset editions are non-overlapping, attributed and present", () => {
+  const data = read("data/emblems.json");
+  assert(Object.keys(data.teams).length > 0);
+  for (const entries of [...Object.values(data.teams),...Object.values(data.competitions)]) {
+    for (const row of entries) {
+      assert(Number.isInteger(row.from) && row.from <= row.through);
+      assert.equal(entries.filter(other => row.from <= other.through && other.from <= row.through).length,1);
+      assert.equal(editionFor(entries,row.from),row);
+      assert.equal(editionFor(entries,row.through),row);
+      assert(row.license && /^https:\/\//.test(row.source));
+      assert(existsSync(new URL("../" + row.image,import.meta.url)),row.image);
+    }
+  }
+  for (const row of Object.values(data.photos)) {
+    assert(row.license && row.credit && /^https:\/\//.test(row.source) && existsSync(new URL("../" + row.image,import.meta.url)));
+  }
+});

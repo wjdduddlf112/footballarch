@@ -1,0 +1,43 @@
+name: Verify Football Archive
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'data/**'
+      - '*.html'
+      - 'scripts/*archive-2.mjs'
+      - 'scripts/build-player-directory.mjs'
+      - '.github/workflows/verify-archive-2.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate the public archive and derived records
+        run: |
+          node scripts/build-player-directory.mjs
+          git diff --exit-code -- data/players
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/archive-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/archive-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify desktop and mobile browser flows
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/archive-browser/node_modules/playwright/index.mjs
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/archive-http.log" 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
+          node scripts/smoke-archive-2.mjs
