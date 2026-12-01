@@ -52,6 +52,101 @@ async function compare(page) {
   assert.equal(await page.locator(".compare-slot").count(),3);
 }
 
+async function checkPitchLayout(page) {
+  const slotCheck = await page.locator(".archive-pitch").evaluate(pitch => {
+    const outer = pitch.getBoundingClientRect();
+    const slots = [...pitch.querySelectorAll(".archive-slot")];
+    const boxes = slots.map(slot => {
+      const box = slot.getBoundingClientRect(), label = slot.querySelector(".slot-label");
+      const name = label.getBoundingClientRect();
+      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right, name.left+label.scrollWidth),
+        top:box.top,bottom:box.bottom};
+    });
+    return boxes.every((b,i) => b.left >= outer.left-1 && b.right <= outer.right+1 && b.top >= outer.top-1 && b.bottom <= outer.bottom+1
+      && boxes.slice(i+1).every(c => b.right <= c.left+1 || c.right <= b.left+1 || b.bottom <= c.top+1 || c.bottom <= b.top+1));
+  });
+  assert(slotCheck,"Best XI positions fit the pitch");
+}
+
+async function releaseRegression(page,width) {
+  const ronaldo = "world-cristianoronaldo-1985-02-05";
+  await open(page,"players.html?q=" + encodeURIComponent("호날두"),".directory-results a");
+  const result = page.locator(".directory-results a");
+  assert.equal(await result.filter({hasText:"Cristiano Ronaldo"}).count(),1);
+  assert.match(await result.first().innerText(),/Cristiano Ronaldo/);
+  assert.equal(await result.filter({hasText:"Rolando"}).count(),0);
+  await open(page,"players.html?id=p-014b7850ab174734a9d1",".profile-header .player-photo");
+  assert.match(await page.locator(".profile-header").innerText(),/Cristiano Ronaldo/);
+  for (const label of [/2018–19 · Serie A/,/2018–19 · UEFA Champions League/]) {
+    assert(await page.locator("#profile-career tbody").getByText(label).count() > 0);
+  }
+
+  await open(page,"players.html?id=world-paolomaldini-1968-06-26",".profile-header");
+  assert(await page.getByRole("heading",{name:"1999–00 이전 커리어"}).isVisible());
+  await page.getByText("평가 시작 전 시즌별 리그 기록").click();
+  assert(await page.getByText("1984-85",{exact:true}).isVisible());
+
+  const comparison = "compare.html?p1=world-erlinghaaland-2000-07-21&p2=world-lionelmessi-1987-06-24&p3=" + ronaldo;
+  await open(page,comparison,"#compare-results table");
+  const overview = page.locator("#compare-results table").first();
+  assert.equal(await overview.locator("th").count(),4);
+  assert.match(await overview.innerText(),/주요 소속팀.*최고 World 티어/s);
+  assert.equal(await overview.locator("tbody td:first-child").getByText(/^(포지션 순위|나이)$/).count(),0);
+  assert.equal(await page.locator(".compare-person .player-photo").count(),3);
+
+  await open(page,"?league=seriea&season=1999-00&view=formation",".archive-pitch");
+  await checkPitchLayout(page);
+
+  const blocked = "**/arsenal-2002.webp";
+  await page.route(blocked,route => route.fulfill({status:200,contentType:"image/webp",body:"invalid image"}));
+  await open(page,"?league=premierleague&season=2005-06&view=table",".datagrid");
+  const standings = page.locator(".datagrid");
+  assert(await standings.locator("tbody .archive-crest").count() === 20);
+  const arsenal = standings.locator("tbody .team-label").filter({hasText:"아스널"}).locator("img").first();
+  await arsenal.scrollIntoViewIfNeeded();
+  await arsenal.evaluate(img => { img.loading = "eager"; });
+  await page.waitForFunction(() => [...document.querySelectorAll("tbody .team-label")]
+    .some(el => el.textContent.includes("아스널") && el.querySelector("img")?.naturalWidth && !el.querySelector("img").src.includes("arsenal-2002")));
+  await page.unroute(blocked);
+  const pts = standings.getByRole("button",{name:"PTS",exact:true});
+  await pts.press("Enter");
+  const col = await pts.evaluate(button => button.closest("th").cellIndex);
+  const values = await standings.locator("tbody tr").evaluateAll((rows,i) => rows.map(r => Number(r.cells[i].textContent)),col);
+  assert.deepEqual(values,[...values].sort((a,b) => a-b));
+  await pts.click();
+  assert.equal(await pts.locator("..").getAttribute("aria-sort"),"descending");
+  if (await page.locator('[data-action="qualonly"]').count()) {
+    await page.locator('[data-action="qualonly"]').click();
+    assert.equal(await pts.locator("..").getAttribute("aria-sort"),"descending");
+  }
+
+  await open(page,"?league=ucl&season=2008-09&view=table",".match-cards");
+  await page.locator('[data-match-filter="round"]').selectOption("round_of_16");
+  const tie = page.locator(".tie").filter({hasText:"아스널"}).filter({hasText:"로마"});
+  assert.match(await tie.innerText(),/합산.*승부차기 7–6.*아스널/s);
+  assert.equal(await tie.locator(".match-row").count(),2);
+  await tie.locator("summary").first().click();
+  assert.match(await tie.locator("details[open]").innerText(),/Robin van Persie/i);
+  const columns = await page.locator(".match-cards").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  assert.equal(columns,width >= 1060 ? 2 : 1);
+
+  await open(page,"world.html?season=2001-02&view=xi",".archive-pitch");
+  await checkPitchLayout(page);
+  await open(page,"world.html?season=2005-06",".datagrid colgroup");
+  const widths = await page.locator(".datagrid").evaluateAll(tables => tables.slice(0,3).map(t =>
+    [...t.tHead.rows[0].cells].map(c => Math.round(c.getBoundingClientRect().width))));
+  assert(widths.length > 1);
+  assert(widths.every(w => String(w) === String(widths[0])));
+  await page.locator(".datagrid").first().getByRole("button",{name:"세계 티어"}).click();
+  assert.equal(await page.locator(".datagrid th[aria-sort]").first().getAttribute("aria-sort"),"ascending");
+
+  await open(page,"hall-of-fame.html",".hof-player");
+  const history = page.locator("#hof-results tbody tr").first().locator("td").last().getByRole("button");
+  await history.click();
+  assert(await page.locator("#hof-detail[open] table").isVisible());
+  assert(await page.locator("#hof-results").getByRole("button",{name:"5회 달성 시즌"}).isVisible());
+}
+
 async function viewport(width) {
   const page = await browser.newPage({viewport:{width,height:900}});
   const requests = [];
@@ -62,7 +157,8 @@ async function viewport(width) {
   page.on("request",request => requests.push(request.url()));
   await open(page,"",".collection-grid");
   assert.equal(await page.locator(".collection-grid").count(),5);
-  assert(!requests.some(url => /data\/(players\/search|[a-z]+-\d{4})/.test(url)));
+  assert.equal(await page.locator(".collection-icon").count(),6);
+  assert(!requests.some(url => /data\/(players\/|portraits|clubs|countries|[a-z]+-\d{4})/.test(url)));
   await page.locator(".global-search-button").click();
   await page.locator(".global-search input").fill("티에리 앙리");
   await page.locator(".global-suggestions a").first().click();
@@ -114,6 +210,12 @@ async function viewport(width) {
     await open(page,"worldcup.html?year=" + year,".archive-pitch");
     assert.equal(await page.locator(".archive-slot").count(),11);
     assert.equal(await page.locator(".slot-team").count(),11);
+    const emblem = page.locator(".cup-symbol");
+    await emblem.evaluate(img => { img.loading = "eager"; return img.decode(); });
+    assert.match(await emblem.getAttribute("src"),new RegExp("wc-" + year + "-symbol"));
+    assert.equal(await page.locator(".worldcup-hosts .archive-flag").count(),year === 2026 ? 3 : year === 2002 ? 2 : 1);
+    assert.equal(await page.locator(".slot-crest .archive-flag").count(),11);
+    if (year === 2006) await checkPitchLayout(page);
     await page.locator('.main-nav [data-view="best"]').click();
     assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11);
     await page.locator('.main-nav [data-view="groups"]').click();
@@ -137,6 +239,7 @@ async function viewport(width) {
   await page.locator(".directory-results a").first().click();
   assert.match(await page.locator(".profile-header").innerText(),/Ronaldinho/);
   await compare(page);
+  await releaseRegression(page,width);
   await page.close();
   console.log(width + "px viewport passed");
 }

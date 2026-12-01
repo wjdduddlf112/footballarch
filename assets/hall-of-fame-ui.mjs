@@ -1,5 +1,5 @@
-import {normalizeName, normalizeTier, profileLink} from './archive.mjs';
-import {loadEmblems, playerPhoto} from './emblems.mjs';
+import {gridTable, normalizeName, normalizeTier, profileLink} from './archive.mjs';
+import {loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs';
 import {teamMarkup} from './season.mjs';
 import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs';
 
@@ -10,12 +10,7 @@ const escape = value => String(value ?? '—').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-function table(headers, rows) {
-  return '<div class="table-scroll"><table class="datagrid"><thead><tr>' +
-    headers.map(label => '<th scope="col">' + escape(label) + '</th>').join('') +
-    '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') +
-    '</tbody></table></div>';
-}
+const table = gridTable;
 
 function select(id, label, options) {
   return '<label><span>' + escape(label) + '</span><select id="' + id + '">' +
@@ -61,7 +56,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     '<div class="world-hof-controls">' +
     '<label><span>선수명 검색</span><input id="hof-search" type="search" placeholder="한글명 또는 원어명"></label>' +
     select('hof-position', '포지션', [...fullList, ...positions.map(p => [p, p])]) +
-    select('hof-club', '소속 구단', [...fullList, ...clubs.map(club => [club, club])]) +
+    select('hof-club', '소속 구단', [...fullList, ...clubs.map(club => [club, teamName(clubIndex[normalizeName(club)] || {name:club})])]) +
     select('hof-wc', 'World Class', [...fullList, ...counts('worldClassCount')]) +
     select('hof-xi', 'Best XI', [...fullList, ...counts('bestXiCount')]) +
     select('hof-sort', '정렬', [['', 'World Class 누적'], ...worldClassTiers.map(tier => [tier, normalizeTier(tier) + ' 선정 횟수'])]) +
@@ -88,14 +83,18 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     );
     if (tier) filtered.sort((a, b) => b.tiers[tier] - a.tiers[tier] || rankHallRecords(a, b));
     results.innerHTML = filtered.length ? table(
-      ['순번', '포지션', '선수', '생년월일', 'World Class', ...worldClassTiers.map(normalizeTier), 'Best XI', '최초 선정', '마지막 선정', '헌액 기준 충족'],
-      filtered.map((r, index) => [
-        index + 1, escape(r.position),
+      ['순위', '포지션', '선수', '생년월일', '주요 소속팀', 'World Class', ...worldClassTiers.map(normalizeTier), 'Best XI', '최초 선정', '마지막 선정', '5회 달성 시즌', '선정 이력'],
+      filtered.map(r => [
+        inducted.indexOf(r) + 1, escape(r.position),
         '<a class="hof-player player-link" href="' + escape(profileLink(r.id,'world')) + '">' + playerPhoto(r.id) +
-          '<strong>' + escape(r.nameKo || r.nameOriginal) + '</strong><span class="world-player-original">' +
-          escape(r.nameOriginal) + '</span></a> <button type="button" class="pill" data-hof-player="' + escape(r.id) + '">선정 이력</button>',
-        escape(r.born), r.worldClassCount, ...worldClassTiers.map(t => r.tiers[t]), r.bestXiCount,
-        escape(r.first), escape(r.last), escape(r.induction),
+          '<span><strong>' + escape(r.nameKo || r.nameOriginal) + '</strong><span class="world-player-original">' +
+          escape(r.nameOriginal) + '</span></span></a>',
+        escape(r.born), '<span class="hall-clubs">' + r.clubs.map(label => {
+          const seasons = r.entries.filter(e => e.club === label).map(e => e.season).sort();
+          const name = teamName(clubIndex[normalizeName(label)] || {name:label});
+          return '<span title="' + escape([name,...seasons].join(" · ")) + '">' + emblem(label,seasons.at(-1)) + '</span>';
+        }).join("") + '</span>',  r.worldClassCount, ...worldClassTiers.map(t => r.tiers[t]), r.bestXiCount,
+        escape(r.first), escape(r.last), escape(r.induction), '<button type="button" class="pill" data-hof-player="' + escape(r.id) + '">선정 이력</button>',
       ])
     ) : '<div class="world-empty"><strong>' + (inducted.length ? '검색 결과 없음' : '확정 헌액 기록 없음') +
       '</strong><span>' + (inducted.length ? '검색 또는 필터 조건을 바꿔 보세요.' :
@@ -117,7 +116,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
 }
 
 try {
-  const [response, clubs] = await Promise.all([fetch('./data/world-index.json'), fetch('./data/players/world-teams.json'), loadEmblems()]);
+  const [response, clubs] = await Promise.all([fetch('./data/world-index.json'), fetch('./data/players/world-teams.json'), loadEmblems(),loadPhotos()]);
   if (clubs.ok) clubIndex = await clubs.json();
   if (!response.ok) throw new Error('HTTP ' + response.status);
   renderHall(aggregateWorld(await response.json()));

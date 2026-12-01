@@ -26,24 +26,56 @@ export async function loadPlayer(id, context) {
     const alias = context + ":" + id;
     key = (await read("aliases/" + playerBucket(alias)))[alias];
   }
-  return key ? (await read("profiles/" + playerBucket(key)))[key] : null;
+  if (!key) return null;
+  const direct = (await read("profiles/" + playerBucket(key)))[key];
+  if (direct || context) return direct;
+  const canonical = (await read("redirects"))[key];
+  return canonical ? (await read("profiles/" + playerBucket(canonical)))[canonical] : null;
 }
 
 export const loadDirectory = () => read("search");
 
-export function directorySearch(directory, text, position = "all") {
-  const words = String(text).trim().split(/\s+/).map(normalizeName).filter(Boolean);
-  const query = words.join("");
-  const {[0]:players,[1]:clubs} = directory;
-  if (!query) return players.filter(p => position === "all" || positions[p[5]] === position);
-  const best = [], matches = [];
-  for (const player of players) {
-    const [,ko,name,born,country,,aliases,teams] = player;
-    if (position !== "all" && positions[player[5]] !== position) continue;
-    const primary = [ko,name,...(aliases || [])].map(normalizeName);
-    if (primary.includes(query)) { best.push(player); continue; }
-    const tags = [...primary,normalizeName(born),normalizeName(country),...(teams || []).map(i => normalizeName(clubs[i]))];
-    if (primary.some(value => value.includes(query)) || words.every(word => tags.some(tag => tag.includes(word)))) matches.push(player);
+// Allow a single insertion, deletion, substitution or adjacent transposition on longer tokens.
+function near(a, b) {
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length !== b.length) return a.length > b.length ? a.slice(i+1) === b.slice(i) : a.slice(i) === b.slice(i+1);
+  return a.slice(i+1) === b.slice(i+1) ||
+    (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2));
+}
+
+const searchCache = new WeakMap();
+function searchRows(directory) {
+  if (!searchCache.has(directory)) {
+    const clubs = directory[1].map(normalizeName);
+    searchCache.set(directory, directory[0].map(player => {
+      const names = player.slice(1,3).map(normalizeName);
+      const original = [...player.slice(1,3),...(player[6] || [])];
+      const aliases = (player[6] || []).map(normalizeName);
+      const tokens = original.flatMap(n => String(n).split(/[\s-]+/u).map(normalizeName));
+      const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...player[7].map(i => clubs[i])];
+      return {player,names,aliases,tokens,tags};
+    }));
   }
-  return best.concat(matches);
+  return searchCache.get(directory);
+}
+
+export function directorySearch(directory,text,position = "all") {
+  const words = String(text).trim().split(/\s+/).map(normalizeName).filter(Boolean);
+  const q = words.join("");
+  const buckets = Array.from({length:6}, () => []);
+  for (const {player,names,aliases,tokens,tags} of searchRows(directory)) {
+    if (position !== "all" && positions[player[5]] !== position) continue;
+    let rank;
+    if (!q || names.includes(q)) rank = 0;
+    else if (aliases.includes(q)) rank = 1;
+    else if (tokens.includes(q) || names.some(n => n.startsWith(q))) rank = 2;
+    else if ([...names,...aliases].some(n => n.includes(q))) rank = 3;
+    else if (words.every(word => tags.some(n => n.includes(word)))) rank = 4;
+    else if (words.every(word => tokens.some(token => token === word || near(word,token)))) rank = 5;
+    else continue;
+    buckets[rank].push(player);
+  }
+  return buckets.flat();
 }

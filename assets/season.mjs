@@ -10,7 +10,7 @@ export function playerName(player, context) {
 }
 
 export function teamMarkup(team, season, {country = false, flags = false} = {}) {
-  return `<span class="team-label">${crest(team, season, {country, flag:flags})}${escape(teamName(team))}</span>`;
+  return `<span class="team-label">${crest(team, season, {country, flag:flags})}<span class="team-name">${escape(teamName(team))}</span></span>`;
 }
 
 export function seasonPlayerTable(rows, {data, competition, context, team, selection}) {
@@ -28,7 +28,7 @@ export function seasonPlayerTable(rows, {data, competition, context, team, selec
     playerName(player, context), team(player.club),
     ...(hasBirth ? [escape(player.born)] : []), ...(hasRank ? [escape(player.rank)] : []),
     tierBadge(player.tier), ...fields.map(key => escape(stats[i][key]))
-  ]));
+  ]),{fixed:true});
 }
 
 export function seasonBestXi({data, competition, context, season, team, findTeam, detail = false}) {

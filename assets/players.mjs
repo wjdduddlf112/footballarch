@@ -1,5 +1,5 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers} from "./archive.mjs";
-import {loadEmblems, playerPhoto} from "./emblems.mjs";
+import {loadEmblems, loadPhotos, nationality, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs";
 import {teamMarkup} from "./season.mjs";
 
@@ -15,7 +15,7 @@ const recordKey = record => [record.competition,record.season,record.sourceId].j
 const team = record => teamMarkup({id:record.teamId,name:record.team,nameKo:record.teamKo,flag:record.flag},record.season,{country:record.competition === "worldcup", flags:true});
 const recordIndex = (player, scope) => player.records.filter(record => scope === "all" || record.competition === scope);
 const achievement = record => [record.top ? "Top Class" : null, record.xi ? "Best XI · " + record.xi : null].filter(Boolean).join(" · ") || "—";
-const imageOrPlaceholder = p => playerPhoto(p.id) || `<span class="photo-placeholder" aria-hidden="true">${escape(p.primary || "FA")}</span>`;
+const imageOrPlaceholder = p => playerPhoto(p.id);
 
 function heading(title, description) {
   document.title = title + " · Football Archive";
@@ -37,7 +37,7 @@ function directoryList(results, page) {
 }
 
 async function directory() {
-  const [data] = await Promise.all([loadDirectory(),loadEmblems()]);
+  const [data] = await Promise.all([loadDirectory(),loadEmblems(),loadPhotos()]);
   content.innerHTML = heading("Player Database","수록 선수의 시즌과 대회별 기록을 찾아보세요.") + section("선수 검색", `<div class="toolbar archive-toolbar">
     <label>선수·구단·국가<input type="search" id="directory-query" value="${escape(params.get("q") || "")}" autocomplete="off"></label>
     <label>포지션<select id="directory-position">${option("all","전체",params.get("position") || "all")}${positions.map(pos => option(pos,pos,params.get("position"))).join("")}</select></label>
@@ -95,7 +95,7 @@ function worldSelections(player) {
 }
 
 async function profile() {
-  const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems()]);
+  const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos()]);
   if (!player) { content.innerHTML = heading("선수 기록 없음","선수 데이터베이스에서 이름을 검색할 수 있습니다.") + '<a class="pill" href="./players.html">Player Database</a>'; return; }
   const label = player.nameKo || player.nameOriginal;
   const teams = [...new Map(player.records.filter(r => r.competition !== "worldcup").map(r => [r.team,r])).values()];
@@ -103,16 +103,17 @@ async function profile() {
   const compare = new URLSearchParams({p1:player.id});
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
-      <p>${escape(player.nameOriginal)}</p><p class="muted">${escape(player.born)} · ${escape(player.country)} · ${escape(player.primary)}</p>
+      <p>${escape(player.nameOriginal)}</p>${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${nationality(player.country)} · ${escape(player.primary)}</p>
       ${player.aliases.length ? `<p class="small">다른 표기 ${escape(player.aliases.join(" · "))}</p>` : ""}
       <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
+    (player.nationalTeams.length ? section("국가대표팀", player.nationalTeams.map(nationality).join(" · ")) : "") +
     (teams.length ? section("수록 소속팀", '<div class="participant-grid">' + teams.map(team).join("") + "</div>") : "") +
     (player.records.length ? section("수록 커리어", `<p class="muted small">Football Archive에 수록된 시즌과 대회 기록</p>
       <label class="inline-control">대회 <select id="profile-competition">${competitionOptions(player.records)}</select></label>
       <div id="profile-career"></div>`) : "") +
     (Number.isFinite(peak) && peak >= 0 ? section("최고 티어 시즌", '<div class="pills">' + player.records.filter(r => r.tier === tiers[peak]).map(r =>
-      `<a class="pill" href="${escape(seasonLink(r.competition,r.season))}">${escape(recordLabel(r))} · ${escape(r.team)}</a>`).join("") + "</div>") : "") + worldSelections(player);
+      `<a class="pill" href="${escape(seasonLink(r.competition,r.season))}">${escape(recordLabel(r))} · ${escape(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}))}</a>`).join("") + "</div>") : "") + earlyCareer(player) + worldSelections(player);
   const filter = document.getElementById("profile-competition");
   const draw = () => {
     const rows = recordIndex(player,filter.value);
@@ -138,7 +139,7 @@ function compareControl(entry, i) {
     <label>선수 선택<input type="search" data-find placeholder="선수 이름 검색" autocomplete="off"></label><div class="compare-suggestions" aria-live="polite"></div>
     ${player ? `<label>대회<select data-competition>${competitionOptions(player.records,entry.competition)}</select></label>
     <label>기록 범위<select data-record>${option("career","수록 커리어",entry.record)}
-    ${recordIndex(player,entry.competition).map(r => option(recordKey(r),recordLabel(r) + " · " + r.team,entry.record)).join("")}</select></label>
+    ${recordIndex(player,entry.competition).map(r => option(recordKey(r),recordLabel(r) + " · " + teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}),entry.record)).join("")}</select></label>
     ${record ? `<div class="muted small">${team(record)}</div>` : ""}` : ""}
   </section>`;
 }
@@ -154,35 +155,86 @@ function persistComparison() {
   history.replaceState(null,"",location.pathname + (q.size ? "?" + q : ""));
 }
 
+function earlyCareer(player) {
+  const history = player.earlyCareer;
+  if (!history) return "";
+  const rows = history.spells.map(s => [escape(s.from + "–" + s.through),
+    teamMarkup({name:s.clubPage},s.from) + (s.loan ? " · 임대" : ""), escape(s.caps), escape(s.goals)]);
+  const seasons = history.seasons || [];
+  return section("1999–00 이전 커리어", '<p class="muted small">1999년 이전에 시작한 성인 구단 경력입니다. 출전·득점은 표시된 소속 기간 전체의 리그 기록입니다.</p>' +
+    gridTable(["소속 기간","구단","리그 출전","리그 득점"],rows) +
+    (seasons.length ? '<details><summary>평가 시작 전 시즌별 리그 기록</summary>' + gridTable(["시즌","구단","출전","득점"],
+      seasons.map(r => [escape(r.season),teamMarkup({name:r.club},r.season),escape(r.appearances),escape(r.goals)])) + "</details>" : "") +
+    '<a class="small" href="' + escape(history.source) + '" target="_blank" rel="noopener noreferrer">커리어 출처</a>');
+}
+
+function careerSummary(entry) {
+  const player = entry.player, records = recordIndex(player,entry.competition);
+  const all = entry.competition === "all";
+  const years = new Set(records.filter(r => r.competition !== "worldcup").map(r => r.season));
+  if (all) for (const s of player.selections) years.add(s.season);
+  const cups = [...new Set(records.filter(r => r.competition === "worldcup").map(r => r.season))].sort();
+  const periods = [...years].sort(), clubs = new Map();
+  function add(label,markup,period) {
+    if (!clubs.has(label)) clubs.set(label,{markup,periods:new Set()});
+    clubs.get(label).periods.add(period);
+  }
+  for (const r of records.filter(r => r.competition !== "worldcup")) {
+    add(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}),team(r),r.season);
+  }
+  if (all) for (const s of player.earlyCareer?.spells || []) {
+    add(teamName({name:s.clubPage}),teamMarkup({name:s.clubPage},s.from),s.from + "–" + s.through);
+  }
+  if (all) for (const s of player.selections) {
+    const label = teamName(s.club);
+    if (label !== "—") add(label,teamMarkup(s.club,s.season),s.season);
+  }
+  const clubsHtml = [...clubs.values()].map(c => '<span class="career-club">' + c.markup +
+    '<small>' + escape([...c.periods].sort().join(", ")) + '</small></span>').join("");
+  const totalXI = comps => new Set(records.filter(r => r.xi && comps.includes(r.competition)).map(r => r.competition + r.season)).size;
+  const selections = player.selections.filter(s => all || years.has(s.season));
+  const sel = selections.filter(s => s.worldClass);
+  const peak = tiers.find(t => sel.some(s => s.tier === t));
+  return {
+    "국적":nationality(player.country),"생년월일":escape(player.born),"주요 소속팀":clubsHtml || "—",
+    "국가대표팀":player.nationalTeams.map(nationality).join(" · ") || "—","주 포지션":escape(player.primary),
+    "수록 시즌 범위":escape([periods.length && [...new Set([periods[0],periods.at(-1)])].join(" ~ "),
+      cups.length && "월드컵 " + cups.join(", ")].filter(Boolean).join(" · ") || null),
+    "수록 시즌 수":periods.length + "시즌" + (cups.length ? " · 월드컵 " + cups.length + "대회" : ""),
+    "최고 World 티어":tierBadge(peak),"World Class":sel.length + "시즌","World Best XI":selections.filter(s => s.xi).length + "시즌",
+    "국내 리그 Best XI":totalXI(["laliga","seriea","premierleague","bundesliga","ligue1"]),
+    "유럽대항전 Best XI":totalXI(["ucl","uel","uecl"]),"월드컵 Best XI":totalXI(["worldcup"]),
+    "Hall of Fame":player.hallOfFame ? "헌액" : "미헌액"
+  };
+}
+
 function compareResults() {
   const entries = compareState.slice(0,compareCount).filter(e => e.player);
   if (entries.length < 2) return '<p class="empty">비교할 선수를 두 명 이상 선택하세요.</p>';
-  const rows = entries.map(selectedRecord);
-  const headings = ["비교 항목",...entries.map(e => e.player.nameKo || e.player.nameOriginal)];
-  const row = (title,fn) => [title,...entries.map((e,i) => fn(e,rows[i]))];
-  const detail = [
-    row("범위",(e,r) => escape(r ? recordLabel(r) : e.competition === "all" ? "수록 커리어" : competitions[e.competition])),
-    row("소속팀",(_,r) => r ? team(r) : "—"),
-    row("주 포지션",(e,r) => escape(r?.position ?? e.player.primary)),
-    row("나이",(_,r) => escape(r?.age)),
-    row("티어",(_,r) => tierBadge(r?.tier)),
-    row("포지션 순위",(_,r) => escape(r?.rank)),
-    ...Object.entries(statFields).filter(([key]) => rows.some(r => r?.stats[key] != null)).map(([key,label]) =>
-      row(label,(_,r) => escape(r?.stats[key]))),
-    row("대회 선정 이력",(e,r) => r ? escape(achievement(r)) : recordIndex(e.player,e.competition).length + "개 시즌·대회 기록"),
-    row("World Class",(e,r) => escape(r ? e.player.selections.some(s => s.season === r.season && s.worldClass) ? "선정" : "—" :
-      e.player.selections.filter(s => s.worldClass).length + "시즌")),
-    row("World Best XI",(e,r) => escape(r ? e.player.selections.some(s => s.season === r.season && s.xi) ? "선정" : "—" :
-      e.player.selections.filter(s => s.xi).length + "시즌"))
-  ];
-  const timeline = entries.map((e,i) => {
-    const record = rows[i];
-    if (record) return "";
+  const careers = entries.filter(e => !selectedRecord(e)), singles = entries.filter(selectedRecord);
+  function matrix(title,group,details) {
+    const keys = [...new Set(details.flatMap(Object.keys))];
+    return section(title,gridTable(["비교 항목",...group.map(e => (e.player.nameKo || e.player.nameOriginal) + (e.player.nameKo && e.player.nameKo !== e.player.nameOriginal ? " · " + e.player.nameOriginal : ""))],
+      keys.map(k => [escape(k),...details.map(d => d[k] ?? "—")]),{sortable:false}));
+  }
+  let html = careers.length && singles.length ? matrix("비교 범위",entries,entries.map(e => ({
+    "기록":selectedRecord(e) ? escape(recordLabel(selectedRecord(e))) : "수록 커리어"
+  }))) : "";
+  if (careers.length) html += matrix("수록 커리어 비교",careers,careers.map(careerSummary));
+  if (singles.length) html += matrix("단일 시즌 비교",singles,singles.map(e => {
+    const r = selectedRecord(e);
+    return {"시즌 · 대회":escape(recordLabel(r)),"소속팀":team(r),"나이":escape(r.age),"주 포지션":escape(r.position),
+      "티어":tierBadge(r.tier),"포지션 순위":escape(r.rank),...Object.fromEntries(Object.entries(statFields)
+        .filter(([key]) => r.stats[key] != null).map(([key,label]) => [label,escape(r.stats[key])])),
+      "대회 선정 이력":escape(achievement(r)),"World Class":e.player.selections.some(s => s.season === r.season && s.worldClass) ? "선정" : "—",
+      "World Best XI":e.player.selections.some(s => s.season === r.season && s.xi) ? "선정" : "—"};
+  }));
+  return html + careers.map(e => {
     const records = recordIndex(e.player,e.competition);
-    return section(e.player.nameKo || e.player.nameOriginal, careerTimeline(records) + careerTable(records,{withSource:false}));
+    return section(e.player.nameKo || e.player.nameOriginal,careerTimeline(records) + careerTable(records,{withSource:false}));
   }).join("");
-  return section("선수 비교", gridTable(headings,detail)) + timeline;
 }
+
 
 function renderComparison() {
   document.getElementById("compare-controls").innerHTML = compareState.slice(0,compareCount).map(compareControl).join("");
@@ -194,10 +246,11 @@ function renderComparison() {
 async function compare() {
   content.innerHTML = heading("Player Comparison","같은 선수의 다른 시즌이나 여러 선수의 대회 기록을 나란히 확인할 수 있습니다.") +
     '<div id="compare-controls" class="compare-grid"></div><button class="pill add-player" data-add type="button">선수 추가</button><div id="compare-results" aria-live="polite"></div>';
-  await Promise.all([loadEmblems(),...compareState.map(async e => {
+  await Promise.all([loadEmblems(),loadPhotos(),...compareState.map(async e => {
     if (!e.id) return;
     try { e.player = await loadPlayer(e.id); } catch { e.player = null; }
     if (!e.player) return;
+    e.id = e.player.id;
     if (e.competition !== "all" && !e.player.records.some(r => r.competition === e.competition)) e.competition = "all";
     if (!selectedRecord(e) || (e.competition !== "all" && selectedRecord(e).competition !== e.competition)) e.record = "career";
   })]);

@@ -30,6 +30,11 @@ function buildDirectory() {
     });
     return profiles.get(id);
   }
+  const master = read("player-master.json");
+  const careers = read("early-careers.json");
+  const clubs = read("clubs.json");
+  const redirects = Object.fromEntries(Object.entries(master).flatMap(([id, entry]) =>
+    entry.previousIds.map(old => [old, id])));
   const worldIds = Object.keys(world.players);
   for (const id of worldIds) {
     const canonical = worldAliases[id]?.playerId ?? id;
@@ -77,8 +82,9 @@ function buildDirectory() {
       const ambiguous = identityCounts.get(key) > 1 || worldMatches?.size > 1;
       if (ambiguous) stats.ambiguous++;
       if (!validDate(p.born)) stats.withoutBirthDate++;
-      const playerId = !ambiguous && worldMatches?.size === 1 ? [...worldMatches][0] :
+      const legacy = !ambiguous && worldMatches?.size === 1 ? [...worldMatches][0] :
         "p-" + hash(key && !ambiguous ? key : context + ":" + p.id);
+      const playerId = redirects[legacy] || legacy;
       const entry = profile(playerId,p);
       aliases.set(context + ":" + p.id, playerId);
       for (const name of namesFor(p)) entry.aliases.add(name);
@@ -121,7 +127,18 @@ function buildDirectory() {
   }
 
   const worldTeams = Object.fromEntries([...teamAliases].filter(([,items]) => items.size === 1).map(([key,items]) => [key, [...items.values()][0]]));
+  function clubTerms(p) {
+    return [...p.records.flatMap(r => [r.team,r.teamKo,clubs[r.teamId]?.nameKo,r.clubAtTournament]),
+      ...(p.earlyCareer?.spells || []).flatMap(s => [s.club,s.clubPage,s.nameKo])].filter(Boolean);
+  }
   const exportProfiles = [...profiles.values()].map(p => {
+    const verified = master[p.id];
+    if (verified) {
+      p.nameOriginal = verified.nameOriginal;
+      p.nameKo = verified.nameKo;
+      for (const alias of verified.aliases || []) p.aliases.add(alias);
+      for (const alias of verified.excludeAliases || []) p.aliases.delete(alias);
+    }
     const country = p.country || (p.countries.size === 1 ? [...p.countries][0] : null);
     const tally = new Map();
     for (const {position} of p.records.length ? p.records : p.selections) tally.set(position,(tally.get(position) || 0) + 1);
@@ -130,15 +147,16 @@ function buildDirectory() {
     p.selections.reverse();
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
       country, nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
   });
   exportProfiles.sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en") || a.id.localeCompare(b.id));
 
-  const clubNames = [...new Set(exportProfiles.flatMap(p => p.records.flatMap(r => [r.team,r.teamKo,r.clubAtTournament].filter(Boolean))))].sort();
+  const clubNames = [...new Set(exportProfiles.flatMap(clubTerms))].sort();
   const clubNumbers = new Map(clubNames.map((name,i) => [name,i]));
   const search = exportProfiles.map(p => [p.id,p.nameKo,p.nameOriginal,p.born,p.country,positions.indexOf(p.primary),
-    p.aliases.length ? p.aliases : null,[...new Set(p.records.flatMap(r => [r.team,r.teamKo,r.clubAtTournament].filter(Boolean).map(name => clubNumbers.get(name))))]]);
-  return {exportProfiles,aliases,search:[search,clubNames],worldTeams,stats};
+    p.aliases.length ? p.aliases : null,[...new Set(clubTerms(p).map(name => clubNumbers.get(name)))]]);
+  return {exportProfiles,aliases,search:[search,clubNames],worldTeams,stats,redirects};
 }
 
 function shard(entries,path) {
@@ -147,10 +165,11 @@ function shard(entries,path) {
   for (let i = 0; i < files.length; i++) write(path + "/" + i.toString(16).padStart(2,"0") + ".json", files[i]);
 }
 
-const {exportProfiles,aliases,search,worldTeams,stats} = buildDirectory();
+const {exportProfiles,aliases,search,worldTeams,stats,redirects} = buildDirectory();
 shard(exportProfiles.map(player => [player.id,player]),"profiles");
 shard(aliases,"aliases");
 write("search.json",search);
+write("redirects.json",redirects);
 write("world-teams.json",worldTeams);
 write("coverage.json",{...stats, players:exportProfiles.length, linkedRecords:aliases.size});
 console.log(JSON.stringify({...stats,players:exportProfiles.length,linkedRecords:aliases.size}));
