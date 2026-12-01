@@ -1,0 +1,57 @@
+import {domestic, escape, european, positions, profileLink, seasonLink} from "./archive.mjs";
+import {directorySearch, loadDirectory} from "./player-data.mjs";
+
+const groups = [
+  ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
+  ["European Competitions", Object.entries(european).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
+  ["World Collection", [["World Class","./world.html"],["World Best XI","./world.html?view=xi"],["Hall of Fame","./hall-of-fame.html"]]],
+  ["Players", [["Player Database","./players.html"],["Player Comparison","./compare.html"]]]
+];
+const link = ([name,url]) => `<a href="${escape(url)}">${escape(name)}</a>`;
+const root = document.querySelector("[data-site-navigation]");
+if (root) root.innerHTML = `<div class="site-navigation">
+  <a class="brand" href="./" aria-label="Football Archive 홈"><img class="brand-symbol brand-logo" src="./assets/football-archive-emblem.svg" alt="" width="42" height="42">
+    <span><strong>Football Archive</strong><small>Digital Football Collection</small></span></a>
+  <nav aria-label="사이트 메뉴"><a class="global-home" href="./">Home</a>
+    ${groups.slice(0,2).map(menu).join("")}<a href="./worldcup.html">FIFA World Cup</a>${groups.slice(2).map(menu).join("")}</nav>
+  <button class="pill global-search-button" type="button" aria-haspopup="dialog">선수 검색 <span aria-hidden="true">⌕</span></button></div>
+  <dialog class="global-search" aria-labelledby="global-search-title"><div class="section-heading"><h2 id="global-search-title">선수 검색</h2>
+    <form method="dialog"><button class="pill">닫기</button></form></div>
+    <form class="global-search-form" action="./players.html"><input type="search" name="q" aria-label="선수·구단·국가 검색" placeholder="선수·구단·국가 이름" autocomplete="off">
+    <button type="submit" class="pill">전체 결과 보기</button></form><div class="global-suggestions" aria-live="polite"></div></dialog>`;
+
+function menu([name, links]) {
+  return `<details><summary>${escape(name)}</summary><div class="nav-links">${links.map(link).join("")}</div></details>`;
+}
+
+const dialog = root?.querySelector("dialog");
+if (dialog) {
+  const input = dialog.querySelector("input"), results = dialog.querySelector(".global-suggestions");
+  let queryId = 0;
+  root.querySelector(".global-search-button").addEventListener("click", () => { dialog.showModal(); input.focus(); });
+  input.addEventListener("input", async () => {
+    const id = ++queryId, query = input.value.trim();
+    if (query.length < 2) { results.innerHTML = ""; return; }
+    results.innerHTML = '<p class="muted">검색 중…</p>';
+    try {
+      const directory = await loadDirectory();
+      if (id !== queryId) return;
+      const matches = directorySearch(directory,query);
+      results.innerHTML = matches.length ? matches.slice(0,8).map(([id,ko,name,born,country,pos]) =>
+        `<a href="${escape(profileLink(id))}"><strong>${escape(ko)}</strong><span>${escape(name)} · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`).join("") :
+        '<p class="muted">검색 결과 없음</p>';
+    } catch {
+      if (id === queryId) results.innerHTML = '<p class="muted">선수 목록을 불러올 수 없습니다.</p>';
+    }
+  });
+}
+const menus = [...(root?.querySelectorAll("nav details") || [])];
+for (const active of menus) active.addEventListener("toggle", () => {
+  if (active.open) for (const entry of menus) if (entry !== active) entry.open = false;
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest(".site-navigation nav")) for (const entry of menus) entry.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") for (const entry of menus) entry.open = false;
+});

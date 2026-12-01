@@ -1,20 +1,15 @@
 // Factual audit only: retained player evaluations and Best XI remain provisional.
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
+import {checkUefaDisplay, checkMissingStats} from "./check-uefa-display.mjs";
+import {matchNotes} from "../assets/tournament.mjs";
+import {playerStats} from "../assets/archive.mjs";
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {validateSeason} from "./uel-historical-patch-core.mjs";
 const seasons=["2008-09","2009-10","2010-11","2011-12","2012-13","2013-14","2014-15","2015-16","2016-17"];
 const ready=[615,624,432,596,555,664,620,537,717],held=[38,40,4,1,20,2,14,71,37],excluded=[0,1,1,0,2,3,0,0,0];
 const read=(s)=>JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8"));
-const source=fs.readFileSync("assets/app.js","utf8");
-new vm.Script(source); // compile entire production bundle
-const hook=source.indexOf("/* Cards show a neutral abbreviation");
-assert(hook>0,"renderer test hook");
-const api=vm.runInNewContext(source.slice(0,hook)+
- 'return {set(d){data=d;st.domain="europe";st.league=d.meta.competitionId;st.season=d.meta.season;st.showCandidates=false},tournament:uclTournament,overview:uclOverview,eligible:eligiblePlayers,table:tablePlayers,goals:playerGoals,assists:playerAssists,conceded:playerConceded,audit:uelHistoricalAudit};})();',
- {location:{search:""},URLSearchParams});
 let total=0,totalRows=0,totalActive=0,totalReady=0,totalHeld=0;
 const results=[];
 for(const [i,s] of seasons.entries()){
@@ -29,29 +24,18 @@ for(const [i,s] of seasons.entries()){
  assert.equal(sourceFields.length,ready[i]+(a.supplementalChanges?.length||0));
  assert(sourceFields.every(refs=>refs.length&&refs.every(id=>a.sources[id]?.url)),s+" field source references");
  assert(a.held.every(x=>x.status==="held"&&x.reason&&(x.sources||[]).every(id=>a.sources[id]?.url)),s+" held references");
- api.set(d);assert(api.audit());
- const html=api.tournament(),overview=api.overview(),people=api.eligible(),table=api.table(people);
- const ids=[...html.matchAll(/data-match-id="([^"]+)"/g)].map(m=>m[1]);
- assert.equal(ids.length,d.matches.length);assert.equal(new Set(ids).size,ids.length);
- assert(d.matches.every(m=>ids.includes(m.id)));
- const groupRows=[...html.matchAll(/(\d+)경기 결과/g)].map(m=>Number(m[1]));
- assert.equal(groupRows.length,d.groups.length);
- assert(groupRows.every(n=>n===(i===0?10:12)));
- assert.equal([...overview.matchAll(/ ✓/g)].length,24);
- assert(html.includes(i===0?"UEFA Cup":"UEFA Europa League"));
- assert(overview.includes(i===0?"UEFA Cup":"UEFA Europa League"));
- assert(table.includes("GA (GK)")&&table.includes("ASSIST SOURCE")&&table.includes("RECORD SOURCE"));
- assert.equal([...table.matchAll(/data-player="/g)].length,v.active);
- assert(people.every(p=>!a.excludedCandidateIds.includes(p.id)));
- assert.equal(api.goals({goals:0}),0);assert.equal(api.goals({goals:null}),"—");
- assert.equal(api.assists({assists:0,assistsProvider:"UEFA"}),0);
- assert.equal(api.assists({assists:3}),"—");assert.equal(api.conceded({goalsConceded:0}),0);
+ const {model,players:people}=checkUefaDisplay(d),ids=model.matches.map(match=>match.id);
+ const groupRows=model.groups.map(group=>model.matches.filter(match=>["group","group_stage"].includes(match.round)&&match.group===(group.code??group.id)).length);
+ assert.equal(groupRows.length,d.groups.length);assert(groupRows.every(n=>n===(i===0?10:12)));
+ assert.equal(people.length,v.active);assert(people.every(p=>!a.excludedCandidateIds.includes(p.id)));
+ checkMissingStats(d);
+ assert.equal(playerStats({assists:0,assistsProvider:"UEFA"},d,"uel").assists,0);
  const fixture=(id)=>d.matches.find(x=>x.id===id);
  if(s==="2012-13"){
   const m=fixture("uel-2012-13-106"),et=fixture("uel-2012-13-164");
   assert.equal(m.date,"2012-11-28");assert.equal(m.scheduledDate,"2012-11-22");assert(et.extraTime);
   assert.deepEqual(et.scoreAtRegulation,[2,0]);assert.deepEqual([et.homeGoals,et.awayGoals],[2,0]);
-  assert.deepEqual(et.penaltyShootout,{home:4,away:2});assert(html.includes("2012-11-22 예정")&&html.includes("연장 종료 · 90분 2–0")&&html.includes("PK 4–2"));
+  assert.deepEqual(et.penaltyShootout,{home:4,away:2});assert(matchNotes(m).includes("2012-11-22 예정")&&matchNotes(et).includes("90분 2–0")&&matchNotes(et).includes("승부차기 4–2"));
  }
  if(s==="2013-14"){
   const tie=d.knockout.find(x=>x.stage==="round_of_16").ties.find(t=>t.home==="sevilla"&&t.away==="betis");
@@ -60,7 +44,7 @@ for(const [i,s] of seasons.entries()){
  }
  if(s==="2014-15"){
   const m=fixture("uel-2014-15-058");assert.equal(m.startedDate,"2014-11-27");assert.equal(m.date,"2014-11-28");
-  assert.deepEqual([m.homeGoals,m.awayGoals],[3,3]);assert(html.includes("2014-11-27 시작 · 2014-11-28 속개"));
+  assert.deepEqual([m.homeGoals,m.awayGoals],[3,3]);assert(matchNotes(m).includes("2014-11-27 시작 · 2014-11-28 속개"));
  }
  if(s==="2015-16"){
   const m=fixture("uel-2015-16-175"),p=d.players.find(p=>p.id==="uel-2015-16-sparta-tiemokokonate");

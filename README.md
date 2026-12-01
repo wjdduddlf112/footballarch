@@ -1,6 +1,6 @@
 # Football Archive
 
-Historical football league and European competition archive.
+Digital Football Collection for historical league, European competition and FIFA World Cup seasons.
 
 ## Design
 - Static site hosted by GitHub Pages.
@@ -9,7 +9,7 @@ Historical football league and European competition archive.
 - Ratings are **never published as final** until user review and approval.
 
 ## Coverage
-Five domestic leagues (La Liga, Premier League, Serie A, Bundesliga, Ligue 1) and three UEFA competitions (UCL, UEL, UECL), 1999-00 through 2024-25.
+Five domestic leagues (La Liga, Premier League, Serie A, Bundesliga, Ligue 1) and three UEFA competitions (UCL, UEL, UECL), 1999-00 through 2025-26, with later fixtures where present. Includes seven World Cups and 27 World Collection seasons.
 
 ## Data workflow
 1. Confirm candidate clubs from *next-season* UEFA competition entries. Intertoto Cup is eligible in years when it was played.
@@ -19,9 +19,11 @@ Five domestic leagues (La Liga, Premier League, Serie A, Bundesliga, Ligue 1) an
 5. Publish only approved records, keeping provisional candidates separately.
 
 ## Files
-- `index.html` — static responsive site, no build dependencies
-- `data/laliga-1999-00.json` — 10 UEFA/Intertoto-qualified clubs, 167 source-led player candidates, draft S–C- tiers and within-position ranks, unapproved 4-2-3-1 Best XI (2026-11-03)
-- `data/laliga-2022-23.json` — demonstration-only ratings and rankings
+
+- `index.html`, `worldcup.html`, `world.html`, `hall-of-fame.html` — competition and collection entry points.
+- `players.html`, `compare.html` — searchable player database, profiles, and comparison.
+- `data/` — season records, derived player directory, historical emblems, and match-scorer supplements.
+- [Football Archive 2.0](docs/FOOTBALL_ARCHIVE_2.md) — coverage, generation commands, and verification.
 
 ## Deploy
 GitHub repository Settings → Pages → Source: Deploy from a branch → Branch: main → Folder: /(root) → Save.
