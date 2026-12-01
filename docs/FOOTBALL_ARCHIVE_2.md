@@ -41,3 +41,7 @@ node scripts/verify-world-integration.mjs
 | UEFA Conference League | 5 | 778 |
 
 월드컵 자료를 재생성하려면 Fjelstul 데이터베이스의 `matches.csv`, `goals.csv`와 OpenFootball 2026 `worldcup.json`을 준비해 `python scripts/build-scorers.py MATCHES GOALS WORLD_CUP_2026`을 실행한다. 유럽대항전은 경기별 출처를 붙여 독립 JSON을 갱신한다. 스크립트가 시즌 원본 스코어와 비교한 뒤 전체 집계를 다시 만든다. [출처와 사용 조건](../data/scorers/README.md)
+
+## 로딩 확인
+
+모바일 크기(390px)의 로컬 Chromium에서 홈이 받은 파일은 에셋과 엠블럼 목록을 포함해 약 189KB였다. 기존 홈의 로컬 요청은 약 130KB였으며 이 비교에서 기존 외부 이미지 요청은 제외됐다. 통합 검색 색인은 약 905KB, gzip으로 약 366KB다. 홈과 대회 화면에서는 검색을 시작하기 전까지 이 색인을 받지 않는다.

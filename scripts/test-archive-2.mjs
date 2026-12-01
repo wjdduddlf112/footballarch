@@ -36,7 +36,7 @@ test("all season player links, lineup slots, competitions and stats resolve", ()
   const directory = read("data/players/search.json"), coverage = read("data/players/coverage.json");
   const world = read("data/world-index.json");
   const sourceKeys = new Set(), matchSources = new Map();
-  let records = 0, lineups = 0;
+  let records = 0, lineups = 0, twoLegAggregates = 0;
   for (const file of sources) {
     const data = read("data/" + file), context = file.slice(0,-5);
     const competition = context.split("-")[0], season = competition === "worldcup" ? String(data.meta.year) : data.meta.season;
@@ -71,6 +71,19 @@ test("all season player links, lineup slots, competitions and stats resolve", ()
     const model = tournamentModel(data);
     assert.deepEqual(model.matches.map(matchKey).sort(),data.matches.map(matchKey).sort(),context);
     assert.equal(new Set(model.matches.map(m => round(m.round))).size,model.rounds.filter(r => model.matches.some(m => round(m.round) === r)).length,context);
+    for (const tie of model.ties.filter(tie => tie.legs.length === 2)) {
+      const total = tie.aggregate ?? [tie.homeGoals,tie.awayGoals];
+      if (!Array.isArray(total) || !total.every(Number.isInteger)) continue;
+      const calculated = [0,0];
+      for (const leg of tie.legs) {
+        const [home,away] = leg.score ?? [leg.homeGoals,leg.awayGoals];
+        const side = leg.home === tie.home ? 0 : 1;
+        calculated[side] += home;
+        calculated[1-side] += away;
+      }
+      assert.deepEqual(calculated,total,[context,tie.phase,tie.home,tie.away].join(" "));
+      twoLegAggregates++;
+    }
     matchSources.set(context,new Map(data.matches.map(match => [matchKey(match),match])));
   }
   for (const id of Object.keys(world.players)) {
@@ -80,6 +93,7 @@ test("all season player links, lineup slots, competitions and stats resolve", ()
   assert.equal(sourceKeys.size,Object.keys(aliases).length);
   assert.equal(records,coverage.records);
   assert.equal(lineups,201);
+  assert(twoLegAggregates >= 1700);
   assert.equal(Object.keys(profiles).length,directory[0].length);
   assert(directory[0].every(([id]) => profiles[id]));
   const [ronaldinho] = directorySearch(directory,"Ronaldinho");
