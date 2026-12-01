@@ -52,6 +52,22 @@ async function compare(page) {
   assert.equal(await page.locator(".compare-slot").count(),3);
 }
 
+async function checkPitchLayout(page) {
+  const slotCheck = await page.locator(".archive-pitch").evaluate(pitch => {
+    const outer = pitch.getBoundingClientRect();
+    const slots = [...pitch.querySelectorAll(".archive-slot")];
+    const boxes = slots.map(slot => {
+      const box = slot.getBoundingClientRect(), label = slot.querySelector(".slot-label");
+      const name = label.getBoundingClientRect();
+      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right, name.left+label.scrollWidth),
+        top:box.top,bottom:box.bottom};
+    });
+    return boxes.every((b,i) => b.left >= outer.left-1 && b.right <= outer.right+1 && b.top >= outer.top-1 && b.bottom <= outer.bottom+1
+      && boxes.slice(i+1).every(c => b.right <= c.left+1 || c.right <= b.left+1 || b.bottom <= c.top+1 || c.bottom <= b.top+1));
+  });
+  assert(slotCheck,"Best XI positions fit the pitch");
+}
+
 async function releaseRegression(page,width) {
   const ronaldo = "world-cristianoronaldo-1985-02-05";
   await open(page,"players.html?q=" + encodeURIComponent("호날두"),".directory-results a");
@@ -79,19 +95,7 @@ async function releaseRegression(page,width) {
   assert.equal(await page.locator(".compare-person .player-photo").count(),3);
 
   await open(page,"?league=seriea&season=1999-00&view=formation",".archive-pitch");
-  const slotCheck = await page.locator(".archive-pitch").evaluate(pitch => {
-    const outer = pitch.getBoundingClientRect();
-    const slots = [...pitch.querySelectorAll(".archive-slot")];
-    const boxes = slots.map(slot => {
-      const box = slot.getBoundingClientRect(), label = slot.querySelector(".slot-label");
-      const name = label.getBoundingClientRect();
-      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right, name.left+label.scrollWidth),
-        top:box.top,bottom:box.bottom};
-    });
-    return boxes.every((b,i) => b.left >= outer.left-1 && b.right <= outer.right+1 && b.top >= outer.top-1 && b.bottom <= outer.bottom+1
-      && boxes.slice(i+1).every(c => b.right <= c.left+1 || c.right <= b.left+1 || b.bottom <= c.top+1 || c.bottom <= b.top+1));
-  });
-  assert(slotCheck,"Best XI positions fit the pitch");
+  await checkPitchLayout(page);
 
   const blocked = "**/arsenal-2002.webp";
   await page.route(blocked,route => route.fulfill({status:200,contentType:"image/webp",body:"invalid image"}));
@@ -126,6 +130,8 @@ async function releaseRegression(page,width) {
   const columns = await page.locator(".match-cards").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   assert.equal(columns,width >= 1060 ? 2 : 1);
 
+  await open(page,"world.html?season=2001-02&view=xi",".archive-pitch");
+  await checkPitchLayout(page);
   await open(page,"world.html?season=2005-06",".datagrid colgroup");
   const widths = await page.locator(".datagrid").evaluateAll(tables => tables.slice(0,3).map(t =>
     [...t.tHead.rows[0].cells].map(c => Math.round(c.getBoundingClientRect().width))));
@@ -209,6 +215,7 @@ async function viewport(width) {
     assert.match(await emblem.getAttribute("src"),new RegExp("wc-" + year + "-symbol"));
     assert.equal(await page.locator(".worldcup-hosts .archive-flag").count(),year === 2026 ? 3 : year === 2002 ? 2 : 1);
     assert.equal(await page.locator(".slot-crest .archive-flag").count(),11);
+    if (year === 2006) await checkPitchLayout(page);
     await page.locator('.main-nav [data-view="best"]').click();
     assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11);
     await page.locator('.main-nav [data-view="groups"]').click();
