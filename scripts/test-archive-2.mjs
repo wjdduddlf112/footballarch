@@ -316,6 +316,7 @@ test("new portraits use one attributed local asset per canonical player", () => 
   const redirects = read("data/players/redirects.json");
   const catalogues = {...read("data/emblems.json").photos,...catalog};
   const sizes = new Map(), sources = new Map(), hashes = new Map();
+  const verifiedPeople = new Set();
   const increment = (map,key) => map.set(key,(map.get(key) || 0)+1);
   for (const [id,photo] of Object.entries(catalogues)) {
     const image = readFileSync(new URL("../" + photo.image,import.meta.url));
@@ -329,6 +330,8 @@ test("new portraits use one attributed local asset per canonical player", () => 
     assert.equal(identity.birthDate,directory.get(id)[3],id);
     assert(identity.matchedClubs.length && identity.citizenships.length,id);
     assert.match(identity.wikidata,/^Q[0-9]+$/);
+    assert(!verifiedPeople.has(identity.wikidata),id + " shares a verified portrait subject");
+    verifiedPeople.add(identity.wikidata);
     assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\//);
     assert(photo.credit && photo.license && photo.modifications,id);
     assert.equal(image.subarray(0,4).toString(),"RIFF",id);

@@ -278,7 +278,7 @@ def license_for(info):
 def safe_file(image,description):
     if GROUP_IMAGE.search(words(image)) or GROUP_IMAGE.search(description):
         return False
-    if re.search(r"\b(signature|coat of arms|placeholder|gravestone|tombstone|statue|caricature|book cover|drawing|midjourney|dall e|generative ai|ai generated)\b",
+    if re.search(r"\b(signature|coat of arms|placeholder|gravestone|tombstone|statue|memorial plaque|targa commemorativa|caricature|book cover|drawing|midjourney|dall e|generative ai|ai generated)\b",
                  words(image + " " + description),re.I):
         return False
     return True
