@@ -6,6 +6,7 @@ import {aggregateWorld} from "../assets/hall-of-fame.mjs";
 const root = new URL("../",import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path,root)));
 const world = read("data/world-index.json");
+const reviews = read("audit/world-performance-case-reviews-2-1-0.json");
 const ratings = JSON.parse(gunzipSync(readFileSync(new URL("data/world-candidate-ratings.json.gz",root))));
 const profiles = Object.assign({},...readdirSync(new URL("data/players/profiles",root))
   .filter(file => file.endsWith(".json")).map(file => read("data/players/profiles/" + file)));
@@ -51,6 +52,13 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
     });
     const qualified = current.some(record => eligibleTiers.has(normalizeTier(record.tier)));
     if (qualified) counters.eligibleSeasonEvidence++;
+    const review = reviews[season]?.[id];
+    if (review) {
+      if (!profile || !confidence || !review.sources?.length || !review.sources.every(url => /^https:\/\//.test(url))) {
+        throw new Error("Invalid comparative review source evidence: " + season + " " + id);
+      }
+      counters.reviewedIndependentlyInThisAudit++;
+    }
     if (confidence) {
       counters.comparisonEstimates++;
       if (current.length) counters.estimatesWithSeasonEvidence++;
@@ -58,7 +66,7 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
       if (!profile) counters.estimatesWithNoLinkedIdentity++;
     } else counters.publishedReview++;
     return {id,profile:profile?.id,season,position,tier,rank,method:confidence ? "comparison_estimate" : "published_review",
-      confidence,qualified,current:current.map(compactRecord),earlier:earlier.map(compactRecord)};
+      confidence,qualified,...(review ? {review} : {}),current:current.map(compactRecord),earlier:earlier.map(compactRecord)};
   });
   const unassessed = Object.values(profiles).filter(profile => !candidates.has(profile.id) && profile.records.some(record =>
     clubRecord(record) && record.season === season && eligibleTiers.has(normalizeTier(record.tier))));
@@ -69,10 +77,12 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
 
 const total = Object.fromEntries(Object.keys(Object.values(summary)[0]).map(key =>
   [key,Object.values(summary).reduce((n,row) => n + row[key],0)]));
+const reviewCount = Object.values(reviews).reduce((count,rows) => count + Object.keys(rows).length,0);
+if (total.reviewedIndependentlyInThisAudit !== reviewCount) throw new Error("Unmatched independent reviews");
 const blocks = {};
 for (const [season,counts] of Object.entries(summary)) {
   const slot = Math.floor((Number(season.slice(0,4)) - 1999)/9) + 1;
-  blocks[slot] ??= {ratings:0,comparisonEstimates:0,eligibleSeasonEvidence:0,sourceEligibleNotInRatings:0};
+  blocks[slot] ??= {ratings:0,comparisonEstimates:0,eligibleSeasonEvidence:0,reviewedIndependentlyInThisAudit:0,sourceEligibleNotInRatings:0};
   for (const key of Object.keys(blocks[slot])) blocks[slot][key] += counts[key];
 }
 const output = new URL("audit/",root);

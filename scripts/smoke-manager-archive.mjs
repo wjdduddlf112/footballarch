@@ -23,6 +23,9 @@ try {
     assert.equal(await row.locator("td").nth(3).innerText(),"7");
     assert.equal(await row.locator("td").nth(4).innerText(),"3");
     assert.match(await page.locator(".profile-header").innerText(),/1946-11-08/);
+    const photo = page.locator(".profile-header img.player-photo");
+    assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 120; }));
+    await page.getByRole("link",{name:/CC BY-SA 3\.0/}).waitFor();
     await pageAt("managers.html?view=compare&a=m-fjelstul-168&b=m-fjelstul-151");
     assert.match(await page.locator("#manager-comparison").innerText(),/거스 히딩크/);
     assert.match(await page.locator("#manager-comparison").innerText(),/셰놀 귀네슈/);
@@ -36,6 +39,9 @@ try {
     await league.getByRole("link",{name:/Guardiola|과르디올라/}).waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.goto(new URL("worldcup.html?year=2026&view=managers",root).href);
+    await page.locator("[data-manager-season]").getByRole("link",{name:"홍명보",exact:true}).waitFor();
+    await page.getByText("확인 경기 104건 · 연장전 포함 · 승부차기 별도",{exact:true}).waitFor();
+    await page.goto(new URL("index.html?league=uel&season=1999-00&view=managers",root).href);
     await page.getByText("이 시즌에 확인된 감독 기록이 없습니다.",{exact:true}).waitFor();
     await page.getByRole("button",{name:"선수·감독 검색"}).click();
     const search = page.getByRole("dialog");

@@ -143,3 +143,28 @@ test("Manager Hall requires five distinct approved club seasons without requirin
   assert.equal(first.seasons.length,5);
   assert.equal(first.bestManager,0);
 });
+
+test("2026 World Cup preserves Tunisia's documented mid-tournament appointment", () => {
+  const edition = read("managers/worldcup-2026.json");
+  assert.equal(edition.matches.length,104);
+  const tunisia = managerCompetitionRecords(edition).filter(row => row.team === "TUN");
+  assert.deepEqual(tunisia.map(row => [managers[row.id].nameOriginal,row.matches]),
+    [["Sabri Lamouchi",1],["Hervé Renard",2]]);
+  assert.equal(tunisia[1].id,"m-fjelstul-353");
+  assert(managers[tunisia[1].id].appointments.some(term => term.role === "caretaker" && term.start === "2026-06-16"));
+  assert(edition.matches.every(match => [match.home,match.away].every(side =>
+    side.managerSource.startsWith("https://") && ["match_report","documented_coaching_change","tournament_register"].includes(side.managerEvidence))));
+});
+
+test("historical La Liga matches reconcile matchday leadership for the sourced clubs", () => {
+  const edition = read("managers/laliga-1999-00.json");
+  assert.equal(edition.matches.length,108);
+  assert(edition.expectedMatches > edition.matches.length);
+  const records = managerCompetitionRecords(edition);
+  const barcelona = records.filter(row => row.team === "barca");
+  assert.deepEqual(barcelona.map(row => [managers[row.id].nameOriginal,row.matches]),[["Louis van Gaal",38]]);
+  const madrid = records.filter(row => row.team === "madrid");
+  assert.deepEqual(madrid.map(row => [managers[row.id].nameOriginal,row.matches]),
+    [["John Toshack",11],["Vicente del Bosque",27]]);
+  assert(edition.matches.every(game => /^\d+$/.test(game.sourceMatchId)));
+});
