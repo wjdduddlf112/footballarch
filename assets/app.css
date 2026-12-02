@@ -309,3 +309,24 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visi
   .worldcup-hosts .team-label { font-size:.8rem; }
   .slot-label { font-size:clamp(.59rem,2.5vw,.7rem); padding-inline:1px; }
 }
+
+/* Best XI: preserve the centered pitch and use its right-hand gutter for the manager. */
+.xi-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,660px) minmax(0,1fr); gap:12px; align-items:start; }
+.xi-stage-pitch,.xi-stage-spacer,.xi-manager { min-width:0; }
+.xi-manager { padding-top:22px; text-align:center; }
+.xi-manager-card { display:grid; justify-items:center; gap:7px; padding:12px 8px; border:1px solid var(--line); border-radius:var(--radius); background:var(--raised); min-width:0; }
+.xi-manager-card h3,.manager-award h3 { color:var(--accent); font-size:.92rem; margin-bottom:3px; }
+.xi-manager-team .team-label { flex-direction:column; gap:5px; text-align:center; }
+.xi-manager-team .archive-crest,.xi-manager-team .crest-fallback { width:48px; height:48px; }
+.xi-manager-team .archive-flag { width:48px; height:auto; }
+.xi-manager-team .team-name { font-size:.78rem; color:var(--muted); overflow-wrap:anywhere; }
+.xi-manager-name { font-weight:750; line-height:1.25; text-decoration:none; overflow-wrap:anywhere; }
+.xi-manager-name:hover { color:var(--accent); }
+.manager-evidence { display:grid; gap:7px; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.55; font-size:.85rem; min-width:0; }
+.manager-evidence p { margin:0; }
+.manager-evidence .manager-tactic strong { color:var(--accent); }
+.manager-sources { color:var(--muted); font-size:.75rem; }
+.xi-manager-card .manager-evidence { width:100%; padding-top:8px; margin-top:3px; border-top:1px solid var(--line); }
+.manager-award { display:grid; gap:8px; justify-items:start; }
+.datagrid .manager-evidence { min-width:min(260px,65vw); max-width:420px; }
+@media (max-width:1090px) { .xi-stage { grid-template-columns:minmax(0,1fr); gap:14px; } .xi-stage-spacer { display:none; } .xi-manager { padding-top:0; max-width:660px; width:100%; justify-self:center; } .xi-manager-card { padding:14px; } }
