@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r4";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r5";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
-} from "./archive.mjs?v=20261203-r4";
-import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r4";
-import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r4";
+} from "./archive.mjs?v=20261203-r5";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r5";
+import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r5";
 
 const themes = {
   2002:{hosts:[["KOR","대한민국"],["JPN","일본"]]},

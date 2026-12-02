@@ -1,13 +1,13 @@
-import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r4";
-import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r4";
-import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
-import {teamMarkup} from "./season.mjs?v=20261203-r4";
+import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r5";
+import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r5";
+import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
+import {teamMarkup} from "./season.mjs?v=20261203-r5";
 
 const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
 let db, teams, season, view, position = "ALL";
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
-const team = label => teamMarkup(club(label), season);
+const team = label => teamMarkup(club(label), season,{link:true});
 const person = id => db.players[id] || {};
 const name = id => {
   const player = person(id);

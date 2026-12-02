@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r4";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r5";
 import {
   ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
-} from "./archive.mjs?v=20261203-r4";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r4";
-import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r4";
+} from "./archive.mjs?v=20261203-r5";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r5";
+import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r5";
 
 const $ = id => document.getElementById(id);
 const competitionGroups = {domestic:Object.entries(domestic), europe:Object.entries(european)};
@@ -37,7 +37,7 @@ const context = () => st.league + "-" + st.season;
 const label = () => st.league === "uel" ? Number(st.season.slice(0, 4)) < 2009 ? "UEFA Cup" : "UEFA Europa League" :
   competitionGroups[st.domain].find(([id]) => id === st.league)[1];
 const club = id => data?.teamIndex.get(id) || {id, name:id};
-const team = id => teamMarkup(club(id), st.season);
+const team = id => teamMarkup(club(id), st.season,{link:true,competition:st.league});
 const age = player => ageAt(player.born, ageReference(st.league, st.season, data.meta));
 const filter = () => {
   if (!filtersByTab.has(st.tab)) filtersByTab.set(st.tab, defaults());
@@ -170,7 +170,7 @@ function overview() {
     metric("평가 선수", all.length),
     europeanSeason ? metric("대회 경기", (data.matches || []).filter(match => match.played !== false && !match.cancelled).length) : metric("리그 참가 구단", table.length)];
   const rankings = positions.map(pos => [pos,all.filter(p => p.position === pos).length]).filter(([,count]) => count);
-  const qualified = (data.qualifiers || []).map(entry => `<button class="qual-item" type="button" data-club-go="${esc(entry.club)}">${team(entry.club)} <small>${esc(entry.competition)}</small></button>`).join("");
+  const qualified = (data.qualifiers || []).map(entry => `<button class="qual-item" type="button" data-club-go="${esc(entry.club)}">${teamMarkup(club(entry.club),st.season)} <small>${esc(entry.competition)}</small></button>`).join("");
   const top = all.filter(topClass);
   return `<div class="cards season-summary">${champions.join("")}</div><div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${panel("Best XI",'<p class="muted small">시즌 선정 선수와 전술 배치</p>',go("formation","Best XI 보기"))}</div>
     ${panel(st.domain === "europe" ? "European Top Class" : "League Top Class", playerTable(top.slice(0,8),true), go("top", "전체 보기"))}

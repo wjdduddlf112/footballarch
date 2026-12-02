@@ -1,8 +1,8 @@
-import {mountManagerHall} from './manager-world.mjs?v=20261203-r4';
-import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261203-r4';
-import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261203-r4';
-import {teamMarkup} from './season.mjs?v=20261203-r4';
-import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261203-r4';
+import {mountManagerHall} from './manager-world.mjs?v=20261203-r5';
+import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261203-r5';
+import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261203-r5';
+import {teamMarkup} from './season.mjs?v=20261203-r5';
+import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261203-r5';
 
 const content = document.getElementById('world-content');
 let clubIndex = {};
