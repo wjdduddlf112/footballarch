@@ -347,3 +347,11 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visi
 
 /* Original names can be longer than Korean labels; keep the pitch compact. */
 .archive-slot .slot-label { display:block; min-width:0; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.overview-selection {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;align-items:stretch;}
+.overview-selection > .panel,.overview-manager > .panel {height:100%;margin:0;}
+.overview-manager .manager-award {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;}
+.overview-manager .manager-award h3 {grid-column:1/-1;margin:0;}
+.overview-manager .xi-manager-team .team-label {flex-direction:row;gap:6px;}
+.overview-manager .xi-manager-team .archive-crest,.overview-manager .xi-manager-team .crest-fallback {width:32px;height:32px;}
+@media(max-width:640px){.overview-selection{grid-template-columns:1fr;}}
