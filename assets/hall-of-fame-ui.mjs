@@ -92,8 +92,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
       filtered.map(r => [
         inducted.indexOf(r) + 1, escape(r.position),
         '<a class="hof-player player-link" href="' + escape(profileLink(r.id,'world')) + '">' + playerPhoto(r.id) +
-          '<span><strong>' + escape(r.nameKo || r.nameOriginal) + '</strong><span class="world-player-original">' +
-          escape(r.nameOriginal) + '</span></span></a>',
+          '<span><strong>' + escape(r.nameOriginal || r.nameKo) + '</strong></span></a>',
         escape(r.born), '<span class="hall-clubs">' + [...new Map(r.clubs.flatMap(clubsFor).map(team => [team.id,team]))].map(([id,team]) => {
           const seasons = r.entries.filter(e => clubsFor(e.club).some(c => c.id === id)).map(e => e.season).sort();
           const name = teamName(team);
