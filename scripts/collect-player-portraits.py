@@ -131,7 +131,7 @@ def entities_for(sources,ids,props):
 
 
 def values(entity,property_id):
-    claims = [row for row in entity.get("claims",{}).get(property_id,[]) if row.get("rank") != "deprecated"]
+    claims = [row for row in (entity.get("claims") or entity.get("statements",{})).get(property_id,[]) if row.get("rank") != "deprecated"]
     return [row["mainsnak"]["datavalue"]["value"] for row in claims if row["mainsnak"].get("datavalue")]
 
 
@@ -246,12 +246,20 @@ def metadata(sources,files):
             redirects="1",prop="imageinfo",iiprop="url|extmetadata|size|mime|sha1",
             iiextmetadatafilter="Artist|LicenseShortName|LicenseUrl|ImageDescription|Restrictions",
             iiurlwidth="320")["query"]
-        by_title = {file_key(page["title"]):page["imageinfo"][0] for page in response["pages"] if page.get("imageinfo")}
+        by_title = {file_key(page["title"]):{**page["imageinfo"][0],"mediaId":"M" + str(page["pageid"])}
+                    for page in response["pages"] if page.get("imageinfo")}
         for row in reversed(response.get("normalized",[]) + response.get("redirects",[])):
             if file_key(row["to"]) in by_title:
                 by_title[file_key(row["from"])] = by_title[file_key(row["to"])]
         result.update(by_title)
     return result
+
+
+def depicted_people(sources,metadata_by_file):
+    result = {}
+    for group in batches((item["mediaId"] for item in metadata_by_file.values()),30):
+        result.update(sources.query(COMMONS,action="wbgetentities",ids="|".join(group),props="claims")["entities"])
+    return {id_:refs(item,"P180") for id_,item in result.items()}
 
 
 def license_for(info):
@@ -372,7 +380,7 @@ def image_identity(row,name,caption):
         for person in names if len(words(person).split()) >= 2) else None
 
 
-def stage_photo(id_,row,info_by_file,sources,reserved):
+def stage_photo(id_,row,info_by_file,depictions,sources,reserved):
     status = "commons_metadata_unavailable"
     for name in row["images"][:3]:
         info = info_by_file.get(file_key(name))
@@ -390,7 +398,14 @@ def stage_photo(id_,row,info_by_file,sources,reserved):
         if not safe_file(name,caption):
             status = "image_not_individual_portrait"
             continue
+        depicted = depictions.get(info["mediaId"],set())
+        person = row["proof"]["wikidata"]
+        if depicted and person not in depicted:
+            status = "commons_depicts_a_different_subject"
+            continue
         identification = image_identity(row,name,caption)
+        if not identification and depicted == {person}:
+            identification = "commons_structured_depiction"
         if not identification:
             status = "image_subject_not_corroborated"
             continue
@@ -440,6 +455,7 @@ def source_photos(plan,sources,stage):
     candidates = [(id_,row) for id_,row in plan.items() if row["status"] == "identity_confirmed"]
     files = [name for _,row in candidates for name in row["images"][:3]]
     catalog = metadata(sources,files)
+    depicted = depicted_people(sources,catalog)
     reserved = {file_key(urlsplit(item["source"]).path) for item in existing.values() if "commons.wikimedia.org" in item["source"]}
     initially_reserved = frozenset(reserved)
     occupied = {sha256(Path(item["image"]).read_bytes()).hexdigest() for item in existing.values()
@@ -449,7 +465,7 @@ def source_photos(plan,sources,stage):
 
     def get_file(entry):
         id_,row = entry
-        return stage_photo(id_,row,catalog,sources,initially_reserved)
+        return stage_photo(id_,row,catalog,depicted,sources,initially_reserved)
 
     # Wikimedia permits at most two concurrent direct media transfers.
     with ThreadPoolExecutor(max_workers=2) as pool:
