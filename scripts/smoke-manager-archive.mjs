@@ -106,6 +106,9 @@ try {
     await page.goto(new URL("clubs.html?id=manchester-united&season=2004-05&competition=premierleague",root).href);
     await club.locator("#club-season").selectOption("2003-04");
     await club.getByRole("heading",{name:"2003-04 · Premier League",exact:true}).waitFor();
+    const rosterHeaders = await club.locator(".club-season-record .datagrid thead th").allTextContents();
+    assert(rosterHeaders.includes("선수"));
+    assert(!rosterHeaders.includes("구단"));
     await club.getByRole("link",{name:"이전 시즌",exact:true}).click();
     await club.getByRole("heading",{name:"2002-03 · Premier League",exact:true}).waitFor();
     await club.getByRole("heading",{name:"감독 경기 이력"}).waitFor();

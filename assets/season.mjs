@@ -22,7 +22,7 @@ export function teamMarkup(team, season, {country = false, flags = false, date, 
   return `<a class="club-link" href="./clubs.html?${escape(params.toString())}">${label}</a>`;
 }
 
-export function seasonPlayerTable(rows, {data, competition, context, team, selection, showKorean = false}) {
+export function seasonPlayerTable(rows, {data, competition, context, team, selection, showKorean = false, showTeam = true}) {
   if (!rows.length) return '<p class="empty">선수 기록 없음</p>';
   const wc = competition === "worldcup";
   const stats = rows.map(player => playerStats(player, data, competition));
@@ -30,11 +30,11 @@ export function seasonPlayerTable(rows, {data, competition, context, team, selec
   const hasBirth = rows.some(player => player.born);
   const hasRank = rows.some(player => player.rank != null) || !selection;
   return gridTable([
-    ...(selection ? ["전술 위치", "주 포지션"] : ["포지션"]), "선수", wc ? "국가대표팀" : "구단",
+    ...(selection ? ["전술 위치", "주 포지션"] : ["포지션"]), "선수", ...(showTeam ? [wc ? "국가대표팀" : "구단"] : []),
     ...(hasBirth ? ["생년월일"] : []), ...(hasRank ? ["순위"] : []), "티어", ...fields.map(key => statFields[key])
   ], rows.map((player, i) => [
     ...(selection ? [escape(selection[i].label), escape(selection[i].primary)] : [escape(player.position)]),
-    playerName(player, context, {showKorean}), team(player.club),
+    playerName(player, context, {showKorean}), ...(showTeam ? [team(player.club)] : []),
     ...(hasBirth ? [escape(player.born)] : []), ...(hasRank ? [escape(player.rank)] : []),
     tierBadge(player.tier), ...fields.map(key => escape(stats[i][key]))
   ]),{fixed:true});
