@@ -266,3 +266,21 @@ test("Club Master maps every catalog ID once and preserves distinct season oppon
     assert.equal(new Set(ids).size,ids.length,name);
   }
 });
+
+test("corroborated homonyms retain every source row and redirect obsolete IDs", () => {
+  const {changed,verifiedDistinct} = read("audit/player-homonym-resolution-2-0-2.json");
+  const redirects = read("data/players/redirects.json");
+  const get = id => read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+  for (const entry of changed) {
+    const target = get(entry.canonical);
+    assert.equal(target.born,entry.after,entry.name);
+    assert.equal(redirects[entry.redirected],entry.canonical,entry.name);
+    for (const [season,id] of [...entry.oldRecords,...entry.correctRecords]) {
+      const key = season + ":" + id;
+      assert.equal(read("data/players/aliases/" + playerBucket(key) + ".json")[key],entry.canonical);
+    }
+  }
+  for (const group of verifiedDistinct) {
+    assert.equal(new Set(group.profiles.map(p => get(p.id).born)).size,group.profiles.length,group.name);
+  }
+});
