@@ -1,10 +1,10 @@
 import {
-  archivedSelection, escape, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
-} from "./archive.mjs";
-import {clubParts, crest, teamName} from "./emblems.mjs";
+  archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
+} from "./archive.mjs?v=20261203-r2";
+import {clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r2";
 
 export function playerName(player, context) {
-  const name = player.nameOriginal || player.originalName || player.name || player.nameKo;
+  const name = originalLabel(player.nameOriginal,player.originalName,player.name);
   return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}</a>`;
 }
 
@@ -38,7 +38,7 @@ export function seasonBestXi({data, competition, context, season, team, findTeam
   const wc = competition === "worldcup";
   const slots = selection.map(slot => {
     const player = slot.player, club = findTeam(player.club);
-    return {...slot, href:profileLink(player.id, context), name:player.nameOriginal || player.originalName || player.name || player.nameKo,
+    return {...slot, href:profileLink(player.id, context), name:originalLabel(player.nameOriginal,player.originalName,player.name),
       tier:player.tier, team:teamName(club), crest:crest(club, season, {country:wc}), showTeam:wc};
   });
   return `<section class="panel season-best-xi"><div class="section-heading">
