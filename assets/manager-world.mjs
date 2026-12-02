@@ -1,7 +1,7 @@
-import {escape,gridTable} from "./archive.mjs";
-import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs";
-import {assessmentContext,managerName,managerTierBadge,renderManagerAward} from "./manager-season.mjs";
-import {teamMarkup} from "./season.mjs";
+import {escape,gridTable} from "./archive.mjs?v=20261203-r2";
+import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261203-r2";
+import {assessmentContext,managerName,managerTierBadge,renderManagerAward} from "./manager-season.mjs?v=20261203-r2";
+import {teamMarkup} from "./season.mjs?v=20261203-r2";
 
 const team = (id,season) => teamMarkup({id},season);
 const label = (master,id) => '<a href="' + managerLink(id) + '">' + escape(managerName(master[id])) + "</a>";
