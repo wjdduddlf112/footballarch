@@ -1,5 +1,5 @@
-import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203-r2";
-import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r2";
+import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203-r3";
+import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r3";
 
 const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
@@ -41,7 +41,6 @@ export async function mountSeasonManagers(root,competition,season,team) {
         " / " + escape(edition.expectedMatches) + "건" : ""} · 연장전 포함 · 승부차기 별도</p>
       ${table(eligible)}
       ${other.length ? '<h3 class="manager-other-heading">기타 감독 기록 (평가 대상 외)</h3>' + table(other) : ""}
-      ${assessment ? '<details class="manager-context"><summary>평가 범위 및 검수 상태</summary><p class="muted small">' + escape(assessmentContext(assessment.context)) + '</p></details>' : ""}
       </section>`;
   } catch {
     if (root.isConnected) root.textContent = "감독 기록을 불러올 수 없습니다.";

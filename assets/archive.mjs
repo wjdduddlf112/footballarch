@@ -1,4 +1,4 @@
-import {installTableSorting} from "./table-sort.mjs?v=20261203-r2";
+import {installTableSorting} from "./table-sort.mjs?v=20261203-r3";
 
 export const tiers = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
 export const positions = ["GK", "CB", "LB", "RB", "DM", "CM", "CAM", "LW", "RW", "ST"];
@@ -132,7 +132,7 @@ export function pitch(formation, slots) {
 }
 
 export function gridTable(headings, rows, {sortable = true, fixed = false} = {}) {
-  const widths = {"선수":190,"구단":170,"국가대표팀":155,"생년월일":116,"주 포지션":85,"전술 위치":86,"포지션":77,"순위":66,"세계 티어":88,"티어":74};
+  const widths = {"선수":190,"구단":248,"국가대표팀":190,"생년월일":116,"주 포지션":85,"전술 위치":86,"포지션":77,"순위":66,"세계 티어":88,"티어":74};
   const columns = fixed ? headings.map(h => widths[h] || 92) : [];
   const layout = fixed ? ' style="table-layout:fixed;min-width:' + columns.reduce((a,b) => a+b,0) + 'px"' : "";
   const group = fixed ? '<colgroup>' + columns.map(w => '<col style="width:' + w + 'px">').join("") + '</colgroup>' : "";
