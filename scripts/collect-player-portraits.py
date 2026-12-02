@@ -1,6 +1,7 @@
 """Find and attribute Wikimedia player portraits from a canonical Archive inventory."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
 from hashlib import sha256
 from html import unescape
@@ -8,6 +9,7 @@ import io
 import json
 from pathlib import Path
 import re
+from threading import Lock
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
@@ -55,12 +57,15 @@ class Sources:
     def __init__(self,cache):
         self.cache = cache
         cache.mkdir(parents=True,exist_ok=True)
-        self.last_request = 0.0
+        self.next_request = 0.0
+        self.request_lock = Lock()
 
     def get(self,url,limit):
         for repetition in range(3):
-            time.sleep(max(0,0.35-(time.monotonic()-self.last_request)))
-            self.last_request = time.monotonic()
+            with self.request_lock:
+                time.sleep(max(0,self.next_request-time.monotonic()))
+                wait = 0.20 if urlsplit(url).netloc == "upload.wikimedia.org" else 0.40
+                self.next_request = time.monotonic() + wait
             try:
                 with urlopen(Request(url,headers={"User-Agent":AGENT,"Accept-Encoding":"identity"}),timeout=20) as handle:
                     body = handle.read(limit+1)
@@ -71,7 +76,9 @@ class Sources:
                 if error.code not in (429,502,503,504) or repetition == 2:
                     raise
                 retry = error.headers.get("Retry-After") or ""
-                time.sleep(int(retry) if retry.isdigit() else 2**(repetition+1))
+                with self.request_lock:
+                    delay = int(retry) if retry.isdigit() else 2**(repetition+1)
+                    self.next_request = max(self.next_request,time.monotonic()+delay)
             except (TimeoutError,URLError):
                 if repetition == 2:
                     raise
@@ -350,83 +357,96 @@ def search(inventory,sources,seeds):
     return plan
 
 
+def stage_photo(id_,row,info_by_file,sources,reserved):
+    status = "commons_metadata_unavailable"
+    for name in row["images"][:3]:
+        info = info_by_file.get(file_key(name))
+        if not info or not info.get("descriptionurl"):
+            continue
+        detail = license_for(info)
+        if not detail:
+            status = "license_or_attribution_unconfirmed"
+            continue
+        artist,lic,url,caption,restriction = detail
+        key = file_key(urlsplit(info["descriptionurl"]).path)
+        if key in reserved:
+            status = "source_file_already_used"
+            continue
+        if not safe_file(row,name,caption):
+            status = "image_not_individual_portrait"
+            continue
+        if info.get("mime") not in {"image/jpeg","image/png","image/webp","image/tiff"}:
+            status = "unsupported_image_format"
+            continue
+        if min(info.get("width",0),info.get("height",0)) < 100:
+            status = "image_too_small"
+            continue
+        links = [info.get("thumburl"),info["url"]]
+        if info.get("size",0) > 9_000_000:
+            links.pop()
+        artifact_key = sha256(info["descriptionurl"].encode()).hexdigest()
+        cache_file = sources.cache / (artifact_key + ".webp")
+        try:
+            if cache_file.is_file():
+                image = cache_file.read_bytes()
+            else:
+                img = next_image(sources,links)
+                img.thumbnail((240,320))
+                if min(img.size) < 90:
+                    status = "image_too_small"
+                    continue
+                buffer = io.BytesIO()
+                img.convert("RGB").save(buffer,format="WEBP",quality=80)
+                image = buffer.getvalue()
+                temp = cache_file.with_suffix("." + id_ + ".tmp")
+                temp.write_bytes(image)
+                temp.replace(cache_file)
+        except (OSError,ValueError):
+            status = "image_download_or_decode_failed"
+            continue
+        item = {"source":info["descriptionurl"],"credit":artist,"license":lic,
+                "modifications":"Resized and converted to WebP.",
+                **({"licenseUrl":url} if url else {}),**({"restrictions":restriction} if restriction else {})}
+        result = {"portrait":item,"file":id_+".webp","sha256":sha256(image).hexdigest(),
+                  "description":caption[:250],"identity":row["proof"],"priority":row["priority"],"name":row["name"]}
+        return "staged",(key,image,result)
+    return status,None
+
+
 def source_photos(plan,sources,stage):
-    files = [name for row in plan.values() if row["status"] == "identity_confirmed" for name in row["images"][:3]]
-    catalog = metadata(sources,files)
     existing = {**read(Path("data/emblems.json"))["photos"],**read(LEGACY)}
+    for id_ in existing.keys() & plan.keys():
+        plan[id_]["status"] = "already_registered"
+    candidates = [(id_,row) for id_,row in plan.items() if row["status"] == "identity_confirmed"]
+    files = [name for _,row in candidates for name in row["images"][:3]]
+    catalog = metadata(sources,files)
     reserved = {file_key(urlsplit(item["source"]).path) for item in existing.values() if "commons.wikimedia.org" in item["source"]}
+    initially_reserved = frozenset(reserved)
     occupied = {sha256(Path(item["image"]).read_bytes()).hexdigest() for item in existing.values()
                 if item["image"].startswith("./") and Path(item["image"]).is_file()}
     result = {}
     stage.mkdir(parents=True,exist_ok=True)
-    for id_,row in plan.items():
-        if row["status"] != "identity_confirmed":
-            continue
-        if id_ in existing:
-            row["status"] = "already_registered"
-            continue
-        why = "commons_metadata_unavailable"
-        for name in row["images"][:3]:
-            info = catalog.get(file_key(name))
-            if not info or not info.get("descriptionurl"):
+
+    def get_file(entry):
+        id_,row = entry
+        return stage_photo(id_,row,catalog,sources,initially_reserved)
+
+    # Wikimedia permits at most two concurrent direct media transfers.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for (id_,row),(status,photo) in zip(candidates,pool.map(get_file,candidates),strict=True):
+            row["status"] = status
+            if not photo:
                 continue
-            detail = license_for(info)
-            if not detail:
-                why = "license_or_attribution_unconfirmed"
+            source_key,image,record = photo
+            if source_key in reserved or record["sha256"] in occupied:
+                row["status"] = "duplicate_image_source_or_bytes"
                 continue
-            artist,lic,url,caption,restriction = detail
-            key = file_key(urlsplit(info["descriptionurl"]).path)
-            if key in reserved:
-                why = "source_file_already_used"
-                continue
-            if not safe_file(row,name,caption):
-                why = "image_not_individual_portrait"
-                continue
-            if info.get("mime") not in {"image/jpeg","image/png","image/webp","image/tiff"}:
-                why = "unsupported_image_format"
-                continue
-            if min(info.get("width",0),info.get("height",0)) < 100:
-                why = "image_too_small"
-                continue
-            links = [info.get("thumburl"),info["url"]]
-            if info.get("size",0) > 9_000_000:
-                links.pop()
-            disk = stage / (id_+".webp")
-            artifact_key = sha256(info["descriptionurl"].encode()).hexdigest()
-            cache_file = sources.cache / (artifact_key + ".webp")
-            try:
-                if cache_file.is_file():
-                    image = cache_file.read_bytes()
-                else:
-                    img = next_image(sources,links)
-                    img.thumbnail((240,320))
-                    if min(img.size) < 90:
-                        why = "image_too_small"
-                        continue
-                    buffer = io.BytesIO()
-                    img.convert("RGB").save(buffer,format="WEBP",quality=80)
-                    image = buffer.getvalue()
-                    cache_file.write_bytes(image)
-            except (OSError,ValueError):
-                why = "image_download_or_decode_failed"
-                continue
-            digest = sha256(image).hexdigest()
-            if digest in occupied:
-                why = "duplicate_image_bytes"
-                continue
-            reserved.add(key)
-            occupied.add(digest)
-            disk.write_bytes(image)
-            item = {"source":info["descriptionurl"],"credit":artist,"license":lic,
-                    "modifications":"Resized and converted to WebP.",
-                    **({"licenseUrl":url} if url else {}),**({"restrictions":restriction} if restriction else {})}
-            result[id_] = {"portrait":item,"file":disk.name,"sha256":digest,"description":caption[:250],
-                           "identity":row["proof"],"priority":row["priority"],"name":row["name"]}
-            why = "staged"
+            reserved.add(source_key)
+            occupied.add(record["sha256"])
+            (stage / record["file"]).write_bytes(image)
+            result[id_] = record
             if len(result)%50 == 0:
                 print("staged",len(result),flush=True)
-            break
-        row["status"] = why
     return result
 
 
