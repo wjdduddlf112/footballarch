@@ -1,6 +1,7 @@
 // Modern Europa League factual audit; no provisional player ratings are promoted.
 import fs from "node:fs";
 import path from "node:path";
+import {checkSeasonDobDelta} from "./check-season-dob-delta.mjs";
 import {checkUefaDisplay, checkMissingStats} from "./check-uefa-display.mjs";
 import {matchNotes} from "../assets/tournament.mjs";
 import assert from "node:assert/strict";
@@ -86,7 +87,7 @@ if(process.argv[2]==="--baseline"){
   if(r.error)throw r.error;assert.equal(r.status,0,"separate UECL co-target verification");
  }
  const untouched=files.filter(f=>!seasons.some(s=>f==="uel-"+s+".json")&&!(joint&&ueclTargets.includes(f)));let rendered=0;
- for(const f of untouched){const before=read(base,f),after=read(cwd,f);assert.deepEqual(after,before,f+" data changed outside target");checkUefaDisplay(after);rendered++}
+ for(const f of untouched){const before=read(base,f),after=read(cwd,f);checkSeasonDobDelta(f,before,after);checkUefaDisplay(after);rendered++}
  function bestXi(dir){const r=spawnSync(process.execPath,["scripts/verify-uefa-best-xi-completeness.mjs"],{cwd:dir,encoding:"utf8",maxBuffer:16*1024*1024});if(r.error)throw r.error;const report=JSON.parse((r.status===0?r.stdout:r.stderr).trim());assert.equal(report.totalFiles,61);return report.errors||[];}
  const baseline=bestXi(base),current=bestXi(cwd),remaining=new Map();
  for(const e of baseline)remaining.set(e,(remaining.get(e)||0)+1);

@@ -1,6 +1,7 @@
 // Historical UECL factual audit. Provisional ratings are not promoted.
 import fs from "node:fs";
 import path from "node:path";
+import {checkSeasonDobDelta} from "./check-season-dob-delta.mjs";
 import {checkUefaDisplay, checkMissingStats} from "./check-uefa-display.mjs";
 import {matchNotes} from "../assets/tournament.mjs";
 import {playerStats} from "../assets/archive.mjs";
@@ -37,7 +38,7 @@ for(const [i,s] of seasons.entries()){
 console.log(JSON.stringify({passed:true,summary},null,2));
 if(process.argv[2]==="--baseline"){
  const base=path.resolve(process.argv[3]),files=fs.readdirSync(path.join(cwd,"data")).filter(f=>/^(ucl|uel|uecl)-\d{4}-\d{2}\.json$/.test(f)),untouched=files.filter(f=>!seasons.some(s=>f==="uecl-"+s+".json"));
- for(const f of untouched){const before=read(base,f),after=read(cwd,f);assert.deepEqual(after,before,f+" data");checkUefaDisplay(after)}
+ for(const f of untouched){const before=read(base,f),after=read(cwd,f);checkSeasonDobDelta(f,before,after);checkUefaDisplay(after)}
  function bestXi(dir){const r=spawnSync(process.execPath,["scripts/verify-uefa-best-xi-completeness.mjs"],{cwd:dir,encoding:"utf8",maxBuffer:16*1024*1024});if(r.error)throw r.error;const report=JSON.parse((r.status===0?r.stdout:r.stderr).trim());assert.equal(report.totalFiles,files.length);return report.errors||[]}
  const baseline=bestXi(base),current=bestXi(cwd),remaining=new Map();for(const e of baseline)remaining.set(e,(remaining.get(e)||0)+1);
  const newErrors=current.filter(e=>{const n=remaining.get(e)||0;if(!n)return true;remaining.set(e,n-1);return false}),targetErrors=current.filter(e=>seasons.some(s=>e.startsWith("uecl-"+s+".json:")));

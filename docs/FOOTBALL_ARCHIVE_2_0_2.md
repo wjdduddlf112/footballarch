@@ -1,6 +1,6 @@
 # Football Archive 2.0.2 릴리스
 
-작업 브랜치는 `codex/football-archive-2-0-2`입니다. 2.0.1 기준 main은 `882b133508f86f1dbe4429217d6847eeca66b2dc`입니다. 첫 신원 정정은 PR #86의 `47f2be03d7ea999b45285fe11d175a9c076a8cd8`에 배포됐습니다. [실서비스](https://wjdduddlf112.github.io/footballarch/) · [PR #86](https://github.com/wjdduddlf112/footballarch/pull/86) · [진행 기록과 체크포인트](FOOTBALL_ARCHIVE_2_0_2_PROGRESS.md)
+작업 브랜치는 `codex/football-archive-2-0-2`입니다. 2.0.1 기준 main은 `882b133508f86f1dbe4429217d6847eeca66b2dc`입니다. 첫 신원 정정은 PR #86의 `47f2be03d7ea999b45285fe11d175a9c076a8cd8`에 배포됐습니다. [실서비스](https://wjdduddlf112.github.io/footballarch/) · [PR #86](https://github.com/wjdduddlf112/footballarch/pull/86) · [후속 PR #87](https://github.com/wjdduddlf112/footballarch/pull/87) · [진행 기록과 체크포인트](FOOTBALL_ARCHIVE_2_0_2_PROGRESS.md)
 
 ## 선수 원본과 통합 ID
 
@@ -28,6 +28,6 @@
 
 ## 시즌 감사와 검증
 
-- UEFA 8개 및 분데스리가 2개 감사의 과거 선수 후보군과 현행 게시 스냅샷 차이를 조정했습니다. Ligue 1의 레거시 브라우저 검사 7개를 현재 시즌·프로필 경로로 갱신했습니다. 기존 구조, 후보 수, 선수 출전 근거, 경기·대진과 현재 UI를 확인합니다.
+- UEFA 8개 및 분데스리가 2개 감사의 과거 선수 후보군과 현행 게시 스냅샷 차이를 조정했습니다. Ligue 1의 레거시 브라우저 검사 7개와 La Liga의 검사 6개를 현재 시즌·프로필 경로로 갱신했습니다. 기존 구조, 후보 수, 선수 출전 근거, 경기·대진과 현재 UI를 확인합니다.
 - UEFA Best XI 불일치 13건 중 6건은 독립 평가 메타데이터와 과거 가져오기 분포의 차이였습니다. 남은 7건은 잠정 XI 전술과 포지션별 순위의 차이입니다. 원래 선정과 차이 사유를 기록했고 평가 변경에는 추가 근거가 필요합니다. [XI 비교 감사](../audit/uefa-xi-selection-discrepancies-2-0-2.json)
 - 핵심 변경은 `data/player-master.json`, `data/player-dob-standard.json`, `data/club-master.json`, `data/emblems.json`, `data/players/`와 시즌 원본·감사·공통 UI입니다. Node 자동 테스트 15개, 관련 구조 감사 38개, 유럽대항전과 분데스리가 및 Ligue 1 Chromium 브라우저를 확인했습니다. GitHub Actions와 Pages 최종 결과는 [진행 기록](FOOTBALL_ARCHIVE_2_0_2_PROGRESS.md)에서 확인합니다.
