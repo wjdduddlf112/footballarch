@@ -41,11 +41,26 @@ jobs:
           node scripts/verify-uel-2008-09-2016-17-audit.mjs
           node scripts/verify-ucl-2017-18-2025-26-audit.mjs
           node scripts/verify-uel-2017-18-2025-26-audit.mjs
-      - name: Install Chromium and WebKit
-        run: |
-          npm install --prefix "$RUNNER_TEMP/archive-browser" --no-package-lock playwright@1.56.1
-          "$RUNNER_TEMP/archive-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+  browsers:
+    needs: archive
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright driver for the bundled browsers
+        run: npm install --prefix "$RUNNER_TEMP/archive-browser" --no-package-lock playwright@1.56.1
       - name: Verify desktop and mobile browser flows
+        shell: bash
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/archive-browser/node_modules/playwright/index.mjs
         run: |

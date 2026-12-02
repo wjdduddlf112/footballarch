@@ -9,15 +9,15 @@
 | ID | 상태 | 범위 |
 | --- | --- | --- |
 | INIT | VERIFIED | 원격 main과 #87/#88 상태 대조, README와 기존 2.0·2.0.2 기록 및 인계 확인, 브랜치와 진행 기록 생성 |
-| P1-PR89 | IN_PROGRESS | UEFA XI 7건 내용·후보와 전술 근거 검증, 취소 검사 재실행, 정상 검사 후 병합 |
-| P1-PR90 | IN_PROGRESS | PR #89 의존 관계, 동일 날짜 22그룹과 이전 커리어 19명·26시즌 기록 확인, 정상 검사 후 병합 |
+| P1-PR89 | VERIFIED | UEFA XI 7건 내용·후보와 전술 근거 검증, 취소 검사 재실행, 정상 검사 후 병합 |
+| P1-PR90 | VERIFIED | PR #89 의존 관계, 동일 날짜 22그룹과 이전 커리어 19명·26시즌 기록 확인, 정상 검사 후 병합 |
 | P1-LEGACY | TODO | #84·#85·#59 및 #1~#5·#12·#29 최신 main과 항목별 대조, 대체 근거·잔여 유효 범위 기록 |
 | P1-IDENTITY | TODO | #88 누락 24행 및 17개 ID 통합, 파생 참조·이전 주소·World/Hall 보존 검증, 동명·구단·한국어 이름 잔여 조사 |
 | P2-WORLD | IN_PROGRESS | 8,294건의 기존 추정/검토 근거 대조, 실제 시즌·포지션·이전 시즌 및 공식 평가 정책 확인, 3구간 평가 검토 |
 | P2-XI-HALL | IN_PROGRESS | 27개 시즌 XI와 5시즌 명예의 전당 기준 재생성·평가 정합성 검증 |
 | P3-NATIONALITY | IN_PROGRESS | 출생 국가·국적·복수국적·대표팀 독립 조사, 미확인 정보는 공란 유지 |
 | P3-SCORERS | IN_PROGRESS | 미확인 이벤트의 날짜·득점·연장·승부차기·출처와 스코어 일치 대조 |
-| P3-CAREER | TODO | 선정 선수부터 실제 커리어, 재입단, 임대 및 시즌별 출전 기록 보완, #90 자료 재사용 |
+| P3-CAREER | IN_PROGRESS | 선정 선수부터 실제 커리어, 재입단, 임대 및 시즌별 출전 기록 보완, #90 자료 재사용 |
 | P4-CRESTS | TODO | 실제 등장 팀의 누락 표시, 역사 엠블럼, 출처·사용권·중복·디코딩 검증 |
 | P4-PHOTOS | TODO | Hall → World XI → World Class 순으로 동일성·출처·라이선스 확인된 사진 보완 |
 | P5-MANAGERS | IN_PROGRESS | 독립 감독 ID, 실제 재임·경기 귀속·통계, 1시즌 검증 후 27시즌과 수록 월드컵으로 확장 |
@@ -80,3 +80,9 @@ PR #89와 #90은 모두 열려 있고 일반 PR 검사가 취소됐습니다. #9
 - 2002 월드컵과 2023–24 Premier League·Bundesliga·UCL·UEL에서 14건을 개별 검토했습니다. FIFA 기술 보고서, 리그·UEFA 전술 분석, 실제 경기 기록을 연결했습니다. 2002 월드컵, Premier League, UEL의 Best Manager는 검토 범위를 표시한 잠정 결과입니다.
 - 2023–24 세계 평가에서는 클럽 대회 경기 기록이 남은 상위 후보 4명을 비교했습니다. 모든 대회의 후보 검토가 완료될 때까지 World Best Manager를 보류합니다. Manager Hall은 승인된 클럽 세계 평가에서 서로 다른 5시즌 이상을 집계하며, 현재 확정 헌액은 0명입니다.
 - 시즌 탭과 Best XI, World Managers, 선수와 분리된 Manager Hall, 구단 감독 경력, 개인 감독 평가 근거 화면을 연결했습니다. 감독 Node 검사 6개 및 Chromium 320·390·768·1440px를 통과했습니다. [감독 평가와 근거](../data/manager-assessments.json)
+
+## 기존 PR #89·#90 병합 및 통합
+
+- [PR #89](https://github.com/wjdduddlf112/footballarch/pull/89)는 UEFA XI 7건을 다시 대조했습니다. 잠정 XI 슬롯 4건을 수정하고 전술적 근거가 있는 3건을 유지했습니다. 데이터와 Chromium·WebKit 검사 통과 후 `5f2802d8ceed8226c3f30e9d53d99c7f2b1f7f78`로 병합했습니다. [검사](https://github.com/wjdduddlf112/footballarch/actions/runs/46870703882)
+- [PR #90](https://github.com/wjdduddlf112/footballarch/pull/90)는 #89가 병합된 main 위에서 검사를 다시 실행했습니다. 동일 생년월일 22그룹을 서로 다른 인물로 유지했고, 이전 커리어 19명·시즌 기록 26건을 `39a0c4dda45b94b8a7205e250228e94414044e3b`로 병합했습니다. [검사](https://github.com/wjdduddlf112/footballarch/actions/runs/46871449546)
+- GitHub Pages가 #90 병합 SHA로 배포를 완료했습니다. 2.1.0 작업 브랜치에는 두 PR을 포함했고, 기존 커리어 정보와 신규 국적을 함께 반영하도록 선수 프로필과 검색을 다시 생성했습니다.
