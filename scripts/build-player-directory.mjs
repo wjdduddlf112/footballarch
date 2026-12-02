@@ -26,12 +26,22 @@ function buildDirectory() {
   function profile(id, p) {
     if (!profiles.has(id)) profiles.set(id, {
       id, nameKo:p.nameKo || p.name || nameOf(p), nameOriginal:nameOf(p), born:validDate(p.born) ? p.born : null,
-      aliases:new Set(), countries:new Set(), country:null, records:[], selections:[], hallOfFame:false
+      aliases:new Set(), countries:new Set(), nationalities:new Set(), records:[], selections:[], hallOfFame:false
     });
     return profiles.get(id);
   }
   const master = read("player-master.json");
   const careers = read("early-careers.json");
+  const nationNames = new Map(Object.values(read("countries.json")).flatMap(country =>
+    country.names.map(label => [normalizeName(label),country.names[0]])));
+  const nationName = name => nationNames.get(normalizeName(name)) || name;
+  const sourceBindings = new Map();
+  for (const [id, entry] of Object.entries(master)) {
+    for (const key of entry.sourceKeys || []) {
+      if (sourceBindings.has(key)) throw new Error("Duplicate player binding: " + key);
+      sourceBindings.set(key,id);
+    }
+  }
   const clubs = read("clubs.json");
   const redirects = Object.fromEntries(Object.entries(master).flatMap(([id, entry]) =>
     entry.previousIds.map(old => [old, id])));
@@ -84,12 +94,16 @@ function buildDirectory() {
       if (!validDate(p.born)) stats.withoutBirthDate++;
       const legacy = !ambiguous && worldMatches?.size === 1 ? [...worldMatches][0] :
         "p-" + hash(key && !ambiguous ? key : context + ":" + p.id);
-      const playerId = redirects[legacy] || legacy;
+      const sourceKey = context + ":" + p.id;
+      const playerId = sourceBindings.get(sourceKey) || redirects[legacy] || legacy;
+      if (sourceBindings.has(sourceKey) && master[playerId].born !== p.born) {
+        throw new Error("Verified source date changed: " + sourceKey);
+      }
       const entry = profile(playerId,p);
-      aliases.set(context + ":" + p.id, playerId);
+      aliases.set(sourceKey, playerId);
       for (const name of namesFor(p)) entry.aliases.add(name);
-      if (p.nationality && typeof p.nationality === "string") entry.country ||= p.nationality;
-      if (competition === "worldcup" && p.nationalTeam) entry.countries.add(p.nationalTeam);
+      if (p.nationality && typeof p.nationality === "string") entry.nationalities.add(nationName(p.nationality));
+      if (competition === "worldcup" && p.nationalTeam) entry.countries.add(nationName(p.nationalTeam));
       const team = teams.get(p.club);
       const tier = normalizeTier(p.tier);
       const top = ["S","A+","A","A-"].includes(tier);
@@ -105,6 +119,10 @@ function buildDirectory() {
       entry.records.push(record);
       stats.records++;
     }
+  }
+
+  for (const key of sourceBindings.keys()) {
+    if (!aliases.has(key)) throw new Error("Verified source binding missing: " + key);
   }
 
   const inducted = new Set(hall.inducted.map(record => record.id));
@@ -136,17 +154,19 @@ function buildDirectory() {
     if (verified) {
       p.nameOriginal = verified.nameOriginal;
       p.nameKo = verified.nameKo;
+      p.born = verified.born ?? p.born;
       for (const alias of verified.aliases || []) p.aliases.add(alias);
       for (const alias of verified.excludeAliases || []) p.aliases.delete(alias);
     }
-    const country = p.country || (p.countries.size === 1 ? [...p.countries][0] : null);
+    const nationalities = verified?.nationalities?.map(nationName) || [...p.nationalities];
+    const country = nationalities[0] ?? (p.countries.size === 1 ? [...p.countries][0] : null);
     const tally = new Map();
     for (const {position} of p.records.length ? p.records : p.selections) tally.set(position,(tally.get(position) || 0) + 1);
     const primary = [...tally].sort((a,b) => b[1] - a[1] || positions.indexOf(a[0]) - positions.indexOf(b[0]))[0]?.[0] ?? null;
     p.records.sort((a,b) => Number(b.season.slice(0,4)) - Number(a.season.slice(0,4)) || a.competition.localeCompare(b.competition));
     p.selections.reverse();
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
-      country, nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      country, ...(nationalities.length ? {nationalities} : {}), nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
       ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
   });
