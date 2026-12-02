@@ -107,3 +107,7 @@ PR #89와 #90은 모두 열려 있고 일반 PR 검사가 취소됐습니다. #9
 - 사진 합집합을 기준으로 기존 365장에서 371장으로 증가했습니다. Hall 59/78→65/78, World XI 93/143→99/143, World Class 210/385→216/385입니다. [파일과 이용 조건](../audit/portraits-batch-2-1-0.json)
 - [PR #91](https://github.com/wjdduddlf112/footballarch/pull/91)은 `b9bdb3848b2de55034bda1cb8174a49492b8f563`로 병합됐습니다. [GitHub Pages](https://github.com/wjdduddlf112/footballarch/actions/runs/46873588431)에서 배포를 확인했습니다. 실서비스 파일 308/308개가 Git과 일치했고 Chromium 감독 화면 네 가지 화면 폭을 통과했습니다.
 - 후속 변경은 `codex/football-archive-2-1-0-followup`에서 이어갑니다. `git ls-remote origin refs/heads/codex/football-archive-2-1-0-followup`으로 마지막 원격 체크포인트를 확인할 수 있습니다.
+
+## 무득점 경기와 승부차기 구분
+
+- 출처가 있는 최종 스코어가 0–0이고 실제로 열린 267경기에 득점자 없음으로 기록했습니다. 승부차기 결과는 기존 필드를 유지했습니다. 전체 10,345경기 중 6,891경기가 확인됐고 3,454경기가 남았습니다. Node 검사 23개를 통과했습니다. [무득점 경기 대조 결과](../audit/scoreless-matches-2-1-0.json)
