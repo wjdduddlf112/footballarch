@@ -2,7 +2,7 @@ import {
   ageAt, ageReference, archivedSelection, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
 } from "./archive.mjs";
-import {competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
 import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
 import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs";
 
@@ -261,7 +261,10 @@ function standings(rows = data.standings || [], full = false){
 function renderTournament() {
   const target = $("content"), key = context(), sequence = request;
   const draw = () => mountTournament(target, data, {
-    team, teamName:id => [club(id).name,club(id).nameKo].filter(Boolean).join(" "),
+    team:(id,date) => teamMarkup(club(id),st.season,{date}), teamName:id => {
+      const entry = club(id), canonical = canonicalClub(entry);
+      return [entry.name,entry.nameKo,canonical.name,canonical.nameKo,...canonical.aliases || []].filter(Boolean).join(" ");
+    },
     state:tournamentState, scorers:scorers || {}
   });
   if (scorers) { draw(); return; }

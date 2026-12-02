@@ -132,6 +132,10 @@ test("historical asset editions are non-overlapping, attributed and present", ()
       assert(existsSync(new URL("../" + row.image,import.meta.url)),row.image);
     }
   }
+  const tottenham = data.teams.tottenham;
+  assert.equal(editionFor(tottenham,"2024-25","2024-11-17").through,2023);
+  assert.equal(editionFor(tottenham,"2024-25","2024-11-18").from,2024);
+  assert.equal(editionFor(tottenham,"2024-25").from,2024);
   for (const row of Object.values(data.photos)) {
     assert(row.license && row.credit && /^https:\/\//.test(row.source) && existsSync(new URL("../" + row.image,import.meta.url)));
   }

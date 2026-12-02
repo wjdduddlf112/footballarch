@@ -20,7 +20,7 @@ export function careerClubs(player,records,includeHistory) {
     if (!id) return;
     if (!clubs.has(id)) clubs.set(id,{id,team,season,seasons:new Set(),spells:[]});
     const club = clubs.get(id);
-    if (String(season) > String(club.season)) Object.assign(club,{team,season});
+    if (season && (!club.season || String(season) > String(club.season))) Object.assign(club,{team,season});
     return club;
   }
   for (const r of records.filter(r => r.competition !== "worldcup")) {
@@ -31,7 +31,7 @@ export function careerClubs(player,records,includeHistory) {
   }
   if (includeHistory) for (const spell of player.clubCareer?.spells || player.earlyCareer?.spells || []) {
     const team = {id:spell.clubId,name:spell.clubPage || spell.club};
-    const entry = add(team,spell.lastSeason || String(spell.through ?? spell.from));
+    const entry = add(team,spell.lastSeason ?? null);
     entry?.spells.push(spell);
   }
   const first = c => Math.min(...c.spells.map(s => s.from),...[...c.seasons].map(s => Number(s.slice(0,4))));

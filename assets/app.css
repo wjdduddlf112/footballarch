@@ -149,8 +149,8 @@ body.is-home .switchers,body.is-home .main-nav,body.is-home .season-heading { di
 .pitch-lines i:nth-child(4) { bottom:0; border-top:1px solid var(--pitch-line); border-bottom:0; }
 .archive-slot { position:absolute; transform:translate(-50%,-50%); z-index:1; display:flex; flex-direction:column; align-items:center; gap:3px; width:21%; min-width:0; text-align:center; text-decoration:none; color:#f7fbf8; }
 .archive-slot:hover .slot-label,.archive-slot:focus-visible .slot-label { color:#ffe3a5; }
-.slot-crest { display:grid; place-items:center; width:46px; height:46px; }
-.slot-crest .archive-crest { width:100%; height:100%; }
+.slot-crest { --slot-crest-size:46px; display:grid; place-items:center; width:var(--slot-crest-size); height:var(--slot-crest-size); }
+.slot-crest .archive-crest { width:var(--slot-crest-size); height:var(--slot-crest-size); }
 .slot-crest .archive-flag { width:86%; height:auto; }
 .slot-crest .crest-fallback { width:100%; height:100%; background:#16352b; border:0; }
 .slot-position { font-size:.68rem; line-height:1; color:#d9e9de; font-weight:680; }
@@ -267,7 +267,7 @@ body[data-cup-year="2026"] { --accent:#a3d5ea; --cup-a:#a44346; --cup-b:#357155;
   .stat-grid { grid-template-columns:1fr; }
   .season-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .archive-pitch { height:clamp(700px,170vw,730px); }
-  .slot-crest { width:37px; height:37px; }
+  .slot-crest { --slot-crest-size:37px; }
   .archive-slot { width:22%; gap:2px; }
   .slot-position,.archive-slot .tier { font-size:.61rem; }
   .slot-team { font-size:.59rem; }

@@ -41,15 +41,24 @@ export function teamName(team) {
 }
 
 const startYear = season => Number(String(season).slice(0,4));
-export function editionFor(entries, season) {
-  return (entries || []).find(entry => startYear(season) >= entry.from && startYear(season) <= entry.through);
+export function editionFor(entries,season,date) {
+  const year = startYear(season);
+  if (date) {
+    const dated = entries?.find(entry => (entry.fromDate || entry.throughDate) &&
+      date >= (entry.fromDate || entry.from + "-07-01") &&
+      date <= (entry.throughDate || (entry.through + 1) + "-06-30"));
+    if (dated) return dated;
+  }
+  return entries?.find(entry => year >= entry.from && year <= entry.through &&
+    (!date || (date >= (entry.fromDate || "") && date <= (entry.throughDate || "9999"))));
 }
 
-export function teamEdition(team,season,country) {
+export function teamEdition(team,season,country,date) {
   if (country) return;
   for (const key of [canonicalClub(team)?.id,team?.id,team?.name,team?.nameOriginal,...(reference(team)?.seasonIds || [])].filter(Boolean)) {
     const name = normalizeName(key);
-    const entry = editionFor(assets.teams[assets.aliases?.[name] || name],season);
+    const versions = assets.teams[assets.aliases?.[name] || name] || assets.teams[key];
+    const entry = editionFor(versions,season,date);
     if (entry) return entry;
   }
 }
@@ -67,14 +76,14 @@ function image(urls,short,classes,size,{tone,title} = {}) {
     data-image-fallback="${escape(short)}"${rest.length ? ' data-candidates="' + escape(JSON.stringify(rest)) + '"' : ""}>`;
 }
 
-export function crest(team,season,{country = false} = {}) {
+export function crest(team,season,{country = false,date} = {}) {
   const short = team?.abbr || String(team?.id || team?.name || "·").slice(0,3).toUpperCase();
   if (country) {
     const entry = nations.get(normalizeName(team?.id)) || nations.get(normalizeName(team?.name));
     const flag = entry?.flag || team?.flag;
     return image([entry?.image,flag && entry?.id !== "SCG" && "https://flagcdn.com/w80/" + flag + ".png"],short,"archive-flag",32);
   }
-  const historical = teamEdition(team,season), saved = reference(team);
+  const historical = teamEdition(team,season,country,date), saved = reference(team);
   const available = saved?.images || [];
   const cached = url => available.find(asset => asset.source === url)?.image || url;
   return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)],short,"archive-crest",32,{tone:historical?.tone});

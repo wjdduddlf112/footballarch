@@ -9,8 +9,8 @@ export function playerName(player, context) {
     ${player.nameOriginal || player.originalName ? `<small class="player-original">${escape(player.nameOriginal || player.originalName)}</small>` : ""}`;
 }
 
-export function teamMarkup(team, season, {country = false, flags = false} = {}) {
-  return `<span class="team-label">${crest(team, season, {country, flag:flags})}<span class="team-name">${escape(teamName(team))}</span></span>`;
+export function teamMarkup(team, season, {country = false, flags = false, date} = {}) {
+  return `<span class="team-label">${crest(team, season, {country, flag:flags, date})}<span class="team-name">${escape(teamName(team))}</span></span>`;
 }
 
 export function seasonPlayerTable(rows, {data, competition, context, team, selection}) {
