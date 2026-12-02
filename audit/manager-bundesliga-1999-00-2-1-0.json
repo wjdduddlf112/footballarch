@@ -7,7 +7,7 @@
     "fixtures": "https://raw.githubusercontent.com/datasets/football-datasets/main/datasets/bundesliga/season-9900.csv",
     "coachSource": "https://fubuli-statistik.de/saisonuebersicht/1999-00",
     "credit": "Football-Data match results (datasets/football-datasets mirror); DFB Datencenter and FuBuLi historical coach records",
-    "changes": "Mapped match results to existing club IDs; reconciled all 18 standings including Frankfurt's two-point deduction. Full-season coaching assignments for nine eligible clubs; non-eligible opponents have no manager attribution. Match assignments are based on documented season-long coaching, not individually checked match reports."
+    "changes": "Mapped match results to existing club IDs; reconciled all 18 standings including Frankfurt's two-point deduction. Full-season coaching assignments for nine eligible clubs; non-eligible opponents have no manager attribution. Match assignments are based on documented season-long coaching, not individually checked match reports. 1860 Munich's 21 and 27 November 1999 touchline assignments are corrected to interim coach Peter Pacult during Werner Lorant's suspension; season head-coach and match-level responsibility differ."
   },
   "eligibleTeams": [
     "bayern",
@@ -185,13 +185,13 @@
     {
       "id": "m-dfb-werner-lorant-1948-11-21",
       "team": "munich1860",
-      "matches": 34,
-      "w": 14,
+      "matches": 32,
+      "w": 13,
       "d": 11,
-      "l": 9,
-      "gf": 55,
-      "ga": 48,
-      "points": 53,
+      "l": 8,
+      "gf": 54,
+      "ga": 45,
+      "points": 50,
       "shootoutWins": 0,
       "shootoutLosses": 0,
       "firstMatch": "1999-08-13",
@@ -199,11 +199,34 @@
       "formations": [],
       "eligible": true,
       "teamType": "club",
-      "winRate": 0.4117647058823529,
-      "pointsPerGame": 1.5588235294117647,
+      "winRate": 0.40625,
+      "pointsPerGame": 1.5625,
       "competition": "bundesliga",
       "season": "1999-00",
       "name": "Werner Lorant"
+    },
+    {
+      "id": "m-bundesliga-history-peterpacult",
+      "team": "munich1860",
+      "matches": 2,
+      "w": 1,
+      "d": 0,
+      "l": 1,
+      "gf": 1,
+      "ga": 3,
+      "points": 3,
+      "shootoutWins": 0,
+      "shootoutLosses": 0,
+      "firstMatch": "1999-11-21",
+      "lastMatch": "1999-11-27",
+      "formations": [],
+      "eligible": true,
+      "teamType": "club",
+      "winRate": 0.5,
+      "pointsPerGame": 1.5,
+      "competition": "bundesliga",
+      "season": "1999-00",
+      "name": "Peter Pacult"
     },
     {
       "id": "m-club-5cc8ebb751fe7021",
@@ -253,8 +276,24 @@
     }
   ],
   "limitations": [
-    "Match-level coaching assignments based on documented season-long coaching; individual match reports not independently checked.",
+    "Match-level coaching assignments based on documented tenures with two independently sourced suspension replacements; not every individual match report checked.",
     "Nationalities and exact appointment dates not inferred.",
     "No evaluation changes."
+  ],
+  "corrections": [
+    {
+      "type": "touchline_caretaker",
+      "fixtures": [
+        "1999-11-21:duisburg:munich1860",
+        "1999-11-27:munich1860:bayern"
+      ],
+      "from": "m-dfb-werner-lorant-1948-11-21",
+      "to": "m-bundesliga-history-peterpacult",
+      "sources": [
+        "https://fubuli-statistik.de/trainer-detail/pacult-peter",
+        "https://www.welt.de/print-welt/article591073/Besinnungsurlaub-fuer-Werner-Lorant.html"
+      ],
+      "note": "Full-season head-coach record can include the two suspension matches; here each actual match is attributed once."
+    }
   ]
 }
