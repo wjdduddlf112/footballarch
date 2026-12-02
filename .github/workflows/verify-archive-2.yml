@@ -59,7 +59,9 @@ jobs:
           node scripts/verify-pl-2000-01-live.mjs
           node scripts/verify-bundesliga-2002-03-live.mjs
           node scripts/verify-bundesliga-2005-06-live.mjs
-          node scripts/verify-ligue1-2003-04-browser.mjs
+          for season in 2000-01 2003-04 2004-05 2007-08 2008-09 2009-10 2015-16; do
+            node "scripts/verify-ligue1-$season-browser.mjs"
+          done
           for year in {2012..2019}; do
             season="$year-$(printf '%02d' "$(( (year+1)%100 ))")"
             node "scripts/verify-uefa-$season-live.mjs"
