@@ -1,7 +1,8 @@
 import {competitions,escape,gridTable,normalizeName,profileLink,tierBadge} from "./archive.mjs";
 import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs";
-import {loadManagerDirectory,loadManagerMaster,managerLink,managerSearchRows} from "./manager-data.mjs";
+import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs";
 import {teamMarkup} from "./season.mjs";
+import {assessmentDetails,awardStatus} from "./manager-season.mjs";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
@@ -9,7 +10,9 @@ const displayName = manager => manager.nameKo || manager.nameOriginal;
 const heading = (name,details = "") => `<header class="pagehead"><div><h1>${escape(name)}</h1>${details}</div></header>`;
 const panel = (title,body) => `<section class="panel"><h2>${escape(title)}</h2>${body}</section>`;
 const clubLabel = row => row.teamType === "national" ? nationalityName(row.team) : teamName(canonicalClub({id:row.team}));
-const team = row => row.teamType === "national" ? nationality(row.team) : teamMarkup({id:row.team},row.season);
+const clubLink = id => "./clubs.html?id=" + encodeURIComponent(id);
+const team = row => row.teamType === "national" ? nationality(row.team) :
+  `<a href="${clubLink(row.team)}">${teamMarkup({id:row.team},row.season)}</a>`;
 const percent = n => (100*n).toFixed(1) + "%";
 const stats = row => [row.matches,row.w,row.d,row.l,row.gf,row.ga,percent(row.winRate),row.pointsPerGame.toFixed(2)].map(escape);
 const statHeaders = ["경기","승","무","패","득점","실점","승률","경기당 승점"];
@@ -17,7 +20,7 @@ const method = '<p class="muted small">연장전 스코어는 포함합니다. �
 const sourceLink = (url,text) => /^https:\/\//.test(url || "") ?
   `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(text)}</a>` : escape(text);
 
-function profile(manager,index) {
+function profile(manager,index,world) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
     `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" alt="">` : "";
@@ -26,10 +29,12 @@ function profile(manager,index) {
     ${portrait ? sourceLink(portrait.source,portrait.credit + " · " + portrait.license) : ""}
     <p><a href="./managers.html?view=compare&amp;a=${encodeURIComponent(manager.id)}">감독 비교</a>
     ${manager.playerId ? ` · <a href="${escape(profileLink(manager.playerId))}">선수 프로필</a>` : ""}</p></div></div>`;
-  const table = gridTable(["시즌 · 대회","팀","경기 확인 기간",...statHeaders,"주 포메이션","티어","순위"],manager.records.map(row => [
+  const table = gridTable(["시즌 · 대회","팀","경기 확인 기간",...statHeaders,"주 포메이션","티어","순위","평가"],manager.records.map(row => [
     escape(row.season + " · " + competitions[row.competition]),
     team(row),escape(row.firstMatch + " – " + row.lastMatch),...stats(row),
-    escape(row.formations[0]?.[0]),tierBadge(row.assessment?.tier),escape(row.assessment?.rank)
+    escape(row.formations[0]?.[0]),tierBadge(row.assessment?.tier),escape(row.assessment?.rank),
+    row.assessment ? (row.assessment.bestManager ? "Best Manager · " : "") + awardStatus[row.assessment.status] +
+      assessmentDetails(row.assessment) : "—"
   ]));
   const source = [...new Set(manager.records.map(row => index.editions[row.competition+"-"+row.season].source.url))];
   const credits = source.map(url => {
@@ -38,11 +43,18 @@ function profile(manager,index) {
   }).join("");
   const appointments = [...(manager.appointments || [])].sort((a,b) => b.start.localeCompare(a.start));
   const terms = appointments.length ? panel("확인된 부임·퇴임",gridTable(["팀","부임","퇴임","유형","출처"],appointments.map(term => [
-    teamMarkup({id:term.team},term.start.slice(0,4) + "-" + String((Number(term.start.slice(0,4))+1)%100).padStart(2,"0")),
+    teamMarkup({id:term.team},null,{date:term.start}),
     escape(term.start),escape(term.end),term.role === "caretaker" ? "임시" : "정식",sourceLink(term.source,"기록")
   ]))) : "";
+  const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
+    .filter(row => row.id === manager.id).map(row => ({...row,season})));
+  const inducted = managerHonors(world).find(row => row.id === manager.id);
+  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","평가"],ranked.map(row => [
+    escape(row.season),team({...row,teamType:"club"}),tierBadge(row.tier),row.rank,
+    (row.bestManager ? "World Best Manager · " : "") + awardStatus[row.status] + assessmentDetails(row)
+  ])) + (inducted ? '<p><a href="./hall-of-fame.html?view=managers">Manager Hall of Fame</a></p>' : "")) : "";
   content.innerHTML = heading(displayName(manager),details) +
-    terms + panel("감독 경력",method + table) +
+    terms + panel("감독 경력",method + table) + worldHonors +
     panel("자료 출처","<ul>" + credits + manager.sources.map(url => "<li>" + sourceLink(url,"감독 자료") + "</li>").join("") + "</ul>");
 }
 
@@ -104,12 +116,12 @@ function comparison(managers) {
   render();
 }
 
-Promise.all([loadManagerMaster(),loadManagerDirectory(),loadEmblems()]).then(([master,index]) => {
+Promise.all([loadManagerMaster(),loadManagerDirectory(),loadManagerAssessments(),loadEmblems()]).then(([master,index,assessments]) => {
   const rows = managerSearchRows(master,index.records);
   if (params.get("view") === "compare") comparison(rows);
   else if (params.has("id")) {
     const selected = rows.find(manager => manager.id === params.get("id"));
-    if (selected) profile(selected,index);
+    if (selected) profile(selected,index,assessments.world);
     else content.innerHTML = '<p class="empty">감독 기록을 찾을 수 없습니다.</p>';
   } else directory(rows);
 }).catch(() => { content.innerHTML = '<p class="empty">감독 기록을 불러올 수 없습니다.</p>'; });

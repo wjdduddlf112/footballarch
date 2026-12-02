@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync, readdirSync} from "node:fs";
-import {managerCompetitionRecords} from "../assets/manager-data.mjs";
+import {managerCompetitionRecords,managerHonors} from "../assets/manager-data.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL("../data/" + path,import.meta.url)));
 const managers = read("manager-master.json");
+const assessments = read("manager-assessments.json");
 const editions = readdirSync(new URL("../data/managers/",import.meta.url)).filter(file => /^worldcup-\d{4}\.json$/.test(file));
 
 test("World Cup manager records retain exact matches and coaching assignments", () => {
@@ -97,4 +98,48 @@ test("historical Premier League assignments use documented club and date windows
   const tottenham = redknapp.appointments.find(row => row.team === "tottenham");
   assert.equal(tottenham.start,"2008-10-26");
   assert.equal(tottenham.role,"permanent");
+});
+
+test("manager assessments preserve scope, rankings, source citations and independent awards", () => {
+  const playerIds = new Set(read("players/search.json")[0].map(row => row[0]));
+  const tiers = ["S","A+","A0","A-","B+","B0","B-","C+","C0","C-","D"];
+  const index = read("managers/index.json");
+  assert(Object.keys(managers).every(id => !playerIds.has(id) && (!managers[id].playerId || playerIds.has(managers[id].playerId))));
+  for (const [key,edition] of Object.entries(assessments.editions)) {
+    const eligible = new Map(managerCompetitionRecords(read("managers/" + key + ".json"))
+      .filter(row => row.eligible).map(row => [row.id + ":" + row.team,row]));
+    assert(edition.rankings.every(row => eligible.has(row.id + ":" + row.team)),key);
+  }
+  for (const [year,edition] of Object.entries(assessments.world)) {
+    for (const row of edition.rankings) {
+      assert(row.competitions.length > 0 && !row.competitions.includes("worldcup"));
+      assert(row.competitions.every(competition => index.records[row.id].some(record =>
+        record.competition === competition && record.season === year && record.eligible)));
+      assert(row.competitions.some(competition => assessments.editions[competition+"-"+year]?.rankings.some(result =>
+        result.id === row.id && tiers.indexOf(result.tier) >= 0 && tiers.indexOf(result.tier) <= 3)));
+    }
+  }
+  for (const edition of [...Object.values(assessments.editions),...Object.values(assessments.world)]) {
+    assert(edition.context);
+    assert.equal(new Set(edition.rankings.map(row => row.id)).size,edition.rankings.length);
+    assert(edition.rankings.filter(row => row.bestManager).length <= 1);
+    assert(edition.rankings.every((row,i) => row.rank === i+1 && tiers.includes(row.tier) &&
+      (!i || tiers.indexOf(row.tier) >= tiers.indexOf(edition.rankings[i-1].tier)) &&
+      (!row.bestManager || row.rank === 1) && row.reason && row.tactic &&
+      row.status === edition.status && row.sources.length && row.sources.every(source => source.startsWith("https://"))));
+  }
+});
+
+test("Manager Hall requires five distinct approved club seasons without requiring a win", () => {
+  const seasons = ["1999-00","2001-02","2004-05","2007-08","2008-09"];
+  const season = status => ({status,rankings:[
+    {id:"m-first",tier:"A0",status},{id:"m-first",tier:"A0",status},{id:"m-other",tier:"B+",status}
+  ]});
+  const world = Object.fromEntries(seasons.map((year,i) => [year,season(i === 4 ? "draft_unapproved" : "approved")]));
+  assert.deepEqual(managerHonors(world),[]);
+  world["2008-09"] = season("approved");
+  const [first] = managerHonors(world);
+  assert.equal(first.id,"m-first");
+  assert.equal(first.seasons.length,5);
+  assert.equal(first.bestManager,0);
 });

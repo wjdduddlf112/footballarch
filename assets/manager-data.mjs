@@ -60,3 +60,22 @@ export function managerSearchRows(master,records) {
   })).sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en"));
 }
 export const loadManagerCoverage = () => load("managers/coverage");
+
+
+export const loadManagerAssessments = () => load("manager-assessments");
+
+export function managerHonors(world) {
+  const entries = new Map();
+  for (const [season,edition] of Object.entries(world)) {
+    if (edition.status !== "approved") continue;
+    for (const row of edition.rankings) {
+      if (!["S","A+","A0","A","A-"].includes(row.tier) || row.status !== "approved") continue;
+      if (!entries.has(row.id)) entries.set(row.id,new Map());
+      entries.get(row.id).set(season,{...row,season});
+    }
+  }
+  return [...entries].map(([id,seasons]) => ({id,seasons:[...seasons.values()].sort((a,b) => b.season.localeCompare(a.season)),
+    bestManager:[...seasons.values()].filter(row => row.bestManager).length}))
+    .filter(row => row.seasons.length >= 5)
+    .sort((a,b) => b.seasons.length - a.seasons.length || b.bestManager - a.bestManager || a.id.localeCompare(b.id));
+}

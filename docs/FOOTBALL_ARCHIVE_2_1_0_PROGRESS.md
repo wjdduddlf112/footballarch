@@ -21,7 +21,7 @@
 | P4-CRESTS | TODO | 실제 등장 팀의 누락 표시, 역사 엠블럼, 출처·사용권·중복·디코딩 검증 |
 | P4-PHOTOS | TODO | Hall → World XI → World Class 순으로 동일성·출처·라이선스 확인된 사진 보완 |
 | P5-MANAGERS | IN_PROGRESS | 독립 감독 ID, 실제 재임·경기 귀속·통계, 1시즌 검증 후 27시즌과 수록 월드컵으로 확장 |
-| P5-EVALUATION | TODO | 시기·기대·전술·선수 활용 근거를 바탕으로 대회 및 세계 감독 평가와 감독 Hall 구축 |
+| P5-EVALUATION | IN_PROGRESS | 시기·기대·전술·선수 활용 근거를 바탕으로 대회 및 세계 감독 평가와 감독 Hall 구축 |
 | P6-UI | IN_PROGRESS | 감독 디렉터리·프로필·검색·비교, 기존 시즌·전술판·World·Hall·구단 화면 통합 |
 | P7-VERIFY | TODO | Node·데이터 참조·Chromium·WebKit 및 320/390/768/1440 화면 회귀 |
 | P8-DEPLOY | TODO | 독립적으로 완료된 변경을 PR·CI·main·Pages에서 검증, 최종 보고서 작성 |
@@ -74,3 +74,9 @@ PR #89와 #90은 모두 열려 있고 일반 PR 검사가 취소됐습니다. #9
 
 - 국적 미확인 5,938명 중 이름·생년월일·같은 시즌 소속팀과 실제 출전 기록이 유일하게 일치한 2,609명의 국적을 확인했습니다. 2,607명은 출생 국가도 별도 필드에 저장했습니다. 확인된 기존 국적과 대표팀 이력은 유지했습니다.
 - 단일 국적을 제공하는 출처이므로 복수 국적을 추론하지 않았습니다. 같은 시즌 소속팀이 일치하지 않거나 복수 후보가 남는 1,109건을 보류했습니다. 정적 프로필과 검색을 재생성했고 기존 자동 검사 15개를 통과했습니다. [국적 배치 근거](../audit/player-nationality-batch-2-1-0.json)
+
+## 대회 및 세계 감독 평가
+
+- 2002 월드컵과 2023–24 Premier League·Bundesliga·UCL·UEL에서 14건을 개별 검토했습니다. FIFA 기술 보고서, 리그·UEFA 전술 분석, 실제 경기 기록을 연결했습니다. 2002 월드컵, Premier League, UEL의 Best Manager는 검토 범위를 표시한 잠정 결과입니다.
+- 2023–24 세계 평가에서는 클럽 대회 경기 기록이 남은 상위 후보 4명을 비교했습니다. 모든 대회의 후보 검토가 완료될 때까지 World Best Manager를 보류합니다. Manager Hall은 승인된 클럽 세계 평가에서 서로 다른 5시즌 이상을 집계하며, 현재 확정 헌액은 0명입니다.
+- 시즌 탭과 Best XI, World Managers, 선수와 분리된 Manager Hall, 구단 감독 경력, 개인 감독 평가 근거 화면을 연결했습니다. 감독 Node 검사 6개 및 Chromium 320·390·768·1440px를 통과했습니다. [감독 평가와 근거](../data/manager-assessments.json)

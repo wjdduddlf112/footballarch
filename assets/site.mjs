@@ -5,7 +5,7 @@ import {loadManagerMaster,managerLink} from "./manager-data.mjs";
 const groups = [
   ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
   ["European Competitions", Object.entries(european).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
-  ["World Collection", [["World Class","./world.html"],["World Best XI","./world.html?view=xi"],["Hall of Fame","./hall-of-fame.html"]]],
+  ["World Collection", [["World Class","./world.html"],["World Best XI","./world.html?view=xi"],["World Managers","./world.html?view=managers"],["Hall of Fame","./hall-of-fame.html"]]],
   ["Players", [["Player Database","./players.html"],["Player Comparison","./compare.html"]]],
   ["Managers", [["Manager Database","./managers.html"],["Manager Comparison","./managers.html?view=compare"]]]
 ];

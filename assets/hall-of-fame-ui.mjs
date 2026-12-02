@@ -1,3 +1,4 @@
+import {mountManagerHall} from './manager-world.mjs';
 import {gridTable, normalizeName, normalizeTier, profileLink} from './archive.mjs';
 import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs';
 import {teamMarkup} from './season.mjs';
@@ -119,11 +120,21 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
   drawRows();
 }
 
+const managerView = new URLSearchParams(location.search).get("view") === "managers";
+const current = document.querySelector('[data-hall-kind="' + (managerView ? "managers" : "players") + '"]');
+current.classList.add("active");
+current.setAttribute("aria-current","page");
 try {
-  const [response, clubs] = await Promise.all([fetch('./data/world-index.json'), fetch('./data/players/world-teams.json'), loadEmblems(),loadPhotos()]);
-  if (clubs.ok) clubIndex = await clubs.json();
-  if (!response.ok) throw new Error('HTTP ' + response.status);
-  renderHall(aggregateWorld(await response.json()));
+  if (managerView) {
+    document.getElementById("hall-criterion").textContent = "World Class Manager 누적 5시즌 이상 선정 감독";
+    await loadEmblems();
+    await mountManagerHall(content);
+  } else {
+    const [response, clubs] = await Promise.all([fetch('./data/world-index.json'), fetch('./data/players/world-teams.json'), loadEmblems(),loadPhotos()]);
+    if (clubs.ok) clubIndex = await clubs.json();
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    renderHall(aggregateWorld(await response.json()));
+  }
 } catch (error) {
   content.textContent = 'Hall of Fame 기록을 불러올 수 없습니다.';
   console.error(error);
