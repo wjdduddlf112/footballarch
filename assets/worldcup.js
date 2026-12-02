@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r2";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
-} from "./archive.mjs";
-import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
-import {mountTournament, scorerData} from "./tournament.mjs";
+} from "./archive.mjs?v=20261203-r2";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r2";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r2";
+import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r2";
 
 const themes = {
   2002:{hosts:[["KOR","대한민국"],["JPN","일본"]]},
@@ -55,7 +55,7 @@ function overview() {
     </section>
     <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
     ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>
-    ${xi(false)}
+    <div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${section("Best XI",'<p class="muted small">대회 선정 선수와 전술 배치</p>',button("Best XI 보기","best"))}</div>
     ${section("World Cup Top Class", playerTable(shortlist.slice(0,8)), button("전체 보기","top"))}
     ${section("포지션별 선수 순위", '<div class="pills">' + positions.map(pos => `<button type="button" class="pill" data-position-link="${pos}">${pos}</button>`).join("") + "</div>", button("All Tiers","players"))}
     ${section("대회 결과", '<div class="pills">' + button("조별리그","groups") + button("토너먼트","knockout") + "</div>")}

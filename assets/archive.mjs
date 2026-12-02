@@ -1,4 +1,4 @@
-import {installTableSorting} from "./table-sort.mjs";
+import {installTableSorting} from "./table-sort.mjs?v=20261203-r2";
 
 export const tiers = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
 export const positions = ["GK", "CB", "LB", "RB", "DM", "CM", "CAM", "LW", "RW", "ST"];
@@ -184,3 +184,6 @@ export function matchesAge(value, band) {
   if (value === null) return false;
   return band === "22" ? value <= 22 : band === "23" ? value >= 23 && value <= 27 : band === "28" ? value >= 28 && value <= 32 : value >= 33;
 }
+
+// Do not substitute Korean aliases in displayed original names.
+export const originalLabel = (...values) => values.find(value => typeof value === "string" && value.trim() && !/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/u.test(value))?.trim() || "—";

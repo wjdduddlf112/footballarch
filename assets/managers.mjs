@@ -1,12 +1,12 @@
-import {competitions,escape,gridTable,normalizeName,profileLink} from "./archive.mjs";
-import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs";
-import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs";
-import {teamMarkup} from "./season.mjs";
-import {assessmentDetails,managerTierBadge} from "./manager-season.mjs";
+import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} from "./archive.mjs?v=20261203-r2";
+import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261203-r2";
+import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs?v=20261203-r2";
+import {teamMarkup} from "./season.mjs?v=20261203-r2";
+import {assessmentDetails,managerTierBadge} from "./manager-season.mjs?v=20261203-r2";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
-const displayName = manager => manager.nameOriginal || manager.nameKo;
+const displayName = manager => originalLabel(manager.nameOriginal);
 const heading = (name,details = "") => `<header class="pagehead"><div><h1>${escape(name)}</h1>${details}</div></header>`;
 const panel = (title,body) => `<section class="panel"><h2>${escape(title)}</h2>${body}</section>`;
 const clubLabel = row => row.teamType === "national" ? nationalityName(row.team) : teamName(canonicalClub({id:row.team}));
@@ -24,7 +24,7 @@ function profile(manager,index,world) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
     `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" alt="">` : "";
-  const details = `<div class="profile-header">${photo}<div>${manager.nameKo && manager.nameKo !== manager.nameOriginal ? `<p>${escape(manager.nameKo)}</p>` : ""}
+  const details = `<div class="profile-header">${photo}<div>
     <p class="muted">${escape(manager.born)} · ${manager.nationalities.map(nationality).join(" · ") || "—"}</p>
     ${portrait ? sourceLink(portrait.source,portrait.credit + " · " + portrait.license) : ""}
     <p><a href="./managers.html?view=compare&amp;a=${encodeURIComponent(manager.id)}">감독 비교</a>

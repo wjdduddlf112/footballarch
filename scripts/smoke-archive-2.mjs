@@ -103,7 +103,7 @@ async function parkRegression(page) {
   }
   await open(page,"players.html?id=p-ec4945c869d325a10d8c","#profile-career tbody");
   const header = page.locator(".profile-header");
-  assert.match(await header.innerText(),/박지성.*1981-02-25.*Korea Republic/s);
+  assert.match(await header.innerText(),/Park Ji-sung.*1981-02-25.*Korea Republic/s);
   assert.match(await header.getByText("비교에 추가").getAttribute("href"),new RegExp(canonical));
   const photo = header.locator("img.player-photo");
   assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
@@ -295,12 +295,13 @@ async function viewport(width) {
   await page.locator(".global-suggestions a").first().click();
   await page.locator(".profile-header").waitFor();
   assert.match(await page.locator("h1").innerText(),/Thierry Henry/);
-  assert.match(await page.locator(".profile-header").innerText(),/티에리 앙리/);
+  assert.doesNotMatch(await page.locator(".profile-header").innerText(),/티에리 앙리/);
 
   for (const league of ["premierleague","laliga","seriea","bundesliga","ligue1"]) {
-    await open(page,"?league=" + league + "&season=2005-06",".archive-pitch");
-    assert.equal(await page.locator(".archive-slot").count(),11);
+    await open(page,"?league=" + league + "&season=2005-06",".overview-selection");
+    assert.equal(await page.locator(".archive-pitch").count(),0);
     await page.locator('[data-tab="formation"]').click();
+    assert.equal(await page.locator(".archive-slot").count(),11);
     assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11);
     await page.locator('[data-tab="tiers"]').click();
     await page.locator('[data-filter="position"]').selectOption("LB");
@@ -339,16 +340,17 @@ async function viewport(width) {
 
   for (const year of [2002,2006,2010,2014,2018,2022,2026]) {
     const data = read("worldcup-" + year);
-    await open(page,"worldcup.html?year=" + year,".archive-pitch");
-    assert.equal(await page.locator(".archive-slot").count(),11);
-    assert.equal(await page.locator(".slot-team").count(),11);
+    await open(page,"worldcup.html?year=" + year,".overview-selection");
+    assert.equal(await page.locator(".archive-pitch").count(),0);
     const emblem = page.locator(".cup-symbol");
     await emblem.evaluate(img => { img.loading = "eager"; return img.decode(); });
     assert.match(await emblem.getAttribute("src"),new RegExp("wc-" + year + "-symbol"));
     assert.equal(await page.locator(".worldcup-hosts .archive-flag").count(),year === 2026 ? 3 : year === 2002 ? 2 : 1);
+    await page.locator('.main-nav [data-view="best"]').click();
+    assert.equal(await page.locator(".archive-slot").count(),11);
+    assert.equal(await page.locator(".slot-team").count(),11);
     assert.equal(await page.locator(".slot-crest .archive-flag").count(),11);
     if (year === 2006) await checkPitchLayout(page);
-    await page.locator('.main-nav [data-view="best"]').click();
     assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11);
     await page.locator('.main-nav [data-view="groups"]').click();
     await page.locator('[data-match-filter="group"]').selectOption("A");

@@ -1,8 +1,8 @@
-import {competitions,escape,gridTable,seasonLink} from "./archive.mjs";
-import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs";
-import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs";
-import {managerName} from "./manager-season.mjs";
-import {teamMarkup} from "./season.mjs";
+import {competitions,escape,gridTable,seasonLink} from "./archive.mjs?v=20261203-r2";
+import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261203-r2";
+import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r2";
+import {managerName} from "./manager-season.mjs?v=20261203-r2";
+import {teamMarkup} from "./season.mjs?v=20261203-r2";
 
 const root = document.getElementById("club-content");
 const query = new URLSearchParams(location.search);
@@ -22,7 +22,7 @@ try {
     const title = teamName(club);
     const coach = id => `<a href="${managerLink(id)}">${escape(managerName(master[id]))}</a>`;
     document.title = title + " · Football Archive";
-    root.innerHTML = `<header class="pagehead"><div><h1>${teamMarkup(club,records[0]?.season)}</h1><p>${escape(club.nameKo || club.name)}
+    root.innerHTML = `<header class="pagehead"><div><h1>${teamMarkup(club,records[0]?.season)}</h1><p>${escape(title)}
       ${club.country ? " · " + nationality(club.country) : ""}${club.city ? " · " + escape(club.city) : ""}</p></div></header>
       ${appointments.length ? '<section class="panel"><h2>확인된 부임·퇴임</h2>' +
         gridTable(["감독","부임일","퇴임일","유형"],appointments.map(row => [

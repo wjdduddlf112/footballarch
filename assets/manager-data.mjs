@@ -1,7 +1,7 @@
 const cache = new Map();
 function load(path) {
   if (!cache.has(path)) {
-    const request = fetch("./data/" + path + ".json").then(response => {
+    const request = fetch("./data/" + path + ".json", {cache:"no-cache"}).then(response => {
       if (!response.ok) throw new Error("Manager archive HTTP " + response.status);
       return response.json();
     }).catch(error => {

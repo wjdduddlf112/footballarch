@@ -1,4 +1,4 @@
-import {normalizeName, positions} from "./archive.mjs";
+import {normalizeName, positions} from "./archive.mjs?v=20261203-r2";
 
 export function playerBucket(value) {
   let hash = 2166136261;

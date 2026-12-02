@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r2";
 import {
-  ageAt, ageReference, archivedSelection, domestic, distributions, eligible, escape as esc,
+  ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
-} from "./archive.mjs";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs";
-import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs";
+} from "./archive.mjs?v=20261203-r2";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r2";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r2";
+import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r2";
 
 const $ = id => document.getElementById(id);
 const competitionGroups = {domestic:Object.entries(domestic), europe:Object.entries(european)};
@@ -45,7 +45,7 @@ const filter = () => {
 };
 const players = () => (data.players || []).filter(eligible).sort((a,b) =>
   positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity) ||
-  (a.nameOriginal || a.originalName || a.name || a.nameKo || "").localeCompare(b.nameOriginal || b.originalName || b.name || b.nameKo || "", "en"));
+  originalLabel(a.nameOriginal,a.originalName,a.name).localeCompare(originalLabel(b.nameOriginal,b.originalName,b.name),"en"));
 const escOptions = (options, selected) => options.map(([value, text]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(text)}</option>`).join("");
 
@@ -172,7 +172,7 @@ function overview() {
   const rankings = positions.map(pos => [pos,all.filter(p => p.position === pos).length]).filter(([,count]) => count);
   const qualified = (data.qualifiers || []).map(entry => `<button class="qual-item" type="button" data-club-go="${esc(entry.club)}">${team(entry.club)} <small>${esc(entry.competition)}</small></button>`).join("");
   const top = all.filter(topClass);
-  return `<div class="cards season-summary">${champions.join("")}</div>${seasonXi(false)}
+  return `<div class="cards season-summary">${champions.join("")}</div><div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${panel("Best XI",'<p class="muted small">시즌 선정 선수와 전술 배치</p>',go("formation","Best XI 보기"))}</div>
     ${panel(st.domain === "europe" ? "European Top Class" : "League Top Class", playerTable(top.slice(0,8)), go("top", "전체 보기"))}
     ${panel("포지션별 선수 순위", '<div class="pills">' + rankings.map(([pos, count]) => `<button class="pill" data-pos-go="${pos}">${pos} · ${count}명</button>`).join("") + "</div>", go("tiers","All Tiers"))}
     ${europeanSeason ? panel("Tournament", "<p class='muted'>라운드, 조별 순위, 경기 결과와 토너먼트 대진표</p>", go("table","경기 보기")) : panel("League Table", table.length ? standings(table.slice(0,5)) : '<p class="empty">순위표 기록 없음</p>', go("table","전체 순위"))}

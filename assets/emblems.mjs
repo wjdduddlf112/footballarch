@@ -1,5 +1,5 @@
-import {escape, normalizeName} from "./archive.mjs";
-import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs";
+import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r2";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r2";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, reference = () => undefined;
@@ -40,9 +40,9 @@ export function clubParts(team) { return splitClubLabel(team,reference); }
 
 export function teamName(team) {
   if (team?.name?.includes(" / ")) return clubParts(team).map(part =>
-    reference(part)?.name || part.nameOriginal || part.name || part.nameKo).join(" / ");
+    originalLabel(reference(part)?.name,part.nameOriginal,part.name)).join(" / ");
   const nation = nations.get(normalizeName(team?.id)) || nations.get(normalizeName(team?.name));
-  return reference(team)?.name || team?.nameOriginal || nation?.names?.[0] || team?.name || team?.nameKo || team?.id || "—";
+  return originalLabel(reference(team)?.name,team?.nameOriginal,nation?.names?.[0],team?.name,team?.id);
 }
 
 const startYear = season => Number(String(season).slice(0,4));
@@ -103,13 +103,13 @@ export function crest(team,season,{country = false,date} = {}) {
 }
 
 export function nationalityName(name) {
-  return nations.get(normalizeName(name))?.names?.[0] || name;
+  return originalLabel(nations.get(normalizeName(name))?.names?.[0],name);
 }
 
 export function nationality(name) {
   if (!name) return "—";
   const c = nations.get(normalizeName(name));
-  return c ? '<span class="team-label">' + crest(c,null,{country:true}) + escape(c.names?.[0] || c.nameKo) + '</span>' : escape(name);
+  return c ? '<span class="team-label">' + crest(c,null,{country:true}) + escape(originalLabel(c.names?.[0])) + '</span>' : escape(originalLabel(name));
 }
 export function competitionLogo(id,season,meta = {}) {
   const e = competitionEdition(id,season);

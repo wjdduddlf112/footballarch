@@ -1,7 +1,7 @@
-import {mountWorldManagers} from "./manager-world.mjs";
-import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge} from "./archive.mjs";
-import {crest, loadEmblems, teamName} from "./emblems.mjs";
-import {teamMarkup} from "./season.mjs";
+import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r2";
+import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r2";
+import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r2";
+import {teamMarkup} from "./season.mjs?v=20261203-r2";
 
 const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
@@ -11,7 +11,7 @@ const team = label => teamMarkup(club(label), season);
 const person = id => db.players[id] || {};
 const name = id => {
   const player = person(id);
-  return `<a class="player-link" href="${escape(profileLink(id,"world"))}">${escape(player.nameOriginal || player.nameKo)}</a>`;
+  return `<a class="player-link" href="${escape(profileLink(id,"world"))}">${escape(originalLabel(player.nameOriginal))}</a>`;
 };
 const fetchData = async path => {
   const response = await fetch(path);
@@ -50,7 +50,7 @@ function draw() {
     const tier = new Map([...(candidates || []).map(row => [row.playerId,row.worldTier]),...worldClass.rankings.map(row => [row.playerId,row.tier])]);
     const slots = bestXi.slots.map(row => {
       const p = person(row.playerId), c = club(row.club);
-      return {...row,label:row.slot || row.position,name:p.nameOriginal || p.nameKo,
+      return {...row,label:row.slot || row.position,name:originalLabel(p.nameOriginal),
         team:teamName(c),tier:tier.get(row.playerId),crest:crest(c,season),href:profileLink(row.playerId,"world")};
     });
     content.innerHTML = `<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>

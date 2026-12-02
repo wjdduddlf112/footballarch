@@ -1,6 +1,6 @@
-import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink} from "./archive.mjs";
-import {directorySearch, loadDirectory} from "./player-data.mjs";
-import {loadManagerMaster,managerLink} from "./manager-data.mjs";
+import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261203-r2";
+import {directorySearch, loadDirectory} from "./player-data.mjs?v=20261203-r2";
+import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r2";
 
 const groups = [
   ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
@@ -43,8 +43,8 @@ if (dialog) {
       const coaches = Object.entries(managers).filter(([,manager]) => [manager.nameKo,manager.nameOriginal,...manager.aliases]
         .some(name => normalizeName(name).includes(needle))).slice(0,5);
       const playerRows = matches.map(([id,ko,name,born,country,pos]) =>
-        `<a href="${escape(profileLink(id))}"><strong>${escape(name || ko)}</strong><span>선수 · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`);
-      const managerRows = coaches.map(([key,person]) => `<a href="${managerLink(key)}"><strong>${escape(person.nameOriginal || person.nameKo)}</strong>
+        `<a href="${escape(profileLink(id))}"><strong>${escape(originalLabel(name))}</strong><span>선수 · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`);
+      const managerRows = coaches.map(([key,person]) => `<a href="${managerLink(key)}"><strong>${escape(originalLabel(person.nameOriginal))}</strong>
         <span>감독</span></a>`);
       results.innerHTML = playerRows.length || managerRows.length ? playerRows.concat(managerRows).join("") :
         '<p class="muted">검색 결과 없음</p>';
