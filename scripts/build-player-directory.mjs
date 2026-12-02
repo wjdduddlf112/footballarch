@@ -152,7 +152,7 @@ function buildDirectory() {
   function clubTerms(p) {
     return [...p.records.flatMap(r => {
       const club = r.competition === "worldcup" ? null : clubFor({id:r.teamId,name:r.team});
-      return [r.team,r.teamKo,club?.name,club?.nameKo,r.clubAtTournament];
+      return [r.team,r.teamKo,club?.name,club?.nameKo,...(club?.aliases || []),...(club?.nameHistory || []).map(row => row.name),r.clubAtTournament];
     }),
       ...[...(p.earlyCareer?.spells || []),...(p.clubCareer?.spells || [])].flatMap(s => [s.club,s.clubPage,s.nameKo])].filter(Boolean);
   }

@@ -9,7 +9,7 @@ export function buildClubRegistry(master, catalog) {
     const images = records.filter(r => r.image).map(r => ({image:r.image,source:r.source}));
     const record = {...club,id,images,...(images[0] || {})};
     for (const oldId of club.seasonIds) ids.set(oldId,record);
-    const labels = [id,club.name,club.nameKo,...(club.aliases || []),...club.seasonIds];
+    const labels = [id,club.name,club.nameKo,...(club.aliases || []),...(club.nameHistory || []).map(row => row.name),...club.seasonIds];
     for (const raw of labels.filter(Boolean)) {
       const label = normalizeName(raw);
       if (!names.has(label)) names.set(label,record);
