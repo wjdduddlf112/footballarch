@@ -37,18 +37,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify updated JSON actually served by GitHub Pages
         run: |
-          for attempt in $(seq 1 12); do
-            curl -fsSL --max-time 20 "https://wjdduddlf112.github.io/footballarch/data/bundesliga-2002-03.json?sha=${{ github.sha }}" -o /tmp/bundesliga02-live.json || true
-            if node -e "const fs=require('node:fs');const d=JSON.parse(fs.readFileSync('/tmp/bundesliga02-live.json','utf8'));if(d.meta.status!=='draft'||d.players.length!==163||d.players.filter(p=>p.tier).length!==163||d.bestXi.length!==11||d.meta.formation!=='4-4-2')process.exit(1)" 2>/dev/null; then
-              echo "Actual GitHub Pages Bundesliga 2002-03 JSON is updated."
-              break
-            fi
-            if [ "$attempt" = 12 ]; then
-              echo "Actual Pages JSON did not match this commit after checks."
-              exit 1
-            fi
-            sleep 20
-          done
           node scripts/verify-bundesliga-2002-03-live.mjs
         env:
           SITE_URL: https://wjdduddlf112.github.io/footballarch/

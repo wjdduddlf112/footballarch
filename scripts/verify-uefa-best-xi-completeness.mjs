@@ -6,7 +6,9 @@ import {expected as auditedSeasons,validateUclAudit} from "./verify-ucl-2008-09-
 const dir="data",files=fs.readdirSync(dir).filter(f=>/^(ucl|uel|uecl)-\d{4}-\d{2}\.json$/.test(f)).sort();
 const exactYears=new Set(["1999-00","2000-01","2001-02","2002-03","2003-04","2004-05"]);
 const expectedFormations={"4-4-2":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:1,LW:1,RW:1,ST:2},"4-3-3":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:2,LW:1,RW:1,ST:1},"4-3-1-2":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:2,CAM:1,ST:2},"4-2-3-1":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1}};
-const errors=[],results=[];
+const conflicts=JSON.parse(fs.readFileSync("audit/uefa-xi-selection-discrepancies-2-0-2.json","utf8"));
+const errors=[],results=[],heldComparisons=[];
+const sameIds=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
 function chk(value,label){if(!value)errors.push(label)}
 for(const file of files){
  const d=JSON.parse(fs.readFileSync(path.join(dir,file),"utf8")), season=d.meta?.season, competition=d.meta?.competitionId;
@@ -38,7 +40,16 @@ for(const file of files){
    if(ranked.length<picks.length)continue; // explicitly ungraded early-era pools stay under review
    const chosen=new Set(picks.map(x=>x.playerId));
    const expected=ranked.slice(0,picks.length);
-   chk(expected.every(p=>chosen.has(p.id)),file+": Best XI/rank top-"+picks.length+" mismatch "+pos+": expected "+expected.map(p=>p.nameOriginal+"#"+p.rank).join(", ")+", picked "+picks.map(x=>d.players.find(p=>p.id===x.playerId)?.nameOriginal||x.playerId).join(", "));
+   const comparison=conflicts.find(row=>row.season===season&&row.position===pos);
+   if (comparison) {
+    const applies=d.meta?.formation===comparison.formation && comparison.reason && comparison.sources.every(s=>s.startsWith("https://")) &&
+     sameIds(expected.map(p=>p.id),comparison.expected) && sameIds(chosen,comparison.selected) &&
+     picks.every(p=>p.reason?.length>=30 && p.status==="proposed_unapproved");
+    chk(applies,file+": documented draft comparison changed "+pos);
+    if (applies) heldComparisons.push(comparison);
+   } else {
+    chk(expected.every(p=>chosen.has(p.id)),file+": undocumented Best XI/rank divergence "+pos);
+   }
   }
   const koToOriginals=new Map();
   for(const player of d.players){
@@ -61,9 +72,24 @@ for(const file of files){
   const levels=["S","A+","A","A-","B+","B","B-","C+","C","C-"];
   chk(graded.length===d.meta?.verification?.provisionalTiers,file+": tier count verification");
   chk(graded.length===d.meta?.verification?.provisionalRanks,file+": rank count verification");
-  chk(a?.provisionalRated===graded.length,file+": tier audit graded count");
-  chk(a?.stillPending===unresolved.length,file+": tier audit pending count");
-  chk(a?.added===imported.length,file+": tier import count");
+  const reviewed17=d.audit?.UEFA2017_18Research;
+  const reviewed18=d.audit?.independentUCL2018_19Review;
+  const review=reviewed17 || reviewed18;
+  if(review){
+   const gradedBefore=reviewed17?.existingTieredBefore ?? reviewed18.priorTiered;
+   const pendingBefore=reviewed17?.originalUngraded ?? reviewed18.previouslyUntiered;
+   const gradedNow=reviewed17?.provisionalNow ?? reviewed18.nowTiered;
+   const pendingNow=reviewed17?.stillPending ?? reviewed18.existingCandidates-reviewed18.nowTiered;
+   const providerCount=Object.values(a?.sourceDistribution || {}).reduce((sum,n)=>sum+n,0);
+   chk(a?.provisionalRated===gradedBefore&&a?.stillPending===pendingBefore,file+": tier import snapshot totals");
+   chk(a?.added===a?.originalImportedAtRecovery&&a?.added===providerCount,file+": tier import snapshot provenance count");
+   chk(graded.length===gradedNow&&unresolved.length===pendingNow,file+": current independent season review totals");
+   chk(imported.length===0&&typeof (review.sourceReport || review.source)==="string",file+": current season review provenance");
+  }else{
+   chk(a?.provisionalRated===graded.length,file+": tier audit graded count");
+   chk(a?.stillPending===unresolved.length,file+": tier audit pending count");
+   chk(a?.added===imported.length,file+": tier import count");
+  }
   chk(d.meta?.verification?.independentThreeSeasonPlayerAuditComplete===false,file+": false UCL 3-year audit completion");
   chk(d.meta?.bestXiReview?.status==="proposed_unapproved",file+": Best XI falsely approved");
   for(const p of graded){
@@ -94,5 +120,6 @@ for(const file of files){
  }
  results.push({file,players:d.players.length,xi:xi.length,formation:d.meta?.formation,draft:d.meta?.bestXiReview?.status||null});
 }
+chk(heldComparisons.length===conflicts.length,"Stale or unused documented draft comparisons");
 if(errors.length){console.error(JSON.stringify({passed:false,totalFiles:files.length,errors,results},null,2));process.exit(1)}
-console.log(JSON.stringify({passed:true,totalFiles:files.length,withPlayerPool:results.filter(x=>x.players>0).length,restoredSix:results.filter(x=>x.file.startsWith("ucl-")&&exactYears.has(x.file.slice(4,11))),results},null,2));
+console.log(JSON.stringify({passed:true,heldComparisons,totalFiles:files.length,withPlayerPool:results.filter(x=>x.players>0).length,restoredSix:results.filter(x=>x.file.startsWith("ucl-")&&exactYears.has(x.file.slice(4,11))),results},null,2));

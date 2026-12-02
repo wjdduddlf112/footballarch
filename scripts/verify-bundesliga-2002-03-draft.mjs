@@ -18,7 +18,7 @@ if(d.qualifiers.some(q=>d.standings.find(x=>x.club===q.club)?.competition!==q.co
 if(!ref||d.standings.some((r,i)=>['club','rank','played','wins','draws','losses','goalsFor','goalsAgainst','points'].some(k=>r[k]!==ref.standings?.[i]?.[k])))fail('shared verified Bundesliga table mismatch');
 if(d.players.length!==d.meta.candidateCount)fail('candidateCount mismatch');
 if(Object.keys(d.meta.clubTactics||{}).length!==9)fail('club tactics missing');
-if(d.players.length!==163)fail('expected 163 nominees');
+if(d.players.length+d.meta.segment1CorrectionAudit?.counts.removed!==163)fail('163 original nominees must reconcile with the sourced exclusions');
 for(const p of d.players){
   if(!p.id||ids.has(p.id))fail('duplicate/missing player ID '+p.id);
   ids.add(p.id);
@@ -39,7 +39,12 @@ for(const p of d.players){
     if(!valid||new Date(p.born+'T00:00:00Z').toISOString().slice(0,10)!==p.born)fail('invalid birthdate '+p.id);
   } else pending.push('birthdate missing '+p.id);
   if(!p.tierReview||!p.evidence?.officialRoster||!p.sources?.length)fail('DFB roster/grade evidence missing '+p.id);
-  if(p.leagueAppearances!=null&&!p.evidence?.currentSeason)fail('confirmed appearance without linked source '+p.id);
+  if(p.leagueAppearances!=null&&!p.evidence?.currentSeason) {
+    const documented=p.evidence?.segment1Corrections?.appearances;
+    if(documented?.value!==p.leagueAppearances||!documented?.sources?.some(url=>url.startsWith('https://'))) {
+      fail('confirmed appearance without linked source '+p.id);
+    }
+  }
   if(!p.threeSeasonReview?.status)fail('three-season evidence status missing '+p.id);
   if(p.threeSeasonReview.status!=='DFB_three_bundesliga_seasons_individual_appearances_goals_verified')pending.push('direct official 3-season league record pending '+p.id);
   if(p.positionVerification!=='verified')pending.push('exact primary position pending '+p.id);
@@ -81,6 +86,6 @@ threeSeasonIndividuallyVerified:d.players.filter(p=>p.threeSeasonReview?.status=
 worldClass:d.players.filter(p=>['S','A+'].includes(p.tier)).length,
 leagueTopClass:d.players.filter(p=>['S','A+','A','A-'].includes(p.tier)).length,
 tiers:counts,errors,pendingCount:pending.length,
-warning:'Structural validation checks 9 teams, nominated 11 starters each, tiers and XI; 61 candidates lack individually corroborated 2002-03 appearances and other 3-season/player-role evidence is pending.'};
+warning:'Structural validation checks 9 teams, nominated 11 starters each, tiers and XI; Current-season appearances are present for every included player; other three-season and role evidence is pending.'};
 process.stdout.write(JSON.stringify(summary,null,2)+'\n');
 if(errors.length)process.exitCode=1;

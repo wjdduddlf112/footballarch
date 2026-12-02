@@ -117,6 +117,9 @@ export async function verifyLiveSeason(competition, season, {regressions = [], o
     if (competition in domestic) {
       assert.equal(await content.locator("tbody tr").count(),data.standings.length);
     } else {
+      const groups = (data.groups || []).map(group => group.name || "Group " + (group.code ?? group.id ?? ""));
+      const visibleGroups = (await content.locator("h3").allTextContents()).filter(title => groups.includes(title));
+      assert.deepEqual(visibleGroups.sort(),groups.sort());
       await content.locator('[data-match-filter="round"]').selectOption("all");
       while (await content.locator("[data-more]").count()) await content.locator("[data-more]").click();
       assert.equal(await content.locator("[data-match-id]").count(),data.matches.length);
