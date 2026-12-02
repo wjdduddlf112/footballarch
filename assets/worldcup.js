@@ -1,3 +1,4 @@
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
@@ -15,7 +16,7 @@ const themes = {
   2022:{hosts:[["QAT","카타르"]]},
   2026:{hosts:[["CAN","캐나다"],["MEX","멕시코"],["USA","미국"]]}
 };
-const tabs = ["overview","best","top","players","groups","knockout","stats"];
+const tabs = ["overview","best","top","players","groups","knockout","stats","managers"];
 const content = document.getElementById("content");
 const defaults = () => ({position:"all", club:"all", tier:"all", age:"all", search:""});
 const filters = new Map();
@@ -118,7 +119,13 @@ function render() {
     });
     return;
   }
-  content.innerHTML = ({overview, best:() => xi(true), top:playerDirectory, players:playerDirectory, stats})[view]();
+  const managerPanel = '<div data-manager-season><p class="empty">확인된 감독 기록을 조회합니다.</p></div>';
+  content.innerHTML = ({overview, best:() => xi(true) + '<div data-best-manager></div>', top:playerDirectory,
+    players:playerDirectory, stats, managers:() => managerPanel})[view]();
+  const managers = content.querySelector("[data-manager-season]");
+  if (managers) mountSeasonManagers(managers,"worldcup",year,team);
+  const bestManager = content.querySelector("[data-best-manager]");
+  if (bestManager) mountBestManager(bestManager,"worldcup",year,team);
 }
 
 function navigate(next) {

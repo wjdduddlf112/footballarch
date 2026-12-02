@@ -23,4 +23,6 @@ for (const file of readdirSync(new URL("managers/",root)).filter(name => /^(?:wo
 for (const records of Object.values(entries)) records.sort((a,b) => b.firstMatch.localeCompare(a.firstMatch) ||
   a.competition.localeCompare(b.competition) || a.team.localeCompare(b.team));
 writeFileSync(new URL("managers/index.json",root),JSON.stringify({editions,records:entries}) + "\n");
+writeFileSync(new URL("managers/coverage.json",root),JSON.stringify(Object.fromEntries(
+  Object.entries(editions).map(([key,edition]) => [key,edition.coveredMatches]))) + "\n");
 console.log(Object.keys(editions).length + " editions, " + Object.values(entries).filter(rows => rows.length).length + " managers");

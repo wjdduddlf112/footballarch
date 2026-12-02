@@ -26,9 +26,26 @@ try {
     await pageAt("managers.html?view=compare&a=m-fjelstul-168&b=m-fjelstul-151");
     assert.match(await page.locator("#manager-comparison").innerText(),/거스 히딩크/);
     assert.match(await page.locator("#manager-comparison").innerText(),/셰놀 귀네슈/);
+    await page.goto(new URL("worldcup.html?year=2002&view=managers",root).href);
+    const cup = page.locator("[data-manager-season]");
+    await cup.getByRole("link",{name:"거스 히딩크",exact:true}).waitFor();
+    assert.match(await cup.innerText(),/64건/);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(new URL("index.html?league=premierleague&season=2023-24&view=managers",root).href);
+    const league = page.locator("[data-manager-season]");
+    await league.getByRole("link",{name:/Guardiola|과르디올라/}).waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(new URL("worldcup.html?year=2026&view=managers",root).href);
+    await page.getByText("이 시즌에 확인된 감독 기록이 없습니다.",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"선수·감독 검색"}).click();
+    const search = page.getByRole("dialog");
+    await search.getByRole("searchbox").fill("히딩크");
+    const coachLink = search.getByRole("link",{name:/거스 히딩크.*감독/});
+    await coachLink.waitFor();
+    assert.match(await coachLink.getAttribute("href"),/managers\.html\?id=m-fjelstul-168/);
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log(width + "px manager directory, profile and comparison passed");
+    console.log(width + "px manager directory, profile, comparison, seasons and global search passed");
   }
 } finally {
   await browser.close();

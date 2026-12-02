@@ -59,3 +59,4 @@ export function managerSearchRows(master,records) {
     id,...manager,records:records[id]
   })).sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en"));
 }
+export const loadManagerCoverage = () => load("managers/coverage");
