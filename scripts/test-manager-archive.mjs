@@ -80,3 +80,21 @@ test("club coaching records preserve candidate clubs, fixtures and computed poin
     }
   }
 });
+
+test("historical Premier League assignments use documented club and date windows", () => {
+  const index = read("managers/index.json");
+  assert.equal(Object.keys(index.editions).filter(key => key.startsWith("premierleague-")).length,27);
+  const [id,redknapp] = Object.entries(managers).find(([,person]) => person.nameOriginal === "Harry Redknapp");
+  for (const year of ["2007-08","2008-09"]) {
+    const edition = read("managers/premierleague-" + year + ".json");
+    for (const match of edition.matches) {
+      for (const side of [match.home,match.away]) {
+        if (side.managers.includes(id)) assert(redknapp.appointments.some(term =>
+          term.team === side.team && term.start <= match.date && (!term.end || match.date <= term.end)));
+      }
+    }
+  }
+  const tottenham = redknapp.appointments.find(row => row.team === "tottenham");
+  assert.equal(tottenham.start,"2008-10-26");
+  assert.equal(tottenham.role,"permanent");
+});

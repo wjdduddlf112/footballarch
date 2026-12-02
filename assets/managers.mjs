@@ -36,8 +36,13 @@ function profile(manager,index) {
     const edition = Object.values(index.editions).find(e => e.source.url === url);
     return `<li>${sourceLink(url,edition.source.credit)} · ${sourceLink(edition.source.license,"이용 조건")}</li>`;
   }).join("");
+  const appointments = [...(manager.appointments || [])].sort((a,b) => b.start.localeCompare(a.start));
+  const terms = appointments.length ? panel("확인된 부임·퇴임",gridTable(["팀","부임","퇴임","유형","출처"],appointments.map(term => [
+    teamMarkup({id:term.team},term.start.slice(0,4) + "-" + String((Number(term.start.slice(0,4))+1)%100).padStart(2,"0")),
+    escape(term.start),escape(term.end),term.role === "caretaker" ? "임시" : "정식",sourceLink(term.source,"기록")
+  ]))) : "";
   content.innerHTML = heading(displayName(manager),details) +
-    panel("감독 경력",method + table) +
+    terms + panel("감독 경력",method + table) +
     panel("자료 출처","<ul>" + credits + manager.sources.map(url => "<li>" + sourceLink(url,"감독 자료") + "</li>").join("") + "</ul>");
 }
 
