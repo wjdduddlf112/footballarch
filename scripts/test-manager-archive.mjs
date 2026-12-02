@@ -41,3 +41,42 @@ test("Korea 2002 and Sweden's joint managers keep distinct documented match reco
   assert.deepEqual(sweden.map(row => managers[row.id].nameOriginal).sort(),["Lars Lagerbäck","Tommy Söderberg"]);
   assert(sweden.every(row => row.matches === 4));
 });
+
+test("club coaching records preserve candidate clubs, fixtures and computed points", () => {
+  const files = readdirSync(new URL("../data/managers/",import.meta.url))
+    .filter(file => /^(?!worldcup)[a-z0-9]+-\d{4}-\d{2}\.json$/.test(file));
+  assert(files.length > 0);
+  const byManager = read("managers/index.json").records;
+  for (const file of files) {
+    const edition = read("managers/" + file);
+    const original = read(file);
+    const scope = original.standings ? original.qualifiers.map(row => row.club) : original.evaluatedClubs;
+    assert.deepEqual(edition.eligibleTeams,[...new Set(scope)].sort(),file);
+    const reference = new Map((original.matches || []).map(row => [
+      row.id || row.date + ":" + row.home + ":" + row.away,row
+    ]));
+    const fixtures = new Set();
+    for (const match of edition.matches) {
+      assert(!fixtures.has(match.id),file + ":" + match.id);
+      fixtures.add(match.id);
+      assert(match.sourceMatchId);
+      assert(match.score.every(value => Number.isInteger(value) && value >= 0));
+      if (!original.standings) {
+        const row = reference.get(match.id);
+        assert.deepEqual([match.date,match.home.team,match.away.team,...match.score],
+          [row.date,row.home,row.away,row.homeGoals,row.awayGoals]);
+      }
+      for (const side of [match.home,match.away]) {
+        assert(original.clubs.some(club => club.id === side.team) ||
+          original.standings?.some(tableRow => tableRow.club === side.team),file + ":" + side.team);
+        assert(side.managers.every(id => managers[id] && scope.includes(side.team)));
+      }
+    }
+    for (const entry of managerCompetitionRecords(edition)) {
+      assert.equal(entry.w + entry.d + entry.l,entry.matches);
+      assert.equal(entry.w*3 + entry.d,entry.points);
+      assert(byManager[entry.id].some(record => record.competition === edition.competition &&
+        record.season === edition.season && record.team === entry.team && record.matches === entry.matches));
+    }
+  }
+});

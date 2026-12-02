@@ -19,7 +19,7 @@ try {
     assert.equal(await results.locator("tbody tr").count(),1);
     await results.getByRole("link",{name:"거스 히딩크"}).click();
     await page.getByRole("heading",{name:"거스 히딩크",exact:true}).waitFor({timeout:15000});
-    const row = page.locator("tbody tr").filter({hasText:"2002"});
+    const row = page.locator("tbody tr").filter({has:page.getByText("2002 · FIFA World Cup",{exact:true})});
     assert.equal(await row.locator("td").nth(3).innerText(),"7");
     assert.equal(await row.locator("td").nth(4).innerText(),"3");
     assert.match(await page.locator(".profile-header").innerText(),/1946-11-08/);

@@ -6,7 +6,7 @@ const read = path => JSON.parse(readFileSync(new URL(path,root)));
 const master = read("manager-master.json");
 const entries = Object.fromEntries(Object.keys(master).sort().map(id => [id,[]]));
 const editions = {};
-for (const file of readdirSync(new URL("managers/",root)).filter(name => /^(?:worldcup-\d{4}|[a-z]+-\d{4}-\d{2})\.json$/.test(name)).sort()) {
+for (const file of readdirSync(new URL("managers/",root)).filter(name => /^(?:worldcup-\d{4}|[a-z0-9]+-\d{4}-\d{2})\.json$/.test(name)).sort()) {
   const edition = read("managers/" + file), key = file.slice(0,-5);
   const evaluations = new Map(edition.evaluations.map(row => [row.team + ":" + row.id,row]));
   editions[key] = {

@@ -33,6 +33,10 @@ def country(code):
     return COUNTRY_CODES.get(code, code)
 
 
+def fixture_key(date, home, away, goals_home, goals_away):
+    return date, tuple(sorted(((home, goals_home), (away, goals_away))))
+
+
 def import_managers(source, data, years):
     revision = (source / "commit").read_text().strip()
     if len(revision) != 40 or not all(char in "0123456789abcdef" for char in revision):
@@ -41,32 +45,37 @@ def import_managers(source, data, years):
     master_path = data / "manager-master.json"
     master = read_json(master_path) if master_path.exists() else {}
     people = {row["manager_id"]: row for row in csv_rows(source, "managers")}
-    fixtures = {row["match_id"]: row for row in csv_rows(source, "matches")}
+    fixtures = {}
+    for row in csv_rows(source, "matches"):
+        key = fixture_key(row["match_date"], country(row["home_team_code"]),
+                          country(row["away_team_code"]), int(row["home_team_score"]),
+                          int(row["away_team_score"]))
+        if key in fixtures:
+            raise ValueError(f"Fjelstul fixture identity is ambiguous: {key}")
+        fixtures[key] = row
     assignments = defaultdict(list)
     for row in csv_rows(source, "manager_appearances"):
         assignments[row["match_id"], country(row["team_code"])].append(row["manager_id"])
     output = data / "managers"
     output.mkdir(exist_ok=True)
+    editions = {}
     for year in years:
         edition = read_json(data / f"worldcup-{year}.json")
         ids = set()
         matches = []
         for game in edition["matches"]:
             match_id = game.get("sourceMatchId") or game["matchId"]
-            original = fixtures[match_id]
             home, away = (game[key] for key in ("home", "away"))
             home_goals, away_goals = (game[key] for key in ("homeGoals", "awayGoals"))
-            expected = (original["match_date"], country(original["home_team_code"]),
-                        country(original["away_team_code"]), int(original["home_team_score"]),
-                        int(original["away_team_score"]))
-            actual = (game["date"], home, away, home_goals, away_goals)
-            reversed_fixture = (expected[0], expected[2], expected[1], expected[4], expected[3])
-            if actual not in (expected, reversed_fixture) or match_id in ids:
-                raise ValueError(f"World Cup fixture mismatch {match_id}: {actual} vs {expected}")
+            key = fixture_key(game["date"], home, away, home_goals, away_goals)
+            original = fixtures.get(key)
+            if original is None or original["tournament_id"] != f"WC-{year}" or match_id in ids:
+                raise ValueError(f"World Cup fixture mismatch {match_id}: {key}")
+            source_match_id = original["match_id"]
             ids.add(match_id)
             sides = []
             for side, team in (("home", home), ("away", away)):
-                assigned = assignments[match_id, team]
+                assigned = assignments[source_match_id, team]
                 if not assigned or len(set(assigned)) != len(assigned):
                     raise ValueError(f"Invalid manager appearances for {match_id} {team}")
                 managers = []
@@ -93,7 +102,9 @@ def import_managers(source, data, years):
                 sides.append(team_data)
             match = {"id": match_id, "date": game["date"], "home": sides[0], "away": sides[1],
                      "score": [home_goals, away_goals]}
-            if game.get("extraTime"):
+            if source_match_id != match_id:
+                match["sourceMatchId"] = source_match_id
+            if game.get("extraTime") or game.get("goldenGoal"):
                 match["extraTime"] = True
             if penalties := game.get("penaltyShootout"):
                 match["penalties"] = [penalties["home"], penalties["away"]]
@@ -103,9 +114,11 @@ def import_managers(source, data, years):
                    "matches": matches, "evaluations": [],
                    "source": {"url": citation, "credit": ATTRIBUTION, "license": LICENSE,
                               "changes": "Selected archive editions and joined coaching appearances to verified scores."}}
-        write_json(output / f"worldcup-{year}.json", summary)
-        print(f"{year}: {len(matches)} verified fixtures")
+        editions[year] = summary
     write_json(master_path, dict(sorted(master.items())))
+    for year, summary in editions.items():
+        write_json(output / f"worldcup-{year}.json", summary)
+        print(f"{year}: {len(summary['matches'])} verified fixtures")
 
 
 if __name__ == "__main__":
