@@ -25,7 +25,8 @@ try {
     assert.equal(await row.locator(".manager-evidence").count(),0);
     assert.equal(await page.locator("#manager-content th").filter({hasText:"주 포메이션"}).count(),0);
     assert.equal(await page.locator(".manager-evaluation[open]").count(),0);
-    assert.match(await page.locator(".profile-header").innerText(),/거스 히딩크.*1946-11-08/s);
+    assert.match(await page.locator(".profile-header").innerText(),/1946-11-08/);
+    assert.doesNotMatch(await page.locator(".profile-header").innerText(),/거스 히딩크/);
     const photo = page.locator(".profile-header img.player-photo");
     assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 120; }));
     await page.getByRole("link",{name:/CC BY-SA 3\.0/}).waitFor();
@@ -66,6 +67,9 @@ try {
     const awardBox = await best.boundingBox();
     assert(width >= 1091 ? awardBox.x >= pitchBox.x + pitchBox.width - 1 : awardBox.y >= pitchBox.y + pitchBox.height - 1);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(new URL("index.html?league=premierleague&season=2005-06&view=overview",root).href);
+    await page.locator(".overview-manager").getByRole("link",{name:"José Mourinho",exact:true}).waitFor();
+    assert.equal(await page.locator(".archive-pitch").count(),0);
     await page.goto(new URL("index.html?league=premierleague&season=2005-06&view=formation",root).href);
     const plBest = page.locator("[data-best-manager]");
     await plBest.getByRole("link",{name:"José Mourinho",exact:true}).waitFor();
