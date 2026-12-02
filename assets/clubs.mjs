@@ -28,13 +28,18 @@ try {
       return year+"-"+String((year+1)%100).padStart(2,"0");
     });
     const available = [...new Map(records.map(row => [row.competition+":"+row.season,row])).values()];
-    const events = {...domestic,...european};
+    // Manager coverage is incomplete, so missing manager records must not hide a season or European competition.
+    const countryLeague = {ENG:"premierleague",WAL:"premierleague",ESP:"laliga",ITA:"seriea",GER:"bundesliga",FRA:"ligue1"}[club.country];
+    const domesticIds = new Set(available.filter(row=>Object.hasOwn(domestic,row.competition)).map(row=>row.competition));
+    if (countryLeague) domesticIds.add(countryLeague);
+    if (Object.hasOwn(domestic,requestedCompetition)) domesticIds.add(requestedCompetition);
+    const events = {...Object.fromEntries(Object.entries(domestic).filter(([id])=>!domesticIds.size || domesticIds.has(id))),...european};
     const period = seasons.includes(requestedSeason) ? requestedSeason : available[0]?.season || seasons.at(-1);
     const event = Object.hasOwn(events,requestedCompetition) ? requestedCompetition :
       available.find(row => row.season === period && Object.hasOwn(domestic,row.competition))?.competition ||
       available.find(row => row.season === period && Object.hasOwn(events,row.competition))?.competition ||
       available.find(row => Object.hasOwn(domestic,row.competition))?.competition ||
-      available.find(row => Object.hasOwn(events,row.competition))?.competition || Object.keys(domestic)[0];
+      available.find(row => Object.hasOwn(events,row.competition))?.competition || countryLeague || Object.keys(events)[0];
     const clubURL = (season,competition) => "./clubs.html?" + new URLSearchParams({id:club.id,season,competition}).toString();
     let seasonData = null;
     if (event && period) {
@@ -47,6 +52,7 @@ try {
     const standing = seasonData?.standings?.find(row => aliases.has(row.club));
     const coaches = records.filter(row => row.season === period && row.competition === event);
     const selected = event && period ? '<section class="panel club-season-record"><div class="section-heading"><h2>' + escape(period+" · "+competitions[event]) + '</h2><a href="'+escape(seasonLink(event,period))+'">대회 보기</a></div>' +
+      (!standing && !roster.length && !coaches.length ? '<p class="empty">선택한 시즌·대회의 구단 기록이 수록되어 있지 않습니다.</p>' : "") +
       (standing ? gridTable(["순위","경기","승","무","패","득점","실점","승점"],[[standing.rank,standing.played,standing.wins,standing.draws,standing.losses,standing.goalsFor,standing.goalsAgainst,standing.points].map(escape)]) : "") +
       '<h3>평가 선수</h3>' + (roster.length ? seasonPlayerTable(roster,{data:seasonData,competition:event,context:event+"-"+period,team:id=>teamMarkup({id},period)}) : '<p class="muted small">이 시즌에 수록된 평가 선수 기록이 없습니다.</p>') +
       '<h3>감독</h3>' + (coaches.length ? gridTable(["감독","경기","승","무","패"],coaches.map(row=>[coach(row.id),row.matches,row.w,row.d,row.l])) : '<p class="muted small">이 시즌에 수록된 감독 기록이 없습니다.</p>') + '</section>' : "";
