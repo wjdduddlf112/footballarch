@@ -17,6 +17,7 @@ const team = record => teamMarkup({id:record.teamId,name:record.team,nameKo:reco
 const recordIndex = (player, scope) => player.records.filter(record => scope === "all" || record.competition === scope);
 const achievement = record => [record.top ? "Top Class" : null, record.xi ? "Best XI · " + record.xi : null].filter(Boolean).join(" · ") || "—";
 const imageOrPlaceholder = p => playerPhoto(p.id);
+const playerNationality = p => p.nationalities?.length ? p.nationalities.map(nationality).join(" · ") : nationality(p.country);
 
 function heading(title, description) {
   document.title = title + " · Football Archive";
@@ -104,7 +105,7 @@ async function profile() {
   const compare = new URLSearchParams({p1:player.id});
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
-      <p>${escape(player.nameOriginal)}</p>${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${nationality(player.country)} · ${escape(player.primary)}</p>
+      <p>${escape(player.nameOriginal)}</p>${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${playerNationality(player)} · ${escape(player.primary)}</p>
       ${player.aliases.length ? `<p class="small">다른 표기 ${escape(player.aliases.join(" · "))}</p>` : ""}
       <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
@@ -189,7 +190,7 @@ function careerSummary(entry) {
   const sel = selections.filter(s => s.worldClass);
   const peak = tiers.find(t => sel.some(s => s.tier === t));
   return {
-    "국적":nationality(player.country),"생년월일":escape(player.born),"주요 소속팀":clubsHtml || "—",
+    "국적":playerNationality(player),"생년월일":escape(player.born),"주요 소속팀":clubsHtml || "—",
     "국가대표팀":player.nationalTeams.map(nationality).join(" · ") || "—","주 포지션":escape(player.primary),
     "수록 시즌 범위":escape([periods.length && [...new Set([periods[0],periods.at(-1)])].join(" ~ "),
       cups.length && "월드컵 " + cups.join(", ")].filter(Boolean).join(" · ") || null),

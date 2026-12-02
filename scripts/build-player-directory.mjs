@@ -33,6 +33,7 @@ function buildDirectory() {
   }
   const master = read("player-master.json");
   const careers = read("early-careers.json");
+  const sourcedNationalities = read("player-nationalities.json");
   const clubCareers = read("club-careers.json");
   const nationNames = new Map(Object.values(read("countries.json")).flatMap(country =>
     country.names.map(label => [normalizeName(label),country.names[0]])));
@@ -164,15 +165,19 @@ function buildDirectory() {
       for (const alias of verified.aliases || []) p.aliases.add(alias);
       for (const alias of verified.excludeAliases || []) p.aliases.delete(alias);
     }
-    const nationalities = verified?.nationalities?.map(nationName) || [...p.nationalities];
-    const country = nationalities[0] ?? (p.countries.size === 1 ? [...p.countries][0] : null);
+    const provenance = sourcedNationalities[p.id];
+    if (provenance && p.born !== provenance.born) throw new Error("Nationality identity mismatch: " + p.id);
+    const knownNationalities = verified?.nationalities?.map(nationName) || [...p.nationalities];
+    const nationalities = [...new Set([...knownNationalities,...(provenance?.nationalities || []).map(nationName)])];
+    const nationalTeams = [...p.countries];
+    const country = knownNationalities[0] ?? (nationalTeams.length === 1 ? nationalTeams[0] : nationalities[0] ?? null);
     const tally = new Map();
     for (const {position} of p.records.length ? p.records : p.selections) tally.set(position,(tally.get(position) || 0) + 1);
     const primary = [...tally].sort((a,b) => b[1] - a[1] || positions.indexOf(a[0]) - positions.indexOf(b[0]))[0]?.[0] ?? null;
     p.records.sort((a,b) => Number(b.season.slice(0,4)) - Number(a.season.slice(0,4)) || a.competition.localeCompare(b.competition));
     p.selections.reverse();
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
-      country, ...(nationalities.length ? {nationalities} : {}), nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      country, ...(nationalities.length ? {nationalities} : {}), nationalTeams, ...(provenance ? {nationalitySource:provenance.source} : {}), primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
       ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
       ...(clubCareers[p.id] ? {clubCareer:clubCareers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
@@ -182,7 +187,7 @@ function buildDirectory() {
   const clubNames = [...new Set(exportProfiles.flatMap(clubTerms))].sort();
   const clubNumbers = new Map(clubNames.map((name,i) => [name,i]));
   const search = exportProfiles.map(p => [p.id,p.nameKo,p.nameOriginal,p.born,p.country,positions.indexOf(p.primary),
-    p.aliases.length ? p.aliases : null,[...new Set(clubTerms(p).map(name => clubNumbers.get(name)))]]);
+    p.aliases.length ? p.aliases : null,[...new Set(clubTerms(p).map(name => clubNumbers.get(name)))],...(p.nationalities?.some(n => n !== p.country) ? [p.nationalities] : [])]);
   return {exportProfiles,aliases,search:[search,clubNames],worldTeams,stats,redirects};
 }
 
