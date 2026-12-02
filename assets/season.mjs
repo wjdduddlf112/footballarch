@@ -4,9 +4,8 @@ import {
 import {clubParts, crest, teamName} from "./emblems.mjs";
 
 export function playerName(player, context) {
-  const name = player.nameKo || player.name || player.nameOriginal;
-  return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}</a>
-    ${player.nameOriginal || player.originalName ? `<small class="player-original">${escape(player.nameOriginal || player.originalName)}</small>` : ""}`;
+  const name = player.nameOriginal || player.originalName || player.name || player.nameKo;
+  return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}</a>`;
 }
 
 export function teamMarkup(team, season, {country = false, flags = false, date} = {}) {
@@ -39,7 +38,7 @@ export function seasonBestXi({data, competition, context, season, team, findTeam
   const wc = competition === "worldcup";
   const slots = selection.map(slot => {
     const player = slot.player, club = findTeam(player.club);
-    return {...slot, href:profileLink(player.id, context), name:player.nameKo || player.name,
+    return {...slot, href:profileLink(player.id, context), name:player.nameOriginal || player.originalName || player.name || player.nameKo,
       tier:player.tier, team:teamName(club), crest:crest(club, season, {country:wc}), showTeam:wc};
   });
   return `<section class="panel season-best-xi"><div class="section-heading">
