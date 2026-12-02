@@ -1,7 +1,7 @@
 import {competitions,domestic,european,escape,gridTable,seasonLink,eligible} from "./archive.mjs?v=20261203-r5";
 import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261203-r5";
 import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
-import {managerName} from "./manager-season.mjs?v=20261203-r5";
+import {managerName} from "./manager-season.mjs?v=20261203-r7";
 import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261203-r5";
 
 const root = document.getElementById("club-content");
@@ -54,7 +54,7 @@ try {
     const selected = event && period ? '<section class="panel club-season-record"><div class="section-heading"><h2>' + escape(period+" · "+competitions[event]) + '</h2><a href="'+escape(seasonLink(event,period))+'">대회 보기</a></div>' +
       (!standing && !roster.length && !coaches.length ? '<p class="empty">선택한 시즌·대회의 구단 기록이 수록되어 있지 않습니다.</p>' : "") +
       (standing ? gridTable(["순위","경기","승","무","패","득점","실점","승점"],[[standing.rank,standing.played,standing.wins,standing.draws,standing.losses,standing.goalsFor,standing.goalsAgainst,standing.points].map(escape)]) : "") +
-      '<h3>평가 선수</h3>' + (roster.length ? seasonPlayerTable(roster,{data:seasonData,competition:event,context:event+"-"+period,team:id=>teamMarkup({id},period)}) : '<p class="muted small">이 시즌에 수록된 평가 선수 기록이 없습니다.</p>') +
+      '<h3>평가 선수</h3>' + (roster.length ? seasonPlayerTable(roster,{data:seasonData,competition:event,context:event+"-"+period,showTeam:false,team:id=>teamMarkup({id},period)}) : '<p class="muted small">이 시즌에 수록된 평가 선수 기록이 없습니다.</p>') +
       '<h3>감독</h3>' + (coaches.length ? gridTable(["감독","경기","승","무","패"],coaches.map(row=>[coach(row.id),row.matches,row.w,row.d,row.l])) : '<p class="muted small">이 시즌에 수록된 감독 기록이 없습니다.</p>') + '</section>' : "";
     const pos = seasons.indexOf(period);
     const step = (delta,label,mark) => {
