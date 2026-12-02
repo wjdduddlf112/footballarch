@@ -5,6 +5,7 @@ const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
 export const managerName = manager => manager.nameKo || manager.nameOriginal;
+export const managerTierBadge = value => tierBadge(value).replace(/>([ABC])<\/span>$/, ">$10</span>");
 
 async function getEdition(competition,season) {
   const coverage = await loadManagerCoverage();
@@ -28,17 +29,20 @@ export async function mountSeasonManagers(root,competition,season,team) {
         (assessments.get(b.team+":"+b.id)?.rank ?? Infinity) || a.team.localeCompare(b.team) ||
         a.firstMatch.localeCompare(b.firstMatch));
     const link = `<a href="./managers.html?competition=${escape(competition)}&amp;season=${escape(season)}">감독 디렉터리</a>`;
-    root.innerHTML = `<section class="panel"><div class="section-heading"><h2>감독 기록</h2>${link}</div>
+    const headers = ["순위","감독","팀","경기","승","무","패","득점","실점","티어"];
+    const table = records => gridTable(headers,records.map(row => {
+      const person = master[row.id], evaluation = assessments.get(row.team+":"+row.id);
+      return [escape(evaluation?.rank),`<a href="${managerLink(row.id)}">${escape(managerName(person))}</a>`,
+        team(row.team),...[row.matches,row.w,row.d,row.l,row.gf,row.ga].map(escape),managerTierBadge(evaluation?.tier)];
+    }));
+    const eligible = rows.filter(row => row.eligible), other = rows.filter(row => !row.eligible);
+    root.innerHTML = `<section class="panel manager-compact"><div class="section-heading"><h2>감독 기록</h2>${link}</div>
       <p class="muted small">확인 경기 ${escape(edition.matches.length)}건${edition.expectedMatches > edition.matches.length ?
         " / " + escape(edition.expectedMatches) + "건" : ""} · 연장전 포함 · 승부차기 별도</p>
-      ${assessment ? '<p class="muted small">' + escape(assessmentContext(assessment.context)) + '</p>' : ""}
-      ${gridTable(["순위","감독","팀","경기","승","무","패","득점","실점","포메이션","평가 대상","티어","평가 근거"],
-        rows.map(row => {
-          const person = master[row.id], assessment = assessments.get(row.team+":"+row.id);
-          return [escape(assessment?.rank),`<a href="${managerLink(row.id)}">${escape(managerName(person))}</a>`,
-            team(row.team),...[row.matches,row.w,row.d,row.l,row.gf,row.ga,row.formations[0]?.[0]].map(escape),
-            row.eligible ? "대상" : "—",tierBadge(assessment?.tier),assessmentDetails(assessment)];
-        }))}</section>`;
+      ${table(eligible)}
+      ${other.length ? '<h3 class="manager-other-heading">기타 감독 기록 (평가 대상 외)</h3>' + table(other) : ""}
+      ${assessment ? '<details class="manager-context"><summary>평가 범위 및 검수 상태</summary><p class="muted small">' + escape(assessmentContext(assessment.context)) + '</p></details>' : ""}
+      </section>`;
   } catch {
     if (root.isConnected) root.textContent = "감독 기록을 불러올 수 없습니다.";
   }
@@ -59,9 +63,11 @@ export async function mountBestManager(root,competition,season,team) {
 
 export function assessmentDetails(row) {
   if (!row) return "—";
-  const links = row.sources.map((source,index) =>
+  const links = (row.sources || []).map((source,index) =>
     `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">출처 ${index+1}</a>`).join(" · ");
-  return `<div class="manager-evidence"><p class="manager-tactic"><strong>전술</strong> ${escape(row.tactic)}</p><p class="manager-reason">${escape(row.reason)}</p><p class="manager-sources">${links}</p></div>`;
+  const tactic = row.tactic && !/^(시즌 전체 전술|경기별 선발 포메이션 빈도 미확보)/.test(row.tactic) ? '<p class="manager-tactic"><strong>전술</strong> ' + escape(row.tactic) + '</p>' : "";
+  const reason = String(row.reason || "").replace(/^(?:실제|등록) 지휘 \d+경기 \d+승 \d+무 \d+패, \d+점, \d+득점 \d+실점\.\s*/, "");
+  return `<div class="manager-evidence">${tactic}<p class="manager-reason">${escape(reason)}</p>${links ? '<p class="manager-sources">' + links + '</p>' : ""}</div>`;
 }
 
 export function renderManagerAward(root,assessment,master,team,title = "Best Manager") {
@@ -76,7 +82,7 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
   root.innerHTML = `<section class="${sidebar ? "xi-manager-card" : "panel manager-award"}"><h3>${escape(title)}</h3>
     <div class="xi-manager-team">${team(winner.team)}</div>
     <a class="xi-manager-name" href="${managerLink(winner.id)}">${escape(managerName(person))}</a>
-    <div>${tierBadge(winner.tier)}</div>
-    ${sidebar ? "" : assessmentDetails(winner)}
+    <div>${managerTierBadge(winner.tier)}</div>
+    
     </section>`;
 }
