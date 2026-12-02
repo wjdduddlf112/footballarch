@@ -77,6 +77,6 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
     <div class="xi-manager-team">${team(winner.team)}</div>
     <a class="xi-manager-name" href="${managerLink(winner.id)}">${escape(managerName(person))}</a>
     <div>${tierBadge(winner.tier)}</div>
-    ${assessmentDetails(winner)}
+    ${sidebar ? "" : assessmentDetails(winner)}
     </section>`;
 }

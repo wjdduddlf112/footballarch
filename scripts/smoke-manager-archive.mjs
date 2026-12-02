@@ -54,7 +54,7 @@ try {
     await best.getByRole("heading",{name:"Best Manager",exact:true}).waitFor();
     await best.getByRole("link",{name:"거스 히딩크",exact:true}).waitFor();
     assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
-    assert(await best.locator(".manager-reason").isVisible());
+    assert.equal(await best.locator(".manager-evidence").count(),0);
     assert(await best.locator(".xi-manager-team .team-label").isVisible());
     assert(!((await best.innerText()).includes("잠정 평가")));
     const pitchBox = await page.locator(".archive-pitch").boundingBox();
@@ -64,10 +64,13 @@ try {
     await page.goto(new URL("index.html?league=premierleague&season=2005-06&view=formation",root).href);
     const plBest = page.locator("[data-best-manager]");
     await plBest.getByRole("link",{name:"주제 무리뉴",exact:true}).waitFor();
-    assert(await plBest.locator(".manager-reason").isVisible());
-    assert.match(await plBest.innerText(),/91점/);
+    assert.equal(await plBest.locator(".manager-evidence").count(),0);
+    assert(!(await plBest.innerText()).includes("91점"));
     assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await plBest.getByRole("link",{name:"주제 무리뉴",exact:true}).click();
+    await page.locator("#manager-content h1").waitFor();
+    assert.match(await page.locator("#manager-content .manager-reason").allTextContents().then(x=>x.join(" ")),/91점/);
     await page.goto(new URL("index.html?league=bundesliga&season=1999-00&view=formation",root).href);
     await page.locator("[data-best-manager]").getByText("선정 기록 없음",{exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
