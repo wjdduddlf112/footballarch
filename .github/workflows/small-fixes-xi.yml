@@ -1,0 +1,33 @@
+name: Small fixes one-time XI rebuild
+on:
+  push:
+    branches: [audit/2-0-2-small-fixes]
+    paths: ['.github/workflows/small-fixes-xi.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/audit/2-0-2-small-fixes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply XI review and regenerate directory
+        run: node scripts/apply-uefa-xi-reassessment.mjs
+      - name: Validate archive and reproducibility
+        run: |
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/verify-world-integration.mjs
+          node scripts/audit-global-player-structure.mjs
+          git add data audit/uefa-xi-selection-discrepancies-2-0-2.json
+          node scripts/build-player-directory.mjs
+          git diff --exit-code -- data/players
+      - name: Commit verified outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix: reconcile seven UCL Best XI draft selections'
+          git push origin HEAD:refs/heads/audit/2-0-2-small-fixes
