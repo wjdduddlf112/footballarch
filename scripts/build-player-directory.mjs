@@ -7,7 +7,7 @@ import {
 } from "../assets/archive.mjs";
 import {aggregateWorld} from "../assets/hall-of-fame.mjs";
 import {playerBucket} from "../assets/player-data.mjs";
-import {buildClubRegistry} from "../assets/club-identity.mjs";
+import {buildClubRegistry,splitClubLabel} from "../assets/club-identity.mjs";
 
 const seasonPattern = /^(laliga|premierleague|seriea|bundesliga|ligue1|ucl|uel|uecl)-(\d{4}-\d{2})\.json$|^(worldcup)-(\d{4})\.json$/;
 const root = fileURLToPath(new URL("../data/", import.meta.url));
@@ -129,6 +129,8 @@ function buildDirectory() {
     if (!aliases.has(key)) throw new Error("Verified source binding missing: " + key);
   }
 
+  const worldTeams = Object.fromEntries([...teamAliases].filter(([,items]) => items.size === 1).map(([key,items]) => [key, [...items.values()][0]]));
+  const findWorldClub = team => clubFor(team) || worldTeams[normalizeName(team.name)];
   const inducted = new Set(hall.inducted.map(record => record.id));
   for (const [season, value] of Object.entries(world.seasons)) {
     const worldClass = new Map(value.worldClass.rankings.map(row => [worldAliases[row.playerId]?.playerId || row.playerId,row]));
@@ -137,18 +139,20 @@ function buildDirectory() {
       const entry = profiles.get(id), wc = worldClass.get(id), xi = worldXi.get(id);
       if (!entry) throw new Error("Unresolved World record: " + id);
       const label = (wc || xi).club;
-      const matches = teamAliases.get(normalizeName(label));
       const clubInSeason = entry.records.find(r => r.season === season && r.competition !== "worldcup" &&
         (normalizeName(r.team) === normalizeName(label) || normalizeName(r.teamKo) === normalizeName(label)));
-      const worldClub = clubInSeason ? {id:clubInSeason.teamId, name:clubInSeason.team, nameKo:clubInSeason.teamKo} :
-        matches?.size === 1 ? [...matches.values()][0] : {id:label,name:label};
+      const compact = club => ({id:club.id,name:club.name,nameKo:club.nameKo});
+      const parts = splitClubLabel({id:label,name:label},findWorldClub);
+      const worldClub = clubInSeason ? compact(clubFor({id:clubInSeason.teamId,name:clubInSeason.team}) ||
+        {id:clubInSeason.teamId,name:clubInSeason.team,nameKo:clubInSeason.teamKo}) :
+        parts.length === 1 ? compact(findWorldClub(parts[0]) || parts[0]) : {id:label,name:label};
+      if (parts.length === 1 && label) worldTeams[normalizeName(label)] = worldClub;
       entry.selections.push({season, club:worldClub, tier:normalizeTier(wc?.tier), position:wc?.position ?? xi?.primaryPosition,
         rank:wc?.rank, worldClass:!!wc, xi:xi?.slot || xi?.position});
         entry.hallOfFame = inducted.has(id);
     }
   }
 
-  const worldTeams = Object.fromEntries([...teamAliases].filter(([,items]) => items.size === 1).map(([key,items]) => [key, [...items.values()][0]]));
   function clubTerms(p) {
     return [...p.records.flatMap(r => {
       const club = r.competition === "worldcup" ? null : clubFor({id:r.teamId,name:r.team});

@@ -251,14 +251,16 @@ test("Club Master maps every catalog ID once and preserves distinct season oppon
     return c.seasonIds;
   });
   assert.equal(new Set(linked).size,linked.length);
-  assert.deepEqual(linked.sort(),Object.keys(catalog).sort());
+  assert.deepEqual([...linked,...master.ambiguousIds].sort(),Object.keys(catalog).sort());
   const club = buildClubRegistry(master,catalog);
   for (const [canonical,old] of [["tottenham","tottenham-hotspur"],["barcelona","barca"],
     ["barcelona","fc-barcelona"],["bayern","bayern-munchen"],["mancity","manchester-city"],["manutd","manchester-united"],
     ["inter","internazionale"],["psg","paris-saint-germain"],["monaco","as-monaco"],["sporting","sportingcp"],["roma","as-roma"]]) {
     assert.equal(club({id:old}).id,canonical);
   }
-  assert.notEqual(club({id:"maccabi"}).id,club({id:"maccabi-tel-aviv"}).id);
+  assert.equal(club({id:"maccabi"}),undefined);
+  assert.equal(club({id:"maccabi",name:"Maccabi Haifa FC"}).id,"maccabi-haifa");
+  assert.equal(club({id:"maccabi",name:"Maccabi Tel-Aviv FC"}).id,"maccabi-tel-aviv");
   assert.notEqual(club({id:"aris"}).id,club({id:"aris-thessaloniki"}).id);
   for (const name of sources.filter(n => !n.startsWith("worldcup-"))) {
     const teams = read("data/" + name).clubs;
@@ -282,5 +284,19 @@ test("corroborated homonyms retain every source row and redirect obsolete IDs", 
   }
   for (const group of verifiedDistinct) {
     assert.equal(new Set(group.profiles.map(p => get(p.id).born)).size,group.profiles.length,group.name);
+  }
+});
+
+test("previously confirmed dates keep their canonical player IDs and separate homonyms", () => {
+  const {players} = read("data/player-dob-standard.json");
+  const directory = new Map(read("data/players/search.json")[0].map(row => [row[0],row]));
+  const redirects = read("data/players/redirects.json");
+  for (const rule of players) {
+    assert.equal(directory.get(rule.canonicalProfileId)[3],rule.born,rule.name);
+    for (const id of [...rule.sourceProfiles.map(profile => profile.id),...rule.legacyRedirectIds]) {
+      if (id === rule.canonicalProfileId) continue;
+      assert(!directory.has(id),id);
+      assert.equal(redirects[id],rule.canonicalProfileId,id);
+    }
   }
 });

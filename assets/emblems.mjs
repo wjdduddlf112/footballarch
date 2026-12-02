@@ -1,5 +1,5 @@
 import {escape, normalizeName} from "./archive.mjs";
-import {buildClubRegistry} from "./club-identity.mjs";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, reference = () => undefined;
@@ -36,7 +36,11 @@ export function canonicalClub(team) {
   return reference(team) || team;
 }
 
+export function clubParts(team) { return splitClubLabel(team,reference); }
+
 export function teamName(team) {
+  if (team?.name?.includes(" / ")) return clubParts(team).map(part =>
+    reference(part)?.nameKo || part.nameKo || part.name).join(" / ");
   return reference(team)?.nameKo || team?.nameKo || team?.name || team?.id || "—";
 }
 
@@ -83,10 +87,18 @@ export function crest(team,season,{country = false,date} = {}) {
     const flag = entry?.flag || team?.flag;
     return image([entry?.image,flag && entry?.id !== "SCG" && "https://flagcdn.com/w80/" + flag + ".png"],short,"archive-flag",32);
   }
+  if (team?.name?.includes(" / ")) {
+    const parts = clubParts(team);
+    if (parts[0] !== team) return parts.length === 1 ? crest(parts[0],season,{date}) :
+      '<span class="multi-crest">' + parts.map(part => crest(part,season,{date})).join("") + '</span>';
+  }
   const historical = teamEdition(team,season,country,date), saved = reference(team);
   const available = saved?.images || [];
   const cached = url => available.find(asset => asset.source === url)?.image || url;
-  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)],short,"archive-crest",32,{tone:historical?.tone});
+  const blocked = assets.blockedClubImages?.[saved?.id] || [];
+  const candidates = [historical?.image,cached(team?.crestUrl),team?.crestUrl,
+    ...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)];
+  return image(candidates.filter(url => !blocked.includes(url)),short,"archive-crest",32,{tone:historical?.tone});
 }
 
 export function nationalityName(name) {

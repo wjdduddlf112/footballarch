@@ -1,5 +1,5 @@
 import {normalizeName} from "./archive.mjs";
-import {canonicalClub,teamName} from "./emblems.mjs";
+import {canonicalClub,clubParts,teamName} from "./emblems.mjs";
 import {teamMarkup} from "./season.mjs";
 
 function seasonPeriods(seasons) {
@@ -27,7 +27,7 @@ export function careerClubs(player,records,includeHistory) {
     add({id:r.teamId,name:r.team,nameKo:r.teamKo},r.season)?.seasons.add(r.season);
   }
   if (includeHistory) for (const row of player.selections) {
-    if (teamName(row.club) !== "—") add(row.club,row.season)?.seasons.add(row.season);
+    for (const team of clubParts(row.club)) if (teamName(team) !== "—") add(team,row.season)?.seasons.add(row.season);
   }
   if (includeHistory) for (const spell of player.clubCareer?.spells || player.earlyCareer?.spells || []) {
     const team = {id:spell.clubId,name:spell.clubPage || spell.club};

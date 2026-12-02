@@ -144,6 +144,15 @@ async function crestRegression(page) {
   assert(await tottenham.evaluate(async img => { await img.decode(); return img.naturalHeight >= 160; }));
   const photo = page.locator(".profile-header img.player-photo");
   assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
+  for (const [season,name,asset] of [
+    ["2002-03","마카비 하이파","7b9d6a2cbedda259"],
+    ["2004-05","마카비 텔아비브","uefa-57477"]
+  ]) {
+    await open(page,"?league=ucl&season=" + season + "&view=table",".tournament-results");
+    const team = page.locator(".match-row .team-label").filter({hasText:name}).locator('img[src*="' + asset + '"]').first();
+    await team.scrollIntoViewIfNeeded({timeout:10000});
+    assert(await team.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+  }
 }
 
 async function sortInWebKit(page) {
