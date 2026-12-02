@@ -283,9 +283,9 @@ body[data-cup-year="2026"] { --accent:#a3d5ea; --cup-a:#a44346; --cup-b:#357155;
 
 .collection-icon { flex:none; color:var(--accent); }
 .sort-column { display:inline-flex; gap:.25em; align-items:center; border:0; background:none; padding:.18rem 0; color:inherit; font:inherit; text-align:inherit; cursor:pointer; }
-.sort-column::after { content:"↕"; opacity:.42; }
-th[aria-sort="ascending"] .sort-column::after { content:"↑"; opacity:1; }
-th[aria-sort="descending"] .sort-column::after { content:"↓"; opacity:1; }
+.sort-icon { width:14px; height:14px; flex:0 0 14px; fill:none; stroke:#929dab; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+th[aria-sort] .sort-icon { stroke:var(--accent); }
+th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visibility:hidden; }
 .datagrid[style*="table-layout"] :is(td,th) { white-space:normal; overflow-wrap:break-word; }
 .datagrid td { vertical-align:middle; }
 .worldcup-edition .cup-symbol { width:clamp(64px,16vw,115px); height:clamp(64px,16vw,115px); object-fit:contain; margin-left:auto; flex:none; }

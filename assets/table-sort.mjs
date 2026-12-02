@@ -39,6 +39,16 @@ export function installTableSorting({tiers,positions}) {
       const button = document.createElement("button");
       button.type = "button"; button.className = "sort-column"; button.textContent = head.textContent;
       button.setAttribute("aria-label",head.textContent);
+      const icon = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      icon.setAttribute("class","sort-icon"); icon.setAttribute("viewBox","0 0 16 16");
+      icon.setAttribute("aria-hidden","true"); icon.setAttribute("focusable","false");
+      for (const [direction,points] of [["up","4 6 8 2 12 6"],["down","4 10 8 14 12 10"]]) {
+        const chevron = document.createElementNS(icon.namespaceURI,"polyline");
+        chevron.setAttribute("class","sort-" + direction);
+        chevron.setAttribute("points",points);
+        icon.append(chevron);
+      }
+      button.append(icon);
       head.replaceChildren(button); head.scope = "col";
     }
     const state = active.get(key(table));

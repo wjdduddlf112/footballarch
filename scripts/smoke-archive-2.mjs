@@ -132,7 +132,13 @@ async function releaseRegression(page,width) {
     .some(el => el.textContent.includes("아스널") && el.querySelector("img")?.naturalWidth && !el.querySelector("img").src.includes("arsenal-2002")));
   await page.unroute(blocked);
   const pts = standings.getByRole("button",{name:"PTS",exact:true});
+  const icon = pts.locator("svg.sort-icon[aria-hidden=true]");
+  assert.equal(await icon.locator("polyline:visible").count(),2);
+  const iconWidth = (await icon.boundingBox()).width;
   await pts.press("Enter");
+  assert.equal(await icon.locator(".sort-up").isVisible(),true);
+  assert.equal(await icon.locator(".sort-down").isVisible(),false);
+  assert.equal((await icon.boundingBox()).width,iconWidth);
   const col = await pts.evaluate(button => button.closest("th").cellIndex);
   const values = await standings.locator("tbody tr").evaluateAll((rows,i) => rows.map(r => Number(r.cells[i].textContent)),col);
   assert.deepEqual(values,[...values].sort((a,b) => a-b));
