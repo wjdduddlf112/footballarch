@@ -22,7 +22,7 @@ try {
     const title = teamName(club);
     const coach = id => `<a href="${managerLink(id)}">${escape(managerName(master[id]))}</a>`;
     document.title = title + " · Football Archive";
-    root.innerHTML = `<header class="pagehead"><div><h1>${teamMarkup(club,records[0]?.season)}</h1><p>${escape(club.name)}
+    root.innerHTML = `<header class="pagehead"><div><h1>${teamMarkup(club,records[0]?.season)}</h1><p>${escape(club.nameKo || club.name)}
       ${club.country ? " · " + nationality(club.country) : ""}${club.city ? " · " + escape(club.city) : ""}</p></div></header>
       ${appointments.length ? '<section class="panel"><h2>확인된 부임·퇴임</h2>' +
         gridTable(["감독","부임일","퇴임일","유형"],appointments.map(row => [
