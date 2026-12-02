@@ -6,7 +6,7 @@ import {assessmentDetails,managerTierBadge} from "./manager-season.mjs";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
-const displayName = manager => manager.nameKo || manager.nameOriginal;
+const displayName = manager => manager.nameOriginal || manager.nameKo;
 const heading = (name,details = "") => `<header class="pagehead"><div><h1>${escape(name)}</h1>${details}</div></header>`;
 const panel = (title,body) => `<section class="panel"><h2>${escape(title)}</h2>${body}</section>`;
 const clubLabel = row => row.teamType === "national" ? nationalityName(row.team) : teamName(canonicalClub({id:row.team}));
@@ -24,7 +24,7 @@ function profile(manager,index,world) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
     `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" alt="">` : "";
-  const details = `<div class="profile-header">${photo}<div><p>${escape(manager.nameOriginal)}</p>
+  const details = `<div class="profile-header">${photo}<div>${manager.nameKo && manager.nameKo !== manager.nameOriginal ? `<p>${escape(manager.nameKo)}</p>` : ""}
     <p class="muted">${escape(manager.born)} · ${manager.nationalities.map(nationality).join(" · ") || "—"}</p>
     ${portrait ? sourceLink(portrait.source,portrait.credit + " · " + portrait.license) : ""}
     <p><a href="./managers.html?view=compare&amp;a=${encodeURIComponent(manager.id)}">감독 비교</a>
@@ -93,9 +93,9 @@ function directory(managers) {
         (!filter.competition || row.competition === filter.competition) &&
         (!filter.tier || row.assessment?.tier === filter.tier)));
     result.innerHTML = `<p class="muted small">${candidates.length}명</p>` +
-      (candidates.length ? gridTable(["감독","원어명","국적","수록 팀·대회 기록"],candidates.map(manager => [
+      (candidates.length ? gridTable(["감독","국적","수록 팀·대회 기록"],candidates.map(manager => [
         `<a href="${managerLink(manager.id)}">${escape(displayName(manager))}</a>`,
-        escape(manager.nameOriginal),manager.nationalities.map(nationality).join(" · ") || "—",escape(manager.records.length)
+        manager.nationalities.map(nationality).join(" · ") || "—",escape(manager.records.length)
       ])) : '<p class="empty">검색 결과 없음</p>');
   };
   controls.addEventListener("input",render);
