@@ -9,6 +9,9 @@ on:
       - '*.html'
       - 'scripts/*archive-2.mjs'
       - 'scripts/build-player-directory.mjs'
+      - 'scripts/*manager*.mjs'
+      - 'scripts/import-*.py'
+      - 'scripts/audit-world-candidate-evidence.mjs'
       - 'scripts/verify-*.mjs'
       - 'audit/uefa-xi-selection-discrepancies-2-0-2.json'
       - '.github/workflows/verify-archive-2.yml'
@@ -28,10 +31,14 @@ jobs:
       - name: Validate the public archive and derived records
         run: |
           node scripts/build-player-directory.mjs
-          git diff --exit-code -- data/players
-          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/build-manager-directory.mjs
+          git diff --exit-code -- data/players data/managers/index.json data/managers/coverage.json
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-world-integration.mjs
+          node scripts/verify-held-same-date-groups.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- audit/world-candidate-evidence-summary-2-1-0.json
       - name: Cross-check season audits and UEFA Best XI
         run: |
           node scripts/verify-bundesliga-2002-03-draft.mjs
@@ -68,6 +75,8 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
           node scripts/smoke-archive-2.mjs
           PLAYWRIGHT_ENGINE=webkit node scripts/smoke-archive-2.mjs
+          node scripts/smoke-manager-archive.mjs
+          PLAYWRIGHT_ENGINE=webkit node scripts/smoke-manager-archive.mjs
           export SITE_URL=http://127.0.0.1:8765/
           node scripts/verify-ucl-2006-07-live.mjs
           node scripts/browser_smoke_bundesliga_2009_10.cjs

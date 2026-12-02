@@ -1,3 +1,4 @@
+import {mountWorldManagers} from "./manager-world.mjs";
 import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge} from "./archive.mjs";
 import {crest, loadEmblems, teamName} from "./emblems.mjs";
 import {teamMarkup} from "./season.mjs";
@@ -22,7 +23,7 @@ const fetchData = async path => {
 function route() {
   const query = new URLSearchParams(location.search);
   season = Object.hasOwn(db.seasons,query.get("season")) ? query.get("season") : Object.keys(db.seasons).sort().at(-1);
-  view = query.get("view") === "xi" ? "xi" : "class";
+  view = ["xi","managers"].includes(query.get("view")) ? query.get("view") : "class";
   draw();
 }
 
@@ -34,13 +35,18 @@ function navigate(nextSeason, nextView) {
 function draw() {
   const {worldClass,bestXi,candidates} = db.seasons[season];
   selector.value = season;
-  document.getElementById("world-heading").textContent = view === "class" ? "World Class" : "World Best XI";
-  document.getElementById("world-subtitle").textContent = season.replace("-","–") + " · 단일 시즌 평가";
+  document.getElementById("world-heading").textContent = ({class:"World Class",xi:"World Best XI",managers:"World Class Manager"})[view];
+  document.getElementById("world-subtitle").textContent = season.replace("-","–") + (view === "managers" ? " · 클럽 감독 평가" : " · 단일 시즌 평가");
   document.querySelectorAll("[data-world-tab]").forEach(button => {
     const active = button.dataset.worldTab === view;
     button.classList.toggle("active",active);
     button.setAttribute("aria-pressed",String(active));
   });
+  if (view === "managers") {
+    content.innerHTML = '<div data-world-managers><p class="empty">감독 평가를 불러오는 중입니다.</p></div>';
+    mountWorldManagers(content.firstElementChild,season);
+    return;
+  }
   if (view === "xi") {
     const tier = new Map([...(candidates || []).map(row => [row.playerId,row.worldTier]),...worldClass.rankings.map(row => [row.playerId,row.tier])]);
     const slots = bestXi.slots.map(row => {
@@ -51,7 +57,8 @@ function draw() {
     content.innerHTML = `<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>
       <span class="formation-label">${escape(bestXi.formation)}</span></div>${pitch(bestXi.formation,slots)}
       ${slots.length ? `<div class="xi-detail-list"><h3>Best XI 선수 기록</h3>${gridTable(["전술 위치","주 포지션","선수","구단","세계 티어"],
-        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section>`;
+        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section><div data-world-manager-award></div>`;
+    mountWorldManagers(content.lastElementChild,season,{awardOnly:true});
     return;
   }
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>

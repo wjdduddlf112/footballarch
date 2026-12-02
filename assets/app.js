@@ -1,3 +1,4 @@
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs";
 import {
   ageAt, ageReference, archivedSelection, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
@@ -12,7 +13,7 @@ const seasons = Array.from({length:28}, (_, i) => {
   const y = 1999 + i;
   return y + "-" + String((y + 1) % 100).padStart(2, "0");
 });
-const tabs = ["overview","formation","top","tiers","table","stats"];
+const tabs = ["overview","formation","top","tiers","table","stats","managers"];
 const defaults = () => ({position:"all", club:"all", from:"S", to:"D", tier:"all", age:"all", search:"", groupBy:"positions", qualifiedOnly:false});
 let st, data, loading, request = 0, filtersByTab = new Map(), tournamentState = {}, scorers;
 let preferredScroll = 0;
@@ -320,7 +321,13 @@ function render() {
     return;
   }
   if (st.tab === "table" && st.domain === "europe") { renderTournament(); return; }
-  content.innerHTML = ({overview, formation:() => seasonXi(true), top:topPage, tiers:allTiers, table:() => standings(undefined,true), stats})[st.tab]();
+  const managerPanel = '<div data-manager-season><p class="empty">확인된 감독 기록을 조회합니다.</p></div>';
+  content.innerHTML = ({overview, formation:() => seasonXi(true) + '<div data-best-manager></div>', top:topPage,
+    tiers:allTiers, table:() => standings(undefined,true), stats, managers:() => managerPanel})[st.tab]();
+  const managers = content.querySelector("[data-manager-season]");
+  if (managers) mountSeasonManagers(managers,st.league,st.season,team);
+  const bestManager = content.querySelector("[data-best-manager]");
+  if (bestManager) mountBestManager(bestManager,st.league,st.season,team);
 }
 
 function filterChange(control) {

@@ -181,7 +181,8 @@ function buildDirectory() {
     p.records.sort((a,b) => Number(b.season.slice(0,4)) - Number(a.season.slice(0,4)) || a.competition.localeCompare(b.competition));
     p.selections.reverse();
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
-      country, ...(nationalities.length ? {nationalities} : {}), nationalTeams, ...(provenance ? {nationalitySource:provenance.source} : {}), primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      country, ...(nationalities.length ? {nationalities} : {}), nationalTeams, ...(provenance ? {nationalitySource:provenance.source} : {}),
+      ...(provenance?.birthCountry ? {birthCountry:nationName(provenance.birthCountry)} : {}), primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
       ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
       ...(clubCareers[p.id] ? {clubCareer:clubCareers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};

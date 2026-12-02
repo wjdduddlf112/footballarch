@@ -1,5 +1,5 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers} from "./archive.mjs";
-import {loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
+import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs";
 import {teamMarkup} from "./season.mjs";
 import {careerClubs} from "./club-careers.mjs";
@@ -106,6 +106,7 @@ async function profile() {
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
       <p>${escape(player.nameOriginal)}</p>${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${playerNationality(player)} · ${escape(player.primary)}</p>
+      ${player.birthCountry ? `<p class="small muted">출생 국가 ${nationality(player.birthCountry)}</p>` : ""}
       ${player.aliases.length ? `<p class="small">다른 표기 ${escape(player.aliases.join(" · "))}</p>` : ""}
       <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
@@ -172,9 +173,13 @@ function earlyCareer(player) {
 }
 
 function clubsMarkup(clubs) {
-  return clubs.map(club => '<span class="career-club" data-club-id="' + escape(club.id) + '">' + club.label +
-    (club.history.length ? '<small>확인 기간 ' + escape(club.history.join(", ")) + '</small>' : "") +
-    (club.observed.length ? '<small>아카이브 ' + escape(club.observed.join(", ")) + '</small>' : "") + '</span>').join("");
+  return clubs.map(club => {
+    const href = canonicalClub({id:club.id})?.seasonIds ? './clubs.html?id=' + encodeURIComponent(club.id) : null;
+    const caption = href ? '<a href="' + href + '">' + club.label + '</a>' : club.label;
+    return '<span class="career-club" data-club-id="' + escape(club.id) + '">' + caption +
+      (club.history.length ? '<small>확인 기간 ' + escape(club.history.join(", ")) + '</small>' : "") +
+      (club.observed.length ? '<small>아카이브 ' + escape(club.observed.join(", ")) + '</small>' : "") + '</span>';
+  }).join("");
 }
 
 function careerSummary(entry) {

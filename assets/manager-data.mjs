@@ -1,0 +1,81 @@
+const cache = new Map();
+function load(path) {
+  if (!cache.has(path)) {
+    const request = fetch("./data/" + path + ".json").then(response => {
+      if (!response.ok) throw new Error("Manager archive HTTP " + response.status);
+      return response.json();
+    }).catch(error => {
+      cache.delete(path);
+      throw error;
+    });
+    cache.set(path,request);
+  }
+  return cache.get(path);
+}
+
+export const loadManagerDirectory = () => load("managers/index");
+export const loadManagerEdition = (competition,season) => load("managers/" + competition + "-" + season);
+export const loadManagerMaster = () => load("manager-master");
+
+export function managerCompetitionRecords(edition) {
+  const teams = new Map(), eligibleTeams = new Set(edition.eligibleTeams);
+  const count = (match,side,teamType) => {
+    const own = match[side];
+    const i = side === "home" ? 0 : 1;
+    const gf = match.score[i], ga = match.score[1-i], points = gf > ga ? 3 : gf === ga ? 1 : 0;
+    for (const id of own.managers) {
+      const key = own.team + ":" + id;
+      if (!teams.has(key)) teams.set(key,{
+        id,team:own.team,matches:0,w:0,d:0,l:0,gf:0,ga:0,points:0,
+        shootoutWins:0,shootoutLosses:0,firstMatch:match.date,lastMatch:match.date,formations:new Map(),
+        eligible:eligibleTeams.has(own.team),teamType
+      });
+      const record = teams.get(key);
+      record.matches++;
+      record[points === 3 ? "w" : points === 1 ? "d" : "l"]++;
+      record.gf += gf;
+      record.ga += ga;
+      record.points += points;
+      if (match.penalties) record[match.penalties[i] > match.penalties[1-i] ? "shootoutWins" : "shootoutLosses"]++;
+      if (match.date < record.firstMatch) record.firstMatch = match.date;
+      if (match.date > record.lastMatch) record.lastMatch = match.date;
+      if (own.formation) record.formations.set(own.formation,(record.formations.get(own.formation) || 0) + 1);
+    }
+  };
+  for (const match of edition.matches) {
+    count(match,"home",edition.teamType);
+    count(match,"away",edition.teamType);
+  }
+  return [...teams.values()].map(record => ({
+    ...record, winRate:record.w/record.matches, pointsPerGame:record.points/record.matches,
+    formations:[...record.formations].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]))
+  }));
+}
+
+export const managerLink = id => "./managers.html?id=" + encodeURIComponent(id);
+
+export function managerSearchRows(master,records) {
+  return Object.entries(master).filter(([id]) => records[id]?.length).map(([id,manager]) => ({
+    id,...manager,records:records[id]
+  })).sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en"));
+}
+export const loadManagerCoverage = () => load("managers/coverage");
+
+
+export const loadManagerAssessments = () => load("manager-assessments");
+
+export function managerHonors(world) {
+  const entries = new Map();
+  for (const [season,edition] of Object.entries(world)) {
+    if (edition.status !== "approved") continue;
+    for (const row of edition.rankings) {
+      if (!["S","A+","A0","A","A-"].includes(row.tier) || row.status !== "approved") continue;
+      if (!entries.has(row.id)) entries.set(row.id,new Map());
+      entries.get(row.id).set(season,{...row,season});
+    }
+  }
+  return [...entries].map(([id,seasons]) => ({id,seasons:[...seasons.values()].sort((a,b) => b.season.localeCompare(a.season)),
+    bestManager:[...seasons.values()].filter(row => row.bestManager).length}))
+    .filter(row => row.seasons.length >= 5)
+    .sort((a,b) => b.seasons.length - a.seasons.length || b.bestManager - a.bestManager || a.id.localeCompare(b.id));
+}
