@@ -24,7 +24,7 @@ MEDIA_HOSTS = {"thumb.wikimedia.org","upload.wikimedia.org"}
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 AGENT = "FootballArchivePortraitAudit/1.0 (https://github.com/wjdduddlf112/footballarch)"
 PUBLIC = re.compile(r"^(CC BY(?:-SA)? [1-4](?:\.\d+)?(?:\s|$)|CC0(?:\s|$)|Public domain$)",re.I)
-GROUP_IMAGE = re.compile(r"\b(team photo|team group|squad photo|starting eleven|lineup|group photograph|montage|collage)\b",re.I)
+GROUP_IMAGE = re.compile(r"\b(team photo|team group|squad photo|starting eleven|lineup|group photo|montage|collage)\b",re.I)
 LEGACY = Path("data/portraits.json")
 
 
@@ -229,9 +229,13 @@ def club_and_nationality(player,page,entity,labels,cl_keys,cl_names,nations):
         return "nationality_conflict",None
     if not known and not represented and not page["pageprops"].get("wikibase-shortdesc"):
         return "citizenship_context_missing",None
+    labels_for_person = list(dict.fromkeys([player["nameOriginal"],*player["aliases"],
+        re.sub(r" \([^)]*\)$","",page["title"]),
+        *(alias["value"] for alias in entity.get("aliases",{}).get("en",[]))]))
     proof = {"playerPage":"https://en.wikipedia.org/?curid=" + str(page["pageid"]),"wikidata":entity["id"],
              "birthDate":player["born"],"archiveNationality":sorted(known),"citizenships":citizenship,
-             "matchedClubs":sorted(teams)}
+             "matchedClubs":sorted(teams),"articleImage":page.get("pageimage"),
+             "recognizedNames":[name for name in labels_for_person if len(words(name).split()) >= 2]}
     return "verified",proof
 
 
@@ -266,7 +270,7 @@ def license_for(info):
 def safe_file(image,description):
     if GROUP_IMAGE.search(words(image)) or GROUP_IMAGE.search(description):
         return False
-    if re.search(r"\b(signature|coat of arms|placeholder|gravestone|tombstone|statue|caricature|book cover|drawing)\b",
+    if re.search(r"\b(signature|coat of arms|placeholder|gravestone|tombstone|statue|caricature|book cover|drawing|midjourney|dall e|generative ai|ai generated)\b",
                  words(image + " " + description),re.I):
         return False
     return True
@@ -358,6 +362,16 @@ def search(inventory,sources,seeds):
     return plan
 
 
+def image_identity(row,name,caption):
+    proof = row["proof"]
+    if proof.get("articleImage") and file_key(proof["articleImage"]) == file_key(name):
+        return "profile_article_uses_file"
+    description = " " + words(name + " " + caption) + " "
+    names = [row["name"],*proof.get("recognizedNames",[])]
+    return "commons_names_subject" if any(" " + words(person) + " " in description
+        for person in names if len(words(person).split()) >= 2) else None
+
+
 def stage_photo(id_,row,info_by_file,sources,reserved):
     status = "commons_metadata_unavailable"
     for name in row["images"][:3]:
@@ -375,6 +389,10 @@ def stage_photo(id_,row,info_by_file,sources,reserved):
             continue
         if not safe_file(name,caption):
             status = "image_not_individual_portrait"
+            continue
+        identification = image_identity(row,name,caption)
+        if not identification:
+            status = "image_subject_not_corroborated"
             continue
         if info.get("mime") not in {"image/jpeg","image/png","image/webp","image/tiff"}:
             status = "unsupported_image_format"
@@ -409,7 +427,8 @@ def stage_photo(id_,row,info_by_file,sources,reserved):
                 "modifications":"Resized and converted to WebP.",
                 **({"licenseUrl":url} if url else {}),**({"restrictions":restriction} if restriction else {})}
         result = {"portrait":item,"file":id_+".webp","sha256":sha256(image).hexdigest(),
-                  "description":caption[:250],"identity":row["proof"],"priority":row["priority"],"name":row["name"]}
+                  "description":caption[:500],"identity":row["proof"],"imageIdentity":identification,
+                  "priority":row["priority"],"name":row["name"]}
         return "staged",(key,image,result)
     return status,None
 

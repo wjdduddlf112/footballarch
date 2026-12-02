@@ -58,7 +58,7 @@ def add(stage_paths):
             sources.add(photo["source"])
             assets.add(digest)
             additions[id_] = {"image":"./"+str(destination),**photo}
-            audit[id_] = {k:record[k] for k in ("sha256","identity","priority")}
+            audit[id_] = {k:record[k] for k in ("sha256","identity","priority","imageIdentity") if k in record}
     for source,destination in items:
         shutil.copyfile(source,destination)
     write(CATALOG,registry | additions)
