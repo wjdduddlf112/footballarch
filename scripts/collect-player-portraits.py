@@ -20,6 +20,7 @@ from PIL import Image, ImageOps
 
 WIKI = "https://en.wikipedia.org/w/api.php"
 DATA = "https://www.wikidata.org/w/api.php"
+MEDIA_HOSTS = {"thumb.wikimedia.org","upload.wikimedia.org"}
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 AGENT = "FootballArchivePortraitAudit/1.0 (https://github.com/wjdduddlf112/footballarch)"
 PUBLIC = re.compile(r"^(CC BY(?:-SA)? [1-4](?:\.\d+)?(?:\s|$)|CC0(?:\s|$)|Public domain$)",re.I)
@@ -64,7 +65,7 @@ class Sources:
         for repetition in range(3):
             with self.request_lock:
                 time.sleep(max(0,self.next_request-time.monotonic()))
-                wait = 0.20 if urlsplit(url).netloc == "upload.wikimedia.org" else 0.40
+                wait = 0.20 if urlsplit(url).netloc in MEDIA_HOSTS else 0.40
                 self.next_request = time.monotonic() + wait
             try:
                 with urlopen(Request(url,headers={"User-Agent":AGENT,"Accept-Encoding":"identity"}),timeout=20) as handle:
@@ -262,7 +263,7 @@ def license_for(info):
     return artist,license_name,license_url,description,clean(meta.get("Restrictions",{}).get("value"))
 
 
-def safe_file(player,image,description):
+def safe_file(image,description):
     if GROUP_IMAGE.search(words(image)) or GROUP_IMAGE.search(description):
         return False
     if re.search(r"\b(signature|coat of arms|placeholder|gravestone|tombstone|statue|caricature|book cover|drawing)\b",
@@ -372,7 +373,7 @@ def stage_photo(id_,row,info_by_file,sources,reserved):
         if key in reserved:
             status = "source_file_already_used"
             continue
-        if not safe_file(row,name,caption):
+        if not safe_file(name,caption):
             status = "image_not_individual_portrait"
             continue
         if info.get("mime") not in {"image/jpeg","image/png","image/webp","image/tiff"}:
@@ -453,7 +454,7 @@ def source_photos(plan,sources,stage):
 def next_image(sources,links):
     for link in filter(None,links):
         source = urlsplit(link)
-        if source.scheme != "https" or source.netloc != "upload.wikimedia.org":
+        if source.scheme != "https" or source.netloc not in MEDIA_HOSTS:
             continue
         url = urlunsplit((source.scheme,source.netloc,source.path,"",""))
         try:
