@@ -11,8 +11,7 @@ const team = label => teamMarkup(club(label), season);
 const person = id => db.players[id] || {};
 const name = id => {
   const player = person(id);
-  return `<a class="player-link" href="${escape(profileLink(id,"world"))}">${escape(player.nameKo || player.nameOriginal)}</a>
-    <small class="player-original">${escape(player.nameOriginal)}</small>`;
+  return `<a class="player-link" href="${escape(profileLink(id,"world"))}">${escape(player.nameOriginal || player.nameKo)}</a>`;
 };
 const fetchData = async path => {
   const response = await fetch(path);
@@ -51,7 +50,7 @@ function draw() {
     const tier = new Map([...(candidates || []).map(row => [row.playerId,row.worldTier]),...worldClass.rankings.map(row => [row.playerId,row.tier])]);
     const slots = bestXi.slots.map(row => {
       const p = person(row.playerId), c = club(row.club);
-      return {...row,label:row.slot || row.position,name:p.nameKo || p.nameOriginal,
+      return {...row,label:row.slot || row.position,name:p.nameOriginal || p.nameKo,
         team:teamName(c),tier:tier.get(row.playerId),crest:crest(c,season),href:profileLink(row.playerId,"world")};
     });
     content.innerHTML = `<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>

@@ -60,7 +60,8 @@ async function checkPitchLayout(page) {
     const boxes = slots.map(slot => {
       const box = slot.getBoundingClientRect(), label = slot.querySelector(".slot-label");
       const name = label.getBoundingClientRect();
-      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right, name.left+label.scrollWidth),
+      if (!slot.title) throw new Error("Missing full player name on pitch");
+      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right),
         top:box.top,bottom:box.bottom};
     });
     return boxes.every((b,i) => b.left >= outer.left-1 && b.right <= outer.right+1 && b.top >= outer.top-1 && b.bottom <= outer.bottom+1
@@ -98,11 +99,11 @@ async function parkRegression(page) {
     const links = page.locator(".directory-results a");
     assert.equal(await links.count(),1);
     assert.match(await links.first().getAttribute("href"),new RegExp(canonical));
-    assert.match(await links.first().innerText(),/1981-02-25.*대한민국/s);
+    assert.match(await links.first().innerText(),/1981-02-25.*Korea Republic/s);
   }
   await open(page,"players.html?id=p-ec4945c869d325a10d8c","#profile-career tbody");
   const header = page.locator(".profile-header");
-  assert.match(await header.innerText(),/박지성.*1981-02-25.*대한민국/s);
+  assert.match(await header.innerText(),/박지성.*1981-02-25.*Korea Republic/s);
   assert.match(await header.getByText("비교에 추가").getAttribute("href"),new RegExp(canonical));
   const photo = header.locator("img.player-photo");
   assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
@@ -167,8 +168,8 @@ async function crestRegression(page) {
   const photo = page.locator(".profile-header img.player-photo");
   assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
   for (const [season,name,asset] of [
-    ["2002-03","마카비 하이파","7b9d6a2cbedda259"],
-    ["2004-05","마카비 텔아비브","uefa-57477"]
+    ["2002-03","Maccabi Haifa","7b9d6a2cbedda259"],
+    ["2004-05","Maccabi Tel Aviv","uefa-57477"]
   ]) {
     await open(page,"?league=ucl&season=" + season + "&view=table",".tournament-results");
     const team = page.locator(".match-row .team-label").filter({hasText:name}).locator('img[src*="' + asset + '"]').first();
@@ -226,11 +227,11 @@ async function releaseRegression(page,width) {
   await open(page,"?league=premierleague&season=2005-06&view=table",".datagrid");
   const standings = page.locator(".datagrid");
   assert(await standings.locator("tbody .archive-crest").count() === 20);
-  const arsenal = standings.locator("tbody .team-label").filter({hasText:"아스널"}).locator("img").first();
+  const arsenal = standings.locator("tbody .team-label").filter({hasText:"Arsenal"}).locator("img").first();
   await arsenal.scrollIntoViewIfNeeded();
   await arsenal.evaluate(img => { img.loading = "eager"; });
   await page.waitForFunction(() => [...document.querySelectorAll("tbody .team-label")]
-    .some(el => el.textContent.includes("아스널") && el.querySelector("img")?.naturalWidth && !el.querySelector("img").src.includes("arsenal-2002")));
+    .some(el => el.textContent.includes("Arsenal") && el.querySelector("img")?.naturalWidth && !el.querySelector("img").src.includes("arsenal-2002")));
   await page.unroute(blocked);
   const pts = standings.getByRole("button",{name:"PTS",exact:true});
   const icon = pts.locator("svg.sort-icon[aria-hidden=true]");
@@ -252,8 +253,8 @@ async function releaseRegression(page,width) {
 
   await open(page,"?league=ucl&season=2008-09&view=table",".match-cards");
   await page.locator('[data-match-filter="round"]').selectOption("round_of_16");
-  const tie = page.locator(".tie").filter({hasText:"아스널"}).filter({hasText:"로마"});
-  assert.match(await tie.innerText(),/합산.*승부차기 7–6.*아스널/s);
+  const tie = page.locator(".tie").filter({hasText:"Arsenal"}).filter({hasText:"Roma"});
+  assert.match(await tie.innerText(),/합산.*승부차기 7–6.*Arsenal/s);
   assert.equal(await tie.locator(".match-row").count(),2);
   await tie.locator("summary").first().click();
   assert.match(await tie.locator("details[open]").innerText(),/Robin van Persie/i);
@@ -293,7 +294,8 @@ async function viewport(width) {
   await page.locator(".global-search input").fill("티에리 앙리");
   await page.locator(".global-suggestions a").first().click();
   await page.locator(".profile-header").waitFor();
-  assert.match(await page.locator("h1").innerText(),/티에리 앙리/);
+  assert.match(await page.locator("h1").innerText(),/Thierry Henry/);
+  assert.match(await page.locator(".profile-header").innerText(),/티에리 앙리/);
 
   for (const league of ["premierleague","laliga","seriea","bundesliga","ligue1"]) {
     await open(page,"?league=" + league + "&season=2005-06",".archive-pitch");

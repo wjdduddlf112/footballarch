@@ -125,7 +125,7 @@ export function pitch(formation, slots) {
   return `<div class="archive-pitch pitch" aria-label="${escape(formation)} 전술판">
     <div class="pitch-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     ${lineup.map(slot => `<a class="slot archive-slot" style="left:clamp(11%,${slot.x}%,89%);top:${slot.y}%"
-      href="${escape(slot.href)}" aria-label="${escape([slot.label || slot.position, slot.name, slot.team, normalizeTier(slot.tier)].filter(Boolean).join(" · "))}">
+      href="${escape(slot.href)}" title="${escape(slot.name)}" aria-label="${escape([slot.label || slot.position, slot.name, slot.team, normalizeTier(slot.tier)].filter(Boolean).join(" · "))}">
       <span class="slot-crest">${slot.crest || ""}</span><span class="slot-position">${escape(slot.label || slot.position)}</span>
       <span class="slot-label">${escape(slot.name)}</span>${slot.showTeam ? `<small class="slot-team">${escape(slot.team)}</small>` : ""}
       ${tierBadge(slot.tier)}</a>`).join("")}</div>`;

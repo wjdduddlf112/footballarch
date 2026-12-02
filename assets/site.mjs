@@ -43,9 +43,9 @@ if (dialog) {
       const coaches = Object.entries(managers).filter(([,manager]) => [manager.nameKo,manager.nameOriginal,...manager.aliases]
         .some(name => normalizeName(name).includes(needle))).slice(0,5);
       const playerRows = matches.map(([id,ko,name,born,country,pos]) =>
-        `<a href="${escape(profileLink(id))}"><strong>${escape(ko)}</strong><span>${escape(name)} · 선수 · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`);
-      const managerRows = coaches.map(([key,person]) => `<a href="${managerLink(key)}"><strong>${escape(person.nameKo || person.nameOriginal)}</strong>
-        <span>${escape(person.nameOriginal)} · 감독</span></a>`);
+        `<a href="${escape(profileLink(id))}"><strong>${escape(name || ko)}</strong><span>선수 · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`);
+      const managerRows = coaches.map(([key,person]) => `<a href="${managerLink(key)}"><strong>${escape(person.nameOriginal || person.nameKo)}</strong>
+        <span>감독</span></a>`);
       results.innerHTML = playerRows.length || managerRows.length ? playerRows.concat(managerRows).join("") :
         '<p class="muted">검색 결과 없음</p>';
     } catch {

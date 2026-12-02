@@ -45,7 +45,7 @@ const filter = () => {
 };
 const players = () => (data.players || []).filter(eligible).sort((a,b) =>
   positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity) ||
-  (a.nameKo || a.name || "").localeCompare(b.nameKo || b.name || "", "ko"));
+  (a.nameOriginal || a.originalName || a.name || a.nameKo || "").localeCompare(b.nameOriginal || b.originalName || b.name || b.nameKo || "", "en"));
 const escOptions = (options, selected) => options.map(([value, text]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(text)}</option>`).join("");
 
