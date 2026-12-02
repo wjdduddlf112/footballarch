@@ -1,10 +1,10 @@
-import {escape,gridTable,tierBadge} from "./archive.mjs";
-import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs";
+import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203-r2";
+import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r2";
 
 const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
-export const managerName = manager => manager.nameOriginal || manager.nameKo;
+export const managerName = manager => originalLabel(manager?.nameOriginal);
 export const managerTierBadge = value => tierBadge(value).replace(/>([ABC])<\/span>$/, ">$10</span>");
 
 async function getEdition(competition,season) {
@@ -50,11 +50,9 @@ export async function mountSeasonManagers(root,competition,season,team) {
 
 export async function mountBestManager(root,competition,season,team) {
   try {
-    const archive = await getEdition(competition,season);
+    const [assessments,master] = await Promise.all([loadManagerAssessments(),loadManagerMaster()]);
     if (!root.isConnected) return;
-    if (!archive) { renderManagerAward(root,null,{},team); return; }
-    const {assessment,master} = archive;
-    renderManagerAward(root,assessment,master,team);
+    renderManagerAward(root,assessments.editions[keyFor(competition,season)],master,team);
   } catch {
     if (root.isConnected) root.innerHTML = '<h3>Best Manager</h3><p class="small muted">감독 기록을 불러올 수 없습니다.</p>';
   }
@@ -76,7 +74,7 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
   const person = winner && master[winner.id];
   const sidebar = root.classList.contains("xi-manager");
   if (!winner || !person || !awardStatus[winner.status]) {
-    root.innerHTML = `<section class="${sidebar ? "xi-manager-card" : "panel"}"><h3>${escape(title)}</h3><p class="small muted">선정 기록 없음</p></section>`;
+    root.innerHTML = `<section class="${sidebar ? "xi-manager-card" : "panel"}"><h3>${escape(title)}</h3><p class="small muted">${root.classList.contains("overview-manager") ? "감독 평가 미작성" : "선정 기록 없음"}</p></section>`;
     return;
   }
   root.innerHTML = `<section class="${sidebar ? "xi-manager-card" : "panel manager-award"}"><h3>${escape(title)}</h3>
