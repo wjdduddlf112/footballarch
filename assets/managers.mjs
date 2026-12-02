@@ -1,8 +1,8 @@
-import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} from "./archive.mjs?v=20261203-r4";
-import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261203-r4";
-import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs?v=20261203-r4";
-import {teamMarkup} from "./season.mjs?v=20261203-r4";
-import {assessmentDetails,managerTierBadge} from "./manager-season.mjs?v=20261203-r4";
+import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} from "./archive.mjs?v=20261203-r5";
+import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261203-r5";
+import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs?v=20261203-r5";
+import {teamMarkup} from "./season.mjs?v=20261203-r5";
+import {assessmentDetails,managerTierBadge} from "./manager-season.mjs?v=20261203-r5";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);

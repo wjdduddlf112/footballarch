@@ -1,5 +1,5 @@
-import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203-r4";
-import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r4";
+import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203-r5";
+import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};

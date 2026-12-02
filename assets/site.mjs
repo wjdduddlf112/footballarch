@@ -1,6 +1,6 @@
-import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261203-r4";
-import {directorySearch, loadDirectory} from "./player-data.mjs?v=20261203-r4";
-import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r4";
+import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261203-r5";
+import {directorySearch, loadDirectory} from "./player-data.mjs?v=20261203-r5";
+import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const groups = [
   ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],

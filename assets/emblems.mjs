@@ -1,12 +1,12 @@
-import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r4";
-import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r4";
+import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r5";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r5";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, reference = () => undefined;
 const nations = new Map();
 let loading, photoRequest;
 async function json(file) {
-  const response = await fetch("./data/" + file + ".json");
+  const response = await fetch("./data/" + file + ".json",{cache:"no-cache"});
   if (!response.ok) throw new Error("HTTP " + response.status);
   return response.json();
 }
