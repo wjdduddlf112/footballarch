@@ -23,8 +23,8 @@
 | P5-MANAGERS | IN_PROGRESS | 독립 감독 ID, 실제 재임·경기 귀속·통계, 1시즌 검증 후 27시즌과 수록 월드컵으로 확장 |
 | P5-EVALUATION | IN_PROGRESS | 시기·기대·전술·선수 활용 근거를 바탕으로 대회 및 세계 감독 평가와 감독 Hall 구축 |
 | P6-UI | IN_PROGRESS | 감독 디렉터리·프로필·검색·비교, 기존 시즌·전술판·World·Hall·구단 화면 통합 |
-| P7-VERIFY | TODO | Node·데이터 참조·Chromium·WebKit 및 320/390/768/1440 화면 회귀 |
-| P8-DEPLOY | TODO | 독립적으로 완료된 변경을 PR·CI·main·Pages에서 검증, 최종 보고서 작성 |
+| P7-VERIFY | IN_PROGRESS | Node·데이터 참조·Chromium·WebKit 및 320/390/768/1440 화면 회귀 |
+| P8-DEPLOY | IN_PROGRESS | 독립적으로 완료된 변경을 PR·CI·main·Pages에서 검증, 최종 보고서 작성 |
 
 상태는 TODO, IN_PROGRESS, IMPLEMENTED, VERIFIED, DEFERRED, BLOCKED 중 하나입니다. 마지막 원격 체크포인트는 이 문서의 최신 원격 커밋으로 확인합니다. 재개 시 `git ls-remote origin refs/heads/codex/football-archive-2-1-0`을 실행합니다.
 
