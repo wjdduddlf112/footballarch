@@ -10,7 +10,7 @@ index_path = out / "index.json"
 index = json.loads(index_path.read_text())
 added = {}
 for edition, row in index.items():
-    if not row["unconfirmed"]:
+    if not row["unconfirmed"] or edition.endswith("-2026-27"):
         continue
     path = out / (edition + ".json")
     existing = json.loads(path.read_text()) if path.exists() else {}
