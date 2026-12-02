@@ -1,11 +1,13 @@
 import {
   archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
-} from "./archive.mjs?v=20261203-r3";
-import {clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r3";
+} from "./archive.mjs?v=20261203-r4";
+import {clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r4";
 
-export function playerName(player, context) {
+export function playerName(player, context, {showKorean = false} = {}) {
   const name = originalLabel(player.nameOriginal,player.originalName,player.name);
-  return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}</a>`;
+  const korean = typeof player.nameKo === "string" ? player.nameKo.trim() : "";
+  const subtitle = showKorean && /[\uac00-\ud7a3]/u.test(korean) && korean !== name ? `<small class="player-original" lang="ko">${escape(korean)}</small>` : "";
+  return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}${subtitle}</a>`;
 }
 
 export function teamMarkup(team, season, {country = false, flags = false, date} = {}) {
@@ -14,7 +16,7 @@ export function teamMarkup(team, season, {country = false, flags = false, date} 
   return `<span class="team-label">${crest(team, season, {country, flag:flags, date})}<span class="team-name" title="${escape(teamName(team))}">${escape(teamName(team))}</span></span>`;
 }
 
-export function seasonPlayerTable(rows, {data, competition, context, team, selection}) {
+export function seasonPlayerTable(rows, {data, competition, context, team, selection, showKorean = false}) {
   if (!rows.length) return '<p class="empty">선수 기록 없음</p>';
   const wc = competition === "worldcup";
   const stats = rows.map(player => playerStats(player, data, competition));
@@ -26,7 +28,7 @@ export function seasonPlayerTable(rows, {data, competition, context, team, selec
     ...(hasBirth ? ["생년월일"] : []), ...(hasRank ? ["순위"] : []), "티어", ...fields.map(key => statFields[key])
   ], rows.map((player, i) => [
     ...(selection ? [escape(selection[i].label), escape(selection[i].primary)] : [escape(player.position)]),
-    playerName(player, context), team(player.club),
+    playerName(player, context, {showKorean}), team(player.club),
     ...(hasBirth ? [escape(player.born)] : []), ...(hasRank ? [escape(player.rank)] : []),
     tierBadge(player.tier), ...fields.map(key => escape(stats[i][key]))
   ]),{fixed:true});

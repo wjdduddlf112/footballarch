@@ -300,10 +300,15 @@ async function viewport(width) {
   for (const league of ["premierleague","laliga","seriea","bundesliga","ligue1"]) {
     await open(page,"?league=" + league + "&season=2005-06",".overview-selection");
     assert.equal(await page.locator(".archive-pitch").count(),0);
+    assert(await page.locator(".player-link .player-original[lang=ko]").count() > 0);
+    await page.locator('[data-tab="top"]').click();
+    assert(await page.locator(".player-link .player-original[lang=ko]").count() > 0);
     await page.locator('[data-tab="formation"]').click();
+    assert.equal(await page.locator(".player-link .player-original").count(),0);
     assert.equal(await page.locator(".archive-slot").count(),11);
     assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11);
     await page.locator('[data-tab="tiers"]').click();
+    assert.equal(await page.locator(".player-link .player-original").count(),0);
     await page.locator('[data-filter="position"]').selectOption("LB");
     await page.locator('[data-tab="stats"]').click();
     assert.equal(await page.locator('[data-filter="position"]').inputValue(),"all");

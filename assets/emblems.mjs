@@ -1,5 +1,5 @@
-import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r3";
-import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r3";
+import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r4";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r4";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, reference = () => undefined;

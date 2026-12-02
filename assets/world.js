@@ -1,7 +1,7 @@
-import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r3";
-import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r3";
-import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r3";
-import {teamMarkup} from "./season.mjs?v=20261203-r3";
+import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r4";
+import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r4";
+import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
+import {teamMarkup} from "./season.mjs?v=20261203-r4";
 
 const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
