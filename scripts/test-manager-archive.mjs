@@ -109,8 +109,10 @@ test("manager assessments preserve scope, rankings, source citations and indepen
     const eligible = new Map(managerCompetitionRecords(read("managers/" + key + ".json"))
       .filter(row => row.eligible).map(row => [row.id + ":" + row.team,row]));
     assert(edition.rankings.every(row => eligible.has(row.id + ":" + row.team)),key);
+    assert.equal(new Set(edition.rankings.map(row => row.team + ":" + row.id)).size,edition.rankings.length,key);
   }
   for (const [year,edition] of Object.entries(assessments.world)) {
+    assert.equal(new Set(edition.rankings.map(row => row.id)).size,edition.rankings.length,year);
     for (const row of edition.rankings) {
       assert(row.competitions.length > 0 && !row.competitions.includes("worldcup"));
       assert(row.competitions.every(competition => index.records[row.id].some(record =>
@@ -121,7 +123,6 @@ test("manager assessments preserve scope, rankings, source citations and indepen
   }
   for (const edition of [...Object.values(assessments.editions),...Object.values(assessments.world)]) {
     assert(edition.context);
-    assert.equal(new Set(edition.rankings.map(row => row.id)).size,edition.rankings.length);
     assert(edition.rankings.filter(row => row.bestManager).length <= 1);
     assert(edition.rankings.every((row,i) => row.rank === i+1 && tiers.includes(row.tier) &&
       (!i || tiers.indexOf(row.tier) >= tiers.indexOf(edition.rankings[i-1].tier)) &&
