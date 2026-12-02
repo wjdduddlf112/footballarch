@@ -43,6 +43,13 @@ try {
     await league.getByRole("link",{name:/Guardiola|과르디올라/}).waitFor();
     assert.deepEqual(await league.locator("table").first().locator("thead th").allTextContents().then(xs=>xs.map(x=>x.trim())),["순위","감독","팀","경기","승","무","패","득점","실점","티어"]);
     assert.equal(await league.locator(".manager-evidence").count(),0);
+    assert.equal(await league.locator(".manager-context").count(),0);
+    const managerLink = league.locator("tbody a").first();
+    await page.mouse.move(0,0);
+    assert.equal(await managerLink.evaluate(a => getComputedStyle(a).textDecorationLine),"none");
+    await managerLink.hover();
+    assert.equal(await managerLink.evaluate(a => getComputedStyle(a).textDecorationLine),"underline");
+    assert.equal(await league.locator("tbody .team-name").first().evaluate(el => getComputedStyle(el).whiteSpace),"nowrap");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.goto(new URL("worldcup.html?year=2026&view=managers",root).href);
     await page.locator("[data-manager-season]").getByRole("link",{name:"Myung-bo Hong",exact:true}).waitFor();
