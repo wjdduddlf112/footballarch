@@ -238,3 +238,27 @@ test("source corrections resolve to the established profiles and preserve season
   assert.notEqual(directorySearch(directory,"Phillip Cocu")[0][0],
     directorySearch(directory,"Edwin van der Sar")[0][0]);
 });
+
+test("Club Master maps every catalog ID once and preserves distinct season opponents", async () => {
+  const {buildClubRegistry} = await import("../assets/club-identity.mjs");
+  const catalog = read("data/clubs.json"), master = read("data/club-master.json");
+  const linked = Object.entries(master.clubs).flatMap(([id,c]) => {
+    assert(c.seasonIds.includes(id),id);
+    return c.seasonIds;
+  });
+  assert.equal(new Set(linked).size,linked.length);
+  assert.deepEqual(linked.sort(),Object.keys(catalog).sort());
+  const club = buildClubRegistry(master,catalog);
+  for (const [canonical,old] of [["tottenham","tottenham-hotspur"],["barcelona","barca"],
+    ["barcelona","fc-barcelona"],["bayern","bayern-munchen"],["mancity","manchester-city"],["manutd","manchester-united"],
+    ["inter","internazionale"],["psg","paris-saint-germain"],["monaco","as-monaco"],["sporting","sportingcp"],["roma","as-roma"]]) {
+    assert.equal(club({id:old}).id,canonical);
+  }
+  assert.notEqual(club({id:"maccabi"}).id,club({id:"maccabi-tel-aviv"}).id);
+  assert.notEqual(club({id:"aris"}).id,club({id:"aris-thessaloniki"}).id);
+  for (const name of sources.filter(n => !n.startsWith("worldcup-"))) {
+    const teams = read("data/" + name).clubs;
+    const ids = teams.map(t => club(t)?.id || t.id);
+    assert.equal(new Set(ids).size,ids.length,name);
+  }
+});

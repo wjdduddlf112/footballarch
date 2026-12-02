@@ -1,8 +1,9 @@
 import {escape, normalizeName} from "./archive.mjs";
+import {buildClubRegistry} from "./club-identity.mjs";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
-let clubs = {}, portraits = {};
-const names = new Map(), nations = new Map();
+let portraits = {}, reference = () => undefined;
+const nations = new Map();
 let loading, photoRequest;
 async function json(file) {
   const response = await fetch("./data/" + file + ".json");
@@ -14,15 +15,8 @@ let clubRequest, nationRequest;
 export function loadEmblems({catalog = true} = {}) {
   loading ||= json("emblems").then(value => { assets = value; }).catch(() => { loading = null; });
   if (!catalog) return loading;
-  clubRequest ||= json("clubs").then(value => {
-    clubs = value;
-    names.clear();
-    for (const [id,c] of Object.entries(clubs)) {
-      for (const label of [id,c.name,c.nameKo,...c.aliases].filter(Boolean)) {
-        const key = normalizeName(label), old = names.get(key);
-        if (!old || (!old.image && c.image)) names.set(key,c);
-      }
-    }
+  clubRequest ||= Promise.all([json("clubs"),json("club-master").catch(() => null)]).then(([catalog,master]) => {
+    reference = buildClubRegistry(master,catalog);
   }).catch(() => { clubRequest = null; });
   nationRequest ||= json("countries").then(value => {
     nations.clear();
@@ -38,9 +32,10 @@ export function loadPhotos() {
   return photoRequest;
 }
 
-function reference(team) {
-  return clubs[team?.id] || names.get(normalizeName(team?.name)) || names.get(normalizeName(team?.id));
+export function canonicalClub(team) {
+  return reference(team) || team;
 }
+
 export function teamName(team) {
   return reference(team)?.nameKo || team?.nameKo || team?.name || team?.id || "—";
 }
@@ -52,7 +47,7 @@ export function editionFor(entries, season) {
 
 export function teamEdition(team,season,country) {
   if (country) return;
-  for (const key of [team?.id,team?.name,team?.nameOriginal].filter(Boolean)) {
+  for (const key of [canonicalClub(team)?.id,team?.id,team?.name,team?.nameOriginal,...(reference(team)?.seasonIds || [])].filter(Boolean)) {
     const name = normalizeName(key);
     const entry = editionFor(assets.teams[assets.aliases?.[name] || name],season);
     if (entry) return entry;
@@ -80,8 +75,9 @@ export function crest(team,season,{country = false} = {}) {
     return image([entry?.image,flag && entry?.id !== "SCG" && "https://flagcdn.com/w80/" + flag + ".png"],short,"archive-flag",32);
   }
   const historical = teamEdition(team,season), saved = reference(team);
-  const cached = url => url && url === saved?.source && saved.image ? saved.image : url;
-  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),saved?.image],short,"archive-crest",32,{tone:historical?.tone});
+  const available = saved?.images || [];
+  const cached = url => available.find(asset => asset.source === url)?.image || url;
+  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)],short,"archive-crest",32,{tone:historical?.tone});
 }
 
 export function nationalityName(name) {

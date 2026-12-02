@@ -7,6 +7,7 @@ import {
 } from "../assets/archive.mjs";
 import {aggregateWorld} from "../assets/hall-of-fame.mjs";
 import {playerBucket} from "../assets/player-data.mjs";
+import {buildClubRegistry} from "../assets/club-identity.mjs";
 
 const seasonPattern = /^(laliga|premierleague|seriea|bundesliga|ligue1|ucl|uel|uecl)-(\d{4}-\d{2})\.json$|^(worldcup)-(\d{4})\.json$/;
 const root = fileURLToPath(new URL("../data/", import.meta.url));
@@ -32,6 +33,7 @@ function buildDirectory() {
   }
   const master = read("player-master.json");
   const careers = read("early-careers.json");
+  const clubCareers = read("club-careers.json");
   const nationNames = new Map(Object.values(read("countries.json")).flatMap(country =>
     country.names.map(label => [normalizeName(label),country.names[0]])));
   const nationName = name => nationNames.get(normalizeName(name)) || name;
@@ -42,7 +44,7 @@ function buildDirectory() {
       sourceBindings.set(key,id);
     }
   }
-  const clubs = read("clubs.json");
+  const clubFor = buildClubRegistry(read("club-master.json"),read("clubs.json"));
   const redirects = Object.fromEntries(Object.entries(master).flatMap(([id, entry]) =>
     entry.previousIds.map(old => [old, id])));
   const worldIds = Object.keys(world.players);
@@ -77,7 +79,8 @@ function buildDirectory() {
         const key = normalizeName(name);
         if (!key) continue;
         if (!teamAliases.has(key)) teamAliases.set(key,new Map());
-        teamAliases.get(key).set(c.id, {id:c.id, name:c.name, nameKo:c.nameKo});
+        const club = clubFor(c) || c;
+        teamAliases.get(key).set(club.id, {id:club.id, name:club.name, nameKo:club.nameKo});
       }
     }
     const selected = new Map(archivedSelection(d).map(slot => [slot.id,slot]));
@@ -146,8 +149,11 @@ function buildDirectory() {
 
   const worldTeams = Object.fromEntries([...teamAliases].filter(([,items]) => items.size === 1).map(([key,items]) => [key, [...items.values()][0]]));
   function clubTerms(p) {
-    return [...p.records.flatMap(r => [r.team,r.teamKo,clubs[r.teamId]?.nameKo,r.clubAtTournament]),
-      ...(p.earlyCareer?.spells || []).flatMap(s => [s.club,s.clubPage,s.nameKo])].filter(Boolean);
+    return [...p.records.flatMap(r => {
+      const club = r.competition === "worldcup" ? null : clubFor({id:r.teamId,name:r.team});
+      return [r.team,r.teamKo,club?.name,club?.nameKo,r.clubAtTournament];
+    }),
+      ...[...(p.earlyCareer?.spells || []),...(p.clubCareer?.spells || [])].flatMap(s => [s.club,s.clubPage,s.nameKo])].filter(Boolean);
   }
   const exportProfiles = [...profiles.values()].map(p => {
     const verified = master[p.id];
@@ -168,6 +174,7 @@ function buildDirectory() {
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
       country, ...(nationalities.length ? {nationalities} : {}), nationalTeams:[...p.countries], primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
       ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
+      ...(clubCareers[p.id] ? {clubCareer:clubCareers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
   });
   exportProfiles.sort((a,b) => a.nameOriginal.localeCompare(b.nameOriginal,"en") || a.id.localeCompare(b.id));

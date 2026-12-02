@@ -2,6 +2,7 @@ import {competitions, escape, gridTable, positions, profileLink, seasonLink, sta
 import {loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs";
 import {teamMarkup} from "./season.mjs";
+import {careerClubs} from "./club-careers.mjs";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;
@@ -98,7 +99,7 @@ async function profile() {
   const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos()]);
   if (!player) { content.innerHTML = heading("선수 기록 없음","선수 데이터베이스에서 이름을 검색할 수 있습니다.") + '<a class="pill" href="./players.html">Player Database</a>'; return; }
   const label = player.nameKo || player.nameOriginal;
-  const teams = [...new Map(player.records.filter(r => r.competition !== "worldcup").map(r => [r.team,r])).values()];
+  const teams = careerClubs(player,player.records,true);
   const peak = player.records.filter(r => r.tier).reduce((best,row) => Math.min(best,tiers.indexOf(row.tier)),Infinity);
   const compare = new URLSearchParams({p1:player.id});
   document.title = label + " · Football Archive";
@@ -108,7 +109,8 @@ async function profile() {
       <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
     (player.nationalTeams.length ? section("국가대표팀", player.nationalTeams.map(nationality).join(" · ")) : "") +
-    (teams.length ? section("수록 소속팀", '<div class="participant-grid">' + teams.map(team).join("") + "</div>") : "") +
+    (teams.length ? section("소속 구단", '<div class="participant-grid">' + clubsMarkup(teams) + "</div>" +
+      (player.clubCareer?.source ? '<p><a href="' + escape(player.clubCareer.source) + '">확인한 커리어 출처</a></p>' : "")) : "") +
     (player.records.length ? section("수록 커리어", `<p class="muted small">Football Archive에 수록된 시즌과 대회 기록</p>
       <label class="inline-control">대회 <select id="profile-competition">${competitionOptions(player.records)}</select></label>
       <div id="profile-career"></div>`) : "") +
@@ -168,29 +170,20 @@ function earlyCareer(player) {
     '<a class="small" href="' + escape(history.source) + '" target="_blank" rel="noopener noreferrer">커리어 출처</a>');
 }
 
+function clubsMarkup(clubs) {
+  return clubs.map(club => '<span class="career-club" data-club-id="' + escape(club.id) + '">' + club.label +
+    (club.history.length ? '<small>확인 기간 ' + escape(club.history.join(", ")) + '</small>' : "") +
+    (club.observed.length ? '<small>아카이브 ' + escape(club.observed.join(", ")) + '</small>' : "") + '</span>').join("");
+}
+
 function careerSummary(entry) {
   const player = entry.player, records = recordIndex(player,entry.competition);
   const all = entry.competition === "all";
   const years = new Set(records.filter(r => r.competition !== "worldcup").map(r => r.season));
   if (all) for (const s of player.selections) years.add(s.season);
   const cups = [...new Set(records.filter(r => r.competition === "worldcup").map(r => r.season))].sort();
-  const periods = [...years].sort(), clubs = new Map();
-  function add(label,markup,period) {
-    if (!clubs.has(label)) clubs.set(label,{markup,periods:new Set()});
-    clubs.get(label).periods.add(period);
-  }
-  for (const r of records.filter(r => r.competition !== "worldcup")) {
-    add(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}),team(r),r.season);
-  }
-  if (all) for (const s of player.earlyCareer?.spells || []) {
-    add(teamName({name:s.clubPage}),teamMarkup({name:s.clubPage},s.from),s.from + "–" + s.through);
-  }
-  if (all) for (const s of player.selections) {
-    const label = teamName(s.club);
-    if (label !== "—") add(label,teamMarkup(s.club,s.season),s.season);
-  }
-  const clubsHtml = [...clubs.values()].map(c => '<span class="career-club">' + c.markup +
-    '<small>' + escape([...c.periods].sort().join(", ")) + '</small></span>').join("");
+  const periods = [...years].sort();
+  const clubsHtml = clubsMarkup(careerClubs(player,records,all));
   const totalXI = comps => new Set(records.filter(r => r.xi && comps.includes(r.competition)).map(r => r.competition + r.season)).size;
   const selections = player.selections.filter(s => all || years.has(s.season));
   const sel = selections.filter(s => s.worldClass);

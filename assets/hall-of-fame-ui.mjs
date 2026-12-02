@@ -1,11 +1,12 @@
 import {gridTable, normalizeName, normalizeTier, profileLink} from './archive.mjs';
-import {loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs';
+import {canonicalClub, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs';
 import {teamMarkup} from './season.mjs';
 import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs';
 
 const content = document.getElementById('world-content');
 let clubIndex = {};
-const emblem = (name, year) => name ? teamMarkup(clubIndex[normalizeName(name)] || {id:name,name},year) : '—';
+const clubRecord = label => canonicalClub(clubIndex[normalizeName(label)] || {id:label,name:label});
+const emblem = (name,year) => name ? teamMarkup(clubRecord(name),year) : '—';
 const escape = value => String(value ?? '—').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -47,7 +48,10 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
   ];
   const metric = ([label, value]) => '<div class="metric"><span class="name">' + escape(label) + '</span><strong class="value">' + escape(value) + '</strong></div>';
   const fullList = [['', '전체']];
-  const clubs = [...new Set(inducted.flatMap(record => record.clubs))].sort((a, b) => a.localeCompare(b, 'en'));
+  const clubList = [...new Map(inducted.flatMap(record => record.clubs).map(label => {
+    const club = clubRecord(label);
+    return [club.id,teamName(club)];
+  }))].sort((a,b) => a[1].localeCompare(b[1],'ko'));
   const counts = field => [...new Set(inducted.map(record => record[field]))].sort((a, b) => b - a)
     .map(count => [count, count + '회']);
   content.innerHTML = '<section class="panel"><div class="cards">' + metrics.map(metric).join('') + '</div>' +
@@ -56,7 +60,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     '<div class="world-hof-controls">' +
     '<label><span>선수명 검색</span><input id="hof-search" type="search" placeholder="한글명 또는 원어명"></label>' +
     select('hof-position', '포지션', [...fullList, ...positions.map(p => [p, p])]) +
-    select('hof-club', '소속 구단', [...fullList, ...clubs.map(club => [club, teamName(clubIndex[normalizeName(club)] || {name:club})])]) +
+    select('hof-club', '소속 구단', [...fullList, ...clubList]) +
     select('hof-wc', 'World Class', [...fullList, ...counts('worldClassCount')]) +
     select('hof-xi', 'Best XI', [...fullList, ...counts('bestXiCount')]) +
     select('hof-sort', '정렬', [['', 'World Class 누적'], ...worldClassTiers.map(tier => [tier, normalizeTier(tier) + ' 선정 횟수'])]) +
@@ -78,7 +82,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     const tier = control('sort').value;
     const filtered = inducted.filter(r =>
       (!needle || [r.nameKo, r.nameOriginal].some(name => normalizeText(name).includes(needle))) &&
-      (!position || r.position === position) && (!club || r.clubs.includes(club)) &&
+      (!position || r.position === position) && (!club || r.clubs.some(label => clubRecord(label).id === club)) &&
       (!wc || r.worldClassCount === Number(wc)) && (!xi || r.bestXiCount === Number(xi))
     );
     if (tier) filtered.sort((a, b) => b.tiers[tier] - a.tiers[tier] || rankHallRecords(a, b));
@@ -89,9 +93,9 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
         '<a class="hof-player player-link" href="' + escape(profileLink(r.id,'world')) + '">' + playerPhoto(r.id) +
           '<span><strong>' + escape(r.nameKo || r.nameOriginal) + '</strong><span class="world-player-original">' +
           escape(r.nameOriginal) + '</span></span></a>',
-        escape(r.born), '<span class="hall-clubs">' + r.clubs.map(label => {
-          const seasons = r.entries.filter(e => e.club === label).map(e => e.season).sort();
-          const name = teamName(clubIndex[normalizeName(label)] || {name:label});
+        escape(r.born), '<span class="hall-clubs">' + [...new Map(r.clubs.map(label => [clubRecord(label).id,label]))].map(([id,label]) => {
+          const seasons = r.entries.filter(e => clubRecord(e.club).id === id).map(e => e.season).sort();
+          const name = teamName(clubRecord(label));
           return '<span title="' + escape([name,...seasons].join(" · ")) + '">' + emblem(label,seasons.at(-1)) + '</span>';
         }).join("") + '</span>',  r.worldClassCount, ...worldClassTiers.map(t => r.tiers[t]), r.bestXiCount,
         escape(r.first), escape(r.last), escape(r.induction), '<button type="button" class="pill" data-hof-player="' + escape(r.id) + '">선정 이력</button>',
