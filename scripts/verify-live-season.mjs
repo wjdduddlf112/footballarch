@@ -68,11 +68,12 @@ export async function verifyLiveSeason(competition, season, {regressions = [], o
   try {
     const data = await source(competition,season), players = data.players.filter(eligible);
     await page.goto(cacheBusted(seasonLink(competition,season),root).href,{waitUntil:"domcontentloaded"});
-    await content.locator(".archive-pitch").waitFor();
-    assert.equal(await content.locator(".archive-slot").count(),data.bestXi.length);
+    await content.locator(".overview-selection").waitFor();
+    assert.equal(await content.locator(".archive-pitch").count(),0);
     assert.doesNotMatch(await content.innerText(),/\bDRAFT\b/);
     await capture("overview");
     await go("formation");
+    assert.equal(await content.locator(".archive-slot").count(),data.bestXi.length);
     const xi = content.locator(".xi-detail-list a.player-link");
     assert.deepEqual((await xi.evaluateAll(links => links.map(link => new URL(link.href).searchParams.get("id")))).sort(),
       data.bestXi.map(slot => typeof slot === "string" ? slot : slot.playerId || slot.id).sort());
