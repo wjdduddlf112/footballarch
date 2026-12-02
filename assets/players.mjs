@@ -1,8 +1,8 @@
-import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261203-r2";
-import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261203-r2";
-import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs?v=20261203-r2";
-import {teamMarkup} from "./season.mjs?v=20261203-r2";
-import {careerClubs} from "./club-careers.mjs?v=20261203-r2";
+import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261203-r3";
+import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261203-r3";
+import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs?v=20261203-r3";
+import {teamMarkup} from "./season.mjs?v=20261203-r3";
+import {careerClubs} from "./club-careers.mjs?v=20261203-r3";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;

@@ -1,7 +1,7 @@
-import {escape,gridTable} from "./archive.mjs?v=20261203-r2";
-import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261203-r2";
-import {assessmentContext,managerName,managerTierBadge,renderManagerAward} from "./manager-season.mjs?v=20261203-r2";
-import {teamMarkup} from "./season.mjs?v=20261203-r2";
+import {escape,gridTable} from "./archive.mjs?v=20261203-r3";
+import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261203-r3";
+import {managerName,managerTierBadge,renderManagerAward} from "./manager-season.mjs?v=20261203-r3";
+import {teamMarkup} from "./season.mjs?v=20261203-r3";
 
 const team = (id,season) => teamMarkup({id},season);
 const label = (master,id) => '<a href="' + managerLink(id) + '">' + escape(managerName(master[id])) + "</a>";
@@ -22,7 +22,7 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
     root.innerHTML = '<section class="panel manager-compact">' +
       gridTable(["순위","감독","구단","티어"],edition.rankings.map(row => [
         row.rank,label(master,row.id),team(row.team,season),managerTierBadge(row.tier)
-       ])) + '<details class="manager-context"><summary>평가 범위 및 검수 상태</summary><p class="muted small">' + escape(assessmentContext(edition.context)) + '</p></details></section><div data-world-manager-award></div>';
+       ])) + '</section><div data-world-manager-award></div>';
     renderManagerAward(root.querySelector("[data-world-manager-award]"),edition,master,id => team(id,season),"World Best Manager");
   } catch {
     if (root.isConnected) root.textContent = "세계 감독 평가를 불러올 수 없습니다.";

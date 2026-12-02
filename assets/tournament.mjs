@@ -1,4 +1,4 @@
-import {escape, gridTable, normalizeName} from "./archive.mjs?v=20261203-r2";
+import {escape, gridTable, normalizeName} from "./archive.mjs?v=20261203-r3";
 
 const names = {
   first_group_stage:"1차 조별리그", second_group_stage:"2차 조별리그", group_stage:"조별리그", league_phase:"리그 페이즈",
