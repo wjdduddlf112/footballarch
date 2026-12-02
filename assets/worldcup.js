@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r3";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r4";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
-} from "./archive.mjs?v=20261203-r3";
-import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r3";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r3";
-import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r3";
+} from "./archive.mjs?v=20261203-r4";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r4";
+import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r4";
 
 const themes = {
   2002:{hosts:[["KOR","대한민국"],["JPN","일본"]]},
@@ -34,7 +34,7 @@ const button = (name, view) => `<button class="pill" type="button" data-view="${
 const card = (name, value) => `<div class="metric"><span class="name">${escape(name)}</span><strong class="value">${value}</strong></div>`;
 const options = (items, selected) => items.map(([id, label]) =>
   `<option value="${escape(id)}"${id === selected ? " selected" : ""}>${escape(label)}</option>`).join("");
-const playerTable = rows => seasonPlayerTable(rows, {data, team, competition:"worldcup", context:context()});
+const playerTable = (rows, showKorean = false) => seasonPlayerTable(rows, {data, team, competition:"worldcup", context:context(), showKorean});
 
 function xi(detail) {
   return seasonBestXi({data, team, findTeam:id => teams.get(id), season:year, competition:"worldcup", context:context(), detail});
@@ -56,7 +56,7 @@ function overview() {
     <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
     ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>
     <div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${section("Best XI",'<p class="muted small">대회 선정 선수와 전술 배치</p>',button("Best XI 보기","best"))}</div>
-    ${section("World Cup Top Class", playerTable(shortlist.slice(0,8)), button("전체 보기","top"))}
+    ${section("World Cup Top Class", playerTable(shortlist.slice(0,8),true), button("전체 보기","top"))}
     ${section("포지션별 선수 순위", '<div class="pills">' + positions.map(pos => `<button type="button" class="pill" data-position-link="${pos}">${pos}</button>`).join("") + "</div>", button("All Tiers","players"))}
     ${section("대회 결과", '<div class="pills">' + button("조별리그","groups") + button("토너먼트","knockout") + "</div>")}
     ${section("개인상", gridTable(["시상","선수"], awardTable.map(row => row.map(escape))))}
@@ -95,7 +95,7 @@ function stats() {
 function playerDirectory() {
   const all = view === "top" ? data.players.filter(topClass) : data.players, visible = filterRows(all);
   return section(view === "top" ? "World Cup Top Class" : "All Tiers · 포지션별 순위",
-    filterControls(all) + playerTable(visible), `<small>${visible.length} / ${all.length}명</small>`);
+    filterControls(all) + playerTable(visible,view === "top"), `<small>${visible.length} / ${all.length}명</small>`);
 }
 
 function render() {

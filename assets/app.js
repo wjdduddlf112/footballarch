@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r3";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r4";
 import {
   ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
-} from "./archive.mjs?v=20261203-r3";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r3";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r3";
-import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r3";
+} from "./archive.mjs?v=20261203-r4";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r4";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r4";
+import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r4";
 
 const $ = id => document.getElementById(id);
 const competitionGroups = {domestic:Object.entries(domestic), europe:Object.entries(european)};
@@ -173,7 +173,7 @@ function overview() {
   const qualified = (data.qualifiers || []).map(entry => `<button class="qual-item" type="button" data-club-go="${esc(entry.club)}">${team(entry.club)} <small>${esc(entry.competition)}</small></button>`).join("");
   const top = all.filter(topClass);
   return `<div class="cards season-summary">${champions.join("")}</div><div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${panel("Best XI",'<p class="muted small">시즌 선정 선수와 전술 배치</p>',go("formation","Best XI 보기"))}</div>
-    ${panel(st.domain === "europe" ? "European Top Class" : "League Top Class", playerTable(top.slice(0,8)), go("top", "전체 보기"))}
+    ${panel(st.domain === "europe" ? "European Top Class" : "League Top Class", playerTable(top.slice(0,8),true), go("top", "전체 보기"))}
     ${panel("포지션별 선수 순위", '<div class="pills">' + rankings.map(([pos, count]) => `<button class="pill" data-pos-go="${pos}">${pos} · ${count}명</button>`).join("") + "</div>", go("tiers","All Tiers"))}
     ${europeanSeason ? panel("Tournament", "<p class='muted'>라운드, 조별 순위, 경기 결과와 토너먼트 대진표</p>", go("table","경기 보기")) : panel("League Table", table.length ? standings(table.slice(0,5)) : '<p class="empty">순위표 기록 없음</p>', go("table","전체 순위"))}
     ${!europeanSeason && qualified ? panel("European Qualification", '<div class="qual-list">' + qualified + "</div>") : ""}
@@ -206,8 +206,8 @@ function filters(all, stats = false, top = false) {
     <button class="pill" type="button" data-action="reset">초기화</button></div>`;
 }
 
-function playerTable(rows) {
-  return seasonPlayerTable(rows, {data, competition:st.league, context:context(), team});
+function playerTable(rows, showKorean = false) {
+  return seasonPlayerTable(rows, {data, competition:st.league, context:context(), team, showKorean});
 }
 
 function allTiers() {
@@ -225,7 +225,7 @@ function allTiers() {
 function topPage() {
   const all = players().filter(topClass), subset = filterPlayers(all);
   return panel(st.domain === "europe" ? "European Top Class" : "League Top Class",
-    filters(all, false, true) + playerTable(subset), `<small>${subset.length} / ${all.length}명</small>`);
+    filters(all, false, true) + playerTable(subset,true), `<small>${subset.length} / ${all.length}명</small>`);
 }
 
 function stats() {
