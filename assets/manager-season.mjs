@@ -4,7 +4,7 @@ import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManage
 const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
-export const managerName = manager => manager.nameKo || manager.nameOriginal;
+export const managerName = manager => manager.nameOriginal || manager.nameKo;
 export const managerTierBadge = value => tierBadge(value).replace(/>([ABC])<\/span>$/, ">$10</span>");
 
 async function getEdition(competition,season) {
