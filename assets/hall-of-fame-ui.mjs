@@ -29,7 +29,7 @@ function renderDetails(record) {
   const wc = new Map(record.entries.map(entry => [entry.season, entry]));
   const xi = new Map(record.bestXi.map(entry => [entry.season, entry]));
   const seasons = [...new Set([...wc.keys(), ...xi.keys()])].sort();
-  return '<p>' + escape(record.nameOriginal) + ' · ' + escape(record.born) + '</p>' +
+  return '<p>' + escape(record.nameKo || record.nameOriginal) + ' · ' + escape(record.born) + '</p>' +
     '<p>최장 연속 ' + record.longestStreak + '시즌 · 최고 티어 ' + escape(normalizeTier(record.bestTier)) +
     ' · 기준 충족 후 ' + record.afterInduction + '회 추가 선정</p>' +
     table(['시즌', '세계 티어', 'WC 구단', 'WC 주 포지션', 'XI 시즌', 'XI 구단', 'XI 주 포지션', 'XI 전술 슬롯'], seasons.map(season => {
@@ -112,7 +112,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     const record = byId.get(button?.dataset.hofPlayer);
     if (!record) return;
     trigger = button;
-    control('detail-title').textContent = record.nameKo || record.nameOriginal;
+    control('detail-title').textContent = record.nameOriginal || record.nameKo;
     control('detail-body').innerHTML = renderDetails(record);
     dialog.showModal();
   });
