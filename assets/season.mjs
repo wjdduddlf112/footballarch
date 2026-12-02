@@ -1,7 +1,7 @@
 import {
   archivedSelection, escape, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
 } from "./archive.mjs";
-import {crest, teamName} from "./emblems.mjs";
+import {clubParts, crest, teamName} from "./emblems.mjs";
 
 export function playerName(player, context) {
   const name = player.nameKo || player.name || player.nameOriginal;
@@ -9,8 +9,10 @@ export function playerName(player, context) {
     ${player.nameOriginal || player.originalName ? `<small class="player-original">${escape(player.nameOriginal || player.originalName)}</small>` : ""}`;
 }
 
-export function teamMarkup(team, season, {country = false, flags = false} = {}) {
-  return `<span class="team-label">${crest(team, season, {country, flag:flags})}<span class="team-name">${escape(teamName(team))}</span></span>`;
+export function teamMarkup(team, season, {country = false, flags = false, date} = {}) {
+  const parts = country ? [team] : clubParts(team);
+  if (parts[0] !== team) return parts.map(part => teamMarkup(part,season,{date})).join(" / ");
+  return `<span class="team-label">${crest(team, season, {country, flag:flags, date})}<span class="team-name">${escape(teamName(team))}</span></span>`;
 }
 
 export function seasonPlayerTable(rows, {data, competition, context, team, selection}) {

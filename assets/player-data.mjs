@@ -54,7 +54,7 @@ function searchRows(directory) {
       const original = [...player.slice(1,3),...(player[6] || [])];
       const aliases = (player[6] || []).map(normalizeName);
       const tokens = original.flatMap(n => String(n).split(/[\s-]+/u).map(normalizeName));
-      const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...player[7].map(i => clubs[i])];
+      const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...(player[8] || []).map(normalizeName),...player[7].map(i => clubs[i])];
       return {player,names,aliases,tokens,tags};
     }));
   }

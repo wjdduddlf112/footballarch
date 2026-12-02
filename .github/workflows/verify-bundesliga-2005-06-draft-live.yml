@@ -37,18 +37,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify latest JSON on real GitHub Pages and check all rendered tiers
         run: |
-          for attempt in $(seq 1 12); do
-            curl -fsSL --max-time 20 "https://wjdduddlf112.github.io/footballarch/data/bundesliga-2005-06.json?sha=${{ github.sha }}" -o /tmp/bundesliga03-live.json || true
-            if node -e "const fs=require('node:fs');const d=JSON.parse(fs.readFileSync('/tmp/bundesliga03-live.json','utf8'));const p=d.players;if(d.meta.status!=='draft'||p.length!==136||p.filter(x=>x.tier).length!==136||p.filter(x=>x.rank).length!==136||d.bestXi.length!==11||d.meta.formation!=='4-4-2')process.exit(1)" 2>/dev/null; then
-              echo "GitHub Pages is serving the 136-player 2005-06 draft."
-              break
-            fi
-            if [ "$attempt" = 12 ]; then
-              echo "Failed to observe deployed GitHub Pages 2005-06 season draft."
-              exit 1
-            fi
-            sleep 20
-          done
           node scripts/verify-bundesliga-2005-06-live.mjs
         env:
           SITE_URL: https://wjdduddlf112.github.io/footballarch/

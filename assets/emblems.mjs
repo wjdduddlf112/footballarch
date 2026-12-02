@@ -1,8 +1,9 @@
 import {escape, normalizeName} from "./archive.mjs";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
-let clubs = {}, portraits = {};
-const names = new Map(), nations = new Map();
+let portraits = {}, reference = () => undefined;
+const nations = new Map();
 let loading, photoRequest;
 async function json(file) {
   const response = await fetch("./data/" + file + ".json");
@@ -14,15 +15,8 @@ let clubRequest, nationRequest;
 export function loadEmblems({catalog = true} = {}) {
   loading ||= json("emblems").then(value => { assets = value; }).catch(() => { loading = null; });
   if (!catalog) return loading;
-  clubRequest ||= json("clubs").then(value => {
-    clubs = value;
-    names.clear();
-    for (const [id,c] of Object.entries(clubs)) {
-      for (const label of [id,c.name,c.nameKo,...c.aliases].filter(Boolean)) {
-        const key = normalizeName(label), old = names.get(key);
-        if (!old || (!old.image && c.image)) names.set(key,c);
-      }
-    }
+  clubRequest ||= Promise.all([json("clubs"),json("club-master").catch(() => null)]).then(([catalog,master]) => {
+    reference = buildClubRegistry(master,catalog);
   }).catch(() => { clubRequest = null; });
   nationRequest ||= json("countries").then(value => {
     nations.clear();
@@ -38,23 +32,37 @@ export function loadPhotos() {
   return photoRequest;
 }
 
-function reference(team) {
-  return clubs[team?.id] || names.get(normalizeName(team?.name)) || names.get(normalizeName(team?.id));
+export function canonicalClub(team) {
+  return reference(team) || team;
 }
+
+export function clubParts(team) { return splitClubLabel(team,reference); }
+
 export function teamName(team) {
+  if (team?.name?.includes(" / ")) return clubParts(team).map(part =>
+    reference(part)?.nameKo || part.nameKo || part.name).join(" / ");
   return reference(team)?.nameKo || team?.nameKo || team?.name || team?.id || "—";
 }
 
 const startYear = season => Number(String(season).slice(0,4));
-export function editionFor(entries, season) {
-  return (entries || []).find(entry => startYear(season) >= entry.from && startYear(season) <= entry.through);
+export function editionFor(entries,season,date) {
+  const year = startYear(season);
+  if (date) {
+    const dated = entries?.find(entry => (entry.fromDate || entry.throughDate) &&
+      date >= (entry.fromDate || entry.from + "-07-01") &&
+      date <= (entry.throughDate || (entry.through + 1) + "-06-30"));
+    if (dated) return dated;
+  }
+  return entries?.find(entry => year >= entry.from && year <= entry.through &&
+    (!date || (date >= (entry.fromDate || "") && date <= (entry.throughDate || "9999"))));
 }
 
-export function teamEdition(team,season,country) {
+export function teamEdition(team,season,country,date) {
   if (country) return;
-  for (const key of [team?.id,team?.name,team?.nameOriginal].filter(Boolean)) {
+  for (const key of [canonicalClub(team)?.id,team?.id,team?.name,team?.nameOriginal,...(reference(team)?.seasonIds || [])].filter(Boolean)) {
     const name = normalizeName(key);
-    const entry = editionFor(assets.teams[assets.aliases?.[name] || name],season);
+    const versions = assets.teams[assets.aliases?.[name] || name] || assets.teams[key];
+    const entry = editionFor(versions,season,date);
     if (entry) return entry;
   }
 }
@@ -72,16 +80,25 @@ function image(urls,short,classes,size,{tone,title} = {}) {
     data-image-fallback="${escape(short)}"${rest.length ? ' data-candidates="' + escape(JSON.stringify(rest)) + '"' : ""}>`;
 }
 
-export function crest(team,season,{country = false} = {}) {
+export function crest(team,season,{country = false,date} = {}) {
   const short = team?.abbr || String(team?.id || team?.name || "·").slice(0,3).toUpperCase();
   if (country) {
     const entry = nations.get(normalizeName(team?.id)) || nations.get(normalizeName(team?.name));
     const flag = entry?.flag || team?.flag;
     return image([entry?.image,flag && entry?.id !== "SCG" && "https://flagcdn.com/w80/" + flag + ".png"],short,"archive-flag",32);
   }
-  const historical = teamEdition(team,season), saved = reference(team);
-  const cached = url => url && url === saved?.source && saved.image ? saved.image : url;
-  return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),saved?.image],short,"archive-crest",32,{tone:historical?.tone});
+  if (team?.name?.includes(" / ")) {
+    const parts = clubParts(team);
+    if (parts[0] !== team) return parts.length === 1 ? crest(parts[0],season,{date}) :
+      '<span class="multi-crest">' + parts.map(part => crest(part,season,{date})).join("") + '</span>';
+  }
+  const historical = teamEdition(team,season,country,date), saved = reference(team);
+  const available = saved?.images || [];
+  const cached = url => available.find(asset => asset.source === url)?.image || url;
+  const blocked = assets.blockedClubImages?.[saved?.id] || [];
+  const candidates = [historical?.image,cached(team?.crestUrl),team?.crestUrl,
+    ...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)];
+  return image(candidates.filter(url => !blocked.includes(url)),short,"archive-crest",32,{tone:historical?.tone});
 }
 
 export function nationalityName(name) {

@@ -132,6 +132,10 @@ test("historical asset editions are non-overlapping, attributed and present", ()
       assert(existsSync(new URL("../" + row.image,import.meta.url)),row.image);
     }
   }
+  const tottenham = data.teams.tottenham;
+  assert.equal(editionFor(tottenham,"2024-25","2024-11-17").through,2023);
+  assert.equal(editionFor(tottenham,"2024-25","2024-11-18").from,2024);
+  assert.equal(editionFor(tottenham,"2024-25").from,2024);
   for (const row of Object.values(data.photos)) {
     assert(row.license && row.credit && /^https:\/\//.test(row.source) && existsSync(new URL("../" + row.image,import.meta.url)));
   }
@@ -237,4 +241,62 @@ test("source corrections resolve to the established profiles and preserve season
   assert(read("data/portraits.json")[parkId]?.license);
   assert.notEqual(directorySearch(directory,"Phillip Cocu")[0][0],
     directorySearch(directory,"Edwin van der Sar")[0][0]);
+});
+
+test("Club Master maps every catalog ID once and preserves distinct season opponents", async () => {
+  const {buildClubRegistry} = await import("../assets/club-identity.mjs");
+  const catalog = read("data/clubs.json"), master = read("data/club-master.json");
+  const linked = Object.entries(master.clubs).flatMap(([id,c]) => {
+    assert(c.seasonIds.includes(id),id);
+    return c.seasonIds;
+  });
+  assert.equal(new Set(linked).size,linked.length);
+  assert.deepEqual([...linked,...master.ambiguousIds].sort(),Object.keys(catalog).sort());
+  const club = buildClubRegistry(master,catalog);
+  for (const [canonical,old] of [["tottenham","tottenham-hotspur"],["barcelona","barca"],
+    ["barcelona","fc-barcelona"],["bayern","bayern-munchen"],["mancity","manchester-city"],["manutd","manchester-united"],
+    ["inter","internazionale"],["psg","paris-saint-germain"],["monaco","as-monaco"],["sporting","sportingcp"],["roma","as-roma"]]) {
+    assert.equal(club({id:old}).id,canonical);
+  }
+  assert.equal(club({id:"maccabi"}),undefined);
+  assert.equal(club({id:"maccabi",name:"Maccabi Haifa FC"}).id,"maccabi-haifa");
+  assert.equal(club({id:"maccabi",name:"Maccabi Tel-Aviv FC"}).id,"maccabi-tel-aviv");
+  assert.notEqual(club({id:"aris"}).id,club({id:"aris-thessaloniki"}).id);
+  for (const name of sources.filter(n => !n.startsWith("worldcup-"))) {
+    const teams = read("data/" + name).clubs;
+    const ids = teams.map(t => club(t)?.id || t.id);
+    assert.equal(new Set(ids).size,ids.length,name);
+  }
+});
+
+test("corroborated homonyms retain every source row and redirect obsolete IDs", () => {
+  const {changed,verifiedDistinct} = read("audit/player-homonym-resolution-2-0-2.json");
+  const redirects = read("data/players/redirects.json");
+  const get = id => read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+  for (const entry of changed) {
+    const target = get(entry.canonical);
+    assert.equal(target.born,entry.after,entry.name);
+    assert.equal(redirects[entry.redirected],entry.canonical,entry.name);
+    for (const [season,id] of [...entry.oldRecords,...entry.correctRecords]) {
+      const key = season + ":" + id;
+      assert.equal(read("data/players/aliases/" + playerBucket(key) + ".json")[key],entry.canonical);
+    }
+  }
+  for (const group of verifiedDistinct) {
+    assert.equal(new Set(group.profiles.map(p => get(p.id).born)).size,group.profiles.length,group.name);
+  }
+});
+
+test("previously confirmed dates keep their canonical player IDs and separate homonyms", () => {
+  const {players} = read("data/player-dob-standard.json");
+  const directory = new Map(read("data/players/search.json")[0].map(row => [row[0],row]));
+  const redirects = read("data/players/redirects.json");
+  for (const rule of players) {
+    assert.equal(directory.get(rule.canonicalProfileId)[3],rule.born,rule.name);
+    for (const id of [...rule.sourceProfiles.map(profile => profile.id),...rule.legacyRedirectIds]) {
+      if (id === rule.canonicalProfileId) continue;
+      assert(!directory.has(id),id);
+      assert.equal(redirects[id],rule.canonicalProfileId,id);
+    }
+  }
 });

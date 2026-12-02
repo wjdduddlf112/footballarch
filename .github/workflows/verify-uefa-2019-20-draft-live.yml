@@ -24,7 +24,8 @@ jobs:
       - name: Verify all 2019-20 data and 446 provisional grades (not independent historical quality proof)
         run: |
           node --check assets/app.js
-          node scripts/verify-uefa-2019-20-draft.mjs
+          node scripts/verify-ucl-2017-18-2025-26-audit.mjs
+          node scripts/verify-uel-2017-18-2025-26-audit.mjs
   live-browser:
     needs: structure
     runs-on: ubuntu-24.04

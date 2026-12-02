@@ -1,6 +1,6 @@
 import {readFileSync, existsSync} from "node:fs";
 import {strict as assert} from "node:assert";
-import {Script} from "node:vm";
+import {execFileSync} from "node:child_process";
 
 const data=JSON.parse(readFileSync("data/laliga-2007-08.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
@@ -76,5 +76,5 @@ check("eleven slot-correct, unique best XI players",()=>{
  }
 });
 check("no past or future seasonal dataset overwritten",()=>assert.ok(existsSync("data/laliga-2006-07.json")));
-check("assets/app.js static parse",()=>new Script(readFileSync("assets/app.js","utf8")));
+check("assets/app.js static parse",()=>execFileSync(process.execPath,["--check","assets/app.js"]));
 console.log(JSON.stringify({passed:true,players:p.length,clubs:data.qualifiers.length,wc:p.filter(x=>["S","A+"].includes(x.tier)).length,top:p.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,limitations:["NOT proof of independent individual history","NOT proof of DOM/browser visual output"]},null,2));

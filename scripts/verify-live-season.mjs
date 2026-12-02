@@ -3,6 +3,7 @@ import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {domestic, eligible, normalizeName, seasonLink, tiers} from "../assets/archive.mjs";
 import {topClass} from "../assets/season.mjs";
+import {tournamentModel} from "../assets/tournament.mjs";
 
 const production = "https://wjdduddlf112.github.io/footballarch/";
 const read = file => readFileSync(new URL("../" + file,import.meta.url));
@@ -117,6 +118,15 @@ export async function verifyLiveSeason(competition, season, {regressions = [], o
     if (competition in domestic) {
       assert.equal(await content.locator("tbody tr").count(),data.standings.length);
     } else {
+      const model = tournamentModel(data);
+      for (const phase of model.rounds.filter(round => round.includes("group"))) {
+        await content.locator('[data-match-filter="round"]').selectOption(phase);
+        const groups = model.groups.filter(group => group.round ? group.round === phase :
+          phase === (model.rounds.includes("second_group_stage") ? group.stage === 2 ? "second_group_stage" : "first_group_stage" : "group_stage"));
+        const titles = groups.map(group => group.name || "Group " + (group.code ?? group.id ?? ""));
+        const visible = (await content.locator(".tournament-results summary").allTextContents()).filter(title => titles.includes(title));
+        assert.deepEqual(visible.sort(),titles.sort());
+      }
       await content.locator('[data-match-filter="round"]').selectOption("all");
       while (await content.locator("[data-more]").count()) await content.locator("[data-more]").click();
       assert.equal(await content.locator("[data-match-id]").count(),data.matches.length);

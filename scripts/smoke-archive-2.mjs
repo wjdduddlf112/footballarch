@@ -91,6 +91,85 @@ async function parkRegression(page) {
   assert.equal(await page.getByRole("heading",{name:"국가대표팀",exact:true}).count(),1);
 }
 
+async function clubCareerRegression(page) {
+  const samples = [
+    ["world-janvertonghen-1987-04-24","tottenham","RKC"],
+    ["world-cristianoronaldo-1985-02-05","manutd","2021–2022"],
+    ["world-lionelmessi-1987-06-24","barcelona","Inter Miami"],
+    ["p-5d7b099fb83ce75bcb2a","psv","임대"],
+    ["world-zlatanibrahimovic-1981-10-03","milan","2019–2023"],
+    ["world-sergioaguero-1988-06-02","mancity","Independiente"]
+  ];
+  for (const [id,club,history] of samples) {
+    await open(page,"players.html?id=" + id,".career-club");
+    const section = page.locator("section").filter({has:page.getByRole("heading",{name:"소속 구단",exact:true})});
+    assert.equal(await section.locator(`[data-club-id="${club}"]`).count(),1);
+    assert((await section.innerText()).includes(history),id);
+  }
+}
+
+async function crestRegression(page) {
+  await open(page,"?league=premierleague&season=2013-14&view=formation",".archive-pitch");
+  const city = page.locator('.slot-crest img[src*="mancity-edition-1999"]').first();
+  const peers = page.locator('.slot-crest img[src*="chelsea"],.slot-crest img[src*="liverpool"],.slot-crest img[src*="everton"]');
+  assert(await peers.count() >= 3);
+  async function visibleSize(image) {
+    return image.evaluate(async img => {
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      const width = canvas.width = img.naturalWidth;
+      const height = canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(img,0,0);
+      const {data} = ctx.getImageData(0,0,width,height);
+      let left = width, top = height, right = 0, bottom = 0;
+      for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
+        if (data[(y*width+x)*4+3] < 40) continue;
+        left = Math.min(left,x); right = Math.max(right,x);
+        top = Math.min(top,y); bottom = Math.max(bottom,y);
+      }
+      const box = img.getBoundingClientRect(), scale = Math.min(box.width/width,box.height/height);
+      return Math.max(right+1-left,bottom+1-top)*scale;
+    });
+  }
+  const visible = await visibleSize(city);
+  assert(visible >= Math.max(...await Promise.all((await peers.all()).map(visibleSize))) * .90,
+    "Manchester City eagle artwork fills its pitch slot");
+  await open(page,"?league=premierleague&season=2016-17&view=table",".datagrid");
+  assert(await page.locator('img[src*="mancity-2016"]').first().evaluate(async img => {
+    await img.decode(); return img.naturalWidth > 0;
+  }));
+  await open(page,"players.html?id=world-janvertonghen-1987-04-24",".career-club");
+  const tottenham = page.locator('[data-club-id="tottenham"] img[src*="tottenham-edition-2013"]');
+  assert(await tottenham.evaluate(async img => { await img.decode(); return img.naturalHeight >= 160; }));
+  const photo = page.locator(".profile-header img.player-photo");
+  assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
+  for (const [season,name,asset] of [
+    ["2002-03","마카비 하이파","7b9d6a2cbedda259"],
+    ["2004-05","마카비 텔아비브","uefa-57477"]
+  ]) {
+    await open(page,"?league=ucl&season=" + season + "&view=table",".tournament-results");
+    const team = page.locator(".match-row .team-label").filter({hasText:name}).locator('img[src*="' + asset + '"]').first();
+    await team.scrollIntoViewIfNeeded({timeout:10000});
+    assert(await team.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+  }
+}
+
+async function sortInWebKit(page) {
+  await open(page,"?league=premierleague&season=2005-06&view=table",".datagrid");
+  const points = page.getByRole("button",{name:"PTS",exact:true});
+  const icon = points.locator(".sort-icon");
+  assert.equal(await icon.locator("polyline:visible").count(),2);
+  const width = (await icon.boundingBox()).width;
+  await points.press("Enter");
+  assert.equal(await points.locator("..").getAttribute("aria-sort"),"ascending");
+  assert(await icon.locator(".sort-up").isVisible());
+  await points.click();
+  assert.equal(await points.locator("..").getAttribute("aria-sort"),"descending");
+  assert(await icon.locator(".sort-down").isVisible());
+  assert.equal((await icon.boundingBox()).width,width);
+}
+
 async function releaseRegression(page,width) {
   const ronaldo = "world-cristianoronaldo-1985-02-05";
   await open(page,"players.html?q=" + encodeURIComponent("호날두"),".directory-results a");
@@ -132,7 +211,13 @@ async function releaseRegression(page,width) {
     .some(el => el.textContent.includes("아스널") && el.querySelector("img")?.naturalWidth && !el.querySelector("img").src.includes("arsenal-2002")));
   await page.unroute(blocked);
   const pts = standings.getByRole("button",{name:"PTS",exact:true});
+  const icon = pts.locator("svg.sort-icon[aria-hidden=true]");
+  assert.equal(await icon.locator("polyline:visible").count(),2);
+  const iconWidth = (await icon.boundingBox()).width;
   await pts.press("Enter");
+  assert.equal(await icon.locator(".sort-up").isVisible(),true);
+  assert.equal(await icon.locator(".sort-down").isVisible(),false);
+  assert.equal((await icon.boundingBox()).width,iconWidth);
   const col = await pts.evaluate(button => button.closest("th").cellIndex);
   const values = await standings.locator("tbody tr").evaluateAll((rows,i) => rows.map(r => Number(r.cells[i].textContent)),col);
   assert.deepEqual(values,[...values].sort((a,b) => a-b));
@@ -263,6 +348,8 @@ async function viewport(width) {
   assert.match(await page.locator(".profile-header").innerText(),/Ronaldinho/);
   await compare(page);
   await releaseRegression(page,width);
+  await clubCareerRegression(page);
+  await crestRegression(page);
   await parkRegression(page);
   await page.close();
   console.log(width + "px viewport passed");
@@ -277,6 +364,7 @@ try {
     const page = await browser.newPage({viewport:{width,height:900}});
     page.on("pageerror",error => errors.push(error.message));
     await parkRegression(page);
+    if (parkOnly) await sortInWebKit(page);
     await page.close();
     console.log(width + "px Park Ji-sung regression passed");
   }

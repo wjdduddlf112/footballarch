@@ -9,7 +9,8 @@ on:
       - '*.html'
       - 'scripts/*archive-2.mjs'
       - 'scripts/build-player-directory.mjs'
-      - 'scripts/verify-live-season.mjs'
+      - 'scripts/verify-*.mjs'
+      - 'audit/uefa-xi-selection-discrepancies-2-0-2.json'
       - '.github/workflows/verify-archive-2.yml'
 
 permissions:
@@ -31,6 +32,15 @@ jobs:
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-world-integration.mjs
+      - name: Cross-check season audits and UEFA Best XI
+        run: |
+          node scripts/verify-bundesliga-2002-03-draft.mjs
+          node scripts/verify-bundesliga-2005-06-draft.mjs
+          node scripts/verify-uefa-best-xi-completeness.mjs
+          node scripts/verify-ucl-2008-09-2016-17-audit.mjs
+          node scripts/verify-uel-2008-09-2016-17-audit.mjs
+          node scripts/verify-ucl-2017-18-2025-26-audit.mjs
+          node scripts/verify-uel-2017-18-2025-26-audit.mjs
       - name: Install Chromium and WebKit
         run: |
           npm install --prefix "$RUNNER_TEMP/archive-browser" --no-package-lock playwright@1.56.1
@@ -47,3 +57,12 @@ jobs:
           node scripts/verify-ucl-2006-07-live.mjs
           node scripts/browser_smoke_bundesliga_2009_10.cjs
           node scripts/verify-pl-2000-01-live.mjs
+          node scripts/verify-bundesliga-2002-03-live.mjs
+          node scripts/verify-bundesliga-2005-06-live.mjs
+          for season in 2000-01 2003-04 2004-05 2007-08 2008-09 2009-10 2015-16; do
+            node "scripts/verify-ligue1-$season-browser.mjs"
+          done
+          for year in {2012..2019}; do
+            season="$year-$(printf '%02d' "$(( (year+1)%100 ))")"
+            node "scripts/verify-uefa-$season-live.mjs"
+          done

@@ -1,5 +1,7 @@
 import fs from "node:fs";
-function verify(d,e,app){
+import {checkUefaDisplay} from "./check-uefa-display.mjs";
+import {matchMarkup} from "../assets/tournament.mjs";
+function verify(d,e){
  const [s,,matches,goals,players,fields,held]=e,errors=[],ok=(v,k)=>{if(!v)errors.push(k)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),unique=a=>new Set(a).size===a.length,ids=new Set(d.clubs.map(c=>c.id)),pids=new Map(d.players.map(p=>[p.id,p])),modern=Number(s.slice(0,4))>=2024,norm=r=>r==="quarter_finals"?"quarter_final":r==="semi_finals"?"semi_final":r;
  const a=d.audit.uclHistoricalPatch,stage=modern?"league_phase":"group_stage";ok(d.meta.season===s&&d.meta.competitionId==="ucl"&&ids.size===(modern?36:32)&&d.participants.length===ids.size&&unique(d.participants.map(p=>p.club)),"clubs");
  ok(d.matches.length===matches&&unique(d.matches.map(m=>m.id)),"match count/IDs");ok(d.matches.filter(m=>m.round===stage).length===(modern?144:96),"league/group count");ok(d.matches.reduce((n,m)=>n+m.homeGoals+m.awayGoals,0)===goals,"goals");
@@ -15,14 +17,15 @@ function verify(d,e,app){
  if(s==="2025-26"){for(const p of d.players){ok(p.appearances===0||p.minutes>0,"SPS minutes "+p.id);ok(p.threeSeasonAssessment?.current?.minutes===p.minutes,"SPS current minutes "+p.id)}for(const [c,name,v] of [["psg","Safonov",1102],["psg","Pacho",1693],["arsenal","Raya",1396]])ok(d.players.find(p=>p.club===c&&p.nameOriginal.includes(name))?.minutes===v,"SPS example "+name)}
  if(s==="2020-21"){const m=d.matches.find(x=>x.id.endsWith("-096"));ok(m.startedDate==="2020-12-08"&&m.date==="2020-12-09"&&m.neutral===false&&m.venue.includes("Parc des Princes"),"resumed match");for(const [id,venue] of [["097","Puskás"],["102","Arena Națională"],["103","Puskás"],["107","Puskás"],["109","Puskás"],["115","Ramón Sánchez-Pizjuán"],["117","Ramón Sánchez-Pizjuán"]]){let m=d.matches.find(x=>x.id.endsWith("-"+id));ok(m.neutral===true&&m.venue.includes(venue),"neutral "+id)}}
  if(s==="2017-18")ok(d.players.find(p=>p.club==="realmadrid"&&p.nameOriginal.includes("Nacho"))?.goals===1,"Nacho goals");if(s==="2018-19")ok(d.players.find(p=>p.club==="ajax"&&p.nameOriginal.includes("Mazraoui"))?.goals===2,"Mazraoui goals");if(s==="2023-24")for(const name of ["Barella","Dias","Stones"])ok(d.players.find(p=>p.nameOriginal.includes(name)&&["inter","mancity"].includes(p.club))?.goals===0,"goals "+name);
- // Run exact tournament functions with a minimal dependency harness, not an actual browser.
- const start=app.indexOf("function uclTable(g)"),end=app.indexOf("function historicalAuditNotice(){");
- const render=new Function("data","esc","club","label","statValue","penaltyLabel",app.slice(start,end)+"\nreturn uclTournament();");
- const html=render(d,x=>String(x??""),id=>({name:id}),()=>d.meta.competition,()=>"",()=>"");
- const rows=(html.match(/<tr><td>/g)||[]).length;ok(rows===matches+ids.size,"UI visible match and standing rows "+rows);
- if(["2021-22","2022-23","2023-24"].includes(s))ok((html.match(/Europa League 녹아웃 플레이오프/g)||[]).length===8,"UI Europa League");
- if(modern)ok((html.match(/탈락/g)||[]).length===12,"UI eliminated 25-36");
- if(s==="2020-21")ok(html.includes("2020-12-08 시작 · 2020-12-09 속개")&&(html.match(/ · 중립/g)||[]).length>=7,"UI neutral/resume");
+ const {model}=checkUefaDisplay(d);
+ const rows=model.matches.length+tables.flatMap(g=>g.table).length;
+ ok(rows===matches+ids.size,"UI match and standing rows "+rows);
+ if(["2021-22","2022-23","2023-24"].includes(s))ok(tables.flatMap(g=>g.table).filter(row=>row.status==="europa_league").length===8,"Europa League transfers");
+ if(modern)ok(tables[0].table.filter(row=>row.status==="eliminated").length===12,"eliminated 25-36");
+ if(s==="2020-21"){
+  const html=model.matches.map(match=>matchMarkup(match,id=>id)).join("");
+  ok(html.includes("2020-12-08 시작 · 2020-12-09 속개")&&(html.match(/ · 중립/g)||[]).length>=7,"UI neutral/resume");
+ }
  const baseline=a.baselineStructuralIssues||[],newErrors=errors.filter(x=>!baseline.includes(x));return {season:s,applied:a.counts.applied,alreadyApplied:a.counts.alreadyApplied,conflicts:a.counts.conflicts,held,matches,players,goals,renderedRows:rows,baseline,errors,newErrors}
 }
 const entries=[
@@ -108,4 +111,4 @@ const entries=[
     1
   ]
 ];
-const app=fs.readFileSync("assets/app.js","utf8");new Function(app);const results=entries.map(e=>verify(JSON.parse(fs.readFileSync("data/ucl-"+e[0]+".json","utf8")),e,app));console.log(JSON.stringify(results,null,2));if(results.some(x=>x.newErrors.length))process.exitCode=1;
+const results=entries.map(e=>verify(JSON.parse(fs.readFileSync("data/ucl-"+e[0]+".json","utf8")),e));console.log(JSON.stringify(results,null,2));if(results.some(x=>x.newErrors.length))process.exitCode=1;

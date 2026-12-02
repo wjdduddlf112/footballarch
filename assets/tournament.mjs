@@ -103,7 +103,7 @@ export function matchMarkup(m,team,scorers = {},leg = "") {
   const date = m.date || m.scheduledDate;
   return `<article class="match-row" data-match-id="${escape(m.id || matchKey(m))}">
     <div class="match-date">${leg ? `<span>${escape(leg)}</span>` : ""}<time datetime="${escape(date)}" title="${escape(date)}">${escape(date?.slice(5).replace("-","."))}</time></div>
-    <div class="match-score">${team(m.home)}<strong>${escape(isCancelled(m) ? "—" : score(result(m)))}</strong>${team(m.away)}</div>
+    <div class="match-score">${team(m.home,date)}<strong>${escape(isCancelled(m) ? "—" : score(result(m)))}</strong>${team(m.away,date)}</div>
     ${matchDetails(m,scorers[matchKey(m)],team)}
     ${notes.length ? `<div class="match-notes">${escape(notes.join(" · "))}</div>` : ""}</article>`;
 }

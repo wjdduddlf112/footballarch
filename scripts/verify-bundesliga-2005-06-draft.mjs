@@ -33,7 +33,7 @@ for(const p of d.players){
  if(!byClub.has(p.club))byClub.set(p.club,[]);byClub.get(p.club).push(p);
  if(!byPos.has(p.position))byPos.set(p.position,[]);byPos.get(p.position).push(p);
 }
-if(d.players.length!==d.meta.candidateCount||d.players.length!==136)fail("Expected 136 players");
+if(d.players.length!==d.meta.candidateCount||d.players.length+d.meta.segment1CorrectionAudit?.counts.removed!==136)fail("136 original nominees must reconcile with the sourced exclusions");
 if(byClub.size!==7||d.players.filter(p=>p.role==="starter").length!==77)fail("Seven clubs need 77 starters");
 for(const [club,ps] of byClub){
  if(ps.filter(p=>p.role==="starter").length!==11)fail("11 representative starters required for: "+club);
