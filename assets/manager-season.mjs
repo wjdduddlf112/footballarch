@@ -23,21 +23,19 @@ export async function mountSeasonManagers(root,competition,season,team) {
     }
     const {edition,master,assessment} = archive;
     const assessments = new Map((assessment?.rankings || []).map(row => [row.team + ":" + row.id,row]));
-    const rows = managerCompetitionRecords(edition)
-      .filter(row => row.eligible)
-      .sort((a,b) => (assessments.get(a.team+":"+a.id)?.rank ?? Infinity) -
+    const rows = managerCompetitionRecords(edition).sort((a,b) => (assessments.get(a.team+":"+a.id)?.rank ?? Infinity) -
         (assessments.get(b.team+":"+b.id)?.rank ?? Infinity) || a.team.localeCompare(b.team) ||
         a.firstMatch.localeCompare(b.firstMatch));
     const link = `<a href="./managers.html?competition=${escape(competition)}&amp;season=${escape(season)}">감독 디렉터리</a>`;
     root.innerHTML = `<section class="panel"><div class="section-heading"><h2>감독 기록</h2>${link}</div>
       <p class="muted small">확인 경기 ${escape(edition.matches.length)}건 · 연장전 포함 · 승부차기 별도</p>
       ${assessment ? '<p class="muted small">' + escape(assessment.context) + '</p>' : ""}
-      ${gridTable(["순위","감독","팀","경기","승","무","패","득점","실점","포메이션","티어","평가 상태","근거"],
+      ${gridTable(["순위","감독","팀","경기","승","무","패","득점","실점","포메이션","평가 대상","티어","평가 상태","근거"],
         rows.map(row => {
           const person = master[row.id], assessment = assessments.get(row.team+":"+row.id);
           return [escape(assessment?.rank),`<a href="${managerLink(row.id)}">${escape(managerName(person))}</a>`,
             team(row.team),...[row.matches,row.w,row.d,row.l,row.gf,row.ga,row.formations[0]?.[0]].map(escape),
-            tierBadge(assessment?.tier),escape(awardStatus[assessment?.status]),assessmentDetails(assessment)];
+            row.eligible ? "대상" : "—",tierBadge(assessment?.tier),escape(awardStatus[assessment?.status]),assessmentDetails(assessment)];
         }))}</section>`;
   } catch {
     if (root.isConnected) root.textContent = "감독 기록을 불러올 수 없습니다.";

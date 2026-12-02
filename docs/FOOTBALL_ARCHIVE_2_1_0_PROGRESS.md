@@ -86,3 +86,9 @@ PR #89와 #90은 모두 열려 있고 일반 PR 검사가 취소됐습니다. #9
 - [PR #89](https://github.com/wjdduddlf112/footballarch/pull/89)는 UEFA XI 7건을 다시 대조했습니다. 잠정 XI 슬롯 4건을 수정하고 전술적 근거가 있는 3건을 유지했습니다. 데이터와 Chromium·WebKit 검사 통과 후 `5f2802d8ceed8226c3f30e9d53d99c7f2b1f7f78`로 병합했습니다. [검사](https://github.com/wjdduddlf112/footballarch/actions/runs/46870703882)
 - [PR #90](https://github.com/wjdduddlf112/footballarch/pull/90)는 #89가 병합된 main 위에서 검사를 다시 실행했습니다. 동일 생년월일 22그룹을 서로 다른 인물로 유지했고, 이전 커리어 19명·시즌 기록 26건을 `39a0c4dda45b94b8a7205e250228e94414044e3b`로 병합했습니다. [검사](https://github.com/wjdduddlf112/footballarch/actions/runs/46871449546)
 - GitHub Pages가 #90 병합 SHA로 배포를 완료했습니다. 2.1.0 작업 브랜치에는 두 PR을 포함했고, 기존 커리어 정보와 신규 국적을 함께 반영하도록 선수 프로필과 검색을 다시 생성했습니다.
+
+## 2026 월드컵 감독 등록과 실제 교체
+
+- FIFA 최종 등록 자료 48팀과 Archive 104경기를 연결했습니다. 36경기·양 팀의 감독 배정 72건은 날짜·양 팀·스코어 및 감독 이름이 일치하는 별도 경기 보고서로 확인했습니다. 133건은 FIFA 최종 등록 감독이며 경기별 독립 대조는 남아 있습니다.
+- 튀니지는 스웨덴전 사브리 라무시 1경기, 일본·네덜란드전 에르베 르나르 2경기로 분리했습니다. FIFA가 확인한 교체와 임시 부임을 기록했습니다. 총 123개 대회·시즌, 21,011경기, 470명, 감독·팀·시즌·대회별 1,370건입니다.
+- 대회 감독 탭에서 평가 자격과 관계없이 확인된 지휘 경기를 열람할 수 있고, 평가 대상은 별도 열로 표시합니다. 감독 Node 검사 7개와 Chromium 320·390·768·1440px를 통과했습니다. [확인 범위](../audit/manager-worldcup-2026-2-1-0.json) · [FIFA 교체 근거](https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/tunisia-part-with-sabri-lamouchi)

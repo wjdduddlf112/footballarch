@@ -43,7 +43,7 @@ function profile(manager,index,world) {
   }).join("");
   const appointments = [...(manager.appointments || [])].sort((a,b) => b.start.localeCompare(a.start));
   const terms = appointments.length ? panel("확인된 부임·퇴임",gridTable(["팀","부임","퇴임","유형","출처"],appointments.map(term => [
-    teamMarkup({id:term.team},null,{date:term.start}),
+    term.teamType === "national" ? nationality(term.team) : teamMarkup({id:term.team},null,{date:term.start}),
     escape(term.start),escape(term.end),term.role === "caretaker" ? "임시" : "정식",sourceLink(term.source,"기록")
   ]))) : "";
   const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
