@@ -48,7 +48,7 @@ try{
    assert.equal(marks.length,11,season+" pitch slots");
    assert.equal(new Set(marks).size,11,season+" distinct pitch players");
    assert.ok(!marks.includes("선정 대기"),season+" empty pitch slot");
-   const wanted=d.bestXi.map(x=>{const p=d.players.find(p=>p.id===x.playerId);return p.nameKo||p.name;}).sort();
+   const wanted=d.bestXi.map(x=>{const p=d.players.find(p=>p.id===x.playerId);return p.nameOriginal||p.originalName||p.name||p.nameKo;}).sort();
    assert.deepEqual(marks.sort(),wanted,season+" pitch selection");
    assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11,season+" XI details");
    assert.deepEqual((await page.locator(".xi-detail-list a.player-link").evaluateAll(links=>links.map(link=>new URL(link.href).searchParams.get("id")))).sort(),d.bestXi.map(x=>x.playerId).sort(),season+" XI detail IDs");
