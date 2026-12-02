@@ -1,7 +1,7 @@
 import {
   archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
 } from "./archive.mjs?v=20261203-r4";
-import {clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r4";
+import {canonicalClub, clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r4";
 
 export function playerName(player, context, {showKorean = false} = {}) {
   const name = originalLabel(player.nameOriginal,player.originalName,player.name);
@@ -10,10 +10,16 @@ export function playerName(player, context, {showKorean = false} = {}) {
   return `<a class="player-link" href="${escape(profileLink(player.id, context))}">${escape(name)}${subtitle}</a>`;
 }
 
-export function teamMarkup(team, season, {country = false, flags = false, date} = {}) {
+export function teamMarkup(team, season, {country = false, flags = false, date, link = false, competition} = {}) {
   const parts = country ? [team] : clubParts(team);
-  if (parts[0] !== team) return parts.map(part => teamMarkup(part,season,{date})).join(" / ");
-  return `<span class="team-label">${crest(team, season, {country, flag:flags, date})}<span class="team-name" title="${escape(teamName(team))}">${escape(teamName(team))}</span></span>`;
+  if (parts[0] !== team) return parts.map(part => teamMarkup(part,season,{date,link,competition})).join(" / ");
+  const label = `<span class="team-label">${crest(team, season, {country, flag:flags, date})}<span class="team-name" title="${escape(teamName(team))}">${escape(teamName(team))}</span></span>`;
+  const club = canonicalClub(team);
+  if (!link || country || !club?.seasonIds || !club.id) return label;
+  const params = new URLSearchParams({id:club.id});
+  if (season) params.set("season",season);
+  if (competition) params.set("competition",competition);
+  return `<a class="club-link" href="./clubs.html?${escape(params.toString())}">${label}</a>`;
 }
 
 export function seasonPlayerTable(rows, {data, competition, context, team, selection, showKorean = false}) {

@@ -7,7 +7,7 @@ const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
 let db, teams, season, view, position = "ALL";
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
-const team = label => teamMarkup(club(label), season);
+const team = label => teamMarkup(club(label), season,{link:true});
 const person = id => db.players[id] || {};
 const name = id => {
   const player = person(id);

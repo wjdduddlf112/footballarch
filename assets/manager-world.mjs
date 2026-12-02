@@ -3,7 +3,7 @@ import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from
 import {managerName,managerTierBadge,renderManagerAward} from "./manager-season.mjs?v=20261203-r4";
 import {teamMarkup} from "./season.mjs?v=20261203-r4";
 
-const team = (id,season) => teamMarkup({id},season);
+const team = (id,season) => teamMarkup({id},season,{link:true});
 const label = (master,id) => '<a href="' + managerLink(id) + '">' + escape(managerName(master[id])) + "</a>";
 
 export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {

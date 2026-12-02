@@ -62,7 +62,7 @@ export function teamEdition(team,season,country,date) {
   if (country) return;
   for (const key of [canonicalClub(team)?.id,team?.id,team?.name,team?.nameOriginal,...(reference(team)?.seasonIds || [])].filter(Boolean)) {
     const name = normalizeName(key);
-    const versions = assets.teams[assets.aliases?.[name] || name] || assets.teams[key];
+    const versions = assets.teams[assets.aliases?.[name] || name] || assets.teams[key] || assets.externalTeamEditions?.[key];
     const entry = editionFor(versions,season,date);
     if (entry) return entry;
   }
@@ -97,6 +97,8 @@ export function crest(team,season,{country = false,date} = {}) {
   const available = saved?.images || [];
   const cached = url => available.find(asset => asset.source === url)?.image || url;
   const blocked = assets.blockedClubImages?.[saved?.id] || [];
+  // Never replace an identified historical edition with a badge from another era.
+  if (historical?.external) return image([historical.image],short,"archive-crest",32,{title:historical.title});
   const candidates = [historical?.image,cached(team?.crestUrl),team?.crestUrl,
     ...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)];
   return image(candidates.filter(url => !blocked.includes(url)),short,"archive-crest",32,{tone:historical?.tone});
