@@ -23,6 +23,9 @@ try {
     assert.equal(await row.locator("td").nth(3).innerText(),"7");
     assert.equal(await row.locator("td").nth(4).innerText(),"3");
     assert.match(await page.locator(".profile-header").innerText(),/1946-11-08/);
+    const photo = page.locator(".profile-header img.player-photo");
+    assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 120; }));
+    await page.getByRole("link",{name:/CC BY-SA 3\.0/}).waitFor();
     await pageAt("managers.html?view=compare&a=m-fjelstul-168&b=m-fjelstul-151");
     assert.match(await page.locator("#manager-comparison").innerText(),/거스 히딩크/);
     assert.match(await page.locator("#manager-comparison").innerText(),/셰놀 귀네슈/);

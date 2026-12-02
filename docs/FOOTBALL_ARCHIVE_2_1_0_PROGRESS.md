@@ -19,7 +19,7 @@
 | P3-SCORERS | IN_PROGRESS | 미확인 이벤트의 날짜·득점·연장·승부차기·출처와 스코어 일치 대조 |
 | P3-CAREER | IN_PROGRESS | 선정 선수부터 실제 커리어, 재입단, 임대 및 시즌별 출전 기록 보완, #90 자료 재사용 |
 | P4-CRESTS | IN_PROGRESS | 실제 등장 팀의 누락 표시, 역사 엠블럼, 출처·사용권·중복·디코딩 검증 |
-| P4-PHOTOS | TODO | Hall → World XI → World Class 순으로 동일성·출처·라이선스 확인된 사진 보완 |
+| P4-PHOTOS | IN_PROGRESS | Hall → World XI → World Class 순으로 동일성·출처·라이선스 확인된 사진 보완 |
 | P5-MANAGERS | IN_PROGRESS | 독립 감독 ID, 실제 재임·경기 귀속·통계, 1시즌 검증 후 27시즌과 수록 월드컵으로 확장 |
 | P5-EVALUATION | IN_PROGRESS | 시기·기대·전술·선수 활용 근거를 바탕으로 대회 및 세계 감독 평가와 감독 Hall 구축 |
 | P6-UI | IN_PROGRESS | 감독 디렉터리·프로필·검색·비교, 기존 시즌·전술판·World·Hall·구단 화면 통합 |
@@ -100,3 +100,10 @@ PR #89와 #90은 모두 열려 있고 일반 PR 검사가 취소됐습니다. #9
 - #59의 2008–17 Bundesliga 9시즌에서 7개 파일은 동일했고, 두 파일은 이미 정정한 생년월일과 그 근거만 달랐습니다. 기존 검사기 내용과 플레이오프 표시를 확인했습니다.
 - #84의 생년월일 등록 34개는 main에 모두 반영돼 있습니다. 남은 엠블럼 대체 표시 크기만 반영하고 이미지 실패를 유도한 Chromium 검사에서 국기와 월드컵 심볼 크기를 확인했습니다.
 - #85의 별칭 175개 중 174개가 이미 동일 구단으로 연결됩니다. 마카비 경기 문맥과 텔아비브 엠블럼은 기존 정정을 사용합니다. CSKA의 시대별 구단 연속성은 보류를 유지합니다. [PR별 감사](../audit/legacy-pr-reconciliation-2-1-0.json)
+
+## 사진과 첫 배포 확인
+
+- 명예의 전당 선수 6명의 실제 사진과 거스 히딩크 감독 사진을 추가했습니다. 공용 자료의 촬영자와 이용 조건, 사진 속 인물을 확인하고 WebP 변환·디코딩을 검증했습니다. 파트리크 비에이라의 감독·선수 프로필은 같은 파일을 사용합니다.
+- 사진 합집합을 기준으로 기존 365장에서 371장으로 증가했습니다. Hall 59/78→65/78, World XI 93/143→99/143, World Class 210/385→216/385입니다. [파일과 이용 조건](../audit/portraits-batch-2-1-0.json)
+- [PR #91](https://github.com/wjdduddlf112/footballarch/pull/91)은 `b9bdb3848b2de55034bda1cb8174a49492b8f563`로 병합됐습니다. [GitHub Pages](https://github.com/wjdduddlf112/footballarch/actions/runs/46873588431)에서 배포를 확인했습니다. 실서비스 파일 308/308개가 Git과 일치했고 Chromium 감독 화면 네 가지 화면 폭을 통과했습니다.
+- 후속 변경은 `codex/football-archive-2-1-0-followup`에서 이어갑니다. `git ls-remote origin refs/heads/codex/football-archive-2-1-0-followup`으로 마지막 원격 체크포인트를 확인할 수 있습니다.
