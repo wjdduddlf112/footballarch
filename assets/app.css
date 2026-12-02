@@ -117,7 +117,7 @@ body.is-home .switchers,body.is-home .main-nav,body.is-home .season-heading { di
 .team-label { display:inline-flex; align-items:center; gap:.43rem; min-width:0; }
 .archive-crest,.archive-flag { width:27px; height:27px; object-fit:contain; flex:none; }
 .archive-flag { height:19px; border-radius:2px; }
-.crest-fallback { width:27px; height:27px; flex:none; display:inline-grid; place-items:center; border:1px solid #68808b; border-radius:4px; background:#1a2a31; color:#d8e2e3; font-size:.62rem; letter-spacing:.04em; font-weight:760; }
+.crest-fallback { box-sizing:border-box; overflow:hidden; flex:none; display:inline-grid; place-items:center; border:1px solid #68808b; border-radius:4px; background:#1a2a31; color:#d8e2e3; font-size:.62rem; letter-spacing:.04em; font-weight:760; }
 .player-link { font-weight:670; text-decoration:none; text-underline-offset:3px; }
 .player-link:hover,.player-link:focus-visible { color:var(--accent); text-decoration:underline; }
 .player-original,.world-player-original { display:block; margin-top:2px; font-size:.78rem; color:var(--muted); }
@@ -149,12 +149,13 @@ body.is-home .switchers,body.is-home .main-nav,body.is-home .season-heading { di
 .pitch-lines i:nth-child(4) { bottom:0; border-top:1px solid var(--pitch-line); border-bottom:0; }
 .archive-slot { position:absolute; transform:translate(-50%,-50%); z-index:1; display:flex; flex-direction:column; align-items:center; gap:3px; width:21%; min-width:0; text-align:center; text-decoration:none; color:#f7fbf8; }
 .archive-slot:hover .slot-label,.archive-slot:focus-visible .slot-label { color:#ffe3a5; }
-.slot-crest { --slot-crest-size:46px; display:grid; place-items:center; width:var(--slot-crest-size); height:var(--slot-crest-size); }
+.slot-crest { --slot-crest-size:46px; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; width:var(--slot-crest-size); height:var(--slot-crest-size); overflow:hidden; }
 .slot-crest .archive-crest { width:var(--slot-crest-size); height:var(--slot-crest-size); }
 .multi-crest { display:flex; align-items:center; gap:3px; }
 .slot-crest .multi-crest .archive-crest { width:calc(var(--slot-crest-size) / 2 - 2px); height:calc(var(--slot-crest-size) / 2 - 2px); }
 .slot-crest .archive-flag { width:86%; height:auto; }
-.slot-crest .crest-fallback { width:100%; height:100%; background:#16352b; border:0; }
+.slot-crest .crest-fallback { background:#16352b; border:0; }
+.slot-crest .archive-flag.crest-fallback { aspect-ratio:27 / 19; }
 .slot-position { font-size:.68rem; line-height:1; color:#d9e9de; font-weight:680; }
 .slot-label { font-size:clamp(.65rem,2.45vw,.88rem); line-height:1.12; padding:2px 4px; border-radius:3px; font-weight:700; background:#132b24d8; max-width:100%; word-break:keep-all; overflow-wrap:anywhere; }
 .slot-team { font-size:.68rem; line-height:1.08; color:#e3eee8; }

@@ -69,6 +69,28 @@ async function checkPitchLayout(page) {
   assert(slotCheck,"Best XI positions fit the pitch");
 }
 
+async function emblemFallbackRegression(page) {
+  const path = "worldcup.html?year=2002";
+  const symbol = page.locator(".worldcup-edition .cup-symbol");
+  const flag = page.locator(".worldcup-hosts .archive-flag").first();
+  await open(page,path,".worldcup-edition .cup-symbol");
+  const dimensions = element => element.evaluate(node => {
+    const {width,height} = node.getBoundingClientRect();
+    return [Math.round(width),Math.round(height)];
+  });
+  const expected = await Promise.all([dimensions(symbol),dimensions(flag)]);
+  const images = /(?:wc-2002-symbol|collection\/flags\/|flagcdn\.com)/;
+  const block = route => route.abort();
+  await page.route(images,block);
+  try {
+    await open(page,path,".worldcup-edition .cup-symbol.crest-fallback");
+    await page.locator(".worldcup-hosts .archive-flag.crest-fallback").first().waitFor();
+    assert.deepEqual(await Promise.all([dimensions(symbol),dimensions(flag)]),expected);
+  } finally {
+    await page.unroute(images,block);
+  }
+}
+
 async function parkRegression(page) {
   const canonical = "p-5d7b099fb83ce75bcb2a";
   for (const query of ["박지성","Park Ji-sung"]) {
@@ -365,6 +387,7 @@ try {
     page.on("pageerror",error => errors.push(error.message));
     await parkRegression(page);
     if (parkOnly) await sortInWebKit(page);
+    if (width === 320) await emblemFallbackRegression(page);
     await page.close();
     console.log(width + "px Park Ji-sung regression passed");
   }

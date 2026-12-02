@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
 import {ageAt, ageReference, archivedSelection, eligible, matchesAge, normalizeTier, playerStats, positionLineup, tiers} from "../assets/archive.mjs";
-import {editionFor} from "../assets/emblems.mjs";
+import {competitionLogo,crest,editionFor} from "../assets/emblems.mjs";
 import {directorySearch, playerBucket} from "../assets/player-data.mjs";
 import {matchKey, round, tournamentModel} from "../assets/tournament.mjs";
 
@@ -299,4 +299,11 @@ test("previously confirmed dates keep their canonical player IDs and separate ho
       assert.equal(redirects[id],rule.canonicalProfileId,id);
     }
   }
+});
+
+
+test("emblem fallbacks retain the original image role", () => {
+  assert.match(crest({id:"missing"},"1999-00"),/class="archive-crest crest-fallback"/);
+  assert.match(crest({id:"missing"},null,{country:true}),/class="archive-flag crest-fallback"/);
+  assert.match(competitionLogo("missing","1999-00"),/class="competition-logo crest-fallback"/);
 });
