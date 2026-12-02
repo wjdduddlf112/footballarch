@@ -2,7 +2,7 @@ import {competitions,escape,gridTable,normalizeName,profileLink,tierBadge} from 
 import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs";
 import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs";
 import {teamMarkup} from "./season.mjs";
-import {assessmentDetails,awardStatus} from "./manager-season.mjs";
+import {assessmentDetails} from "./manager-season.mjs";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
@@ -33,8 +33,7 @@ function profile(manager,index,world) {
     escape(row.season + " · " + competitions[row.competition]),
     team(row),escape(row.firstMatch + " – " + row.lastMatch),...stats(row),
     escape(row.formations[0]?.[0]),tierBadge(row.assessment?.tier),escape(row.assessment?.rank),
-    row.assessment ? (row.assessment.bestManager ? "Best Manager · " : "") + awardStatus[row.assessment.status] +
-      assessmentDetails(row.assessment) : "—"
+    row.assessment ? (row.assessment.bestManager ? "Best Manager · " : "") + assessmentDetails(row.assessment) : "—"
   ]));
   const source = [...new Set(manager.records.map(row => index.editions[row.competition+"-"+row.season].source.url))];
   const credits = source.map(url => {
@@ -51,7 +50,7 @@ function profile(manager,index,world) {
   const inducted = managerHonors(world).find(row => row.id === manager.id);
   const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","평가"],ranked.map(row => [
     escape(row.season),team({...row,teamType:"club"}),tierBadge(row.tier),row.rank,
-    (row.bestManager ? "World Best Manager · " : "") + awardStatus[row.status] + assessmentDetails(row)
+    (row.bestManager ? "World Best Manager · " : "") + assessmentDetails(row)
   ])) + (inducted ? '<p><a href="./hall-of-fame.html?view=managers">Manager Hall of Fame</a></p>' : "")) : "";
   content.innerHTML = heading(displayName(manager),details) +
     terms + panel("감독 경력",method + table) + worldHonors +

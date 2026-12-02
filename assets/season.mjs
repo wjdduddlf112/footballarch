@@ -45,7 +45,7 @@ export function seasonBestXi({data, competition, context, season, team, findTeam
   return `<section class="panel season-best-xi"><div class="section-heading">
       <h2>${wc ? "World Cup Best XI" : "Season Best XI"}</h2>
       ${formation ? `<span class="formation-label">${escape(formation)}</span>` : ""}
-    </div>${pitch(formation, slots)}
+    </div>${detail ? `<div class="xi-stage"><div class="xi-stage-spacer" aria-hidden="true"></div><div class="xi-stage-pitch">${pitch(formation, slots)}</div><aside class="xi-manager" data-best-manager aria-label="Best Manager"><p class="small muted">감독 선정 기록 조회 중</p></aside></div>` : pitch(formation, slots)}
     ${detail && selection.length ? `<div class="xi-detail-list"><h3>Best XI 선수 기록</h3>
       ${seasonPlayerTable(selection.map(slot => slot.player), {data, competition, context, team, selection})}</div>` : ""}</section>`;
 }

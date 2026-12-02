@@ -322,7 +322,7 @@ function render() {
   }
   if (st.tab === "table" && st.domain === "europe") { renderTournament(); return; }
   const managerPanel = '<div data-manager-season><p class="empty">확인된 감독 기록을 조회합니다.</p></div>';
-  content.innerHTML = ({overview, formation:() => seasonXi(true) + '<div data-best-manager></div>', top:topPage,
+  content.innerHTML = ({overview, formation:() => seasonXi(true), top:topPage,
     tiers:allTiers, table:() => standings(undefined,true), stats, managers:() => managerPanel})[st.tab]();
   const managers = content.querySelector("[data-manager-season]");
   if (managers) mountSeasonManagers(managers,st.league,st.season,team);

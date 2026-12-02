@@ -120,7 +120,7 @@ function render() {
     return;
   }
   const managerPanel = '<div data-manager-season><p class="empty">확인된 감독 기록을 조회합니다.</p></div>';
-  content.innerHTML = ({overview, best:() => xi(true) + '<div data-best-manager></div>', top:playerDirectory,
+  content.innerHTML = ({overview, best:() => xi(true), top:playerDirectory,
     players:playerDirectory, stats, managers:() => managerPanel})[view]();
   const managers = content.querySelector("[data-manager-season]");
   if (managers) mountSeasonManagers(managers,"worldcup",year,team);

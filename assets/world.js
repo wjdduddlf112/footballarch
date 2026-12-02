@@ -55,10 +55,10 @@ function draw() {
         team:teamName(c),tier:tier.get(row.playerId),crest:crest(c,season),href:profileLink(row.playerId,"world")};
     });
     content.innerHTML = `<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>
-      <span class="formation-label">${escape(bestXi.formation)}</span></div>${pitch(bestXi.formation,slots)}
+      <span class="formation-label">${escape(bestXi.formation)}</span></div><div class="xi-stage"><div class="xi-stage-spacer" aria-hidden="true"></div><div class="xi-stage-pitch">${pitch(bestXi.formation,slots)}</div><aside class="xi-manager" data-world-manager-award aria-label="World Best Manager"><p class="small muted">감독 선정 기록 조회 중</p></aside></div>
       ${slots.length ? `<div class="xi-detail-list"><h3>Best XI 선수 기록</h3>${gridTable(["전술 위치","주 포지션","선수","구단","세계 티어"],
-        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section><div data-world-manager-award></div>`;
-    mountWorldManagers(content.lastElementChild,season,{awardOnly:true});
+        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section>`;
+    mountWorldManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>

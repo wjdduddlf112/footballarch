@@ -51,9 +51,16 @@ try {
     assert.match(await coachLink.getAttribute("href"),/managers\.html\?id=m-fjelstul-168/);
     await page.goto(new URL("worldcup.html?year=2002&view=best",root).href);
     const best = page.locator("[data-best-manager]");
-    await best.getByRole("heading",{name:"Best Manager · 잠정 평가"}).waitFor();
+    await best.getByRole("heading",{name:"Best Manager",exact:true}).waitFor();
     await best.getByRole("link",{name:"거스 히딩크",exact:true}).waitFor();
     assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
+    assert(await best.locator(".manager-reason").isVisible());
+    assert(await best.locator(".xi-manager-team .team-label").isVisible());
+    assert(!((await best.innerText()).includes("잠정 평가")));
+    const pitchBox = await page.locator(".archive-pitch").boundingBox();
+    const awardBox = await best.boundingBox();
+    assert(width >= 1091 ? awardBox.x >= pitchBox.x + pitchBox.width - 1 : awardBox.y >= pitchBox.y + pitchBox.height - 1);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
     await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
