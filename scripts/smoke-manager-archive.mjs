@@ -61,6 +61,15 @@ try {
     const awardBox = await best.boundingBox();
     assert(width >= 1091 ? awardBox.x >= pitchBox.x + pitchBox.width - 1 : awardBox.y >= pitchBox.y + pitchBox.height - 1);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(new URL("index.html?league=premierleague&season=2005-06&view=formation",root).href);
+    const plBest = page.locator("[data-best-manager]");
+    await plBest.getByRole("link",{name:"주제 무리뉴",exact:true}).waitFor();
+    assert(await plBest.locator(".manager-reason").isVisible());
+    assert.match(await plBest.innerText(),/91점/);
+    assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(new URL("index.html?league=bundesliga&season=1999-00&view=formation",root).href);
+    await page.locator("[data-best-manager]").getByText("선정 기록 없음",{exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
     await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
