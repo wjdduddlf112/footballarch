@@ -27,7 +27,8 @@ try{
   page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+`/?league=ligue1&season=${season}&audit=${Date.now()}`,{waitUntil:"domcontentloaded",timeout:60000});
-   await page.locator(".archive-pitch").waitFor({timeout:45000});
+   await page.locator(".overview-selection").waitFor({timeout:45000});
+   assert.equal(await page.locator(".archive-pitch").count(),0);
    assert.ok((await page.locator("#subheading").innerText()).replaceAll("–","-").includes(season));
    await page.locator('[data-tab="tiers"]').click();
    await page.locator('[data-tier-view="positions"]').click();
@@ -48,7 +49,7 @@ try{
    assert.equal(marks.length,11,season+" pitch slots");
    assert.equal(new Set(marks).size,11,season+" distinct pitch players");
    assert.ok(!marks.includes("선정 대기"),season+" empty pitch slot");
-   const wanted=d.bestXi.map(x=>{const p=d.players.find(p=>p.id===x.playerId);return p.nameOriginal||p.originalName||p.name||p.nameKo;}).sort();
+   const wanted=d.bestXi.map(x=>{const p=d.players.find(p=>p.id===x.playerId);return p.nameOriginal||p.originalName||p.name;}).sort();
    assert.deepEqual(marks.sort(),wanted,season+" pitch selection");
    assert.equal(await page.locator(".xi-detail-list tbody tr").count(),11,season+" XI details");
    assert.deepEqual((await page.locator(".xi-detail-list a.player-link").evaluateAll(links=>links.map(link=>new URL(link.href).searchParams.get("id")))).sort(),d.bestXi.map(x=>x.playerId).sort(),season+" XI detail IDs");
