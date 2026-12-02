@@ -28,7 +28,8 @@ export async function mountSeasonManagers(root,competition,season,team) {
         a.firstMatch.localeCompare(b.firstMatch));
     const link = `<a href="./managers.html?competition=${escape(competition)}&amp;season=${escape(season)}">감독 디렉터리</a>`;
     root.innerHTML = `<section class="panel"><div class="section-heading"><h2>감독 기록</h2>${link}</div>
-      <p class="muted small">확인 경기 ${escape(edition.matches.length)}건 · 연장전 포함 · 승부차기 별도</p>
+      <p class="muted small">확인 경기 ${escape(edition.matches.length)}건${edition.expectedMatches > edition.matches.length ?
+        " / " + escape(edition.expectedMatches) + "건" : ""} · 연장전 포함 · 승부차기 별도</p>
       ${assessment ? '<p class="muted small">' + escape(assessment.context) + '</p>' : ""}
       ${gridTable(["순위","감독","팀","경기","승","무","패","득점","실점","포메이션","평가 대상","티어","평가 상태","근거"],
         rows.map(row => {
