@@ -330,3 +330,17 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visi
 .manager-award { display:grid; gap:8px; justify-items:start; }
 .datagrid .manager-evidence { min-width:min(260px,65vw); max-width:420px; }
 @media (max-width:1090px) { .xi-stage { grid-template-columns:minmax(0,1fr); gap:14px; } .xi-stage-spacer { display:none; } .xi-manager { padding-top:0; max-width:660px; width:100%; justify-self:center; } .xi-manager-card { padding:14px; } }
+
+/* Compact manager records; full evaluation text stays in expandable profile panels. */
+.manager-compact .datagrid :is(th,td) { padding:.42rem .55rem; }
+.manager-compact .datagrid td { line-height:1.35; }
+.manager-other-heading { margin:1rem 0 .4rem; font-size:.9rem; color:var(--muted); }
+.manager-context { margin-top:.65rem; color:var(--muted); font-size:.8rem; }
+.manager-context summary,.manager-evaluation summary { cursor:pointer; }
+.manager-context p { margin:.45rem 0 0; }
+.manager-evaluation { border-bottom:1px solid var(--line); padding:.5rem 0; }
+.manager-evaluation:last-child { border-bottom:0; }
+.manager-evaluation summary { font-size:.86rem; line-height:1.5; }
+.manager-evaluation summary .tier { margin-left:.5rem; }
+.manager-award-label { color:var(--accent); margin-left:.5rem; font-size:.76rem; }
+.manager-evaluation .manager-evidence { margin:.65rem 0 .3rem; padding:0 .65rem; max-width:80ch; }

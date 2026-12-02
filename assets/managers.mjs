@@ -1,8 +1,8 @@
-import {competitions,escape,gridTable,normalizeName,profileLink,tierBadge} from "./archive.mjs";
+import {competitions,escape,gridTable,normalizeName,profileLink} from "./archive.mjs";
 import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs";
 import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs";
 import {teamMarkup} from "./season.mjs";
-import {assessmentDetails} from "./manager-season.mjs";
+import {assessmentDetails,managerTierBadge} from "./manager-season.mjs";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
@@ -29,11 +29,10 @@ function profile(manager,index,world) {
     ${portrait ? sourceLink(portrait.source,portrait.credit + " · " + portrait.license) : ""}
     <p><a href="./managers.html?view=compare&amp;a=${encodeURIComponent(manager.id)}">감독 비교</a>
     ${manager.playerId ? ` · <a href="${escape(profileLink(manager.playerId))}">선수 프로필</a>` : ""}</p></div></div>`;
-  const table = gridTable(["시즌 · 대회","팀","경기 확인 기간",...statHeaders,"주 포메이션","티어","순위","평가"],manager.records.map(row => [
+  const table = gridTable(["시즌 · 대회","팀","경기 확인 기간","경기","승","무","패","득점","실점","티어","순위"],manager.records.map(row => [
     escape(row.season + " · " + competitions[row.competition]),
-    team(row),escape(row.firstMatch + " – " + row.lastMatch),...stats(row),
-    escape(row.formations[0]?.[0]),tierBadge(row.assessment?.tier),escape(row.assessment?.rank),
-    row.assessment ? (row.assessment.bestManager ? "Best Manager · " : "") + assessmentDetails(row.assessment) : "—"
+    team(row),escape(row.firstMatch + " – " + row.lastMatch),...stats(row).slice(0,6),
+    managerTierBadge(row.assessment?.tier),escape(row.assessment?.rank)
   ]));
   const source = [...new Set(manager.records.map(row => index.editions[row.competition+"-"+row.season].source.url))];
   const credits = source.map(url => {
@@ -48,12 +47,19 @@ function profile(manager,index,world) {
   const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
     .filter(row => row.id === manager.id).map(row => ({...row,season})));
   const inducted = managerHonors(world).find(row => row.id === manager.id);
-  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","평가"],ranked.map(row => [
-    escape(row.season),team({...row,teamType:"club"}),tierBadge(row.tier),row.rank,
-    (row.bestManager ? "World Best Manager · " : "") + assessmentDetails(row)
+  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상"],ranked.map(row => [
+    escape(row.season),team({...row,teamType:"club"}),managerTierBadge(row.tier),row.rank,
+    row.bestManager ? "World Best Manager" : "—"
   ])) + (inducted ? '<p><a href="./hall-of-fame.html?view=managers">Manager Hall of Fame</a></p>' : "")) : "";
+  const evidenceRows = [
+    ...manager.records.filter(row => row.assessment).map(row => ({season:row.season,competition:competitions[row.competition],team:clubLabel(row),evaluation:row.assessment})),
+    ...ranked.map(row => ({season:row.season,competition:"World Managers",team:clubLabel({...row,teamType:"club"}),evaluation:row}))
+  ];
+  const evidence = evidenceRows.length ? panel("시즌별 평가 근거",'<div class="manager-evidence-list">' + evidenceRows.map(row =>
+    `<details class="manager-evaluation"><summary><span>${escape(row.season)} · ${escape(row.competition)} · ${escape(row.team)}</span>${managerTierBadge(row.evaluation.tier)}${row.evaluation.bestManager ? '<span class="manager-award-label">Best Manager</span>' : ""}</summary>${assessmentDetails(row.evaluation)}</details>`
+  ).join("") + "</div>") : "";
   content.innerHTML = heading(displayName(manager),details) +
-    terms + panel("감독 경력",method + table) + worldHonors +
+    terms + panel("감독 경력",'<div class="manager-compact">' + method + table + "</div>") + worldHonors + evidence +
     panel("자료 출처","<ul>" + credits + manager.sources.map(url => "<li>" + sourceLink(url,"감독 자료") + "</li>").join("") + "</ul>");
 }
 
