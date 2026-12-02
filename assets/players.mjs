@@ -106,6 +106,7 @@ async function profile() {
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
       <p>${escape(player.nameOriginal)}</p>${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${playerNationality(player)} · ${escape(player.primary)}</p>
+      ${player.birthCountry ? `<p class="small muted">출생 국가 ${nationality(player.birthCountry)}</p>` : ""}
       ${player.aliases.length ? `<p class="small">다른 표기 ${escape(player.aliases.join(" · "))}</p>` : ""}
       <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
