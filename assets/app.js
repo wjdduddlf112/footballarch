@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r2";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r3";
 import {
   ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
-} from "./archive.mjs?v=20261203-r2";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r2";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r2";
-import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r2";
+} from "./archive.mjs?v=20261203-r3";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r3";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r3";
+import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r3";
 
 const $ = id => document.getElementById(id);
 const competitionGroups = {domestic:Object.entries(domestic), europe:Object.entries(european)};
