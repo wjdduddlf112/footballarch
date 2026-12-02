@@ -18,7 +18,11 @@ export async function checkWorldCupBrowser({modern = false} = {}) {
         await page.locator("#content section").first().waitFor();
         assert.equal(await page.locator("h1").textContent(),year + " FIFA World Cup");
         const linkTo = id => profileLink(id,"worldcup-" + year);
-        if (view === "best" || view === "overview") {
+        if (view === "overview") {
+          assert.equal(await page.locator(".archive-pitch").count(),0);
+          assert.equal(await page.locator(".overview-manager").count(),1);
+        }
+        if (view === "best") {
           const pitch = page.locator(".archive-pitch");
           assert.equal(await pitch.locator(".archive-slot").count(),11);
           assert.equal(await pitch.locator(".slot-team").count(),11);
@@ -31,7 +35,7 @@ export async function checkWorldCupBrowser({modern = false} = {}) {
           if (year === 2026) assert.match(await page.locator("#content thead").textContent(),/FIFA 시간/);
           await page.locator(`#content a[href="${linkTo(keeper.id)}"]`).click();
           await page.locator(".profile-header").waitFor();
-          assert.match(await page.locator("h1").textContent(),new RegExp(keeper.nameKo));
+          assert.equal(await page.locator("h1").textContent(),keeper.nameOriginal || keeper.originalName || keeper.name);
           if (year === 2026 && modern) {
             await page.goto(url(view));
             await page.locator(`#content a[href="${linkTo("wc26-bih-24")}"]`).click();
