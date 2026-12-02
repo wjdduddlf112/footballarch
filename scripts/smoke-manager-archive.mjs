@@ -22,6 +22,9 @@ try {
     const row = page.locator("tbody tr").filter({has:page.getByText("2002 · FIFA World Cup",{exact:true})});
     assert.equal(await row.locator("td").nth(3).innerText(),"7");
     assert.equal(await row.locator("td").nth(4).innerText(),"3");
+    assert.equal(await row.locator(".manager-evidence").count(),0);
+    assert.equal(await page.locator("#manager-content th").filter({hasText:"주 포메이션"}).count(),0);
+    assert.equal(await page.locator(".manager-evaluation[open]").count(),0);
     assert.match(await page.locator(".profile-header").innerText(),/1946-11-08/);
     const photo = page.locator(".profile-header img.player-photo");
     assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 120; }));
@@ -37,6 +40,8 @@ try {
     await page.goto(new URL("index.html?league=premierleague&season=2023-24&view=managers",root).href);
     const league = page.locator("[data-manager-season]");
     await league.getByRole("link",{name:/Guardiola|과르디올라/}).waitFor();
+    assert.deepEqual(await league.locator("table").first().locator("thead th").allTextContents().then(xs=>xs.map(x=>x.trim())),["순위","감독","팀","경기","승","무","패","득점","실점","티어"]);
+    assert.equal(await league.locator(".manager-evidence").count(),0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.goto(new URL("worldcup.html?year=2026&view=managers",root).href);
     await page.locator("[data-manager-season]").getByRole("link",{name:"홍명보",exact:true}).waitFor();
@@ -70,7 +75,11 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await plBest.getByRole("link",{name:"주제 무리뉴",exact:true}).click();
     await page.locator("#manager-content h1").waitFor();
-    assert.match(await page.locator("#manager-content .manager-reason").allTextContents().then(x=>x.join(" ")),/91점/);
+    const evidence = page.locator(".manager-evaluation").filter({has:page.locator(".manager-reason").filter({hasText:"91점"})}).first();
+    assert.equal(await evidence.getAttribute("open"),null);
+    await evidence.locator("summary").click();
+    assert(await evidence.locator(".manager-reason").isVisible());
+    assert.match(await evidence.locator(".manager-reason").innerText(),/91점/);
     await page.goto(new URL("index.html?league=bundesliga&season=1999-00&view=formation",root).href);
     await page.locator("[data-best-manager]").getByText("선정 기록 없음",{exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
