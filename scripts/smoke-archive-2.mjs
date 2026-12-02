@@ -60,7 +60,8 @@ async function checkPitchLayout(page) {
     const boxes = slots.map(slot => {
       const box = slot.getBoundingClientRect(), label = slot.querySelector(".slot-label");
       const name = label.getBoundingClientRect();
-      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right, name.left+label.scrollWidth),
+      if (!slot.title) throw new Error("Missing full player name on pitch");
+      return {left:Math.min(box.left,name.left),right:Math.max(box.right,name.right),
         top:box.top,bottom:box.bottom};
     });
     return boxes.every((b,i) => b.left >= outer.left-1 && b.right <= outer.right+1 && b.top >= outer.top-1 && b.bottom <= outer.bottom+1
