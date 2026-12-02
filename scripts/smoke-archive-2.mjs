@@ -92,6 +92,29 @@ async function emblemFallbackRegression(page) {
   }
 }
 
+async function newPortraitRegression(page) {
+  const ids = ["world-alessandrobastoni-1999-04-13","world-philfoden-2000-05-28"];
+  const catalog = read("portraits");
+  const verify = async (locator,id) => {
+    await locator.waitFor();
+    const rendered = await locator.evaluate(async img => {
+      await img.decode();
+      return {pathname:new URL(img.currentSrc).pathname,width:img.naturalWidth};
+    });
+    assert(rendered.pathname.endsWith(catalog[id].image.slice(1)),id);
+    assert(rendered.width >= 90,id);
+  };
+  await open(page,"players.html?q=Alessandro+Bastoni",".directory-results a");
+  await verify(page.locator('.directory-results a[href*="' + ids[0] + '"] img.player-photo'),ids[0]);
+  await open(page,"players.html?id=" + ids[1],".profile-header h1");
+  await verify(page.locator(".profile-header img.player-photo"),ids[1]);
+  assert.equal(await page.locator(".profile-header .photo-credit").getAttribute("href"),catalog[ids[1]].source);
+  await open(page,"compare.html?p1=" + ids[0] + "&p2=" + ids[1],".compare-person img.player-photo");
+  for (let i = 0;i < ids.length;i++) {
+    await verify(page.locator('[data-slot="' + i + '"] .compare-person img.player-photo'),ids[i]);
+  }
+}
+
 async function parkRegression(page) {
   const canonical = "p-5d7b099fb83ce75bcb2a";
   for (const query of ["박지성","Park Ji-sung"]) {
@@ -403,7 +426,10 @@ try {
     page.on("pageerror",error => errors.push(error.message));
     await parkRegression(page);
     if (parkOnly) await sortInWebKit(page);
-    if (width === 320) await emblemFallbackRegression(page);
+    if (width === 320) {
+      await emblemFallbackRegression(page);
+      await newPortraitRegression(page);
+    }
     await page.close();
     console.log(width + "px Park Ji-sung regression passed");
   }

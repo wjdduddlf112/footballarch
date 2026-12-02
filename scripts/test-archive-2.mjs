@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
@@ -306,4 +307,37 @@ test("emblem fallbacks retain the original image role", () => {
   assert.match(crest({id:"missing"},"1999-00"),/class="archive-crest crest-fallback"/);
   assert.match(crest({id:"missing"},null,{country:true}),/class="archive-flag crest-fallback"/);
   assert.match(competitionLogo("missing","1999-00"),/class="competition-logo crest-fallback"/);
+});
+
+test("new portraits use one attributed local asset per canonical player", () => {
+  const portraitAudit = read("audit/player-portrait-sources-2026-12.json");
+  const catalog = read("data/portraits.json");
+  const directory = new Map(read("data/players/search.json")[0].map(row => [row[0],row]));
+  const redirects = read("data/players/redirects.json");
+  const catalogues = {...read("data/emblems.json").photos,...catalog};
+  const sizes = new Map(), sources = new Map(), hashes = new Map();
+  const increment = (map,key) => map.set(key,(map.get(key) || 0)+1);
+  for (const [id,photo] of Object.entries(catalogues)) {
+    const image = readFileSync(new URL("../" + photo.image,import.meta.url));
+    const hash = createHash("sha256").update(image).digest("hex");
+    increment(sizes,photo.image);
+    increment(sources,photo.source);
+    increment(hashes,hash);
+    if (!Object.hasOwn(portraitAudit,id)) continue;
+    const {identity,sha256} = portraitAudit[id];
+    assert(directory.has(id) && !Object.hasOwn(redirects,id),id);
+    assert.equal(identity.birthDate,directory.get(id)[3],id);
+    assert(identity.matchedClubs.length && identity.citizenships.length,id);
+    assert.match(identity.wikidata,/^Q[0-9]+$/);
+    assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\//);
+    assert(photo.credit && photo.license && photo.modifications,id);
+    assert.equal(image.subarray(0,4).toString(),"RIFF",id);
+    assert.equal(image.subarray(8,12).toString(),"WEBP",id);
+    assert.equal(sha256,hash,id);
+  }
+  for (const [id,{sha256}] of Object.entries(portraitAudit)) {
+    assert.equal(sizes.get(catalog[id].image),1,id);
+    assert.equal(sources.get(catalog[id].source),1,id);
+    assert.equal(hashes.get(sha256),1,id);
+  }
 });
