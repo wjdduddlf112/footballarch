@@ -101,6 +101,13 @@ try {
     await page.getByText("확정 World Class Manager 평가가 5시즌 이상인 감독이 없습니다.").waitFor();
     await page.goto(new URL("clubs.html?id=manchester-united",root).href);
     const club = page.locator("#club-content");
+    await club.locator("#club-season").waitFor();
+    assert.equal(await club.locator(".club-season-nav").count(),0);
+    await club.locator("#club-competition").selectOption("premierleague");
+    await club.locator("#club-season").selectOption("2003-04");
+    await club.locator(".club-season-record h2").getByText("2003-04 · Premier League",{exact:true}).waitFor();
+    await club.getByRole("link",{name:"이전 시즌",exact:true}).click();
+    await club.locator(".club-season-record h2").getByText("2002-03 · Premier League",{exact:true}).waitFor();
     await club.getByRole("heading",{name:"감독 경기 이력"}).waitFor();
     await club.getByRole("link",{name:/Alex Ferguson|알렉스 퍼거슨/}).first().waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
