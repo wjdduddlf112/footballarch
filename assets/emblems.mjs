@@ -84,6 +84,10 @@ export function crest(team,season,{country = false} = {}) {
   return image([historical?.image,cached(team?.crestUrl),team?.crestUrl,...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),saved?.image],short,"archive-crest",32,{tone:historical?.tone});
 }
 
+export function nationalityName(name) {
+  return nations.get(normalizeName(name))?.nameKo || name;
+}
+
 export function nationality(name) {
   if (!name) return "—";
   const c = nations.get(normalizeName(name));

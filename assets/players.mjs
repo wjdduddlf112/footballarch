@@ -1,5 +1,5 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers} from "./archive.mjs";
-import {loadEmblems, loadPhotos, nationality, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
+import {loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs";
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs";
 import {teamMarkup} from "./season.mjs";
 
@@ -30,7 +30,7 @@ function directoryList(results, page) {
   return `<p class="muted small">선수 ${results.length.toLocaleString("ko")}명</p><div class="directory-results">
     ${results.slice(start,start+take).map(([id,ko,name,born,country,pos]) => `<a href="${escape(profileLink(id))}">
     ${playerPhoto(id)}<span><strong>${escape(ko)}</strong><span class="player-original">${escape(name)}</span></span>
-    <small>${escape(born)} · ${escape(country)} · ${escape(positions[pos])}</small></a>`).join("")}</div>
+    <small>${escape(born)} · ${escape(nationalityName(country))} · ${escape(positions[pos])}</small></a>`).join("")}</div>
     ${!results.length ? '<p class="empty">검색 결과 없음</p>' : ""}${results.length > take ?
     `<div class="directory-pagination"><button type="button" class="pill" data-page="${page-1}" ${page === 1 ? "disabled" : ""}>이전</button>
     <span>${page} / ${Math.ceil(results.length / take)}</span><button type="button" class="pill" data-page="${page+1}" ${start + take >= results.length ? "disabled" : ""}>다음</button></div>` : ""}`;

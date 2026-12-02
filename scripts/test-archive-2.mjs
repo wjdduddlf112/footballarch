@@ -193,3 +193,48 @@ test("published image catalogs resolve to attributed local files", () => {
   }
   assert.notEqual(flags.SCG.image,flags.SRB.image);
 });
+
+test("source corrections resolve to the established profiles and preserve season-age computation", () => {
+  const get = id => read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+  const redirects = read("data/players/redirects.json");
+  const directory = read("data/players/search.json");
+  const master = read("data/player-master.json");
+  const corrections = read("audit/player-source-corrections-2-0-2.json");
+  assert.equal(corrections.filter(row => row.oldBorn !== row.newBorn).length,46);
+  assert.equal(corrections.filter(row => row.oldName !== row.newName).length,4);
+  const seasons = new Map();
+  for (const change of corrections) {
+    const key = change.context + ":" + change.id;
+    if (!seasons.has(change.context)) seasons.set(change.context,read("data/" + change.context + ".json"));
+    const season = seasons.get(change.context);
+    const source = season.players.find(p => p.id === change.id);
+    const profile = get(change.profile);
+    assert.equal(source.born,change.newBorn,key);
+    assert.equal(source.nameOriginal || source.originalName || source.name,change.newName,key);
+    assert.equal(profile.born,source.born,key);
+    assert(master[change.profile].sourceKeys.includes(key));
+    assert.match(change.source,/^https:\/\//);
+    const competition = change.context.split("-")[0];
+    const record = profile.records.find(r => r.sourceId === change.id && r.competition === competition);
+    assert(record,key);
+    assert.equal(record.age,ageAt(source.born,ageReference(competition,record.season,season.meta)),key);
+    if (change.oldProfile !== change.profile) assert.equal(redirects[change.oldProfile],change.profile,key);
+  }
+  const parkId = "p-5d7b099fb83ce75bcb2a", oldPark = "p-ec4945c869d325a10d8c";
+  const park = get(parkId);
+  for (const query of ["박지성","Park Ji-sung","Ji-sung Park"]) {
+    assert.deepEqual(directorySearch(directory,query).map(row => row[0]),[parkId]);
+  }
+  assert.equal(get(oldPark),undefined);
+  assert.equal(redirects[oldPark],parkId);
+  assert.equal(park.born,"1981-02-25");
+  assert.deepEqual(park.nationalities,["Korea Republic"]);
+  assert.deepEqual(park.nationalTeams,["Korea Republic"]);
+  assert.equal(park.records.length,15);
+  assert.deepEqual(park.records.filter(r => r.competition === "worldcup").map(r => r.season),["2010","2002"]);
+  assert(park.records.some(r => r.teamId === "psv"));
+  assert.equal(park.records.find(r => r.sourceId === "ucl-2006-07-manutd-parkjisung").age,26);
+  assert(read("data/portraits.json")[parkId]?.license);
+  assert.notEqual(directorySearch(directory,"Phillip Cocu")[0][0],
+    directorySearch(directory,"Edwin van der Sar")[0][0]);
+});

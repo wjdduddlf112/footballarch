@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
+const {chromium,webkit} = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
+const parkOnly = process.env.PLAYWRIGHT_ENGINE === "webkit";
 const root = new URL(process.env.SITE || "http://127.0.0.1:8765/");
 const executablePath = process.env.CHROMIUM_EXECUTABLE;
-const browser = await chromium.launch({executablePath,headless:true});
+const browser = await (parkOnly ? webkit : chromium).launch({executablePath,headless:true});
 const read = file => JSON.parse(readFileSync(new URL("../data/" + file + ".json",import.meta.url)));
 const route = path => new URL(path,root).href;
 const errors = [];
@@ -66,6 +67,28 @@ async function checkPitchLayout(page) {
       && boxes.slice(i+1).every(c => b.right <= c.left+1 || c.right <= b.left+1 || b.bottom <= c.top+1 || c.bottom <= b.top+1));
   });
   assert(slotCheck,"Best XI positions fit the pitch");
+}
+
+async function parkRegression(page) {
+  const canonical = "p-5d7b099fb83ce75bcb2a";
+  for (const query of ["박지성","Park Ji-sung"]) {
+    await open(page,"players.html?q=" + encodeURIComponent(query),".directory-results a");
+    const links = page.locator(".directory-results a");
+    assert.equal(await links.count(),1);
+    assert.match(await links.first().getAttribute("href"),new RegExp(canonical));
+    assert.match(await links.first().innerText(),/1981-02-25.*대한민국/s);
+  }
+  await open(page,"players.html?id=p-ec4945c869d325a10d8c","#profile-career tbody");
+  const header = page.locator(".profile-header");
+  assert.match(await header.innerText(),/박지성.*1981-02-25.*대한민국/s);
+  assert.match(await header.getByText("비교에 추가").getAttribute("href"),new RegExp(canonical));
+  const photo = header.locator("img.player-photo");
+  assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
+  assert.equal(await page.locator("#profile-career tbody tr").count(),15);
+  const ucl = page.locator("#profile-career tbody tr").filter({hasText:"2006–07 · UEFA Champions League"});
+  assert.equal(await ucl.locator("td").nth(3).innerText(),"26");
+  assert.match(await page.locator("#profile-career tbody").innerText(),/PSV/);
+  assert.equal(await page.getByRole("heading",{name:"국가대표팀",exact:true}).count(),1);
 }
 
 async function releaseRegression(page,width) {
@@ -240,15 +263,25 @@ async function viewport(width) {
   assert.match(await page.locator(".profile-header").innerText(),/Ronaldinho/);
   await compare(page);
   await releaseRegression(page,width);
+  await parkRegression(page);
   await page.close();
   console.log(width + "px viewport passed");
 }
 
 try {
-  await viewport(1440);
-  await viewport(390);
+  if (!parkOnly) {
+    await viewport(1440);
+    await viewport(390);
+  }
+  for (const width of parkOnly ? [320,390,768,1440] : [320,768]) {
+    const page = await browser.newPage({viewport:{width,height:900}});
+    page.on("pageerror",error => errors.push(error.message));
+    await parkRegression(page);
+    await page.close();
+    console.log(width + "px Park Ji-sung regression passed");
+  }
   assert.deepEqual(errors,[]);
-  console.log(checked + " direct routes passed, plus navigation, search, player comparison and filters");
+  console.log(checked + " direct routes passed" + (parkOnly ? " in WebKit" : ", plus navigation, search, player comparison and filters"));
 } finally {
   await browser.close();
 }

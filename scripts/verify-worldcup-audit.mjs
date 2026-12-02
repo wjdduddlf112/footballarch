@@ -41,5 +41,24 @@ for(const [i,y] of years.entries()){
  console.log(y,'passed',a.changes.length,'changes',a.held.length,'held');
 }
 assert.equal(count,1938);assert.equal(held,14);
-assert.deepEqual(fs.readFileSync('data/worldcup-2026.json'),fs.readFileSync(path.join(base,'data/worldcup-2026.json')));
-console.log('All historical structures and unchanged 2026 data passed');
+const current2026=fs.readFileSync('data/worldcup-2026.json');
+const base2026=fs.readFileSync(path.join(base,'data/worldcup-2026.json'));
+if (!base2026.equals(current2026)) {
+ const baseline=JSON.parse(base2026);
+ const danilo=baseline.players.find(p=>p.id==='wc26-bra-18');
+ const corrections=JSON.parse(fs.readFileSync('audit/player-source-corrections-2-0-2.json'));
+ const change=corrections.find(row=>row.context==='worldcup-2026'&&row.id==='wc26-bra-18');
+ assert.ok(change,'2026 name correction requires provenance');
+ assert.equal(danilo.nameOriginal,'Danilo Santos');
+ assert.equal(danilo.nameKo,'다닐루 산투스');
+ assert.equal(danilo.born,'2001-04-29');
+ assert.equal(danilo.clubAtTournament,'Botafogo');
+ assert.deepEqual([change.oldName,change.newName,change.oldBorn,change.newBorn],
+  ['Danilo Santos','Danilo','2001-04-29','2001-04-29']);
+ assert.match(change.source,/^https:\/\//);
+ // Compare the entire World Cup payload after applying only the documented registered name.
+ danilo.name=danilo.nameOriginal='Danilo';
+ danilo.nameKo='다닐루';
+ assert.deepEqual(JSON.parse(current2026),baseline);
+}
+console.log('All historical structures and protected 2026 data passed');
