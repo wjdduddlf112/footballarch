@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {readFileSync, readdirSync} from "node:fs";
+import {managerCompetitionRecords} from "../assets/manager-data.mjs";
+
+const read = path => JSON.parse(readFileSync(new URL("../data/" + path,import.meta.url)));
+const managers = read("manager-master.json");
+const editions = readdirSync(new URL("../data/managers/",import.meta.url)).filter(file => /^worldcup-\d{4}\.json$/.test(file));
+
+test("World Cup manager records retain exact matches and coaching assignments", () => {
+  assert(editions.includes("worldcup-2002.json"));
+  assert(Object.keys(managers).every(id => /^m-/.test(id) && managers[id].sources.length));
+  for (const file of editions) {
+    const edition = read("managers/" + file);
+    const original = read(file);
+    assert.equal(edition.matches.length,original.matches.length);
+    assert.deepEqual(edition.eligibleTeams,original.evaluatedClubs);
+    assert.equal(new Set(edition.matches.map(match => match.id)).size,edition.matches.length);
+    const originalById = new Map(original.matches.map(match => [match.sourceMatchId || match.matchId,match]));
+    for (const match of edition.matches) {
+      const game = originalById.get(match.id);
+      assert.deepEqual([match.date,match.home.team,match.away.team,...match.score],
+        [game.date,game.home,game.away,game.homeGoals,game.awayGoals]);
+      for (const side of [match.home,match.away]) {
+        assert(side.managers.length > 0);
+        assert.equal(new Set(side.managers).size,side.managers.length);
+        assert(side.managers.every(id => managers[id]));
+      }
+    }
+    assert(managerCompetitionRecords(edition).every(record => record.matches === record.w + record.d + record.l));
+  }
+});
+
+test("Korea 2002 and Sweden's joint managers keep distinct documented match records", () => {
+  const season = read("managers/worldcup-2002.json");
+  const records = managerCompetitionRecords(season);
+  const [korea] = records.filter(row => row.team === "KOR");
+  assert.equal(managers[korea.id].nameOriginal,"Guus Hiddink");
+  assert.deepEqual([korea.matches,korea.w,korea.d,korea.l,korea.shootoutWins],[7,3,2,2,1]);
+  const sweden = records.filter(row => row.team === "SWE");
+  assert.deepEqual(sweden.map(row => managers[row.id].nameOriginal).sort(),["Lars Lagerbäck","Tommy Söderberg"]);
+  assert(sweden.every(row => row.matches === 4));
+});
