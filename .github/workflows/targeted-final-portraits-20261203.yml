@@ -1,0 +1,114 @@
+name: Verify final fifteen portrait sources
+on:
+  push:
+    branches: ['portraits/final-15-20261203']
+    paths: ['.github/workflows/targeted-final-portraits-20261203.yml']
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow beautifulsoup4
+      - name: Extract named profile images from individually sourced pages
+        run: |
+          python - <<'PY'
+          import json,unicodedata,re,io
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlsplit,urljoin,quote
+          from concurrent.futures import ThreadPoolExecutor
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          sources=json.loads("{\"p-3b5ee8ba897dcee5c69f\":[\"https://www.zerozero.pt/jogador/francois-grenet/3753\",\"https://lalegendedesgirondins.com/fiche-joueur-francois-grenet.html\"],\"p-4806562ff0c95276c398\":[\"https://www.11v11.com/players/jean-louis-montero-8865/\"],\"p-d230996cfd1ad0b06f89\":[\"https://www.fulhamweb.co.uk/player/450/jerome-bonnissel.aspx\",\"https://www.olympique-et-lyonnais.com/mercato-jerome-bonnissel-ex-ol-pose-ses-valises-au-standard-de-liege%2C369153.html\"],\"p-34a8fd607a6d1dccfb77\":[\"https://www.bundesliga.at/de/geschichte/ehrungen/spieler\"],\"p-a061a1468e43e0409df3\":[\"https://www.zerozero.pt/jogador/marc-vivien-foe/5931\",\"https://www.11v11.com/players/marc-vivien-foe-6613/\"],\"p-39b43c410759e1e34ec2\":[\"https://www.zerozero.pt/jogador/amoroso/3292\"],\"p-34f3e7e19ec0d20202fb\":[\"https://www.zerozero.pt/jogador/martin-herrera/36216\",\"https://www.bdfutbol.com/es/j/j1938.html\"],\"p-e1382c3ff7f40f3e78f4\":[\"https://www.leedsunited.com/en/teams/alumni/alumni-nigel-martyn\",\"https://www.zerozero.pt/jogador/nigel-martyn/1402?edicao_id=9\",\"https://globalsportsarchive.com/en/soccer/athlete/nigel-martyn/4779\"],\"p-15ccad01bbc9d3029ce3\":[\"https://www.zerozero.pt/jogador/olivier-dacourt/1929\"],\"p-af08b74503f9019c7cae\":[\"https://www.zerozero.pt/jogador/pablo-cavallero/802?edicao_id=328\",\"https://www.premierleague.com/en/players/5820/pablo-cavallero/stats\"],\"p-910684b8534026398a36\":[\"https://www.zerozero.pt/jogador/pascal-cygan/1184\",\"https://www.premierleague.com/en/players/6563/pascal-cygan/overview\"],\"p-c173f631ab9da7d5a0b6\":[\"https://www.zerozero.pt/jogador/philippe-christanval/2918/historia\"],\"p-dc618507182374aa2b8e\":[\"https://www.zerozero.pt/jogador/ricardo/71?epoca_id=134\"],\"p-df3782acde677bd1d974\":[\"https://www.zerozero.pt/jogador/toni-prats/776\"],\"p-376aedc47239f1e2c683\":[\"https://www.zerozero.pt/jogador/wendel/5320?epoca_id=145\",\"https://www.besoccer.com/player/geraldo-mauricio-wendel\"]}")
+          assert len(sources)==15
+          def read(p):return json.loads(Path(p).read_text())
+          def write(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',str(s).casefold().replace('ł','l').replace('ø','o').replace('đ','d')) if c.isalnum())
+          def fetch(url,limit=6000000):
+              with urlopen(Request(url,headers={'User-Agent':'FootballArchivePortraitAudit/1.0 (https://github.com/wjdduddlf112/footballarch)'}),timeout=12) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit: raise ValueError('oversize')
+                  return b
+          people={r[0]:r for r in read('data/players/search.json')[0]}
+          linked=read('data/portraits-external.json')
+          local=read('data/emblems.json')['photos']|read('data/portraits.json')
+          audit={}
+          sources={k:v for k,v in sources.items() if k not in linked}
+          assert not (set(sources)&(set(linked)|set(local)|set(read('data/players/redirects.json'))))
+          banned=re.compile(r'default|placeholder|ohne[_-]?bild|no[_-]?photo|no[_-]?image|no[_-]?pic|dummy|avatar|silhouette|logo|wappen|flag|nationalflag|profile_splash|profile-splash|noimage|nopic|keinbild',re.I)
+          def check(item):
+              k,urls=item
+              p=people[k]; name=p[2]
+              names={norm(s) for s in [name,*(p[6] or [])] if s}
+              names.add(norm(name))
+              if k=='p-39b43c410759e1e34ec2':names.add(norm('Amoroso'))
+              if k=='p-34f3e7e19ec0d20202fb':names.add(norm('Martín Horacio Herrera'))
+              if k=='p-376aedc47239f1e2c683':names.add(norm('Wendel Geraldo Mauricio e Silva'))
+              if k=='p-372a853b28044c9c9ded':names.add(norm('Nathan-Dylan Saliba'))
+              if k=='p-dc618507182374aa2b8e':names.add(norm('Ricardo Alexandre Martins Soares Pereira'))
+              if k=='p-4806562ff0c95276c398':names.add(norm('Juan-Luis Montero'))
+              failures=[]
+              if k=='p-34a8fd607a6d1dccfb77':
+                  source=urls[0]
+                  img='https://www.bundesliga.at/_next/image?q=75&url=https%3A%2F%2Foefbl-production-bucket-public.s3.eu-central-1.amazonaws.com%2Fcraft-cms-oefbl%2FEhrungen%2FDiashows%2FBL1%2FBlanchard-05_06.jpg&w=640'
+                  try:
+                      with Image.open(io.BytesIO(fetch(img,4000000))) as im:
+                          im.load(); assert min(im.size)>=80; dimensions=im.size
+                      return k,{'name':name,'image':img,'source':source,'provider':'Austrian Bundesliga','rightsStatus':'unverified','mode':'external-link'},{'status':'linked','identityEvidence':'Austrian Bundesliga player of the season photograph with named file and caption','dimensions':dimensions,'source':source,'archiveBirthDate':p[3]}
+                  except Exception as e: failures.append(str(e)[:120])
+              for source in urls:
+                  try:
+                      soup=BeautifulSoup(fetch(source),'html.parser')
+                      head=' '.join(x.get_text(' ',strip=True) for x in soup.select('title,h1'))
+                      if not any(n in norm(head) for n in names):raise ValueError('profile title not matched')
+                      for tag in soup.select('img'):
+                          alt=norm(tag.get('alt',''))
+                          alt=re.sub(r'^(profilepictureof|playerpictureof|profilbildvon|imageof|portraitof|photoof)','',alt)
+                          css=' '.join(tag.get('class',[]))
+                          if alt not in names and not ('data-header__profile-image' in css and 'transfermarkt' in source):continue
+                          for raw in [tag.get('data-src'),tag.get('src'),tag.get('data-original')]:
+                              if not raw:continue
+                              img=quote(urljoin(source,raw),safe=':/?&=%#;,+@!$()*[]')
+                              if not img.startswith('https://') or banned.search(img):continue
+                              try:
+                                  with Image.open(io.BytesIO(fetch(img,4000000))) as im:
+                                      im.load()
+                                      if min(im.size)<80:continue
+                                      if max(im.size)/min(im.size)>3:continue
+                                      if len(im.convert('RGB').getcolors(64) or []) in range(1,15):continue
+                                      dimensions=im.size
+                                  host=urlsplit(source).hostname
+                                  provider='Transfermarkt' if 'transfermarkt' in host else 'DFB' if 'dfb.de' in host else 'FFF' if 'fff.fr' in host else host
+                                  return k,{'name':name,'image':img,'source':source,'provider':provider,'rightsStatus':'unverified','mode':'external-link'},{'status':'linked','identityEvidence':'individually sourced player profile title and named image metadata','dimensions':dimensions,'source':source,'archiveBirthDate':p[3],'note':'Player identity matched by named profile; no changes to birth date.'}
+                              except Exception as e: failures.append(str(e)[:120])
+                      failures.append('no valid named image')
+                  except Exception as e:failures.append(str(e)[:120])
+              return k,None,{'status':'held','name':name,'sources':urls,'reason':'; '.join(failures)[:500]}
+          used={v['image'] for v in linked.values()}
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              for k,row,proof in pool.map(check,sorted(sources.items())):
+                  if row and row['image'] not in used:linked[k]=row;used.add(row['image'])
+                  elif row:proof={'status':'held','reason':'duplicate source image URL'}
+                  audit[k]=proof
+          write('data/portraits-external.json',linked)
+          write('audit/priority-portraits-final-20261203.json',{'note':'External source links, reuse rights unverified; no binary copied.','results':audit})
+          print(json.dumps(audit,ensure_ascii=False,indent=2))
+          print('New links:',sum(v['status']=='linked' for v in audit.values()))
+          PY
+      - name: Run archive validation
+        run: node --test scripts/test-archive-2.mjs
+      - name: Commit validated links
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/portraits-external.json audit/priority-portraits-final-20261203.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add validated individual player profile image links"
+            git push origin HEAD
+          fi
