@@ -21,7 +21,7 @@ jobs:
           import json,unicodedata,re,io
           from pathlib import Path
           from urllib.request import Request,urlopen
-          from urllib.parse import urlsplit,urljoin
+          from urllib.parse import urlsplit,urljoin,quote
           from concurrent.futures import ThreadPoolExecutor
           from bs4 import BeautifulSoup
           from PIL import Image
@@ -29,7 +29,7 @@ jobs:
           assert len(sources)==21
           def read(p):return json.loads(Path(p).read_text())
           def write(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
-          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',str(s).casefold()) if c.isalnum())
+          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',str(s).casefold().replace('ł','l').replace('ø','o').replace('đ','d')) if c.isalnum())
           def fetch(url,limit=6000000):
               with urlopen(Request(url,headers={'User-Agent':'FootballArchivePortraitAudit/1.0 (https://github.com/wjdduddlf112/footballarch)'}),timeout=12) as r:
                   b=r.read(limit+1)
@@ -38,8 +38,11 @@ jobs:
           people={r[0]:r for r in read('data/players/search.json')[0]}
           linked=read('data/portraits-external.json')
           local=read('data/emblems.json')['photos']|read('data/portraits.json')
+          linked.pop('p-d1fa186fa5d35be9b803',None)
+          audit=read('audit/priority-portraits-profile-20261203.json')['results']
+          sources={k:v for k,v in sources.items() if k not in linked}
           assert not (set(sources)&(set(linked)|set(local)|set(read('data/players/redirects.json'))))
-          banned=re.compile(r'default|placeholder|ohne[_-]?bild|no[_-]?photo|no[_-]?image|no[_-]?pic|dummy|avatar|silhouette|logo|wappen|flag|nationalflag',re.I)
+          banned=re.compile(r'default|placeholder|ohne[_-]?bild|no[_-]?photo|no[_-]?image|no[_-]?pic|dummy|avatar|silhouette|logo|wappen|flag|nationalflag|profile_splash|profile-splash|noimage|nopic|keinbild',re.I)
           def check(item):
               k,urls=item
               p=people[k]; name=p[2]
@@ -61,7 +64,7 @@ jobs:
                           if alt not in names and not ('data-header__profile-image' in css and 'transfermarkt' in source):continue
                           for raw in [tag.get('data-src'),tag.get('src'),tag.get('data-original')]:
                               if not raw:continue
-                              img=urljoin(source,raw)
+                              img=quote(urljoin(source,raw),safe=':/?&=%#;,+@!$()*[]')
                               if not img.startswith('https://') or banned.search(img):continue
                               try:
                                   with Image.open(io.BytesIO(fetch(img,4000000))) as im:
@@ -78,7 +81,6 @@ jobs:
                   except Exception as e:failures.append(str(e)[:120])
               return k,None,{'status':'held','name':name,'sources':urls,'reason':'; '.join(failures)[:500]}
           used={v['image'] for v in linked.values()}
-          audit={}
           with ThreadPoolExecutor(max_workers=5) as pool:
               for k,row,proof in pool.map(check,sorted(sources.items())):
                   if row and row['image'] not in used:linked[k]=row;used.add(row['image'])
