@@ -55,7 +55,9 @@ test("club coaching records preserve candidate clubs, fixtures and computed poin
     const edition = read("managers/" + file);
     const original = read(file);
     const scope = original.standings ? original.qualifiers.map(row => row.club) : original.evaluatedClubs;
-    assert.deepEqual(edition.eligibleTeams,[...new Set(scope)].sort(),file);
+    // Scope is a set; stored qualifier order is not a ranking or a structural invariant.
+    assert.equal(new Set(edition.eligibleTeams).size,edition.eligibleTeams.length,file + ": duplicate eligible teams");
+    assert.deepEqual([...edition.eligibleTeams].sort(),[...new Set(scope)].sort(),file);
     const reference = new Map((original.matches || []).map(row => [
       row.id || row.date + ":" + row.home + ":" + row.away,row
     ]));
