@@ -194,3 +194,65 @@ test("historical La Liga matches reconcile matchday leadership for the sourced c
     assert.equal(game.source,edition.source.fixtureSource);
   }
 });
+
+test("1999-2008 UCL covers all eligible fixtures, coach records, rankings and exceptional results", () => {
+  const directory = read("managers/index.json");
+  const coverage = read("managers/coverage.json");
+  const seasons = ["1999-00","2000-01","2001-02","2002-03","2003-04","2004-05","2005-06","2006-07","2007-08"];
+  for (const [i,season] of seasons.entries()) {
+    const key = "ucl-" + season, original = read(key+".json"), edition = read("managers/"+key+".json");
+    const scope = new Set(original.evaluatedClubs);
+    const expected = original.matches.filter(m=>scope.has(m.home)||scope.has(m.away));
+    assert.equal(scope.size,16,key);
+    assert.equal(expected.length,i<4?141:109,key);
+    assert.equal(edition.expectedMatches,expected.length,key);
+    assert.equal(coverage[key],expected.length,key);
+    assert.equal(directory.editions[key].coveredMatches,expected.length,key);
+    assert.deepEqual(edition.eligibleTeams,original.evaluatedClubs,key);
+    assert.deepEqual(edition.matches.map(m=>m.id),expected.map(m=>m.id),key);
+    assert.equal(new Set(edition.matches.map(m=>m.sourceMatchId)).size,expected.length,key);
+    for(const [j,m] of edition.matches.entries()){
+      const o=expected[j];
+      assert.equal(m.sourceMatchId,o.sourceMatchId||((o.source.includes("rsssf.org")?"rsssf":"uefa-summary")+":"+key+":"+o.date+":"+o.home+":"+o.away),m.id);
+      assert.equal(m.extraTime,!!o.extraTime,m.id);
+      assert.deepEqual(m.penalties,o.penaltyShootout?[o.penaltyShootout.home,o.penaltyShootout.away]:undefined,m.id);
+      assert.equal(m.awardedResult,o.awardedResult,m.id);
+      assert.deepEqual(m.scoreAtAbandonment,o.scoreAtAbandonment,m.id);
+      assert.equal(m.awardReason,o.awardReason,m.id);
+      for(const side of [m.home,m.away]){
+        assert.equal(side.managers.length,scope.has(side.team)?1:0,m.id);
+        if(side.managers.length){
+          assert(managers[side.managers[0]],m.id);
+          assert(side.managerSource.startsWith("https://")&&side.managerEvidence&&side.verificationStatus,m.id);
+          if(side.headManager)assert(managers[side.headManager],m.id);
+        }
+      }
+    }
+    const records=managerCompetitionRecords(edition);
+    for(const team of scope){
+      const p=original.participants.find(x=>x.club===team).summary;
+      const rec=records.filter(x=>x.team===team);
+      const sum=k=>rec.reduce((n,r)=>n+r[k],0);
+      assert.deepEqual([sum("matches"),sum("w"),sum("d"),sum("l"),sum("gf"),sum("ga")],[p.played,p.wins,p.draws,p.losses,p.goalsFor,p.goalsAgainst],key+":"+team);
+    }
+    const a=assessments.editions[key];
+    assert.equal(a.status,"draft_unapproved",key);
+    assert.equal(a.rankings.length,records.length,key);
+    assert.equal(a.rankings.filter(x=>x.bestManager).length,1,key);
+    assert(a.rankings[0].bestManager,key);
+    for(const record of records){
+      const row=a.rankings.find(x=>x.id===record.id&&x.team===record.team);
+      assert(row,key);
+      assert.deepEqual(directory.records[record.id].find(x=>x.competition==="ucl"&&x.season===season&&x.team===record.team),{...record,competition:"ucl",season,assessment:row},key);
+    }
+  }
+  const chelsea=read("managers/ucl-2004-05.json").matches.filter(m=>[m.home.team,m.away.team].includes("chelsea")&&[m.home.team,m.away.team].includes("bayern"));
+  assert.equal(chelsea.length,2);
+  for(const m of chelsea){
+    const side=m.home.team==="chelsea"?m.home:m.away;
+    assert.equal(managers[side.managers[0]].nameOriginal,"Baltemar Brito");
+    assert.equal(managers[side.headManager].nameOriginal,"José Mourinho");
+  }
+  const liverpool=managerCompetitionRecords(read("managers/ucl-2001-02.json")).filter(r=>r.team==="liverpool");
+  assert.deepEqual(liverpool.map(r=>managers[r.id].nameOriginal).sort(),["Gérard Houllier","Phil Thompson"]);
+});
