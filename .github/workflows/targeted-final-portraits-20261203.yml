@@ -38,8 +38,8 @@ jobs:
           people={r[0]:r for r in read('data/players/search.json')[0]}
           linked=read('data/portraits-external.json')
           local=read('data/emblems.json')['photos']|read('data/portraits.json')
-          audit={}
-          sources={k:v for k,v in sources.items() if k not in linked}
+          audit=read('audit/priority-portraits-final-20261203.json')['results']
+          sources={k:v for k,v in sources.items() if k not in linked and k=='p-34a8fd607a6d1dccfb77'}
           assert not (set(sources)&(set(linked)|set(local)|set(read('data/players/redirects.json'))))
           banned=re.compile(r'default|placeholder|ohne[_-]?bild|no[_-]?photo|no[_-]?image|no[_-]?pic|dummy|avatar|silhouette|logo|wappen|flag|nationalflag|profile_splash|profile-splash|noimage|nopic|keinbild',re.I)
           def check(item):
@@ -56,7 +56,7 @@ jobs:
               failures=[]
               if k=='p-34a8fd607a6d1dccfb77':
                   source=urls[0]
-                  img='https://www.bundesliga.at/_next/image?q=75&url=https%3A%2F%2Foefbl-production-bucket-public.s3.eu-central-1.amazonaws.com%2Fcraft-cms-oefbl%2FEhrungen%2FDiashows%2FBL1%2FBlanchard-05_06.jpg&w=640'
+                  img='https://oefbl-production-bucket-public.s3.eu-central-1.amazonaws.com/craft-cms-oefbl/Ehrungen/Diashows/BL1/Blanchard-05_06.jpg'
                   try:
                       with Image.open(io.BytesIO(fetch(img,4000000))) as im:
                           im.load(); assert min(im.size)>=80; dimensions=im.size
