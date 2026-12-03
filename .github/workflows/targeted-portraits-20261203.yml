@@ -27,7 +27,7 @@ jobs:
           x = json.loads(p.read_text())
           x['missing'] = [r for r in x['missing'] if r['id'] in ids]
           p.write_text(json.dumps(x))
-          Path('/tmp/portrait-seeds.json').write_text("{\"p-f2e8906337251d2d8850\":{\"image\":\"Aruna Dindane.jpg\"},\"p-ba812c37a1a22c09eaef\":{\"image\":\"Denny Landzaat.jpg\"},\"p-dc3e42978177f1e2e638\":{\"wikiTitle\":\"Jaroslav Drobný (footballer)\",\"image\":\"Jaroslav Drobný 2009.jpg\"},\"p-a9f073e3ac62f748ef0a\":{\"image\":\"Jens Jeremies (cropped).jpg\"},\"p-34a8fd607a6d1dccfb77\":{\"image\":\"Jocelyn Blanchard - FK Austria Wien.jpg\"},\"p-04113799d18cbcf157c1\":{\"image\":\"Lionel Letizi.jpg\"},\"p-c87c4b13e8572c3fbf99\":{\"wikiTitle\":\"Miranda (footballer, born 1984)\",\"image\":\"2018 Russia vs. Brazil - João Miranda de Souza Filho.jpg\"},\"p-15ccad01bbc9d3029ce3\":{\"image\":\"Olivier Dacourt.jpg\"},\"p-e3b6aea0e5333561ef61\":{\"image\":\"Souleymane Diawara 2013.jpg\"},\"p-376aedc47239f1e2c683\":{\"wikiTitle\":\"Wendel (footballer, born 1982)\",\"image\":\"Wendel Geraldo Maurício da Silva 17.jpg\"},\"p-dc618507182374aa2b8e\":{\"wikiTitle\":\"Ricardo (footballer, born 1976)\"},\"p-e2d7e3863e9cac77ff3e\":{\"wikiTitle\":\"Matías Delgado\"},\"p-49eb34941f6f6aae7b6e\":{\"wikiTitle\":\"Douglas (footballer, born 1990)\"},\"p-571cd03fd7e2d6cf8bea\":{\"wikiTitle\":\"Natan (footballer, born 2001)\"}}")
+          Path('/tmp/portrait-seeds.json').write_text("{\"p-f2e8906337251d2d8850\":{\"image\":\"Aruna Dindane.jpg\"},\"p-ba812c37a1a22c09eaef\":{\"image\":\"Denny Landzaat.jpg\"},\"p-dc3e42978177f1e2e638\":{\"wikiTitle\":\"Jaroslav Drobný (footballer)\",\"image\":\"Jaroslav Drobný 2009.jpg\"},\"p-a9f073e3ac62f748ef0a\":{\"image\":\"Jens Jeremies (cropped).jpg\"},\"p-34a8fd607a6d1dccfb77\":{\"wikiTitle\":\"Jocelyn Blanchard\",\"image\":\"Jocelyn Blanchard 2016.jpg\"},\"p-04113799d18cbcf157c1\":{\"image\":\"Lionel Letizi.jpg\"},\"p-c87c4b13e8572c3fbf99\":{\"wikiTitle\":\"Miranda (footballer, born 1984)\",\"image\":\"2018 Russia vs. Brazil - João Miranda de Souza Filho.jpg\"},\"p-15ccad01bbc9d3029ce3\":{\"image\":\"Olivier Dacourt.jpg\"},\"p-e3b6aea0e5333561ef61\":{\"image\":\"Souleymane Diawara 2013.jpg\"},\"p-376aedc47239f1e2c683\":{\"wikiTitle\":\"Wendel (footballer, born 1982)\",\"image\":\"Wendel Geraldo Maurício da Silva 17.jpg\"},\"p-dc618507182374aa2b8e\":{\"wikiTitle\":\"Ricardo (footballer, born 1976)\",\"image\":\"Ricardo Pereira USMNT v Portugal Mar 31 2026-2.jpg\"},\"p-e2d7e3863e9cac77ff3e\":{\"wikiTitle\":\"Matías Delgado\"},\"p-49eb34941f6f6aae7b6e\":{\"wikiTitle\":\"Douglas (footballer, born April 1990)\",\"image\":\"Douglas Silva Bacelar.jpg\"},\"p-571cd03fd7e2d6cf8bea\":{\"wikiTitle\":\"Natan (footballer)\",\"image\":\"Série A1 Bragantino 1x0 Corinthians (52632859764) - Natan (Cropped).jpg\"},\"p-372a853b28044c9c9ded\":{\"wikiTitle\":\"Nathan Saliba\",\"image\":\"Nathan Saliba Canada v Qatar 18 June 2026-208 (cropped).jpg\"}}")
           print('Remaining targets:',len(x['missing']))
           PY
       - name: Acquire and validate portraits
@@ -50,11 +50,37 @@ jobs:
           print('Validated new portraits:', sorted(additions))
           PY
           node scripts/player-portrait-inventory.mjs > /tmp/portrait-inventory-after.json
+          python - <<'PY'
+          import json, collections
+          from pathlib import Path
+          a=Path('audit/player-portrait-outcomes-2026-12.json')
+          report=json.loads(a.read_text())
+          inventory=json.loads(Path('/tmp/portrait-inventory-after.json').read_text())
+          outcomes=json.loads(Path('/tmp/portrait-stage/outcomes.json').read_text())
+          registry=json.loads(Path('data/portraits.json').read_text())
+          ids=set(["p-f2e8906337251d2d8850","p-39431d119c1e29c9a441","p-99ce6613b4d7832568ed","p-ba812c37a1a22c09eaef","p-49eb34941f6f6aae7b6e","p-3b5ee8ba897dcee5c69f","p-dc3e42978177f1e2e638","p-97f46601a0f0543c97bd","p-4806562ff0c95276c398","p-a9f073e3ac62f748ef0a","p-d230996cfd1ad0b06f89","p-d8c82acc6fd54be78193","p-34a8fd607a6d1dccfb77","p-04113799d18cbcf157c1","p-a061a1468e43e0409df3","p-39b43c410759e1e34ec2","p-34f3e7e19ec0d20202fb","p-e2d7e3863e9cac77ff3e","p-c87c4b13e8572c3fbf99","p-571cd03fd7e2d6cf8bea","p-372a853b28044c9c9ded","p-e1382c3ff7f40f3e78f4","p-15ccad01bbc9d3029ce3","p-af08b74503f9019c7cae","p-910684b8534026398a36","p-085fcf63cc623f0f0efc","p-c173f631ab9da7d5a0b6","p-d1fa186fa5d35be9b803","p-dc618507182374aa2b8e","p-e3b6aea0e5333561ef61","p-4e4d86d903712a7b163c","p-df3782acde677bd1d974","p-376aedc47239f1e2c683"])
+          review={}
+          for k in sorted(ids):
+              r=report['players'][k]
+              if k in registry:
+                  r.setdefault('firstPassResult',r['result'])
+                  r['result']='registered'
+                  review[k]='registered'
+              else:
+                  review[k]=outcomes.get(k,{}).get('status','not_staged')
+              r.setdefault('followUpResults',{})['targeted-2026-12-03']=review[k]
+          report['current']=inventory['coverage']
+          report['outcomes']=dict(sorted(collections.Counter(r['result'] for r in report['players'].values()).items()))
+          report['followUp']['batches']['targeted-2026-12-03']={'method':'33-player targeted Wikimedia source review','outcomes':dict(sorted(collections.Counter(review.values()).items()))}
+          a.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print('Targeted results:',json.dumps(review,ensure_ascii=False))
+          print('Updated coverage:',json.dumps(inventory['coverage']))
+          PY
       - name: Commit verified additions on work branch only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/portraits.json audit/player-portrait-sources-2026-12.json assets/collection/portraits
+          git add data/portraits.json audit/player-portrait-sources-2026-12.json audit/player-portrait-outcomes-2026-12.json assets/collection/portraits
           if ! git diff --cached --quiet; then
             git commit -m "Add verified portraits from remaining 33 targets"
             git push origin HEAD
