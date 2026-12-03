@@ -92,7 +92,7 @@ try {
     assert(await evidence.locator(".manager-reason").isVisible());
     assert.match(await evidence.locator(".manager-reason").innerText(),/91점/);
     await page.goto(new URL("index.html?league=bundesliga&season=1999-00&view=formation",root).href);
-    await page.locator("[data-best-manager]").getByText("선정 기록 없음",{exact:true}).waitFor();
+    await page.locator("[data-best-manager]").getByRole("link",{name:"Christoph Daum",exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
     await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
