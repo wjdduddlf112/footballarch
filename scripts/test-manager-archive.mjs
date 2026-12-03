@@ -47,6 +47,9 @@ test("club coaching records preserve candidate clubs, fixtures and computed poin
   const files = readdirSync(new URL("../data/managers/",import.meta.url))
     .filter(file => /^(?!worldcup)[a-z0-9]+-\d{4}-\d{2}\.json$/.test(file));
   assert(files.length > 0);
+  const missingSourceIds = files.flatMap(file => read("managers/" + file).matches
+    .filter(match => !match.sourceMatchId).map(match => file + ":" + match.id));
+  assert.equal(missingSourceIds.length,0,"Missing fixture source IDs:\n" + missingSourceIds.join("\n"));
   const byManager = read("managers/index.json").records;
   for (const file of files) {
     const edition = read("managers/" + file);
