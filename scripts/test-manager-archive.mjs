@@ -159,13 +159,34 @@ test("2026 World Cup preserves Tunisia's documented mid-tournament appointment",
 
 test("historical La Liga matches reconcile matchday leadership for the sourced clubs", () => {
   const edition = read("managers/laliga-1999-00.json");
-  assert.equal(edition.matches.length,108);
-  assert(edition.expectedMatches > edition.matches.length);
+  const original = read("laliga-1999-00.json");
+  const scope = [...new Set(original.qualifiers.map(row => row.club))].sort();
+  const total = original.standings.length, outside = total - scope.length;
+  const expected = total*(total-1) - outside*(outside-1);
+  assert.equal(edition.matches.length,expected);
+  assert.equal(edition.expectedMatches,expected);
+  assert.deepEqual(edition.eligibleTeams,scope);
+  for (const team of scope) {
+    const table = original.standings.find(row => row.club === team);
+    const stats = {played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0};
+    for (const match of edition.matches) {
+      const side = match.home.team === team ? 0 : match.away.team === team ? 1 : -1;
+      if (side < 0) continue;
+      const own = side === 0 ? match.home : match.away;
+      assert.equal(own.managers.length,1,match.id);
+      const gf = match.score[side], ga = match.score[1-side];
+      stats.played++; stats[gf > ga ? "wins" : gf === ga ? "draws" : "losses"]++;
+      stats.goalsFor += gf; stats.goalsAgainst += ga;
+    }
+    for (const [field,value] of Object.entries(stats)) assert.equal(value,table[field],team+":"+field);
+  }
   const records = managerCompetitionRecords(edition);
   const barcelona = records.filter(row => row.team === "barca");
   assert.deepEqual(barcelona.map(row => [managers[row.id].nameOriginal,row.matches]),[["Louis van Gaal",38]]);
   const madrid = records.filter(row => row.team === "madrid");
   assert.deepEqual(madrid.map(row => [managers[row.id].nameOriginal,row.matches]),
     [["John Toshack",11],["Vicente del Bosque",27]]);
-  assert(edition.matches.every(game => /^\d+$/.test(game.sourceMatchId)));
+  assert.equal(new Set(edition.matches.map(game => game.sourceMatchId)).size,expected);
+  assert(edition.matches.every(game => /^\d+$/.test(game.sourceMatchId) ||
+    (game.source === edition.source.fixtureSource && game.sourceMatchId === game.date+":"+game.home.team+":"+game.away.team)));
 });
