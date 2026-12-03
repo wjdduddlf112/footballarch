@@ -1,0 +1,102 @@
+name: Verify individual portrait profile sources
+on:
+  push:
+    branches: ['portraits/remaining-profile-20261203']
+    paths: ['.github/workflows/targeted-profile-portraits-20261203.yml']
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow beautifulsoup4
+      - name: Extract named profile images from individually sourced pages
+        run: |
+          python - <<'PY'
+          import json,unicodedata,re,io
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlsplit,urljoin
+          from concurrent.futures import ThreadPoolExecutor
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          sources=json.loads("{\"p-3b5ee8ba897dcee5c69f\":[\"https://www.transfermarkt.co.uk/francois-grenet/profil/spieler/8506\",\"https://www.fff.fr/equipe-nationale/joueur/10028-grenet-francois/fiche.html\",\"https://girondins.com/fr/news/36238/joyeux-anniversaire-francois-grenet\"],\"p-4806562ff0c95276c398\":[\"https://www.transfermarkt.us/jean-louis-montero/profil/spieler/5453\",\"https://www.skysports.com/football/player/21413/jean-louis-montero\"],\"p-a9f073e3ac62f748ef0a\":[\"https://datencenter.dfb.de/en/people/40701/player\",\"https://www.transfermarkt.com/jens-jeremies/profil/spieler/204\"],\"p-d230996cfd1ad0b06f89\":[\"https://www.fff.fr/equipe-nationale/joueur/9976-bonnissel-jerome/fiche.html\",\"https://www.transfermarkt.com/jerome-bonnissel/profil/spieler/3911\"],\"p-d8c82acc6fd54be78193\":[\"https://datencenter.dfb.de/en/data-center/people/jiri-nemec/player\",\"https://www.transfermarkt.us/jiri-nemec/profil/spieler/274\"],\"p-34a8fd607a6d1dccfb77\":[\"https://www.transfermarkt.com/jocelyn-blanchard/profil/spieler/5483\"],\"p-04113799d18cbcf157c1\":[\"https://www.ogcnice.com/en/fiche/3483/lionel-letizi.html\",\"https://www.fff.fr/equipe-nationale/joueur/8486-letizi-lionel/fiche.html\",\"https://www.transfermarkt.com/lionel-letizi/profil/spieler/5550\"],\"p-a061a1468e43e0409df3\":[\"https://www.premierleague.com/en/players/2058/marc-vivien-foe/career\",\"https://www.transfermarkt.us/marc-vivien-foe/profil/spieler/3889\",\"https://cdn.whufc.com/en/news/marc-vivien-foe-great-loss-football-world\"],\"p-39b43c410759e1e34ec2\":[\"https://www.transfermarkt.us/marcio-amoroso/profil/spieler/1263\"],\"p-34f3e7e19ec0d20202fb\":[\"https://www.transfermarkt.com/martin-herrera/profil/spieler/3726\"],\"p-372a853b28044c9c9ded\":[\"https://www.canadasoccer.com/profile/6550/nathan-dylan-saliba/\",\"https://www.transfermarkt.com/nathan-dylan-saliba/profil/spieler/842420\"],\"p-e1382c3ff7f40f3e78f4\":[\"https://www.transfermarkt.com/nigel-martyn/profil/spieler/3629\"],\"p-15ccad01bbc9d3029ce3\":[\"https://www.transfermarkt.com/olivier-dacourt/profil/spieler/3572\"],\"p-af08b74503f9019c7cae\":[\"https://www.transfermarkt.us/pablo-cavallero/profil/spieler/7536\"],\"p-910684b8534026398a36\":[\"https://www.transfermarkt.co.in/pascal-cygan/profil/spieler/3193\",\"https://www.losc.fr/actualites/2024-11-08/quand-patrick-robert-raconte-pascal-cygan\"],\"p-c173f631ab9da7d5a0b6\":[\"https://www.transfermarkt.com/philippe-christanval/profil/spieler/6741\",\"https://www.asmonaco.com/fr/news/philippe-christanval-lelegance-au-service-de-la-defense\"],\"p-d1fa186fa5d35be9b803\":[\"https://datencenter.dfb.de/en/data-center/people/radoslav-latal/player\",\"https://www.transfermarkt.us/radoslav-latal/profil/spieler/269\"],\"p-dc618507182374aa2b8e\":[\"https://www.transfermarkt.co.uk/ricardo/profil/spieler/13867\"],\"p-4e4d86d903712a7b163c\":[\"https://datencenter.dfb.de/en/data-center/people/tomasz-waldoch/player\",\"https://www.transfermarkt.com/tomasz-waldoch/profil/spieler/285\"],\"p-df3782acde677bd1d974\":[\"https://www.transfermarkt.co.uk/toni-prats/profil/spieler/7644\"],\"p-376aedc47239f1e2c683\":[\"https://www.transfermarkt.us/wendel/profil/spieler/20405\"]}")
+          assert len(sources)==21
+          def read(p):return json.loads(Path(p).read_text())
+          def write(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',str(s).casefold()) if c.isalnum())
+          def fetch(url,limit=6000000):
+              with urlopen(Request(url,headers={'User-Agent':'FootballArchivePortraitAudit/1.0 (https://github.com/wjdduddlf112/footballarch)'}),timeout=12) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit: raise ValueError('oversize')
+                  return b
+          people={r[0]:r for r in read('data/players/search.json')[0]}
+          linked=read('data/portraits-external.json')
+          local=read('data/emblems.json')['photos']|read('data/portraits.json')
+          assert not (set(sources)&(set(linked)|set(local)|set(read('data/players/redirects.json'))))
+          banned=re.compile(r'default|placeholder|ohne[_-]?bild|no[_-]?photo|no[_-]?image|no[_-]?pic|dummy|avatar|silhouette|logo|wappen|flag|nationalflag',re.I)
+          def check(item):
+              k,urls=item
+              p=people[k]; name=p[2]
+              names={norm(s) for s in [name,*(p[6] or [])] if s}
+              names.add(norm(name))
+              if k=='p-372a853b28044c9c9ded':names.add(norm('Nathan-Dylan Saliba'))
+              if k=='p-dc618507182374aa2b8e':names.add(norm('Ricardo Alexandre Martins Soares Pereira'))
+              if k=='p-4806562ff0c95276c398':names.add(norm('Juan-Luis Montero'))
+              failures=[]
+              for source in urls:
+                  try:
+                      soup=BeautifulSoup(fetch(source),'html.parser')
+                      head=' '.join(x.get_text(' ',strip=True) for x in soup.select('title,h1'))
+                      if not any(n in norm(head) for n in names):raise ValueError('profile title not matched')
+                      for tag in soup.select('img'):
+                          alt=norm(tag.get('alt',''))
+                          alt=re.sub(r'^(profilepictureof|profilbildvon|imageof|portraitof|photoof)','',alt)
+                          css=' '.join(tag.get('class',[]))
+                          if alt not in names and not ('data-header__profile-image' in css and 'transfermarkt' in source):continue
+                          for raw in [tag.get('data-src'),tag.get('src'),tag.get('data-original')]:
+                              if not raw:continue
+                              img=urljoin(source,raw)
+                              if not img.startswith('https://') or banned.search(img):continue
+                              try:
+                                  with Image.open(io.BytesIO(fetch(img,4000000))) as im:
+                                      im.load()
+                                      if min(im.size)<80:continue
+                                      if max(im.size)/min(im.size)>3:continue
+                                      if len(im.convert('RGB').getcolors(64) or []) in range(1,15):continue
+                                      dimensions=im.size
+                                  host=urlsplit(source).hostname
+                                  provider='Transfermarkt' if 'transfermarkt' in host else 'DFB' if 'dfb.de' in host else 'FFF' if 'fff.fr' in host else host
+                                  return k,{'name':name,'image':img,'source':source,'provider':provider,'rightsStatus':'unverified','mode':'external-link'},{'status':'linked','identityEvidence':'individually sourced player profile title and named image metadata','dimensions':dimensions,'source':source,'archiveBirthDate':p[3],'note':'Player identity matched by named profile; no changes to birth date.'}
+                              except Exception as e: failures.append(str(e)[:120])
+                      failures.append('no valid named image')
+                  except Exception as e:failures.append(str(e)[:120])
+              return k,None,{'status':'held','name':name,'sources':urls,'reason':'; '.join(failures)[:500]}
+          used={v['image'] for v in linked.values()}
+          audit={}
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              for k,row,proof in pool.map(check,sorted(sources.items())):
+                  if row and row['image'] not in used:linked[k]=row;used.add(row['image'])
+                  elif row:proof={'status':'held','reason':'duplicate source image URL'}
+                  audit[k]=proof
+          write('data/portraits-external.json',linked)
+          write('audit/priority-portraits-profile-20261203.json',{'note':'External source links, reuse rights unverified; no binary copied.','results':audit})
+          print(json.dumps(audit,ensure_ascii=False,indent=2))
+          print('New links:',sum(v['status']=='linked' for v in audit.values()))
+          PY
+      - name: Run archive validation
+        run: node --test scripts/test-archive-2.mjs
+      - name: Commit validated links
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/portraits-external.json audit/priority-portraits-profile-20261203.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add validated individual player profile image links"
+            git push origin HEAD
+          fi
