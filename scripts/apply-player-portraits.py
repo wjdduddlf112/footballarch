@@ -29,6 +29,7 @@ def add(stage_paths):
     redirects = load(Path("data/players/redirects.json"))
     assets = {sha256(Path(row["image"]).read_bytes()).hexdigest() for row in existing.values()}
     audit = load(AUDIT) if AUDIT.is_file() else {}
+    verified_people = {row["identity"]["wikidata"] for row in audit.values()}
     sources = {row["source"] for row in existing.values()}
     additions = {}
     items = []
@@ -43,6 +44,9 @@ def add(stage_paths):
                 raise ValueError(f"Duplicate image source: {id_}")
             if directory[id_][3] != record["identity"]["birthDate"] or not record["identity"]["matchedClubs"]:
                 raise ValueError(f"PORTRAIT identity mismatch: {id_}")
+            subject = record["identity"]["wikidata"]
+            if subject in verified_people:
+                raise ValueError(f"Portrait subject already linked to a different player: {id_}")
             name = stage/record["file"]
             digest = sha256(name.read_bytes()).hexdigest()
             if digest != record["sha256"] or digest in assets:
@@ -57,6 +61,7 @@ def add(stage_paths):
             items.append((name,destination))
             sources.add(photo["source"])
             assets.add(digest)
+            verified_people.add(subject)
             additions[id_] = {"image":"./"+str(destination),**photo}
             audit[id_] = {k:record[k] for k in ("sha256","identity","priority","imageIdentity") if k in record}
     for source,destination in items:
