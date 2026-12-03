@@ -47,12 +47,17 @@ test("club coaching records preserve candidate clubs, fixtures and computed poin
   const files = readdirSync(new URL("../data/managers/",import.meta.url))
     .filter(file => /^(?!worldcup)[a-z0-9]+-\d{4}-\d{2}\.json$/.test(file));
   assert(files.length > 0);
+  const missingSourceIds = files.flatMap(file => read("managers/" + file).matches
+    .filter(match => !match.sourceMatchId).map(match => file + ":" + match.id));
+  assert.equal(missingSourceIds.length,0,"Missing fixture source IDs:\n" + missingSourceIds.join("\n"));
   const byManager = read("managers/index.json").records;
   for (const file of files) {
     const edition = read("managers/" + file);
     const original = read(file);
     const scope = original.standings ? original.qualifiers.map(row => row.club) : original.evaluatedClubs;
-    assert.deepEqual(edition.eligibleTeams,[...new Set(scope)].sort(),file);
+    // Scope is a set; stored qualifier order is not a ranking or a structural invariant.
+    assert.equal(new Set(edition.eligibleTeams).size,edition.eligibleTeams.length,file + ": duplicate eligible teams");
+    assert.deepEqual([...edition.eligibleTeams].sort(),[...new Set(scope)].sort(),file);
     const reference = new Map((original.matches || []).map(row => [
       row.id || row.date + ":" + row.home + ":" + row.away,row
     ]));
@@ -159,13 +164,33 @@ test("2026 World Cup preserves Tunisia's documented mid-tournament appointment",
 
 test("historical La Liga matches reconcile matchday leadership for the sourced clubs", () => {
   const edition = read("managers/laliga-1999-00.json");
-  assert.equal(edition.matches.length,108);
-  assert(edition.expectedMatches > edition.matches.length);
+  const original = read("laliga-1999-00.json");
+  assert.equal(edition.eligibleTeams.length,10);
+  assert.equal(edition.expectedMatches,290);
+  assert.equal(edition.matches.length,290);
+  assert.equal(new Set(edition.matches.map(game => game.sourceMatchId)).size,290);
+  for (const team of edition.eligibleTeams) {
+    const standing = original.standings.find(row => row.club === team);
+    const games = edition.matches.filter(game => game.home.team === team || game.away.team === team);
+    const totals = [games.length,0,0,0,0,0];
+    for (const game of games) {
+      const i = game.home.team === team ? 0 : 1;
+      assert(game[i === 0 ? "home" : "away"].managers.length > 0);
+      const gf = game.score[i], ga = game.score[1-i];
+      totals[gf > ga ? 1 : gf === ga ? 2 : 3]++;
+      totals[4] += gf; totals[5] += ga;
+    }
+    assert.deepEqual(totals,[standing.played,standing.wins,standing.draws,standing.losses,standing.goalsFor,standing.goalsAgainst],team);
+  }
   const records = managerCompetitionRecords(edition);
   const barcelona = records.filter(row => row.team === "barca");
   assert.deepEqual(barcelona.map(row => [managers[row.id].nameOriginal,row.matches]),[["Louis van Gaal",38]]);
   const madrid = records.filter(row => row.team === "madrid");
   assert.deepEqual(madrid.map(row => [managers[row.id].nameOriginal,row.matches]),
     [["John Toshack",11],["Vicente del Bosque",27]]);
-  assert(edition.matches.every(game => /^\d+$/.test(game.sourceMatchId)));
+  assert.equal(edition.matches.filter(game => /^\d+$/.test(game.sourceMatchId)).length,108);
+  for (const game of edition.matches.filter(game => !/^\d+$/.test(game.sourceMatchId))) {
+    assert.equal(game.sourceMatchId,"football-data:laliga-1999-00:" + game.date + ":" + game.home.team + ":" + game.away.team);
+    assert.equal(game.source,edition.source.fixtureSource);
+  }
 });
