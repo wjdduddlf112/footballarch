@@ -35,11 +35,13 @@ export async function mountSeasonManagers(root,competition,season,team) {
       return [escape(evaluation?.rank),`<a href="${managerLink(row.id)}">${escape(managerName(person))}</a>`,
         team(row.team),...[row.matches,row.w,row.d,row.l,row.gf,row.ga].map(escape),managerTierBadge(evaluation?.tier)];
     }));
-    const eligible = rows.filter(row => row.eligible), other = rows.filter(row => !row.eligible);
+    const exclusions = new Set((assessment?.excluded || []).map(row => row.team + ":" + row.id));
+    const eligible = rows.filter(row => row.eligible && !exclusions.has(row.team + ":" + row.id)), excluded = rows.filter(row => row.eligible && exclusions.has(row.team + ":" + row.id)), other = rows.filter(row => !row.eligible);
     root.innerHTML = `<section class="panel manager-compact"><div class="section-heading"><h2>감독 기록</h2>${link}</div>
       <p class="muted small">확인 경기 ${escape(edition.matches.length)}건${edition.expectedMatches > edition.matches.length ?
         " / " + escape(edition.expectedMatches) + "건" : ""} · 연장전 포함 · 승부차기 별도</p>
       ${table(eligible)}
+      ${excluded.length ? '<h3 class="manager-other-heading">평가 제외 감독 (지휘 기록만)</h3>' + table(excluded) : ""}
       ${other.length ? '<h3 class="manager-other-heading">기타 감독 기록 (평가 대상 외)</h3>' + table(other) : ""}
       </section>`;
   } catch {
