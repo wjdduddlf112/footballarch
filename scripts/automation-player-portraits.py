@@ -51,7 +51,7 @@ def record(row, result, old, now, evidence=None):
         delay = timedelta(hours=min(24, 2**min(attempts, 5)))
     elif result == "staged":
         # Staging is not publication; retry promptly if main did not change.
-        delay = timedelta(hours=4)
+        delay = timedelta(hours=3)
     else:
         delay = timedelta(days=min(90, 14*2**min(attempts-1, 3)))
     return {"name":row["nameOriginal"], "priority":row["priority"], "reason":result,
@@ -186,7 +186,7 @@ def run(args):
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
-              "nextScheduled":"every four hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
+              "nextScheduled":"every three hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
               "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
               "results":dict(results),"added":added,"apply":args.apply,
               "coverage":current["coverage"],"missing":len(pending),
