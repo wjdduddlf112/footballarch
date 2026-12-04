@@ -129,8 +129,10 @@ try {
     await rejected.locator("tbody tr").first().locator("summary").click();
     assert(await rejected.locator("tbody tr").first().locator(".manager-reason").isVisible());
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
-    await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
-    await page.getByRole("heading",{name:"명예의 전당",exact:true}).waitFor();
+    const hall = page.locator("#world-content");
+    await hall.getByRole("heading",{name:"명예의 전당",exact:true}).waitFor();
+    assert.equal(await hall.getByRole("heading").count(),1);
+    assert(await hall.locator("tbody tr").first().isVisible());
     await page.goto(new URL("clubs.html?id=manchester-united",root).href);
     const club = page.locator("#club-content");
     await club.locator("#club-season").waitFor();
