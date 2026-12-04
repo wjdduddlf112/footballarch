@@ -1,7 +1,7 @@
 import {
   archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
 } from "./archive.mjs?v=20261203-r5";
-import {canonicalClub, clubParts, crest, teamName} from "./emblems.mjs?v=20261203-r5";
+import {canonicalClub, clubParts, crest, teamName} from "./emblems.mjs?v=20261205-perf";
 
 export function playerName(player, context, {showKorean = false} = {}) {
   const name = originalLabel(player.nameOriginal,player.originalName,player.name);

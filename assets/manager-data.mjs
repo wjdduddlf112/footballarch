@@ -1,20 +1,12 @@
-const cache = new Map();
-function load(path) {
-  if (!cache.has(path)) {
-    const request = fetch("./data/" + path + ".json", {cache:"no-cache"}).then(response => {
-      if (!response.ok) throw new Error("Manager archive HTTP " + response.status);
-      return response.json();
-    }).catch(error => {
-      cache.delete(path);
-      throw error;
-    });
-    cache.set(path,request);
-  }
-  return cache.get(path);
-}
+import {createJsonCache} from "./json-data.mjs?v=20261205-perf";
+import {normalizeName} from "./archive.mjs?v=20261203-r5";
+
+const readIndex = createJsonCache(5);
+const readEdition = createJsonCache(3);
+const load = path => readIndex("./data/" + path + ".json");
 
 export const loadManagerDirectory = () => load("managers/index");
-export const loadManagerEdition = (competition,season) => load("managers/" + competition + "-" + season);
+export const loadManagerEdition = (competition,season) => readEdition("./data/managers/" + competition + "-" + season + ".json");
 export const loadManagerMaster = () => load("manager-master");
 
 export function managerCompetitionRecords(edition) {
@@ -53,6 +45,13 @@ export function managerCompetitionRecords(edition) {
 }
 
 export const managerLink = id => "./managers.html?id=" + encodeURIComponent(id);
+
+const nameCache = new WeakMap();
+export function managerNameMatches(manager, query) {
+  if (!nameCache.has(manager)) nameCache.set(manager,
+    [manager.nameOriginal,manager.nameKo,...(manager.aliases || [])].map(normalizeName));
+  return nameCache.get(manager).some(name => name.includes(query));
+}
 
 export function managerSearchRows(master,records) {
   return Object.entries(master).filter(([id]) => records[id]?.length).map(([id,manager]) => ({

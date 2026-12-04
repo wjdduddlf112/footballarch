@@ -1,14 +1,22 @@
+import {loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {competitions,domestic,european,escape,gridTable,seasonLink,eligible} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261203-r5";
-import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
-import {managerNameMarkup} from "./manager-season.mjs?v=20261205-manager-ko";
-import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261203-r5";
+import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261205-perf";
+import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261205-perf";
+import {managerNameMarkup} from "./manager-season.mjs?v=20261205-perf";
+import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261205-perf";
 
 const root = document.getElementById("club-content");
 const query = new URLSearchParams(location.search);
 try {
+  const requested = query.get("id"), requestedSeason = query.get("season"), requestedCompetition = query.get("competition");
+  const seasons = Array.from({length:27},(_,i) => {
+    const year = 1999+i;
+    return year+"-"+String((year+1)%100).padStart(2,"0");
+  });
+  // When both URL fields are valid, the roster is independent of the manager index.
+  const rosterData = seasons.includes(requestedSeason) && (Object.hasOwn(domestic,requestedCompetition) || Object.hasOwn(european,requestedCompetition)) ?
+    loadSeasonData("./data/"+requestedCompetition+"-"+requestedSeason+".json").catch(() => null) : null;
   const [master,index] = await Promise.all([loadManagerMaster(),loadManagerDirectory(),loadEmblems()]);
-  const requested = query.get("id");
   const club = canonicalClub({id:requested});
   if (!club.seasonIds) {
     root.innerHTML = '<p class="empty">구단 기록을 찾을 수 없습니다.</p>';
@@ -21,12 +29,6 @@ try {
       .filter(term => aliases.has(term.team)).map(term => ({...term,id}))).sort((a,b) => b.start.localeCompare(a.start));
     const coach = id => managerNameMarkup(master[id],id);
     const title = teamName(club);
-    const requestedSeason = query.get("season");
-    const requestedCompetition = query.get("competition");
-    const seasons = Array.from({length:27},(_,i) => {
-      const year = 1999+i;
-      return year+"-"+String((year+1)%100).padStart(2,"0");
-    });
     const available = [...new Map(records.map(row => [row.competition+":"+row.season,row])).values()];
     // Manager coverage is incomplete, so missing manager records must not hide a season or European competition.
     const countryLeague = {ENG:"premierleague",WAL:"premierleague",ESP:"laliga",ITA:"seriea",GER:"bundesliga",FRA:"ligue1"}[club.country];
@@ -41,20 +43,15 @@ try {
       available.find(row => Object.hasOwn(domestic,row.competition))?.competition ||
       available.find(row => Object.hasOwn(events,row.competition))?.competition || countryLeague || Object.keys(events)[0];
     const clubURL = (season,competition) => "./clubs.html?" + new URLSearchParams({id:club.id,season,competition}).toString();
-    let seasonData = null;
-    if (event && period) {
-      try {
-        const response = await fetch("./data/"+event+"-"+period+".json",{cache:"no-cache"});
-        if (response.ok) seasonData = await response.json();
-      } catch {}
-    }
-    const roster = (seasonData?.players || []).filter(row => aliases.has(row.club) && eligible(row));
-    const standing = seasonData?.standings?.find(row => aliases.has(row.club));
+    const seasonData = rosterData || (event && period ? loadSeasonData("./data/"+event+"-"+period+".json").catch(() => null) : null);
+    const season = await seasonData;
+    const roster = (season?.players || []).filter(row => aliases.has(row.club) && eligible(row));
+    const standing = season?.standings?.find(row => aliases.has(row.club));
     const coaches = records.filter(row => row.season === period && row.competition === event);
     const selected = event && period ? '<section class="panel club-season-record"><div class="section-heading"><h2>' + escape(period+" · "+competitions[event]) + '</h2><a href="'+escape(seasonLink(event,period))+'">대회 보기</a></div>' +
       (!standing && !roster.length && !coaches.length ? '<p class="empty">선택한 시즌·대회의 구단 기록이 수록되어 있지 않습니다.</p>' : "") +
       (standing ? gridTable(["순위","경기","승","무","패","득점","실점","승점"],[[standing.rank,standing.played,standing.wins,standing.draws,standing.losses,standing.goalsFor,standing.goalsAgainst,standing.points].map(escape)]) : "") +
-      '<h3>평가 선수</h3>' + (roster.length ? seasonPlayerTable(roster,{data:seasonData,competition:event,context:event+"-"+period,showTeam:false,team:id=>teamMarkup({id},period)}) : '<p class="muted small">이 시즌에 수록된 평가 선수 기록이 없습니다.</p>') +
+      '<h3>평가 선수</h3>' + (roster.length ? seasonPlayerTable(roster,{data:season,competition:event,context:event+"-"+period,showTeam:false,team:id=>teamMarkup({id},period)}) : '<p class="muted small">이 시즌에 수록된 평가 선수 기록이 없습니다.</p>') +
       '<h3>감독</h3>' + (coaches.length ? gridTable(["감독","경기","승","무","패"],coaches.map(row=>[coach(row.id),row.matches,row.w,row.d,row.l])) : '<p class="muted small">이 시즌에 수록된 감독 기록이 없습니다.</p>') + '</section>' : "";
     const pos = seasons.indexOf(period);
     const step = (delta,label,mark) => {

@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261205-manager-ko";
+import {loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
 } from "./archive.mjs?v=20261203-r5";
-import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r5";
-import {mountTournament, scorerData} from "./tournament.mjs?v=20261203-r5";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-perf";
+
 
 const themes = {
   2002:{hosts:[["KOR","대한민국"],["JPN","일본"]]},
@@ -21,7 +21,7 @@ const content = document.getElementById("content");
 const defaults = () => ({position:"all", club:"all", tier:"all", age:"all", search:""});
 const filters = new Map();
 const states = {groups:{}, knockout:{}};
-let year, view, data, teams, request = 0, goals;
+let year, view, data, teams, orderedPlayers, request = 0, goals, tournament;
 const context = () => "worldcup-" + year;
 const team = id => teamMarkup(teams.get(id) || {id}, year, {country:true, flags:true});
 const age = player => ageAt(player.born, data.meta.startDate);
@@ -68,8 +68,7 @@ function filterRows(all) {
   const f = state(), search = normalizeName(f.search);
   return all.filter(p => (f.position === "all" || f.position === p.position) &&
     (f.club === "all" || f.club === p.club) && (f.tier === "all" || f.tier === normalizeTier(p.tier)) &&
-    matchesAge(age(p), f.age) && (!search || [p.nameKo,p.nameOriginal,p.nationalTeam,p.clubAtTournament].some(x => normalizeName(x).includes(search))))
-    .sort((a,b) => positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity));
+    matchesAge(age(p), f.age) && (!search || [p.nameKo,p.nameOriginal,p.nationalTeam,p.clubAtTournament].some(x => normalizeName(x).includes(search))));
 }
 
 function filterControls(all) {
@@ -87,15 +86,17 @@ function filterControls(all) {
 }
 
 function stats() {
-  const all = data.players, subset = filterRows(all);
+  const all = orderedPlayers, subset = filterRows(all);
   return section("Statistics", `<p class="muted small">평가 대상 ${all.length}명 · 필터 결과 ${subset.length}명 · 개막일 기준 ${escape(data.meta.startDate)}</p>` +
     filterControls(all)) + distributions(subset, age, team, archivedSelection(data), topClass, "국가별 분포");
 }
 
+const directoryPlayers = () => view === "top" ? orderedPlayers.filter(topClass) : orderedPlayers;
 function playerDirectory() {
-  const all = view === "top" ? data.players.filter(topClass) : data.players, visible = filterRows(all);
+  const all = directoryPlayers(), visible = filterRows(all);
   return section(view === "top" ? "World Cup Top Class" : "All Tiers · 포지션별 순위",
-    filterControls(all) + playerTable(visible,view === "top"), `<small>${visible.length} / ${all.length}명</small>`);
+    filterControls(all) + `<div data-player-results>${playerTable(visible,view === "top")}</div>`,
+    `<small data-player-count>${visible.length} / ${all.length}명</small>`);
 }
 
 function render() {
@@ -106,16 +107,21 @@ function render() {
   if (!data) return;
   if (view === "groups" || view === "knockout") {
     const seq = request, active = view;
-    const draw = () => mountTournament(content, data, {team, teamName:id => {
+    const draw = () => tournament.mountTournament(content, data, {team, teamName:id => {
       const entry = teams.get(id);
       return [entry?.name,entry?.nameKo,id].filter(Boolean).join(" ");
     }, initial:view, state:states[view], scorers:goals});
     if (goals) { draw(); return; }
     content.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
-    scorerData(context()).then(records => {
+    const key = context();
+    import("./tournament.mjs?v=20261205-perf").then(async module => {
+      const records = await module.scorerData(key);
       if (seq !== request || view !== active) return;
+      tournament = module;
       goals = records;
       draw();
+    }).catch(() => {
+      if (seq === request && view === active) content.innerHTML = '<p class="empty">경기 기록을 불러오지 못했습니다.</p>';
     });
     return;
   }
@@ -123,9 +129,13 @@ function render() {
   content.innerHTML = ({overview, best:() => xi(true), top:playerDirectory,
     players:playerDirectory, stats, managers:() => managerPanel})[view]();
   const managers = content.querySelector("[data-manager-season]");
-  if (managers) mountSeasonManagers(managers,"worldcup",year,team);
   const bestManager = content.querySelector("[data-best-manager]");
-  if (bestManager) mountBestManager(bestManager,"worldcup",year,team);
+  const managerPanelRoot = managers || bestManager;
+  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-perf").then(module => {
+    if (!managerPanelRoot.isConnected) return;
+    if (managers) return module.mountSeasonManagers(managers,"worldcup",year,team);
+    return module.mountBestManager(bestManager,"worldcup",year,team);
+  }).catch(() => { managerPanelRoot.textContent = "감독 기록을 불러오지 못했습니다."; });
 }
 
 function navigate(next) {
@@ -138,11 +148,14 @@ function navigate(next) {
 function filterChange(control) {
   const field = control.dataset.filter;
   state()[field] = control.value;
-  const caret = field === "search" ? control.selectionStart : null;
+  if (field === "search") {
+    const all = directoryPlayers(), visible = filterRows(all);
+    content.querySelector("[data-player-results]").innerHTML = playerTable(visible,view === "top");
+    content.querySelector("[data-player-count]").textContent = `${visible.length} / ${all.length}명`;
+    return;
+  }
   render();
-  const next = content.querySelector('[data-filter="' + field + '"]');
-  next?.focus({preventScroll:true});
-  if (caret !== null) next?.setSelectionRange(caret,caret);
+  content.querySelector('[data-filter="' + field + '"]')?.focus({preventScroll:true});
 }
 
 document.addEventListener("click", event => {
@@ -187,12 +200,11 @@ async function loadRoute() {
   });
   content.innerHTML = '<p class="empty">대회 기록을 불러오는 중입니다.</p>';
   try {
-    const [result] = await Promise.all([fetch("./data/" + context() + ".json").then(response => {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    }), loadEmblems()]);
+    const [result] = await Promise.all([loadSeasonData("./data/" + context() + ".json"), loadEmblems()]);
     if (seq !== request) return;
     data = result;
+    orderedPlayers = [...data.players].sort((a,b) =>
+      positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity));
     teams = new Map(data.clubs.map(entry => [entry.id,entry]));
     for (const filter of filters.values()) if (!teams.has(filter.club)) filter.club = "all";
     render();

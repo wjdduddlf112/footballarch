@@ -1,9 +1,8 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261203-r5";
-import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs?v=20261203-r5";
-import {teamMarkup} from "./season.mjs?v=20261203-r5";
-import {careerClubs} from "./club-careers.mjs?v=20261203-r5";
-import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
+import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-perf";
+import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-perf";
+import {teamMarkup} from "./season.mjs?v=20261205-perf";
+import {careerClubs} from "./club-careers.mjs?v=20261205-perf";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;
@@ -31,7 +30,7 @@ function competitionOptions(records, selected = "all") {
 function directoryList(results, page) {
   const take = 24, start = (page - 1) * take;
   return `<p class="muted small">선수 ${results.length.toLocaleString("ko")}명</p><div class="directory-results">
-    ${results.slice(start,start+take).map(([id,ko,name,born,country,pos]) => `<a href="${escape(profileLink(id))}">
+    ${results.slice(start,start+take).map(([id,ko,name,born,country,pos]) => `<a data-portrait-id="${escape(id)}" href="${escape(profileLink(id))}">
     ${playerPhoto(id)}<span><strong>${escape(originalLabel(name))}</strong></span>
     <small>${escape(born)} · ${escape(nationalityName(country))} · ${escape(positions[pos])}</small></a>`).join("")}</div>
     ${!results.length ? '<p class="empty">검색 결과 없음</p>' : ""}${results.length > take ?
@@ -40,18 +39,24 @@ function directoryList(results, page) {
 }
 
 async function directory() {
-  const [data] = await Promise.all([loadDirectory(),loadEmblems(),loadPhotos()]);
+  const [data] = await Promise.all([loadDirectory(),loadEmblems({catalog:false,countries:true})]);
   content.innerHTML = heading("Player Database","수록 선수의 시즌과 대회별 기록을 찾아보세요.") + section("선수 검색", `<div class="toolbar archive-toolbar">
     <label>선수·구단·국가<input type="search" id="directory-query" value="${escape(params.get("q") || "")}" autocomplete="off"></label>
     <label>포지션<select id="directory-position">${option("all","전체",params.get("position") || "all")}${positions.map(pos => option(pos,pos,params.get("position"))).join("")}</select></label>
     </div><div id="directory-results" aria-live="polite"></div>`);
   const input = content.querySelector("input"), position = content.querySelector("select"), output = content.querySelector("#directory-results");
   let current = Number(params.get("page")) || 1;
-  let results;
+  let results, photos;
   function draw(update) {
     if (update || !results) results = directorySearch(data,input.value,position.value);
     current = Math.max(1,Math.min(current,Math.ceil(results.length / 24)));
     output.innerHTML = directoryList(results,current);
+    if (results.length && !photos) photos = loadPhotos().then(() => {
+      for (const link of output.querySelectorAll("[data-portrait-id]")) {
+        const placeholder = link.querySelector(".photo-placeholder");
+        if (placeholder) placeholder.outerHTML = playerPhoto(link.dataset.portraitId);
+      }
+    });
     const url = new URL(location.href);
     for (const [key,value] of [["q",input.value],["position",position.value === "all" ? "" : position.value],["page",current > 1 ? current : ""]]) {
       if (value) url.searchParams.set(key,value);
@@ -67,6 +72,7 @@ async function directory() {
     if (btn) { current = Number(btn.dataset.page); draw(false); output.scrollIntoView({block:"nearest"}); }
   });
   draw(true);
+  prepareDirectorySearch(data);
   if (params.has("search")) input.focus();
 }
 
@@ -98,20 +104,18 @@ function worldSelections(player) {
 }
 
 async function profile() {
-  const [player,,,managers] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos(),loadManagerMaster().catch(() => ({}))]);
+  const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos()]);
   if (!player) { content.innerHTML = heading("선수 기록 없음","선수 데이터베이스에서 이름을 검색할 수 있습니다.") + '<a class="pill" href="./players.html">Player Database</a>'; return; }
   const label = originalLabel(player.nameOriginal);
   const teams = careerClubs(player,player.records,true);
   const peak = player.records.filter(r => r.tier).reduce((best,row) => Math.min(best,tiers.indexOf(row.tier)),Infinity);
   const compare = new URLSearchParams({p1:player.id});
-  const managerLinks = Object.entries(managers).filter(([,manager]) => manager.playerId === player.id)
-    .map(([id]) => `<a class="pill" href="${escape(managerLink(id))}">감독 프로필</a>`).join("");
   document.title = label + " · Football Archive";
-  content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
+  content.innerHTML = `<header class="panel profile-header">${playerPhoto(player.id,{eager:true})}<div><h1>${escape(label)}</h1>
       ${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${playerNationality(player)} · ${escape(player.primary)}</p>
       ${player.birthCountry ? `<p class="small muted">출생 국가 ${nationality(player.birthCountry)}</p>` : ""}
       
-      <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${managerLinks}${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
+      <div class="pills"><a class="pill" data-profile-compare href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
     (player.nationalTeams.length ? section("국가대표팀", player.nationalTeams.map(nationality).join(" · ")) : "") +
     (teams.length ? section("소속 구단", '<div class="participant-grid">' + clubsMarkup(teams) + "</div>" +
@@ -127,6 +131,14 @@ async function profile() {
     document.getElementById("profile-career").innerHTML = careerTimeline(rows) + careerTable(rows);
   };
   if (filter) { filter.addEventListener("change",draw); draw(); }
+
+  const compareLink = content.querySelector("[data-profile-compare]");
+  import("./manager-data.mjs?v=20261205-perf").then(async ({loadManagerMaster,managerLink}) => {
+    const managers = await loadManagerMaster();
+    const links = Object.entries(managers).filter(([,manager]) => manager.playerId === player.id)
+      .map(([id]) => `<a class="pill" href="${escape(managerLink(id))}">감독 프로필</a>`).join("");
+    if (links) compareLink.insertAdjacentHTML("afterend",links);
+  }).catch(() => {});
 }
 
 const compareState = Array.from({length:4}, (_,i) => ({
@@ -134,7 +146,6 @@ const compareState = Array.from({length:4}, (_,i) => ({
   record:params.get("s" + (i+1)) || "career", version:0
 }));
 let compareCount = Math.max(2,...compareState.map((entry,i) => entry.id ? i+1 : 0));
-let searchData;
 const selectedRecord = entry => entry.player?.records.find(row => recordKey(row) === entry.record);
 
 function compareControl(entry, i) {
@@ -248,7 +259,8 @@ function renderComparison() {
 async function compare() {
   content.innerHTML = heading("Player Comparison","같은 선수의 다른 시즌이나 여러 선수의 대회 기록을 나란히 확인할 수 있습니다.") +
     '<div id="compare-controls" class="compare-grid"></div><button class="pill add-player" data-add type="button">선수 추가</button><div id="compare-results" aria-live="polite"></div>';
-  await Promise.all([loadEmblems(),loadPhotos(),...compareState.map(async e => {
+  const hasSelectedPlayers = compareState.some(entry => entry.id);
+  await Promise.all([hasSelectedPlayers && loadEmblems(),hasSelectedPlayers && loadPhotos(),...compareState.map(async e => {
     if (!e.id) return;
     try { e.player = await loadPlayer(e.id); } catch { e.player = null; }
     if (!e.player) return;
@@ -265,9 +277,9 @@ async function compare() {
     if (query.length < 2) { output.innerHTML = ""; return; }
     output.innerHTML = '<p class="muted small">검색 중…</p>';
     try {
-      searchData ||= await loadDirectory();
+      const searchData = await loadDirectory();
       if (entry.version !== version || !output.isConnected) return;
-      const matches = directorySearch(searchData,query).slice(0,8);
+      const matches = directorySearch(searchData,query,"all",8);
       output.innerHTML = matches.length ? matches.map(([id,ko,name,born]) => `<button type="button" data-select-player="${escape(id)}">
         <strong>${escape(originalLabel(name))}</strong> <small> ${escape(born?.slice(0,4))}</small></button>`).join("") :
         '<p class="muted small">검색 결과 없음</p>';
@@ -303,7 +315,7 @@ async function compare() {
     if (!btn.dataset.selectPlayer) return;
     const version = ++entry.version, id = btn.dataset.selectPlayer;
     try {
-      const player = await loadPlayer(id);
+      const [player] = await Promise.all([loadPlayer(id),loadEmblems(),loadPhotos()]);
       if (version !== entry.version || !player) return;
       Object.assign(entry,{id,player,competition:"all",record:"career"});
       renderComparison();

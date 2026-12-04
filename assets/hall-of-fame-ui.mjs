@@ -1,7 +1,7 @@
-import {mountManagerHall} from './manager-world.mjs?v=20261205-manager-ko';
+import {readJson} from './json-data.mjs?v=20261205-perf';
 import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261203-r5';
-import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261203-r5';
-import {teamMarkup} from './season.mjs?v=20261203-r5';
+import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-perf';
+import {teamMarkup} from './season.mjs?v=20261205-perf';
 import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261203-r5';
 
 const content = document.getElementById('world-content');
@@ -50,9 +50,16 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
   ];
   const metric = ([label, value]) => '<div class="metric"><span class="name">' + escape(label) + '</span><strong class="value">' + escape(value) + '</strong></div>';
   const fullList = [['', '전체']];
-  const clubList = [...new Map(inducted.flatMap(record => record.clubs.flatMap(clubsFor)).map(club => {
-    return [club.id,teamName(club)];
-  }))].sort((a,b) => a[1].localeCompare(b[1],'ko'));
+  const allClubs = new Map();
+  const rowClubs = new Map(inducted.map(record => {
+    const clubs = new Map();
+    for (const source of record.clubs.flatMap(clubsFor)) {
+      allClubs.set(source.id,teamName(source));
+      clubs.set(source.id,source);
+    }
+    return [record.id,clubs];
+  }));
+  const clubList = [...allClubs].sort((a,b) => a[1].localeCompare(b[1],'ko'));
   const counts = field => [...new Set(inducted.map(record => record[field]))].sort((a, b) => b - a)
     .map(count => [count, count + '회']);
   content.innerHTML = '<section class="panel"><div class="cards">' + metrics.map(metric).join('') + '</div>' +
@@ -73,6 +80,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
   const results = control('results');
   const dialog = control('detail');
   const byId = new Map(inducted.map(record => [record.id, record]));
+  const rank = new Map(inducted.map((record,i) => [record.id,i+1]));
   let trigger;
   function drawRows() {
     const needle = normalizeText(control('search').value);
@@ -83,17 +91,17 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     const tier = control('sort').value;
     const filtered = inducted.filter(r =>
       (!needle || [r.nameKo, r.nameOriginal].some(name => normalizeText(name).includes(needle))) &&
-      (!position || r.position === position) && (!club || r.clubs.flatMap(clubsFor).some(team => team.id === club)) &&
+      (!position || r.position === position) && (!club || rowClubs.get(r.id).has(club)) &&
       (!wc || r.worldClassCount === Number(wc)) && (!xi || r.bestXiCount === Number(xi))
     );
     if (tier) filtered.sort((a, b) => b.tiers[tier] - a.tiers[tier] || rankHallRecords(a, b));
     results.innerHTML = filtered.length ? table(
       ['순위', '포지션', '선수', '생년월일', '주요 소속팀', 'World Class', ...worldClassTiers.map(normalizeTier), 'Best XI', '최초 선정', '마지막 선정', '5회 달성 시즌', '선정 이력'],
       filtered.map(r => [
-        inducted.indexOf(r) + 1, escape(r.position),
+        rank.get(r.id), escape(r.position),
         '<a class="hof-player player-link" href="' + escape(profileLink(r.id,'world')) + '">' + playerPhoto(r.id) +
           '<span><strong>' + escape(originalLabel(r.nameOriginal)) + '</strong></span></a>',
-        escape(r.born), '<span class="hall-clubs">' + [...new Map(r.clubs.flatMap(clubsFor).map(team => [team.id,team]))].map(([id,team]) => {
+        escape(r.born), '<span class="hall-clubs">' + [...rowClubs.get(r.id)].map(([id,team]) => {
           const seasons = r.entries.filter(e => clubsFor(e.club).some(c => c.id === id)).map(e => e.season).sort();
           const name = teamName(team);
           return '<span title="' + escape([name,...seasons].join(" · ")) + '">' + teamMarkup(team,seasons.at(-1)) + '</span>';
@@ -126,13 +134,14 @@ current.setAttribute("aria-current","page");
 try {
   if (managerView) {
     document.getElementById("hall-criterion").textContent = "World Class Manager 누적 5시즌 이상 선정 감독";
-    await loadEmblems();
+    const {mountManagerHall} = await import('./manager-world.mjs?v=20261205-perf');
     await mountManagerHall(content);
   } else {
-    const [response, clubs] = await Promise.all([fetch('./data/world-index.json'), fetch('./data/players/world-teams.json'), loadEmblems(),loadPhotos()]);
-    if (clubs.ok) clubIndex = await clubs.json();
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    renderHall(aggregateWorld(await response.json()));
+    const [archive, clubs] = await Promise.all([
+      readJson('./data/world-index.json'), readJson('./data/players/world-teams.json').catch(() => ({})),loadEmblems(),loadPhotos()
+    ]);
+    clubIndex = clubs;
+    renderHall(aggregateWorld(archive));
   }
 } catch (error) {
   content.textContent = 'Hall of Fame 기록을 불러올 수 없습니다.';

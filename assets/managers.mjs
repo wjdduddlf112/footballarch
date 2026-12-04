@@ -1,8 +1,8 @@
 import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261203-r5";
-import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs?v=20261203-r5";
-import {teamMarkup} from "./season.mjs?v=20261203-r5";
-import {assessmentDetails,managerTierBadge,managerNameMarkup,managerKoreanName,managerKoreanSubtitle} from "./manager-season.mjs?v=20261205-manager-ko";
+import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261205-perf";
+import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerNameMatches,managerSearchRows} from "./manager-data.mjs?v=20261205-perf";
+import {teamMarkup} from "./season.mjs?v=20261205-perf";
+import {assessmentDetails,managerTierBadge,managerNameMarkup,managerKoreanName,managerKoreanSubtitle} from "./manager-season.mjs?v=20261205-perf";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
@@ -23,7 +23,7 @@ const sourceLink = (url,text) => /^https:\/\//.test(url || "") ?
 function profile(manager,index,world) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
-    `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" decoding="async" alt="" data-image-fallback="">` :
+    `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" fetchpriority="high" decoding="async" alt="" data-image-fallback="">` :
     '<span class="player-photo photo-placeholder" aria-label="등록 사진 없음"></span>';
   const details = `<div class="profile-header">${photo}<div>
     <p class="muted">${escape(manager.born)} · ${manager.nationalities.map(nationality).join(" · ") || "—"}</p>
@@ -77,7 +77,7 @@ function directory(managers) {
   content.innerHTML = heading("감독 데이터베이스") + panel("감독 검색",
     `<div class="toolbar archive-toolbar"><label>이름<input name="q" type="search" value="${escape(params.get("q") || "")}"></label>
     ${field("nation","국적",values(managers.flatMap(m => m.nationalities),nationalityName))}
-    ${field("club","팀",[...new Map(all.map(row => [row.team,clubLabel(row)]))].sort((a,b) => a[1].localeCompare(b[1],"ko")))}
+    ${field("club","팀",[...new Map(all.map(row => [row.team,row]))].map(([id,row]) => [id,clubLabel(row)]).sort((a,b) => a[1].localeCompare(b[1],"ko")))}
     ${field("season","시즌",values(all.map(row => row.season)).reverse())}
     ${field("competition","대회",values(all.map(row => row.competition),name => competitions[name]))}
     ${field("tier","티어",values(all.map(row => row.assessment?.tier).filter(Boolean)))}</div>
@@ -88,7 +88,7 @@ function directory(managers) {
     const filter = Object.fromEntries([...controls.querySelectorAll("input,select")].map(el => [el.name,el.value]));
     const query = normalizeName(filter.q);
     const candidates = managers.filter(manager =>
-      (!query || [manager.nameOriginal,manager.nameKo,...manager.aliases].some(value => normalizeName(value).includes(query))) &&
+      (!query || managerNameMatches(manager,query)) &&
       (!filter.nation || manager.nationalities.includes(filter.nation)) && manager.records.some(row =>
         (!filter.club || row.team === filter.club) && (!filter.season || row.season === filter.season) &&
         (!filter.competition || row.competition === filter.competition) &&
@@ -124,12 +124,12 @@ function comparison(managers,world) {
   render();
 }
 
-Promise.all([loadManagerMaster(),loadManagerDirectory(),loadManagerAssessments(),loadEmblems()]).then(([master,index,assessments]) => {
-  const rows = managerSearchRows(master,index.records);
-  if (params.get("view") === "compare") comparison(rows,assessments.world);
+const managerId = params.get("id"), comparing = params.get("view") === "compare";
+Promise.all([loadManagerMaster(),loadManagerDirectory(),comparing || managerId ? loadManagerAssessments() : null,loadEmblems()]).then(([master,index,assessments]) => {
+  if (comparing) comparison(managerSearchRows(master,index.records),assessments.world);
   else if (params.has("id")) {
-    const selected = rows.find(manager => manager.id === params.get("id"));
-    if (selected) profile(selected,index,assessments.world);
+    const records = index.records[managerId];
+    if (Object.hasOwn(master,managerId) && records?.length) profile({id:managerId,...master[managerId],records},index,assessments.world);
     else content.innerHTML = '<p class="empty">감독 기록을 찾을 수 없습니다.</p>';
-  } else directory(rows);
+  } else directory(managerSearchRows(master,index.records));
 }).catch(() => { content.innerHTML = '<p class="empty">감독 기록을 불러올 수 없습니다.</p>'; });

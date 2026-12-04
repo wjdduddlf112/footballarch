@@ -1,11 +1,11 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261205-manager-ko";
+import {createJsonCache,loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {
   ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
 } from "./archive.mjs?v=20261203-r5";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261203-r5";
-import {mountTournament, scorerData, tournamentModel} from "./tournament.mjs?v=20261203-r5";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-perf";
+
 
 const $ = id => document.getElementById(id);
 const competitionGroups = {domestic:Object.entries(domestic), europe:Object.entries(european)};
@@ -18,7 +18,8 @@ const defaults = () => ({position:"all", club:"all", from:"S", to:"D", tier:"all
 let st, data, loading, request = 0, filtersByTab = new Map(), tournamentState = {}, scorers;
 let preferredScroll = 0;
 const verifiedPaths = Object.fromEntries(["laliga", "seriea", "bundesliga"].map(id => [id, "./data/" + id + "-standings-verified-1999-2026.json"]));
-const archives = new Map();
+const loadStandings = createJsonCache(3);
+let tournament, sortedPlayers;
 
 function parseLocation() {
   const q = new URLSearchParams(location.search);
@@ -43,32 +44,29 @@ const filter = () => {
   if (!filtersByTab.has(st.tab)) filtersByTab.set(st.tab, defaults());
   return filtersByTab.get(st.tab);
 };
-const players = () => (data.players || []).filter(eligible).sort((a,b) =>
+const players = () => sortedPlayers ??= (data.players || []).filter(eligible).sort((a,b) =>
   positions.indexOf(a.position) - positions.indexOf(b.position) || (a.rank ?? Infinity) - (b.rank ?? Infinity) ||
   originalLabel(a.nameOriginal,a.originalName,a.name).localeCompare(originalLabel(b.nameOriginal,b.originalName,b.name),"en"));
 const escOptions = (options, selected) => options.map(([value, text]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(text)}</option>`).join("");
 
-async function getJSON(path) {
-  try {
-    const response = await fetch(path, {cache:"no-cache"});
-    return response.ok ? await response.json() : null;
-  } catch {
-    return null;
-  }
-}
-
 async function load() {
   const id = ++request;
   loading = true;
   data = null;
+  sortedPlayers = null;
   scorers = null;
   render();
   const archivePath = verifiedPaths[st.league];
-  if (archivePath && !archives.has(archivePath)) archives.set(archivePath, getJSON(archivePath));
-  const [seasonData, archive] = await Promise.all([getJSON("./data/" + context() + ".json"), archives.get(archivePath), loadEmblems()]);
+  const [seasonData, archive, tournamentModule] = await Promise.all([
+    loadSeasonData("./data/" + context() + ".json").catch(() => null),
+    archivePath && loadStandings(archivePath).catch(() => null),
+    st.domain === "europe" && import("./tournament.mjs?v=20261205-perf").catch(() => null),
+    loadEmblems()
+  ]);
   if (id !== request) return;
-  data = seasonData;
+  tournament = tournamentModule;
+  data = seasonData ? {...seasonData,meta:{...seasonData.meta}} : null;
  const verified=archive?.seasons?.[st.season];
  if(verified?.standings?.length>=18){
    if(!data)data={meta:{leagueId:st.league,league:label(),season:st.season,status:"standings_only",standingsOnly:true},clubs:[],qualifiers:[],standings:[],players:[],bestXi:[]};
@@ -129,8 +127,17 @@ function syncHeader() {
   const navSeasons = st.league === "uecl" ? seasons.slice(seasons.indexOf("2021-22")) : seasons;
   const available = navSeasons.includes(st.season) ? navSeasons : seasons;
   $("domain").value = st.domain;
-  $("league").innerHTML = escOptions(competitionGroups[st.domain], st.league);
-  $("season").innerHTML = escOptions(available.map(s => [s,s.replace("-", "–")]), st.season);
+  if ($("league").dataset.group !== st.domain) {
+    $("league").innerHTML = escOptions(competitionGroups[st.domain], st.league);
+    $("league").dataset.group = st.domain;
+  }
+  const range = available[0];
+  if ($("season").dataset.range !== range) {
+    $("season").innerHTML = escOptions(available.map(s => [s,s.replace("-", "–")]), st.season);
+    $("season").dataset.range = range;
+  }
+  $("league").value = st.league;
+  $("season").value = st.season;
   $("heading").textContent = label();
   $("subheading").textContent = epoch();
   $("page-logo").innerHTML = competitionLogo(st.league, st.season, data?.meta);
@@ -162,7 +169,7 @@ function overview() {
   const all = players();
   const table = data.standings || [];
   const europeanSeason = st.domain === "europe";
-  const final = europeanSeason ? tournamentModel(data).ties.find(tie => tie.phase === "final") : null;
+  const final = europeanSeason ? tournament?.tournamentModel(data).ties.find(tie => tie.phase === "final") : null;
   const champion = europeanSeason ? final?.winner : table.find(row => championStatus(row).includes("champion-badge"))?.club;
   const runner = europeanSeason ? final?.winner ? (final.winner === final.home ? final.away : final.home) : null
     : st.league === "seriea" && st.season === "2004-05" ? null : table.find(row => row.rank === 2)?.club;
@@ -214,18 +221,29 @@ function allTiers() {
   const all = players(), subset = filterPlayers(all), {groupBy} = filter();
   const choices = [["positions","포지션별 순위"],["clubs","구단별"],["tiers","티어별"]];
   const markup = choices.map(([id,title]) => `<button type="button" class="pill ${groupBy === id ? "active" : ""}" data-tier-view="${id}" aria-pressed="${groupBy === id}">${title}</button>`).join("");
-  const keys = groupBy === "positions" ? positions : groupBy === "clubs" ? [...new Set(subset.map(p => p.club))] : [...tiers,null];
+  return panel("All Tiers", filters(all) + '<div class="pills">' + markup + '</div>', playerCount(subset,all)) +
+    `<div data-player-results>${groupedRows(subset,groupBy)}</div>`;
+}
+
+const playerCount = (subset,all) => `<small data-player-count>${subset.length} / ${all.length}명</small>`;
+function groupedRows(subset,groupBy) {
   const key = groupBy === "positions" ? p => p.position : groupBy === "clubs" ? p => p.club : p => normalizeTier(p.tier);
-  const groups = keys.map(value => [value,subset.filter(p => key(p) === value)]).filter(([,rows]) => rows.length);
-  return panel("All Tiers", filters(all) + '<div class="pills">' + markup + '</div>', `<small>${subset.length} / ${all.length}명</small>`) +
-    (groups.length ? groups.map(([value, rows]) => panel(groupBy === "clubs" ? team(value) : esc(value || "티어 기록 없음"), playerTable(rows))).join("") :
-      '<p class="empty">조건에 맞는 선수 없음</p>');
+  const groups = new Map();
+  for (const player of subset) {
+    const value = key(player);
+    if (!groups.has(value)) groups.set(value,[]);
+    groups.get(value).push(player);
+  }
+  const keys = groupBy === "positions" ? positions : groupBy === "clubs" ? [...groups.keys()] : [...tiers,null];
+  return keys.filter(value => groups.has(value)).map(value =>
+    panel(groupBy === "clubs" ? team(value) : esc(value || "티어 기록 없음"),playerTable(groups.get(value)))).join("") ||
+    '<p class="empty">조건에 맞는 선수 없음</p>';
 }
 
 function topPage() {
   const all = players().filter(topClass), subset = filterPlayers(all);
   return panel(st.domain === "europe" ? "European Top Class" : "League Top Class",
-    filters(all, false, true) + playerTable(subset,true), `<small>${subset.length} / ${all.length}명</small>`);
+    filters(all, false, true) + `<div data-player-results>${playerTable(subset,true)}</div>`,playerCount(subset,all));
 }
 
 function stats() {
@@ -261,7 +279,8 @@ function standings(rows = data.standings || [], full = false){
 
 function renderTournament() {
   const target = $("content"), key = context(), sequence = request;
-  const draw = () => mountTournament(target, data, {
+  if (!tournament) { target.innerHTML = '<p class="empty">경기 기록을 불러오지 못했습니다.</p>'; return; }
+  const draw = () => tournament.mountTournament(target, data, {
     team:(id,date) => teamMarkup(club(id),st.season,{date}), teamName:id => {
       const entry = club(id), canonical = canonicalClub(entry);
       return [entry.name,entry.nameKo,canonical.name,canonical.nameKo,...canonical.aliases || []].filter(Boolean).join(" ");
@@ -270,7 +289,7 @@ function renderTournament() {
   });
   if (scorers) { draw(); return; }
   target.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
-  scorerData(key).then(records => {
+  tournament.scorerData(key).then(records => {
     if (st.tab !== "table" || sequence !== request) return;
     scorers = records;
     draw();
@@ -303,7 +322,7 @@ function home() {
     <img src="./assets/football-archive-emblem.svg" width="218" height="218" alt="">
     </section>${homeSections.map(([id,name,items]) => `<section class="collection-section" id="${id}">
       <h2>${name}</h2><div class="collection-grid">${items.map(([title,href,competition,season]) =>
-        `<a class="collection-entry" href="${href}">${competition ? competitionLogo(competition,season) : collectionIcon(title)}<strong>${esc(title)}</strong></a>`).join("")}</div></section>`).join("")}`;
+        `<a class="collection-entry" href="${href}"${competition ? ` data-home-logo="${competition}" data-home-season="${season}"` : ""}>${competition ? competitionLogo(competition,season) : collectionIcon(title)}<strong>${esc(title)}</strong></a>`).join("")}</div></section>`).join("")}`;
 }
 
 function render() {
@@ -325,9 +344,13 @@ function render() {
   content.innerHTML = ({overview, formation:() => seasonXi(true), top:topPage,
     tiers:allTiers, table:() => standings(undefined,true), stats, managers:() => managerPanel})[st.tab]();
   const managers = content.querySelector("[data-manager-season]");
-  if (managers) mountSeasonManagers(managers,st.league,st.season,team);
   const bestManager = content.querySelector("[data-best-manager]");
-  if (bestManager) mountBestManager(bestManager,st.league,st.season,team);
+  const managerPanelRoot = managers || bestManager;
+  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-perf").then(module => {
+    if (!managerPanelRoot.isConnected) return;
+    if (managers) return module.mountSeasonManagers(managers,st.league,st.season,team);
+    return module.mountBestManager(bestManager,st.league,st.season,team);
+  }).catch(() => { managerPanelRoot.textContent = "감독 기록을 불러오지 못했습니다."; });
 }
 
 function filterChange(control) {
@@ -337,11 +360,14 @@ function filterChange(control) {
     if (name === "from") f.to = f.from;
     else f.from = f.to;
   }
-  const caret = name === "search" ? control.selectionStart : null;
+  if (name === "search") {
+    const top = st.tab === "top", all = top ? players().filter(topClass) : players(), subset = filterPlayers(all);
+    $("content").querySelector("[data-player-results]").innerHTML = top ? playerTable(subset,true) : groupedRows(subset,f.groupBy);
+    $("content").querySelector("[data-player-count]").textContent = `${subset.length} / ${all.length}명`;
+    return;
+  }
   render();
-  const next = document.querySelector('[data-filter="' + name + '"]');
-  next?.focus({preventScroll:true});
-  if (caret !== null) next?.setSelectionRange(caret,caret);
+  document.querySelector('[data-filter="' + name + '"]')?.focus({preventScroll:true});
 }
 
 $("content").addEventListener("change", event => {
@@ -377,7 +403,12 @@ function route() {
     ++request;
     st = next;
     render();
-    loadEmblems({catalog:false}).then(() => { if (st.home) render(); });
+    loadEmblems({catalog:false}).then(() => {
+      if (!st.home) return;
+      for (const link of $("content").querySelectorAll("[data-home-logo]")) {
+        link.firstElementChild.outerHTML = competitionLogo(link.dataset.homeLogo,link.dataset.homeSeason);
+      }
+    });
   } else if (st && !st.home && st.league === next.league && st.season === next.season && data) {
     st = next;
     render();

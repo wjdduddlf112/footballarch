@@ -1,7 +1,7 @@
-import {mountWorldManagers} from "./manager-world.mjs?v=20261205-manager-ko";
+import {readJson} from "./json-data.mjs?v=20261205-perf";
 import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
-import {teamMarkup} from "./season.mjs?v=20261203-r5";
+import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
+import {teamMarkup} from "./season.mjs?v=20261205-perf";
 
 const content = document.getElementById("world-content");
 const selector = document.getElementById("world-season");
@@ -13,11 +13,20 @@ const name = id => {
   const player = person(id);
   return `<a class="player-link" href="${escape(profileLink(id,"world"))}">${escape(originalLabel(player.nameOriginal))}</a>`;
 };
-const fetchData = async path => {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  return response.json();
-};
+let teamRequest;
+function loadTeams() {
+  teamRequest ||= readJson("./data/players/world-teams.json").then(value => { teams = value; }).catch(error => {
+    teamRequest = null;
+    throw error;
+  });
+  return teamRequest;
+}
+
+function loadManagers(target,selectedSeason,options) {
+  import("./manager-world.mjs?v=20261205-perf").then(({mountWorldManagers}) => {
+    if (target.isConnected) return mountWorldManagers(target,selectedSeason,options);
+  }).catch(() => { target.textContent = "세계 감독 평가를 불러올 수 없습니다."; });
+}
 
 function route() {
   const query = new URLSearchParams(location.search);
@@ -43,7 +52,15 @@ function draw() {
   });
   if (view === "managers") {
     content.innerHTML = '<div data-world-managers><p class="empty">감독 평가를 불러오는 중입니다.</p></div>';
-    mountWorldManagers(content.firstElementChild,season);
+    loadManagers(content.firstElementChild,season);
+    return;
+  }
+  if (!teams) {
+    content.innerHTML = '<p class="empty">세계 선수 기록을 불러오는 중입니다.</p>';
+    const placeholder = content.firstElementChild;
+    loadTeams().then(() => { if (placeholder.isConnected) draw(); }).catch(() => {
+      placeholder.textContent = "세계 선수 기록을 불러올 수 없습니다.";
+    });
     return;
   }
   if (view === "xi") {
@@ -57,7 +74,7 @@ function draw() {
       <span class="formation-label">${escape(bestXi.formation)}</span></div><div class="xi-stage"><div class="xi-stage-spacer" aria-hidden="true"></div><div class="xi-stage-pitch">${pitch(bestXi.formation,slots)}</div><aside class="xi-manager" data-world-manager-award aria-label="World Best Manager"><p class="small muted">감독 선정 기록 조회 중</p></aside></div>
       ${slots.length ? `<div class="xi-detail-list"><h3>Best XI 선수 기록</h3>${gridTable(["전술 위치","주 포지션","선수","구단","세계 티어"],
         slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section>`;
-    mountWorldManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
+    loadManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>
@@ -71,7 +88,10 @@ function draw() {
 }
 
 try {
-  [db,teams] = await Promise.all([fetchData("./data/world-index.json"),fetchData("./data/players/world-teams.json"),loadEmblems()]);
+  const managerView = new URLSearchParams(location.search).get("view") === "managers";
+  // A manager deep link can fetch its data alongside the season selector.
+  if (managerView) import("./manager-world.mjs?v=20261205-perf").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
+  [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
   selector.innerHTML = Object.keys(db.seasons).sort().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
   document.querySelectorAll("[data-world-tab]").forEach(button => button.addEventListener("click",() => navigate(season,button.dataset.worldTab)));
