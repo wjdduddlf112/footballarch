@@ -1,6 +1,6 @@
 import {escape,gridTable} from "./archive.mjs?v=20261203-r5";
 import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261203-r5";
-import {managerNameMarkup,managerTierBadge,renderManagerAward,assessmentDetails} from "./manager-season.mjs?v=20261205-manager-ko";
+import {managerNameMarkup,managerTierBadge,renderManagerAward,assessmentDetails,assessmentContext} from "./manager-season.mjs?v=20261205-manager-ko";
 import {teamMarkup} from "./season.mjs?v=20261203-r5";
 
 const team = (id,season) => teamMarkup({id},season,{link:true});
@@ -20,11 +20,11 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
       return;
     }
     const pending = [...(edition.held || []),...(edition.reviewPending || []).filter(row => typeof row === "object" && row.id)];
-    const rankingTable = rows => gridTable(["순위","감독","구단","티어","상태","평가 근거"],rows.map(row => [
-      row.rank,label(master,row.id),team(row.team,season),managerTierBadge(row.tier),row.status === "approved" ? "확정" : "잠정",`<details><summary>근거</summary>${assessmentDetails(row)}</details>`
+    const rankingTable = rows => gridTable(["순위","감독","구단","티어","평가 근거"],rows.map(row => [
+      row.rank,label(master,row.id),team(row.team,season),managerTierBadge(row.tier),`<details><summary>근거</summary>${assessmentDetails(row)}</details>`
     ]));
     root.innerHTML = '<section class="panel manager-compact">' +
-      `<p class="small muted">${edition.status === "approved" ? "확정 평가" : "잠정 평가"} · ${edition.rankings.length}명 선정${edition.notSelected?.length ? " · "+edition.notSelected.length+"명 미선정" : ""}${pending.length ? " · "+pending.length+"명 보류" : ""}</p><p class="small muted">${escape(edition.context)}</p>` +
+      `<p class="small muted">${edition.rankings.length}명 선정${edition.notSelected?.length ? " · "+edition.notSelected.length+"명 미선정" : ""}${pending.length ? " · "+pending.length+"명 보류" : ""}</p><p class="small muted">${escape(assessmentContext(edition.context))}</p>` +
       '<div data-world-selected>' + rankingTable(edition.rankings) + '</div>' +
       (edition.notSelected?.length ? `<details data-world-not-selected><summary>미선정 감독 ${edition.notSelected.length}명</summary>${rankingTable(edition.notSelected)}</details>` : "") +
       (pending.length ? `<details data-world-held><summary>평가 보류 ${pending.length}명</summary>${gridTable(["감독","구단","평가 보류 사유"],pending.map(row => [label(master,row.id),row.team ? team(row.team,season) : "—",assessmentDetails(row)]))}</details>` : "") +
@@ -40,10 +40,7 @@ export async function mountManagerHall(root) {
   const render = rows => rows.length ? gridTable(["감독","선정 시즌 수","S","A+","A0","A-","World Best Manager","선정 기록"],rows.map(row => [
     label(master,row.id),row.seasons.length,row.tiers.S,row.tiers["A+"],row.tiers.A,row.tiers["A-"],row.bestManager,row.seasons.map(item =>
       '<a href="./world.html?view=managers&amp;season=' + encodeURIComponent(item.season) + '">' +
-      escape(item.season) + '</a> ' + team(item.team,item.season) + " " + managerTierBadge(item.tier) +
-      (item.status === "draft_unapproved" ? " (잠정)" : "")).join("<br>")
+      escape(item.season) + '</a> ' + team(item.team,item.season) + " " + managerTierBadge(item.tier)).join("<br>")
   ])) : '<p class="empty">서로 다른 5시즌 이상 선정된 감독이 없습니다.</p>';
-  root.innerHTML = '<h3>확정 명예의 전당</h3>' + render(managerHonors(world)) +
-    '<h3>잠정 명예의 전당 (확정·잠정 합산)</h3><p class="small muted">잠정 선정은 사용자 승인 또는 확정 평가가 아닙니다.</p>' +
-    render(managerHonors(world,{includeDrafts:true}));
+  root.innerHTML = '<h3>명예의 전당</h3>' + render(managerHonors(world,{includeDrafts:true}));
 }
