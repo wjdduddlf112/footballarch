@@ -86,7 +86,7 @@ try {
     assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
     assert.equal(await best.locator(".manager-evidence").count(),0);
     assert(await best.locator(".xi-manager-team .team-label").isVisible());
-    assert(!((await best.innerText()).includes("잠정 평가")));
+    assert((await best.innerText()).includes("잠정 평가"));
     const pitchBox = await page.locator(".archive-pitch").boundingBox();
     const awardBox = await best.boundingBox();
     assert(width >= 1091 ? awardBox.x >= pitchBox.x + pitchBox.width - 1 : awardBox.y >= pitchBox.y + pitchBox.height - 1);
@@ -112,10 +112,12 @@ try {
     await page.locator("[data-best-manager]").getByRole("link",{name:"Christoph Daum",exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
-    await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
-    assert.equal(await world.locator("tbody tr").count(),4);
+    await world.locator("tbody").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
+    await world.locator("[data-world-manager-award]").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
+    assert.equal(await world.locator("tbody tr").count(),23);
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
-    await page.getByText("확정 World Class Manager 평가가 5시즌 이상인 감독이 없습니다.").waitFor();
+    await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"잠정 명예의 전당 (확정·잠정 합산)",exact:true}).waitFor();
     await page.goto(new URL("clubs.html?id=manchester-united",root).href);
     const club = page.locator("#club-content");
     await club.locator("#club-season").waitFor();

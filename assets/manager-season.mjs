@@ -2,7 +2,7 @@ import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203
 import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const keyFor = (competition,season) => competition + "-" + season;
-export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
+export const awardStatus = {draft_unapproved:"잠정 평가",approved:"확정 평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
 export const managerName = manager => originalLabel(manager?.nameOriginal);
 export const managerTierBadge = value => tierBadge(value);
@@ -80,6 +80,7 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
     <div class="xi-manager-team">${team(winner.team)}</div>
     <a class="xi-manager-name" href="${managerLink(winner.id)}">${escape(managerName(person))}</a>
     <div>${managerTierBadge(winner.tier)}</div>
+    <p class="small muted">${escape(awardStatus[winner.status])}</p>
     
     </section>`;
 }

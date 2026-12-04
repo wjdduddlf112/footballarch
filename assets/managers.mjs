@@ -48,9 +48,9 @@ function profile(manager,index,world) {
   const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
     .filter(row => row.id === manager.id).map(row => ({...row,season})));
   const inducted = managerHonors(world).find(row => row.id === manager.id);
-  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상"],ranked.map(row => [
+  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상","상태"],ranked.map(row => [
     escape(row.season),team({...row,teamType:"club"}),managerTierBadge(row.tier),row.rank,
-    row.bestManager ? "World Best Manager" : "—"
+    row.bestManager ? "World Best Manager" : "—",row.status === "approved" ? "확정" : "잠정"
   ])) + (inducted ? '<p><a href="./hall-of-fame.html?view=managers">Manager Hall of Fame</a></p>' : "")) : "";
   const evidenceRows = [
     ...manager.records.filter(row => row.assessment).map(row => ({season:row.season,competition:competitions[row.competition],team:clubLabel(row),evaluation:row.assessment})),
@@ -103,7 +103,7 @@ function directory(managers) {
   render();
 }
 
-function comparison(managers) {
+function comparison(managers,world) {
   const fields = ["a","b"];
   content.innerHTML = heading("감독 비교") + panel("감독 선택",
     '<div class="toolbar archive-toolbar">' + fields.map((key,i) => `<label>감독 ${i+1}<select name="${key}">` +
@@ -112,11 +112,13 @@ function comparison(managers) {
   const output = content.querySelector("#manager-comparison");
   const render = () => {
     const selected = fields.map(key => managers.find(manager => manager.id === content.querySelector(`[name=${key}]`).value));
-    output.innerHTML = selected.some(Boolean) ? method + gridTable(["감독","시즌 · 대회","팀",...statHeaders],
+    output.innerHTML = selected.some(Boolean) ? method + gridTable(["감독","시즌 · 대회","팀",...statHeaders,"티어","순위","수상"],
       selected.filter(Boolean).flatMap(manager => manager.records.map(row => [
         `<a href="${managerLink(manager.id)}">${escape(displayName(manager))}</a>`,
-        escape(row.season + " · " + competitions[row.competition]),team(row),...stats(row)
-      ]))) : '<p class="empty">비교할 감독을 선택하세요.</p>';
+        escape(row.season + " · " + competitions[row.competition]),team(row),...stats(row),managerTierBadge(row.assessment?.tier),escape(row.assessment?.rank),row.assessment?.bestManager ? "Best Manager" : "—"
+      ]))) + panel("World Managers",gridTable(["감독","시즌","구단","티어","순위","수상","상태"],selected.filter(Boolean).flatMap(manager => Object.entries(world).flatMap(([season,entry]) => entry.rankings.filter(row => row.id === manager.id).map(row => [
+        escape(displayName(manager)),escape(season),team({...row,season,teamType:"club"}),managerTierBadge(row.tier),row.rank,row.bestManager ? "World Best Manager" : "—",row.status === "approved" ? "확정" : "잠정"
+      ]))))) : '<p class="empty">비교할 감독을 선택하세요.</p>';
   };
   content.querySelector(".archive-toolbar").addEventListener("change",render);
   render();
@@ -124,7 +126,7 @@ function comparison(managers) {
 
 Promise.all([loadManagerMaster(),loadManagerDirectory(),loadManagerAssessments(),loadEmblems()]).then(([master,index,assessments]) => {
   const rows = managerSearchRows(master,index.records);
-  if (params.get("view") === "compare") comparison(rows);
+  if (params.get("view") === "compare") comparison(rows,assessments.world);
   else if (params.has("id")) {
     const selected = rows.find(manager => manager.id === params.get("id"));
     if (selected) profile(selected,index,assessments.world);
