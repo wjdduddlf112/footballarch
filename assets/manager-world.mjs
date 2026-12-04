@@ -1,10 +1,10 @@
 import {escape,gridTable} from "./archive.mjs?v=20261203-r5";
 import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261203-r5";
-import {managerName,managerTierBadge,renderManagerAward,assessmentDetails} from "./manager-season.mjs?v=20261203-r5";
+import {managerNameMarkup,managerTierBadge,renderManagerAward,assessmentDetails} from "./manager-season.mjs?v=20261205-manager-ko";
 import {teamMarkup} from "./season.mjs?v=20261203-r5";
 
 const team = (id,season) => teamMarkup({id},season,{link:true});
-const label = (master,id) => '<a href="' + managerLink(id) + '">' + escape(managerName(master[id])) + "</a>";
+const label = (master,id) => managerNameMarkup(master[id],id);
 
 export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
   try {

@@ -1,7 +1,7 @@
 import {competitions,domestic,european,escape,gridTable,seasonLink,eligible} from "./archive.mjs?v=20261203-r5";
 import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261203-r5";
 import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
-import {managerName} from "./manager-season.mjs?v=20261203-r7";
+import {managerNameMarkup} from "./manager-season.mjs?v=20261205-manager-ko";
 import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261203-r5";
 
 const root = document.getElementById("club-content");
@@ -19,7 +19,7 @@ try {
       .sort((a,b) => b.firstMatch.localeCompare(a.firstMatch) || a.competition.localeCompare(b.competition));
     const appointments = Object.entries(master).flatMap(([id,manager]) => (manager.appointments || [])
       .filter(term => aliases.has(term.team)).map(term => ({...term,id}))).sort((a,b) => b.start.localeCompare(a.start));
-    const coach = id => `<a href="${managerLink(id)}">${escape(managerName(master[id]))}</a>`;
+    const coach = id => managerNameMarkup(master[id],id);
     const title = teamName(club);
     const requestedSeason = query.get("season");
     const requestedCompetition = query.get("competition");
