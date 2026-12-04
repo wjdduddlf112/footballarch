@@ -1,3 +1,4 @@
+import {readJson} from "./json-data.mjs?v=20261205-perf";
 import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r5";
 import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r5";
 
@@ -5,26 +6,21 @@ let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, externalPortraits = {}, reference = () => undefined;
 const nations = new Map();
 let loading, photoRequest;
-async function json(file) {
-  const response = await fetch("./data/" + file + ".json",{cache:"no-cache"});
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  return response.json();
-}
+const json = file => readJson("./data/" + file + ".json");
 
 let clubRequest, nationRequest;
-export function loadEmblems({catalog = true} = {}) {
+export function loadEmblems({catalog = true,countries = catalog} = {}) {
   loading ||= json("emblems").then(value => { assets = value; }).catch(() => { loading = null; });
-  if (!catalog) return loading;
-  clubRequest ||= Promise.all([json("clubs"),json("club-master").catch(() => null)]).then(([catalog,master]) => {
+  if (catalog) clubRequest ||= Promise.all([json("clubs"),json("club-master").catch(() => null)]).then(([catalog,master]) => {
     reference = buildClubRegistry(master,catalog);
   }).catch(() => { clubRequest = null; });
-  nationRequest ||= json("countries").then(value => {
+  if (countries) nationRequest ||= json("countries").then(value => {
     nations.clear();
     for (const [id,c] of Object.entries(value)) {
       for (const label of [id,c.nameKo,...c.names]) nations.set(normalizeName(label),{id,...c});
     }
   }).catch(() => { nationRequest = null; });
-  return Promise.all([loading,clubRequest,nationRequest]);
+  return Promise.all([loading,catalog && clubRequest,countries && nationRequest]);
 }
 
 export function loadPhotos() {
@@ -76,10 +72,10 @@ const missingPhoto = '<span class="player-photo photo-placeholder" aria-label="�
 function fallback(short, classes) {
   return '<span class="' + escape(classes) + ' crest-fallback" aria-hidden="true">' + escape(short) + '</span>';
 }
-function image(urls,short,classes,size,{tone,title} = {}) {
+function image(urls,short,classes,size,{tone,title,eager = false} = {}) {
   const [src,...rest] = [...new Set(urls.filter(url => typeof url === "string" && /^(?:https:\/\/|\.\/assets\/)/.test(url)))];
   if (!src) return classes === "player-photo" ? missingPhoto : fallback(short,classes);
-  return `<img class="${classes}" width="${size}" height="${size}" src="${escape(src)}" alt="" loading="lazy" decoding="async"
+  return `<img class="${classes}" width="${size}" height="${size}" src="${escape(src)}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" ${eager ? 'fetchpriority="high"' : ""}
     ${tone ? 'data-emblem-tone="' + escape(tone) + '"' : ""} ${title ? 'title="' + escape(title) + '"' : ""}
     data-image-fallback="${escape(short)}"${rest.length ? ' data-candidates="' + escape(JSON.stringify(rest)) + '"' : ""}>`;
 }
@@ -125,11 +121,11 @@ export function cupSymbol(year) {
   const e = assets.cupSymbols?.[year];
   return e ? image([e.image],year,"cup-symbol",128,{title:year + " FIFA World Cup"}) : "";
 }
-export function playerPhoto(id) {
+export function playerPhoto(id,{eager = false} = {}) {
   const photo = portraits[id] || assets.photos[id];
-  if (photo) return image([photo.image],"","player-photo",120,{title:photo.credit + " · " + photo.license});
+  if (photo) return image([photo.image],"","player-photo",120,{title:photo.credit + " · " + photo.license,eager});
   const linked = externalPortraits[id];
-  return linked ? image([linked.image],"","player-photo",120,{title:linked.provider + " · 외부 원본"}) : missingPhoto;
+  return linked ? image([linked.image],"","player-photo",120,{title:linked.provider + " · 외부 원본",eager}) : missingPhoto;
 }
 export function photoCredit(id) {
   const p = portraits[id] || assets.photos[id];

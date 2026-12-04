@@ -5,6 +5,7 @@ import {test} from "node:test";
 import {ageAt, ageReference, archivedSelection, eligible, matchesAge, normalizeTier, playerStats, positionLineup, tiers} from "../assets/archive.mjs";
 import {competitionLogo,crest,editionFor} from "../assets/emblems.mjs";
 import {directorySearch, playerBucket} from "../assets/player-data.mjs";
+import {createJsonCache} from "../assets/json-data.mjs";
 import {matchKey, round, tournamentModel} from "../assets/tournament.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL("../" + path,import.meta.url)));
@@ -367,4 +368,36 @@ test("source-hosted portrait references keep local verified assets separate", ()
     assert(!images.has(row.image),id + " repeats an external image");
     images.add(row.image);
   }
+});
+
+test("bounded search suggestions keep the full result order including fuzzy and Korean matches", () => {
+  const directory = read("data/players/search.json");
+  for (const query of ["Ronaldo","Cristano Ronaldo","Lionel Messi","박지성","Park Ji-sung","맨체스터","zzzz",""]) {
+    const all = directorySearch(directory,query);
+    assert.deepEqual(directorySearch(directory,query,"all",8),all.slice(0,8),query);
+  }
+  assert.match(directorySearch(directory,"Cristano Ronaldo","all",8)[0][2],/Cristiano Ronaldo/);
+});
+
+test("JSON cache coalesces requests, bounds retention, and revalidates stale or failed requests", async t => {
+  let time = 0, calls = 0, fail = false;
+  t.mock.method(Date,"now",() => time);
+  t.mock.method(globalThis,"fetch",async (path,options) => {
+    assert.equal(options.cache,"no-cache");
+    const revision = ++calls;
+    return fail ? {ok:false,status:503} : {ok:true,json:async () => ({path,revision})};
+  });
+  const readRecent = createJsonCache(2,30);
+  const [first,same] = await Promise.all([readRecent("a"),readRecent("a")]);
+  assert.strictEqual(first,same);
+  await readRecent("b");
+  assert.strictEqual(await readRecent("a"),first);
+  await readRecent("c");
+  assert.equal((await readRecent("b")).revision,4);
+  time = 31;
+  assert.equal((await readRecent("b")).revision,5);
+  fail = true;
+  await assert.rejects(readRecent("d"),/HTTP 503/);
+  fail = false;
+  assert.equal((await readRecent("d")).revision,7);
 });

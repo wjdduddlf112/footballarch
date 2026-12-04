@@ -1,6 +1,4 @@
 import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {directorySearch, loadDirectory} from "./player-data.mjs?v=20261203-r5";
-import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const groups = [
   ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
@@ -36,15 +34,24 @@ if (dialog) {
     if (query.length < 2) { results.innerHTML = ""; return; }
     results.innerHTML = '<p class="muted">검색 중…</p>';
     try {
-      const [directory,managers] = await Promise.all([loadDirectory(),loadManagerMaster().catch(() => ({}))]);
+      const [players,coaching] = await Promise.all([
+        import("./player-data.mjs?v=20261205-perf"),
+        import("./manager-data.mjs?v=20261205-perf")
+      ]);
+      const [directory,managers] = await Promise.all([
+        players.loadDirectory(),coaching.loadManagerMaster().catch(() => ({}))
+      ]);
       if (id !== queryId) return;
-      const matches = directorySearch(directory,query).slice(0,8);
+      const matches = players.directorySearch(directory,query,"all",8);
       const needle = normalizeName(query);
-      const coaches = Object.entries(managers).filter(([,manager]) => [manager.nameKo,manager.nameOriginal,...manager.aliases]
-        .some(name => normalizeName(name).includes(needle))).slice(0,5);
+      const coaches = [];
+      for (const entry of Object.entries(managers)) {
+        if (coaching.managerNameMatches(entry[1],needle)) coaches.push(entry);
+        if (coaches.length === 5) break;
+      }
       const playerRows = matches.map(([id,ko,name,born,country,pos]) =>
         `<a href="${escape(profileLink(id))}"><strong>${escape(originalLabel(name))}</strong><span>선수 · ${escape(born?.slice(0,4))} · ${escape(country)} · ${escape(positions[pos])}</span></a>`);
-      const managerRows = coaches.map(([key,person]) => `<a href="${managerLink(key)}"><strong>${escape(originalLabel(person.nameOriginal))}</strong>
+      const managerRows = coaches.map(([key,person]) => `<a href="${coaching.managerLink(key)}"><strong>${escape(originalLabel(person.nameOriginal))}</strong>
         <span>${person.nameKo ? escape(person.nameKo) + " · " : ""}감독</span></a>`);
       results.innerHTML = playerRows.length || managerRows.length ? playerRows.concat(managerRows).join("") :
         '<p class="muted">검색 결과 없음</p>';

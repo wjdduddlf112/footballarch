@@ -1,3 +1,4 @@
+import {createJsonCache} from "./json-data.mjs?v=20261205-perf";
 import {escape, gridTable, normalizeName} from "./archive.mjs?v=20261203-r5";
 
 const names = {
@@ -151,12 +152,11 @@ function optionList(options, selected) {
   return options.map(([id, label]) => `<option value="${escape(id)}"${id === selected ? " selected" : ""}>${escape(label)}</option>`).join("");
 }
 
+const readScorers = createJsonCache(4);
 export async function scorerData(key) {
   try {
-    const manifest = await fetch("./data/scorers/index.json").then(response => response.ok ? response.json() : {});
-    if (!manifest[key]?.covered) return {};
-    const response = await fetch("./data/scorers/" + key + ".json");
-    return response.ok ? await response.json() : {};
+    const manifest = await readScorers("./data/scorers/index.json");
+    return manifest[key]?.covered ? await readScorers("./data/scorers/" + key + ".json") : {};
   } catch {
     return {};
   }
