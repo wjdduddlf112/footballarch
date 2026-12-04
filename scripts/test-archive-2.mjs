@@ -344,3 +344,22 @@ test("new portraits use one attributed local asset per canonical player", () => 
     assert.equal(hashes.get(sha256),1,id);
   }
 });
+
+test("source-hosted portrait references keep local verified assets separate", () => {
+  const linked = read("data/portraits-external.json");
+  const ids = new Set(read("data/players/search.json")[0].map(row => row[0]));
+  const redirects = read("data/players/redirects.json");
+  const local = {...read("data/emblems.json").photos,...read("data/portraits.json")};
+  const images = new Set();
+  for (const [id, row] of Object.entries(linked)) {
+    assert(ids.has(id) && !Object.hasOwn(redirects,id),id);
+    assert(!Object.hasOwn(local,id),id + " already has a local portrait");
+    assert.equal(new URL(row.image).protocol,"https:");
+    assert.equal(new URL(row.source).protocol,"https:");
+    assert(row.name && row.provider,id);
+    assert.equal(row.mode,"external-link");
+    assert.equal(row.rightsStatus,"unverified");
+    assert(!images.has(row.image),id + " repeats an external image");
+    images.add(row.image);
+  }
+});

@@ -2,7 +2,7 @@ import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r5"
 import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r5";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
-let portraits = {}, reference = () => undefined;
+let portraits = {}, externalPortraits = {}, reference = () => undefined;
 const nations = new Map();
 let loading, photoRequest;
 async function json(file) {
@@ -28,7 +28,10 @@ export function loadEmblems({catalog = true} = {}) {
 }
 
 export function loadPhotos() {
-  photoRequest ||= json("portraits").then(value => { portraits = value; }).catch(() => { photoRequest = null; });
+  photoRequest ||= Promise.all([
+    json("portraits").then(value => { portraits = value; }).catch(() => { photoRequest = null; }),
+    json("portraits-external").then(value => { externalPortraits = value; }).catch(() => { externalPortraits = {}; })
+  ]);
   return photoRequest;
 }
 
@@ -124,11 +127,15 @@ export function cupSymbol(year) {
 }
 export function playerPhoto(id) {
   const photo = portraits[id] || assets.photos[id];
-  return photo ? image([photo.image],"","player-photo",120,{title:photo.credit + " · " + photo.license}) : missingPhoto;
+  if (photo) return image([photo.image],"","player-photo",120,{title:photo.credit + " · " + photo.license});
+  const linked = externalPortraits[id];
+  return linked ? image([linked.image],"","player-photo",120,{title:linked.provider + " · 외부 원본"}) : missingPhoto;
 }
 export function photoCredit(id) {
   const p = portraits[id] || assets.photos[id];
-  return p ? `<a class="photo-credit" href="${escape(p.source)}" target="_blank" rel="noopener noreferrer">사진 · ${escape(p.credit)} · ${escape(p.license)}</a>` : "";
+  if (p) return `<a class="photo-credit" href="${escape(p.source)}" target="_blank" rel="noopener noreferrer">사진 · ${escape(p.credit)} · ${escape(p.license)}</a>`;
+  const linked = externalPortraits[id];
+  return linked ? `<a class="photo-credit" href="${escape(linked.source)}" target="_blank" rel="noopener noreferrer">사진 출처 · ${escape(linked.provider)} · 외부 원본 (사용권 미확인)</a>` : "";
 }
 if (typeof document !== "undefined") document.addEventListener("error", event => {
   const img = event.target;
