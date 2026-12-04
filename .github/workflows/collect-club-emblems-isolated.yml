@@ -1,0 +1,174 @@
+name: Isolated club crest acquisition
+on:
+  push:
+    branches: [archive/club-emblems-external-20261205]
+    paths: ['.github/workflows/collect-club-emblems-isolated.yml']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Inventory real club-season references
+        run: |
+          mkdir -p crest-review/images
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {buildClubRegistry} from './assets/club-identity.mjs';
+          import {loadEmblems,crest} from './assets/emblems.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          globalThis.fetch=async p=>({ok:true,json:async()=>read(p)});
+          await loadEmblems();
+          const catalog=read('data/clubs.json'), master=read('data/club-master.json');
+          const resolve=buildClubRegistry(master,catalog);
+          const rows=[];
+          const dec=x=>x.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
+          for(const f of fs.readdirSync('data').filter(x=>/^(premierleague|laliga|seriea|bundesliga|ligue1|ucl|uel|uecl)-\d{4}-\d{2}\.json$/.test(x)&&!x.includes('2026-27'))){
+            const d=read('data/'+f), used=new Set([...(d.standings||[]),...(d.players||[])].map(x=>x.club));
+            for(const g of d.matches||[]){used.add(g.home);used.add(g.away);}
+            const originalUsed=new Set(used);
+            const mp='data/managers/'+f;
+            if(fs.existsSync(mp)){for(const g of read(mp).matches||[]){used.add(g.home?.team);used.add(g.away?.team);}}
+            for(const t of d.clubs||[]){
+              const canonical=resolve(t), html=crest(t,d.meta.season);
+              const src=html.match(/ src="([^"]+)"/)?.[1], extra=html.match(/ data-candidates="([^"]+)"/)?.[1];
+              const urls=src?[dec(src),...(extra?JSON.parse(dec(extra)):[])]:[];
+              rows.push({canonicalId:canonical?.id||t.id,id:t.id,name:t.nameOriginal||canonical?.name||t.name,country:t.country||canonical?.country||null,edition:f.slice(0,-5),season:d.meta.season,used:used.has(t.id),originalUsed:originalUsed.has(t.id),urls,identifiers:canonical?.identifiers||{},reason:urls.length?'candidate_present':'no_candidate',researchStatus:urls.length?'not_missing':'pending'});
+            }
+          }
+          fs.writeFileSync('crest-review/inventory.json',JSON.stringify(rows,null,2));
+          const missing=rows.filter(x=>!x.urls.length);
+          fs.writeFileSync('crest-review/missing.json',JSON.stringify(missing,null,2));
+          console.log(JSON.stringify({rows:rows.length,missing:missing.length,usedMissing:missing.filter(x=>x.used).length,originalUsedMissing:missing.filter(x=>x.originalUsed).length,canonicalMissing:new Set(missing.map(x=>x.canonicalId)).size}));
+          JS
+      - name: Collect licensed Commons originals for review
+        run: |
+          python <<'PY'
+          import json, time, hashlib, re, html
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlencode,urlsplit
+          from io import BytesIO
+          from PIL import Image
+          root=Path('crest-review')
+          rows=json.loads((root/'missing.json').read_text())
+          groups={}
+          for row in rows: groups.setdefault(row['canonicalId'],[]).append(row)
+          titles={
+            'boulogne':'US Boulogne','carpi':'Carpi FC 1909','messina':'ACR Messina','piacenza':'Piacenza Calcio 1919','alashkert':'FC Alashkert','mura':'NŠ Mura','slovacko':'1. FC Slovácko','dnipro-1':'SC Dnipro-1','vaduz':'FC Vaduz','zalgiris':'FK Žalgiris','breidablik':'Breiðablik men\u0027s football','craiova':'Universitatea Craiova (football club)','stab-k-if':'Stabæk Fotball','gorica':'ND Gorica','nova-gorica':'ND Gorica','lierse':'Lierse S.K.','ab':'Akademisk Boldklub','ionikos':'Ionikos F.C.','amica':'Amica Wronki','neftohimik':'PFC Neftochimic Burgas','gaziantepspor':'Gaziantepspor','iraklis':'Iraklis F.C.','herfolge':'Herfølge Boldklub','dunaferr':'Dunaújváros FC','drnovice':'1. FK Drnovice','litex':'PFC Litex Lovech','litex-lovech':'PFC Litex Lovech','brasov':'FC Brașov (1936)','arsenal-kyiv':'FC Arsenal Kyiv','obilic':'FK Obilić','varteks':'NK Varaždin (1931–2015)','varteks-varazdin':'NK Varaždin (1931–2015)','fc-karnten':'FC Kärnten','national-bucuresti':'FC Progresul București','siroki-brijeg':'NK Široki Brijeg','metalurg-zaporizhia':'FC Metalurh Zaporizhzhia','metalurh-zaporizhzhia':'FC Metalurh Zaporizhzhia','livingston':'Livingston F.C.','nk-primorje':'NK Primorje','excelsior-mouscron':'R.E. Mouscron','cementarnica-skopje':'FK Cementarnica 55','la-louviere':'R.A.A. Louviéroise','mtk-budapest':'MTK Budapest FC','groclin-grodzisk':'Dyskobolia Grodzisk Wielkopolski','dyskobolia-grodzisk':'Dyskobolia Grodzisk Wielkopolski','aris-thessaloniki':'Aris Thessaloniki F.C.','petrzalka-bratislava':'FC Petržalka','kamen-ingrad':'NK Kamen Ingrad','metalurgs-liepaja':'FK Liepājas Metalurgs','maccabi-petah-tikva':'Maccabi Petah Tikva F.C.','fh-hafnarfjardar':'Fimleikafélag Hafnarfjarðar','egaleo-athens':'Egaleo F.C.','cork-city':'Cork City F.C.','germinal-beerschot':'Beerschot A.C.','nk-domzale':'NK Domžale','derry-city':'Derry City F.C.','atromitos':'Atromitos F.C.','rabotnicki':'FK Rabotnički','larissa':'Athlitiki Enosi Larissa F.C.','pacos':'F.C. Paços de Ferreira','fbk-kaunas':'FBK Kaunas','motherwell':'Motherwell F.C.','bellinzona':'AC Bellinzona','nec':'NEC Nijmegen','honka':'FC Honka','vaslui':'FC Vaslui','fk-moskva':'FC Moscow','academica':'Associação Académica de Coimbra – O.A.F.','kuban':'FC Kuban Krasnodar (1928–2018)','pandurii':'CS Pandurii Târgu Jiu','shakhterkaragandy':'FC Shakhter Karagandy','astra':'FC Astra Giurgiu','zlin':'FC Zlín'}
+          explicit={'vaduz':'FCV Bildmarke 1-Farbig Rot.png','mura':'NŠ Mura.png','dnipro-1':'SC Dnipro-1 Logo.svg'}
+          ambiguous={'aris','steaua-bucuresti','belenensessad','timisoara','fc-timisoara','cesena','craiova','carpi','messina','piacenza','arsenal-kyiv','varteks','varteks-varazdin','petrzalka-bratislava','metalurg-zaporizhia','metalurh-zaporizhzhia','neftohimik','nk-primorje'}
+          ua='FootballArchiveClubCrestReview/1.0 (https://github.com/wjdduddlf112/footballarch)'
+          def request(url,limit=8000000):
+              for attempt in range(3):
+                  time.sleep(1.1)
+                  try:
+                      with urlopen(Request(url,headers={'User-Agent':ua}),timeout=15) as response:
+                          data=response.read(limit+1)
+                          if len(data)>limit: raise ValueError('oversized')
+                          return data
+                  except Exception as e:
+                      if attempt==2: raise
+                      time.sleep(2**attempt)
+          def api(host,**kw):
+              return json.loads(request('https://'+host+'/w/api.php?'+urlencode(dict(format='json',formatversion=2,**kw))))
+          def strip(s): return html.unescape(re.sub('<[^>]+>','',s or '')).strip()
+          def metadata(file):
+              j=api('commons.wikimedia.org',action='query',titles='File:'+file,prop='imageinfo|categories',iiprop='url|mime|size|extmetadata',iiurlwidth=300,cllimit=100)
+              page=j['query']['pages'][0]
+              if page.get('missing'): raise ValueError('missing Commons file')
+              i=page['imageinfo'][0]; m=i.get('extmetadata',{})
+              val=lambda key:strip(m.get(key,{}).get('value',''))
+              categories=[x['title'] for x in page.get('categories',[])]
+              license=val('LicenseShortName'); licenseUrl=val('LicenseUrl'); credit=val('Artist')
+              if any('deletion request' in c.lower() or 'copyright violation' in c.lower() for c in categories): raise ValueError('deletion/copyright flag')
+              if not (re.fullmatch(r'CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0)',license) and licenseUrl.startswith('https://creativecommons.org/licenses/') and credit or license in ('CC0','Public domain') and (license=='CC0' or any('PD textlogo' in c or 'PD-textlogo' in c or 'PD ineligible' in c for c in categories))): raise ValueError('unconfirmed worldwide reuse license: '+license)
+              if val('Restrictions') and any(x in val('Restrictions').lower() for x in ['noncommercial','no derivatives']): raise ValueError('restricted')
+              return i,dict(source=i['descriptionurl'],license=license,licenseUrl=licenseUrl,credit=credit,description=val('ImageDescription'),categories=categories)
+          report=[]
+          for cid,rs in sorted(groups.items(),key=lambda kv:(not any(r['used'] for r in kv[1]),kv[0])):
+              out=dict(canonicalId=cid,name=rs[0]['name'],country=rs[0]['country'],rows=rs,status='held')
+              try:
+                  if cid in ambiguous: raise ValueError('historic entity continuity or ambiguous ID needs individual review')
+                  qids=rs[0]['identifiers'].get('wikidata',[])
+                  if cid in explicit: files=[explicit[cid]]
+                  else:
+                      title=titles.get(cid,rs[0]['name'])
+                      if len(qids)==1: qid=qids[0]
+                      else:
+                          page=api('en.wikipedia.org',action='query',titles=title,prop='pageprops',redirects=1)['query']['pages'][0]
+                          qid=page.get('pageprops',{}).get('wikibase_item')
+                      if not qid: raise ValueError('no resolved Wikidata entity')
+                      entity=api('www.wikidata.org',action='wbgetentities',ids=qid,props='claims|labels|descriptions|sitelinks')['entities'][qid]
+                      out['wikidata']=qid
+                      out['identityEvidence']={'label':entity.get('labels',{}).get('en',{}).get('value'),'description':entity.get('descriptions',{}).get('en',{}).get('value'),'enwiki':entity.get('sitelinks',{}).get('enwiki',{}).get('title')}
+                      files=[v['mainsnak']['datavalue']['value'] for v in entity.get('claims',{}).get('P154',[]) if v.get('rank')!='deprecated' and 'datavalue' in v['mainsnak']]
+                  if not files: raise ValueError('no P154 logo candidate')
+                  out['files']=files
+                  errors=[]
+                  for file in files[:3]:
+                      try:
+                          i,m=metadata(file)
+                          u=i.get('thumburl') if i.get('mime')=='image/svg+xml' else i['url']
+                          if not u or urlsplit(u).hostname!='upload.wikimedia.org': raise ValueError('not Wikimedia image host')
+                          data=request(u)
+                          image=Image.open(BytesIO(data)); image.load()
+                          if min(image.size)<36 or max(image.size)>10000: raise ValueError('invalid dimensions')
+                          image=image.convert('RGBA')
+                          bbox=image.getchannel('A').getbbox()
+                          if not bbox: raise ValueError('empty image')
+                          digest=hashlib.sha256(data).hexdigest()
+                          dest=root/'images'/(digest+'.webp')
+                          image.thumbnail((300,300),Image.Resampling.LANCZOS)
+                          image.save(dest,'WEBP',lossless=True)
+                          with Image.open(dest) as test: test.load()
+                          out.update(m,status='acquired_pending_identity_and_visual_review',image=str(dest),sourceImage=u,sha256=digest,width=image.width,height=image.height,modifications='Resized if necessary; converted to lossless WebP.',historicalStatus='fallback_date_unverified')
+                          break
+                      except Exception as e: errors.append(str(e))
+                  if not out.get('image'): raise ValueError('; '.join(errors))
+              except Exception as e: out['reason']=str(e)
+              report.append(out)
+              (root/'research.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+              print(cid,out['status'],out.get('reason',''),flush=True)
+          # Only the independently identified Vaduz crest is eligible for branch application.
+          # All other files remain review-only, even if the binary and licence checks succeed.
+          for x in report:
+              if x['canonicalId']!='vaduz' or not x.get('image') or x['license']!='CC BY 4.0': continue
+              import shutil
+              target=Path('assets/collection/clubs/vaduz-commons.webp')
+              if target.exists(): continue
+              shutil.copyfile(x['image'],target)
+              p=Path('data/emblems.json'); emblems=json.loads(p.read_text())
+              entries=emblems['teams'].setdefault('vaduz',[])
+              if any(v['from']<=2022<=v['through'] for v in entries): raise ValueError('existing Vaduz edition')
+              entries.append(dict(image='./'+str(target),source=x['source'],license=x['license'],licenseUrl=x['licenseUrl'],credit=x['credit'],modifications=x['modifications'],historicalStatus='fallback_date_unverified',from_=2022,through=2022))
+              entries[-1]['from']=entries[-1].pop('from_')
+              # Preserve indentation style for existing JSON.
+              p.write_text(json.dumps(emblems,ensure_ascii=False,indent=2)+'\n')
+          print('acquired review files:',sum(bool(x.get('image')) for x in report))
+          PY
+      - name: Audit post-collection candidates
+        run: node scripts/audit-club-emblems.mjs crest-review/post-audit.json
+      - name: Save review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: club-crest-review
+          path: crest-review/
+      - name: Commit verified Vaduz only to isolated branch
+        run: |
+          if git diff --quiet -- data/emblems.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/emblems.json assets/collection/clubs/vaduz-commons.webp
+          git commit -m 'Add licensed FC Vaduz crest for 2022-23'
+          git push origin HEAD:archive/club-emblems-external-20261205
