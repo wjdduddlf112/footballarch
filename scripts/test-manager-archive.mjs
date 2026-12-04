@@ -300,3 +300,25 @@ test("World Cup starting formations are linked to source reports without replaci
     }
   }
 });
+
+test("all 39 foundation editions reconcile the evaluated fixture scope and retain the existing manager index", () => {
+  const index = read("manager-foundations/index.json");
+  for (const [key, coverage] of Object.entries(index)) {
+    const edition = read("managers/"+key+".json");
+    const preparation = read("manager-foundations/"+key+".json");
+    assert.equal(coverage.matches,coverage.expectedMatches,key);
+    assert.equal(coverage.assigned,coverage.expectedAssignments,key);
+    assert.equal(coverage.newMatches + coverage.existingMatches,edition.matches.length,key);
+    assert(coverage.formations <= coverage.expectedAssignments,key);
+    assert.deepEqual(preparation.unassigned,[],key);
+    assert(preparation.managers.every(row=>managers[row.id] && row.matches===row.w+row.d+row.l),key);
+  }
+  const roma = read("managers/uel-2023-24.json").matches
+    .flatMap(row=>[row.home,row.away]).filter(row=>row.team==="roma" && row.availability==="touchline_suspended");
+  assert.equal(roma.length,4);
+  assert(roma.every(row=>managers[row.managers[0]].nameOriginal==="Salvatore Foti" &&
+    managers[row.headManager].nameOriginal==="José Mourinho"));
+  const az = read("managers/uel-2013-14.json").matches.find(row=>row.id==="uel-2013-14-136").home;
+  assert.equal(managers[az.managers[0]].nameOriginal,"Martin Haar");
+  assert.equal(az.managerRole,"caretaker");
+});

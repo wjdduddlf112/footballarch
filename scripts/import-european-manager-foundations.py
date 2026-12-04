@@ -222,12 +222,24 @@ def changes_for(key, reports, profile_cache, tm, master, known_teams, catalog, r
                         team_row["formation"] = tm_row["formation"][i]
                     if team_row["formation"] == tm_row["formation"][i]:
                         team_row.setdefault("formationSource",source)
-            if not team_row["managers"] and (evidence := confirmed.get((id_,team))):
+            if evidence := confirmed.get((id_,team)):
                 manager_id = evidence["managerId"]
-                master.setdefault(manager_id,evidence["profile"])
-                team_row.update(managers=[manager_id],managerSource=evidence["managerSource"],
-                                managerEvidence=evidence["managerEvidence"],managerRole=evidence["managerRole"],
-                                corroboratingSources=evidence["corroboratingSources"],verificationStatus="source_matched")
+                replaced = evidence.get("replaceOnly")
+                expected = replaced or evidence.get("expectedManager")
+                if expected and team_row["managers"] not in ([],[expected],[manager_id]):
+                    raise ValueError(f"Matchday replacement would overwrite different coach: {id_} {team}")
+                if not team_row["managers"] or expected:
+                    if manager_id not in master:
+                        master[manager_id] = evidence["profile"]
+                    team_row.update(managers=[manager_id],managerSource=evidence["managerSource"],
+                                    managerEvidence=evidence["managerEvidence"],managerRole=evidence["managerRole"],
+                                    corroboratingSources=evidence["corroboratingSources"],verificationStatus="source_matched")
+                    suspended = evidence.get("headManager") or (replaced if evidence.get("replacementIsSuspension",True) else None)
+                    if suspended:
+                        team_row.update(headManager=suspended,availability="touchline_suspended")
+                    if date := evidence.get("sourceDates",{}).get(id_):
+                        if date != row["date"]:
+                            team_row["sourceMatchDate"] = date
             if team_row["managers"]:
                 known_teams_for_side = [known_teams[manager_id] for manager_id in team_row["managers"]]
                 for teams in known_teams_for_side:

@@ -128,7 +128,7 @@ def coach_profile(coach, cache):
             "birthCountry":fields.get("Birth Country")}
 
 
-def collect(edition, data, cache, catalog, registry, club_aliases):
+def collect(edition, data, cache, catalog, registry, club_aliases, only_unassigned):
     competition, season = edition.split("-", 1)
     url = urljoin(BASE, f"t/t{season}a{COMPETITIONS[competition]}.html")
     archive = read_json(data / (edition + ".json"))
@@ -154,20 +154,26 @@ def collect(edition, data, cache, catalog, registry, club_aliases):
             key_by_match[key].append(row)
     pending = []
     uncovered = []
+    existing_path = data / "managers" / (edition + ".json")
+    existing = {row["id"]:row for row in read_json(existing_path)["matches"]} if only_unassigned and existing_path.exists() else {}
     for match in archive["matches"]:
         home, away = match["home"], match["away"]
         if (not scope.intersection([home, away]) or match.get("cancelled") or match.get("played") is False
                 or match.get("forfeit") or match.get("awardedResult")):
             continue
+        match_id = match.get("id") or f'{match["date"]}:{home}:{away}'
+        covered = existing.get(match_id)
+        if covered and all(covered[side]["team"] not in scope or covered[side]["managers"] for side in ("home","away")):
+            continue
         score = [match["homeGoals"], match["awayGoals"]]
         candidates = key_by_match[date_score_key(match["date"], home, away, score)]
         if len(candidates) != 1:
-            uncovered.append(match.get("id") or f'{match["date"]}:{home}:{away}')
+            uncovered.append(match_id)
             continue
         source = candidates[0]
         sides = [archive_team(name) for name in source["teams"]]
         pending.append({**source, "archiveTeams": sides,
-                        "archiveId": match.get("id") or f'{match["date"]}:{home}:{away}'})
+                        "archiveId":match_id})
     with ThreadPoolExecutor(max_workers=4) as pool:
         reports = list(pool.map(lambda row: coach_report(row, cache), pending))
     return {"seasonSource":url, "reports":reports, "unmatched":uncovered}
@@ -179,6 +185,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("editions", nargs="+")
     parser.add_argument("--aliases", type=Path, default=Path("scripts/data/bdfutbol-manager-club-aliases.json"))
+    parser.add_argument("--only-unassigned",action="store_true",help="Reuse previously assigned Archive fixtures")
     parser.add_argument("--profiles", action="store_true", help="Collect profiles from completed reports")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -204,7 +211,7 @@ def main():
         print(len(profiles), "coach profiles,", sum("error" in p for p in profiles.values()), "held", flush=True)
         return
     for edition in args.editions:
-        verified = collect(edition, data, args.cache, catalog, registry, aliases)
+        verified = collect(edition, data, args.cache, catalog, registry, aliases, args.only_unassigned)
         write_json(args.output / (edition + ".json"), verified)
         successful = sum("coaches" in row for row in verified["reports"])
         print(edition, successful, "match reports,", len(verified["unmatched"]), "unmatched fixtures,",

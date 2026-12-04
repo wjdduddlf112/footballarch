@@ -68,6 +68,7 @@ if (process.argv[2] === "--baseline") {
 
 const base = read("manager-foundations-baseline.json",audit);
 const collectionAudit = read("manager-european-foundations.json",audit);
+const editorialSources = read("../scripts/data/manager-editorial-sources.json");
 const master = read("manager-master.json");
 const registry = read("club-master.json").clubs;
 const canonical = new Map(Object.entries(registry).flatMap(([id,row])=>row.seasonIds.map(alias=>[alias,id])));
@@ -169,17 +170,24 @@ for (const [competition,seasons] of competitions) {
       .map(row=>({url:row.url,description:row.kind ?? row.type ?? "Archive season source"})) : [];
     const coverage = {...progress, originalArchiveMatches:archive.matches.length,
       existingMatches:old.matches,newMatches:progress.matches-old.matches,newManagerIds:additions};
-    index[key] = coverage;
+    const selected = editorialSources[key] || [];
+    const sourced = (...types) => {
+      const sources = selected.filter(row=>types.includes(row.type));
+      return sources.length ? {state:"references_available",sources} : unknown;
+    };
+    index[key] = {...coverage,reviewedContextReferences:selected.length};
     save(key+".json",{
-      competition,season:year,baseRevision:base.revision,coverage,
+      competition,season:year,baseRevision:base.revision,coverage:index[key],
       stageAndResultsSource:"../"+key+".json", matchdaySource:"../managers/"+key+".json",
       fixturePolicy:"Club editions include played matches involving an evaluated club, with assignments on evaluated sides. World Cups include all sides. Awarded or forfeited results are excluded from coaching statistics. Shootouts are separate. Observed runs do not imply official appointment or dismissal dates.",
       administrativeResults:edition.matches.filter(administrative).map(row=>({id:row.id,date:row.date,
         score:row.score,treatment:row.resultTreatment ?? "administrative_result",source:row.source})),
       teams,managers:stats,unassigned:gaps,contextSources,
       editorialPreparation:{formationEvidence:{state:progress.formations ? "match_reports" : "unverified"},
-        tacticalInterpretation:unknown, squadAndClubContext:{state:"archive_reference",sources:contextSources},
-        expectations:unknown, contemporaryAssessment:unknown}
+        tacticalInterpretation:sourced("technical_report"), squadAndClubContext:{state:"archive_reference",
+          sources:[...contextSources,...selected.filter(row=>row.type === "squad_context")]},
+        expectations:sourced("expectation_context"), contemporaryAssessment:sourced("contemporary_match_report"),
+        reviewedReferences:selected}
     });
   }
 }
