@@ -5,6 +5,18 @@ const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"잠정 평가",approved:"확정 평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
 export const managerName = manager => originalLabel(manager?.nameOriginal);
+export const managerKoreanName = manager => {
+  const korean = typeof manager?.nameKo === "string" ? manager.nameKo.trim() : "";
+  return /[\uac00-\ud7a3]/u.test(korean) && korean !== managerName(manager) ? korean : "";
+};
+export const managerKoreanSubtitle = manager => {
+  const korean = managerKoreanName(manager);
+  return korean ? '<small class="player-original" lang="ko">' + escape(korean) + '</small>' : "";
+};
+// Preserve original-name link and separately readable Korean subtitle.
+export const managerNameMarkup = (manager,id,linkClass = "player-link") =>
+  '<a class="' + escape(linkClass) + '" href="' + escape(managerLink(id)) + '">' +
+  escape(managerName(manager)) + '</a>' + managerKoreanSubtitle(manager);
 export const managerTierBadge = value => tierBadge(value);
 
 async function getEdition(competition,season) {
@@ -32,7 +44,7 @@ export async function mountSeasonManagers(root,competition,season,team) {
     const headers = ["순위","감독","팀","경기","승","무","패","득점","실점","티어"];
     const table = records => gridTable(headers,records.map(row => {
       const person = master[row.id], evaluation = assessments.get(row.team+":"+row.id);
-      return [escape(evaluation?.rank),`<a href="${managerLink(row.id)}">${escape(managerName(person))}</a>`,
+      return [escape(evaluation?.rank),managerNameMarkup(person,row.id),
         team(row.team),...[row.matches,row.w,row.d,row.l,row.gf,row.ga].map(escape),managerTierBadge(evaluation?.tier)];
     }));
     const exclusions = new Set((assessment?.excluded || []).map(row => row.team + ":" + row.id));
@@ -80,7 +92,7 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
   }
   root.innerHTML = `<section class="${sidebar ? "xi-manager-card" : "panel manager-award"}"><h3>${escape(title)}</h3>
     <div class="xi-manager-team">${team(winner.team)}</div>
-    <a class="xi-manager-name" href="${managerLink(winner.id)}">${escape(managerName(person))}</a>
+    ${managerNameMarkup(person,winner.id,"xi-manager-name")}
     <div>${managerTierBadge(winner.tier)}</div>
     <p class="small muted">${escape(awardStatus[winner.status])}</p>
     

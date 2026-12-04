@@ -2,7 +2,7 @@ import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} f
 import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261203-r5";
 import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerSearchRows} from "./manager-data.mjs?v=20261203-r5";
 import {teamMarkup} from "./season.mjs?v=20261203-r5";
-import {assessmentDetails,managerTierBadge} from "./manager-season.mjs?v=20261203-r5";
+import {assessmentDetails,managerTierBadge,managerNameMarkup,managerKoreanName,managerKoreanSubtitle} from "./manager-season.mjs?v=20261205-manager-ko";
 
 const content = document.getElementById("manager-content");
 const params = new URLSearchParams(location.search);
@@ -59,7 +59,7 @@ function profile(manager,index,world) {
   const evidence = evidenceRows.length ? panel("시즌별 평가 근거",'<div class="manager-evidence-list">' + evidenceRows.map(row =>
     `<details class="manager-evaluation"><summary><span>${escape(row.season)} · ${escape(row.competition)} · ${escape(row.team)}</span>${managerTierBadge(row.evaluation.tier)}${row.evaluation.bestManager ? '<span class="manager-award-label">Best Manager</span>' : ""}</summary>${assessmentDetails(row.evaluation)}</details>`
   ).join("") + "</div>") : "";
-  content.innerHTML = heading(displayName(manager),details) +
+  content.innerHTML = heading(displayName(manager),managerKoreanSubtitle(manager) + details) +
     terms + panel("감독 경력",'<div class="manager-compact">' + method + table + "</div>") + worldHonors + evidence +
     panel("자료 출처","<ul>" + credits + manager.sources.map(url => "<li>" + sourceLink(url,"감독 자료") + "</li>").join("") + "</ul>");
 }
@@ -95,7 +95,7 @@ function directory(managers) {
         (!filter.tier || row.assessment?.tier === filter.tier)));
     result.innerHTML = `<p class="muted small">${candidates.length}명</p>` +
       (candidates.length ? gridTable(["감독","국적","수록 팀·대회 기록"],candidates.map(manager => [
-        `<a href="${managerLink(manager.id)}">${escape(displayName(manager))}</a>`,
+        managerNameMarkup(manager,manager.id),
         manager.nationalities.map(nationality).join(" · ") || "—",escape(manager.records.length)
       ])) : '<p class="empty">검색 결과 없음</p>');
   };
@@ -107,17 +107,17 @@ function comparison(managers,world) {
   const fields = ["a","b"];
   content.innerHTML = heading("감독 비교") + panel("감독 선택",
     '<div class="toolbar archive-toolbar">' + fields.map((key,i) => `<label>감독 ${i+1}<select name="${key}">` +
-      option("","선택","") + managers.map(manager => option(manager.id,displayName(manager),params.get(key))).join("") + "</select></label>").join("") +
+      option("","선택","") + managers.map(manager => option(manager.id,displayName(manager) + (managerKoreanName(manager) ? " (" + managerKoreanName(manager) + ")" : ""),params.get(key))).join("") + "</select></label>").join("") +
       '</div><div id="manager-comparison" aria-live="polite"></div>');
   const output = content.querySelector("#manager-comparison");
   const render = () => {
     const selected = fields.map(key => managers.find(manager => manager.id === content.querySelector(`[name=${key}]`).value));
     output.innerHTML = selected.some(Boolean) ? method + gridTable(["감독","시즌 · 대회","팀",...statHeaders,"티어","순위","수상"],
       selected.filter(Boolean).flatMap(manager => manager.records.map(row => [
-        `<a href="${managerLink(manager.id)}">${escape(displayName(manager))}</a>`,
+        managerNameMarkup(manager,manager.id),
         escape(row.season + " · " + competitions[row.competition]),team(row),...stats(row),managerTierBadge(row.assessment?.tier),escape(row.assessment?.rank),row.assessment?.bestManager ? "Best Manager" : "—"
       ]))) + panel("World Managers",gridTable(["감독","시즌","구단","티어","순위","수상","상태"],selected.filter(Boolean).flatMap(manager => Object.entries(world).flatMap(([season,entry]) => entry.rankings.filter(row => row.id === manager.id).map(row => [
-        escape(displayName(manager)),escape(season),team({...row,season,teamType:"club"}),managerTierBadge(row.tier),row.rank,row.bestManager ? "World Best Manager" : "—",row.status === "approved" ? "확정" : "잠정"
+        managerNameMarkup(manager,manager.id),escape(season),team({...row,season,teamType:"club"}),managerTierBadge(row.tier),row.rank,row.bestManager ? "World Best Manager" : "—",row.status === "approved" ? "확정" : "잠정"
       ]))))) : '<p class="empty">비교할 감독을 선택하세요.</p>';
   };
   content.querySelector(".archive-toolbar").addEventListener("change",render);
