@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {execFile, execFileSync} from "node:child_process";
 import {existsSync, readFileSync} from "node:fs";
 import {setTimeout as sleep} from "node:timers/promises";
+import {promisify} from "node:util";
 
 const {BEFORE_SHA, GITHUB_SHA: expected, GITHUB_REPOSITORY: repository, SITE_URL: site} = process.env;
 const git = (...args) => execFileSync("git", args, {encoding: "utf8"});
@@ -10,6 +11,7 @@ const api = endpoint => JSON.parse(execFileSync("gh", ["api", `repos/${repositor
 const mainSha = () => api("git/ref/heads/main").object.sha;
 const publicFile = /^(?:assets\/|data\/|[^/]+\.html$)/;
 const monitorFile = /^(?:\.nojekyll|\.github\/workflows\/(?:auto-retry-pages|verify-pages)\.yml|scripts\/ci-verify-pages\.mjs)$/;
+const download = promisify(execFile);
 
 assert.equal(git("rev-parse", "HEAD").trim(), expected);
 let paths = [];
@@ -39,9 +41,12 @@ async function matches(path) {
   const url = new URL(path.split("/").map(encodeURIComponent).join("/"), site);
   url.searchParams.set("ci-deploy", `${expected}-${Date.now()}`);
   try {
-    const response = await fetch(url, {cache: "no-store", signal: AbortSignal.timeout(15_000)});
-    if (!existsSync(path)) return response.status === 404;
-    return response.ok && readFileSync(path).equals(Buffer.from(await response.arrayBuffer()));
+    const {stdout} = await download("curl", ["--silent", "--show-error", "--max-time", "15",
+      "--header", "Cache-Control: no-cache", "--write-out", "%{http_code}", url.href],
+    {encoding: "buffer", maxBuffer: 128 * 1024 * 1024});
+    const status = stdout.subarray(-3).toString();
+    if (!existsSync(path)) return status === "404";
+    return status === "200" && readFileSync(path).equals(stdout.subarray(0, -3));
   } catch (error) {
     console.log(`${path}: ${error.message}`);
     return false;
