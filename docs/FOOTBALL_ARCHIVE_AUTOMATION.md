@@ -2,7 +2,7 @@
 
 ## Status and safety
 
-This is an initial Phase 1 implementation, not an operational sign-off for all seven phases. Main and existing subjective evaluations must remain untouched until the workflow is verified. The workflow is intended to collect at 02:17 UTC (11:17 KST) daily after merge; manual dispatch accepts a 1–100 identity limit. A run stages changes in an isolated checkout and validates them before any publication. No LLM, private server, paid API, or personal token is required for collection.
+Phase 1 scheduled code was merged via PR #170 after offline tests and a live zero-result validation. Production publication remains unverified and disabled by default; existing subjective evaluations remain untouched. This is not an operational sign-off for all seven phases. The workflow is intended to collect at 02:17 UTC (11:17 KST) daily after merge; manual dispatch accepts a 1–100 identity limit. A run stages changes in an isolated checkout and validates them before any publication. No LLM, private server, paid API, or personal token is required for collection.
 
 ## Player photos
 
@@ -17,7 +17,7 @@ Local commands (from repository root with Python, Pillow, Node):
 - python scripts/automation-player-portraits.py --limit 5 --batch 5
 - python scripts/automation-player-portraits.py --limit 5 --batch 5 --apply (only in an isolated checkout)
 
-Pull requests execute offline validation. On main, scheduled runs and workflow dispatch run live collection, generate an allowlisted binary patch, run archive tests and compare new structural issues against the pre-run baseline. Failed validation blocks publication. Reports and patch are uploaded to the Actions run; cache stores retry state. No-data runs do not commit or deploy.
+Pull requests execute offline validation; same-repository pull requests additionally exercise live collection for five identities in an isolated checkout with publication disabled. On main, scheduled runs and workflow dispatch run live collection, generate an allowlisted binary patch, run archive tests and compare new structural issues against the pre-run baseline. Failed validation blocks publication. Reports and patch are uploaded to the Actions run; cache stores retry state. No-data runs do not commit or deploy.
 
 Publication is disabled unless repository variable FOOTBALL_ARCHIVE_AUTO_PUBLISH is exactly true. The publish job checks the Pages source (legacy branch main root), verifies that main still matches the collection base, applies the tested patch, and pushes without force. Branch protection must permit the normal push; do not bypass it. It explicitly requests a Pages build and polls for the expected SHA. GitHub's default token push alone does not trigger Pages. This REST request path MUST be verified in a real run before enabling recurring publication. If Pages write or build request fails, leave automatic publication disabled and migrate to a standard custom Pages workflow with explicit deploy-pages, or use a narrowly scoped credential only if truly necessary. A failed Pages build after a successful push leaves the validated commit in main; deployment must be retried explicitly. Do not claim production has updated until build succeeds.
 
