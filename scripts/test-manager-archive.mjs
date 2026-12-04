@@ -241,13 +241,13 @@ test("1999-2008 UCL covers all eligible fixtures, coach records, rankings and ex
     }
     const a=assessments.editions[key];
     assert.equal(a.status,"draft_unapproved",key);
-    assert.equal(a.rankings.length,records.length,key);
+    assert.equal(a.rankings.length+(a.excluded || []).length,records.length,key);
     assert.equal(a.rankings.filter(x=>x.bestManager).length,1,key);
     assert(a.rankings[0].bestManager,key);
     for(const record of records){
       const row=a.rankings.find(x=>x.id===record.id&&x.team===record.team);
-      assert(row,key);
-      assert.deepEqual(directory.records[record.id].find(x=>x.competition==="ucl"&&x.season===season&&x.team===record.team),{...record,competition:"ucl",season,assessment:row},key);
+      assert(row || (a.excluded || []).some(x=>x.id===record.id && x.team===record.team),key);
+      assert.deepEqual(directory.records[record.id].find(x=>x.competition==="ucl"&&x.season===season&&x.team===record.team),{...record,competition:"ucl",season,...(row ? {assessment:row} : {})},key);
     }
   }
   const chelsea=read("managers/ucl-2004-05.json").matches.filter(m=>[m.home.team,m.away.team].includes("chelsea")&&[m.home.team,m.away.team].includes("bayern"));
@@ -269,7 +269,7 @@ test("UCL has complete manager assessments, one winner, and canonical tiers for 
   for (const key of keys) {
     const rows = assessments.editions[key].rankings;
     const records = managerCompetitionRecords(read("managers/"+key+".json")).filter(row=>row.eligible);
-    assert.equal(rows.length,records.length,key);
+    assert.equal(rows.length+(assessments.editions[key].excluded || []).length,records.length,key);
     assert.equal(rows.filter(row=>row.bestManager).length,1,key);
     for (const row of rows) {
       assert(!/^[ABC]0$/.test(row.tier),key);
@@ -292,7 +292,7 @@ test("UEL has complete manager assessments, one winner, and canonical tiers for 
       assert(records.some(record=>record.id===row.id&&record.team===row.team),key);
       assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
     }
-    for (const row of records) assert(rows.some(r=>r.id===row.id&&r.team===row.team)||(edition.held||[]).some(r=>r.id===row.id&&r.team===row.team),key+" "+row.id);
+    for (const row of records) assert(rows.some(r=>r.id===row.id&&r.team===row.team)||(edition.held||[]).some(r=>r.id===row.id&&r.team===row.team)||(edition.excluded||[]).some(r=>r.id===row.id&&r.team===row.team),key+" "+row.id);
   }
 });
 
@@ -306,7 +306,18 @@ test("All competition editions and populated world seasons obey manager assessme
   for (const [key,edition] of Object.entries(assessments.editions)) {
     assert.equal(edition.rankings.filter(row=>row.bestManager).length,1,key);
     assert(edition.rankings[0].bestManager,key);
-    const covered = new Set([...edition.rankings,...(edition.held || [])].map(r => r.id+":"+r.team));
+    const covered = new Set([...edition.rankings,...(edition.held || []),...(edition.excluded || [])].map(r => r.id+":"+r.team));
+    const domestic = /^(premierleague|laliga|seriea|bundesliga|ligue1)-/.test(key);
+    const actualRecords = managerCompetitionRecords(read("managers/"+key+".json")).filter(r=>r.eligible);
+    for (const row of edition.excluded || []) {
+      const record = actualRecords.find(r=>r.id===row.id && r.team===row.team);
+      assert(record && record.matches===row.matches && row.sources?.length && !row.tier && !row.rank,key);
+      assert(!edition.rankings.some(r=>r.id===row.id && r.team===row.team),key);
+      assert(!index.records[row.id].find(r=>r.competition+"-"+r.season===key && r.team===row.team)?.assessment,key);
+      if (domestic) assert(record.matches<=10 && row.category==="short_tenure",key);
+      else assert(row.category==="temporary_assignment",key);
+    }
+    if (domestic) for (const row of edition.rankings) assert(actualRecords.find(r=>r.id===row.id && r.team===row.team)?.matches>10,key);
     for (const record of managerCompetitionRecords(read("managers/"+key+".json")).filter(r=>r.eligible))
       assert(covered.has(record.id+":"+record.team),key+" missing "+record.id+":"+record.team);
     for (const row of edition.rankings) {
