@@ -45,19 +45,40 @@ function sameTail(a, startA, b, startB) {
 }
 
 const searchCache = new WeakMap();
-function searchRows(directory) {
-  if (!searchCache.has(directory)) {
-    const clubs = directory[1].map(normalizeName);
-    searchCache.set(directory, directory[0].map(player => {
-      const names = player.slice(1,3).map(normalizeName);
-      const original = [...player.slice(1,3),...(player[6] || [])];
-      const aliases = (player[6] || []).map(normalizeName);
-      const tokens = original.flatMap(n => String(n).split(/[\s-]+/u).map(normalizeName));
-      const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...(player[8] || []).map(normalizeName),...player[7].map(i => clubs[i])];
-      return {player,names,aliases,tokens,tags};
-    }));
-  }
+function searchIndex(directory) {
+  if (!searchCache.has(directory)) searchCache.set(directory,{rows:[],clubs:directory[1].map(normalizeName)});
   return searchCache.get(directory);
+}
+
+function addSearchRow(directory,{rows,clubs}) {
+  const player = directory[0][rows.length], original = player.slice(1,3);
+  const names = original.map(normalizeName);
+  const aliases = (player[6] || []).map(normalizeName);
+  const tokens = original.concat(player[6] || []).flatMap(n => String(n).split(/[\s-]+/u).map(normalizeName));
+  const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...(player[8] || []).map(normalizeName),...player[7].map(i => clubs[i])];
+  rows.push({player,names,aliases,tokens,tags});
+}
+
+function searchRows(directory) {
+  const index = searchIndex(directory);
+  while (index.rows.length < directory[0].length) addSearchRow(directory,index);
+  return index.rows;
+}
+
+export function prepareDirectorySearch(directory) {
+  const index = searchIndex(directory);
+  if (index.scheduled || index.rows.length === directory[0].length) return;
+  index.scheduled = true;
+  const schedule = globalThis.requestIdleCallback ?
+    callback => requestIdleCallback(callback,{timeout:150}) :
+    callback => setTimeout(() => callback({timeRemaining:() => 5}),10);
+  const prepare = deadline => {
+    const stop = performance.now() + Math.max(1,Math.min(6,deadline.timeRemaining()));
+    while (index.rows.length < directory[0].length && performance.now() < stop) addSearchRow(directory,index);
+    if (index.rows.length < directory[0].length) schedule(prepare);
+    else index.scheduled = false;
+  };
+  schedule(prepare);
 }
 
 export function directorySearch(directory,text,position = "all",limit = Infinity) {

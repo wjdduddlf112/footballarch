@@ -1,6 +1,6 @@
 import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261203-r5";
 import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-perf";
-import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs?v=20261205-perf";
+import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-perf";
 import {teamMarkup} from "./season.mjs?v=20261205-perf";
 import {careerClubs} from "./club-careers.mjs?v=20261205-perf";
 
@@ -72,6 +72,7 @@ async function directory() {
     if (btn) { current = Number(btn.dataset.page); draw(false); output.scrollIntoView({block:"nearest"}); }
   });
   draw(true);
+  prepareDirectorySearch(data);
   if (params.has("search")) input.focus();
 }
 
