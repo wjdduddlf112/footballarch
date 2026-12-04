@@ -1,0 +1,85 @@
+name: Apply nationality audit to latest main
+on:
+  push:
+    branches: [data/nationality-final-rebased-20261205]
+    paths: ['.github/workflows/nationality-reapply-20261205.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch verified nationality results only
+        run: git fetch --depth=1 origin data/nationality-bulk-20261205
+      - name: Apply source-backed nationality changes to current data
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          root=Path("data")
+          def load(p): return json.loads(Path(p).read_text())
+          def old(p): return subprocess.check_output(["git","show","f8cf72fb90541fb232053e524c34bbbadab17866:"+str(p)],text=True)
+          def profiles():
+              d={}
+              for p in (root/"players/profiles").glob("*.json"): d.update(load(p))
+              return d
+          before=profiles()
+          prov=load(root/"player-nationalities.json")
+          imported=json.loads(old(root/"player-nationalities.json"))
+          ids=set()
+          names=["nationality-bulk"+(str(i) if i>1 else "")+"-20261205.json" for i in range(1,6)]
+          for name in names:
+              path=Path("audit")/name
+              raw=old(path); path.write_text(raw)
+              ids.update(x["id"] for x in json.loads(raw)["registered"])
+          path=Path("audit/nationality-final-20261205.json")
+          summary=json.loads(old(path))
+          ids.update(x["id"] for x in summary["direct"])
+          applied=[]; already=[]; conflicts=[]
+          for i in sorted(ids):
+              if i not in before or i not in imported or imported[i].get("born")!=before[i].get("born"):
+                  conflicts.append({"id":i,"reason":"identity absent or changed on latest main"}); continue
+              if i in prov:
+                  if prov[i]==imported[i]: already.append(i)
+                  else: conflicts.append({"id":i,"reason":"latest main contains distinct nationality provenance"}); continue
+              if before[i].get("nationalities"):
+                  conflicts.append({"id":i,"reason":"latest main already has nationality"}); continue
+              prov[i]=imported[i]; applied.append(i)
+          # Prior #178 source-backed spelling normalization, only if exact old value matches.
+          i="world-zvjezdanmisimovic-1982-06-05"
+          if i in prov and i in imported and prov[i].get("nationalities")==["Bosnia-Herzegovina"]:
+              prov[i]["nationalities"]=imported[i]["nationalities"]
+              applied.append(i)
+          (root/"player-nationalities.json").write_text(json.dumps(dict(sorted(prov.items())),ensure_ascii=False,separators=(",",":"))+"\n")
+          subprocess.run(["node","scripts/build-player-directory.mjs"],check=True)
+          after=profiles()
+          assert set(before)==set(after),"player IDs changed"
+          ignore={"country","nationalities","nationalitySource"}
+          for i,p in before.items():
+              assert {k:v for k,v in p.items() if k not in ignore}=={k:v for k,v in after[i].items() if k not in ignore},i
+              if i not in applied: assert p==after[i],i
+          rem=[{"id":i,"name":p["nameOriginal"],"born":p.get("born"),"teams":sorted({r.get("team") for r in p.get("records",[]) if r.get("team")}),"reason":"no sufficiently verified match yet"} for i,p in after.items() if not p.get("nationalities")]
+          summary["remaining"]=rem
+          summary["counts"]["players"].update({"total":len(after),"registered":len(after)-len(rem),"remaining":len(rem)})
+          summary["reapply"]={"baseCommit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"applied":len(applied),"alreadyPresent":len(already),"conflicts":conflicts,"nonNationalityFieldsUnchanged":True}
+          path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({"counts":summary["counts"],"reapply":summary["reapply"]},ensure_ascii=False))
+          PY
+      - name: Commit only nationality files
+        shell: bash
+        run: |
+          git add data/player-nationalities.json data/players/search.json data/players/profiles audit/nationality-*.json
+          git diff --quiet || { git diff --stat; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply verified nationality updates without replacing concurrent data"
+          git push origin HEAD:refs/heads/data/nationality-final-rebased-20261205
