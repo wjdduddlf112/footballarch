@@ -7,9 +7,13 @@ import {teamMarkup} from "./season.mjs?v=20261205-perf";
 const team = (id,season) => teamMarkup({id},season,{link:true});
 const label = (master,id) => managerNameMarkup(master[id],id);
 
+export function loadWorldManagerData() {
+  return Promise.all([loadManagerAssessments(),loadManagerMaster()]);
+}
+
 export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
   try {
-    const [{world},master] = await Promise.all([loadManagerAssessments(),loadManagerMaster()]);
+    const [{world},master] = await loadWorldManagerData();
     if (!root.isConnected) return;
     const edition = world[season];
     if (awardOnly) {

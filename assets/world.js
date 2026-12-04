@@ -89,6 +89,8 @@ function draw() {
 
 try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
+  // A manager deep link can fetch its data alongside the season selector.
+  if (managerView) import("./manager-world.mjs?v=20261205-perf").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
   [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
   selector.innerHTML = Object.keys(db.seasons).sort().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
