@@ -5,7 +5,7 @@ const keyFor = (competition,season) => competition + "-" + season;
 export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
 export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
 export const managerName = manager => originalLabel(manager?.nameOriginal);
-export const managerTierBadge = value => /^(A0|B0|C0)$/.test(value) ? tierBadge(value).replace(/>([ABC])<\/span>$/, ">$10</span>") : tierBadge(value);
+export const managerTierBadge = value => tierBadge(value);
 
 async function getEdition(competition,season) {
   const coverage = await loadManagerCoverage();
