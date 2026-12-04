@@ -256,3 +256,47 @@ test("1999-2008 UCL covers all eligible fixtures, coach records, rankings and ex
   const liverpool=managerCompetitionRecords(read("managers/ucl-2001-02.json")).filter(r=>r.team==="liverpool");
   assert.deepEqual(liverpool.map(r=>managers[r.id].nameOriginal).sort(),["Gérard Houllier","Phil Thompson"]);
 });
+
+test("historical UEFA Cup foundations cover all evaluated match sides and isolate administrative results", () => {
+  const summary = read("manager-foundations/index.json");
+  const base = read("../audit/manager-foundations-baseline.json").editions;
+  assert.equal(Object.keys(summary).length,39);
+  for (let year = 1999; year <= 2011; year++) {
+    const key = "uel-"+year+"-"+String((year+1)%100).padStart(2,"0");
+    const edition = read("managers/"+key+".json");
+    const prepared = read("manager-foundations/"+key+".json");
+    assert.deepEqual(prepared.coverage,summary[key]);
+    assert.equal(summary[key].expectedMatches,edition.matches.length,key);
+    assert.equal(summary[key].existingMatches,base[key].matches,key);
+    assert.deepEqual(prepared.unassigned,[],key);
+    const administrativelyDecided = new Set(prepared.administrativeResults.map(row=>row.id));
+    for (const game of edition.matches) {
+      for (const side of [game.home,game.away]) {
+        const assigned = edition.eligibleTeams.includes(side.team) && !administrativelyDecided.has(game.id);
+        assert.equal(side.managers.length>0,assigned,game.id+":"+side.team);
+        if (assigned) assert.match(side.managerSource,/^https:\/\//);
+      }
+    }
+    for (const record of prepared.managers) {
+      assert.equal(record.matches,record.w+record.d+record.l);
+      assert.equal(record.goalsForPerMatch,record.gf/record.matches);
+      assert.equal(record.formations.reduce((sum,[,n])=>sum+n,0),record.matchesWithFormations.length);
+    }
+  }
+  const slovan = read("manager-foundations/uel-2001-02.json").managers
+    .find(row=>row.team==="slovan-liberec");
+  assert.equal(managers[slovan.id].nameOriginal,"Ladislav Škorpil");
+  assert.equal(slovan.matches,10);
+});
+
+test("World Cup starting formations are linked to source reports without replacing coaches", () => {
+  for (const year of [2010,2014,2018]) {
+    const edition = read("managers/worldcup-"+year+".json");
+    for (const game of edition.matches) {
+      for (const side of [game.home,game.away]) {
+        assert.match(side.formationSource,/^https:\/\/www\.espn\.com\/soccer\/match\/_\/gameId\/\d+$/);
+        assert.equal(side.formation.split("-").map(Number).reduce((a,b)=>a+b),10);
+      }
+    }
+  }
+});

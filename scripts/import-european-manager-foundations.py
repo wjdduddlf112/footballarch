@@ -45,14 +45,15 @@ def register_bdfutbol(coach, profiles, master, team, known_teams):
         if name_agrees and (date_agrees or match_context or exact):
             possible.append((id_, exact, date_agrees, match_context))
     if born:
-        last = norm(full.split()[-1])
-        corroborated = [
-            (id_, False, True, True) for id_, person in master.items() if team in known_teams[id_]
-            and id_ not in {item[0] for item in possible} and person.get("born") == born
-            and any(last in {norm(part) for part in name.split()} or norm(coach["name"]) == norm(name.split()[-1])
-                    for name in [person["nameOriginal"], *person.get("aliases", [])] if name)
-        ]
-        possible.extend(corroborated)
+        full_tokens = {norm(part) for part in full.split()}
+        already = {item[0] for item in possible}
+        for id_, person in master.items():
+            if id_ in already or person.get("born") != born:
+                continue
+            names = [person["nameOriginal"], *person.get("aliases", [])]
+            if any(norm(name.split()[-1]) in full_tokens or norm(coach["name"]) == norm(name)
+                   for name in names if name):
+                possible.append((id_, False, True, team in known_teams[id_]))
     matches = []
     for id_, exact, date, context in possible:
         person = master[id_]
@@ -86,9 +87,23 @@ def register_bdfutbol(coach, profiles, master, team, known_teams):
 
 def transfermarkt_matches(archive, competition, source_rows, catalog, registry):
     resolve = team_mapping(archive, catalog, registry, competition)
+    club_ids = {club["id"] for club in archive["clubs"]}
+    canonical = {old: id_ for id_,row in registry["clubs"].items() for old in row["seasonIds"]}
+    path = Path(__file__).with_name("data") / "transfermarkt-manager-club-aliases.json"
+    aliases = read_json(path) if path.exists() else {}
+
+    def resolve_side(names):
+        direct = {id_ for name in names for id_ in aliases.get(name, [])}
+        exact = direct & club_ids
+        if len(exact) == 1:
+            return next(iter(exact))
+        candidates = {canonical.get(id_,id_) for id_ in direct}
+        equivalent = {id_ for id_ in club_ids if canonical.get(id_,id_) in candidates}
+        return next(iter(equivalent)) if len(equivalent) == 1 else resolve(names)
+
     lookup = defaultdict(list)
     for row in source_rows:
-        teams = [resolve(choices) for choices in row["teams"]]
+        teams = [resolve_side(choices) for choices in row["teams"]]
         if all(teams) and teams[0] != teams[1]:
             lookup[date_score_key(row["date"], *teams, row["score"])].append({**row,"archiveTeams":teams})
     return lookup
@@ -152,6 +167,9 @@ def changes_for(key, reports, profile_cache, tm, master, known_teams, catalog, r
     lookup = transfermarkt_matches(original, competition, tm.get((competition,int(season[:4])), []), catalog, registry)
     matches, held = [], []
     before = set(master)
+    manual_path = Path(__file__).with_name("data") / "manager-matchday-evidence.json"
+    manuals = read_json(manual_path).get(key,[]) if manual_path.exists() else []
+    confirmed = {(match,evidence["team"]):evidence for evidence in manuals for match in evidence["matchIds"]}
     for fixture in original["matches"]:
         home, away = fixture["home"],fixture["away"]
         if (not set(scope).intersection([home,away]) or fixture.get("cancelled")
@@ -204,6 +222,12 @@ def changes_for(key, reports, profile_cache, tm, master, known_teams, catalog, r
                         team_row["formation"] = tm_row["formation"][i]
                     if team_row["formation"] == tm_row["formation"][i]:
                         team_row.setdefault("formationSource",source)
+            if not team_row["managers"] and (evidence := confirmed.get((id_,team))):
+                manager_id = evidence["managerId"]
+                master.setdefault(manager_id,evidence["profile"])
+                team_row.update(managers=[manager_id],managerSource=evidence["managerSource"],
+                                managerEvidence=evidence["managerEvidence"],managerRole=evidence["managerRole"],
+                                corroboratingSources=evidence["corroboratingSources"],verificationStatus="source_matched")
             if team_row["managers"]:
                 known_teams_for_side = [known_teams[manager_id] for manager_id in team_row["managers"]]
                 for teams in known_teams_for_side:
