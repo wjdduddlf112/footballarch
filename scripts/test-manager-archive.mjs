@@ -276,7 +276,6 @@ test("UCL has complete manager assessments, one winner, and canonical tiers for 
   }
 });
 
-
 test("UEL has complete manager assessments, one winner, and canonical tiers for all 27 seasons", () => {
   const keys = Object.keys(assessments.editions).filter(key => key.startsWith("uel-"));
   assert.equal(keys.length,27);
