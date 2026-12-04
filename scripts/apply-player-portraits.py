@@ -27,7 +27,8 @@ def add(stage_paths):
     existing = legacy | registry
     directory = {row[0]:row for row in load(Path("data/players/search.json"))[0]}
     redirects = load(Path("data/players/redirects.json"))
-    assets = {sha256(Path(row["image"]).read_bytes()).hexdigest() for row in existing.values()}
+    assets = {sha256(Path(row["image"]).read_bytes()).hexdigest() for row in existing.values()
+              if row["image"].startswith("./") and Path(row["image"]).is_file()}
     audit = load(AUDIT) if AUDIT.is_file() else {}
     verified_people = {row["identity"]["wikidata"] for row in audit.values()}
     sources = {row["source"] for row in existing.values()}
