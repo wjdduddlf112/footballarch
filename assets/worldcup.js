@@ -1,4 +1,4 @@
-import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261203-r5";
+import {mountBestManager,mountSeasonManagers} from "./manager-season.mjs?v=20261205-manager-ko";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears

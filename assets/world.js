@@ -1,4 +1,4 @@
-import {mountWorldManagers} from "./manager-world.mjs?v=20261203-r5";
+import {mountWorldManagers} from "./manager-world.mjs?v=20261205-manager-ko";
 import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r5";
 import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261203-r5";
 import {teamMarkup} from "./season.mjs?v=20261203-r5";

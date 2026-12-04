@@ -1,4 +1,4 @@
-import {mountManagerHall} from './manager-world.mjs?v=20261203-r5';
+import {mountManagerHall} from './manager-world.mjs?v=20261205-manager-ko';
 import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261203-r5';
 import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261203-r5';
 import {teamMarkup} from './season.mjs?v=20261203-r5';
