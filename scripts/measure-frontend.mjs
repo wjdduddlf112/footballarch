@@ -50,7 +50,8 @@ const routes={
   hall:["hall-of-fame.html","#world-content .hof-player"],
   hallManagers:["hall-of-fame.html?view=managers","#world-content tbody tr"]
 };
-const samples=[];
+const samples=process.env.BENCHMARK_RESUME === "1" ?
+  JSON.parse(await readFile(output,"utf8")).filter(sample=>!sample.error) : [];
 const environments={
   desktop:{viewport:{width:1440,height:900},rtt:40,speed:1800000,cpu:1},
   mobile:{viewport:{width:390,height:844},rtt:120,speed:650000,cpu:4}
@@ -125,7 +126,7 @@ async function measure(mode,name,iteration) {
         await page.locator(".global-search input").fill("Ronaldo");
         await page.locator(".global-suggestions a").first().waitFor();
       }
-      const selector=name==="playerDirectory"?"#directory-query":name==="managerDirectory"?"input[name=q]":".global-search input";
+      const selector=name==="playerDirectory"?"#directory-query":name==="managerDirectory"?"#manager-content input[name=q]":".global-search input";
       const target=name==="playerDirectory"?"#directory-results":name==="managerDirectory"?"#manager-results":".global-suggestions";
       const names=name==="managerDirectory"?["Hiddink","Ferguson","Mourinho","Ancelotti","Hiddink"]:
         ["Ronaldo","Cristiano","Lionel Messi","Park Ji Sung","Ronaldo"];
@@ -160,6 +161,7 @@ async function measure(mode,name,iteration) {
 try {
   for(const mode of Object.keys(environments)) for(let i=1;i<=3;i++) {
     for(const name of Object.keys(routes)) {
+      if (samples.some(sample=>sample.mode===mode && sample.name===name && sample.iteration===i)) continue;
       await measure(mode,name,i);
       await writeFile(output,JSON.stringify(samples,null,2));
     }
