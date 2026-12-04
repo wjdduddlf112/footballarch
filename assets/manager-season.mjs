@@ -2,8 +2,8 @@ import {escape,gridTable,tierBadge,originalLabel} from "./archive.mjs?v=20261203
 import {loadManagerAssessments,loadManagerCoverage,loadManagerEdition,loadManagerMaster,managerCompetitionRecords,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const keyFor = (competition,season) => competition + "-" + season;
-export const awardStatus = {draft_unapproved:"잠정 평가",approved:"확정 평가"};
-export const assessmentContext = value => String(value || "").replaceAll("잠정 평가","평가").replaceAll("승인 평가","평가");
+export const awardStatus = {draft_unapproved:"평가",approved:"평가"};
+export const assessmentContext = value => String(value || "").replace(/잠정\s*/g,"").replace(/(?:Draft|Provisional)\s+Assessment/gi,"Assessment").replace(/평가\s*승인\s*대기/g,"").replaceAll("승인 평가","평가");
 export const managerName = manager => originalLabel(manager?.nameOriginal);
 export const managerKoreanName = manager => {
   const korean = typeof manager?.nameKo === "string" ? manager.nameKo.trim() : "";
@@ -76,8 +76,8 @@ export function assessmentDetails(row) {
   if (!row) return "—";
   const links = (row.sources || []).map((source,index) =>
     `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">출처 ${index+1}</a>`).join(" · ");
-  const tactic = row.tactic && !/^(시즌 전체 전술|경기별 선발 포메이션 빈도 미확보)/.test(row.tactic) ? '<p class="manager-tactic"><strong>전술</strong> ' + escape(row.tactic) + '</p>' : "";
-  const reason = String(row.reason || "").replace(/^(?:실제|등록) 지휘 \d+경기 \d+승 \d+무 \d+패, \d+점, \d+득점 \d+실점\.\s*/, "");
+  const tactic = row.tactic && !/^(시즌 전체 전술|경기별 선발 포메이션 빈도 미확보)/.test(row.tactic) ? '<p class="manager-tactic"><strong>전술</strong> ' + escape(assessmentContext(row.tactic)) + '</p>' : "";
+  const reason = assessmentContext(row.reason).replace(/^(?:실제|등록) 지휘 \d+경기 \d+승 \d+무 \d+패, \d+점, \d+득점 \d+실점\.\s*/, "");
   return `<div class="manager-evidence">${tactic}<p class="manager-reason">${escape(reason)}</p>${links ? '<p class="manager-sources">' + links + '</p>' : ""}</div>`;
 }
 
@@ -94,7 +94,6 @@ export function renderManagerAward(root,assessment,master,team,title = "Best Man
     <div class="xi-manager-team">${team(winner.team)}</div>
     ${managerNameMarkup(person,winner.id,"xi-manager-name")}
     <div>${managerTierBadge(winner.tier)}</div>
-    <p class="small muted">${escape(awardStatus[winner.status])}</p>
     
     </section>`;
 }
