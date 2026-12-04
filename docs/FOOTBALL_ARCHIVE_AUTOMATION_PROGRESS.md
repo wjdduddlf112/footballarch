@@ -6,7 +6,7 @@ Codex audit branch had no unique commits. Corrections branch diverged with 1 uni
 
 ## Continuous retry enhancement
 
-A four-hour schedule replaces the original once-daily schedule. Transient failures are due again in 2–24 hours with exponential backoff. Provider-wide overload stops further requests in the current run; later scheduled runs continue. Error output is retained in held evidence. Positive registration and production publication still require verification. This is not a claim that the new schedule has already executed.
+A three-hour schedule replaces the original once-daily schedule. Transient failures are due again in 2–24 hours with exponential backoff. Provider-wide overload stops further requests in the current run; later scheduled runs continue. Error output is retained in held evidence. Positive registration and production publication still require verification. This is not a claim that the new schedule has already executed.
 
 ## Actual execution (2026-12-04 UTC)
 
