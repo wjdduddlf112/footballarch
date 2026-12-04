@@ -48,9 +48,9 @@ function profile(manager,index,world) {
   const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
     .filter(row => row.id === manager.id).map(row => ({...row,season})));
   const inducted = managerHonors(world).find(row => row.id === manager.id);
-  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상"],ranked.map(row => [
+  const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상","상태"],ranked.map(row => [
     escape(row.season),team({...row,teamType:"club"}),managerTierBadge(row.tier),row.rank,
-    row.bestManager ? "World Best Manager" : "—"
+    row.bestManager ? "World Best Manager" : "—",row.status === "approved" ? "확정" : "잠정"
   ])) + (inducted ? '<p><a href="./hall-of-fame.html?view=managers">Manager Hall of Fame</a></p>' : "")) : "";
   const evidenceRows = [
     ...manager.records.filter(row => row.assessment).map(row => ({season:row.season,competition:competitions[row.competition],team:clubLabel(row),evaluation:row.assessment})),

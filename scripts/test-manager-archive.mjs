@@ -144,6 +144,9 @@ test("Manager Hall requires five distinct approved club seasons without requirin
   ]});
   const world = Object.fromEntries(seasons.map((year,i) => [year,season(i === 4 ? "draft_unapproved" : "approved")]));
   assert.deepEqual(managerHonors(world),[]);
+  const [draft] = managerHonors(world,{includeDrafts:true});
+  assert.equal(draft.seasons.length,5);
+  assert.equal(draft.tiers.A,5);
   world["2008-09"] = season("approved");
   const [first] = managerHonors(world);
   assert.equal(first.id,"m-first");
@@ -290,5 +293,19 @@ test("UEL has complete manager assessments, one winner, and canonical tiers for 
       assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
     }
     for (const row of records) assert(rows.some(r=>r.id===row.id&&r.team===row.team)||(edition.held||[]).some(r=>r.id===row.id&&r.team===row.team),key+" "+row.id);
+  }
+});
+
+ test("World Manager 2021-24 provisional selections and pending candidates remain distinct", () => {
+  const {world} = read("manager-assessments.json");
+  for (const [season,selected,pending] of [["2021-22",16,26],["2022-23",18,26],["2023-24",18,18]]) {
+    const entry=world[season];
+    assert.equal(entry.status,"draft_unapproved");
+    assert.equal(entry.rankings.length,selected);
+    assert.equal(entry.reviewPending.length,pending);
+    assert.equal(entry.rankings.filter(row=>row.bestManager).length,1);
+    const ids=[...entry.rankings,...entry.reviewPending].map(row=>row.id);
+    assert.equal(new Set(ids).size,ids.length);
+    assert(entry.reviewPending.every(row=>row.status==="review_pending" && managers[row.id]));
   }
 });

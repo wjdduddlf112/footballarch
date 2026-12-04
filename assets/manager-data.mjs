@@ -64,18 +64,20 @@ export const loadManagerCoverage = () => load("managers/coverage");
 
 export const loadManagerAssessments = () => load("manager-assessments");
 
-export function managerHonors(world) {
+export function managerHonors(world,{includeDrafts = false} = {}) {
+  const accepted = status => status === "approved" || (includeDrafts && status === "draft_unapproved");
   const entries = new Map();
   for (const [season,edition] of Object.entries(world)) {
-    if (edition.status !== "approved") continue;
+    if (!accepted(edition.status)) continue;
     for (const row of edition.rankings) {
-      if (!["S","A+","A0","A","A-"].includes(row.tier) || row.status !== "approved") continue;
+      if (!["S","A+","A0","A","A-"].includes(row.tier) || row.status !== edition.status) continue;
       if (!entries.has(row.id)) entries.set(row.id,new Map());
       entries.get(row.id).set(season,{...row,season});
     }
   }
   return [...entries].map(([id,seasons]) => ({id,seasons:[...seasons.values()].sort((a,b) => b.season.localeCompare(a.season)),
-    bestManager:[...seasons.values()].filter(row => row.bestManager).length}))
+    bestManager:[...seasons.values()].filter(row => row.bestManager).length,
+    tiers:Object.fromEntries(["S","A+","A","A-"].map(tier => [tier,[...seasons.values()].filter(row => (row.tier === "A0" ? "A" : row.tier) === tier).length]))}))
     .filter(row => row.seasons.length >= 5)
     .sort((a,b) => b.seasons.length - a.seasons.length || b.bestManager - a.bestManager || a.id.localeCompare(b.id));
 }
