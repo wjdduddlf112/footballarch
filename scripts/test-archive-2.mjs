@@ -368,3 +368,14 @@ test("source-hosted portrait references keep local verified assets separate", ()
     images.add(row.image);
   }
 });
+
+test("historical nationalities have attributed local flags", () => {
+  const registry = read("data/countries.json");
+  for (const id of ["TCH","GDR","URS","YUG","FRY"]) {
+    const flag = registry[id];
+    assert.match(flag.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.equal(flag.license,"Public domain");
+    assert.equal(readFileSync(new URL("../"+flag.image,import.meta.url)).subarray(8,12).toString(),"WEBP");
+  }
+  assert.notEqual(registry.YUG.image,registry.FRY.image);
+});
