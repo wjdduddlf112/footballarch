@@ -3,6 +3,7 @@ import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, ph
 import {directorySearch, loadDirectory, loadPlayer} from "./player-data.mjs?v=20261203-r5";
 import {teamMarkup} from "./season.mjs?v=20261203-r5";
 import {careerClubs} from "./club-careers.mjs?v=20261203-r5";
+import {loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261203-r5";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;
@@ -97,18 +98,20 @@ function worldSelections(player) {
 }
 
 async function profile() {
-  const [player] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos()]);
+  const [player,,,managers] = await Promise.all([loadPlayer(params.get("id"),params.get("from")),loadEmblems(),loadPhotos(),loadManagerMaster().catch(() => ({}))]);
   if (!player) { content.innerHTML = heading("선수 기록 없음","선수 데이터베이스에서 이름을 검색할 수 있습니다.") + '<a class="pill" href="./players.html">Player Database</a>'; return; }
   const label = originalLabel(player.nameOriginal);
   const teams = careerClubs(player,player.records,true);
   const peak = player.records.filter(r => r.tier).reduce((best,row) => Math.min(best,tiers.indexOf(row.tier)),Infinity);
   const compare = new URLSearchParams({p1:player.id});
+  const managerLinks = Object.entries(managers).filter(([,manager]) => manager.playerId === player.id)
+    .map(([id]) => `<a class="pill" href="${escape(managerLink(id))}">감독 프로필</a>`).join("");
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${imageOrPlaceholder(player)}<div><h1>${escape(label)}</h1>
       ${photoCredit(player.id)}<p class="muted">${escape(player.born)} · ${playerNationality(player)} · ${escape(player.primary)}</p>
       ${player.birthCountry ? `<p class="small muted">출생 국가 ${nationality(player.birthCountry)}</p>` : ""}
       
-      <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
+      <div class="pills"><a class="pill" href="./compare.html?${compare}">비교에 추가</a>${managerLinks}${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div></header>` +
     (player.nationalTeams.length ? section("국가대표팀", player.nationalTeams.map(nationality).join(" · ")) : "") +
     (teams.length ? section("소속 구단", '<div class="participant-grid">' + clubsMarkup(teams) + "</div>" +
