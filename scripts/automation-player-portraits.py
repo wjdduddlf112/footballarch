@@ -46,20 +46,34 @@ def select(inventory, held, now, limit):
     return selected
 
 def record(row, result, old, now, evidence=None):
-    attempts = old.get("attempts", 0)+1
+    attempts = old.get("attempts", 0)+1 if old.get("reason") == result else 1
     if result in TRANSIENT:
-        days = min(7, 2**min(attempts-1, 3))
+        delay = timedelta(hours=min(24, 2**min(attempts, 5)))
+    elif result == "staged":
+        # Staging is not publication; retry promptly if main did not change.
+        delay = timedelta(hours=3)
     else:
-        days = min(90, 14*2**min(attempts-1, 3))
+        delay = timedelta(days=min(90, 14*2**min(attempts-1, 3)))
     return {"name":row["nameOriginal"], "priority":row["priority"], "reason":result,
             "provider":"Wikimedia", "fingerprint":fingerprint(row), "version":VERSION,
-            "attempts":attempts, "lastAttempt":iso(now), "nextAttempt":iso(now+timedelta(days=days)),
+            "attempts":attempts, "lastAttempt":iso(now), "nextAttempt":iso(now+delay),
             "evidence":evidence or {}}
 
 def command(*args, timeout=180, output=False):
     return subprocess.run(args, check=True, timeout=timeout, text=True,
                           stdout=subprocess.PIPE if output else None,
                           env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"}).stdout
+
+def collect_batch(inp, cache, stage, timeout):
+    """Return the collector output so provider failure reasons remain auditable."""
+    return subprocess.run([sys.executable,"scripts/collect-player-portraits.py",str(inp),str(cache),str(stage)],
+                          timeout=timeout,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"})
+
+def provider_outage(message):
+    text = message.casefold()
+    return any(token in text for token in ("maxlag","http error 429","http error 503",
+                 "http error 502","http error 504","timed out","temporary failure in name resolution"))
 
 def inventory():
     return json.loads(command("node","scripts/player-portrait-inventory.mjs",output=True))
@@ -104,6 +118,7 @@ def run(args):
             path.unlink()
     results = Counter()
     staged = []
+    stop_reason = None
     for index in range(0,len(chosen),args.batch):
         remaining = int(deadline-time.monotonic())
         if remaining < 30:
@@ -117,13 +132,21 @@ def run(args):
         stage.mkdir()
         inp = stage/"inventory.json"
         save(inp, {**initial,"missing":rows})
+        error = None
         try:
-            command(sys.executable,"scripts/collect-player-portraits.py",str(inp),str(cache),str(stage),timeout=min(remaining,180))
-            outcomes = load(stage/"outcomes.json", {})
-            photos = load(stage/"portraits.json", {})
+            completed = collect_batch(inp,cache,stage,min(remaining,180))
+            print(completed.stdout,flush=True)
+            if completed.returncode:
+                error = completed.stdout[-2000:] or f"collector exit {completed.returncode}"
+            outcomes = load(stage/"outcomes.json", {}) if not error else {}
+            photos = load(stage/"portraits.json", {}) if not error else {}
         except (subprocess.SubprocessError, OSError, ValueError) as exc:
             outcomes, photos = {}, {}
-            print("Provider batch failed:", type(exc).__name__, str(exc)[:300], flush=True)
+            error = f"{type(exc).__name__}: {exc}"[:2000]
+        if error:
+            print("Provider batch failed:",error,flush=True)
+            if provider_outage(error) or "TimeoutExpired" in error:
+                stop_reason = "provider_cooldown"
         accepted = {}
         for row in rows:
             id_ = row["id"]
@@ -141,11 +164,13 @@ def run(args):
                 result = "manual_image_identity_review"
             results[result] += 1
             held[id_] = record(row,result,held.get(id_,{}),datetime.now(timezone.utc),
-                               {"outcome":outcome,"previous":prior.get(id_,{})})
+                               {"outcome":outcome,"previous":prior.get(id_,{}),**({"providerError":error} if error else {})})
         save(stage/"portraits.json",accepted)
         if accepted:
             staged.append(stage)
         save(state/"held.json",held)
+        if stop_reason:
+            break  # do not hammer a provider reporting overload; resume on next scheduled run
     added = 0
     if args.apply and staged:
         before = load(CATALOG)
@@ -161,7 +186,8 @@ def run(args):
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
-              "nextScheduled":"daily 02:17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
+              "nextScheduled":"every three hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
+              "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
               "results":dict(results),"added":added,"apply":args.apply,
               "coverage":current["coverage"],"missing":len(pending),
               "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run",
