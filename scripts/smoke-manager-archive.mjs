@@ -112,7 +112,8 @@ try {
     await page.locator("[data-best-manager]").getByRole("link",{name:"Christoph Daum",exact:true}).waitFor();
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
-    await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
+    await world.locator("tbody").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
+    await world.locator("[data-world-manager-award]").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
     assert.equal(await world.locator("tbody tr").count(),23);
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
     await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
