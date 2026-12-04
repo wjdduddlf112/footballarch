@@ -107,7 +107,8 @@ test("historical Premier League assignments use documented club and date windows
 
 test("manager assessments preserve scope, rankings, source citations and independent awards", () => {
   const playerIds = new Set(read("players/search.json")[0].map(row => row[0]));
-  const tiers = ["S","A+","A0","A-","B+","B0","B-","C+","C0","C-","D"];
+  const tiers = ["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
+  const tierIndex = tier => tiers.indexOf(String(tier).replace(/^([ABC])0$/,"$1"));
   const index = read("managers/index.json");
   assert(Object.keys(managers).every(id => !playerIds.has(id) && (!managers[id].playerId || playerIds.has(managers[id].playerId))));
   for (const [key,edition] of Object.entries(assessments.editions)) {
@@ -123,14 +124,14 @@ test("manager assessments preserve scope, rankings, source citations and indepen
       assert(row.competitions.every(competition => index.records[row.id].some(record =>
         record.competition === competition && record.season === year && record.eligible)));
       assert(row.competitions.some(competition => assessments.editions[competition+"-"+year]?.rankings.some(result =>
-        result.id === row.id && tiers.indexOf(result.tier) >= 0 && tiers.indexOf(result.tier) <= 3)));
+        result.id === row.id && tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3)));
     }
   }
   for (const edition of [...Object.values(assessments.editions),...Object.values(assessments.world)]) {
     assert(edition.context);
     assert(edition.rankings.filter(row => row.bestManager).length <= 1);
-    assert(edition.rankings.every((row,i) => row.rank === i+1 && tiers.includes(row.tier) &&
-      (!i || tiers.indexOf(row.tier) >= tiers.indexOf(edition.rankings[i-1].tier)) &&
+    assert(edition.rankings.every((row,i) => row.rank === i+1 && tierIndex(row.tier) >= 0 &&
+      (!i || tierIndex(row.tier) >= tierIndex(edition.rankings[i-1].tier)) &&
       (!row.bestManager || row.rank === 1) && row.reason && row.tactic &&
       row.status === edition.status && row.sources.length && row.sources.every(source => source.startsWith("https://"))));
   }
@@ -255,4 +256,22 @@ test("1999-2008 UCL covers all eligible fixtures, coach records, rankings and ex
   }
   const liverpool=managerCompetitionRecords(read("managers/ucl-2001-02.json")).filter(r=>r.team==="liverpool");
   assert.deepEqual(liverpool.map(r=>managers[r.id].nameOriginal).sort(),["Gérard Houllier","Phil Thompson"]);
+});
+
+
+test("UCL has complete manager assessments, one winner, and canonical tiers for all 27 seasons", () => {
+  const keys = Object.keys(assessments.editions).filter(key => key.startsWith("ucl-"));
+  assert.equal(keys.length,27);
+  const directory = read("managers/index.json");
+  for (const key of keys) {
+    const rows = assessments.editions[key].rankings;
+    const records = managerCompetitionRecords(read("managers/"+key+".json")).filter(row=>row.eligible);
+    assert.equal(rows.length,records.length,key);
+    assert.equal(rows.filter(row=>row.bestManager).length,1,key);
+    for (const row of rows) {
+      assert(!/^[ABC]0$/.test(row.tier),key);
+      assert(records.some(record=>record.id===row.id&&record.team===row.team),key);
+      assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
+    }
+  }
 });
