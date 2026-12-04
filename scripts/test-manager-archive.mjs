@@ -108,7 +108,7 @@ test("historical Premier League assignments use documented club and date windows
 test("manager assessments preserve scope, rankings, source citations and independent awards", () => {
   const playerIds = new Set(read("players/search.json")[0].map(row => row[0]));
   const tiers = ["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
-  const tierIndex = tier => tiers.indexOf(String(tier).replace(/^([ABC])0$/,"$1"));
+  const tierIndex = tier => tiers.indexOf(tier);
   const index = read("managers/index.json");
   assert(Object.keys(managers).every(id => !playerIds.has(id) && (!managers[id].playerId || playerIds.has(managers[id].playerId))));
   for (const [key,edition] of Object.entries(assessments.editions)) {
