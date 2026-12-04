@@ -91,7 +91,7 @@ try {
     assert.equal(await page.locator(".archive-pitch .archive-slot").count(),11);
     assert.equal(await best.locator(".manager-evidence").count(),0);
     assert(await best.locator(".xi-manager-team .team-label").isVisible());
-    assert((await best.innerText()).includes("잠정 평가"));
+    assert.doesNotMatch(await best.innerText(),/잠정 평가|확정 평가/);
     const pitchBox = await page.locator(".archive-pitch").boundingBox();
     const awardBox = await best.boundingBox();
     assert(width >= 1091 ? awardBox.x >= pitchBox.x + pitchBox.width - 1 : awardBox.y >= pitchBox.y + pitchBox.height - 1);
@@ -129,8 +129,8 @@ try {
     await rejected.locator("tbody tr").first().locator("summary").click();
     assert(await rejected.locator("tbody tr").first().locator(".manager-reason").isVisible());
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
-    await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
-    await page.getByRole("heading",{name:"잠정 명예의 전당 (확정·잠정 합산)",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"명예의 전당",exact:true}).waitFor();
+    assert.equal(await page.getByRole("heading",{name:/잠정 명예의 전당|확정 명예의 전당/}).count(),0);
     await page.goto(new URL("clubs.html?id=manchester-united",root).href);
     const club = page.locator("#club-content");
     await club.locator("#club-season").waitFor();
