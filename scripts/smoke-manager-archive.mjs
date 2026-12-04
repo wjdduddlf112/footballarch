@@ -30,6 +30,22 @@ try {
     const photo = page.locator(".profile-header img.player-photo");
     assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 120; }));
     await page.getByRole("link",{name:/CC BY-SA 3\.0/}).waitFor();
+    if (width === 390) {
+      const managerId = "m-club-460efec42b0878a2";
+      const playerId = "p-31de12740d42f090e2d4";
+      const route = "managers.html?id=" + managerId;
+      await pageAt(route);
+      assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+      const playerLink = page.getByRole("link",{name:"선수 프로필",exact:true});
+      assert((await playerLink.getAttribute("href")).endsWith("id=" + playerId));
+      await playerLink.click();
+      const reverse = page.getByRole("link",{name:"감독 프로필",exact:true});
+      await reverse.waitFor();
+      assert((await reverse.getAttribute("href")).endsWith("id=" + managerId));
+      await page.route("**/assets/collection/manager-portraits/" + managerId + ".webp", request => request.abort());
+      await reverse.click();
+      await page.getByLabel("등록 사진 없음").waitFor();
+    }
     await pageAt("managers.html?view=compare&a=m-fjelstul-168&b=m-fjelstul-151");
     assert.match(await page.locator("#manager-comparison").innerText(),/Guus Hiddink/);
     assert.match(await page.locator("#manager-comparison").innerText(),/Şenol Güneş/);

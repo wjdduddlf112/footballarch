@@ -23,10 +23,11 @@ const sourceLink = (url,text) => /^https:\/\//.test(url || "") ?
 function profile(manager,index,world) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
-    `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" alt="">` : "";
+    `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" loading="lazy" decoding="async" alt="" data-image-fallback="">` :
+    '<span class="player-photo photo-placeholder" aria-label="등록 사진 없음"></span>';
   const details = `<div class="profile-header">${photo}<div>
     <p class="muted">${escape(manager.born)} · ${manager.nationalities.map(nationality).join(" · ") || "—"}</p>
-    ${portrait ? sourceLink(portrait.source,portrait.credit + " · " + portrait.license) : ""}
+    ${portrait ? sourceLink(portrait.source,(portrait.playerPortrait ? "선수 프로필 사진 · " : "") + portrait.credit + " · " + portrait.license) : ""}
     <p><a href="./managers.html?view=compare&amp;a=${encodeURIComponent(manager.id)}">감독 비교</a>
     ${manager.playerId ? ` · <a href="${escape(profileLink(manager.playerId))}">선수 프로필</a>` : ""}</p></div></div>`;
   const table = gridTable(["시즌 · 대회","팀","경기 확인 기간","경기","승","무","패","득점","실점","티어","순위"],manager.records.map(row => [
