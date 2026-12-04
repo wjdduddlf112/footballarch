@@ -1,4 +1,4 @@
-name: Nationality second evidence pass
+name: Nationality third evidence pass
 on:
   push:
     branches: [data/nationality-continuation-20261204]
@@ -14,11 +14,12 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          python3 scripts/import-nationality-continuation-pass2.py
+          python3 -m pip install duckdb
+          python3 scripts/import-nationality-continuation-pass3.py
           node scripts/build-player-directory.mjs
           node scripts/build-manager-directory.mjs
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/player-nationalities.json data/players data/managers/index.json data/managers/coverage.json audit/nationality-20261204-continuation-pass2.json
-          if ! git diff --cached --quiet; then git commit -m "Register second-pass nationality evidence"; git push origin HEAD:data/nationality-continuation-20261204; fi
+          git add data/player-nationalities.json data/players data/managers/index.json data/managers/coverage.json audit/nationality-20261204-continuation-pass3.json
+          if ! git diff --cached --quiet; then git commit -m "Register third-pass nationality evidence"; git push origin HEAD:data/nationality-continuation-20261204; fi
