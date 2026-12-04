@@ -114,7 +114,14 @@ try {
     const world = page.locator("[data-world-managers]");
     await world.locator("tbody").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
     await world.locator("[data-world-manager-award]").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
-    assert.equal(await world.locator("tbody tr").count(),23);
+    assert.equal(await world.locator("[data-world-selected] tbody tr").count(),23);
+    const rejected = world.locator("[data-world-not-selected]");
+    assert.equal(await rejected.getAttribute("open"),null);
+    assert.equal(await rejected.locator("tbody tr").count(),13);
+    await rejected.locator("summary").click();
+    assert(await rejected.locator("tbody tr").first().isVisible());
+    await rejected.locator("tbody tr").first().locator("summary").click();
+    assert(await rejected.locator("tbody tr").first().locator(".manager-reason").isVisible());
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
     await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
     await page.getByRole("heading",{name:"잠정 명예의 전당 (확정·잠정 합산)",exact:true}).waitFor();

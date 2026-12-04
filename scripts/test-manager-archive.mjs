@@ -296,16 +296,48 @@ test("UEL has complete manager assessments, one winner, and canonical tiers for 
   }
 });
 
- test("World Manager 2021-24 provisional selections and non-selections cover all candidates", () => {
-  const {world} = read("manager-assessments.json");
-  for (const [season,selected,pending] of [["2021-22",22,20],["2022-23",24,20],["2023-24",23,13]]) {
-    const entry=world[season];
-    assert.equal(entry.status,"draft_unapproved");
-    assert.equal(entry.rankings.length,selected);
-    assert.equal(entry.notSelected.length,pending);
-    assert.equal(entry.rankings.filter(row=>row.bestManager).length,1);
-    const ids=[...entry.rankings,...entry.notSelected].map(row=>row.id);
-    assert.equal(new Set(ids).size,ids.length);
-    assert(entry.notSelected.every((row,i)=>row.status==="draft_unapproved" && managers[row.id] && ["B+","B","B-","C+","C","C-"].includes(row.tier) && row.rank===selected+i+1 && row.reason && row.sources.length));
+test("All competition editions and populated world seasons obey manager assessment policy", () => {
+  const tiers = ["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
+  const clubCompetitions = ["premierleague","laliga","seriea","bundesliga","ligue1","ucl","uel","uecl"];
+  const years = Array.from({length:27},(_,i) => (1999+i)+"-"+String(2000+i).slice(-2));
+  const expected = [...clubCompetitions.flatMap(c => (c === "uecl" ? years.slice(-5) : years).map(s => c+"-"+s)),...Array.from({length:7},(_,i) => "worldcup-"+(2002+i*4))];
+  const index = read("managers/index.json");
+  assert.deepEqual(Object.keys(assessments.editions).sort(),expected.sort());
+  for (const [key,edition] of Object.entries(assessments.editions)) {
+    assert.equal(edition.rankings.filter(row=>row.bestManager).length,1,key);
+    assert(edition.rankings[0].bestManager,key);
+    const covered = new Set([...edition.rankings,...(edition.held || [])].map(r => r.id+":"+r.team));
+    for (const record of managerCompetitionRecords(read("managers/"+key+".json")).filter(r=>r.eligible))
+      assert(covered.has(record.id+":"+record.team),key+" missing "+record.id+":"+record.team);
+    for (const row of edition.rankings) {
+      assert.deepEqual(index.records[row.id].find(r=>r.competition+"-"+r.season===key && r.team===row.team)?.assessment,row,key);
+    }
+  }
+  const top = new Set(tiers.slice(0,4));
+  for (const [season,entry] of Object.entries(assessments.world)) {
+    assert(years.includes(season),season);
+    const candidates = new Set(clubCompetitions.flatMap(c=>(assessments.editions[c+"-"+season]?.rankings || []).filter(r=>top.has(r.tier)).map(r=>r.id)));
+    const selected=entry.rankings, rejected=entry.notSelected || [], held=entry.held || [];
+    const all=[...selected,...rejected,...held];
+    assert.equal(new Set(all.map(r=>r.id)).size,all.length,season+" duplicate candidate");
+    assert.deepEqual(all.map(r=>r.id).sort(),[...candidates].sort(),season+" candidate coverage");
+    assert.equal(selected.filter(r=>r.bestManager).length,1,season);
+    assert(selected[0].bestManager,season);
+    assert(selected.every(r=>top.has(r.tier)),season);
+    assert(rejected.every(r=>tiers.includes(r.tier)&&!top.has(r.tier)&&!r.bestManager),season);
+    for (const [i,row] of [...selected,...rejected].entries()) {
+      assert.equal(row.rank,i+1,season);
+      assert(managers[row.id] && row.reason && row.tactic && row.sources?.length && row.sources.every(s=>s.startsWith("https://")),season+" "+row.id);
+      assert(row.competitions?.length && row.competitions.every(c=>clubCompetitions.includes(c)),season+" "+row.id);
+      assert.equal(row.status,entry.status,season);
+      if(i) assert(tiers.indexOf(row.tier)>=tiers.indexOf([...selected,...rejected][i-1].tier),season+" tier order");
+    }
+    for (const row of held) assert(managers[row.id] && row.reason && row.sources?.length,season);
+  }
+  // Draft construction is allowed, but the explicit release gate never treats missing seasons as complete.
+  if (process.env.MANAGER_ARCHIVE_FINAL === "1") {
+    assert.deepEqual(Object.keys(assessments.world).sort(),years, "Missing world manager seasons");
+    assert(Object.values(assessments.editions).every(e=>e.status==="approved"),"Competition reviews remain provisional");
+    assert(Object.values(assessments.world).every(e=>e.status==="approved"),"World reviews remain provisional");
   }
 });
