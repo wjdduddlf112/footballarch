@@ -1,0 +1,69 @@
+name: Apply reviewed club crest artifact
+on:
+  push:
+    branches: [archive/club-emblems-external-20261205]
+    paths: ['.github/workflows/apply-reviewed-club-emblems-isolated.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: club-crest-review
+          run-id: 47392494458
+          github-token: ${{ github.token }}
+          path: crest-review
+      - name: Apply individually reviewed same-club fallback images
+        run: |
+          python <<'PY'
+          import json, shutil
+          from pathlib import Path
+          from PIL import Image
+          p=Path('data/clubs.json')
+          before=json.loads(p.read_text()); catalog=json.loads(p.read_text())
+          review=json.loads(Path('crest-review/research.json').read_text())
+          approved={
+            'mura':('4e66f274f547446bdc7c54b9f445dc4eedbd5ea869babca74a5d0b7b3e26d3d2','https://commons.wikimedia.org/wiki/File:N%C5%A0_Mura.png','https://www.uefa.com/uefaconferenceleague/news/0277-158ca2b56344-7a67e6f3ca47-1000--club-facts-mura/','NŠ Mura (founded 2012); club name printed on crest; season identity corroborated by UEFA. Commons PD textlogo; trademark rights retained.'),
+            'zalgiris':('7b74c8f9980819ab0ef4daa01f9624bb6e37fe2581ca3ff80415a4229ba50437','https://commons.wikimedia.org/wiki/File:Vmfdzalgiris2.jpg','https://fkzalgiris.lt/istorija/','VMFD Žalgiris renamed FK Žalgiris in 2014; 2022-23 UEFA club identity https://www.uefa.com/uefaconferenceleague/news/0278-15f6196a497b-12205c996c42-1000--club-facts-zalgiris/ . Same post-2009 entity; older crest only. Commons PD ineligible; trademark rights retained.')
+          }
+          for x in review:
+              cid=x['canonicalId']
+              if cid not in approved: continue
+              digest,source,identity,note=approved[cid]
+              assert x['status']=='acquired_pending_identity_and_visual_review' and x['sha256']==digest and x['source']==source and x['license']=='Public domain'
+              assert any(c in x['categories'] for c in ['Category:PD textlogo','Category:PD ineligible'])
+              src=Path('crest-review/images')/(digest+'.webp')
+              with Image.open(src) as im:
+                  im.load()
+                  assert im.format=='WEBP' and min(im.size)>=36 and list(im.size)==[x['width'],x['height']]
+              dst=Path('assets/collection/clubs')/(cid+'-commons.webp')
+              assert not dst.exists() and not catalog[cid].get('image')
+              shutil.copyfile(src,dst)
+              catalog[cid].update(image='./'+str(dst),source=source,license='Public domain',licenseUrl=source,credit=x['credit'],modifications=x['modifications'],historicalStatus='fallback_date_unverified',identitySource=identity,identityNote=note)
+              x.update(status='approved_same_club_fallback',identitySource=identity,identityNote=note,appliedImage='./'+str(dst))
+          assert {k for k in catalog if catalog[k]!=before[k]}==set(approved)
+          p.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+          remaining=[dict(row,researchStatus=x['status'],reason=x.get('reason','resolved')) for x in review if x['canonicalId'] not in approved for row in x['rows']]
+          assert len(remaining)==221 and sum(x['used'] for x in remaining)==123
+          Path('audit/club-emblem-research-20261205.json').write_text(json.dumps({'baselineCommit':'c91775616493657884e32e65932e7ba5c7aa3913','sourceRun':47392494458,'sourceArtifact':15871811467,'review':review,'remaining':remaining,'summary':{'beforeMissing':223,'afterMissing':221,'beforeUsedMissing':125,'afterUsedMissing':123,'beforeCanonicalMissing':79,'afterCanonicalMissing':77,'newLocalImages':2,'historicalExact':0,'sameClubFallbacks':2}},ensure_ascii=False,indent=2)+'\n')
+          PY
+          node scripts/audit-club-emblems.mjs crest-review/applied-audit.json
+          git diff --stat
+      - name: Commit reviewed images and metadata to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/clubs.json assets/collection/clubs/mura-commons.webp assets/collection/clubs/zalgiris-commons.webp audit/club-emblem-research-20261205.json
+          git commit -m 'Restore two licensed same-club crest fallbacks and record remaining research'
+          git push origin HEAD:archive/club-emblems-external-20261205
