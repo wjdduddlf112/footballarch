@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {existsSync, readFileSync} from "node:fs";
+import {setTimeout as sleep} from "node:timers/promises";
+
+const {BEFORE_SHA, GITHUB_SHA: expected, GITHUB_REPOSITORY: repository, SITE_URL: site} = process.env;
+const git = (...args) => execFileSync("git", args, {encoding: "utf8"});
+const api = endpoint => JSON.parse(execFileSync("gh", ["api", `repos/${repository}/${endpoint}`],
+  {encoding: "utf8", timeout: 25_000}));
+const mainSha = () => api("git/ref/heads/main").object.sha;
+const publicFile = /^(?:assets\/|data\/|[^/]+\.html$)/;
+const monitorFile = /^(?:\.nojekyll|\.github\/workflows\/(?:auto-retry-pages|verify-pages)\.yml|scripts\/ci-verify-pages\.mjs)$/;
+
+assert.equal(git("rev-parse", "HEAD").trim(), expected);
+let paths = [];
+const hasBase = BEFORE_SHA && !/^0+$/.test(BEFORE_SHA);
+if (hasBase) {
+  try {
+    git("cat-file", "-e", BEFORE_SHA + "^{commit}");
+  } catch {
+    git("fetch", "--no-tags", "--depth=1", "origin", BEFORE_SHA);
+  }
+  paths = git("diff", "--name-only", "--no-renames", "-z", BEFORE_SHA, expected).split("\0").filter(Boolean);
+}
+const files = [...new Set(["index.html", "assets/app.js", ...paths.filter(path => publicFile.test(path))])];
+if (hasBase && !paths.some(path => publicFile.test(path) || monitorFile.test(path))) {
+  console.log("No public archive files changed.");
+  process.exit(0);
+}
+
+const pages = api("pages");
+assert.equal(pages.build_type, "legacy");
+assert.deepEqual(pages.source, {branch: "main", path: "/"});
+const deadline = Date.now() + 9 * 60_000;
+let remaining = files;
+let matchedBuild = false;
+
+async function matches(path) {
+  const url = new URL(path.split("/").map(encodeURIComponent).join("/"), site);
+  url.searchParams.set("ci-deploy", `${expected}-${Date.now()}`);
+  try {
+    const response = await fetch(url, {cache: "no-store", signal: AbortSignal.timeout(15_000)});
+    if (!existsSync(path)) return response.status === 404;
+    return response.ok && readFileSync(path).equals(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    console.log(`${path}: ${error.message}`);
+    return false;
+  }
+}
+
+do {
+  if (mainSha() !== expected) {
+    console.log("A newer main revision is responsible for Pages verification.");
+    process.exit(0);
+  }
+  const build = api("pages/builds/latest");
+  if (build.commit === expected && build.status === "errored") {
+    throw new Error(`GitHub Pages reported an error for ${expected}`);
+  }
+  if (build.commit === expected && build.status === "built") {
+    matchedBuild = true;
+    const unmatched = [];
+    for (let start = 0; start < remaining.length; start += 8) {
+      const batch = remaining.slice(start, start + 8);
+      const results = await Promise.all(batch.map(matches));
+      unmatched.push(...batch.filter((_, index) => !results[index]));
+    }
+    remaining = unmatched;
+    if (remaining.length === 0) {
+      if (mainSha() !== expected) {
+        console.log("main advanced during verification. The newer run will check its deployment.");
+        process.exit(0);
+      }
+      console.log(`GitHub Pages built ${expected} and serves ${files.length} matching paths.`);
+      process.exit(0);
+    }
+    console.log(`Waiting for Pages to serve ${remaining.length} of ${files.length} paths.`);
+  } else {
+    console.log(`Waiting for ${expected}; latest Pages build is ${build.commit} (${build.status}).`);
+  }
+  await sleep(10_000);
+} while (Date.now() < deadline);
+
+throw new Error(matchedBuild ? `Published content differs for: ${remaining.join(", ")}` :
+  `GitHub Pages did not report a successful build for ${expected}.`);

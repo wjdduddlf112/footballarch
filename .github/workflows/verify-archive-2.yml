@@ -3,90 +3,78 @@ name: Verify Football Archive
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'assets/**'
-      - 'data/**'
-      - '*.html'
-      - 'scripts/*archive-2.mjs'
-      - 'scripts/build-player-directory.mjs'
-      - 'scripts/*manager*.mjs'
-      - 'scripts/import-*.py'
-      - 'scripts/audit-world-candidate-evidence.mjs'
-      - 'scripts/verify-*.mjs'
-      - 'audit/uefa-xi-selection-discrepancies-2-0-2.json'
-      - '.github/workflows/verify-archive-2.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: archive-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   archive:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      browsers: ${{ steps.scope.outputs.browsers }}
+      plan: ${{ steps.scope.outputs.plan }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The first parent of GitHub's PR merge commit is the tested base.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select checks for the tested tree
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            node scripts/ci-archive.mjs plan --full
+          else
+            node scripts/ci-archive.mjs plan
+          fi
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.archive == 'true'
         with:
           node-version: '22'
-      - name: Validate the public archive and derived records
-        run: |
-          node scripts/build-player-directory.mjs
-          node scripts/build-manager-directory.mjs
-          git diff --exit-code -- data/players data/managers/index.json data/managers/coverage.json
-          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
-          node scripts/audit-global-player-structure.mjs
-          node scripts/verify-world-integration.mjs
-          node scripts/verify-held-same-date-groups.mjs
-          node scripts/audit-world-candidate-evidence.mjs
-          git diff --exit-code -- audit/world-candidate-evidence-summary-2-1-0.json
-      - name: Cross-check season audits and UEFA Best XI
-        run: |
-          node scripts/verify-bundesliga-2002-03-draft.mjs
-          node scripts/verify-bundesliga-2005-06-draft.mjs
-          node scripts/verify-uefa-best-xi-completeness.mjs
-          node scripts/verify-ucl-2008-09-2016-17-audit.mjs
-          node scripts/verify-uel-2008-09-2016-17-audit.mjs
-          node scripts/verify-ucl-2017-18-2025-26-audit.mjs
-          node scripts/verify-uel-2017-18-2025-26-audit.mjs
+      - name: Validate selected data and derived records
+        if: steps.scope.outputs.archive == 'true'
+        env:
+          ARCHIVE_PLAN: ${{ steps.scope.outputs.plan }}
+        run: node scripts/ci-archive.mjs archive
+
   browsers:
     needs: archive
+    if: needs.archive.outputs.browsers == 'true'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Install Playwright driver for the bundled browsers
         run: npm install --prefix "$RUNNER_TEMP/archive-browser" --no-package-lock playwright@1.56.1
-      - name: Verify desktop and mobile browser flows
+      - name: Verify selected browser flows against this revision
         shell: bash
         env:
+          ARCHIVE_PLAN: ${{ needs.archive.outputs.plan }}
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/archive-browser/node_modules/playwright/index.mjs
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/archive-http.log" 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
-          node scripts/smoke-archive-2.mjs
-          PLAYWRIGHT_ENGINE=webkit node scripts/smoke-archive-2.mjs
-          node scripts/smoke-manager-archive.mjs
-          PLAYWRIGHT_ENGINE=webkit node scripts/smoke-manager-archive.mjs
-          export SITE_URL=http://127.0.0.1:8765/
-          node scripts/verify-ucl-2006-07-live.mjs
-          node scripts/browser_smoke_bundesliga_2009_10.cjs
-          node scripts/verify-pl-2000-01-live.mjs
-          node scripts/verify-bundesliga-2002-03-live.mjs
-          node scripts/verify-bundesliga-2005-06-live.mjs
-          for season in 2000-01 2003-04 2004-05 2007-08 2008-09 2009-10 2015-16; do
-            node "scripts/verify-ligue1-$season-browser.mjs"
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            curl -fsS http://127.0.0.1:8765/ >/dev/null && break
+            sleep 1
           done
-          for year in {2012..2019}; do
-            season="$year-$(printf '%02d' "$(( (year+1)%100 ))")"
-            node "scripts/verify-uefa-$season-live.mjs"
-          done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/ci-archive.mjs browsers
