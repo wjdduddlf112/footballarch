@@ -296,16 +296,16 @@ test("UEL has complete manager assessments, one winner, and canonical tiers for 
   }
 });
 
- test("World Manager 2021-24 provisional selections and pending candidates remain distinct", () => {
+ test("World Manager 2021-24 provisional selections and non-selections cover all candidates", () => {
   const {world} = read("manager-assessments.json");
-  for (const [season,selected,pending] of [["2021-22",16,26],["2022-23",18,26],["2023-24",18,18]]) {
+  for (const [season,selected,pending] of [["2021-22",22,20],["2022-23",24,20],["2023-24",23,13]]) {
     const entry=world[season];
     assert.equal(entry.status,"draft_unapproved");
     assert.equal(entry.rankings.length,selected);
-    assert.equal(entry.reviewPending.length,pending);
+    assert.equal(entry.notSelected.length,pending);
     assert.equal(entry.rankings.filter(row=>row.bestManager).length,1);
-    const ids=[...entry.rankings,...entry.reviewPending].map(row=>row.id);
+    const ids=[...entry.rankings,...entry.notSelected].map(row=>row.id);
     assert.equal(new Set(ids).size,ids.length);
-    assert(entry.reviewPending.every(row=>row.status==="review_pending" && managers[row.id]));
+    assert(entry.notSelected.every((row,i)=>row.status==="draft_unapproved" && managers[row.id] && ["B+","B","B-","C+","C","C-"].includes(row.tier) && row.rank===selected+i+1 && row.reason && row.sources.length));
   }
 });

@@ -113,7 +113,7 @@ try {
     await page.goto(new URL("world.html?season=2023-24&view=managers",root).href);
     const world = page.locator("[data-world-managers]");
     await world.getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
-    assert.equal(await world.locator("tbody tr").count(),18);
+    assert.equal(await world.locator("tbody tr").count(),23);
     await page.goto(new URL("hall-of-fame.html?view=managers",root).href);
     await page.getByRole("heading",{name:"확정 명예의 전당",exact:true}).waitFor();
     await page.getByRole("heading",{name:"잠정 명예의 전당 (확정·잠정 합산)",exact:true}).waitFor();

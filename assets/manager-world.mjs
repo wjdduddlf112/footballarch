@@ -20,7 +20,7 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
       return;
     }
     root.innerHTML = '<section class="panel manager-compact">' +
-      `<p class="small muted">${edition.status === "approved" ? "확정 평가" : "잠정 평가"} · ${edition.rankings.length}명 선정${edition.reviewPending?.length ? " · "+edition.reviewPending.length+"명 추가 검토 대기" : ""}</p><p class="small muted">${escape(edition.context)}</p>` +
+      `<p class="small muted">${edition.status === "approved" ? "확정 평가" : "잠정 평가"} · ${edition.rankings.length}명 선정${edition.notSelected?.length ? " · "+edition.notSelected.length+"명 미선정" : edition.reviewPending?.length ? " · "+edition.reviewPending.length+"명 추가 검토 대기" : ""}</p><p class="small muted">${escape(edition.context)}</p>` +
       gridTable(["순위","감독","구단","티어","평가 근거"],edition.rankings.map(row => [
         row.rank,label(master,row.id),team(row.team,season),managerTierBadge(row.tier),`<details><summary>근거</summary>${assessmentDetails(row)}</details>`
        ])) + '</section><div data-world-manager-award></div>';
