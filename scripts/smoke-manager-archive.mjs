@@ -118,7 +118,7 @@ try {
     const rejected = world.locator("[data-world-not-selected]");
     assert.equal(await rejected.getAttribute("open"),null);
     assert.equal(await rejected.locator("tbody tr").count(),13);
-    await rejected.locator("summary").click();
+    await rejected.locator(":scope > summary").click();
     assert(await rejected.locator("tbody tr").first().isVisible());
     await rejected.locator("tbody tr").first().locator("summary").click();
     assert(await rejected.locator("tbody tr").first().locator(".manager-reason").isVisible());
