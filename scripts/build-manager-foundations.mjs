@@ -155,8 +155,15 @@ for (const [competition,seasons] of competitions) {
       }).filter(Boolean))];
       const roles = [...new Map(games.flatMap(row=>documentedRoles(record,row))
         .map(row=>[row.role+"|"+(row.start || row.date)+"|"+row.source,row])).values()];
+      const byShape = new Map();
+      for (const [reported,count] of record.formations) {
+        const shape = reported.split(" ",1)[0];
+        byShape.set(shape,(byShape.get(shape) || 0) + count);
+      }
+      const formationShapeCounts = [...byShape].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
       return {...record, goalsForPerMatch:record.gf/record.matches, goalsAgainstPerMatch:record.ga/record.matches,
-        stages, mostUsedFormations:record.formations.filter(([,count])=>count===record.formations[0]?.[1]).map(([shape])=>shape),
+        stages, formationShapeCounts,
+        mostUsedFormations:formationShapeCounts.filter(([,count])=>count===formationShapeCounts[0]?.[1]).map(([shape])=>shape),
         matchesWithFormations:formations, documentedRoles:roles,
         matchdaySources:[...new Set(games.flatMap(game=>[game.home,game.away]
           .filter(side=>side.team===record.team).map(side=>side.managerSource || game.source || edition.source.url)))],

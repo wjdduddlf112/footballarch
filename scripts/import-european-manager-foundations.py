@@ -217,10 +217,11 @@ def changes_for(key, reports, profile_cache, tm, master, known_teams, catalog, r
                                         verificationStatus="source_matched")
                     elif not bdf_assignments:
                         held.append({"match":id_,"team":team,"reason":error,"source":source})
-                if re.fullmatch(r"\d(?:-\d){2,4}",tm_row["formation"][i] or ""):
-                    if not team_row.get("formation"):
-                        team_row["formation"] = tm_row["formation"][i]
-                    if team_row["formation"] == tm_row["formation"][i]:
+                formation = " ".join((tm_row["formation"][i] or "").split())
+                shape = re.fullmatch(r"(\d(?:-\d){2,4})(?: (?:Attacking|Defending|Diamond|double 6|flat))?",formation,re.I)
+                if shape and sum(map(int,shape[1].split("-"))) == 10:
+                    team_row.setdefault("formation",formation)
+                    if team_row["formation"] == formation:
                         team_row.setdefault("formationSource",source)
             if evidence := confirmed.get((id_,team)):
                 manager_id = evidence["managerId"]
