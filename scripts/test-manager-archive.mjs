@@ -108,7 +108,7 @@ test("historical Premier League assignments use documented club and date windows
 test("manager assessments preserve scope, rankings, source citations and independent awards", () => {
   const playerIds = new Set(read("players/search.json")[0].map(row => row[0]));
   const tiers = ["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
-  const tierIndex = tier => tiers.indexOf(String(tier).replace(/^([ABC])0$/,"$1"));
+  const tierIndex = tier => tiers.indexOf(tier);
   const index = read("managers/index.json");
   assert(Object.keys(managers).every(id => !playerIds.has(id) && (!managers[id].playerId || playerIds.has(managers[id].playerId))));
   for (const [key,edition] of Object.entries(assessments.editions)) {
@@ -273,5 +273,22 @@ test("UCL has complete manager assessments, one winner, and canonical tiers for 
       assert(records.some(record=>record.id===row.id&&record.team===row.team),key);
       assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
     }
+  }
+});
+
+test("UEL has complete manager assessments, one winner, and canonical tiers for all 27 seasons", () => {
+  const keys = Object.keys(assessments.editions).filter(key => key.startsWith("uel-"));
+  assert.equal(keys.length,27);
+  const directory = read("managers/index.json");
+  for (const key of keys) {
+    const edition=assessments.editions[key], rows=edition.rankings;
+    const records=managerCompetitionRecords(read("managers/"+key+".json")).filter(row=>row.eligible);
+    assert.equal(rows.filter(row=>row.bestManager).length,1,key);
+    for (const row of rows) {
+      assert(!/^[ABC]0$/.test(row.tier),key);
+      assert(records.some(record=>record.id===row.id&&record.team===row.team),key);
+      assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
+    }
+    for (const row of records) assert(rows.some(r=>r.id===row.id&&r.team===row.team)||(edition.held||[]).some(r=>r.id===row.id&&r.team===row.team),key+" "+row.id);
   }
 });
