@@ -31,6 +31,10 @@
 - 기준 감독 전원의 원어명과 활동 팀을 검토하고, 당시 최신 637개 ID까지 공식 경기 이력, Wikidata 생년월일·시민권, 출처가 있는 감독 경력과 대조했습니다. 병렬 작업에서 뒤이어 추가된 6개 ID는 최신 기록을 보존했습니다. 감독 사진은 Commons의 재사용 가능 파일과 동일 인물로 확인된 기존 선수 사진을 사용했습니다. 기존 선수 사진을 재사용한 경우 페이지에 출처를 표시합니다. 선수·감독 연결은 출생일과 구단 이력 또는 공통 외부 식별자로 확인했습니다. [감독 필드별 조사 기록](../audit/profile-integration/managers.json)
 - 전체 선수에게 기록된 구단 정보가 있습니다. 표의 소속 이력은 별도 출처로 구단 기간을 보강한 인원입니다. 같은 구단으로 들어오고 나간 날짜가 연달아 확인된 13,477개 구간을 추가했습니다. 기존 유소년·초기 이력을 보존했습니다. 이적 자료에 임대가 명시되지 않은 구간의 임대 여부는 미확인 상태입니다. [구단 기간 근거](../audit/profile-integration/player-careers.json)
 
+## 국가 레지스트리
+
+영국 등 프로필에 추가된 현행 국가 19곳에 국기 파일을 등록했습니다. 콩고민주공화국은 기존 DR Congo 항목에서 전체 명칭도 찾을 수 있으며 콩고공화국과 구분합니다. 영국 국적과 잉글랜드 출생·대표팀도 별도 항목을 유지합니다. 체코슬로바키아, 동독, 소련, 유고슬라비아 사회주의 연방공화국과 유고슬라비아 연방공화국은 정확한 이미지 응답이 확인될 때까지 기존 국가명만 표시합니다.
+
 ## 검증 및 재개
 
 `node scripts/build-player-directory.mjs`로 선수 프로필과 검색을 다시 생성합니다. `node scripts/audit-profile-coverage.mjs`로 등록률을 집계하고 `python scripts/verify-profile-integration.py --external-report <경로>`로 JSON, 참조, 로컬 WebP 및 외부 URL을 검사합니다. 사진 추가에는 기존 `scripts/collect-player-portraits.py`와 `scripts/apply-player-portraits.py`를 사용했습니다.

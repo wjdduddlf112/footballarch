@@ -197,6 +197,11 @@ test("published image catalogs resolve to attributed local files", () => {
     local(row);
   }
   assert.notEqual(flags.SCG.image,flags.SRB.image);
+  assert(flags.GBR.names.includes("United Kingdom"));
+  assert.notEqual(flags.GBR.image,flags.ENG.image);
+  assert(flags.COD.names.includes("Democratic Republic of the Congo"));
+  assert(flags.CGO.names.includes("Republic of the Congo"));
+  assert.notEqual(flags.COD.image,flags.CGO.image);
 });
 
 test("source corrections resolve to the established profiles and preserve season-age computation", () => {
