@@ -1,0 +1,31 @@
+name: Verify published Football Archive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: football-archive-pages-verification
+  cancel-in-progress: true
+
+jobs:
+  published:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm the branch deployment and published files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE_SHA: ${{ github.event.before }}
+          SITE_URL: https://wjdduddlf112.github.io/footballarch/
+        run: node scripts/ci-verify-pages.mjs

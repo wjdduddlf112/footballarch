@@ -1,18 +1,13 @@
 name: Verify PL 2021-22 DRAFT
 on:
   push:
-    branches: [main, draft/pl-2021-22-research]
+    branches: [draft/pl-2021-22-research]
     paths:
       - data/premierleague-2021-22.json
       - audit/player-research/premierleague-2021-22-*
       - scripts/verify-pl-2021-22-draft.mjs
       - .github/workflows/verify-pl-2021-22-draft.yml
-  pull_request:
-    paths:
-      - data/premierleague-2021-22.json
-      - audit/player-research/premierleague-2021-22-*
-      - scripts/verify-pl-2021-22-draft.mjs
-      - .github/workflows/verify-pl-2021-22-draft.yml
+  workflow_dispatch:
 jobs:
   verify:
     runs-on: ubuntu-latest

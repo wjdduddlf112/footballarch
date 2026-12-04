@@ -26,13 +26,13 @@ jobs:
         run: |
           set -euo pipefail
           branch_sha="$(gh api "repos/${REPO}/git/ref/heads/main" --jq ".object.sha")"
-          runs="$(gh api "repos/${REPO}/actions/runs?per_page=100")"
-          active_pages="$(jq '[.workflow_runs[] | select(.name == "pages build and deployment" and (.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending" or .status == "requested"))] | length' <<< "$runs")"
+          runs="$(gh api "repos/${REPO}/actions/runs?branch=main&event=dynamic&per_page=30")"
+          active_pages="$(jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and (.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending" or .status == "requested"))] | length' <<< "$runs")"
           if (( active_pages > 0 )); then
             echo "A Pages run is currently active; skipping to avoid concurrent publishing."
             exit 0
           fi
-          latest="$(jq -c --arg sha "$branch_sha" '[.workflow_runs[] | select(.name == "pages build and deployment" and .head_sha == $sha)] | sort_by(.created_at) | last // empty' <<< "$runs")"
+          latest="$(jq -c --arg sha "$branch_sha" '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .head_sha == $sha)] | sort_by(.created_at) | last // empty' <<< "$runs")"
           if [[ -z "$latest" || "$latest" == "null" ]]; then
             echo "No Pages run associated with current main HEAD; do not retry stale commits."
             exit 0
@@ -58,6 +58,16 @@ jobs:
           build_passed="$(jq '[.jobs[] | select(.name == "build" and .conclusion == "success")] | length' <<< "$jobs")"
           if (( deploy_failed == 0 || build_passed == 0 )); then
             echo "Only automated retries of successful-build/failed-deployment cases are allowed."
+            exit 0
+          fi
+          run="$(gh api "repos/${REPO}/actions/runs/${run_id}")"
+          if ! jq -e --arg sha "$branch_sha" --argjson attempt "$attempt" \
+            '.head_sha == $sha and .conclusion == "failure" and .run_attempt == $attempt' <<< "$run"; then
+            echo "The selected Pages run changed while checking its jobs."
+            exit 0
+          fi
+          if [[ "$(gh api "repos/${REPO}/git/ref/heads/main" --jq ".object.sha")" != "$branch_sha" ]]; then
+            echo "main advanced while checking the failed run."
             exit 0
           fi
           echo "Re-running only failed jobs for Pages workflow run $run_id; no changes to site data."
