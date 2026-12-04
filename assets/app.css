@@ -382,11 +382,12 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visi
 #world-subtitle { min-block-size:1lh; }
 body:has(:is(#world-content,#manager-content)[aria-busy="true"]) > .site-footer { visibility:hidden; }
 
-#manager-results .datagrid { table-layout:fixed; min-inline-size:535px; }
-#manager-results .datagrid :is(td,th):nth-child(1) { width:40%; }
-#manager-results .datagrid :is(td,th):nth-child(2) { width:39%; }
-#manager-results .datagrid td { white-space:normal; }
-#manager-results .datagrid tbody tr { content-visibility:auto; contain-intrinsic-block-size:auto 41px; }
+#manager-results .datagrid { display:block; min-inline-size:535px; }
+#manager-results .datagrid :is(thead,tbody) { display:block; }
+#manager-results .datagrid tr { display:grid; grid-template-columns:40% 39% 21%; }
+#manager-results .datagrid td { white-space:normal; align-content:center; }
+#manager-results .datagrid tbody { content-visibility:auto; contain-intrinsic-block-size:auto var(--manager-group-height); }
+#manager-results .datagrid tbody:not(:last-of-type) tr:last-child td { border-bottom:1px solid var(--line); }
 .manager-compare-controls select { inline-size:min(20rem,100%); }
 #manager-content .archive-toolbar select[name="club"] { inline-size:min(18rem,100%); }
 

@@ -18,6 +18,6 @@ Each route runs three times in a fresh browser context. Set `BENCHMARK_REPEATS` 
 
 Mobile World Class traces attributed the initial shift to the subtitle making the content start lower and to the footer leaving the viewport. The World shell reserves the subtitle line and holds the footer while the route is busy.
 
-The manager directory initially assembled 694 rows in one task on the measured revision. It now renders the same table in frame-sized batches and reapplies the active sort when the rows finish. The comparison page reuses the manager option labels and constrains the intrinsic width of its selectors. The manager Hall starts its data and rendering modules together and aggregates the Hall totals in one pass after eligibility checks.
+The manager directory initially assembled 694 rows in one task on the measured revision. It now renders one table in frame-sized row groups, skips layout of off-screen groups, and reapplies the active sort to all rows when they finish. The table retains its heading, row and cell semantics. The comparison page reuses the manager option labels and constrains the intrinsic width of its selectors. The manager Hall starts its data and rendering modules together and aggregates the Hall totals in one pass after eligibility checks.
 
 A pending crest or portrait uses its existing box and shows a muted fill. Loading or exhausting a candidate changes the artwork inside that box. The catalog paths, contents and in-document cache policy remain those used by the existing archive.

@@ -97,21 +97,36 @@ function directory(managers) {
   };
   function renderRows(candidates) {
     const headings = ["감독","국적","수록 팀·대회 기록"];
-    const batchSize = 18;
+    const batchSize = 24;
     result.innerHTML = `<p class="muted small">${candidates.length}명</p>` +
-      (candidates.length ? gridTable(headings,candidates.slice(0,batchSize).map(row)) : '<p class="empty">검색 결과 없음</p>');
-    const table = result.querySelector("table");
-    const body = table?.tBodies[0];
+      (candidates.length ? gridTable(headings,[]) : '<p class="empty">검색 결과 없음</p>');
     content.setAttribute("aria-busy","false");
+    const table = result.querySelector("table");
+    if (!table) return;
+
+    // Row groups are visually contained off screen. Explicit roles retain the
+    // native table relationships in browsers that infer semantics from CSS.
+    table.setAttribute("role","table");
+    table.tHead.setAttribute("role","rowgroup");
+    const header = table.tHead.rows[0];
+    header.setAttribute("role","row");
+    for (const cell of header.cells) cell.setAttribute("role","columnheader");
+
+    function makeRows(group) {
+      const html = group.map(manager => '<tr role="row">' + row(manager).map(cell =>
+        '<td role="cell">' + cell + "</td>").join("") + "</tr>").join("");
+      return `<tbody role="rowgroup" style="--manager-group-height:${group.length * 45}px">${html}</tbody>`;
+    }
+
+    const first = candidates.slice(0,batchSize);
+    table.tBodies[0].outerHTML = makeRows(first);
     if (candidates.length <= batchSize) return;
 
     table.setAttribute("aria-busy","true");
     let offset = batchSize;
     function appendRows() {
       if (!table.isConnected) return;
-      const html = candidates.slice(offset,offset+batchSize).map(manager =>
-        "<tr>" + row(manager).map(cell => "<td>" + cell + "</td>").join("") + "</tr>").join("");
-      body.insertAdjacentHTML("beforeend",html);
+      table.insertAdjacentHTML("beforeend",makeRows(candidates.slice(offset,offset+batchSize)));
       offset += batchSize;
       if (offset < candidates.length) requestAnimationFrame(appendRows);
       else {
@@ -121,6 +136,7 @@ function directory(managers) {
     }
     requestAnimationFrame(appendRows);
   }
+
   const render = () => {
     const filter = Object.fromEntries([...controls.querySelectorAll("input,select")].map(el => [el.name,el.value]));
     const query = normalizeName(filter.q);
