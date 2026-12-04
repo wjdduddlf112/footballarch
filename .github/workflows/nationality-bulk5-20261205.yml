@@ -1,0 +1,35 @@
+name: Nationality bulk fifth pass
+on:
+  push:
+    branches: [data/nationality-bulk-20261205]
+    paths: ['.github/workflows/nationality-bulk5-20261205.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install parquet reader
+        run: python -m pip install duckdb==1.4.2
+      - name: Collect and cross-check nationality evidence
+        run: python scripts/nationality-bulk5-20261205.py
+      - name: Rebuild player directory
+        run: node scripts/build-player-directory.mjs
+      - name: Commit only nationality-related data
+        shell: bash
+        run: |
+          git add data/player-nationalities.json data/players/search.json data/players/profiles audit/nationality-bulk5-20261205.json
+          git diff --quiet || { echo "Unexpected unstaged change"; git diff --stat; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Apply verified bulk nationality evidence and rebuild indexes"
+          git push origin HEAD:refs/heads/data/nationality-bulk-20261205
