@@ -1,0 +1,43 @@
+# Football Archive automation
+
+## Status and safety
+
+This is an initial Phase 1 implementation, not an operational sign-off for all seven phases. Main and existing subjective evaluations must remain untouched until the workflow is verified. The workflow is intended to collect at 02:17 UTC (11:17 KST) daily after merge; manual dispatch accepts a 1–100 identity limit. A run stages changes in an isolated checkout and validates them before any publication. No LLM, private server, paid API, or personal token is required for collection.
+
+## Player photos
+
+Reuse player-portrait-inventory.mjs, collect-player-portraits.py, apply-player-portraits.py and build-player-directory.mjs. The automation wrapper processes prioritized canonical IDs in groups of five, 25 identities by default, 60 HTTP attempts per group including retries, 10 minutes collection budget; the full job is capped at 25 minutes. Existing source outcomes are attached to new holds. Successful API results are cached for 14 days, persisted across runs using Actions cache. Network errors retry 1–7 days; other failures retry 14–90 days. Changes to identity evidence permit earlier retry. No result is permanently excluded. Cache eviction may reset this history; durable persistence independent of Actions cache remains a follow-up.
+
+Existing source identity/club/date/citizenship and attribution checks are retained. Automated staging additionally requires Commons structured depiction of only the subject, no listed restrictions, and a license link (except Public domain). Metadata corroboration is not visual identity proof; uncertain images remain held for manual review. Original file URL and SHA1 are recorded, converted bytes are checked for duplicates. Local registered image decoding and attribution are audited; remote image health and deeper existing-image rights checks remain incomplete. No original full-sized image is stored.
+
+## Running and publication
+
+Local commands (from repository root with Python, Pillow, Node):
+- python scripts/test-automation-player-portraits.py
+- python scripts/automation-player-portraits.py --limit 5 --batch 5
+- python scripts/automation-player-portraits.py --limit 5 --batch 5 --apply (only in an isolated checkout)
+
+Pull requests execute offline validation. On main, scheduled runs and workflow dispatch run live collection, generate an allowlisted binary patch, run archive tests and compare new structural issues against the pre-run baseline. Failed validation blocks publication. Reports and patch are uploaded to the Actions run; cache stores retry state. No-data runs do not commit or deploy.
+
+Publication is disabled unless repository variable FOOTBALL_ARCHIVE_AUTO_PUBLISH is exactly true. The publish job checks the Pages source (legacy branch main root), verifies that main still matches the collection base, applies the tested patch, and pushes without force. Branch protection must permit the normal push; do not bypass it. It explicitly requests a Pages build and polls for the expected SHA. GitHub's default token push alone does not trigger Pages. This REST request path MUST be verified in a real run before enabling recurring publication. If Pages write or build request fails, leave automatic publication disabled and migrate to a standard custom Pages workflow with explicit deploy-pages, or use a narrowly scoped credential only if truly necessary. A failed Pages build after a successful push leaves the validated commit in main; deployment must be retried explicitly. Do not claim production has updated until build succeeds.
+
+Repository settings observed: public repository, main default branch, auto-merge disabled; README specifies legacy Pages main/root. Actual Pages configuration and branch protection have not yet been inspected through an authorized API. No settings changed.
+
+## Cost and operations
+
+Standard hosted Linux runners for public repositories are free; artifacts/cache have separate quotas and retention. Daily validation (10 min max) plus collection (25 min max) means an upper bound of 1,050 runner-minutes per 30 days excluding publication; actual usage should be measured. Artifacts retained 7 days. GitHub may evict caches; scheduled workflows in inactive public repositories are disabled after 60 days. Schedules may be delayed. No paid services or LLM usage.
+- https://docs.github.com/en/actions/concepts/billing-and-usage
+- https://docs.github.com/en/actions/reference/limits
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build
+
+## Remaining phases
+
+Phase 2: inspect manager-master, assessment and playerLink schemas; build manager-specific identity and career checks; reuse only verified same-person images.
+Phase 3: historical crest and country-symbol source adapters, time-scope and license verification.
+Phase 4: pinned licensed dataset ingestion with existing nationality importer; career/statistics scope and source checks.
+Phase 5: existing manager import adapters with confirmed match/date/club checks.
+Phase 6: source-specific match and statistics import with null/zero preservation.
+Phase 7: expanded audit tests, all reference and asset validations, durable report state, periodic audit workflow.
+All phases beyond initial player automation and existing audit integration remain unimplemented; never substitute fabricated values.

@@ -7,6 +7,7 @@ from hashlib import sha256
 from html import unescape
 import io
 import json
+import os
 from pathlib import Path
 import re
 from threading import Lock
@@ -60,12 +61,17 @@ class Sources:
         cache.mkdir(parents=True,exist_ok=True)
         self.next_request = 0.0
         self.request_lock = Lock()
+        self.request_count = 0
+        self.request_limit = int(os.environ.get("FOOTBALL_ARCHIVE_REQUEST_LIMIT", "0"))
 
     def get(self,url,limit):
         for repetition in range(3):
             with self.request_lock:
                 time.sleep(max(0,self.next_request-time.monotonic()))
-                wait = 0.20 if urlsplit(url).netloc in MEDIA_HOSTS else 0.40
+                if self.request_limit and self.request_count >= self.request_limit:
+                    raise RuntimeError("Wikimedia request budget exhausted")
+                self.request_count += 1
+                wait = 0.50 if self.request_limit else (0.20 if urlsplit(url).netloc in MEDIA_HOSTS else 0.40)
                 self.next_request = time.monotonic() + wait
             try:
                 with urlopen(Request(url,headers={"User-Agent":AGENT,"Accept-Encoding":"identity"}),timeout=20) as handle:
@@ -404,8 +410,11 @@ def stage_photo(id_,row,info_by_file,depictions,sources,reserved):
             status = "commons_depicts_a_different_subject"
             continue
         identification = image_identity(row,name,caption)
-        if not identification and depicted == {person}:
+        if depicted == {person}:
             identification = "commons_structured_depiction"
+        if len(depicted) > 1:
+            status = "multiple_depicted_subjects"
+            continue
         if not identification:
             status = "image_subject_not_corroborated"
             continue
@@ -443,7 +452,8 @@ def stage_photo(id_,row,info_by_file,depictions,sources,reserved):
                 **({"licenseUrl":url} if url else {}),**({"restrictions":restriction} if restriction else {})}
         result = {"portrait":item,"file":id_+".webp","sha256":sha256(image).hexdigest(),
                   "description":caption[:500],"identity":row["proof"],"imageIdentity":identification,
-                  "priority":row["priority"],"name":row["name"]}
+                  "priority":row["priority"],"name":row["name"],
+                  "originalFile":{"url":info["url"],"sha1":info.get("sha1"),"width":info.get("width"),"height":info.get("height")}}
         return "staged",(key,image,result)
     return status,None
 

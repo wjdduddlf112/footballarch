@@ -27,7 +27,8 @@ def add(stage_paths):
     existing = legacy | registry
     directory = {row[0]:row for row in load(Path("data/players/search.json"))[0]}
     redirects = load(Path("data/players/redirects.json"))
-    assets = {sha256(Path(row["image"]).read_bytes()).hexdigest() for row in existing.values()}
+    assets = {sha256(Path(row["image"]).read_bytes()).hexdigest() for row in existing.values()
+              if row["image"].startswith("./") and Path(row["image"]).is_file()}
     audit = load(AUDIT) if AUDIT.is_file() else {}
     verified_people = {row["identity"]["wikidata"] for row in audit.values()}
     sources = {row["source"] for row in existing.values()}
@@ -63,7 +64,7 @@ def add(stage_paths):
             assets.add(digest)
             verified_people.add(subject)
             additions[id_] = {"image":"./"+str(destination),**photo}
-            audit[id_] = {k:record[k] for k in ("sha256","identity","priority","imageIdentity") if k in record}
+            audit[id_] = {k:record[k] for k in ("sha256","identity","priority","imageIdentity","originalFile") if k in record}
     for source,destination in items:
         shutil.copyfile(source,destination)
     write(CATALOG,registry | additions)
