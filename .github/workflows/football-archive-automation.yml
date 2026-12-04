@@ -6,6 +6,10 @@ on:
       - 'scripts/test-automation-*'
       - 'scripts/*player-portraits.py'
       - '.github/workflows/football-archive-automation.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/football-archive-automation.yml'
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
