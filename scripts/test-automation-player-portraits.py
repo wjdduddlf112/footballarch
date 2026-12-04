@@ -32,6 +32,17 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(fail["attempts"],1)
         self.assertEqual(auto.record(self.a,"provider_error",fail,self.now)["attempts"],2)
 
+    def test_provider_retry_is_due_on_next_cycle(self):
+        first = auto.record(self.a,"provider_error",{},self.now)
+        self.assertEqual(first["nextAttempt"],auto.iso(self.now+timedelta(hours=2)))
+        self.assertEqual(auto.select(self.inventory,{"a":first},self.now+timedelta(hours=4),1),[self.a])
+        repeated = auto.record(self.a,"provider_error",first,self.now+timedelta(hours=4))
+        self.assertEqual(repeated["nextAttempt"],auto.iso(self.now+timedelta(hours=8)))
+        self.assertTrue(auto.provider_outage("ValueError: maxlag"))
+        self.assertTrue(auto.provider_outage("HTTP Error 429"))
+        self.assertFalse(auto.provider_outage("birth_date_mismatch"))
+        self.assertEqual(auto.record(self.a,"staged",first,self.now)["nextAttempt"],auto.iso(self.now+timedelta(hours=4)))
+
     def test_atomic_checkpoint(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)/"nested"/"held.json"
