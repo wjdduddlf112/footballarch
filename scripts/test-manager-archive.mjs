@@ -275,3 +275,20 @@ test("UCL has complete manager assessments, one winner, and canonical tiers for 
     }
   }
 });
+
+test("UEL has complete manager assessments, one winner, and canonical tiers for all 27 seasons", () => {
+  const keys = Object.keys(assessments.editions).filter(key => key.startsWith("uel-"));
+  assert.equal(keys.length,27);
+  const directory = read("managers/index.json");
+  for (const key of keys) {
+    const edition=assessments.editions[key], rows=edition.rankings;
+    const records=managerCompetitionRecords(read("managers/"+key+".json")).filter(row=>row.eligible);
+    assert.equal(rows.filter(row=>row.bestManager).length,1,key);
+    for (const row of rows) {
+      assert(!/^[ABC]0$/.test(row.tier),key);
+      assert(records.some(record=>record.id===row.id&&record.team===row.team),key);
+      assert.deepEqual(directory.records[row.id].find(record=>record.competition+"-"+record.season===key&&record.team===row.team)?.assessment,row,key);
+    }
+    for (const row of records) assert(rows.some(r=>r.id===row.id&&r.team===row.team)||(edition.held||[]).some(r=>r.id===row.id&&r.team===row.team),key+" "+row.id);
+  }
+});

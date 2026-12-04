@@ -71,7 +71,8 @@ try {
     await page.locator("[data-manager-season]").getByRole("link",{name:"Myung-bo Hong",exact:true}).waitFor();
     await page.getByText("확인 경기 104건 · 연장전 포함 · 승부차기 별도",{exact:true}).waitFor();
     await page.goto(new URL("index.html?league=uel&season=1999-00&view=managers",root).href);
-    await page.getByText("이 시즌에 확인된 감독 기록이 없습니다.",{exact:true}).waitFor();
+    await page.locator('[data-manager-season] a[href*="m-club-934a98fa366c773c"]').waitFor();
+    await page.getByText("확인 경기 69건",{exact:false}).waitFor();
     await page.getByRole("button",{name:"선수·감독 검색"}).click();
     const search = page.getByRole("dialog");
     await search.getByRole("searchbox").fill("히딩크");
