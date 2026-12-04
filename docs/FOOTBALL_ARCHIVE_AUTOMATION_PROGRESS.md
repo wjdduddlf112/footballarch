@@ -4,6 +4,10 @@ Initial base main: f0196989ab2711ceba7e554fc13f73786acf138c.
 Phase 1 PR #170 merged into main as e8e8f302eeb5af8ee5ca90619ccd4e4f3d76778b.
 Codex audit branch had no unique commits. Corrections branch diverged with 1 unique commit; sampled manager and player image files are absent from main. Preserve for separate conflict-aware review. Concurrent main changes were confined to manager-assessments.json; no subjective rating changes in this PR.
 
+## Continuous retry enhancement
+
+A four-hour schedule replaces the original once-daily schedule. Transient failures are due again in 2–24 hours with exponential backoff. Provider-wide overload stops further requests in the current run; later scheduled runs continue. Error output is retained in held evidence. Positive registration and production publication still require verification. This is not a claim that the new schedule has already executed.
+
 ## Actual execution (2026-12-04 UTC)
 
 - PR validation run 47335010571: Python unit tests, syntax, inventory and archive tests passed; collect/publish skipped.
