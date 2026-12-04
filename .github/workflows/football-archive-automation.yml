@@ -39,7 +39,7 @@ jobs:
       - run: node scripts/player-portrait-inventory.mjs > /tmp/player-inventory.json
       - run: node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
   collect:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -68,7 +68,7 @@ jobs:
         run: node scripts/audit-service-completion.mjs > /tmp/before.json
       - name: Collect and apply in isolated checkout
         env:
-          BATCH_LIMIT: ${{ inputs.limit || '25' }}
+          BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '5' || inputs.limit || '25' }}
         run: |
           [[ "$BATCH_LIMIT" =~ ^[0-9]+$ ]] && (( BATCH_LIMIT >= 1 && BATCH_LIMIT <= 100 ))
           python scripts/automation-player-portraits.py --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --apply
