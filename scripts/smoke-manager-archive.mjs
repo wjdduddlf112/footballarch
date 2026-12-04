@@ -14,8 +14,17 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),route);
     };
     await pageAt("managers.html");
-    await page.getByRole("searchbox",{name:"이름"}).fill("히딩크");
     const results = page.locator("#manager-results");
+    if (width === 390) {
+      const count = Number((await results.locator("p").first().innerText()).replace(/[^0-9]/g,""));
+      assert(count > 100);
+      await results.locator("table:not([aria-busy])").waitFor();
+      assert.equal(await results.locator("tbody tr").count(),count);
+      await results.getByRole("button",{name:"수록 팀·대회 기록"}).click();
+      const appearances = await results.locator("tbody td:nth-child(3)").allTextContents();
+      assert.deepEqual(appearances.map(Number),appearances.map(Number).sort((a,b) => a-b));
+    }
+    await page.getByRole("searchbox",{name:"이름"}).fill("히딩크");
     assert.equal(await results.locator("tbody tr").count(),1);
     assert.match(await results.locator(".player-original[lang=ko]").innerText(),/히딩크/);
     await results.getByRole("link",{name:"Guus Hiddink"}).click();
@@ -38,6 +47,8 @@ try {
       const route = "managers.html?id=" + managerId;
       await pageAt(route);
       assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+      const box = el => el.evaluate(node => [node.offsetWidth,node.offsetHeight]);
+      const imageSize = await box(photo);
       const playerLink = page.getByRole("link",{name:"선수 프로필",exact:true});
       assert((await playerLink.getAttribute("href")).endsWith("id=" + playerId));
       await playerLink.click();
@@ -46,7 +57,9 @@ try {
       assert((await reverse.getAttribute("href")).endsWith("id=" + managerId));
       await page.route("**/assets/collection/manager-portraits/" + managerId + ".webp", request => request.abort());
       await reverse.click();
-      await page.getByLabel("등록 사진 없음").waitFor();
+      const fallback = page.getByLabel("등록 사진 없음");
+      await fallback.waitFor();
+      assert.deepEqual(await box(fallback),imageSize);
     }
     await pageAt("managers.html?view=compare&a=m-fjelstul-168&b=m-fjelstul-151");
     assert.match(await page.locator("#manager-comparison").innerText(),/Guus Hiddink/);

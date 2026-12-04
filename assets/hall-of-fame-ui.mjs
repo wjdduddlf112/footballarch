@@ -1,7 +1,7 @@
 import {readJson} from './json-data.mjs?v=20261205-perf';
-import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261203-r5';
-import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-perf';
-import {teamMarkup} from './season.mjs?v=20261205-perf';
+import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261205-stability';
+import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-stability';
+import {teamMarkup} from './season.mjs?v=20261205-stability';
 import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261203-r5';
 
 const content = document.getElementById('world-content');
@@ -134,8 +134,10 @@ current.setAttribute("aria-current","page");
 try {
   if (managerView) {
     document.getElementById("hall-criterion").textContent = "World Class Manager 누적 5시즌 이상 선정 감독";
-    const {mountManagerHall} = await import('./manager-world.mjs?v=20261205-perf');
-    await mountManagerHall(content);
+    const data = import('./manager-data.mjs?v=20261205-stability').then(({loadManagerAssessments,loadManagerMaster}) =>
+      Promise.all([loadManagerAssessments(),loadManagerMaster()]));
+    const [{mountManagerHall},records] = await Promise.all([import('./manager-world.mjs?v=20261205-stability'),data,loadEmblems()]);
+    await mountManagerHall(content,records);
   } else {
     const [archive, clubs] = await Promise.all([
       readJson('./data/world-index.json'), readJson('./data/players/world-teams.json').catch(() => ({})),loadEmblems(),loadPhotos()
@@ -146,4 +148,6 @@ try {
 } catch (error) {
   content.textContent = 'Hall of Fame 기록을 불러올 수 없습니다.';
   console.error(error);
+} finally {
+  content.setAttribute('aria-busy','false');
 }

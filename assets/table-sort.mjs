@@ -61,6 +61,11 @@ export function installTableSorting({tiers,positions}) {
     const state = {index:head.cellIndex,dir:head.getAttribute("aria-sort") === "ascending" ? -1 : 1};
     active.set(key(table),state); apply(table,state);
   });
+  document.addEventListener("datagrid:rows-ready", ({target:table}) => {
+    if (!table.matches("table.datagrid") || !table.tHead) return;
+    const state = active.get(key(table));
+    if (state) apply(table,state);
+  });
   const check = node => {
     if (node.nodeType !== 1 || node.tagName === "TR") return;
     if (node.matches("table.datagrid")) setup(node);

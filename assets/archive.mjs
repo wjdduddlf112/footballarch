@@ -1,4 +1,4 @@
-import {installTableSorting} from "./table-sort.mjs?v=20261203-r3";
+import {installTableSorting} from "./table-sort.mjs?v=20261205-stability";
 
 export const tiers = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
 export const positions = ["GK", "CB", "LB", "RB", "DM", "CM", "CAM", "LW", "RW", "ST"];

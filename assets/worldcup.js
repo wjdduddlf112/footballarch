@@ -2,9 +2,9 @@ import {loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {
   ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
-} from "./archive.mjs?v=20261203-r5";
-import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-perf";
+} from "./archive.mjs?v=20261205-stability";
+import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261205-stability";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-stability";
 
 
 const themes = {
@@ -114,7 +114,7 @@ function render() {
     if (goals) { draw(); return; }
     content.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
     const key = context();
-    import("./tournament.mjs?v=20261205-perf").then(async module => {
+    import("./tournament.mjs?v=20261205-stability").then(async module => {
       const records = await module.scorerData(key);
       if (seq !== request || view !== active) return;
       tournament = module;
@@ -131,7 +131,7 @@ function render() {
   const managers = content.querySelector("[data-manager-season]");
   const bestManager = content.querySelector("[data-best-manager]");
   const managerPanelRoot = managers || bestManager;
-  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-perf").then(module => {
+  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-stability").then(module => {
     if (!managerPanelRoot.isConnected) return;
     if (managers) return module.mountSeasonManagers(managers,"worldcup",year,team);
     return module.mountBestManager(bestManager,"worldcup",year,team);

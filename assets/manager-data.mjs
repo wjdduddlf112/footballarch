@@ -1,5 +1,5 @@
 import {createJsonCache} from "./json-data.mjs?v=20261205-perf";
-import {normalizeName} from "./archive.mjs?v=20261203-r5";
+import {normalizeName} from "./archive.mjs?v=20261205-stability";
 
 const readIndex = createJsonCache(5);
 const readEdition = createJsonCache(3);
@@ -74,9 +74,16 @@ export function managerHonors(world,{includeDrafts = false} = {}) {
       entries.get(row.id).set(season,{...row,season});
     }
   }
-  return [...entries].map(([id,seasons]) => ({id,seasons:[...seasons.values()].sort((a,b) => b.season.localeCompare(a.season)),
-    bestManager:[...seasons.values()].filter(row => row.bestManager).length,
-    tiers:Object.fromEntries(["S","A+","A","A-"].map(tier => [tier,[...seasons.values()].filter(row => (row.tier === "A0" ? "A" : row.tier) === tier).length]))}))
-    .filter(row => row.seasons.length >= 5)
-    .sort((a,b) => b.seasons.length - a.seasons.length || b.bestManager - a.bestManager || a.id.localeCompare(b.id));
+  const honors = [];
+  for (const [id,seasons] of entries) {
+    if (seasons.size < 5) continue;
+    const tiers = {"S":0,"A+":0,"A":0,"A-":0};
+    let bestManager = 0;
+    for (const row of seasons.values()) {
+      tiers[row.tier === "A0" ? "A" : row.tier]++;
+      if (row.bestManager) bestManager++;
+    }
+    honors.push({id,seasons:[...seasons.values()].sort((a,b) => b.season.localeCompare(a.season)),bestManager,tiers});
+  }
+  return honors.sort((a,b) => b.seasons.length - a.seasons.length || b.bestManager - a.bestManager || a.id.localeCompare(b.id));
 }

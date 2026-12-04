@@ -2,9 +2,9 @@ import {createJsonCache,loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {
   ageAt, ageReference, archivedSelection, originalLabel, domestic, distributions, eligible, escape as esc,
   european, matchesAge, normalizeName, normalizeTier, positions, seasonLink, tiers
-} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-perf";
+} from "./archive.mjs?v=20261205-stability";
+import {canonicalClub, competitionLogo, loadEmblems, teamName} from "./emblems.mjs?v=20261205-stability";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-stability";
 
 
 const $ = id => document.getElementById(id);
@@ -61,7 +61,7 @@ async function load() {
   const [seasonData, archive, tournamentModule] = await Promise.all([
     loadSeasonData("./data/" + context() + ".json").catch(() => null),
     archivePath && loadStandings(archivePath).catch(() => null),
-    st.domain === "europe" && import("./tournament.mjs?v=20261205-perf").catch(() => null),
+    st.domain === "europe" && import("./tournament.mjs?v=20261205-stability").catch(() => null),
     loadEmblems()
   ]);
   if (id !== request) return;
@@ -346,7 +346,7 @@ function render() {
   const managers = content.querySelector("[data-manager-season]");
   const bestManager = content.querySelector("[data-best-manager]");
   const managerPanelRoot = managers || bestManager;
-  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-perf").then(module => {
+  if (managerPanelRoot) import("./manager-season.mjs?v=20261205-stability").then(module => {
     if (!managerPanelRoot.isConnected) return;
     if (managers) return module.mountSeasonManagers(managers,st.league,st.season,team);
     return module.mountBestManager(bestManager,st.league,st.season,team);

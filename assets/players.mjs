@@ -1,8 +1,8 @@
-import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-perf";
-import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-perf";
-import {teamMarkup} from "./season.mjs?v=20261205-perf";
-import {careerClubs} from "./club-careers.mjs?v=20261205-perf";
+import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261205-stability";
+import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-stability";
+import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-stability";
+import {teamMarkup} from "./season.mjs?v=20261205-stability";
+import {careerClubs} from "./club-careers.mjs?v=20261205-stability";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;
@@ -133,7 +133,7 @@ async function profile() {
   if (filter) { filter.addEventListener("change",draw); draw(); }
 
   const compareLink = content.querySelector("[data-profile-compare]");
-  import("./manager-data.mjs?v=20261205-perf").then(async ({loadManagerMaster,managerLink}) => {
+  import("./manager-data.mjs?v=20261205-stability").then(async ({loadManagerMaster,managerLink}) => {
     const managers = await loadManagerMaster();
     const links = Object.entries(managers).filter(([,manager]) => manager.playerId === player.id)
       .map(([id]) => `<a class="pill" href="${escape(managerLink(id))}">감독 프로필</a>`).join("");

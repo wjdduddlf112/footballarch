@@ -1,4 +1,4 @@
-import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261203-r5";
+import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261205-stability";
 
 const groups = [
   ["Domestic Leagues", Object.entries(domestic).map(([id,name]) => [name,seasonLink(id,"2025-26")])],
@@ -35,8 +35,8 @@ if (dialog) {
     results.innerHTML = '<p class="muted">검색 중…</p>';
     try {
       const [players,coaching] = await Promise.all([
-        import("./player-data.mjs?v=20261205-perf"),
-        import("./manager-data.mjs?v=20261205-perf")
+        import("./player-data.mjs?v=20261205-stability"),
+        import("./manager-data.mjs?v=20261205-stability")
       ]);
       const [directory,managers] = await Promise.all([
         players.loadDirectory(),coaching.loadManagerMaster().catch(() => ({}))
