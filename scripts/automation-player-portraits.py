@@ -58,7 +58,8 @@ def record(row, result, old, now, evidence=None):
 
 def command(*args, timeout=180, output=False):
     return subprocess.run(args, check=True, timeout=timeout, text=True,
-                          stdout=subprocess.PIPE if output else None).stdout
+                          stdout=subprocess.PIPE if output else None,
+                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"}).stdout
 
 def inventory():
     return json.loads(command("node","scripts/player-portrait-inventory.mjs",output=True))
@@ -99,7 +100,7 @@ def run(args):
     cache = state/"wikimedia-cache"
     cache.mkdir(exist_ok=True)
     for path in cache.iterdir():
-        if path.is_file() and time.time()-path.stat().st_mtime > 30*86400:
+        if path.is_file() and time.time()-path.stat().st_mtime > 14*86400:
             path.unlink()
     results = Counter()
     staged = []
@@ -131,7 +132,9 @@ def run(args):
             photo = photos.get(id_)
             # Existing collector validates identity, attribution and source.
             # Require explicit individual structured depiction for automatic staging.
-            if photo and photo.get("imageIdentity") == "commons_structured_depiction":
+            if (photo and photo.get("imageIdentity") == "commons_structured_depiction"
+                    and not photo["portrait"].get("restrictions")
+                    and (photo["portrait"].get("licenseUrl") or photo["portrait"]["license"].lower()=="public domain")):
                 accepted[id_] = photo
                 result = "staged"
             elif photo:
@@ -158,10 +161,12 @@ def run(args):
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
-              "nextScheduled":"daily 02:17 UTC","selected":len(chosen),"attempted":sum(results.values()),
+              "nextScheduled":"daily 02:17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
               "results":dict(results),"added":added,"apply":args.apply,
               "coverage":current["coverage"],"missing":len(pending),
-              "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run"}
+              "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run",
+              "sourceCommit":command("git","rev-parse","HEAD",output=True).strip(),
+              "requestLimitPerBatch":60}
     save(ROOT/"coverage.json",report)
     save(ROOT/"held.json",held)
     history = load(state/"run-history.json",[])
