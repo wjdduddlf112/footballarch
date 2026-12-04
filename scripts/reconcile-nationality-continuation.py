@@ -36,7 +36,15 @@ for k in changed:
         write(file,au)
 for k,y in mb.items():
     x=m[k]
-    assert x.get("nationalities")==y.get("nationalities"),k
+    if x.get("nationalities")!=y.get("nationalities"):
+        assert k=="m-uel-historical-donofrio" and y["nationalities"]==["Italy","Belgium"] and x["nationalities"]==["Italy"],k
+        x["nationalities"]=y["nationalities"]
+        file=A/"nationality-20261204-continuation.json"; au=read(file)
+        for row in au["managerAccepted"]:
+            if row["id"]==k:
+                row["nationalities"]=y["nationalities"]
+                row["sources"]=list(dict.fromkeys(row["sources"]+["https://www.transfermarkt.us/dominique-donofrio/profil/trainer/711"]))
+        write(file,au)
     assert {a:b for a,b in x.items() if a!="sources"}=={a:b for a,b in y.items() if a!="sources"},k
     x["sources"]=list(dict.fromkeys(x.get("sources",[])+y.get("sources",[]))) if "sources" in x or "sources" in y else []
 write(pp,dict(sorted(p.items())));write(mp,m)
