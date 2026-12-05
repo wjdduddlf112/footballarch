@@ -25,11 +25,18 @@ export function installTableSorting({tiers,positions}) {
     if (!head) return;
     heads.forEach(th => th.removeAttribute("aria-sort"));
     head.setAttribute("aria-sort",dir === 1 ? "ascending" : "descending");
-    const body = table.tBodies[0];
-    const rows = [...body.rows].map(row => ({row,v:value(row.cells[index],head.textContent)}));
+    const bodies = [...table.tBodies];
+    const rows = bodies.flatMap(body => [...body.rows]).map(row => ({row,v:value(row.cells[index],head.textContent)}));
     rows.sort((a,b) => a.v == null || b.v == null ? Number(a.v == null)-Number(b.v == null) :
       dir * (typeof a.v === "number" && typeof b.v === "number" ? a.v-b.v : collator.compare(a.v,b.v)));
-    body.append(...rows.map(r => r.row));
+    // Preserve the size of each body while applying the sort to the whole table.
+    const counts = bodies.map(body => body.rows.length);
+    let offset = 0;
+    bodies.forEach((body,i) => {
+      const end = offset + counts[i];
+      body.append(...rows.slice(offset,end).map(r => r.row));
+      offset = end;
+    });
   }
   function setup(table) {
     if (!table.tHead || table.dataset.sortedReady || table.hasAttribute("data-static")) return;
@@ -60,6 +67,11 @@ export function installTableSorting({tiers,positions}) {
     const head = button.closest("th"), table = head.closest("table");
     const state = {index:head.cellIndex,dir:head.getAttribute("aria-sort") === "ascending" ? -1 : 1};
     active.set(key(table),state); apply(table,state);
+  });
+  document.addEventListener("datagrid:rows-ready", ({target:table}) => {
+    if (!table.matches("table.datagrid") || !table.tHead) return;
+    const state = active.get(key(table));
+    if (state) apply(table,state);
   });
   const check = node => {
     if (node.nodeType !== 1 || node.tagName === "TR") return;

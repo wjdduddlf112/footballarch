@@ -1,6 +1,6 @@
-import {normalizeName} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub,clubParts,teamName} from "./emblems.mjs?v=20261205-perf";
-import {teamMarkup} from "./season.mjs?v=20261205-perf";
+import {normalizeName} from "./archive.mjs?v=20261205-stability";
+import {canonicalClub,clubParts,teamName} from "./emblems.mjs?v=20261205-stability";
+import {teamMarkup} from "./season.mjs?v=20261205-stability";
 
 function seasonPeriods(seasons) {
   const runs = [];

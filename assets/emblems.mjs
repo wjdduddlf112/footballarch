@@ -1,6 +1,6 @@
 import {readJson} from "./json-data.mjs?v=20261205-perf";
-import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261203-r5";
+import {escape, normalizeName, originalLabel} from "./archive.mjs?v=20261205-stability";
+import {buildClubRegistry,splitClubLabel} from "./club-identity.mjs?v=20261205-stability";
 
 let assets = {teams:{}, competitions:{}, photos:{}};
 let portraits = {}, externalPortraits = {}, reference = () => undefined;
@@ -133,16 +133,23 @@ export function photoCredit(id) {
   const linked = externalPortraits[id];
   return linked ? `<a class="photo-credit" href="${escape(linked.source)}" target="_blank" rel="noopener noreferrer">사진 출처 · ${escape(linked.provider)} · 외부 원본 (사용권 미확인)</a>` : "";
 }
-if (typeof document !== "undefined") document.addEventListener("error", event => {
-  const img = event.target;
-  if (img?.tagName !== "IMG" || !Object.hasOwn(img.dataset,"imageFallback")) return;
-  const candidates = JSON.parse(img.dataset.candidates || "[]");
-  if (candidates.length) {
-    const next = candidates.shift();
-    img.dataset.candidates = JSON.stringify(candidates);
-    img.removeAttribute("data-emblem-tone");
-    img.src = next;
-  } else {
-    img.outerHTML = img.classList.contains("player-photo") ? missingPhoto : fallback(img.dataset.imageFallback,img.className);
-  }
-},true);
+if (typeof document !== "undefined") {
+  document.addEventListener("load", event => {
+    const image = event.target;
+    if (image?.tagName === "IMG" && Object.hasOwn(image.dataset,"imageFallback")) image.dataset.imageReady = "";
+  },true);
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (img?.tagName !== "IMG" || !Object.hasOwn(img.dataset,"imageFallback")) return;
+    const candidates = JSON.parse(img.dataset.candidates || "[]");
+    if (candidates.length) {
+      const next = candidates.shift();
+      img.dataset.candidates = JSON.stringify(candidates);
+      img.removeAttribute("data-emblem-tone");
+      delete img.dataset.imageReady;
+      img.src = next;
+    } else {
+      img.outerHTML = img.classList.contains("player-photo") ? missingPhoto : fallback(img.dataset.imageFallback,img.className);
+    }
+  },true);
+}

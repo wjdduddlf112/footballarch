@@ -1,8 +1,7 @@
-import {loadEmblems} from "./emblems.mjs?v=20261205-perf";
-import {escape,gridTable} from "./archive.mjs?v=20261203-r5";
-import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261205-perf";
-import {managerNameMarkup,managerTierBadge,renderManagerAward,assessmentDetails,assessmentContext} from "./manager-season.mjs?v=20261205-perf";
-import {teamMarkup} from "./season.mjs?v=20261205-perf";
+import {escape,gridTable} from "./archive.mjs?v=20261205-stability";
+import {loadManagerAssessments,loadManagerMaster,managerHonors,managerLink} from "./manager-data.mjs?v=20261205-stability";
+import {managerNameMarkup,managerTierBadge,renderManagerAward,assessmentDetails,assessmentContext} from "./manager-season.mjs?v=20261205-stability";
+import {teamMarkup} from "./season.mjs?v=20261205-stability";
 
 const team = (id,season) => teamMarkup({id},season,{link:true});
 const label = (master,id) => managerNameMarkup(master[id],id);
@@ -40,8 +39,7 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
   }
 }
 
-export async function mountManagerHall(root) {
-  const [{world},master] = await Promise.all([loadManagerAssessments(),loadManagerMaster(),loadEmblems()]);
+export function mountManagerHall(root,[{world},master]) {
   const render = rows => rows.length ? gridTable(["감독","선정 시즌 수","S","A+","A0","A-","World Best Manager","선정 기록"],rows.map(row => [
     label(master,row.id),row.seasons.length,row.tiers.S,row.tiers["A+"],row.tiers.A,row.tiers["A-"],row.bestManager,row.seasons.map(item =>
       '<a href="./world.html?view=managers&amp;season=' + encodeURIComponent(item.season) + '">' +

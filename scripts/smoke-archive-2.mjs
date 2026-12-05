@@ -81,13 +81,20 @@ async function emblemFallbackRegression(page) {
   });
   const expected = await Promise.all([dimensions(symbol),dimensions(flag)]);
   const images = /(?:wc-2002-symbol|collection\/flags\/|flagcdn\.com)/;
-  const block = route => route.abort();
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const block = async route => { await pending; await route.abort(); };
   await page.route(images,block);
   try {
-    await open(page,path,".worldcup-edition .cup-symbol.crest-fallback");
+    await open(page,path,".worldcup-edition img.cup-symbol");
+    assert.equal(await symbol.getAttribute("data-image-ready"),null);
+    assert.deepEqual(await Promise.all([dimensions(symbol),dimensions(flag)]),expected);
+    release();
+    await page.locator(".worldcup-edition .cup-symbol.crest-fallback").waitFor();
     await page.locator(".worldcup-hosts .archive-flag.crest-fallback").first().waitFor();
     assert.deepEqual(await Promise.all([dimensions(symbol),dimensions(flag)]),expected);
   } finally {
+    release();
     await page.unroute(images,block);
   }
 }

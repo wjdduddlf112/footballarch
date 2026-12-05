@@ -63,14 +63,18 @@ async function measure(mode,name,iteration) {
   // Chromium interception disables the HTTP cache even when routes only match external URLs.
   // Cold-route metrics are independent of this; applied data caches can still serve the repeat navigation.
   const page=await context.newPage();
+  const pending=new Set();
+  let lastTraffic=Date.now();
+  page.on("request",r=>{pending.add(r);lastTraffic=Date.now();});
+  for(const event of ["requestfinished","requestfailed"])page.on(event,r=>{pending.delete(r);lastTraffic=Date.now();});
   const session=await context.newCDPSession(page);
   await session.send("Network.enable");
   await session.send("Network.emulateNetworkConditions",{offline:false,latency:rtt,downloadThroughput:speed,uploadThroughput:speed});
   await session.send("Emulation.setCPUThrottlingRate",{rate:cpu});
   const [path,selector]=routes[name];
-  await context.addInitScript(selector=>{
+  await context.addInitScript(({selector,trace})=>{
     performance.setResourceTimingBufferSize(2400);
-    window.lab={ready:null,largest:0,layout:[],long:[],parsing:[]};
+    window.lab={ready:null,largest:0,layout:[],long:[],parsing:[],frames:[]};
     const readyObserver=new MutationObserver(()=>{
       if (!document.querySelector(selector)) return;
       lab.ready=performance.now();
@@ -79,17 +83,24 @@ async function measure(mode,name,iteration) {
     readyObserver.observe(document,{childList:true,subtree:true});
     const listen=(type,f)=>new PerformanceObserver(list=>list.getEntries().forEach(f)).observe({type,buffered:true});
     listen("largest-contentful-paint",e=>{lab.largest=e.startTime;});
-    listen("layout-shift",e=>{if(!e.hadRecentInput)lab.layout.push([e.startTime,e.value]);});
+    listen("layout-shift",e=>{if(!e.hadRecentInput)lab.layout.push([e.startTime,e.value,trace && e.sources?.map(s=>({node:s.node?.nodeName,id:s.node?.id,cls:s.node?.className?.baseVal??s.node?.className,prev:s.previousRect?.toJSON(),curr:s.currentRect?.toJSON()}))]);});
     listen("longtask",e=>lab.long.push([e.startTime,e.duration]));
+    if (trace && PerformanceObserver.supportedEntryTypes.includes("long-animation-frame")) listen("long-animation-frame",e=>lab.frames.push({start:e.startTime,d:e.duration,blocking:e.blockingDuration,render:e.renderStart,style:e.styleAndLayoutStart,scripts:e.scripts.map(s=>[s.sourceURL,s.sourceFunctionName,s.duration,s.invokerType])}));
     Response.prototype.json=async function() {
       const raw=await this.text(), start=performance.now();
       try {return JSON.parse(raw);} finally {lab.parsing.push([this.url,performance.now()-start]);}
     };
-  },selector);
+  },{selector,trace:process.env.BENCHMARK_TRACE === "1"});
   try {
     await page.goto(base+path,{waitUntil:"commit"});
     await page.waitForFunction(()=>lab.ready !== null,undefined,{timeout:18000});
-    await page.waitForLoadState("networkidle",{timeout:18000});
+    if (name==="managerDirectory") await page.locator("#manager-results table:not([aria-busy])").waitFor({timeout:18000});
+    lastTraffic=Date.now();
+    const deadline=Date.now()+18000;
+    while(pending.size||Date.now()-lastTraffic<700){
+      if(Date.now()>deadline)throw new Error("Network did not settle");
+      await page.waitForTimeout(75);
+    }
     const result=await page.evaluate(()=>{
       const all=[...performance.getEntriesByType("navigation"),...performance.getEntriesByType("resource")].filter(e=>e.name.startsWith(location.origin));
       const json=all.filter(e=>new URL(e.name).pathname.endsWith(".json"));
@@ -99,7 +110,7 @@ async function measure(mode,name,iteration) {
       const tbt=lab.long.filter(([start])=>start>=fcp).reduce((x,[,length])=>x+Math.max(0,length-50),0);
       return {ready:lab.ready,requests:all.length,kib:all.reduce((x,e)=>x+e.transferSize,0)/1024,
         jsonRequests:json.length,jsonDownload:json.reduce((x,e)=>x+e.duration,0),
-        jsonParse:lab.parsing.reduce((x,[,ms])=>x+ms,0),lcp:lab.largest,cls,tbt,dom:document.querySelectorAll("*").length,
+        jsonParse:lab.parsing.reduce((x,[,ms])=>x+ms,0),lcp:lab.largest,cls,tbt,layout:lab.layout,frames:lab.frames,parsing:lab.parsing,long:lab.long,dom:document.querySelectorAll("*").length,
         resources:all.map(e=>[new URL(e.name).pathname,e.transferSize,Math.round(e.duration)])};
     });
     await session.send("HeapProfiler.collectGarbage");
@@ -159,8 +170,8 @@ async function measure(mode,name,iteration) {
   } finally { await context.close(); }
 }
 try {
-  for(const mode of Object.keys(environments)) for(let i=1;i<=3;i++) {
-    for(const name of Object.keys(routes)) {
+  for(const mode of (process.env.BENCHMARK_MODE?.split(",") || Object.keys(environments))) for(let i=1;i<=Number(process.env.BENCHMARK_REPEATS || 3);i++) {
+    for(const name of (process.env.BENCHMARK_ROUTES?.split(",") || Object.keys(routes))) {
       if (samples.some(sample=>sample.mode===mode && sample.name===name && sample.iteration===i)) continue;
       await measure(mode,name,i);
       await writeFile(output,JSON.stringify(samples,null,2));

@@ -376,3 +376,19 @@ th[aria-sort="ascending"] .sort-down, th[aria-sort="descending"] .sort-up { visi
 .club-season-controls .club-step:hover {color:var(--accent);}
 .club-season-record h3 {margin:1rem 0 .5rem;}
 @media(max-width:600px){.club-season-controls{flex-wrap:wrap;}.club-season-controls label{flex:1 1 120px;}.club-season-controls .season-nav{margin-left:0;}}
+
+
+/* Keep the World heading and the content below it aligned while the route loads. */
+#world-subtitle { min-block-size:1lh; }
+body:has(:is(#world-content,#manager-content)[aria-busy="true"]) > .site-footer { visibility:hidden; }
+
+#manager-results .datagrid { display:block; min-inline-size:535px; }
+#manager-results .datagrid :is(thead,tbody) { display:block; }
+#manager-results .datagrid tr { display:grid; grid-template-columns:40% 39% 21%; }
+#manager-results .datagrid td { white-space:normal; align-content:center; }
+#manager-results .datagrid tbody:not(:first-of-type) { content-visibility:auto; contain-intrinsic-block-size:auto var(--manager-group-height); }
+#manager-results .datagrid tbody:not(:last-of-type) tr:last-child td { border-bottom:1px solid var(--line); }
+.manager-compare-controls select { inline-size:min(20rem,100%); }
+#manager-content .archive-toolbar select[name="club"] { inline-size:min(18rem,100%); }
+
+img[data-image-fallback]:not([data-image-ready]) { background-color:var(--raised); }

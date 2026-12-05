@@ -1,5 +1,5 @@
 import {createJsonCache} from "./json-data.mjs?v=20261205-perf";
-import {normalizeName, positions} from "./archive.mjs?v=20261203-r5";
+import {normalizeName, positions} from "./archive.mjs?v=20261205-stability";
 
 export function playerBucket(value) {
   let hash = 2166136261;
@@ -46,16 +46,22 @@ function sameTail(a, startA, b, startB) {
 
 const searchCache = new WeakMap();
 function searchIndex(directory) {
-  if (!searchCache.has(directory)) searchCache.set(directory,{rows:[],clubs:directory[1].map(normalizeName)});
+  if (!searchCache.has(directory)) searchCache.set(directory,{rows:[],clubs:directory[1].map(normalizeName),countries:new Map()});
   return searchCache.get(directory);
 }
 
-function addSearchRow(directory,{rows,clubs}) {
+const normalizeToken = word => /^[a-z0-9]+$/i.test(word) ? word.toLowerCase() : normalizeName(word);
+
+function addSearchRow(directory,{rows,clubs,countries}) {
   const player = directory[0][rows.length], original = player.slice(1,3);
   const names = original.map(normalizeName);
   const aliases = (player[6] || []).map(normalizeName);
-  const tokens = original.concat(player[6] || []).flatMap(n => String(n).split(/[\s-]+/u).map(normalizeName));
-  const tags = [...names,...aliases,normalizeName(player[3]),normalizeName(player[4]),...(player[8] || []).map(normalizeName),...player[7].map(i => clubs[i])];
+  const tokens = original.concat(player[6] || []).flatMap(n => String(n).split(/[\s-]+/u).map(normalizeToken));
+  const country = name => {
+    if (!countries.has(name)) countries.set(name,normalizeName(name));
+    return countries.get(name);
+  };
+  const tags = [...names,...aliases,normalizeName(player[3]),country(player[4]),...(player[8] || []).map(country),...player[7].map(i => clubs[i])];
   rows.push({player,names,aliases,tokens,tags});
 }
 
@@ -88,6 +94,7 @@ export function directorySearch(directory,text,position = "all",limit = Infinity
   if (!q) return (position === "all" ? directory[0] : directory[0].filter(matchesPosition)).slice(0,limit);
 
   const buckets = Array.from({length:6}, () => []), remaining = [];
+  const canFuzzyMatch = words.length > 1 || q.length >= 4;
   for (const row of searchRows(directory)) {
     const {player,names,aliases,tokens,tags} = row;
     if (!matchesPosition(player)) continue;
@@ -96,7 +103,8 @@ export function directorySearch(directory,text,position = "all",limit = Infinity
     else if (aliases.includes(q)) rank = 1;
     else if (tokens.includes(q) || names.some(n => n.startsWith(q))) rank = 2;
     else if (names.some(n => n.includes(q)) || aliases.some(n => n.includes(q))) rank = 3;
-    else if (words.every(word => tags.some(n => n.includes(word)))) rank = 4;
+    else if (words.length === 1 ? tags.some(n => n.includes(q)) : words.every(word => tags.some(n => n.includes(word)))) rank = 4;
+    else if (!canFuzzyMatch) continue;
     else if (limit < Infinity) { remaining.push(row); continue; }
     else if (words.every(word => tokens.some(token => word === token || near(word,token)))) rank = 5;
     else continue;

@@ -1,9 +1,9 @@
 import {loadSeasonData} from "./json-data.mjs?v=20261205-perf";
-import {competitions,domestic,european,escape,gridTable,seasonLink,eligible} from "./archive.mjs?v=20261203-r5";
-import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261205-perf";
-import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261205-perf";
-import {managerNameMarkup} from "./manager-season.mjs?v=20261205-perf";
-import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261205-perf";
+import {competitions,domestic,european,escape,gridTable,seasonLink,eligible} from "./archive.mjs?v=20261205-stability";
+import {canonicalClub,loadEmblems,nationality,teamName} from "./emblems.mjs?v=20261205-stability";
+import {loadManagerDirectory,loadManagerMaster,managerLink} from "./manager-data.mjs?v=20261205-stability";
+import {managerNameMarkup} from "./manager-season.mjs?v=20261205-stability";
+import {teamMarkup,seasonPlayerTable} from "./season.mjs?v=20261205-stability";
 
 const root = document.getElementById("club-content");
 const query = new URLSearchParams(location.search);

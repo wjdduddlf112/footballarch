@@ -1,4 +1,4 @@
-import {normalizeName} from "./archive.mjs?v=20261203-r5";
+import {normalizeName} from "./archive.mjs?v=20261205-stability";
 
 export function buildClubRegistry(master, catalog) {
   const ids = new Map(), names = new Map();

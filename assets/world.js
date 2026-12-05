@@ -1,9 +1,13 @@
 import {readJson} from "./json-data.mjs?v=20261205-perf";
-import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261203-r5";
-import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261205-perf";
-import {teamMarkup} from "./season.mjs?v=20261205-perf";
+import {escape, gridTable, normalizeName, pitch, positions, profileLink, seasonLink, tierBadge, originalLabel} from "./archive.mjs?v=20261205-stability";
+import {crest, loadEmblems, teamName} from "./emblems.mjs?v=20261205-stability";
+import {teamMarkup} from "./season.mjs?v=20261205-stability";
 
 const content = document.getElementById("world-content");
+const showContent = html => {
+  content.innerHTML = html;
+  content.setAttribute("aria-busy","false");
+};
 const selector = document.getElementById("world-season");
 let db, teams, season, view, position = "ALL";
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
@@ -23,9 +27,11 @@ function loadTeams() {
 }
 
 function loadManagers(target,selectedSeason,options) {
-  import("./manager-world.mjs?v=20261205-perf").then(({mountWorldManagers}) => {
+  import("./manager-world.mjs?v=20261205-stability").then(({mountWorldManagers}) => {
     if (target.isConnected) return mountWorldManagers(target,selectedSeason,options);
-  }).catch(() => { target.textContent = "세계 감독 평가를 불러올 수 없습니다."; });
+  }).catch(() => { target.textContent = "세계 감독 평가를 불러올 수 없습니다."; }).finally(() => {
+    if (target.isConnected) content.setAttribute("aria-busy","false");
+  });
 }
 
 function route() {
@@ -59,7 +65,7 @@ function draw() {
     content.innerHTML = '<p class="empty">세계 선수 기록을 불러오는 중입니다.</p>';
     const placeholder = content.firstElementChild;
     loadTeams().then(() => { if (placeholder.isConnected) draw(); }).catch(() => {
-      placeholder.textContent = "세계 선수 기록을 불러올 수 없습니다.";
+      if (placeholder.isConnected) showContent('<p class="empty">세계 선수 기록을 불러올 수 없습니다.</p>');
     });
     return;
   }
@@ -70,10 +76,10 @@ function draw() {
       return {...row,label:row.slot || row.position,name:originalLabel(p.nameOriginal),
         team:teamName(c),tier:tier.get(row.playerId),crest:crest(c,season),href:profileLink(row.playerId,"world")};
     });
-    content.innerHTML = `<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>
+    showContent(`<section class="panel season-best-xi"><div class="section-heading"><h2>World Best XI</h2>
       <span class="formation-label">${escape(bestXi.formation)}</span></div><div class="xi-stage"><div class="xi-stage-spacer" aria-hidden="true"></div><div class="xi-stage-pitch">${pitch(bestXi.formation,slots)}</div><aside class="xi-manager" data-world-manager-award aria-label="World Best Manager"><p class="small muted">감독 선정 기록 조회 중</p></aside></div>
       ${slots.length ? `<div class="xi-detail-list"><h3>Best XI 선수 기록</h3>${gridTable(["전술 위치","주 포지션","선수","구단","세계 티어"],
-        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section>`;
+        slots.map(slot => [escape(slot.label),escape(slot.primaryPosition),name(slot.playerId),team(slot.club),tierBadge(slot.tier)]))}</div>` : ""}</section>`);
     loadManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
@@ -84,13 +90,13 @@ function draw() {
     return !rows.length ? "" : `<section class="panel"><h2>${pos}</h2>${gridTable(["순위","선수","세계 티어","구단","생년월일"],
       rows.map(row => [escape(row.rank),name(row.playerId),tierBadge(row.tier),team(row.club),escape(person(row.playerId).born)]),{fixed:true})}</section>`;
   }).join("");
-  content.innerHTML = controls + (groups || '<p class="empty">선정 기록 없음</p>');
+  showContent(controls + (groups || '<p class="empty">선정 기록 없음</p>'));
 }
 
 try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
   // A manager deep link can fetch its data alongside the season selector.
-  if (managerView) import("./manager-world.mjs?v=20261205-perf").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
+  if (managerView) import("./manager-world.mjs?v=20261205-stability").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
   [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
   selector.innerHTML = Object.keys(db.seasons).sort().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
@@ -106,6 +112,6 @@ try {
   window.addEventListener("popstate",route);
   route();
 } catch (error) {
-  content.innerHTML = '<p class="empty">세계 선수 기록을 불러올 수 없습니다.</p>';
+  showContent('<p class="empty">세계 선수 기록을 불러올 수 없습니다.</p>');
   console.error(error);
 }
