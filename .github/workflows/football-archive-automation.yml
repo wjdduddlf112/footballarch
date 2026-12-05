@@ -245,6 +245,22 @@ jobs:
           for i in $(seq 1 30); do
             gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" > /tmp/build.json
             if jq -e --arg sha "$EXPECTED" '.commit == $sha and .status == "built"' /tmp/build.json; then
+              python - "$EXPECTED" <<'PYVERIFY'
+          import os, subprocess, sys
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.parse import quote
+          sha = sys.argv[1]
+          urls = subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","-r",sha],text=True).splitlines()
+          base = "https://" + os.environ["GITHUB_REPOSITORY_OWNER"].lower() + ".github.io/" + os.environ["GITHUB_REPOSITORY"].split("/")[1] + "/"
+          def check(path):
+              with urlopen(base+quote(path)+"?revision="+sha,timeout=40) as response:
+                  if response.read()!=Path(path).read_bytes():
+                      raise ValueError("Published bytes differ: "+path)
+          with ThreadPoolExecutor(4) as pool:
+              list(pool.map(check,urls))
+          PYVERIFY
               echo "Pages built $EXPECTED" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
