@@ -90,13 +90,13 @@ function matchDetails(match, scorer, team) {
   const source = scorer?.source || match.source;
   const venue = [match.venue || match.stadium,match.city].filter(Boolean).join(" · ");
   const report = /^https:\/\//.test(source || "");
-  if (!scorer && !venue && !report) return "";
+  if (!scorer && !venue && !report && !match.scorerNote) return "";
   const details = scorer ? scorer.goals.length ? `<ol>${scorer.goals.map(goal =>
     `<li><b>${escape(goal.minute)}′</b> ${escape(goal.name)} · ${team(goal.team)}${goal.penalty ? " · PK" : ""}${goal.ownGoal ? " · 자책골" : ""}</li>`).join("")}</ol>` :
     '<p>경기 중 득점 없음</p>' : "";
   return `<details class="match-details"><summary aria-label="경기 상세">상세</summary>
     <div class="match-detail-content">${venue ? `<p>${escape(venue)}${match.neutral ? " · 중립" : ""}</p>` : ""}
-    ${details}${report ? `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">경기 기록 출처</a>` : ""}</div></details>`;
+    ${details}${match.scorerNote ? `<p>${escape(match.scorerNote)}</p>` : ""}${report ? `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">경기 기록 출처</a>` : ""}</div></details>`;
 }
 
 export function matchMarkup(m,team,scorers = {},leg = "") {
