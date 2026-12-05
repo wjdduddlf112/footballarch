@@ -3,6 +3,7 @@
 import argparse
 import io
 import subprocess
+from urllib.request import urlopen
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from hashlib import sha256
@@ -31,6 +32,33 @@ def save(path, value):
     tmp.replace(path)
 
 
+def reviewed_image(key, manager, candidate, commit):
+    photo = candidate["portrait"]
+    if (
+        manager.get("born") != candidate["born"]
+        or manager["nameOriginal"] != candidate["name"]
+    ):
+        raise ValueError("Reviewed manager identity changed")
+    path = Path("assets/collection/manager-portraits") / (key + ".webp")
+    if photo["image"] != "./" + str(path) or not re.fullmatch("[a-f0-9]{40}", commit):
+        raise ValueError("Invalid reviewed image reference")
+    if path.exists():
+        raw = path.read_bytes()
+    else:
+        url = f"https://raw.githubusercontent.com/wjdduddlf112/footballarch/{commit}/{path}"
+        with urlopen(url, timeout=15) as response:
+            raw = response.read(1000001)
+    if len(raw) > 1000000 or sha256(raw).hexdigest() != candidate["sha256"]:
+        raise ValueError("Reviewed image digest mismatch")
+    with Image.open(io.BytesIO(raw)) as image:
+        if image.format != "WEBP" or min(image.size) < 90:
+            raise ValueError("Invalid reviewed image")
+        image.verify()
+    if not path.exists():
+        path.write_bytes(raw)
+    manager["portrait"] = photo
+
+
 def manager_images(limit, history, now):
     managers = load("data/manager-master.json")
     photos = load("data/emblems.json")["photos"] | load("data/portraits.json")
@@ -38,9 +66,38 @@ def manager_images(limit, history, now):
     outcomes = Counter()
     errors = []
     missing = [key for key, row in managers.items() if not row.get("portrait")]
+    reviewed = load(audit / "verified-manager-assets.json")
     remote = []
+    reviewed_requests = 0
     for key in missing:
         row = managers[key]
+        candidate = reviewed["managers"].get(key)
+        if (
+            candidate
+            and reviewed_requests < limit
+            and history.get(key, {}).get("nextAttempt", "") <= now.isoformat()
+        ):
+            reviewed_requests += 1
+            try:
+                reviewed_image(key, row, candidate, reviewed["commit"])
+                outcomes["reused"] += 1
+                history[key] = {
+                    "type": "manager",
+                    "status": "reused",
+                    "lastAttempt": now.isoformat(),
+                    "provider": "reviewed-repository-asset",
+                    "source": candidate["portrait"]["source"],
+                    "sha256": candidate["sha256"],
+                }
+                continue
+            except (OSError, ValueError) as exc:
+                errors.append(str(exc)[:300])
+                history[key] = {
+                    "type": "manager",
+                    "status": "reviewed_asset_unavailable",
+                    "lastAttempt": now.isoformat(),
+                    "nextAttempt": (now + timedelta(hours=3)).isoformat(),
+                }
         photo = photos.get(row.get("playerId"))
         if (
             photo
