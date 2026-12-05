@@ -352,3 +352,31 @@ test("All competition editions and populated world seasons obey manager assessme
     assert(Object.values(assessments.world).every(e=>e.status==="approved"),"World reviews remain provisional");
   }
 });
+
+test("registered manager portraits resolve to complete local WebP files", () => {
+  for (const [id, manager] of Object.entries(managers)) {
+    const portrait = manager.portrait;
+    if (!portrait?.image) continue;
+    assert.match(portrait.image, /^\.\/assets\/collection\/(?:manager-portraits|portraits)\/[^/]+\.webp$/, id);
+    const bytes = readFileSync(new URL("../" + portrait.image.slice(2), import.meta.url));
+    assert(bytes.length >= 20, id + ": short WebP");
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", id);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", id);
+    assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, id + ": RIFF size");
+    let offset = 12;
+    let hasImage = false;
+    while (offset < bytes.length) {
+      assert(offset + 8 <= bytes.length, id + ": truncated chunk header");
+      const type = bytes.toString("ascii", offset, offset + 4);
+      const size = bytes.readUInt32LE(offset + 4);
+      if (["VP8 ", "VP8L", "ANMF"].includes(type)) hasImage = true;
+      offset += 8 + size + (size % 2);
+      assert(offset <= bytes.length, id + ": truncated chunk");
+    }
+    assert.equal(offset, bytes.length, id + ": chunk alignment");
+    assert(hasImage, id + ": missing image payload");
+    if (portrait.playerPortrait) {
+      assert(portrait.source && portrait.credit && portrait.license, id + ": missing attribution");
+    }
+  }
+});
