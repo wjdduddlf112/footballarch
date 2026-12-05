@@ -115,6 +115,7 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
                 outcomes = load(target/"outcomes.json",{})
                 photos = load(target/"portraits.json",{})
                 # Missing rows are not marked as attempted when discovery stopped early.
+                metrics[route + "_staged"] += len(photos)
                 if route == "discovery" and any(v.get("error") for v in outcomes.values()):
                     blocked.add("discovery")
                 if route == "primary":
@@ -280,6 +281,7 @@ def run(args):
     next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+len(route_errors)+len(blocked),bool(stop_reason),args.limit)
     if args.adaptive:
         save(state/"capacity.json",{"nextCapacity":next_limit,"lastCapacity":capacity,"updated":iso(finished)})
+    routes_used = [r for r in ("primary","fallback","discovery") if metrics[r]]
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
               "nextScheduled":"every three hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
               "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
@@ -288,7 +290,9 @@ def run(args):
               "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run",
               "sourceCommit":command("git","rev-parse","HEAD",output=True).strip(),
               "requestLimitPerBatch":60,"capacity":capacity,"nextCapacity":next_limit if args.adaptive else None,
-              "providerAttempts":dict(metrics),"blockedProviders":sorted(blocked),"providerErrors":route_errors}
+              "providerAttempts":{r:metrics[r] for r in routes_used},
+              "providerYield":{r:{"identitiesAttempted":metrics[r],"photosStaged":metrics[r+"_staged"],
+                                  "fraction":metrics[r+"_staged"]/metrics[r]} for r in routes_used},"blockedProviders":sorted(blocked),"providerErrors":route_errors}
     save(ROOT/"coverage.json",report)
     save(ROOT/"held.json",held)
     history = load(state/"run-history.json",[])

@@ -56,3 +56,9 @@ Trusted main runs write `latest.json`, individual reports under `runs/`, and ret
 Reporting prompt: Read automation-state/latest.json and the referenced Actions run. In Korean, report the event, observed collection and reuse per module, actual main additions, Pages result, failures and next scheduled window. Mark unknowns explicitly.
 
 The crest queue is regenerated from the current season renderer. When no dated local alias image is available, the collector checks a registered Wikidata ID for a P154 logo with explicit start and end qualifiers covering the entire season. A Commons credit and license and a decodable thumbnail are required. Current or successor logos without date evidence stay held. Publication attempts a clean index patch on the current main and reruns archive integrity tests before a normal push. A concurrent edit to the same data can require the next run to recollect.
+
+## Verified takeover baseline
+
+Scheduled run 47496497951 investigated 24 of 24 selected players and staged one image. The archive test found player p-5ec862911e90e3392174 in both the local and external catalogs, so validation correctly stopped publication. PRs 196 and 203 were independently checked and merged. After those PRs, 5,670 of 7,764 players had local portraits and 459 of 694 managers had photos. In the requested editions 21 clubs had 32 used season records without an emblem candidate. The full service audit includes later editions as well.
+
+The manager module can retrieve reviewed repository assets from the immutable commit listed in audit/automation/verified-manager-assets.json. It checks the recorded identity, date of birth, SHA-256 and WebP decoding before reuse. These count as reuse. Source links, credits, license details and the earlier club identity evidence are in the manifest. Check latest.json for applied counts, module errors, and observed per-route player yield. Yield measures photos staged per investigated identity.
