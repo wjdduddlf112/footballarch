@@ -20,7 +20,7 @@ for (const file of dataFiles) {
     const markup = crest(team,data.meta.season);
     const url = markup.match(/ src="([^"]+)"/)?.[1];
     const candidates = markup.match(/ data-candidates="([^"]+)"/)?.[1];
-    rows.push({edition:file.slice(0,-5),id:team.id,canonicalId:canonical(team)?.id || team.id,
+    rows.push({edition:file.slice(0,-5),country:team.country,season:data.meta.season,id:team.id,canonicalId:canonical(team)?.id || team.id,
       used:used.has(team.id),historical:!!teamEdition(team,data.meta.season),urls:url ? [decode(url),...(candidates ? JSON.parse(decode(candidates)) : [])] : []});
   }
 }
@@ -88,7 +88,7 @@ const summary = {
 console.log(JSON.stringify(summary));
 if (process.argv[2]) writeFileSync(process.argv[2],JSON.stringify({summary,localMissing,
   failingUrls:unique.filter(url => checked&&!loadResults[url]),
-  missingByEdition:failures.map(({edition,id,canonicalId})=>({edition,id,canonicalId})),
+  missingByEdition:failures.map(({edition,id,canonicalId,country,season,used})=>({edition,id,canonicalId,country,season,used})),
   lowResolutionLocal:unique.filter(url => local(url) && !url.endsWith(".svg") && loadResults[url] &&
     Math.min(loadResults[url].width,loadResults[url].height) < 36).map(url => ({url,...loadResults[url]})),
   largeInternalMargins:unique.filter(url => local(url) && loadResults[url]?.visibleFraction < .72)

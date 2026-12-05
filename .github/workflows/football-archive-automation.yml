@@ -79,7 +79,7 @@ jobs:
           if git ls-remote --exit-code origin refs/heads/automation-state; then
             git fetch --depth=1 origin refs/heads/automation-state
             mkdir -p .automation-state
-            for name in held capacity manager-history run-history; do
+            for name in held capacity manager-history emblem-history run-history; do
               if git cat-file -e "FETCH_HEAD:$name.json"; then git show "FETCH_HEAD:$name.json" > ".automation-state/$name.json"; fi
             done
           fi
@@ -141,7 +141,7 @@ jobs:
       - name: Prepare validated patch
         id: patch
         run: |
-          git add -A -- data/portraits.json data/portraits-external.json data/manager-master.json data/emblems.json assets/collection/manager-portraits data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
+          git add -A -- data/portraits.json data/portraits-external.json data/manager-master.json data/emblems.json assets/collection/manager-portraits assets/collection/clubs data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
           git diff --cached --check
           git diff --cached --binary > /tmp/portrait.patch
           git rev-parse HEAD > /tmp/portrait-base
@@ -172,7 +172,7 @@ jobs:
         if: always() && github.ref == 'refs/heads/main'
         run: |
           mkdir -p /tmp/state-transfer
-          for name in held capacity manager-history run-history; do
+          for name in held capacity manager-history emblem-history run-history; do
             if test -f ".automation-state/$name.json"; then cp ".automation-state/$name.json" /tmp/state-transfer/; fi
           done
       - uses: actions/upload-artifact@v4
@@ -216,7 +216,9 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/pages" > /tmp/pages.json
           jq -e '.build_type == "legacy" and .source.branch == "main" and .source.path == "/"' /tmp/pages.json
           BASE=$(find /tmp/report -name portrait-base -type f)
-          test "$(git rev-parse HEAD)" = "$(cat "$BASE")"
+          if [[ "$(git rev-parse HEAD)" != "$(cat "$BASE")" ]]; then
+            echo "Collection base advanced. Revalidating the patch on current main." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Apply checked patch and push without force
         id: apply
         run: |
@@ -224,10 +226,12 @@ jobs:
           git apply --check --index "$PATCH"
           git apply --index "$PATCH"
           git diff --cached --check
-          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/manager-master.json","data/emblems.json","data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("assets/collection/manager-portraits/","data/players/","assets/collection/portraits/")) for p in paths),paths'
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/manager-master.json","data/emblems.json","data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("assets/collection/clubs/","assets/collection/manager-portraits/","data/players/","assets/collection/portraits/")) for p in paths),paths'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Collect verified player portraits'
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          git commit -m 'Collect verified archive images'
           git push origin HEAD:main
           git rev-parse HEAD > /tmp/published-sha
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -283,7 +287,7 @@ jobs:
           mkdir -p runs
           cp latest.json "runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
           git add latest.json runs/
-          for name in held capacity manager-history run-history; do
+          for name in held capacity manager-history emblem-history run-history; do
             source=$(find /tmp/report -path "*/state-transfer/$name.json" -print -quit 2>/dev/null || true)
             if test -n "$source"; then cp "$source" "$name.json"; git add "$name.json"; fi
           done
