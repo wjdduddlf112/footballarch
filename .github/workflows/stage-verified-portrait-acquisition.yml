@@ -1,0 +1,80 @@
+name: Stage verified portrait acquisition
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stage-verified-portrait-acquisition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: football-archive-data-main
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - name: Verify and download successful acquisition artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47488189513" | jq -e '.head_sha == "ce6db977e3f64782529ae1795b981a9457393807" and .conclusion == "success" and .event == "push"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15918978227" | jq -e '.expired == false and .name == "portrait-collection-report" and .workflow_run.id == 47488189513'
+          gh run download 47488189513 -n portrait-collection-report -D /tmp/verified
+      - name: Validate exact source and patch
+        run: |
+          set -euo pipefail
+          BASE=$(find /tmp/verified -name portrait-base -type f)
+          PATCH=$(find /tmp/verified -name portrait.patch -type f)
+          test "$(cat "$BASE")" = "ce6db977e3f64782529ae1795b981a9457393807"
+          git merge-base --is-ancestor "$(cat "$BASE")" HEAD
+          git diff --quiet "$(cat "$BASE")" HEAD -- data/portraits.json data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
+          git apply --check --index "$PATCH"
+          git apply --index "$PATCH"
+          git diff --cached --check
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("data/players/","assets/collection/portraits/")) for p in paths),paths'
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          from PIL import Image
+          ids=json.load(open('audit/automation/portrait-probe-ids.json'))
+          prior=json.loads(subprocess.check_output(['git','show','HEAD:data/portraits.json']))
+          current=json.load(open('data/portraits.json'))
+          audit=json.load(open('audit/player-portrait-sources-2026-12.json'))
+          assert all(current[k]==v for k,v in prior.items())
+          assert set(current)-set(prior)==set(ids)
+          for i in ids:
+              p=Path(current[i]['image'])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==audit[i]['sha256']
+              assert audit[i]['imageIdentity']=='commons_structured_depiction'
+              assert current[i]['license'] and current[i]['credit'] and current[i]['source']
+              with Image.open(p) as im:
+                  im.load()
+                  assert im.format=='WEBP'
+          print('Verified all five actual photo files and attribution')
+          PY
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Stage data on review branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Register five verified live-acquired player portraits'
+          git push origin HEAD:refs/heads/automation/verified-portraits-47488189513
