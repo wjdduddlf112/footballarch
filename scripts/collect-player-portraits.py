@@ -172,7 +172,7 @@ def archive_clubs(player,cl_keys,cl_names):
     result = set()
     for id_,name in player["teams"]:
         exact = cl_keys.get(id_)
-        result.update({exact} if exact else cl_names[club_name(name)])
+        result.update({exact} if exact else cl_names.get(club_name(name),set()))
     return result
 
 
