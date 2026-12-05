@@ -14,8 +14,8 @@ ROOT = Path("audit/automation")
 PRIOR = Path("audit/player-portrait-outcomes-2026-12.json")
 CATALOG = Path("data/portraits.json")
 LEGACY = Path("data/emblems.json")
-TRANSIENT = {"image_download_or_decode_failed", "commons_metadata_unavailable", "provider_error"}
-VERSION = 1
+TRANSIENT = {"image_download_or_decode_failed", "commons_metadata_unavailable", "provider_error", "fallback_identity_unconfirmed", "external_candidates_manual_review"}
+VERSION = 2
 
 def load(path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
@@ -64,9 +64,11 @@ def command(*args, timeout=180, output=False):
                           stdout=subprocess.PIPE if output else None,
                           env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"}).stdout
 
-def collect_batch(inp, cache, stage, timeout):
+def collect_batch(inp, cache, stage, timeout, route="primary"):
     """Return the collector output so provider failure reasons remain auditable."""
-    return subprocess.run([sys.executable,"scripts/collect-player-portraits.py",str(inp),str(cache),str(stage)],
+    script = "scripts/collect-player-portraits.py" if route == "primary" else "scripts/automation-portrait-fallback.py"
+    extra = ["--discovery-only"] if route == "discovery" else []
+    return subprocess.run([sys.executable,script,str(inp),str(cache),str(stage),*extra],
                           timeout=timeout,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                           env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"})
 
@@ -74,6 +76,90 @@ def provider_outage(message):
     text = message.casefold()
     return any(token in text for token in ("maxlag","http error 429","http error 503",
                  "http error 502","http error 504","timed out","temporary failure in name resolution"))
+
+def next_capacity(capacity, attempted, errors, exhausted, ceiling=100):
+    if exhausted or errors:
+        return min(ceiling,max(5,capacity//2))
+    if attempted >= capacity:
+        return min(ceiling,max(5,capacity*2))
+    return min(ceiling,capacity)
+
+def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discovery_budget, allow_discovery=True, routes=("primary","fallback","discovery")):
+    """Keep provider failures scoped; never retry a known overloaded host this run."""
+    errors = []
+    for route in routes:
+        if route == "primary" and blocked.intersection({"www.wikidata.org","en.wikipedia.org","commons.wikimedia.org","primary"}):
+            continue
+        if route == "fallback" and blocked.intersection({"en.wikipedia.org","commons.wikimedia.org","fallback"}):
+            continue
+        if route == "discovery" and (not allow_discovery or discovery_budget[0] <= 0 or "discovery" in blocked):
+            continue
+        remaining = int(deadline-time.monotonic())
+        if remaining < 30:
+            break
+        selected = rows if route != "discovery" else rows[:discovery_budget[0]]
+        if route == "discovery":
+            discovery_budget[0] -= len(selected)
+        target = stage/route
+        target.mkdir(parents=True,exist_ok=True)
+        inp = target/"inventory.json"
+        save(inp,{**initial,"missing":selected})
+        metrics[route] += len(selected)
+        error = None
+        try:
+            done = collect_batch(inp,cache,target,min(remaining,180),route)
+            print(done.stdout,flush=True)
+            if done.returncode:
+                error = done.stdout[-3000:] or f"collector exit {done.returncode}"
+            else:
+                outcomes = load(target/"outcomes.json",{})
+                photos = load(target/"portraits.json",{})
+                # Missing rows are not marked as attempted when discovery stopped early.
+                if route == "discovery" and any(v.get("error") for v in outcomes.values()):
+                    blocked.add("discovery")
+                if route == "primary":
+                    # Search alternatives for genuine missing results, never override an explicit identity conflict.
+                    retryable={"no_free_profile_image","no_matching_wikimedia_person","commons_metadata_unavailable",
+                               "image_subject_not_corroborated","source_file_already_used"}
+                    unresolved=[row for row in selected if row["id"] not in photos and
+                                outcomes.get(row["id"],{}).get("status") in retryable]
+                    if unresolved and deadline-time.monotonic()>=30:
+                        more,extra,extra_stage,extra_errors=route_batch(unresolved,initial,cache,stage/"alternate",
+                            deadline,blocked,metrics,discovery_budget,allow_discovery,("fallback","discovery"))
+                        errors.extend(extra_errors)
+                        for id_,outcome in more.items():
+                            if id_ in extra or outcome.get("status") in TRANSIENT:
+                                outcomes[id_]=outcome
+                        for id_,photo in extra.items():
+                            import shutil
+                            shutil.copyfile(extra_stage/photo["file"],target/photo["file"])
+                            photos[id_]=photo
+                return outcomes,photos,target,errors
+        except (subprocess.SubprocessError,OSError,ValueError) as exc:
+            error = f"{type(exc).__name__}: {exc}"[:3000]
+        errors.append({"route":route,"error":error})
+        print("Provider route failed:",route,error,flush=True)
+        if provider_outage(error) or "TimeoutExpired" in error or "request budget exhausted" in error:
+            import re
+            hosts = re.findall(r"provider=([a-z.]+):",error)
+            blocked.add(hosts[-1] if hosts else route)
+        elif len(rows)>1 and route != "discovery":
+            # Non-provider exceptions may be specific to one identity.
+            # Retry independently within the existing deadline, using no extra discovery budget.
+            outcomes,photos={},{}
+            for i,row in enumerate(rows):
+                if deadline-time.monotonic()<30:
+                    break
+                single_out,single_photos,single_stage,single_errors=route_batch(
+                    [row],initial,cache,stage/f"single-{route}-{i}",deadline,blocked,metrics,discovery_budget,False,routes)
+                outcomes.update(single_out)
+                errors.extend(single_errors)
+                for id_,photo in single_photos.items():
+                    import shutil
+                    shutil.copyfile(single_stage/photo["file"],stage/photo["file"])
+                    photos[id_]=photo
+            return outcomes,photos,stage,errors
+    return {},{},stage,errors
 
 def inventory():
     return json.loads(command("node","scripts/player-portrait-inventory.mjs",output=True))
@@ -108,7 +194,9 @@ def run(args):
     held = {k:v for k,v in held.items() if k in missing}
     # Historical results are preserved as evidence. First run rechecks them only
     # within the batch budget; subsequent runs respect each persisted retry date.
-    chosen = select(initial, held, started, args.limit)
+    previous_capacity = load(state/"capacity.json",{}).get("nextCapacity",25)
+    capacity = min(args.limit,max(5,previous_capacity)) if args.adaptive else args.limit
+    chosen = select(initial, held, started, capacity)
     work = state/"work"
     work.mkdir(parents=True, exist_ok=True)
     cache = state/"wikimedia-cache"
@@ -119,6 +207,10 @@ def run(args):
     results = Counter()
     staged = []
     stop_reason = None
+    blocked = set()
+    metrics = Counter()
+    discovery_budget = [5]
+    route_errors = []
     for index in range(0,len(chosen),args.batch):
         remaining = int(deadline-time.monotonic())
         if remaining < 30:
@@ -130,26 +222,20 @@ def run(args):
         if stage.exists():
             shutil.rmtree(stage)
         stage.mkdir()
-        inp = stage/"inventory.json"
-        save(inp, {**initial,"missing":rows})
-        error = None
-        try:
-            completed = collect_batch(inp,cache,stage,min(remaining,180))
-            print(completed.stdout,flush=True)
-            if completed.returncode:
-                error = completed.stdout[-2000:] or f"collector exit {completed.returncode}"
-            outcomes = load(stage/"outcomes.json", {}) if not error else {}
-            photos = load(stage/"portraits.json", {}) if not error else {}
-        except (subprocess.SubprocessError, OSError, ValueError) as exc:
-            outcomes, photos = {}, {}
-            error = f"{type(exc).__name__}: {exc}"[:2000]
-        if error:
-            print("Provider batch failed:",error,flush=True)
-            if provider_outage(error) or "TimeoutExpired" in error:
-                stop_reason = "provider_cooldown"
+        outcomes,photos,stage,errors = route_batch(rows,initial,cache,stage,deadline,blocked,metrics,discovery_budget)
+        route_errors.extend(errors)
+        if not outcomes and not errors:
+            stop_reason = "all_routes_unavailable_or_budget_exhausted"
+            break
         accepted = {}
         for row in rows:
             id_ = row["id"]
+            if id_ not in outcomes:
+                # Failed routes record affected identities only if a request was actually attempted.
+                if not errors:
+                    continue
+                if "discovery" in blocked and not photos and outcomes:
+                    continue
             outcome = outcomes.get(id_, {})
             result = outcome.get("status","provider_error")
             photo = photos.get(id_)
@@ -164,13 +250,14 @@ def run(args):
                 result = "manual_image_identity_review"
             results[result] += 1
             held[id_] = record(row,result,held.get(id_,{}),datetime.now(timezone.utc),
-                               {"outcome":outcome,"previous":prior.get(id_,{}),**({"providerError":error} if error else {})})
+                               {"outcome":outcome,"previous":prior.get(id_,{}),"routeErrors":errors})
         save(stage/"portraits.json",accepted)
         if accepted:
             staged.append(stage)
         save(state/"held.json",held)
-        if stop_reason:
-            break  # do not hammer a provider reporting overload; resume on next scheduled run
+        if not outcomes and blocked:
+            stop_reason = "all_routes_unavailable_or_budget_exhausted"
+            break
     added = 0
     if args.apply and staged:
         before = load(CATALOG)
@@ -185,6 +272,9 @@ def run(args):
     held = {k:v for k,v in held.items() if k in pending}
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
+    next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+results["fallback_identity_unconfirmed"]+results["external_candidates_manual_review"],bool(stop_reason),args.limit)
+    if args.adaptive:
+        save(state/"capacity.json",{"nextCapacity":next_limit,"lastCapacity":capacity,"updated":iso(finished)})
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
               "nextScheduled":"every three hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
               "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
@@ -192,7 +282,8 @@ def run(args):
               "coverage":current["coverage"],"missing":len(pending),
               "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run",
               "sourceCommit":command("git","rev-parse","HEAD",output=True).strip(),
-              "requestLimitPerBatch":60}
+              "requestLimitPerBatch":60,"capacity":capacity,"nextCapacity":next_limit if args.adaptive else None,
+              "providerAttempts":dict(metrics),"blockedProviders":sorted(blocked),"providerErrors":route_errors}
     save(ROOT/"coverage.json",report)
     save(ROOT/"held.json",held)
     history = load(state/"run-history.json",[])
@@ -208,6 +299,7 @@ if __name__ == "__main__":
     p.add_argument("--seconds",type=int,default=600)
     p.add_argument("--state",type=Path,default=Path(".automation-state"))
     p.add_argument("--apply",action="store_true")
+    p.add_argument("--adaptive",action="store_true",help="Adjust capacity between five and the supplied ceiling across runs")
     a = p.parse_args()
     if not 1 <= a.batch <= a.limit <= 100 or not 30 <= a.seconds <= 900:
         p.error("limit 1..100, batch 1..limit, seconds 30..900")

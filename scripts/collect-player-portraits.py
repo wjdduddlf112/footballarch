@@ -95,13 +95,16 @@ class Sources:
         url = endpoint + "?" + urlencode({"format":"json","formatversion":2,"maxlag":5,**params})
         cache_file = self.cache / (sha256(url.encode()).hexdigest() + ".json")
         if not cache_file.exists():
-            for attempt in range(3):
-                response = json.loads(self.get(url,35_000_000))
-                if response.get("error",{}).get("code") != "maxlag":
-                    break
-                time.sleep(5*(attempt+1))
-            if "error" in response:
-                raise ValueError(response["error"])
+            try:
+                for attempt in range(3):
+                    response = json.loads(self.get(url,35_000_000))
+                    if response.get("error",{}).get("code") != "maxlag":
+                        break
+                    time.sleep(5*(attempt+1))
+                if "error" in response:
+                    raise ValueError(response["error"])
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise RuntimeError(f"provider={urlsplit(endpoint).netloc}: {exc}") from exc
             write(cache_file,response)
         return read(cache_file)
 
@@ -169,7 +172,7 @@ def archive_clubs(player,cl_keys,cl_names):
     result = set()
     for id_,name in player["teams"]:
         exact = cl_keys.get(id_)
-        result.update({exact} if exact else cl_names[club_name(name)])
+        result.update({exact} if exact else cl_names.get(club_name(name),set()))
     return result
 
 
