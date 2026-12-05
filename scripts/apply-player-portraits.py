@@ -67,6 +67,10 @@ def add(stage_paths):
             audit[id_] = {k:record[k] for k in ("sha256","identity","priority","imageIdentity","originalFile") if k in record}
     for source,destination in items:
         shutil.copyfile(source,destination)
+    external_path = Path("data/portraits-external.json")
+    external = load(external_path)
+    if additions.keys() & external.keys():
+        write(external_path, {key: value for key, value in external.items() if key not in additions})
     write(CATALOG,registry | additions)
     write(AUDIT,audit)
     print(f"Added {len(additions)} canonical player portraits")

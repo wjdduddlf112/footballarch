@@ -49,6 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
+      verify: ${{ steps.verify.outcome }}
       changed: ${{ steps.patch.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
@@ -70,9 +71,25 @@ jobs:
             .automation-state/wikimedia-cache
           key: football-archive-portraits-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: football-archive-portraits-v1-
+      - name: Restore durable state for trusted main runs
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git ls-remote --exit-code origin refs/heads/automation-state; then
+            git fetch --depth=1 origin refs/heads/automation-state
+            mkdir -p .automation-state
+            for name in held capacity manager-history run-history; do
+              if git cat-file -e "FETCH_HEAD:$name.json"; then git show "FETCH_HEAD:$name.json" > ".automation-state/$name.json"; fi
+            done
+          fi
       - name: Capture existing audit
         run: node scripts/audit-service-completion.mjs > /tmp/before.json
+      - run: python scripts/automation-archive-images.py emblems
+      - run: python scripts/automation-archive-images.py managers
+        if: success() || failure()
       - name: Collect and apply in isolated checkout
+        if: success() || failure()
         env:
           BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '5' || inputs.limit || '100' }}
         run: |
@@ -81,7 +98,7 @@ jobs:
           if [[ '${{ github.event_name }}' == 'schedule' || '${{ github.event_name }}' == 'push' ]]; then EXTRA+=(--adaptive); fi
           python scripts/automation-player-portraits.py --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --apply "${EXTRA[@]}"
       - name: Live acquisition smoke test and idempotent replay
-        if: (github.event_name == 'pull_request' && github.head_ref == 'automation/positive-portrait-acquisition') || github.event_name == 'push'
+        if: (github.event_name == 'pull_request' && github.head_ref == 'automation/positive-portrait-acquisition')
         run: |
           cp -a audit/automation /tmp/normal-automation-report
           python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
@@ -108,6 +125,7 @@ jobs:
           p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Verify no new archive issues
+        id: verify
         run: |
           node scripts/audit-service-completion.mjs > /tmp/after.json
           python - <<'PY'
@@ -123,7 +141,7 @@ jobs:
       - name: Prepare validated patch
         id: patch
         run: |
-          git add -A -- data/portraits.json data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
+          git add -A -- data/portraits.json data/portraits-external.json data/manager-master.json data/emblems.json assets/collection/manager-portraits data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
           git diff --cached --check
           git diff --cached --binary > /tmp/portrait.patch
           git rev-parse HEAD > /tmp/portrait-base
@@ -150,12 +168,20 @@ jobs:
             .automation-state/run-history.json
             .automation-state/wikimedia-cache
           key: football-archive-portraits-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Package durable state
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/state-transfer
+          for name in held capacity manager-history run-history; do
+            if test -f ".automation-state/$name.json"; then cp ".automation-state/$name.json" /tmp/state-transfer/; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portrait-collection-report
           path: |
             audit/automation/
+            /tmp/state-transfer/
             /tmp/before.json
             /tmp/after.json
             /tmp/portrait.patch
@@ -166,6 +192,8 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
   publish:
+    outputs:
+      sha: ${{ steps.apply.outputs.sha }}
     if: github.ref == 'refs/heads/main' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH == 'true'
     needs: collect
     permissions:
@@ -190,17 +218,19 @@ jobs:
           BASE=$(find /tmp/report -name portrait-base -type f)
           test "$(git rev-parse HEAD)" = "$(cat "$BASE")"
       - name: Apply checked patch and push without force
+        id: apply
         run: |
           PATCH=$(find /tmp/report -name portrait.patch -type f)
           git apply --check --index "$PATCH"
           git apply --index "$PATCH"
           git diff --cached --check
-          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("data/players/","assets/collection/portraits/")) for p in paths),paths'
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/manager-master.json","data/emblems.json","data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("assets/collection/manager-portraits/","data/players/","assets/collection/portraits/")) for p in paths),paths'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Collect verified player portraits'
           git push origin HEAD:main
           git rev-parse HEAD > /tmp/published-sha
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Explicit Pages build and verification
         env:
           GH_TOKEN: ${{ github.token }}
@@ -217,3 +247,47 @@ jobs:
             sleep 15
           done
           exit 1
+
+  report:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: [validate, collect, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.collect.result != 'skipped'
+        with:
+          name: portrait-collection-report
+          path: /tmp/report
+      - name: Record terminal outcome
+        if: always()
+        env:
+          VALIDATE: ${{ needs.validate.result }}
+          COLLECT: ${{ needs.collect.result }}
+          VERIFY: ${{ needs.collect.outputs.verify }}
+          PUBLISH: ${{ needs.publish.result }}
+          ENABLED: ${{ vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH }}
+          SHA: ${{ needs.publish.outputs.sha }}
+        run: |
+          python scripts/automation-run-report.py
+          if git ls-remote --exit-code origin refs/heads/automation-state; then
+            git fetch --depth=1 origin refs/heads/automation-state
+            git checkout -B automation-state FETCH_HEAD
+          else
+            git checkout --orphan automation-state
+            git rm -rq --cached .
+          fi
+          cp /tmp/latest.json latest.json
+          mkdir -p runs
+          cp latest.json "runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          git add latest.json runs/
+          for name in held capacity manager-history run-history; do
+            source=$(find /tmp/report -path "*/state-transfer/$name.json" -print -quit 2>/dev/null || true)
+            if test -n "$source"; then cp "$source" "$name.json"; git add "$name.json"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record automation run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          git push origin HEAD:automation-state
