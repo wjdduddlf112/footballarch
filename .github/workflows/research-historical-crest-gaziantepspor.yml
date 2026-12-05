@@ -5,41 +5,38 @@ on:
 permissions:
   contents: read
 jobs:
-  commons:
+  inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify public Commons file records
+      - name: Inspect public crest archive
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.parse, json, hashlib, base64, concurrent.futures, re
-          agent='FootballArchiveResearch/1.0 (https://github.com/wjdduddlf112/footballarch)'
-          def get(url):
-            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=18) as r: return r.read(2000000),r.headers.get('Content-Type','')
-          def api(**params):
-            url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(format='json',**params))
-            return json.loads(get(url)[0])
-          def query(title):
+          import urllib.request, urllib.parse, re, base64, hashlib, concurrent.futures
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+            def __init__(self):super().__init__();self.a=[];self.img=[];self.cur=None
+            def handle_starttag(self,t,attrs):
+              a=dict(attrs)
+              if t=='a': self.cur=[a.get('href',''),a.get('title','')];self.a.append(self.cur)
+              if t=='img':
+                self.img.append(a)
+                if self.cur is not None:self.cur[1]+=' '+a.get('alt','')+' '+a.get('title','')
+            def handle_data(self,s):
+              if self.cur is not None:self.cur[1]+=' '+s.strip()
+            def handle_endtag(self,t):
+              if t=='a':self.cur=None
+          def get(u):
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'FootballArchiveResearch/1.0 (public club identification)'}),timeout=20) as f:return f.read(2000000),f.headers.get('Content-Type',''),f.url
+          pages={'all':'https://www.ph4.org/logo_cat.php?cat=football&w=l','icons':'https://www.ph4.org/logoiconvector_cat.php?cat=football&w=l','denmark':'https://www.ph4.org/logo_cat.php?cat=football&flg=dk&w=l','cement':'https://www.ph4.org/__m.php?d=fc_cementarnica_55&nvn=&z=logo_logo'}
+          words=r'herf|kärnten|karnten|цементарниц|cementarn|primorje|цска київ|cska kyiv|amica|drnovice|dunaferr|groclin|dyskobolia|mouscron|timisoara|timișoara|moskva|fc moscow|beerschot|kamen ingrad|louvi|zapori|запор|metalurgs|național|national buc|neftoh|нефтох|obilić|obilic|varteks'
+          for k,u in pages.items():
             try:
-              j=api(action='query',titles='File:'+title,prop='imageinfo',iiprop='url|extmetadata|size|mime',redirects=1)
-              for p in j['query']['pages'].values():
-                if 'missing' in p: return [f'FILE_MISSING {title}']
-                i=p['imageinfo'][0]; md=i.get('extmetadata',{})
-                result=[f'FILE_META {title} '+json.dumps({k:md.get(k,{}).get('value') for k in ['LicenseShortName','LicenseUrl','Artist','Credit','ImageDescription','Copyrighted','Restrictions','DateTimeOriginal']},ensure_ascii=False)+f' URL {i["url"]} {i["width"]}x{i["height"]}']
-                if title=='FBK Kaunas.png':
-                  raw,ct=get(i['url']); b=base64.b64encode(raw).decode()
-                  result.append(f'CREST_SOURCE kaunas {i["url"]} {ct} {len(raw)} {hashlib.sha256(raw).hexdigest()}')
-                  if len(b)<400000 and raw.startswith(b'\x89PNG'): result += [f'CREST_BYTES kaunas {b[n:n+3000]}' for n in range(0,len(b),3000)]
-                return result
-            except Exception as e: return [f'FILE_ERROR {title} {e!r}']
-          for title in ['FBK Kaunas.png','FC Metalurh Zaporizhya Logo last.png','Varteks logo 300.jpg']: 
-            for line in query(title): print(line)
-          terms=['Amica Wronki','CSKA Kyiv','Cementarnica','Drnovice','Dunaferr SE','Dyskobolia Grodzisk','Excelsior Mouscron','FC Kärnten','FC Timișoara','FC Moscow','Germinal Beerschot','Herfølge BK','Kamen Ingrad','RAA Louviéroise','Metalurh Zaporizhzhia','Metalurgs Liepāja','Național București','Neftohimik Burgas','NK Primorje','FK Obilić','NK Varteks']
-          def search(term):
-            try:
-              j=api(action='query',list='search',srnamespace=6,srsearch=term+' (logo OR crest OR emblem)',srlimit=8)
-              return 'SEARCH '+term+' '+json.dumps([x['title'] for x in j['query']['search']],ensure_ascii=False)
-            except Exception as e:return 'SEARCH_ERROR '+term+' '+repr(e)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-            for line in ex.map(search,terms): print(line)
+              raw,ct,final=get(u);p=P();p.feed(raw.decode('utf8','replace'));print('PAGE',k,final,len(raw))
+              hits=[(urllib.parse.urljoin(final,a),s[:180]) for a,s in p.a if a and re.search(words,s,re.I)]
+              print('LINKS',k,repr(hits[:100]))
+              if k=='cement':
+                print('IMGS',k,repr([i for i in p.img if 'cement' in str(i).lower() or 'цемент' in str(i).lower()]))
+                print('DOWNLOADS',repr([(a,s[:100]) for a,s in p.a if re.search('download|скачать',s,re.I)]))
+            except Exception as e:print('ERROR',k,repr(e))
           PY
