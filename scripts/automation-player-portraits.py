@@ -84,10 +84,10 @@ def next_capacity(capacity, attempted, errors, exhausted, ceiling=100):
         return min(ceiling,max(5,capacity*2))
     return min(ceiling,capacity)
 
-def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discovery_budget, allow_discovery=True):
+def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discovery_budget, allow_discovery=True, routes=("primary","fallback","discovery")):
     """Keep provider failures scoped; never retry a known overloaded host this run."""
     errors = []
-    for route in ("primary","fallback","discovery"):
+    for route in routes:
         if route == "primary" and blocked.intersection({"www.wikidata.org","en.wikipedia.org","commons.wikimedia.org","primary"}):
             continue
         if route == "fallback" and blocked.intersection({"en.wikipedia.org","commons.wikimedia.org","fallback"}):
@@ -117,6 +117,23 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
                 # Missing rows are not marked as attempted when discovery stopped early.
                 if route == "discovery" and any(v.get("error") for v in outcomes.values()):
                     blocked.add("discovery")
+                if route == "primary":
+                    # Search alternatives for genuine missing results, never override an explicit identity conflict.
+                    retryable={"no_free_profile_image","no_matching_wikimedia_person","commons_metadata_unavailable",
+                               "image_subject_not_corroborated","source_file_already_used"}
+                    unresolved=[row for row in selected if row["id"] not in photos and
+                                outcomes.get(row["id"],{}).get("status") in retryable]
+                    if unresolved and deadline-time.monotonic()>=30:
+                        more,extra,extra_stage,extra_errors=route_batch(unresolved,initial,cache,stage/"alternate",
+                            deadline,blocked,metrics,discovery_budget,allow_discovery,("fallback","discovery"))
+                        errors.extend(extra_errors)
+                        for id_,outcome in more.items():
+                            if id_ in extra or outcome.get("status") in TRANSIENT:
+                                outcomes[id_]=outcome
+                        for id_,photo in extra.items():
+                            import shutil
+                            shutil.copyfile(extra_stage/photo["file"],target/photo["file"])
+                            photos[id_]=photo
                 return outcomes,photos,target,errors
         except (subprocess.SubprocessError,OSError,ValueError) as exc:
             error = f"{type(exc).__name__}: {exc}"[:3000]
@@ -134,7 +151,7 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
                 if deadline-time.monotonic()<30:
                     break
                 single_out,single_photos,single_stage,single_errors=route_batch(
-                    [row],initial,cache,stage/f"single-{route}-{i}",deadline,blocked,metrics,discovery_budget,False)
+                    [row],initial,cache,stage/f"single-{route}-{i}",deadline,blocked,metrics,discovery_budget,False,routes)
                 outcomes.update(single_out)
                 errors.extend(single_errors)
                 for id_,photo in single_photos.items():
@@ -194,7 +211,6 @@ def run(args):
     metrics = Counter()
     discovery_budget = [5]
     route_errors = []
-    unattempted = 0
     for index in range(0,len(chosen),args.batch):
         remaining = int(deadline-time.monotonic())
         if remaining < 30:
@@ -256,7 +272,7 @@ def run(args):
     held = {k:v for k,v in held.items() if k in pending}
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
-    next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+results["fallback_identity_unconfirmed"],bool(stop_reason),args.limit)
+    next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+results["fallback_identity_unconfirmed"]+results["external_candidates_manual_review"],bool(stop_reason),args.limit)
     if args.adaptive:
         save(state/"capacity.json",{"nextCapacity":next_limit,"lastCapacity":capacity,"updated":iso(finished)})
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
