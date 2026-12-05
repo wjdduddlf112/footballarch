@@ -14,7 +14,7 @@ ROOT = Path("audit/automation")
 PRIOR = Path("audit/player-portrait-outcomes-2026-12.json")
 CATALOG = Path("data/portraits.json")
 LEGACY = Path("data/emblems.json")
-TRANSIENT = {"image_download_or_decode_failed", "commons_metadata_unavailable", "provider_error", "fallback_identity_unconfirmed", "external_candidates_manual_review"}
+TRANSIENT = {"image_download_or_decode_failed", "commons_metadata_unavailable", "provider_error", "external_candidates_manual_review"}
 VERSION = 2
 
 def load(path, default=None):
@@ -62,7 +62,7 @@ def record(row, result, old, now, evidence=None):
 def command(*args, timeout=180, output=False):
     return subprocess.run(args, check=True, timeout=timeout, text=True,
                           stdout=subprocess.PIPE if output else None,
-                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"}).stdout
+                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60","FOOTBALL_ARCHIVE_AUTOMATED":"1"}).stdout
 
 def collect_batch(inp, cache, stage, timeout, route="primary"):
     """Return the collector output so provider failure reasons remain auditable."""
@@ -70,7 +70,7 @@ def collect_batch(inp, cache, stage, timeout, route="primary"):
     extra = ["--discovery-only"] if route == "discovery" else []
     return subprocess.run([sys.executable,script,str(inp),str(cache),str(stage),*extra],
                           timeout=timeout,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60"})
+                          env={**os.environ,"FOOTBALL_ARCHIVE_REQUEST_LIMIT":"60","FOOTBALL_ARCHIVE_AUTOMATED":"1"})
 
 def provider_outage(message):
     text = message.casefold()
@@ -196,7 +196,12 @@ def run(args):
     # within the batch budget; subsequent runs respect each persisted retry date.
     previous_capacity = load(state/"capacity.json",{}).get("nextCapacity",25)
     capacity = min(args.limit,max(5,previous_capacity)) if args.adaptive else args.limit
-    chosen = select(initial, held, started, capacity)
+    if args.probe:
+        # A separate real acquisition smoke test on known missing identities; never invent an asset.
+        probe_ids = set(load(args.probe,[]))
+        chosen = [p for p in initial["missing"] if p["id"] in probe_ids][:capacity]
+    else:
+        chosen = select(initial, held, started, capacity)
     work = state/"work"
     work.mkdir(parents=True, exist_ok=True)
     cache = state/"wikimedia-cache"
@@ -272,7 +277,7 @@ def run(args):
     held = {k:v for k,v in held.items() if k in pending}
     save(state/"held.json",held)
     finished = datetime.now(timezone.utc)
-    next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+results["fallback_identity_unconfirmed"]+results["external_candidates_manual_review"],bool(stop_reason),args.limit)
+    next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+len(route_errors)+len(blocked),bool(stop_reason),args.limit)
     if args.adaptive:
         save(state/"capacity.json",{"nextCapacity":next_limit,"lastCapacity":capacity,"updated":iso(finished)})
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
@@ -300,6 +305,7 @@ if __name__ == "__main__":
     p.add_argument("--state",type=Path,default=Path(".automation-state"))
     p.add_argument("--apply",action="store_true")
     p.add_argument("--adaptive",action="store_true",help="Adjust capacity between five and the supplied ceiling across runs")
+    p.add_argument("--probe",type=Path,help="Explicit candidate identity list for live smoke test")
     a = p.parse_args()
     if not 1 <= a.batch <= a.limit <= 100 or not 30 <= a.seconds <= 900:
         p.error("limit 1..100, batch 1..limit, seconds 30..900")

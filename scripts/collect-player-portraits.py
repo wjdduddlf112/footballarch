@@ -293,6 +293,22 @@ def safe_file(image,description):
     return True
 
 
+def alternative_files(sources,proof,name):
+    """Discover licensed-file candidates independently of the profile's P18 image.
+    Search results are not proof; Commons depiction and metadata are checked later.
+    """
+    qid=proof["wikidata"]
+    if not re.fullmatch(r"Q\d+",qid):
+        return []
+    phrase=re.sub(r'["\\\r\n]',' ',name).strip()
+    queries=[f"haswbstatement:P180={qid}", '"'+phrase+'"']
+    candidates=[]
+    for query in queries:
+        response=sources.query(COMMONS,action="query",list="search",srnamespace=6,
+            srsearch=query,srlimit=8)
+        candidates.extend(x["title"].removeprefix("File:") for x in response["query"]["search"])
+    return list(dict.fromkeys(candidates))
+
 def search(inventory,sources,seeds):
     missing = inventory["missing"]
     known_page = {}
@@ -367,6 +383,8 @@ def search(inventory,sources,seeds):
                 reason = status
         if len(verified) == 1:
             proof,images = verified[0]
+            if os.environ.get("FOOTBALL_ARCHIVE_AUTOMATED") == "1":
+                images=list(dict.fromkeys(alternative_files(sources,proof,p["nameOriginal"])+images))[:10]
             plan[p["id"]] = {"priority":p["priority"],"name":p["nameOriginal"],"proof":proof,
                              "images":images,"status":"identity_confirmed" if images else "no_free_profile_image"}
         else:
@@ -391,7 +409,8 @@ def image_identity(row,name,caption):
 
 def stage_photo(id_,row,info_by_file,depictions,sources,reserved):
     status = "commons_metadata_unavailable"
-    for name in row["images"][:3]:
+    strict = os.environ.get("FOOTBALL_ARCHIVE_AUTOMATED") == "1"
+    for name in row["images"][:10 if strict else 3]:
         info = info_by_file.get(file_key(name))
         if not info or not info.get("descriptionurl"):
             continue
@@ -418,8 +437,11 @@ def stage_photo(id_,row,info_by_file,depictions,sources,reserved):
         if len(depicted) > 1:
             status = "multiple_depicted_subjects"
             continue
-        if not identification:
+        if not identification or (strict and identification != "commons_structured_depiction"):
             status = "image_subject_not_corroborated"
+            continue
+        if strict and (restriction or (not url and lic.lower() != "public domain")):
+            status = "license_or_attribution_unconfirmed"
             continue
         if info.get("mime") not in {"image/jpeg","image/png","image/webp","image/tiff"}:
             status = "unsupported_image_format"
@@ -466,7 +488,8 @@ def source_photos(plan,sources,stage):
     for id_ in existing.keys() & plan.keys():
         plan[id_]["status"] = "already_registered"
     candidates = [(id_,row) for id_,row in plan.items() if row["status"] == "identity_confirmed"]
-    files = [name for _,row in candidates for name in row["images"][:3]]
+    limit = 10 if os.environ.get("FOOTBALL_ARCHIVE_AUTOMATED") == "1" else 3
+    files = [name for _,row in candidates for name in row["images"][:limit]]
     catalog = metadata(sources,files)
     depicted = depicted_people(sources,catalog)
     reserved = {file_key(urlsplit(item["source"]).path) for item in existing.values() if "commons.wikimedia.org" in item["source"]}
