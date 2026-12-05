@@ -386,7 +386,7 @@ body:has(:is(#world-content,#manager-content)[aria-busy="true"]) > .site-footer 
 #manager-results .datagrid :is(thead,tbody) { display:block; }
 #manager-results .datagrid tr { display:grid; grid-template-columns:40% 39% 21%; }
 #manager-results .datagrid td { white-space:normal; align-content:center; }
-#manager-results .datagrid tbody { content-visibility:auto; contain-intrinsic-block-size:auto var(--manager-group-height); }
+#manager-results .datagrid tbody:not(:first-of-type) { content-visibility:auto; contain-intrinsic-block-size:auto var(--manager-group-height); }
 #manager-results .datagrid tbody:not(:last-of-type) tr:last-child td { border-bottom:1px solid var(--line); }
 .manager-compare-controls select { inline-size:min(20rem,100%); }
 #manager-content .archive-toolbar select[name="club"] { inline-size:min(18rem,100%); }
