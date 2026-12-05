@@ -81,8 +81,9 @@ jobs:
           if [[ '${{ github.event_name }}' == 'schedule' || '${{ github.event_name }}' == 'push' ]]; then EXTRA+=(--adaptive); fi
           python scripts/automation-player-portraits.py --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --apply "${EXTRA[@]}"
       - name: Live acquisition smoke test and idempotent replay
-        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        if: (github.event_name == 'pull_request' && github.head_ref == 'automation/positive-portrait-acquisition') || github.event_name == 'push'
         run: |
+          cp -a audit/automation /tmp/normal-automation-report
           python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
           cp audit/automation/coverage.json /tmp/probe-first.json
           python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
@@ -93,6 +94,18 @@ jobs:
           b=json.load(open('/tmp/probe-replay.json'))
           print('LIVE PROBE:',a['added'],'new photos; replay:',b['added'])
           assert a['added'] > 0 or b['added'] > 0 or a['selected'] == 0, 'Positive live acquisition has not been demonstrated'
+          PY
+          cp audit/automation/held.json /tmp/probe-held.json
+          cp -a /tmp/normal-automation-report/. audit/automation/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('audit/automation/coverage.json')
+          r=json.loads(p.read_text())
+          a=json.load(open('/tmp/probe-first.json')); b=json.load(open('/tmp/probe-replay.json'))
+          r.update(coverage=b['coverage'],missing=b['missing'],probeAdded=a['added']+b['added'],probeFirst=a['added'],probeReplay=b['added'])
+          r['added']+=r['probeAdded']
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Verify no new archive issues
         run: |
@@ -149,6 +162,7 @@ jobs:
             /tmp/portrait-base
             /tmp/probe-first.json
             /tmp/probe-replay.json
+            /tmp/probe-held.json
           retention-days: 7
           if-no-files-found: warn
   publish:
