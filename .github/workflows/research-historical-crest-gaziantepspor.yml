@@ -1,0 +1,27 @@
+name: Historical crest source verification (isolated)
+on:
+  push:
+    branches: [research/historical-crest-gaziantepspor-20261205]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect public research candidate
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, base64, hashlib, struct
+          url = 'https://assets.football-logos.cc/logos/turkey/512x512/gaziantepspor.3ed3d3d4.png'
+          req=urllib.request.Request(url,headers={'User-Agent':'Football Archive crest research/1.0'})
+          with urllib.request.urlopen(req,timeout=20) as response:
+              data=response.read(400001)
+              print('SOURCE',response.url,response.status,response.headers.get('Content-Type'))
+          assert len(data)<=400000 and data[:8]==b'\x89PNG\r\n\x1a\n'
+          print('DIMENSIONS',struct.unpack('>II',data[16:24]),'SHA256',hashlib.sha256(data).hexdigest())
+          encoded=base64.b64encode(data).decode()
+          for i in range(0,len(encoded),3000):
+              print('CREST_BYTES '+encoded[i:i+3000])
+          PY
