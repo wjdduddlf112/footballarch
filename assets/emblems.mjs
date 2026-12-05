@@ -93,13 +93,14 @@ export function crest(team,season,{country = false,date} = {}) {
       '<span class="multi-crest">' + parts.map(part => crest(part,season,{date})).join("") + '</span>';
   }
   const historical = teamEdition(team,season,country,date), saved = reference(team);
+  const contextual = assets.contextualClubImages?.[team?.id]?.[team?.country]?.[season];
   const available = saved?.images || [];
   const cached = url => available.find(asset => asset.source === url)?.image || url;
   const blocked = assets.blockedClubImages?.[saved?.id] || [];
   // Never replace an identified historical edition with a badge from another era.
   if (historical?.external) return image([historical.image],short,"archive-crest",32,{title:historical.title});
   const candidates = [historical?.image,cached(team?.crestUrl),team?.crestUrl,
-    ...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),...available.map(a => a.image)];
+    ...(team?.crestBackupUrls || []).flatMap(url => [cached(url),url]),contextual?.image,...available.map(a => a.image)];
   return image(candidates.filter(url => !blocked.includes(url)),short,"archive-crest",32,{tone:historical?.tone});
 }
 
