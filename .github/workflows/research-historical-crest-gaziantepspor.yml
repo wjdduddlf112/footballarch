@@ -5,53 +5,41 @@ on:
 permissions:
   contents: read
 jobs:
-  inspect:
+  commons:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Inspect public editorial sources
+      - name: Verify public Commons file records
         run: |
-          python - <<'PY'
-          import urllib.request, urllib.parse, re, base64, hashlib, concurrent.futures
-          from html.parser import HTMLParser
-          pages = {
-            "obilic":"https://vectorportal.com/vector/obilic-fc-vector-logo/985",
-            "drnovice":"https://vectorportal.com/es/vector/logotipo-vectorial-de-drnovice-fk-petra/2524",
-            "germinal":"https://vectorportal.com/vector/beerschot-vector-logo/6642",
-            "louvieroise":"https://vectorportal.com/vector/raa-louvieroise/10637",
-            "karnten":"https://vectorportal.com/vector/vector-logo-of-kelag-karnten/5828",
-            "groclin":"https://vectorportal.com/vector/fc-groclin-dyskobolia/12202",
-            "mouscron":"https://vectorportal.com/index.php/vector/royal-excelsior-fc/10638",
-            "herfolge":"https://vectorportal.com/tr/vector/fc-herfolge-boldklub/11391",
-          }
-          class Parser(HTMLParser):
-            def __init__(self): super().__init__(); self.meta=[]; self.img=[]; self.links=[]
-            def handle_starttag(self, tag, attrs):
-              a=dict(attrs)
-              if tag=='meta' and a.get('property')=='og:image': self.meta.append(a.get('content',''))
-              if tag=='img': self.img.append((a.get('alt',''),a.get('src',''),a.get('data-src','')))
-              if tag=='a' and 'download-vector' in a.get('href',''): self.links.append(a['href'])
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, json, hashlib, base64, concurrent.futures, re
+          agent='FootballArchiveResearch/1.0 (https://github.com/wjdduddlf112/footballarch)'
           def get(url):
-            req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-            with urllib.request.urlopen(req,timeout=22) as f: return f.read(4000000),f.headers.get('Content-Type','')
-          def job(item):
-            k,u=item
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=18) as r: return r.read(2000000),r.headers.get('Content-Type','')
+          def api(**params):
+            url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(format='json',**params))
+            return json.loads(get(url)[0])
+          def query(title):
             try:
-              data,ct=get(u); p=Parser(); p.feed(data.decode('utf8','replace'))
-              cand=[s for a,b,c in p.img for s in (b,c) if '/storage/' in s and not any(x in s.lower() for x in ['icon','logo-vectorportal','shutterstock','license'])]
-              opts=list(dict.fromkeys(p.meta+cand))
-              result=[f'CREST_META {k} {u} {opts[:12]} DOWNLOAD {p.links[:2]}']
-              if not opts: return result
-              img=urllib.parse.urljoin(u,opts[0])
-              if urllib.parse.urlparse(img).hostname not in ('vectorportal.com','www.vectorportal.com'): return result
-              raw,ct=get(img)
-              if not (raw.startswith(b'\xff\xd8') or raw.startswith(b'\x89PNG')): return result+[f'CREST_ERROR {k} not raster {ct}']
-              b=base64.b64encode(raw).decode()
-              result.append(f'CREST_SOURCE {k} {img} {ct} {len(raw)} {hashlib.sha256(raw).hexdigest()}')
-              if len(b)<500000:
-                result += [f'CREST_BYTES {k} {b[i:i+3000]}' for i in range(0,len(b),3000)]
-              return result
-            except Exception as e: return [f'CREST_ERROR {k} {e!r}']
-          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-            for lines in ex.map(job,pages.items()):
-              for line in lines: print(line)
+              j=api(action='query',titles='File:'+title,prop='imageinfo',iiprop='url|extmetadata|size|mime',redirects=1)
+              for p in j['query']['pages'].values():
+                if 'missing' in p: return [f'FILE_MISSING {title}']
+                i=p['imageinfo'][0]; md=i.get('extmetadata',{})
+                result=[f'FILE_META {title} '+json.dumps({k:md.get(k,{}).get('value') for k in ['LicenseShortName','LicenseUrl','Artist','Credit','ImageDescription','Copyrighted','Restrictions','DateTimeOriginal']},ensure_ascii=False)+f' URL {i["url"]} {i["width"]}x{i["height"]}']
+                if title=='FBK Kaunas.png':
+                  raw,ct=get(i['url']); b=base64.b64encode(raw).decode()
+                  result.append(f'CREST_SOURCE kaunas {i["url"]} {ct} {len(raw)} {hashlib.sha256(raw).hexdigest()}')
+                  if len(b)<400000 and raw.startswith(b'\x89PNG'): result += [f'CREST_BYTES kaunas {b[n:n+3000]}' for n in range(0,len(b),3000)]
+                return result
+            except Exception as e: return [f'FILE_ERROR {title} {e!r}']
+          for title in ['FBK Kaunas.png','FC Metalurh Zaporizhya Logo last.png','Varteks logo 300.jpg']: 
+            for line in query(title): print(line)
+          terms=['Amica Wronki','CSKA Kyiv','Cementarnica','Drnovice','Dunaferr SE','Dyskobolia Grodzisk','Excelsior Mouscron','FC Kärnten','FC Timișoara','FC Moscow','Germinal Beerschot','Herfølge BK','Kamen Ingrad','RAA Louviéroise','Metalurh Zaporizhzhia','Metalurgs Liepāja','Național București','Neftohimik Burgas','NK Primorje','FK Obilić','NK Varteks']
+          def search(term):
+            try:
+              j=api(action='query',list='search',srnamespace=6,srsearch=term+' (logo OR crest OR emblem)',srlimit=8)
+              return 'SEARCH '+term+' '+json.dumps([x['title'] for x in j['query']['search']],ensure_ascii=False)
+            except Exception as e:return 'SEARCH_ERROR '+term+' '+repr(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+            for line in ex.map(search,terms): print(line)
           PY
