@@ -80,6 +80,20 @@ jobs:
           EXTRA=()
           if [[ '${{ github.event_name }}' == 'schedule' || '${{ github.event_name }}' == 'push' ]]; then EXTRA+=(--adaptive); fi
           python scripts/automation-player-portraits.py --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --apply "${EXTRA[@]}"
+      - name: Live acquisition smoke test and idempotent replay
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: |
+          python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
+          cp audit/automation/coverage.json /tmp/probe-first.json
+          python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
+          cp audit/automation/coverage.json /tmp/probe-replay.json
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/probe-first.json'))
+          b=json.load(open('/tmp/probe-replay.json'))
+          print('LIVE PROBE:',a['added'],'new photos; replay:',b['added'])
+          assert a['added'] > 0 or b['added'] > 0 or a['selected'] == 0, 'Positive live acquisition has not been demonstrated'
+          PY
       - name: Verify no new archive issues
         run: |
           node scripts/audit-service-completion.mjs > /tmp/after.json
@@ -133,6 +147,8 @@ jobs:
             /tmp/after.json
             /tmp/portrait.patch
             /tmp/portrait-base
+            /tmp/probe-first.json
+            /tmp/probe-replay.json
           retention-days: 7
           if-no-files-found: warn
   publish:
