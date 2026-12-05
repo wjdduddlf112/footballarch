@@ -1,0 +1,65 @@
+name: One-off manager portraits (30 retry)
+on:
+  push:
+    branches: [research/manager-portraits-30-retry-20261205]
+    paths:
+      - '.github/workflows/oneoff-manager-portraits-30-retry-20261205.yml'
+permissions:
+  contents: write
+concurrency:
+  group: oneoff-manager-portraits-30-retry-20261205
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FOOTBALL_ARCHIVE_REQUEST_LIMIT: '400'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - name: Collect and validate 30 manager candidates
+        run: python scripts/oneoff-manager-portraits-30-retry-20261205.py
+      - name: Verify data and regression tests
+        run: |
+          node --test scripts/test-manager-archive.mjs
+          git diff --check
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from PIL import Image
+          audit=json.load(open('audit/manager-portrait-batch30-retry-20261205.json'))
+          old=json.loads(subprocess.check_output(['git','show','5433be6257f020c9443af9b5ac87ecf781f850d3:data/manager-master.json']))
+          new=json.load(open('data/manager-master.json'))
+          assert len(audit['outcomes'])==30
+          assert set(old)==set(new)
+          registered={r['id'] for r in audit['outcomes'] if r['status']=='registered'}
+          assert registered=={k for k in old if old[k]!=new[k]}
+          for k in registered:
+              assert old[k].get('portrait') is None
+              assert {a:b for a,b in old[k].items() if a!='portrait'}=={a:b for a,b in new[k].items() if a!='portrait'}
+              with Image.open(new[k]['portrait']['image']) as im:
+                  im.load()
+                  assert im.format=='WEBP'
+          PY
+      - name: Stage verified results on an isolated review branch
+        run: |
+          set -euo pipefail
+          git add data/manager-master.json audit/manager-portrait-batch30-retry-20261205.json assets/collection/manager-portraits
+          git diff --cached --name-only | python -c 'import sys; p=sys.stdin.read().splitlines(); assert p and all(x in ("data/manager-master.json","audit/manager-portrait-batch30-retry-20261205.json") or x.startswith("assets/collection/manager-portraits/") for x in p),p'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Commit only the validated data against the original base, not the temporary workflow.
+          git reset --soft 5433be6257f020c9443af9b5ac87ecf781f850d3
+          git restore --staged scripts/oneoff-manager-portraits-30-retry-20261205.py .github/workflows/oneoff-manager-portraits-30-retry-20261205.yml
+          git diff --cached --check
+          git commit -m 'Record verified 30-manager portrait acquisition results'
+          git push origin HEAD:refs/heads/fix/manager-portraits-30-retry-results-20261205
