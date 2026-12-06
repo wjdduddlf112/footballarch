@@ -1,7 +1,10 @@
 // Browser smoke test against real public GitHub Pages, separate from local checkout checks.
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
+import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import assert from "node:assert/strict";
 const url="https://wjdduddlf112.github.io/footballarch/?league=seriea&season=2025-26";
+await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","seriea-2025-26");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 const errors=[],badResponses=[],checks=[];
@@ -16,13 +19,13 @@ try{
   const d=await r.json();
   return {http:r.status,season:d.meta.season,players:d.players.length,qualifiers:d.qualifiers.length,status:d.meta.status,xi:d.bestXi.length};
   });
-  if(source.players===131&&source.season==="2025-26")break;
+  if(source.players===130&&source.season==="2025-26")break;
   } catch (e) {source=null;}
   if(attempt===11)throw Error("Public deployment propagation incomplete: "+JSON.stringify(source));
   await page.waitForTimeout(5000);
   await page.reload({waitUntil:"domcontentloaded"});
  }
- assert.deepEqual(source,{http:200,season:"2025-26",players:131,qualifiers:7,status:"draft_unapproved",xi:11});
+ assert.deepEqual(source,{http:200,season:"2025-26",players:130,qualifiers:7,status:"draft_unapproved",xi:11});
  await page.waitForSelector('button[data-tab="overview"]',{timeout:30000});
  for(const tab of ["overview","formation","top","tiers","table","stats"]){
    const button=page.locator('button[data-tab="'+tab+'"]');
@@ -36,11 +39,7 @@ try{
  await page.locator('button[data-tab="formation"]').first().click();
  assert.match(await page.locator("#content").innerText(),/라우타로|Lautaro|바스토니|Bastoni/);
  await page.locator('button[data-tab="top"]').first().click();
- const player=page.locator("[data-player]").first();
- assert.ok(await player.count(),"Top players not clickable");
- await player.click();
- const detail=await page.locator(".dialog").innerText();
- assert.ok(detail.includes("원어명")&&detail.includes("Date of birth"),"Player detail incomplete");
+ const detail=await checkPlayerProfile(page,"seriea-2025-26");
  await page.screenshot({path:"/tmp/seriea-2025-26-live-player.png",fullPage:true});
  assert.deepEqual(errors,[],"Runtime JavaScript error");
  assert.deepEqual(badResponses,[],"Public page resource error");

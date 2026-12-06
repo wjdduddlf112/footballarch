@@ -1,6 +1,7 @@
 // Automated browser smoke test against locally served checked-out Football Archive.
 // Requires: npm install --no-save playwright && npx playwright install --with-deps chromium
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
 import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
@@ -28,11 +29,7 @@ try{
  await page.locator('button[data-tab="formation"]').first().click();
  assert.match(await page.locator("#content").innerText(),/라우타로|Lautaro|바스토니|Bastoni/);
  await page.locator('button[data-tab="top"]').first().click();
- const card=page.locator("[data-player]").first();
- assert.ok(await card.count(),"No player card in top");
- await card.click();
- const details=await page.locator(".dialog").innerText();
- assert.ok(details.includes("Date of birth")&&details.includes("원어명"),"Player modal missing identity fields");
+ const details=await checkPlayerProfile(page,"seriea-2023-24");
  assert.deepEqual(javascriptErrors,[],"page JS exceptions");
  assert.deepEqual(failedLocalRequests,[],"local broken URLs");
  console.log(JSON.stringify({passed:true,scope:"LOCAL BROWSER on GitHub checkout",data,checks,playerDetailsSample:details.slice(0,180),javascriptErrors,failedLocalRequests},null,2));

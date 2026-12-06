@@ -1,6 +1,7 @@
 // Automated browser smoke test against locally served checked-out Football Archive.
 // Requires: npm install --no-save playwright && npx playwright install --with-deps chromium
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
 import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
@@ -14,7 +15,7 @@ page.on("response",r=>{if(r.url().startsWith("http://127.0.0.1:8766/")&&r.status
 try{
  await page.goto("http://127.0.0.1:8766/?league=seriea&season=2025-26",{waitUntil:"networkidle",timeout:60000});
  const data=await page.evaluate(async()=>{const response=await fetch("./data/seriea-2025-26.json",{cache:"no-store"});const obj=await response.json();return{http:response.status,players:obj.players.length,qualifiers:obj.qualifiers.length,xi:obj.bestXi.length,status:obj.meta.status}});
- assert.deepEqual(data,{http:200,players:131,qualifiers:7,xi:11,status:"draft_unapproved"});
+ assert.deepEqual(data,{http:200,players:130,qualifiers:7,xi:11,status:"draft_unapproved"});
  for(const tab of ["overview","formation","top","tiers","table","stats"]){
   const locator=page.locator('button[data-tab="'+tab+'"]');
   assert.ok(await locator.count(),"Missing "+tab+" nav tab");
@@ -28,11 +29,7 @@ try{
  await page.locator('button[data-tab="formation"]').first().click();
  assert.match(await page.locator("#content").innerText(),/라우타로|Lautaro|바스토니|Bastoni/);
  await page.locator('button[data-tab="top"]').first().click();
- const card=page.locator("[data-player]").first();
- assert.ok(await card.count(),"No player card in top");
- await card.click();
- const details=await page.locator(".dialog").innerText();
- assert.ok(details.includes("Date of birth")&&details.includes("원어명"),"Player modal missing identity fields");
+ const details=await checkPlayerProfile(page,"seriea-2025-26");
  assert.deepEqual(javascriptErrors,[],"page JS exceptions");
  assert.deepEqual(failedLocalRequests,[],"local broken URLs");
  console.log(JSON.stringify({passed:true,scope:"LOCAL BROWSER on GitHub checkout",data,checks,playerDetailsSample:details.slice(0,180),javascriptErrors,failedLocalRequests},null,2));

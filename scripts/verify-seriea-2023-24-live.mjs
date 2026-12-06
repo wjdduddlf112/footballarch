@@ -1,7 +1,10 @@
 // Browser smoke test against real public GitHub Pages, separate from local checkout checks.
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
+import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import assert from "node:assert/strict";
 const url="https://wjdduddlf112.github.io/footballarch/?league=seriea&season=2023-24";
+await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","seriea-2023-24");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 const errors=[],badResponses=[],checks=[];
@@ -36,11 +39,7 @@ try{
  await page.locator('button[data-tab="formation"]').first().click();
  assert.match(await page.locator("#content").innerText(),/라우타로|Lautaro|바스토니|Bastoni/);
  await page.locator('button[data-tab="top"]').first().click();
- const player=page.locator("[data-player]").first();
- assert.ok(await player.count(),"Top players not clickable");
- await player.click();
- const detail=await page.locator(".dialog").innerText();
- assert.ok(detail.includes("원어명")&&detail.includes("Date of birth"),"Player detail incomplete");
+ const detail=await checkPlayerProfile(page,"seriea-2023-24");
  await page.screenshot({path:"/tmp/seriea-2023-24-live-player.png",fullPage:true});
  assert.deepEqual(errors,[],"Runtime JavaScript error");
  assert.deepEqual(badResponses,[],"Public page resource error");
