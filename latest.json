@@ -1,6 +1,6 @@
 {
-  "finished": "2026-12-06T07:45:04.904952+00:00",
-  "started": "2026-12-06T07:43:48+00:00",
+  "finished": "2026-12-06T17:59:47.086512+00:00",
+  "started": "2026-12-06T17:58:39+00:00",
   "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
@@ -73,9 +73,9 @@
       },
       "playerRowsWithSources": {
         "total": 31402,
-        "registered": 30723,
-        "missing": 679,
-        "percent": 97.84
+        "registered": 30894,
+        "missing": 508,
+        "percent": 98.38
       },
       "appearances": {
         "total": 31402,
@@ -91,9 +91,9 @@
       },
       "minutes": {
         "total": 31402,
-        "registered": 25267,
-        "missing": 6135,
-        "percent": 80.46
+        "registered": 31169,
+        "missing": 233,
+        "percent": 99.26
       },
       "goals": {
         "total": 31402,
@@ -103,15 +103,15 @@
       },
       "assists": {
         "total": 31402,
-        "registered": 8297,
-        "missing": 23105,
-        "percent": 26.42
+        "registered": 10703,
+        "missing": 20699,
+        "percent": 34.08
       },
       "goalsConceded": {
         "total": 2911,
-        "registered": 1681,
-        "missing": 1230,
-        "percent": 57.75
+        "registered": 2807,
+        "missing": 104,
+        "percent": 96.43
       },
       "eligibleManagerTeamMatches": {
         "total": 44604,
@@ -121,9 +121,9 @@
       },
       "startingFormation": {
         "total": 44604,
-        "registered": 19720,
-        "missing": 24884,
-        "percent": 44.21
+        "registered": 26018,
+        "missing": 18586,
+        "percent": 58.33
       },
       "matchScorers": {
         "total": 10343,
@@ -165,17 +165,17 @@
     },
     "emblems": {
       "rows": 7220,
-      "candidateRows": 7179,
+      "candidateRows": 7180,
       "historicalRows": 1069,
-      "localCandidates": 645,
-      "existingLocalFiles": 645,
+      "localCandidates": 646,
+      "existingLocalFiles": 646,
       "remoteCandidates": 241,
       "browserDecodedLocal": null,
       "browserDecodedRemote": null,
       "rowsWithBrowserDecodedImage": null,
-      "rowsWithNoCandidate": 41,
+      "rowsWithNoCandidate": 40,
       "usedRows": 5476,
-      "usedRowsWithNoCandidate": 41,
+      "usedRowsWithNoCandidate": 40,
       "rowsWithDecodedSource": null,
       "remoteHttpOK": null,
       "remoteDecoded": null,
@@ -183,8 +183,8 @@
     },
     "inductedPlayers": 78
   },
-  "run": "47624117529",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/47624117529",
+  "run": "47682176430",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/47682176430",
   "event": "schedule",
   "status": "PARTIAL_SUCCESS",
   "collect": "success",
@@ -197,11 +197,11 @@
   "players": {
     "added": 0,
     "apply": true,
-    "attempted": 24,
+    "attempted": 12,
     "blockedProviders": [
       "www.wikidata.org"
     ],
-    "capacity": 24,
+    "capacity": 12,
     "coverage": {
       "all": {
         "total": 7764,
@@ -229,27 +229,27 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-06T07:44:24+00:00",
+    "finished": "2026-12-06T17:59:14+00:00",
     "imageIssues": [],
     "missing": 2093,
     "module": "player-portraits",
-    "nextCapacity": 12,
+    "nextCapacity": 6,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "fallback": 24,
+      "fallback": 12,
       "primary": 5
     },
     "providerErrors": [
       {
-        "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 24.183333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 24.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 1451, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 24.183333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 24.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 1451, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1011: 46.816666666667 seconds lagged.', 'host': 'wdqs1011', 'lag': 46.81666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 2809, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1011: 46.816666666667 seconds lagged.', 'host': 'wdqs1011', 'lag': 46.81666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 2809, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
         "route": "primary"
       }
     ],
     "providerYield": {
       "fallback": {
         "fraction": 0.0,
-        "identitiesAttempted": 24,
+        "identitiesAttempted": 12,
         "photosStaged": 0
       },
       "primary": {
@@ -260,11 +260,11 @@
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "fallback_identity_unconfirmed": 24
+      "fallback_identity_unconfirmed": 12
     },
-    "selected": 24,
-    "sourceCommit": "45aee3d066446ac4de83855cf3a5bb237169ab40",
-    "started": "2026-12-06T07:43:48+00:00",
+    "selected": 12,
+    "sourceCommit": "c9cb0243a63db0a6d4d17c3fd7d004f426d4aad1",
+    "started": "2026-12-06T17:58:39+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
@@ -276,7 +276,7 @@
       "provider_error": 1
     },
     "errors": [
-      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 24.05 seconds lagged.', 'host': 'wdqs1021', 'lag': 24.05, 'type': 'wikibase-queryservice', 'queryserviceLag': 1443, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce ma"
+      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1011: 46.816666666667 seconds lagged.', 'host': 'wdqs1011', 'lag': 46.81666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 2809, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the med"
     ]
   },
   "emblems": {
@@ -293,7 +293,6 @@
       "uel-2001-02|obilic",
       "uel-2001-02|varteks",
       "uel-2001-02|karnten",
-      "uel-2002-03|national-bucuresti",
       "uel-2002-03|fc-karnten",
       "uel-2002-03|metalurg-zaporizhia",
       "uel-2002-03|amica-wronki",
@@ -318,7 +317,7 @@
     ],
     "attemptedExternal": 1,
     "errors": [
-      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 22.516666666667 seconds lagged.', 'host': 'wdqs1018', 'lag': 22.516666666666666, 'type': 'wikibase-queryservice', 'queryserviceLag': 1351, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the me"
+      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 45.8 seconds lagged.', 'host': 'wdqs1013', 'lag': 45.8, 'type': 'wikibase-queryservice', 'queryserviceLag': 2748, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mail"
     ]
   },
   "cron": "17 */3 * * *"
