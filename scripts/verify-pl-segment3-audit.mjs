@@ -1,5 +1,23 @@
 // Validate applied PL segment 3 review without modifying frozen research snapshots.
 import assert from "node:assert/strict";
+import {existsSync, readFileSync} from "node:fs";
+
+const ledger = new URL("../audit/task03-player-playing-time.json", import.meta.url);
+const minuteProofs = new Map(existsSync(ledger) ? JSON.parse(readFileSync(ledger)).changes
+ .filter(row => row.edition.startsWith("premierleague-") && row.fields.minutes != null)
+ .map(row => [row.edition + "|" + row.id, row]) : []);
+
+function auditedMinutes(d,p,previous) {
+ const evidence = minuteProofs.get("premierleague-" + d.meta.season + "|" + p.id);
+ if(!evidence)return previous;
+ assert.equal(evidence.club,p.club,p.id+" minutes club");
+ assert.equal(previous,evidence.priorStored?.minutes ?? null,p.id+" previous minutes");
+ const minutes=evidence.fields.minutes;
+ assert(Number.isInteger(minutes)&&minutes>=0&&minutes<=90*p.leagueAppearances,p.id+" invalid minutes");
+ assert(Object.values(evidence.provenance).some(proof=>proof.values.minutes===minutes&&
+  p.sources?.includes(proof.source)),p.id+" minutes source");
+ return minutes;
+}
 const fields=["leagueAppearances","leagueStarts","leagueGoals","leagueAssists"];
 const value=(p,k)=>k.split(".").reduce((a,x)=>a?.[x],p)??null;
 export function assertAuditedLeagueStats(p){
@@ -24,7 +42,8 @@ export function assertAuditedSnapshot(d,oldPlayers,players,club){
   for(const k of ["club","nameOriginal","nameKo","born","role","tier","position","rank","leagueMinutes",...fields]){
    const delta=p.externalAuditSegment3?.changes?.find(c=>c.field===k);
    if(delta)assert.deepEqual(delta.old,value(old,k),p.id+" snapshot old "+k);
-   assert.deepEqual(value(p,k),delta?delta.proposed:value(old,k),p.id+" snapshot field "+k);
+   const expected=delta?delta.proposed:value(old,k);
+   assert.deepEqual(value(p,k),k==="leagueMinutes"?auditedMinutes(d,p,expected):expected,p.id+" snapshot field "+k);
   }
  }
  for(const x of added){

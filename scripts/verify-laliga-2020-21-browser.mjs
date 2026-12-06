@@ -1,4 +1,5 @@
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
 import {strict as assert} from "node:assert";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -26,11 +27,7 @@ try{
  await page.locator('button[data-tab="formation"]').click();
  assert.match(await page.locator("#content").innerText(),/메시|Messi/);
  await page.locator('button[data-tab="top"]').click();
- const player=page.locator("[data-player]").first();
- assert.ok(await player.count(),"player card absent");
- await player.click();
- const details=await page.locator(".dialog").innerText();
- assert.ok(details.includes("원어명")&&details.includes("Date of birth"),"missing player modal fields");
+ const details=await checkPlayerProfile(page,"laliga-2020-21");
  assert.deepEqual(errors,[]);
  assert.deepEqual(responses,[]);
  console.log(JSON.stringify({passed:true,scope:"LOCAL PR branch browser",source,checks,details:details.slice(0,200),errors,responses},null,2));
