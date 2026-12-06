@@ -1,0 +1,27 @@
+name: Materialize TASK03 table evidence
+on:
+  push:
+    branches: [fix/task03-table-evidence-followup]
+    paths: [scripts/apply-task03-table-evidence.py]
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          python3 scripts/apply-task03-table-evidence.py --apply
+          node scripts/build-player-directory.mjs
+          node scripts/verify-player-playing-time.mjs
+          node --test scripts/test-archive-2.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data audit/task03-player-playing-time.json docs/TASK03_PLAYER_PLAYING_TIME.md
+          git commit -m 'Apply verified TASK03 individual player table evidence'
+          git push origin HEAD
