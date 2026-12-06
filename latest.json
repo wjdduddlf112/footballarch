@@ -1,7 +1,7 @@
 {
-  "finished": "2026-12-05T18:07:24.426693+00:00",
-  "started": "2026-12-05T18:06:25+00:00",
-  "publishReason": "disabled",
+  "finished": "2026-12-06T00:13:52.398120+00:00",
+  "started": "2026-12-06T00:12:36+00:00",
+  "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
       "players": {
@@ -20,13 +20,13 @@
         "sourcedClubSpells": 3600
       },
       "managers": {
-        "total": 694,
-        "photo": 464,
+        "total": 696,
+        "photo": 475,
         "nationality": 694,
         "birthDate": 694,
-        "originalName": 694,
+        "originalName": 696,
         "koreanLabel": 694,
-        "coachingHistory": 694,
+        "coachingHistory": 696,
         "playerLink": 95
       },
       "priorityPhotos": {
@@ -115,9 +115,9 @@
       },
       "eligibleManagerTeamMatches": {
         "total": 44604,
-        "registered": 44600,
-        "missing": 4,
-        "percent": 99.99
+        "registered": 44603,
+        "missing": 1,
+        "percent": 100
       },
       "startingFormation": {
         "total": 44604,
@@ -127,9 +127,9 @@
       },
       "matchScorers": {
         "total": 10343,
-        "registered": 10213,
-        "missing": 130,
-        "percent": 98.74
+        "registered": 10339,
+        "missing": 4,
+        "percent": 99.96
       },
       "managerRowsWithSources": {
         "total": 2531,
@@ -160,7 +160,7 @@
       },
       "competitionBestManager": {
         "total": 112,
-        "registered": 97
+        "registered": 99
       }
     },
     "emblems": {
@@ -183,8 +183,8 @@
     },
     "inductedPlayers": 78
   },
-  "run": "47551604666",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/47551604666",
+  "run": "47586336350",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/47586336350",
   "event": "schedule",
   "status": "PARTIAL_SUCCESS",
   "collect": "success",
@@ -195,11 +195,13 @@
   "mainApplied": 0,
   "pagesVerified": false,
   "players": {
-    "added": 1,
+    "added": 0,
     "apply": true,
-    "attempted": 24,
-    "blockedProviders": [],
-    "capacity": 24,
+    "attempted": 48,
+    "blockedProviders": [
+      "www.wikidata.org"
+    ],
+    "capacity": 48,
     "coverage": {
       "all": {
         "total": 7764,
@@ -227,57 +229,55 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-05T18:06:55+00:00",
+    "finished": "2026-12-06T00:13:18+00:00",
     "imageIssues": [],
     "missing": 2093,
     "module": "player-portraits",
-    "nextCapacity": 48,
+    "nextCapacity": 24,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "fallback": 9,
-      "primary": 24
+      "fallback": 48,
+      "primary": 5
     },
-    "providerErrors": [],
+    "providerErrors": [
+      {
+        "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 8.2166666666667 seconds lagged.', 'host': 'wdqs1022', 'lag': 8.216666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 493, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 8.2166666666667 seconds lagged.', 'host': 'wdqs1022', 'lag': 8.216666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 493, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "route": "primary"
+      }
+    ],
     "providerYield": {
       "fallback": {
         "fraction": 0.0,
-        "identitiesAttempted": 9,
+        "identitiesAttempted": 48,
         "photosStaged": 0
       },
       "primary": {
-        "fraction": 0.041666666666666664,
-        "identitiesAttempted": 24,
-        "photosStaged": 1
+        "fraction": 0.0,
+        "identitiesAttempted": 5,
+        "photosStaged": 0
       }
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "birth_date_mismatch": 2,
-      "club_not_corroborated": 6,
-      "commons_depicts_a_different_subject": 5,
-      "image_subject_not_corroborated": 1,
-      "license_or_attribution_unconfirmed": 1,
-      "no_free_profile_image": 2,
-      "no_matching_wikimedia_person": 6,
-      "staged": 1
+      "fallback_identity_unconfirmed": 48
     },
-    "selected": 24,
-    "sourceCommit": "f79ba8180775989430c5c454bcf52f0ba03922f6",
-    "started": "2026-12-05T18:06:25+00:00",
+    "selected": 48,
+    "sourceCommit": "07cf307107208499994402ee053f483ce15ee914",
+    "started": "2026-12-06T00:12:36+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
   "managers": {
-    "missingBefore": 235,
+    "missingBefore": 221,
     "added": 0,
-    "reused": 5,
+    "reused": 0,
     "outcomes": {
-      "reused": 5,
-      "commons_metadata_unavailable": 3,
-      "commons_depicts_a_different_subject": 2
+      "provider_error": 1
     },
-    "errors": []
+    "errors": [
+      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 8.2166666666667 seconds lagged.', 'host': 'wdqs1022', 'lag': 8.216666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 493, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the medi"
+    ]
   },
   "emblems": {
     "reused": 0,
@@ -316,8 +316,10 @@
       "uel-2008-09|fk-moskva",
       "uel-2009-10|fc-timisoara"
     ],
-    "attemptedExternal": 0,
-    "errors": []
+    "attemptedExternal": 1,
+    "errors": [
+      "provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 12.416666666667 seconds lagged.', 'host': 'wdqs1018', 'lag': 12.416666666666666, 'type': 'wikibase-queryservice', 'queryserviceLag': 745, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the med"
+    ]
   },
   "cron": "17 */3 * * *"
 }
