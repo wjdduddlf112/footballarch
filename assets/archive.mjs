@@ -46,6 +46,7 @@ export function playerStats(player, data, competition) {
   const current = player.threeSeasonReview?.records?.[season];
   const audit = data.audit?.uclHistoricalPatch || data.audit?.uelHistoricalPatch || data.audit?.ueclHistoricalPatch;
   const held = new Set((audit?.held || []).filter(entry => entry.entity?.type === "player" && entry.entity.id === player.id).flatMap(entry => entry.fields));
+  const resolved = data.audit?.playerStatisticsBackfill?.resolvedHeld?.[player.id];
   const field = (key, ...fallbacks) => Object.hasOwn(player,key) ? player[key] : fallbacks.find(value => value != null);
   const scoped = competition in domestic ? {
     appearances: field("leagueAppearances",current?.appearances),
@@ -62,7 +63,7 @@ export function playerStats(player, data, competition) {
     officialMinutesIncludingStoppage: player.officialMinutesIncludingStoppage
   };
   return Object.fromEntries(Object.entries(scoped).filter(([key, value]) =>
-    Number.isFinite(value) && value >= 0 && !held.has(key) && (key !== "goalsConceded" || player.position === "GK")));
+    Number.isFinite(value) && value >= 0 && (!held.has(key) || resolved?.[key] === value) && (key !== "goalsConceded" || player.position === "GK")));
 }
 
 export function archivedSelection(data) {

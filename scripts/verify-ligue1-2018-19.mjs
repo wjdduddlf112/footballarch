@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import{readFileSync}from"node:fs";
+import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2018-19.json",import.meta.url)));
 const pp=d.players||[],clubs=["psg","lille","lyon","saintetienne","rennes","strasbourg"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const errors=[],chk=(ok,msg)=>{if(!ok)errors.push(msg)};
@@ -13,7 +14,7 @@ chk(new Set(pp.map(p=>p.nameOriginal.normalize("NFKD").replace(/[^a-z0-9]/gi,"")
 chk(pp.every(p=>clubs.includes(p.club)&&positions.includes(p.position)&&(p.tier===null||tiers.includes(p.tier))),"allowed positions clubs tiers");
 chk(pp.every(p=>p.nameKo&&p.nameOriginal&&p.clubNameOriginal&&/^\d{4}-\d{2}-\d{2}$/.test(p.born||"")),"names and dates populated");
 chk(pp.every(p=>p.leagueAppearances>0&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0),"real game counts");
-chk(pp.every(p=>(p.leagueAssists===null||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))&& (p.position!=="GK"||p.leagueGoals===null)),"no invented stats");
+chk(pp.every(p=>(p.leagueAssists===null||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))&& (verifiedKeeperGoals(p,"ligue1-2018-19"))),"no invented stats");
 chk(pp.every(p=>p.threeSeasonReview?.assessmentSeasons?.join(",")==="2016-17,2017-18,2018-19"),"three-season windows");
 chk(pp.every(p=>p.sources?.some(s=>s.includes("/t/t2018-19"))),"season source");
 chk(pp.every(p=>p.review==="draft_unapproved"),"individual unapproved");

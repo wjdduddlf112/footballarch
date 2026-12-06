@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {readFileSync} from 'node:fs';
+import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const data=JSON.parse(readFileSync(new URL('../data/ligue1-2009-10.json',import.meta.url)));
 const p=data.players||[], positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"], tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"], clubs=["marseille","lyon","auxerre","lille","montpellier","psg"], issues=[];
 function check(ok,msg){if(!ok)issues.push(msg)}
@@ -18,7 +19,7 @@ check(p.every(x=>x.nameKo&&x.nameOriginal&&x.clubNameOriginal&&x.assessmentRatio
 check(p.every(x=>x.born===null||/^\d{4}-\d{2}-\d{2}$/.test(x.born)),'DOB string or null');
 check(p.every(x=>x.leagueAppearances>0&&x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances&&x.leagueMinutes>0),'source-backed current-year apps/starts/minutes');
 check(p.every(x=>(x.leagueAssists===null || (Number.isInteger(x.leagueAssists) && x.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(x.leagueAssistProvider) && /^https:\/\//.test(x.leagueAssistSource||'')))),'assists unknown or sourced');
-check(p.every(x=>x.position!=='GK'||x.leagueGoals===null),'no GK goals-conceded mistaken for negative goals');
+check(p.every(x=>verifiedKeeperGoals(x,"ligue1-2009-10")),'no GK goals-conceded mistaken for negative goals');
 check(p.every(x=>x.sources.some(u=>u.startsWith('https://www.bdfutbol.com/en/t/t2009-10'))),'2009-10 direct club roster cited');
 check(p.every(x=>x.threeSeasonReview?.assessmentSeasons?.join(',')==='2007-08,2008-09,2009-10'),'3 season lookback exactly');
 check(p.filter(x=>x.born===null).length===data.meta.historicalValidation.birthDatesMissing,'birthdate missing audited count');

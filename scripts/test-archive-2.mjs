@@ -12,6 +12,16 @@ const read = path => JSON.parse(readFileSync(new URL("../" + path,import.meta.ur
 const sources = readdirSync(new URL("../data",import.meta.url)).filter(name =>
   /^(laliga|premierleague|seriea|bundesliga|ligue1|ucl|uel|uecl)-\d{4}-\d{2}\.json$|^worldcup-\d{4}\.json$/.test(name));
 
+test("verified statistical backfill resolves only matching held fields", () => {
+  const player = {id:"player", appearances:7, starts:5, goals:0};
+  const data = {meta:{season:"2006-07"}, audit:{
+    uclHistoricalPatch:{held:[{entity:{type:"player", id:player.id}, fields:["appearances","starts","goals"]}]},
+    playerStatisticsBackfill:{resolvedHeld:{[player.id]:{appearances:7, goals:0}}}
+  }};
+  assert.deepEqual(playerStats(player,data,"ucl"),{appearances:7, goals:0});
+  assert.deepEqual(playerStats({...player, goals:1},data,"ucl"),{appearances:7});
+});
+
 test("age checks exact dates and keeps unknown ages out of every band", () => {
   for (const date of [undefined,null,"1980-02-30","1999-00-01","2027-01-31","1999"]) {
     const result = ageAt(date,"2006-06-30");

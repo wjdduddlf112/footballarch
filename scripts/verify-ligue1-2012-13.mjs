@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {readFileSync} from "node:fs";
+import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2012-13.json",import.meta.url)));
 const p=d.players||[];
 const clubs=["psg","marseille","lyon","nice","saintetienne","bordeaux"];
@@ -20,7 +21,7 @@ check(p.every(x=>clubs.includes(x.club)&&pos.includes(x.position)&&(tiers.includ
 check(p.every(x=>x.nameKo&&x.nameOriginal&&x.clubNameOriginal&&x.born&&/^\d{4}-\d{2}-\d{2}$/.test(x.born)),"names and ISO birthday");
 check(p.every(x=>x.leagueAppearances>=0&&x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances&&x.leagueMinutes>=0),"appearance / starts / minutes");
 check(p.every(x=>(x.leagueAssists===null || (Number.isInteger(x.leagueAssists) && x.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(x.leagueAssistProvider) && /^https:\/\//.test(x.leagueAssistSource||'')))),"assists unknown or sourced");
-check(p.every(x=>x.position!=="GK"||x.leagueGoals===null),"goalkeeper scored goals null");
+check(p.every(x=>verifiedKeeperGoals(x,"ligue1-2012-13")),"keeper goals unknown or independently sourced");
 check(p.every(x=>x.sources?.some(s=>s.includes("/t/t2012-13"))),"direct 2012-13 roster source");
 check(p.every(x=>x.threeSeasonReview?.assessmentSeasons?.join(",")==="2010-11,2011-12,2012-13"),"three season window");
 check(p.every(x=>x.tier===null?x.review==="evidence_pending":x.review==="draft_unapproved"),"evaluation approval flags");
