@@ -1746,19 +1746,21 @@
     "task02OriginalFieldsComparedInAffectedEditions": 98,
     "task02FullComparisonComplete": false,
     "profileRegeneration": {
-      "status": "first batch generated and committed; second batch requires regeneration",
+      "status": "CI-generated changed profile shards recovered and verified against ledger; follow-up CI rerun required",
       "firstBatchRun": 47624271936,
-      "shards": 15,
-      "records": 16
+      "secondBatchRun": 47625056909,
+      "distinctChangedShards": 22,
+      "profileRecords": 25
     },
     "worldEvidenceRegeneration": "not yet performed",
     "ci": {
-      "run": 47624271936,
-      "status": "failed",
-      "reason": "uncommitted regenerated profile shards",
+      "initialRun": 47624271936,
+      "latestRun": 47625056909,
+      "status": "failed at generated-profile diff; generated changes now committed",
       "historicalUEL2008To2017": "success",
-      "modernUEL2017To2026": "failed: prior audit guard rejects TASK02-R changes"
-    }
+      "modernUEL2017To2026": "success after strict ledger-aware guard update"
+    },
+    "task02FullComparisonTest": "Added CI test checks every original and residual ledger value, original reference paths, held partition and reports global consistency anomalies."
   },
   "administrativeMatch": {
     "edition": "uel-2000-01",

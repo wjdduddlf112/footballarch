@@ -411,3 +411,58 @@ test("JSON cache coalesces requests, bounds retention, and revalidates stale or 
   fail = false;
   assert.equal((await readRecent("d")).revision,7);
 });
+
+
+test("TASK 02 and TASK 02-R ledger values and reference integrity", () => {
+  const original = read("audit/task02-player-statistics.json");
+  const residualPath = "audit/task02-r-player-statistics.json";
+  if (!existsSync(new URL("../" + residualPath, import.meta.url))) return;
+  const residual = read(residualPath), cache = new Map();
+  const season = edition => {
+    if (!cache.has(edition)) cache.set(edition, read("data/" + edition + ".json"));
+    return cache.get(edition);
+  };
+  const find = row => season(row.edition).players.find(p => p.id === row.id && p.club === row.club);
+  const key = (row, field) => [row.edition, row.club, row.id, field].join("|");
+  let originalFields = 0, newFields = 0, references = 0;
+  const errors = [], held = new Set(original.held.flatMap(row => row.fields.map(field => key(row,field))));
+  const resolved = new Set();
+  for (const [ledger, isResidual] of [[original,false],[residual,true]]) {
+    for (const row of ledger.changes) {
+      const p = find(row);
+      for (const [field, value] of Object.entries(row.fields)) {
+        if (isResidual) {
+          newFields++;
+          const k = key(row,field);
+          if (!held.has(k) || resolved.has(k)) errors.push("invalid residual key " + k);
+          resolved.add(k);
+          if (!Number.isInteger(value) || value < 0 || row.before[field] != null) errors.push("invalid residual value " + k);
+        } else originalFields++;
+        if (!p || p[field] !== value) errors.push("ledger mismatch " + key(row,field) + " expected=" + value + " actual=" + p?.[field]);
+      }
+      if (isResidual && p && (p.starts != null && p.appearances != null && p.starts > p.appearances || p.appearances === 0 && p.goals != null && p.goals !== 0)) errors.push("invalid residual player stats " + row.id);
+    }
+    for (const row of ledger.priorReferences) {
+      const p = find(row);
+      const ref = row.path.replace(/^player\./,"").split(".").reduce((v,k) => v?.[k],p);
+      for (const [field,value] of Object.entries(row.fields)) {
+        references++;
+        if (ref?.[field] !== value) errors.push("reference mismatch " + row.edition + " " + row.id + " " + row.path + "." + field + " expected=" + value + " actual=" + ref?.[field]);
+      }
+    }
+  }
+  for (const row of residual.currentAndLegacyReferences) {
+    const p = find(row);
+    const value = row.path.split(".").reduce((v,k) => v?.[k],p);
+    references++;
+    if (value !== row.after) errors.push("legacy reference mismatch " + row.id + " " + row.path);
+  }
+  const remaining = new Set(residual.held.flatMap(row => row.fields.map(field => key(row,field))));
+  for (const k of held) if (Number(resolved.has(k)) + Number(remaining.has(k)) !== 1) errors.push("held partition mismatch " + k);
+  for (const k of remaining) if (!held.has(k)) errors.push("unknown held key " + k);
+  assert.equal(originalFields,2269);
+  assert.equal(held.size,181);
+  assert.equal(newFields+remaining.size,181);
+  console.log("TASK02-R ledger comparison", JSON.stringify({originalFields,newFields,references,remaining:remaining.size,errors:errors.length}));
+  assert.deepEqual(errors,[]);
+});
