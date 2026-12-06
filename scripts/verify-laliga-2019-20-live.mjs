@@ -1,7 +1,10 @@
 import {chromium} from "playwright";
+import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
+import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {strict as assert} from "node:assert";
 const url="https://wjdduddlf112.github.io/footballarch/?league=laliga&season=2019-20&view=overview";
+await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","laliga-2019-20");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const page=await browser.newPage({viewport:{width:1320,height:860}});
 const errors=[];
@@ -34,12 +37,7 @@ try{
    tabAudit.push({tab:t,chars:body.length,preview:body.slice(0,95)});
  }
  await page.locator('button[data-tab="top"]').click();
- const tr=page.locator('[data-player]').first();
- assert.ok(await tr.count(),"Expected actual clickable player");
- await tr.click();
- const detail=await page.locator(".dialog").innerText();
- assert.ok(detail.includes("원어명")&&detail.includes("Date of birth"),"Player detail missing identity");
- assert.equal(observed?.status,"draft","Source JSON must preserve unapproved draft state");
+ const detail=await checkPlayerProfile(page,"laliga-2019-20");
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({result:"PASS",scope:"PRODUCTION GitHub Pages, 2019-20 La Liga",observed,tabs:tabAudit,detailPreview:detail.slice(0,240),jsErrors:errors},null,2));
 }catch(e){console.log(JSON.stringify({result:"FAIL",observed,error:String(e),jsErrors:errors},null,2));throw e;}

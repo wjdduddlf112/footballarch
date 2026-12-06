@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {competitions, normalizeTier} from "../assets/archive.mjs";
 
 export async function checkPlayerProfile(page, edition) {
   const link = page.locator("#content a.player-link").first();
@@ -20,6 +21,10 @@ export async function checkPlayerProfile(page, edition) {
   const identity = await header.innerText();
   assert(identity.includes(record.born), "Profile is missing the player's birth date");
   const season = edition.slice(-7).replace("-", "–");
-  await page.locator("#profile-career tbody tr").filter({hasText: season}).first().waitFor();
+  const competition = competitions[edition.split("-")[0]];
+  const row = page.locator("#profile-career tbody tr").filter({hasText: season})
+    .filter({hasText: competition}).first();
+  await row.waitFor();
+  if (record.tier) assert.equal(await row.locator(".tier").innerText(), normalizeTier(record.tier));
   return identity;
 }
