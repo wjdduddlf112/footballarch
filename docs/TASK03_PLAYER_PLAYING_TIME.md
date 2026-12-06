@@ -42,3 +42,7 @@ BDFutbol의 HTML 캐시를 수집할 때는 해당 명령에 `--fetch`를 추가
 Resolved 1070 cached minutes conflicts (La Liga 647, Premier League 423); 559 additional prior-season references filled. Cumulative minutes added: 5881; minutes remaining: 254; goalkeeper conceded remaining: 118. The original table above records the first pass. BDFutbol is preferred for La Liga because it is the existing archived squad-stat source; Transfermarkt is preferred for Premier League because its complete fixture/lineup and exact name/birth-date checks establish the league scope. All competing observations and the selection reason are retained in the cumulative ledger. Existing non-null published values are not replaced. This does not infer goalkeeper conceded or fill records without evidence.
 
 Reproduce against the preceding first-pass revision with `python scripts/resolve-task03-minute-conflicts.py --apply`, then rebuild the player directory and run the original TASK03 verifier. The script uses the checked-in cached observations, not new network requests.
+
+## Third pass: direct player tables
+
+Added 21 minutes and 14 individual goalkeeper GA values; updated 6 additional references. Remaining: {'minutes': 233, 'goalsConceded': 104}. The checked-in cache records original URLs, matching appearance/start/goal or minute totals, and source methods. No team-total GA inference. Reproduce with python scripts/apply-task03-table-evidence.py --apply.
