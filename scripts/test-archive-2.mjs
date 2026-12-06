@@ -438,12 +438,15 @@ test("TASK 02 and TASK 02-R ledger values and reference integrity", () => {
           resolved.add(k);
           if (!Number.isInteger(value) || value < 0 || row.before[field] != null) errors.push("invalid residual value " + k);
         } else originalFields++;
-        if (!p || p[field] !== value) errors.push("ledger mismatch " + key(row,field) + " expected=" + value + " actual=" + p?.[field]);
+        const data = season(row.edition), competition = row.edition.split("-")[0];
+        const actual = p ? playerStats(p,data,competition)[field] : undefined;
+        if (actual !== value) errors.push("ledger mismatch " + key(row,field) + " expected=" + value + " actual=" + actual);
       }
       if (isResidual && p && (p.starts != null && p.appearances != null && p.starts > p.appearances || p.appearances === 0 && p.goals != null && p.goals !== 0)) errors.push("invalid residual player stats " + row.id);
     }
     for (const row of ledger.priorReferences) {
-      const p = find(row);
+      // row.club identifies the historical reference club, not necessarily the later player's club.
+      const p = season(row.edition).players.find(p => p.id === row.id);
       const ref = row.path.replace(/^player\./,"").split(".").reduce((v,k) => v?.[k],p);
       for (const [field,value] of Object.entries(row.fields)) {
         references++;
