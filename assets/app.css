@@ -392,3 +392,34 @@ body:has(:is(#world-content,#manager-content)[aria-busy="true"]) > .site-footer 
 #manager-content .archive-toolbar select[name="club"] { inline-size:min(18rem,100%); }
 
 img[data-image-fallback]:not([data-image-ready]) { background-color:var(--raised); }
+
+
+/* Player World Collection selection history */
+.world-history-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; width:100%; }
+.world-history-stats > div { display:grid; gap:.2rem; padding:.6rem .7rem; background:var(--raised); border:1px solid var(--line); border-radius:var(--radius); min-width:0; }
+.world-history-stats > div > small { font-size:.78rem; line-height:1.3; }
+.world-history-stats strong { font-size:1.45rem; line-height:1.2; font-variant-numeric:tabular-nums; }
+.world-history-stats strong small { font-size:.7rem; font-weight:400; }
+.world-history-range { margin:.35rem 0 .65rem; }
+.world-history-range strong { color:var(--text); }
+.world-history-legend { display:flex; flex-wrap:wrap; gap:.35rem .8rem; margin:.4rem 0 .7rem; font-size:.76rem; color:var(--muted); }
+.world-history-legend span { display:inline-flex; align-items:center; gap:.3rem; }
+.world-history-key { width:.72rem; height:.72rem; display:inline-block; border:1px solid var(--line); border-radius:3px; }
+.world-history-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:.4rem; }
+.world-history-cell { min-height:66px; display:grid; place-content:center; justify-items:center; gap:.12rem; border:1px solid var(--line); border-radius:var(--radius); padding:.35rem .1rem; text-decoration:none; font-variant-numeric:tabular-nums; }
+.world-history-cell span { font-size:.73rem; }
+.world-history-cell strong { font-size:1rem; }
+.world-history-cell small { color:inherit; font-size:.7rem; }
+.world-history-xi,.world-award-xi { background:#49371d; color:#ffe2a1; border-color:#cba75c; }
+.world-history-wc,.world-award-wc { background:#203e55; color:#c0e4ff; border-color:#639dc4; }
+.world-history-unlisted { background:var(--raised); color:var(--muted); }
+.world-history-unknown { background:transparent; color:var(--muted); border-style:dashed; }
+a.world-history-cell:hover { outline:1px solid var(--accent); }
+.world-history-note { margin:.65rem 0 .9rem; }
+.world-award { display:inline-block; white-space:nowrap; border:1px solid; padding:.1rem .4rem; border-radius:4px; font-size:.75rem; font-weight:700; text-decoration:none; }
+@media(max-width:480px) {
+  .world-history-stats { gap:.3rem; }
+  .world-history-stats > div { padding:.5rem .35rem; }
+  .world-history-stats strong { font-size:1.2rem; }
+  .world-history-grid { grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); }
+}
