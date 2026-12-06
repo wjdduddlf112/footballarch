@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {existsSync, readFileSync} from "node:fs";
 import {eligible, escape, playerStats} from "../assets/archive.mjs";
 import {seasonBestXi, seasonPlayerTable} from "../assets/season.mjs";
 import {matchKey, matchMarkup, tournamentModel} from "../assets/tournament.mjs";
@@ -32,6 +33,10 @@ export function checkUefaDisplay(data) {
   return {model,players};
 }
 
+const playingTimeLedger = new URL("../audit/task03-player-playing-time.json", import.meta.url);
+const playingTimeChanges = existsSync(playingTimeLedger)
+  ? JSON.parse(readFileSync(playingTimeLedger)).changes : [];
+
 export function checkMissingStats(data) {
   const competition = data.meta.competitionId;
   const stats = p => playerStats(p,data,competition);
@@ -43,6 +48,18 @@ export function checkMissingStats(data) {
   for (const held of audit.held.filter(x => x.entity?.type === "player")) {
     const player = data.players.find(p => p.id === held.entity.id);
     assert(player);
-    for (const field of held.fields.filter(field => ["assists","minutes"].includes(field))) assert.equal(stats(player)[field],undefined);
+    for (const field of held.fields.filter(field => ["assists", "minutes", "goalsConceded"].includes(field))) {
+      const resolution = data.audit.playerStatisticsBackfill?.resolvedHeld?.[player.id]?.[field];
+      if (resolution == null) {
+        assert.equal(stats(player)[field], undefined);
+        continue;
+      }
+      const edition = competition + "-" + data.meta.season;
+      const evidence = playingTimeChanges.find(row => row.edition === edition && row.id === player.id &&
+        row.club === player.club && row.fields[field] === resolution &&
+        Object.values(row.provenance).some(source => source.values[field] === resolution));
+      assert(evidence, edition + " missing audited hold resolution " + player.id + " " + field);
+      assert.equal(stats(player)[field], resolution);
+    }
   }
 }

@@ -2,20 +2,28 @@ import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
 import path from "node:path";
 
-const ledgerPath = "audit/task02-player-statistics.json";
-const fields = new Set(["appearances", "starts", "goals"]);
+const ledgerFields = new Map([
+  ["audit/task02-player-statistics.json", new Set(["appearances", "starts", "goals"])],
+  ["audit/task03-player-playing-time.json", new Set(["minutes", "goalsConceded"])]
+]);
 
 export function readPlayerStatisticsDelta(base, current) {
-  const filename = path.join(current, ledgerPath);
-  if (!existsSync(filename)) return;
-  const recorded = readFileSync(filename, "utf8");
-  const previous = path.join(base, ledgerPath);
-  if (existsSync(previous) && readFileSync(previous, "utf8") === recorded) return;
-  return JSON.parse(recorded);
+  return Array.from(ledgerFields).flatMap(([filename, fields]) => {
+    const active = path.join(current, filename);
+    if (!existsSync(active)) return [];
+    const recorded = readFileSync(active, "utf8");
+    const previous = path.join(base, filename);
+    if (existsSync(previous) && readFileSync(previous, "utf8") === recorded) return [];
+    return [{...JSON.parse(recorded), fields}];
+  });
 }
 
-export function withPlayerStatisticsDelta(edition, data, ledger) {
-  if (!ledger) return data;
+export function withPlayerStatisticsDelta(edition, data, ledgers) {
+  return ledgers.reduce((current, ledger) => applyLedger(edition, current, ledger), data);
+}
+
+function applyLedger(edition, data, ledger) {
+  const {fields} = ledger;
   const expected = structuredClone(data);
   const players = new Map((expected.players || []).map(player => [player.id, player]));
   const previousAudit = expected.audit?.uclHistoricalPatch || expected.audit?.uelHistoricalPatch ||
