@@ -2,7 +2,7 @@ import {competitions, escape, gridTable, positions, profileLink, seasonLink, sta
 import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-stability";
 import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-stability";
 import {teamMarkup} from "./season.mjs?v=20261205-stability";
-import {careerClubs} from "./club-careers.mjs?v=20261205-stability";
+import {careerClubs} from "./club-careers.mjs?v=20261206-clubs";
 import {worldHistory} from "./world-history.mjs?v=20261206-history";
 
 const content = document.getElementById("player-content");
@@ -120,8 +120,7 @@ function worldTimeline(history) {
       const inner = `<span>${escape(season)}</span><strong>${marks[state]}</strong>${selection?.tier ? `<small>${escape(selection.tier)}</small>` : ""}`;
       const attrs = `class="world-history-cell world-history-${state}" title="${escape(label)}" aria-label="${escape(label)}"`;
       return selection ? `<a ${attrs} href="${escape(seasonLink("world",season,selection.xi ? "xi" : "class"))}">${inner}</a>` : `<div ${attrs}>${inner}</div>`;
-    }).join("")}</div>` : '<p class="empty">수록된 클럽 시즌 기록 없음</p>') +
-    '<p class="small muted world-history-note">World Best XI는 World Class와 중복 집계될 수 있습니다. 선정 기록 없음은 개별 평가 완료 또는 미선정을 단정하지 않습니다. 월드컵은 별도 대회입니다.</p>';
+    }).join("")}</div>` : '<p class="empty">수록된 클럽 시즌 기록 없음</p>');
 }
 
 function worldSelections(player, history) {
