@@ -1,0 +1,50 @@
+name: Acquire historical Varazdin reference (research only)
+on:
+  push:
+    branches: [archive/club-emblems-external-20261205]
+    paths: ['.github/workflows/acquire-varazdin-reference-20261206.yml']
+permissions:
+  contents: read
+jobs:
+  commons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public Commons original and verify metadata
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, json, hashlib, base64, xml.etree.ElementTree as ET, pathlib
+          agent='FootballArchiveResearch/1.0 (https://github.com/wjdduddlf112/footballarch)'
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=25) as r:
+                  return r.read(2000001)
+          title='File:NK Varazdin (Logo 2010).svg'
+          params=dict(action='query',titles=title,prop='imageinfo',iiprop='url|extmetadata|size|mime|sha1',format='json',redirects=1)
+          j=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params)))
+          i=next(iter(j['query']['pages'].values()))['imageinfo'][0]
+          m=i['extmetadata']
+          print('FILE_META',json.dumps({k:m.get(k,{}).get('value') for k in ['LicenseShortName','LicenseUrl','Artist','Credit','ImageDescription','Restrictions','Copyrighted']},ensure_ascii=True))
+          assert m['LicenseShortName']['value']=='Public domain'
+          assert urllib.parse.urlparse(i['url']).hostname=='upload.wikimedia.org'
+          assert i['mime']=='image/svg+xml'
+          raw=get(i['url'])
+          assert len(raw)==i['size'] and len(raw)<2000000
+          assert b'<!ENTITY' not in raw.upper() and b'<!DOCTYPE' not in raw.upper()
+          root=ET.fromstring(raw)
+          assert root.tag=='{http://www.w3.org/2000/svg}svg'
+          for element in root.iter():
+              assert element.tag.rsplit('}',1)[-1].lower() not in ('script','foreignobject')
+              for key,value in element.attrib.items():
+                  assert not key.rsplit('}',1)[-1].lower().startswith('on')
+                  if key.rsplit('}',1)[-1].lower()=='href':
+                      assert value.startswith('#') or value.startswith('data:image/')
+          print('CREST_SOURCE',i['url'],len(raw),hashlib.sha256(raw).hexdigest(),hashlib.sha1(raw).hexdigest())
+          pathlib.Path('varazdin.svg').write_bytes(raw)
+          b=base64.b64encode(raw).decode()
+          for n in range(0,len(b),4000): print('CREST_CHUNK',n//4000,b[n:n+4000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-varazdin-reference
+          path: varazdin.svg
+          if-no-files-found: error
