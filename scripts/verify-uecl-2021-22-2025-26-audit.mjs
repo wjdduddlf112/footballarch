@@ -19,7 +19,15 @@ const summary=[];
 for(const [i,s] of seasons.entries()){
  const d=read(cwd,"uecl-"+s+".json"),a=d.audit.ueclHistoricalPatch,ms=d.matches,ps=d.players,xi=d.bestXi;
  assert.equal(d.meta.status,"draft_unapproved");assert.equal(d.meta.season,s);assert.equal(a.baselineCommit,"4ab7033977982c310e34ca5962b9928492b01885");
- assert.equal(a.operationCount,ready[i]);assert.equal(a.applied+a.already,ready[i]);assert.equal(a.held.length,held[i]);assert.equal(Object.keys(a.sources).length,sourceCount[i]);const refs=Object.values(a.fieldSources).flatMap(Object.values);assert.equal(refs.length,fieldCount[i]);assert(refs.every(v=>v.length&&v.every(id=>a.sources[id]?.url)));assert(a.held.every(h=>h.reason&&h.status==="held"&&(h.sources||[]).every(id=>a.sources[id]?.url)));
+ assert.equal(a.operationCount,ready[i]);assert.equal(a.applied+a.already,ready[i]);assert.equal(a.held.length,held[i]);const task04Sources=Object.keys(a.sources).filter(id=>id.startsWith("task04-"));
+ assert.equal(Object.keys(a.sources).length,sourceCount[i]+task04Sources.length);
+ const refs=Object.entries(a.fieldSources).flatMap(([entity, fields]) =>
+  Object.entries(fields).map(([field, ids]) => ({entity,field,ids})));
+ const addedRefs=refs.filter(({ids})=>ids.some(id=>task04Sources.includes(id)));
+ assert.equal(refs.length,fieldCount[i]+addedRefs.length);
+ assert(addedRefs.every(({entity,field,ids})=>entity.startsWith("player:")&&field==="/assists"&&
+  ids.every(id=>task04Sources.includes(id))&&d.audit.playerStatisticsBackfill?.resolvedHeld?.[entity.slice(7)]?.assists!=null));
+ assert(refs.every(({ids})=>ids.length&&ids.every(id=>a.sources[id]?.url)));assert(a.held.every(h=>h.reason&&h.status==="held"&&(h.sources||[]).every(id=>a.sources[id]?.url)));
  assert.equal(ms.length,matches[i]);assert.equal(new Set(ms.map(key)).size,ms.length);assert.equal(ps.length,players[i]);assert.equal(new Set(ps.map(p=>p.id)).size,ps.length);assert(ps.every(p=>p.starts<=p.appearances&&["goals","goalsConceded","minutes","starts","appearances","assists"].every(k=>p[k]==null||typeof p[k]==="number"&&p[k]>=0)));
  const active=ps.filter(p=>!/^not_eligible/.test(p.eligibilityStatus||""));assert.equal(ps.length-active.length,excluded[i]);assert(ps.filter(p=>!active.includes(p)).every(p=>p.appearances===0));
  assert.equal(d.evaluatedClubs.length,8);const qf=new Set(ms.filter(m=>norm(m.round)==="quarter_final").flatMap(m=>[m.home,m.away]));assert.equal(qf.size,8);assert(d.evaluatedClubs.every(id=>qf.has(id)));
@@ -29,7 +37,9 @@ for(const [i,s] of seasons.entries()){
  assert.equal(xi.length,11);assert.equal(new Set(xi.map(x=>x.playerId)).size,11);assert(xi.every(x=>active.some(p=>p.id===x.playerId)));assert.deepEqual(xi.map(x=>x.tacticalSlot||x.position).sort(),["GK","RB","CB","CB","LB","DM","CM","CAM","LW","RW","ST"].sort());
  const ui=checkUefaDisplay(d);
  assert.equal(ui.players.length,active.length);
- assert.equal(ui.players.filter(p=>playerStats(p,d,"uecl").assists!==undefined).length,assists[i]);
+ const addedAssists=ui.players.filter(p=>d.audit.playerStatisticsBackfill?.resolvedHeld?.[p.id]?.assists!=null);
+ assert.equal(ui.players.filter(p=>playerStats(p,d,"uecl").assists!==undefined).length,assists[i]+addedAssists.length);
+ for(const player of addedAssists)assert.equal(playerStats(player,d,"uecl").assists,player.assists);
  for(const id of d.evaluatedClubs)assert(ui.players.some(p=>p.club===id));
  checkMissingStats(d);
  if(i===0){const m=ms.find(m=>key(m)==="group|tottenham-hotspur|rennes");assert(m.forfeit&&m.played===false&&m.homeGoals===0&&m.awayGoals===3);assert(matchNotes(m).includes("몰수"))}

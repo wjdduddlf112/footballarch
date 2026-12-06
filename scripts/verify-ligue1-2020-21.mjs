@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2020-21.json",import.meta.url)));
@@ -16,7 +17,7 @@ chk(new Set(a.map(p=>norm(p.nameOriginal))).size===a.length,"unique human");
 chk(a.every(p=>clubs.includes(p.club)&&positions.includes(p.position)&&tiers.includes(p.tier)),"valid club position tier");
 chk(a.every(p=>p.nameKo&&p.nameOriginal&&p.clubNameOriginal&&/^\d{4}-\d{2}-\d{2}$/.test(p.born||"")),"names DOB");
 chk(a.every(p=>p.leagueAppearances>=1&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0),"league stats");
-chk(a.every(p=>(p.leagueAssists===null||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))&&(verifiedKeeperGoals(p,"ligue1-2020-21"))),"assists and keeper goals unknown or sourced");
+chk(a.every(p=>(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"ligue1-2020-21")||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))&&(verifiedKeeperGoals(p,"ligue1-2020-21"))),"assists and keeper goals unknown or sourced");
 chk(a.every(p=>p.threeSeasonReview?.assessmentSeasons?.join(",")==="2018-19,2019-20,2020-21"),"correct weighting years");
 chk(a.every(p=>p.review==="draft_unapproved"&&p.sources?.some(s=>s.includes("/t/t2020-21"))),"source draft");
 for(const club of clubs){const team=a.filter(p=>p.club===club),xi=team.filter(p=>p.role==="starter");chk(xi.length===11,club+" exactly 11 starters");chk(xi.filter(p=>p.position==="GK").length===1,club+" one GK");chk(xi.filter(p=>p.position==="CB").length===2,club+" two CB");chk(xi.filter(p=>p.position==="LB").length===1&&xi.filter(p=>p.position==="RB").length===1,club+" side backs");for(const pos of positions)chk(team.filter(p=>p.position===pos&&p.role==="backup").length<=1,club+" "+pos+" reserve cap");}

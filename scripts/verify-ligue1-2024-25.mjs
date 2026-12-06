@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2024-25.json",import.meta.url))),a=d.players||[];
 const clubs=["psg","marseille","monaco","nice","lille","lyon","strasbourg"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -13,7 +14,7 @@ test(new Set(a.map(x=>x.id)).size===a.length,"unique IDs");
 test(new Set(a.map(x=>normal(x.nameOriginal)+"#"+x.born)).size===a.length,"distinct people");
 test(a.every(x=>x.nameKo&&x.nameOriginal&&x.clubNameOriginal&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x.born||"")),"names and DOB format");
 test(a.every(x=>clubs.includes(x.club)&&positions.includes(x.position)&&tiers.includes(x.tier)),"club / position / tier");
-test(a.every(x=>x.leagueAppearances>0&&x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances&&x.leagueMinutes>=0&&(x.leagueGoals===null||x.leagueGoals>=0)&&(x.leagueAssists===null||(Number.isInteger(x.leagueAssists)&&x.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(x.leagueAssistProvider)&&/^https:\/\//.test(x.leagueAssistSource||"")))),"valid stats and unknown assists");
+test(a.every(x=>x.leagueAppearances>0&&x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances&&x.leagueMinutes>=0&&(x.leagueGoals===null||x.leagueGoals>=0)&&(x.leagueAssists===null||verifiedTask04LeagueAssist(x,"ligue1-2024-25")||(Number.isInteger(x.leagueAssists)&&x.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(x.leagueAssistProvider)&&/^https:\/\//.test(x.leagueAssistSource||"")))),"valid stats and unknown assists");
 test(a.every(x=>x.review==="draft_unapproved"&&x.threeSeasonReview?.assessmentSeasons.join(",")==="2022-23,2023-24,2024-25"),"3-year DRAFT");
 for(const c of clubs){const arr=a.filter(x=>x.club===c),xi=arr.filter(x=>x.role==="starter");test(xi.length===11,c+" XI 11");test(xi.filter(x=>x.position==="CB").length===(["marseille","nice"].includes(c)?3:2),c+" CB vs tactic");for(const p of positions)test(arr.filter(x=>x.position===p&&x.role==="backup").length<=1,c+" "+p+" backups <=1");}
 for(const p of positions){const arr=a.filter(x=>x.position===p).sort((x,y)=>x.rank-y.rank);test(arr.length>0&&arr.every((x,i)=>x.rank===i+1),p+" rank contiguous");test(arr.every((x,i)=>i===0||tiers.indexOf(arr[i-1].tier)<=tiers.indexOf(x.tier)),p+" rank vs tier order");}

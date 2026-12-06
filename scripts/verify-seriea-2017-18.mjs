@@ -1,4 +1,5 @@
 // Structure-only audit, separate from third-party historical source/3-season qualitative audits.
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
 const d=JSON.parse(readFileSync('data/seriea-2017-18.json','utf8'));
 const p=d.players||[],problems=[],ok=(cond,msg)=>{if(!cond)problems.push(msg)};
@@ -39,7 +40,7 @@ for(const x of p){
  ok(Number.isInteger(x.leagueStarts)&&x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances,'starts '+x.id);
  ok(Number.isInteger(x.leagueMinutes)&&x.leagueMinutes>=1&&x.leagueMinutes<=3420,'minutes '+x.id);
  ok(Number.isInteger(x.leagueGoals)&&x.leagueGoals>=0,'goals '+x.id);
- ok(x.leagueAssists===null,'unverified assists must remain null '+x.id);
+ ok(x.leagueAssists===null||verifiedTask04LeagueAssist(x,"seriea-2017-18"),'unverified assists must remain null '+x.id);
  ok(x.threeSeasonReview?.assessmentSeasons?.join(',')==='2015-16,2016-17,2017-18','three season order '+x.id);
  for(const season of ['2015-16','2016-17','2017-18'])ok(x.threeSeasonReview?.records?.[season]!=null,'review slot '+x.id+'/'+season);
  ok(x.threeSeasonReview?.records?.['2017-18']?.appearances===x.leagueAppearances,'actual-year data mapped '+x.id);

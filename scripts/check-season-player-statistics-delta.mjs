@@ -1,23 +1,31 @@
 import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
 import path from "node:path";
+import {task04AssistLedgerNames} from "./read-task04-assist-ledgers.mjs";
 
 const ledgerFields = new Map([
   ["audit/task02-player-statistics.json", new Set(["appearances", "starts", "goals"])],
   ["audit/task03-player-playing-time.json", new Set(["minutes", "goalsConceded"])]
 ]);
 
+function parseLedger(text) {
+  const data = JSON.parse(text);
+  return {...data, changes: data.assistsChanges ?? data.changes, priorReferences: data.priorReferences ?? []};
+}
+
 export function readPlayerStatisticsDelta(base, current) {
-  return Array.from(ledgerFields).flatMap(([filename, fields]) => {
+  const assistFields = task04AssistLedgerNames(path.join(current, "audit"))
+    .map(file => [path.join("audit", file), new Set(["assists"])]);
+  return [...ledgerFields, ...assistFields].flatMap(([filename, fields]) => {
     const active = path.join(current, filename);
     if (!existsSync(active)) return [];
     const recorded = readFileSync(active, "utf8");
     const previous = path.join(base, filename);
-    const next = JSON.parse(recorded);
+    const next = parseLedger(recorded);
     if (existsSync(previous)) {
       const previousText = readFileSync(previous, "utf8");
       if (previousText === recorded) return [];
-      const prior = JSON.parse(previousText);
+      const prior = parseLedger(previousText);
       // A cumulative ledger retains the original baseline and appends new rows.
       // Verify its exact prefix before replaying only the new delta against PR base.
       if (prior.baseline === next.baseline &&
@@ -53,7 +61,7 @@ function applyLedger(edition, data, ledger) {
     const sources = new Set();
     for (const [key, value] of Object.entries(row.fields)) {
       assert(fields.has(key) && Number.isInteger(value) && value >= 0);
-      assert(player[key] == null || held.has(key), edition + " replaces an existing " + key);
+      assert(player[key] == null || held.has(key) || (key === "assists" && player[key] === value), edition + " replaces an existing " + key);
       player[key] = value;
       const evidence = Object.values(row.provenance).filter(source => source.values[key] === value);
       assert(evidence.length, edition + " lacks " + key + " evidence");
@@ -61,12 +69,25 @@ function applyLedger(edition, data, ledger) {
         assert.match(source.source, /^https:\/\//);
         sources.add(source.source);
       }
-      if (held.has(key)) {
+      if (held.has(key) || (key === "assists" && row.overlay)) {
         expected.audit ??= {};
         expected.audit.playerStatisticsBackfill ??= {resolvedHeld: {}};
         expected.audit.playerStatisticsBackfill.resolvedHeld[row.id] ??= {};
         expected.audit.playerStatisticsBackfill.resolvedHeld[row.id][key] = value;
       }
+    }
+    if (row.assistsProvider) {
+      assert(fields.has("assists") && row.overlay);
+      assert(player.assistsProvider == null || player.assistsProvider === row.assistsProvider);
+      player.assistsProvider = row.assistsProvider;
+    }
+    if (row.ueclSources) {
+      assert(fields.has("assists") && edition.startsWith("uecl-"));
+      const patch = expected.audit.ueclHistoricalPatch;
+      Object.assign(patch.sources, row.ueclSources);
+      const fieldsForPlayer = patch.fieldSources["player:" + row.id] ??= {};
+      assert.equal(fieldsForPlayer["/assists"], undefined);
+      fieldsForPlayer["/assists"] = Object.keys(row.ueclSources);
     }
     if (!Array.isArray(player.sources)) {
       player.sources = Array.isArray(player.source) ? [...player.source] : player.source ? [player.source] : [];

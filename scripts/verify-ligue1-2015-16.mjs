@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2015-16.json",import.meta.url)));
@@ -19,7 +20,7 @@ check(new Set(players.map(p=>norm(p.nameOriginal))).size===players.length,"uniqu
 check(players.every(p=>clubs.includes(p.club)&&positions.includes(p.position)&&(p.tier===null||tiers.includes(p.tier))),"valid positions / clubs / tiers");
 check(players.every(p=>p.nameKo&&p.nameOriginal&&p.clubNameOriginal&&(p.born===null&&p.birthDateVerification==="date_unverified"||/^\d{4}-\d{2}-\d{2}$/.test(p.born||""))),"names and DOB format");
 check(players.every(p=>p.leagueAppearances>=0&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0),"appearance / starts / minutes");
-check(players.every(p=>(p.leagueAssists===null || (Number.isInteger(p.leagueAssists) && p.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(p.leagueAssistProvider) && /^https:\/\//.test(p.leagueAssistSource||'')))),"assists unknown or sourced");
+check(players.every(p=>(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"ligue1-2015-16") || (Number.isInteger(p.leagueAssists) && p.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(p.leagueAssistProvider) && /^https:\/\//.test(p.leagueAssistSource||'')))),"assists unknown or sourced");
 check(players.every(p=>verifiedKeeperGoals(p,"ligue1-2015-16")),"keeper goals unknown or independently sourced");
 check(players.every(p=>p.sources?.some(s=>s.includes("/t/t2015-16"))),"season sources");
 check(players.every(p=>p.threeSeasonReview?.assessmentSeasons?.join(",")==="2013-14,2014-15,2015-16"),"weighted 3-year windows");

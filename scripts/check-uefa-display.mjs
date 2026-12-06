@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
+import {task04AssistLedgerNames} from "./read-task04-assist-ledgers.mjs";
 import {eligible, escape, playerStats} from "../assets/archive.mjs";
 import {seasonBestXi, seasonPlayerTable} from "../assets/season.mjs";
 import {matchKey, matchMarkup, tournamentModel} from "../assets/tournament.mjs";
@@ -33,9 +34,14 @@ export function checkUefaDisplay(data) {
   return {model,players};
 }
 
-const playingTimeLedger = new URL("../audit/task03-player-playing-time.json", import.meta.url);
-const playingTimeChanges = existsSync(playingTimeLedger)
-  ? JSON.parse(readFileSync(playingTimeLedger)).changes : [];
+const auditDirectory = new URL("../audit/", import.meta.url);
+const backfillEvidence = [
+  ["task03-player-playing-time.json", "changes"],
+  ...task04AssistLedgerNames(auditDirectory).map(file => [file, "assistsChanges"])
+].flatMap(([file, field]) => {
+  const path = new URL(file, auditDirectory);
+  return existsSync(path) ? JSON.parse(readFileSync(path))[field] : [];
+});
 
 export function checkMissingStats(data) {
   const competition = data.meta.competitionId;
@@ -55,7 +61,7 @@ export function checkMissingStats(data) {
         continue;
       }
       const edition = competition + "-" + data.meta.season;
-      const evidence = playingTimeChanges.find(row => row.edition === edition && row.id === player.id &&
+      const evidence = backfillEvidence.find(row => row.edition === edition && row.id === player.id &&
         row.club === player.club && row.fields[field] === resolution &&
         Object.values(row.provenance).some(source => source.values[field] === resolution));
       assert(evidence, edition + " missing audited hold resolution " + player.id + " " + field);
