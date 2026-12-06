@@ -13,8 +13,25 @@ export function readPlayerStatisticsDelta(base, current) {
     if (!existsSync(active)) return [];
     const recorded = readFileSync(active, "utf8");
     const previous = path.join(base, filename);
-    if (existsSync(previous) && readFileSync(previous, "utf8") === recorded) return [];
-    return [{...JSON.parse(recorded), fields}];
+    const next = JSON.parse(recorded);
+    if (existsSync(previous)) {
+      const previousText = readFileSync(previous, "utf8");
+      if (previousText === recorded) return [];
+      const prior = JSON.parse(previousText);
+      // A cumulative ledger retains the original baseline and appends new rows.
+      // Verify its exact prefix before replaying only the new delta against PR base.
+      if (prior.baseline === next.baseline &&
+          Array.isArray(prior.changes) && Array.isArray(next.changes) &&
+          Array.isArray(prior.priorReferences) && Array.isArray(next.priorReferences)) {
+        assert.deepEqual(next.changes.slice(0, prior.changes.length), prior.changes,
+          filename + " modified already applied changes");
+        assert.deepEqual(next.priorReferences.slice(0, prior.priorReferences.length), prior.priorReferences,
+          filename + " modified already applied prior references");
+        return [{...next, fields, changes: next.changes.slice(prior.changes.length),
+          priorReferences: next.priorReferences.slice(prior.priorReferences.length)}];
+      }
+    }
+    return [{...next, fields}];
   });
 }
 
