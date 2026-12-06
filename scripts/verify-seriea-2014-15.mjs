@@ -1,5 +1,6 @@
 // Structural verification only: never conflates JSON consistency with independent historical audit.
 // Run: node scripts/verify-seriea-2014-15.mjs
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
 const d=JSON.parse(readFileSync('data/seriea-2014-15.json','utf8'));
 const err=[],ck=(a,m)=>{if(!a)err.push(m)};
@@ -31,7 +32,7 @@ for(const p of players){
  ck(Number.isInteger(p.leagueStarts)&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances,'starts '+p.id);
  ck(Number.isInteger(p.leagueMinutes)&&p.leagueMinutes>0&&p.leagueMinutes<=3420,'minutes '+p.id);
  ck(Number.isInteger(p.leagueGoals)&&p.leagueGoals>=0,'goals '+p.id);
- ck(p.leagueAssists===null,'unverified assists must be null '+p.id);
+ ck(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"seriea-2014-15"),'unverified assists must be null '+p.id);
  ck(p.threeSeasonReview?.assessmentSeasons?.join(',')==='2012-13,2013-14,2014-15','prior years '+p.id);
  for(const y of ['2012-13','2013-14','2014-15'])ck(p.threeSeasonReview?.records?.[y]!=null,'missing year '+p.id+' '+y);
  ck(p.threeSeasonReview.records['2014-15'].appearances===p.leagueAppearances,'stats rebind '+p.id);

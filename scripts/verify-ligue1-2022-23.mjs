@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2022-23.json",import.meta.url)));
 const players=d.players||[],clubs=["psg","lens","marseille","rennes","lille","toulouse"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -13,7 +14,7 @@ chk(new Set(players.map(p=>p.id)).size===111,"unique season ID");
 chk(new Set(players.map(p=>norm(p.nameOriginal)+"#"+p.born)).size===111,"unique person / DOB (two Vitinhas are distinct)");
 chk(players.every(p=>p.nameKo&&p.nameOriginal&&p.clubNameOriginal&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(p.born||"")),"Korean/original/DOB");
 chk(players.every(p=>clubs.includes(p.club)&&positions.includes(p.position)&&tiers.includes(p.tier)),"valid clubs/positions/grades");
-chk(players.every(p=>p.leagueAppearances>=1&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0&&(p.leagueGoals===null||p.leagueGoals>=0)&&(p.leagueAssists===null||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))),"verified-formatted stats and no fictional assists");
+chk(players.every(p=>p.leagueAppearances>=1&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0&&(p.leagueGoals===null||p.leagueGoals>=0)&&(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"ligue1-2022-23")||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))),"verified-formatted stats and no fictional assists");
 chk(players.every(p=>p.review==="draft_unapproved"&&p.threeSeasonReview?.assessmentSeasons?.join(",")==="2020-21,2021-22,2022-23"),"every record 3season review lock");
 for(const club of clubs){const p=players.filter(x=>x.club===club),xi=p.filter(x=>x.role==="starter");chk(xi.length===11,club+" 11 starters");
  const expectedCB=["psg","lens","marseille"].includes(club)?3:2;chk(xi.filter(x=>x.position==="CB").length===expectedCB,club+" CB formation");

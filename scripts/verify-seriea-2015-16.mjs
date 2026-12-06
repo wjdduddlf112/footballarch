@@ -1,5 +1,6 @@
 // Run: node scripts/verify-seriea-2015-16.mjs
 // Checks machine structural consistency; this does NOT prove complete 3-year independent historical player performance audit.
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
 const d=JSON.parse(readFileSync('data/seriea-2015-16.json','utf8'));
 const p=d.players||[],err=[],check=(condition,message)=>{if(!condition)err.push(message)};
@@ -30,7 +31,7 @@ for(const x of p){
  for(const k of ['leagueAppearances','leagueStarts','leagueMinutes','leagueGoals'])check(Number.isInteger(x[k])&&x[k]>=0,'numeric '+k+'/'+x.id);
  check(x.leagueAppearances>=1&&x.leagueAppearances<=38&&x.leagueStarts<=x.leagueAppearances,'played and starts '+x.id);
  check(x.leagueMinutes>0&&x.leagueMinutes<=3420,'minutes '+x.id);
- check(x.leagueAssists===null,'unknown assists must be null '+x.id);
+ check(x.leagueAssists===null||verifiedTask04LeagueAssist(x,"seriea-2015-16"),'unknown assists must be null '+x.id);
  check(x.threeSeasonReview?.assessmentSeasons?.join(',')==='2013-14,2014-15,2015-16','3-season window '+x.id);
  for(const s of ['2013-14','2014-15','2015-16'])check(x.threeSeasonReview?.records?.[s]!=null,'missing prior season slot '+x.id+'/'+s);
  check(x.threeSeasonReview?.records?.['2015-16']?.appearances===x.leagueAppearances,'current-year linked stats '+x.id);

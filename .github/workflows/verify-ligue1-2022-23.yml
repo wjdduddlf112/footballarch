@@ -31,17 +31,22 @@ jobs:
         env:
           TARGET_URL: http://127.0.0.1:8878/?league=ligue1&season=2022-23
         run: node scripts/verify-ligue1-2022-23-browser.mjs
-      - name: Confirm public Pages revision
+      - name: Wait for the exact published season JSON
+        if: github.ref == 'refs/heads/main'
         run: |
+          season_file=data/ligue1-2022-23.json
           for attempt in $(seq 1 36); do
-            if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "https://wjdduddlf112.github.io/footballarch/data/ligue1-2022-23.json?v=2022-23" |
-              node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>{try{const d=JSON.parse(s);process.exit(d.meta?.status==="draft"&&d.players?.length===111?0:1)}catch(e){process.exit(1)}})'; then
-              echo "Public Pages 111-player DRAFT confirmed"; exit 0
+            if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "https://wjdduddlf112.github.io/footballarch/${season_file}?revision=${GITHUB_SHA}" |
+              cmp -s "$season_file" -; then
+              echo "GitHub Pages is serving the checked-out $season_file"
+              exit 0
             fi
             sleep 10
           done
-          echo "Pages deployment not verified"; exit 1
+          echo "The checked-out $season_file has not been published"
+          exit 1
       - name: Check public browser
+        if: github.ref == 'refs/heads/main'
         env:
           TARGET_URL: https://wjdduddlf112.github.io/footballarch/?league=ligue1&season=2022-23
         run: node scripts/verify-ligue1-2022-23-browser.mjs

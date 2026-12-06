@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2013-14.json",import.meta.url)));
@@ -20,7 +21,7 @@ check(new Set(p.map(x=>norm(x.nameOriginal))).size===p.length,"no duplicate play
 check(p.every(x=>clubs.includes(x.club)&&pos.includes(x.position)&&(tiers.includes(x.tier)||x.tier===null)),"valid club / position / tier");
 check(p.every(x=>x.nameKo&&x.nameOriginal&&x.clubNameOriginal&&x.born&&/^\d{4}-\d{2}-\d{2}$/.test(x.born)),"names and ISO birthday");
 check(p.every(x=>x.leagueAppearances>=0&&(x.leagueStarts===null||(x.leagueStarts>=0&&x.leagueStarts<=x.leagueAppearances))&&x.leagueMinutes>=0),"appearance / starts / minutes");
-check(p.every(x=>(x.leagueAssists===null || (Number.isInteger(x.leagueAssists) && x.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(x.leagueAssistProvider) && /^https:\/\//.test(x.leagueAssistSource||'')))),"assists unknown or sourced");
+check(p.every(x=>(x.leagueAssists===null||verifiedTask04LeagueAssist(x,"ligue1-2013-14") || (Number.isInteger(x.leagueAssists) && x.leagueAssists>=0 && ['LFP','Opta','Transfermarkt'].includes(x.leagueAssistProvider) && /^https:\/\//.test(x.leagueAssistSource||'')))),"assists unknown or sourced");
 check(p.every(x=>verifiedKeeperGoals(x,"ligue1-2013-14")),"keeper goals unknown or independently sourced");
 check(p.every(x=>x.sources?.some(s=>s.includes("/t/t2013-14"))),"direct 2013-14 roster source");
 check(p.every(x=>x.threeSeasonReview?.assessmentSeasons?.join(",")==="2011-12,2012-13,2013-14"),"three season window");

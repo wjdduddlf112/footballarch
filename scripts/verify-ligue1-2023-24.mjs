@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2023-24.json",import.meta.url))),players=d.players||[];
 const pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],clubs=["psg","monaco","brest","lille","nice","lyon","lens"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -14,7 +15,7 @@ chk(new Set(players.map(p=>norm(p.nameOriginal)+"#"+p.born)).size===126,"unique 
 chk(players.every(p=>p.nameOriginal&&p.nameKo&&p.clubNameOriginal&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(p.born||"")),"biographies and date format");
 chk(players.every(p=>clubs.includes(p.club)&&pos.includes(p.position)&&tiers.includes(p.tier)),"club, position, tier allowed");
 chk(players.every(p=>p.review==="draft_unapproved"&&p.threeSeasonReview?.assessmentSeasons?.join(",")==="2021-22,2022-23,2023-24"),"3-year recency review");
-chk(players.every(p=>p.leagueAppearances>=1&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0&&(p.leagueGoals===null||p.leagueGoals>=0)&&(p.leagueAssists===null||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))),"current stats valid shape / unknown assists null");
+chk(players.every(p=>p.leagueAppearances>=1&&p.leagueStarts>=0&&p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes>=0&&(p.leagueGoals===null||p.leagueGoals>=0)&&(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"ligue1-2023-24")||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource||"")))),"current stats valid shape / unknown assists null");
 for(const c of clubs){const a=players.filter(p=>p.club===c),xi=a.filter(p=>p.role==="starter");chk(xi.length===11,c+" exactly eleven");
  const cb=["monaco","lens"].includes(c)?3:2;chk(xi.filter(p=>p.position==="CB").length===cb,c+" CB tactic");
  for(const p of pos)chk(a.filter(x=>x.position===p&&x.role==="backup").length<=1,c+" "+p+" <=1 backup");

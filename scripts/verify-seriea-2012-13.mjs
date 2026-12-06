@@ -1,6 +1,7 @@
 // Run in repo root: node scripts/verify-seriea-2012-13.mjs
 // Only data structure, identity format, individual 2012-13 numeric consistency and eligibility.
 // It DOES NOT validate historical peer quality, real tactical match frequency, user approval or browser UI.
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 const file="data/seriea-2012-13.json";
 const d=JSON.parse(readFileSync(file,"utf8"));
@@ -35,7 +36,7 @@ for(const p of pp){
  for(const k of ["leagueAppearances","leagueStarts","leagueMinutes","leagueGoals"])check(Number.isInteger(p[k])&&p[k]>=0,"Invalid current season "+k+" "+p.id);
  check(p.leagueAppearances>=1&&p.leagueAppearances<=38&&p.leagueStarts<=p.leagueAppearances,"Impossible apps/starts "+p.id);
  check(p.leagueMinutes<=p.leagueAppearances*120,"Implausible minutes "+p.id);
- check(p.leagueAssists===null,"Assist not independently verified "+p.id);
+ check(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"seriea-2012-13"),"Assist not independently verified "+p.id);
  const rec=p.threeSeasonReview?.records?.["2012-13"];
  for(const [k,f] of [["appearances","leagueAppearances"],["starts","leagueStarts"],["minutes","leagueMinutes"],["goals","leagueGoals"]])check(rec?.[k]===p[f],"2012-13 three-year record mismatch "+p.id+" "+k);
  check(Number.isInteger(p.rank)&&p.rank>0,"Missing position rank "+p.id);

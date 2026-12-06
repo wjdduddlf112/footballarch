@@ -1,4 +1,5 @@
 // Structural integrity only. Not proof of independent 3-season performance or fixture-modal positions.
+import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
 const d=JSON.parse(readFileSync('data/seriea-2016-17.json','utf8'));
 const players=d.players||[],err=[],ok=(v,m)=>{if(!v)err.push(m)};
@@ -38,7 +39,7 @@ for(const p of players){
  ok(Number.isInteger(p.leagueMinutes)&&p.leagueMinutes>=1&&p.leagueMinutes<=3420,'minutes '+p.id);
  ok(Number.isInteger(p.leagueGoals)&&p.leagueGoals>=0,'goals '+p.id);
  // Permit only the source-verified 2016-17 Pjanic league assist count, retaining all other null checks.
- ok(p.leagueAssists===null||(p.id==='seriea-2016-17-juventus-miralempjanic'&&p.leagueAssists===9&&p.threeSeasonReview?.records?.['2016-17']?.assists===9&&p.sources?.includes('https://fbref.com/en/squads/e0652b02/2016-2017/roster/Juventus-Roster-Details')),'unverified assists '+p.id);
+ ok(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"seriea-2016-17")||(p.id==='seriea-2016-17-juventus-miralempjanic'&&p.leagueAssists===9&&p.threeSeasonReview?.records?.['2016-17']?.assists===9&&p.sources?.includes('https://fbref.com/en/squads/e0652b02/2016-2017/roster/Juventus-Roster-Details')),'unverified assists '+p.id);
  ok(p.threeSeasonReview?.assessmentSeasons?.join(',')==='2014-15,2015-16,2016-17','three seasons '+p.id);
  for(const s of ['2014-15','2015-16','2016-17'])ok(p.threeSeasonReview?.records?.[s]!=null,'missing prior slot '+p.id+'/'+s);
  ok(p.threeSeasonReview?.records?.['2016-17']?.appearances===p.leagueAppearances,'season data vs record '+p.id);
