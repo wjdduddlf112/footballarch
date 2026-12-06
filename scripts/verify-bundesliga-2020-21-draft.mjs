@@ -1,6 +1,7 @@
 // Bundesliga 2020-21 DRAFT structural schema and 2019-20 regression test.
 // Passing this test DOES NOT certify individual historical quality or all 144 manual records.
 import {readFileSync} from "node:fs";
+import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const data=JSON.parse(readFileSync("data/bundesliga-2020-21.json","utf8"));
 const archive=JSON.parse(readFileSync("data/bundesliga-standings-verified-1999-2026.json","utf8")).seasons["2020-21"];
 const prior=JSON.parse(readFileSync("data/bundesliga-2019-20.json","utf8"));
@@ -36,7 +37,12 @@ for(const p of data.players){
     const h=p.threeSeasonReview.records[year];
     ok(h.appearances===null?h.verification.startsWith("evidence_pending"):(h.verification.startsWith("prior_FootballArchive_UNAPPROVED_DRAFT_REFERENCE")||(h.verification?.startsWith("external_audit_report_DRAFT")&&h.externalReviewSources?.length>0)),"old records must say DRAFT / missing "+p.id+" "+year);
   }
-  if(p.position==="GK")ok((p.goals2020==null||(p.goals2020===0&&p.threeSeasonReview?.records?.["2020-21"]?.goals===0&&Number.isInteger(p.leagueGoalsConceded)&&p.leagueGoalsConceded>=0))&&now.goals===p.goals2020,"goalkeeper goals are null, not conceded "+p.id);
+  if(p.position==="GK"){
+    const goals=p.leagueGoals??p.goals2020;
+    const sourced=Object.hasOwn(p,"leagueGoals") ? verifiedKeeperGoals(p,"bundesliga-2020-21") :
+      (goals==null || (goals===0 && Number.isInteger(p.leagueGoalsConceded) && p.leagueGoalsConceded>=0));
+    ok(sourced&&now.goals===goals,"goalkeeper goals agree with the source and season reference "+p.id);
+  }
 }
 for(const position of positions){
   const group=data.players.filter(p=>p.position===position).sort((a,b)=>a.rank-b.rank);
