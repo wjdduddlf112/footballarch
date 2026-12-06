@@ -36,3 +36,9 @@ python scripts/collect-player-playing-time.py seriea-archive --gaps "$cache/gaps
 BDFutbol의 HTML 캐시를 수집할 때는 해당 명령에 `--fetch`를 추가한다. Transfermarkt 캐시에는 `games`, `players`, `clubs`, `appearances`, `game_lineups`, `game_events`의 `.csv.gz`가 필요하다. `bdf-matches` 공급자는 기존 경기표 캐시와 `plan.json`을 읽는다. 계획의 항목은 시즌 파일, 구단 ID, `[공급자 경기 ID, 홈 구단 ID, 원정 구단 ID]` 목록 순서다. 적용된 근거는 원장의 `provenance`에 보존했다. 선수 프로필 식별자 후보는 [경기 로그 매핑](../audit/task03-bdf-profile-map.json)에 보존했다.
 
 `apply-player-playing-time.py --base <SHA> --gaps <JSON> --proof <JSON>`에 공급자 결과마다 `--proof`를 추가한다. 결과를 반영한 뒤 `node scripts/build-player-directory.mjs`로 프로필을 갱신하고 `node scripts/verify-player-playing-time.mjs`로 출처, 표시값, 이전 시즌 참조, 기존 레코드 보존을 검증한다.
+
+## Second pass: provider conflicts
+
+Resolved 1070 cached minutes conflicts (La Liga 647, Premier League 423); 559 additional prior-season references filled. Cumulative minutes added: 5881; minutes remaining: 254; goalkeeper conceded remaining: 118. The original table above records the first pass. BDFutbol is preferred for La Liga because it is the existing archived squad-stat source; Transfermarkt is preferred for Premier League because its complete fixture/lineup and exact name/birth-date checks establish the league scope. All competing observations and the selection reason are retained in the cumulative ledger. Existing non-null published values are not replaced. This does not infer goalkeeper conceded or fill records without evidence.
+
+Reproduce against the preceding first-pass revision with `python scripts/resolve-task03-minute-conflicts.py --apply`, then rebuild the player directory and run the original TASK03 verifier. The script uses the checked-in cached observations, not new network requests.
