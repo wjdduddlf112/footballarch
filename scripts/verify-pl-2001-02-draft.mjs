@@ -37,7 +37,7 @@ for(const [position,n] of Object.entries(slots))if(d.bestXi.filter(x=>x.position
 if(d.meta.bestXiReview?.status!=="proposed_unapproved")errors.push("XI review stage invalid");
 const wc=d.players.filter(p=>["S","A+"].includes(p.tier)).length;
 const top=d.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
-if(wc!==14||top!==38)errors.push("world/top classification mismatch");
+if(wc!==14||top!==47)errors.push("world/top classification mismatch");
 const result={passed:errors.length===0,scope:"data_structure_only_historical_3season_audit_incomplete",players:d.players.length,tiers:d.players.filter(p=>p.tier).length,ranks:d.players.filter(p=>p.rank!=null).length,leagueStartsKnown:d.players.filter(p=>p.leagueStarts!=null).length,worldClass:wc,leagueTopClass:top,bestXi:d.bestXi.length,browser:"SEPARATE_GATE",errors};
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
 if(errors.length)process.exitCode=1;
