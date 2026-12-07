@@ -1,3 +1,4 @@
+import "./emblem-display.mjs?v=20261207-matte";
 import {domestic, escape, european, normalizeName, positions, profileLink, seasonLink, originalLabel} from "./archive.mjs?v=20261205-stability";
 
 

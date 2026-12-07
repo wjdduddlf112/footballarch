@@ -126,13 +126,13 @@ export function playerPhoto(id,{eager = false} = {}) {
   const photo = portraits[id] || assets.photos[id];
   if (photo) return image([photo.image],"","player-photo",120,{title:photo.credit + " · " + photo.license,eager});
   const linked = externalPortraits[id];
-  return linked ? image([linked.image],"","player-photo",120,{title:linked.provider + " · 외부 원본",eager}) : missingPhoto;
+  return linked ? image([linked.image],"","player-photo",120,{title:linked.provider,eager}) : missingPhoto;
 }
 export function photoCredit(id) {
   const p = portraits[id] || assets.photos[id];
   if (p) return `<a class="photo-credit" href="${escape(p.source)}" target="_blank" rel="noopener noreferrer">사진 · ${escape(p.credit)} · ${escape(p.license)}</a>`;
   const linked = externalPortraits[id];
-  return linked ? `<a class="photo-credit" href="${escape(linked.source)}" target="_blank" rel="noopener noreferrer">사진 출처 · ${escape(linked.provider)} · 외부 원본 (사용권 미확인)</a>` : "";
+  return linked ? `<a class="photo-credit" href="${escape(linked.source)}" target="_blank" rel="noopener noreferrer">사진 출처 · ${escape(linked.provider)}</a>` : "";
 }
 if (typeof document !== "undefined") {
   document.addEventListener("load", event => {

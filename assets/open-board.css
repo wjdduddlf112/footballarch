@@ -77,3 +77,14 @@ a,button,select{transition:background-color 160ms ease,color 160ms ease,border-c
 @media(max-width:600px){.open-board-home .rows,.open-board-home #european .rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.open-board-home .league{padding:12px 0}.open-board-home .reveal{inset:8px 20px 42px 0}.open-board-home .reveal .competition-logo{height:48px}.open-board-home h1{font-size:30px}.open-board-home .worldcard{padding:12px 0}.site-navigation .brand strong{font-size:14px}.site-navigation .global-search-button{font-size:12px;padding:8px}.archive-season-controls button{width:30px}.archive-season-controls select{width:92px}}
 @media(hover:none){.open-board-home .league.has-reveal .reveal{opacity:1}.open-board-home .league.has-reveal .code{opacity:0}.open-board-home .hoverhint{display:none}}
 @media(prefers-reduced-motion:reduce){a,button,select,.open-board-home .reveal,.open-board-home .code{transition:none!important}}
+
+
+/* Logo backgrounds: preserve internal white marks, suppress only detected border matte.
+   The historic "plate" tone is replaced by a readable neutral monochrome treatment. */
+img.archive-white-matte{
+  mask-image:var(--archive-emblem-mask);mask-size:contain;mask-position:center;mask-repeat:no-repeat;
+  -webkit-mask-image:var(--archive-emblem-mask);-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;
+}
+.open-board-home .reveal img.archive-white-matte{mask-position:left center;-webkit-mask-position:left center}
+img.archive-crest[data-image-fallback],img.competition-logo[data-image-fallback],img.cup-symbol[data-image-fallback]{background-color:transparent}
+.competition-logo[data-emblem-tone="plate"]{background:transparent;padding:0;border-radius:0;filter:brightness(0) invert(.92)}
