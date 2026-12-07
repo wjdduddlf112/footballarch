@@ -42,6 +42,7 @@ for(const [pos,ranks] of Object.entries(posRanks)){
 if(d.players.filter(p=>p.tier!=null).length!==145||d.players.filter(p=>p.rank!=null).length!==144)errors.push("1999-00 individual tier/rank count changed");
 if(d.players.filter(p=>p.starts==null).length!==0)errors.push("1999-00 league starts evidence not populated for each candidate");
 if(d.players.filter(p=>p.tier==null).some(p=>p.rank!=null))errors.push("Unrated player has a rank");
+const allocated=new Set();for(const p of d.players.filter(p=>p.role==="backup")){const s=d.players.find(x=>x.id===p.backupFor);if(!s||s.club!==p.club||s.role!=="starter"||p.tacticalSlot!==s.tacticalSlot||allocated.has(s.id))errors.push("Invalid backup slot "+p.id);else allocated.add(s.id);}
 if(d.bestXi?.length!==11||new Set(d.bestXi.map(p=>p.playerId)).size!==11||d.bestXi.some(x=>!playerIds.has(x.playerId)||!positions.includes(x.position)))errors.push("Best XI invalid references");
 if(d.meta?.bestXiReview?.status!=="proposed_unapproved")errors.push("Best XI not marked proposed");
 for(const club of expected){const starters=d.players.filter(p=>p.club===club&&p.role==="starter");if(starters.length!==11)errors.push("Starter count "+club);const slots=["astonvilla","leicester"].includes(club)?{GK:1,CB:3,RWB:1,CM:3,LWB:1,ST:2}:{GK:1,CB:2,LB:1,RB:1,CM:2,LW:1,RW:1,ST:2};for(const [slot,count] of Object.entries(slots))if(starters.filter(p=>p.tacticalSlot===slot).length!==count)errors.push("Invalid representative formation "+club+" "+slot);}
