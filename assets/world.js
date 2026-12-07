@@ -9,6 +9,8 @@ const showContent = html => {
   content.setAttribute("aria-busy","false");
 };
 const selector = document.getElementById("world-season");
+const seasonButtons = [...document.querySelectorAll("[data-world-season-step]")];
+let availableSeasons = [];
 let db, teams, season, view, position = "ALL";
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
 const team = label => teamMarkup(club(label), season,{link:true});
@@ -49,6 +51,12 @@ function navigate(nextSeason, nextView) {
 function draw() {
   const {worldClass,bestXi,candidates} = db.seasons[season];
   selector.value = season;
+  const seasonIndex = availableSeasons.indexOf(season);
+  for (const button of seasonButtons) {
+    const target = availableSeasons[seasonIndex + Number(button.dataset.worldSeasonStep)];
+    button.disabled = !target;
+    button.title = (Number(button.dataset.worldSeasonStep) < 0 ? "이전 시즌" : "다음 시즌") + (target ? " · " + target : "");
+  }
   document.getElementById("world-heading").textContent = ({class:"World Class",xi:"World Best XI",managers:"World Class Manager"})[view];
   document.getElementById("world-subtitle").textContent = season.replace("-","–") + (view === "managers" ? " · 클럽 감독 평가" : " · 단일 시즌 평가");
   document.querySelectorAll("[data-world-tab]").forEach(button => {
@@ -98,8 +106,13 @@ try {
   // A manager deep link can fetch its data alongside the season selector.
   if (managerView) import("./manager-world.mjs?v=20261205-stability").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
   [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
-  selector.innerHTML = Object.keys(db.seasons).sort().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
+  availableSeasons = Object.keys(db.seasons).sort();
+  selector.innerHTML = availableSeasons.slice().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
+  for (const button of seasonButtons) button.addEventListener("click",() => {
+    const target = availableSeasons[availableSeasons.indexOf(season) + Number(button.dataset.worldSeasonStep)];
+    if (target) navigate(target,view);
+  });
   document.querySelectorAll("[data-world-tab]").forEach(button => button.addEventListener("click",() => navigate(season,button.dataset.worldTab)));
   content.addEventListener("click",event => {
     const button = event.target.closest("[data-world-pos]");
