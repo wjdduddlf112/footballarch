@@ -1,5 +1,5 @@
 /** Summarize published World Collection selections without inferring individual evaluation status. */
-export function worldHistory(player) {
+export function worldHistory(player, latestSeason = "2025-26") {
   const valid = season => typeof season === "string" && /^\d{4}-\d{2}$/.test(season) &&
     Number(season.slice(5)) === (Number(season.slice(0,4)) + 1) % 100;
   const records = new Set((player.records || []).filter(r => r.competition !== "worldcup" && valid(r.season)).map(r => r.season));
@@ -19,9 +19,17 @@ export function worldHistory(player) {
     previous = year;
   }
   const years = [...records,...selections.keys()].map(s => Number(s.slice(0,4)));
+  // The latest published World Collection season, not an assumed future evaluation.
+  const archiveEnd = Number(latestSeason.slice(0,4));
+  const spells = player.clubCareer?.spells || player.earlyCareer?.spells || [];
+  const openSpell = spells.some(s => Object.hasOwn(s,"through") && s.through === null && Number.isInteger(s.from) && s.from <= archiveEnd + 1);
+  const cupYears = (player.records || []).filter(r => r.competition === "worldcup" && /^\d{4}$/.test(String(r.season))).map(r => Number(r.season));
+  const active = player.retired !== true && player.status !== "retired" && (openSpell || player.active === true || player.status === "active");
+  const confirmedThrough = Math.max(...cupYears.map(y=>Math.min(y-1,archiveEnd)), ...((player.clubCareer?.spells || []).filter(s=>Number.isInteger(s.through)).map(s=>Math.min(s.through-1,archiveEnd))));
   const timeline = [];
   if (years.length) {
-    for (let year = Math.min(...years); year <= Math.max(...years); year++) {
+    const end = Math.max(...years, confirmedThrough, active ? archiveEnd : -Infinity);
+    for (let year = Math.min(...years); year <= end; year++) {
       const season = String(year) + "-" + String((year + 1) % 100).padStart(2,"0");
       const selection = selections.get(season);
       timeline.push({season,selection,state:selection?.xi ? "xi" : selection?.worldClass ? "wc" : records.has(season) ? "unlisted" : "unknown"});

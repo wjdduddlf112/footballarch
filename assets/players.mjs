@@ -3,7 +3,7 @@ import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, ph
 import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-stability";
 import {teamMarkup} from "./season.mjs?v=20261205-stability";
 import {careerClubs} from "./club-careers.mjs?v=20261206-clubs";
-import {worldHistory} from "./world-history.mjs?v=20261206-history";
+import {worldHistory} from "./world-history.mjs?v=20261207-career";
 
 const content = document.getElementById("player-content");
 const page = document.body.dataset.playerPage;
@@ -108,15 +108,15 @@ function worldSummary(history) {
 }
 
 function worldTimeline(history) {
-  const labels = {xi:"World Best XI",wc:"World Class",unlisted:"선정 기록 없음",unknown:"수록 기록 없음"};
-  const marks = {xi:"XI",wc:"WC",unlisted:"–",unknown:"?"};
+  const labels = {xi:"World Best XI",wc:"World Class",unlisted:"선정 기록 없음",unknown:"미평가"};
+  const marks = {xi:"XI",wc:"WC",unlisted:"–",unknown:"미평가"};
   const legend = `<div class="world-history-legend">${Object.keys(labels).map(state =>
     `<span><i class="world-history-key world-history-${state}" aria-hidden="true"></i>${escape(labels[state])}</span>`).join("")}</div>`;
   const range = history.wc ? `<p class="small muted world-history-range">최초 선정 <strong>${escape(history.first)}</strong> · 마지막 선정 <strong>${escape(history.last)}</strong></p>` :
     '<p class="small muted world-history-range">World Class 선정 기록 없음</p>';
   return range + legend + (history.timeline.length ?
     `<div class="world-history-grid">${history.timeline.map(({season,state,selection}) => {
-      const label = season + " · " + labels[state] + (selection?.tier ? " · " + selection.tier : "");
+      const label = season + " · " + (state === "unknown" ? "수록 기록 없음 · 평가 여부 미확인" : labels[state]) + (selection?.tier ? " · " + selection.tier : "");
       const inner = `<span>${escape(season)}</span><strong>${marks[state]}</strong>${selection?.tier ? `<small>${escape(selection.tier)}</small>` : ""}`;
       const attrs = `class="world-history-cell world-history-${state}" title="${escape(label)}" aria-label="${escape(label)}"`;
       return selection ? `<a ${attrs} href="${escape(seasonLink("world",season,selection.xi ? "xi" : "class"))}">${inner}</a>` : `<div ${attrs}>${inner}</div>`;
@@ -148,8 +148,7 @@ async function profile() {
       <div class="pills"><a class="pill" data-profile-compare href="./compare.html?${compare}">비교에 추가</a>${player.hallOfFame ? '<a class="pill" href="./hall-of-fame.html">Hall of Fame</a>' : ""}</div>
     </div>${worldSummary(world)}</header>` + worldSelections(player,world) +
     (player.nationalTeams.length ? section("국가대표팀", player.nationalTeams.map(nationality).join(" · ")) : "") +
-    (teams.length ? section("소속 구단", '<div class="participant-grid">' + clubsMarkup(teams) + "</div>" +
-      (player.clubCareer?.source ? '<p><a href="' + escape(player.clubCareer.source) + '">확인한 커리어 출처</a></p>' : "")) : "") +
+    (teams.length ? section("소속 구단", '<div class="participant-grid career-clubs">' + clubsMarkup(teams) + "</div>") : "") +
     (player.records.length ? section("수록 커리어", `<p class="muted small">Football Archive에 수록된 시즌과 대회 기록</p>
       <label class="inline-control">대회 <select id="profile-competition">${competitionOptions(player.records)}</select></label>
       <div id="profile-career"></div>`) : "") +
@@ -212,17 +211,16 @@ function earlyCareer(player) {
   return section("1999–00 이전 커리어", '<p class="muted small">1999년 이전에 시작한 성인 구단 경력입니다. 출전·득점은 표시된 소속 기간 전체의 리그 기록입니다.</p>' +
     gridTable(["소속 기간","구단","리그 출전","리그 득점"],rows) +
     (seasons.length ? '<details><summary>평가 시작 전 시즌별 리그 기록</summary>' + gridTable(["시즌","구단","출전","득점"],
-      seasons.map(r => [escape(r.season),teamMarkup({name:r.club},r.season),escape(r.appearances),escape(r.goals)])) + "</details>" : "") +
-    '<a class="small" href="' + escape(history.source) + '" target="_blank" rel="noopener noreferrer">커리어 출처</a>');
+      seasons.map(r => [escape(r.season),teamMarkup({name:r.club},r.season),escape(r.appearances),escape(r.goals)])) + "</details>" : ""));
 }
 
 function clubsMarkup(clubs) {
   return clubs.map(club => {
     const href = canonicalClub({id:club.id})?.seasonIds ? './clubs.html?id=' + encodeURIComponent(club.id) : null;
     const caption = href ? '<a href="' + href + '">' + club.label + '</a>' : club.label;
+    const periods = club.history.length ? club.history : club.observed;
     return '<span class="career-club" data-club-id="' + escape(club.id) + '">' + caption +
-      (club.history.length ? '<small>확인 기간 ' + escape(club.history.join(", ")) + '</small>' : "") +
-      (club.observed.length ? '<small>아카이브 ' + escape(club.observed.join(", ")) + '</small>' : "") + '</span>';
+      (periods.length ? '<small title="' + (club.history.length ? "구단 소속 기간" : "아카이브 수록 시즌") + '">' + escape(periods.join(", ")) + '</small>' : "") + '</span>';
   }).join("");
 }
 
