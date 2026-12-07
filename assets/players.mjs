@@ -108,17 +108,18 @@ function worldSummary(history) {
 }
 
 function worldTimeline(history) {
-  const labels = {xi:"World Best XI",wc:"World Class",unlisted:"선정 기록 없음",unknown:"미평가"};
-  const marks = {xi:"XI",wc:"WC",unlisted:"–",unknown:"미평가"};
+  const labels = {xi:"World Best XI",wc:"World Class",unlisted:"선정 기록 없음"};
+  const marks = {xi:"XI",wc:"WC",unlisted:"–"};
   const legend = `<div class="world-history-legend">${Object.keys(labels).map(state =>
     `<span><i class="world-history-key world-history-${state}" aria-hidden="true"></i>${escape(labels[state])}</span>`).join("")}</div>`;
   const range = history.wc ? `<p class="small muted world-history-range">최초 선정 <strong>${escape(history.first)}</strong> · 마지막 선정 <strong>${escape(history.last)}</strong></p>` :
     '<p class="small muted world-history-range">World Class 선정 기록 없음</p>';
   return range + legend + (history.timeline.length ?
     `<div class="world-history-grid">${history.timeline.map(({season,state,selection}) => {
-      const label = season + " · " + (state === "unknown" ? "수록 기록 없음 · 평가 여부 미확인" : labels[state]) + (selection?.tier ? " · " + selection.tier : "");
-      const inner = `<span>${escape(season)}</span><strong>${marks[state]}</strong>${selection?.tier ? `<small>${escape(selection.tier)}</small>` : ""}`;
-      const attrs = `class="world-history-cell world-history-${state}" title="${escape(label)}" aria-label="${escape(label)}"`;
+      const displayState = state === "unknown" ? "unlisted" : state;
+      const label = season + " · " + labels[displayState] + (selection?.tier ? " · " + selection.tier : "");
+      const inner = `<span>${escape(season)}</span><strong>${marks[displayState]}</strong>${selection?.tier ? `<small>${escape(selection.tier)}</small>` : ""}`;
+      const attrs = `class="world-history-cell world-history-${displayState}" title="${escape(label)}" aria-label="${escape(label)}"`;
       return selection ? `<a ${attrs} href="${escape(seasonLink("world",season,selection.xi ? "xi" : "class"))}">${inner}</a>` : `<div ${attrs}>${inner}</div>`;
     }).join("")}</div>` : '<p class="empty">수록된 클럽 시즌 기록 없음</p>');
 }
