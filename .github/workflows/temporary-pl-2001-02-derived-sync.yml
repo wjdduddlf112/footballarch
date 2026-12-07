@@ -1,0 +1,41 @@
+name: PL 2001-02 branch-only derived synchronization
+on:
+  push:
+    branches: [review/pl-2001-02-final-evaluation]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    if: github.repository == 'wjdduddlf112/footballarch' && github.ref == 'refs/heads/review/pl-2001-02-final-evaluation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/pl-2001-02-final-evaluation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and validate derived records
+        run: |
+          node scripts/verify-pl-2000-01-draft.mjs
+          node scripts/verify-pl-2001-02-draft.mjs
+          node scripts/verify-pl-2002-03-draft.mjs
+          node scripts/verify-player-integration.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-held-same-date-groups.mjs
+      - name: Commit generated files to work branch only
+        run: |
+          git add -- data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Regenerate PL 2001-02 player and World source references'
+            git push origin HEAD:review/pl-2001-02-final-evaluation
+          fi
