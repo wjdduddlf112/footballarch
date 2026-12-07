@@ -4,7 +4,7 @@ import {
   positions, seasonLink, tiers, worldCupYears
 } from "./archive.mjs?v=20261205-stability";
 import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261205-stability";
-import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261205-stability";
+import {seasonBestXi, seasonPlayerTable, teamMarkup, topClass} from "./season.mjs?v=20261207-minutes";
 
 
 const themes = {

@@ -1,5 +1,6 @@
+import {visibleStatFields} from "./stat-display.mjs?v=20261207-minutes";
 import {
-  archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, statFields, playerStats, tierBadge
+  archivedSelection, escape, originalLabel, gridTable, normalizeTier, pitch, profileLink, playerStats, tierBadge
 } from "./archive.mjs?v=20261205-stability";
 import {canonicalClub, clubParts, crest, teamName} from "./emblems.mjs?v=20261205-stability";
 
@@ -26,12 +27,12 @@ export function seasonPlayerTable(rows, {data, competition, context, team, selec
   if (!rows.length) return '<p class="empty">선수 기록 없음</p>';
   const wc = competition === "worldcup";
   const stats = rows.map(player => playerStats(player, data, competition));
-  const fields = Object.keys(statFields).filter(field => stats.some(record => record[field] != null));
+  const fields = Object.keys(visibleStatFields).filter(field => stats.some(record => record[field] != null));
   const hasBirth = rows.some(player => player.born);
   const hasRank = rows.some(player => player.rank != null) || !selection;
   return gridTable([
     ...(selection ? ["전술 위치", "주 포지션"] : ["포지션"]), "선수", ...(showTeam ? [wc ? "국가대표팀" : "구단"] : []),
-    ...(hasBirth ? ["생년월일"] : []), ...(hasRank ? ["순위"] : []), "티어", ...fields.map(key => statFields[key])
+    ...(hasBirth ? ["생년월일"] : []), ...(hasRank ? ["순위"] : []), "티어", ...fields.map(key => visibleStatFields[key])
   ], rows.map((player, i) => [
     ...(selection ? [escape(selection[i].label), escape(selection[i].primary)] : [escape(player.position)]),
     playerName(player, context, {showKorean}), ...(showTeam ? [team(player.club)] : []),

@@ -1,7 +1,8 @@
-import {competitions, escape, gridTable, positions, profileLink, seasonLink, statFields, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261205-stability";
+import {visibleStatFields} from "./stat-display.mjs?v=20261207-minutes";
+import {competitions, escape, gridTable, positions, profileLink, seasonLink, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261205-stability";
 import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-stability";
 import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-stability";
-import {teamMarkup} from "./season.mjs?v=20261205-stability";
+import {teamMarkup} from "./season.mjs?v=20261207-minutes";
 import {careerClubs} from "./club-careers.mjs?v=20261206-clubs";
 import {worldHistory} from "./world-history.mjs?v=20261207-career";
 
@@ -78,8 +79,8 @@ async function directory() {
 }
 
 function careerTable(rows, {withSource = true, world = null} = {}) {
-  const fields = Object.keys(statFields).filter(field => rows.some(row => row.stats[field] != null));
-  return gridTable(["시즌 · 대회","소속팀","주 포지션","나이","티어","순위",...fields.map(field => statFields[field]),"선정",...(world ? ["World 선정"] : []),...(withSource ? ["출처"] : [])],
+  const fields = Object.keys(visibleStatFields).filter(field => rows.some(row => row.stats[field] != null));
+  return gridTable(["시즌 · 대회","소속팀","주 포지션","나이","티어","순위",...fields.map(field => visibleStatFields[field]),"선정",...(world ? ["World 선정"] : []),...(withSource ? ["출처"] : [])],
     rows.map(row => [`<a href="${escape(seasonLink(row.competition,row.season))}">${escape(recordLabel(row))}</a>`,team(row),escape(row.position),
       escape(row.age),tierBadge(row.tier),escape(row.rank),...fields.map(field => escape(row.stats[field])),escape(achievement(row)),
       ...(world ? [row.competition === "worldcup" ? "—" : worldSeasonAward(world.selections.get(row.season))] : []),
@@ -266,7 +267,7 @@ function compareResults() {
   if (singles.length) html += matrix("단일 시즌 비교",singles,singles.map(e => {
     const r = selectedRecord(e);
     return {"시즌 · 대회":escape(recordLabel(r)),"소속팀":team(r),"나이":escape(r.age),"주 포지션":escape(r.position),
-      "티어":tierBadge(r.tier),"포지션 순위":escape(r.rank),...Object.fromEntries(Object.entries(statFields)
+      "티어":tierBadge(r.tier),"포지션 순위":escape(r.rank),...Object.fromEntries(Object.entries(visibleStatFields)
         .filter(([key]) => r.stats[key] != null).map(([key,label]) => [label,escape(r.stats[key])])),
       "대회 선정 이력":escape(achievement(r)),"World Class":e.player.selections.some(s => s.season === r.season && s.worldClass) ? "선정" : "—",
       "World Best XI":e.player.selections.some(s => s.season === r.season && s.xi) ? "선정" : "—"};
