@@ -625,5 +625,79 @@
     "started": "2026-12-07T00:21:06+00:00",
     "stopReason": null,
     "testStatus": "not_run"
+  },
+  {
+    "added": 0,
+    "apply": true,
+    "attempted": 5,
+    "blockedProviders": [
+      "www.wikidata.org"
+    ],
+    "capacity": 5,
+    "coverage": {
+      "all": {
+        "total": 7766,
+        "withPhoto": 5681
+      },
+      "competitionBestXi": {
+        "total": 924,
+        "withPhoto": 888
+      },
+      "competitionTopClass": {
+        "total": 3213,
+        "withPhoto": 2761
+      },
+      "hallOfFame": {
+        "total": 78,
+        "withPhoto": 78
+      },
+      "worldBestXi": {
+        "total": 143,
+        "withPhoto": 142
+      },
+      "worldClass": {
+        "total": 385,
+        "withPhoto": 383
+      }
+    },
+    "deployment": "not_run",
+    "finished": "2026-12-07T13:41:54+00:00",
+    "imageIssues": 0,
+    "missing": 2085,
+    "module": "player-portraits",
+    "nextCapacity": 5,
+    "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
+    "notAttempted": 0,
+    "providerAttempts": {
+      "fallback": 5,
+      "primary": 5
+    },
+    "providerErrors": [
+      {
+        "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 1229.8 seconds lagged.', 'host': 'wdqs1013', 'lag': 1229.8, 'type': 'wikibase-queryservice', 'queryserviceLag': 73788, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 1229.8 seconds lagged.', 'host': 'wdqs1013', 'lag': 1229.8, 'type': 'wikibase-queryservice', 'queryserviceLag': 73788, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "route": "primary"
+      }
+    ],
+    "providerYield": {
+      "fallback": {
+        "fraction": 0.0,
+        "identitiesAttempted": 5,
+        "photosStaged": 0
+      },
+      "primary": {
+        "fraction": 0.0,
+        "identitiesAttempted": 5,
+        "photosStaged": 0
+      }
+    },
+    "requestLimitPerBatch": 60,
+    "results": {
+      "fallback_identity_unconfirmed": 5
+    },
+    "selected": 5,
+    "sourceCommit": "b6f07ae3ab97490f0a096910aedd1c1a71896f64",
+    "started": "2026-12-07T13:41:21+00:00",
+    "stopReason": null,
+    "testStatus": "not_run"
   }
 ]
