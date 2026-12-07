@@ -5,13 +5,13 @@ const data=JSON.parse(readFileSync("data/premierleague-2000-01.json","utf8"));
 const errors=[],eligible={manutd:"UCL",arsenal:"UCL",liverpool:"UCL",leeds:"UEFA Cup",ipswich:"UEFA Cup",chelsea:"UEFA Cup",astonvilla:"Intertoto Cup",newcastle:"Intertoto Cup"};
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
-const expectedXI={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,LW:1,RW:1,ST:2};
+const expectedXI={GK:1,CB:2,LB:1,RB:1,CM:2,LW:1,RW:1,ST:2};
 const qualifierClubs=new Set(data.qualifiers.map(q=>q.club));
 if(data.meta.season!=="2000-01"||data.meta.leagueId!=="premierleague"||data.meta.status!=="draft")errors.push("Wrong season metadata");
 if(data.standings.length!==20||data.standings.some((x,i)=>x.rank!==i+1))errors.push("Final league table rows incorrect");
 if(qualifierClubs.size!==8||Object.keys(eligible).some(c=>!qualifierClubs.has(c))||data.qualifiers.some(q=>eligible[q.club]!==q.competition))errors.push("Historical actual European entrant mismatch");
 if(data.standings.some(x=>(x.competition||null)!==(eligible[x.club]||null)))errors.push("Historical European badges mismatch");
-if(data.players.length!==141)errors.push("Expected 141 newly researched nominees");
+if(data.players.length!==153)errors.push("Expected 153 supplied final-decision nominees");
 const seenIDs=new Set(),seenPlayers=new Set(),caps={},teamStarterCount={},ranked={};
 for(const p of data.players){
  if(seenIDs.has(p.id))errors.push("Duplicate ID "+p.id);seenIDs.add(p.id);
@@ -24,7 +24,7 @@ for(const p of data.players){
  if(!tiers.includes(p.tier)||p.review!=="draft_unapproved"||!p.assessmentRationale)errors.push("Unreviewed tier "+k);
  if(!Number.isInteger(p.rank)||p.rank<1)errors.push("Unranked candidate "+k);
  (ranked[p.position]??=[]).push(p);
- const cp=p.club+"/"+p.position;caps[cp]=(caps[cp]||0)+1;if(caps[cp]>(["CB","CM","ST"].includes(p.position)?3:2))errors.push("Slot cap "+cp);
+ const cp=p.club;caps[cp]=(caps[cp]||0)+1;if(caps[cp]>22)errors.push("Club cap "+cp); if(!p.tacticalSlotId||!p.tacticalSlot)errors.push("Missing tactical slot "+p.id); if(p.role==="backup"){const s=data.players.find(x=>x.id===p.backupFor);if(!s||s.role!=="starter"||s.club!==p.club||s.tacticalSlotId!==p.tacticalSlotId||s.tacticalSlot!==p.tacticalSlot)errors.push("Invalid backup reference "+p.id);} else if(p.role!=="starter")errors.push("Invalid role "+p.id); for(const k of ["leagueAppearances","leagueStarts","leagueMinutes","leagueGoals","leagueAssists"])if(p[k]!=null&&(!Number.isInteger(p[k])||p[k]<0))errors.push("Invalid stat "+k+" "+p.id);if(p.leagueAppearances!=null&&p.leagueStarts>p.leagueAppearances)errors.push("Starts exceed appearances "+p.id);
  if(p.role==="starter")teamStarterCount[p.club]=(teamStarterCount[p.club]||0)+1;
 }
 for(const [pos,ps] of Object.entries(ranked)){
@@ -33,12 +33,13 @@ for(const [pos,ps] of Object.entries(ranked)){
  if(sorted.some((p,i)=>i&&tiers.indexOf(p.tier)<tiers.indexOf(sorted[i-1].tier)))errors.push("Tier and rank contradiction "+pos);
 }
 if(Object.keys(eligible).some(c=>teamStarterCount[c]!==11))errors.push("Team starting XI count incorrect");
+for(const c of Object.keys(eligible)){const ps=data.players.filter(p=>p.club===c),ss=ps.filter(p=>p.role==="starter"),bs=ps.filter(p=>p.role==="backup");if(new Set(ss.map(p=>p.tacticalSlotId)).size!==11||new Set(bs.map(p=>p.tacticalSlotId)).size!==bs.length)errors.push("Slot capacity "+c);const required=c==="astonvilla"?{GK:1,CB:3,LWB:1,RWB:1,CM:2,CAM:1,ST:2}:{GK:1,CB:2,LB:1,RB:1,LW:1,RW:1,ST:2};for(const [pos,n] of Object.entries(required))if(ss.filter(p=>p.tacticalSlot===pos).length!==n)errors.push("Representative slot "+c+" "+pos);if(c!=="astonvilla"&&ss.filter(p=>["DM","CM"].includes(p.tacticalSlot)).length!==2)errors.push("Central slots "+c);}
 if(data.bestXi.length!==11||new Set(data.bestXi.map(x=>x.playerId)).size!==11||data.bestXi.some(x=>!seenIDs.has(x.playerId)))errors.push("Best XI invalid refs");
 for(const [pos,n] of Object.entries(expectedXI))if(data.bestXi.filter(x=>x.position===pos).length!==n)errors.push("4-4-2 XI slot mismatch "+pos);
 if(data.meta.bestXiReview?.status!=="proposed_unapproved")errors.push("Best XI erroneously treated as approved");
 const wc=data.players.filter(p=>["S","A+"].includes(p.tier)).length,top=data.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
-// PR #239: Markus Babbel A- → A+; top-class total remains unchanged.
-if(wc!==14||top!==48)errors.push("World Class/League Top Class distribution mismatch");
+// Final supplied decision: S/A+ and Competition Top Class totals; not World selection.
+if(wc!==18||top!==56)errors.push("World Class/League Top Class distribution mismatch");
 const result={passed:errors.length===0,scope:"structural_only_not_full_historical_audit",season:"2000-01",candidates:data.players.length,graded:data.players.filter(p=>p.tier).length,ranked:data.players.filter(p=>p.rank!=null).length,worldClass:wc,leagueTopClass:top,bestXI:data.bestXi.length,actualBrowserTest:"NOT_EXECUTED_BY_THIS_SCRIPT",errors};
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
 if(errors.length)process.exitCode=1;
