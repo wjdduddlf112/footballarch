@@ -2285,11 +2285,25 @@
     "Woodgate/Fowler Leeds stint statistics held; no aggregation into current club.",
     "Telfer and other provider discrepancies not explicitly resolved; existing values preserved.",
     "Newly added assists null.",
-    "World integrated player and manager ratings not recomputed."
+    "World integrated player and manager ratings not recomputed.",
+    "Six source-eligible player identities are absent from published World ratings; retained as eligible evidence, not assigned unreviewed World tier."
   ],
   "validation": {
-    "inMemoryAssignments": true,
-    "workflowPending": true
+    "structural": true,
+    "priorSeasonStructuralChecks": true,
+    "playerIntegration": true,
+    "regressionTests": {
+      "passed": 34,
+      "failed": 0
+    },
+    "worldIntegration": true,
+    "globalPlayerStructureExecuted": true,
+    "identityGroupVerification": true,
+    "playerDirectoryGenerated": true,
+    "managerDirectoryGenerated": true,
+    "worldEvidenceGenerated": true,
+    "workflow": "https://github.com/wjdduddlf112/footballarch/actions/runs/47914715533",
+    "worldIndexUnchanged": true
   },
   "managerChanges": [
     {
@@ -2425,5 +2439,67 @@
         }
       ]
     }
-  ]
+  ],
+  "generatedIdentityMatches": [
+    {
+      "name": "Carlton Cole",
+      "id": "pl-2002-03-final-audit-chelsea-carlton-cole",
+      "born": "1983-10-12",
+      "matches": [
+        "p-53b840a3e67b556feae6"
+      ]
+    },
+    {
+      "name": "Egil Østenstad",
+      "id": "pl-2002-03-final-audit-blackburn-egil-ostenstad",
+      "born": "1972-01-02",
+      "matches": [
+        "p-c349c3135ac8d751dbfe"
+      ]
+    },
+    {
+      "name": "David Prutton",
+      "id": "pl-2002-03-final-audit-southampton-david-prutton",
+      "born": "1981-09-12",
+      "matches": [
+        "p-10496021e72b9c6fc406"
+      ]
+    },
+    {
+      "name": "Marians Pahars",
+      "id": "pl-2002-03-final-audit-southampton-marians-pahars",
+      "born": "1976-08-05",
+      "matches": [
+        "p-13a04dd89c2b980db4cb"
+      ]
+    },
+    {
+      "name": "Danny Higginbotham",
+      "id": "pl-2002-03-final-audit-southampton-danny-higginbotham",
+      "born": "1978-12-29",
+      "matches": [
+        "p-d8ef855e34b7be0cb755"
+      ]
+    },
+    {
+      "name": "Gerard Wiekens",
+      "id": "pl-2002-03-final-audit-mancity-gerard-wiekens",
+      "born": "1973-02-25",
+      "matches": [
+        "p-c636e8f6c97b1bc075ef"
+      ]
+    }
+  ],
+  "worldSourceCoverage": {
+    "ratings": 313,
+    "publishedReview": 38,
+    "comparisonEstimates": 275,
+    "linkedIdentities": 313,
+    "eligibleSeasonEvidence": 313,
+    "estimatesWithSeasonEvidence": 275,
+    "estimatesWithReference": 275,
+    "estimatesWithNoLinkedIdentity": 0,
+    "reviewedIndependentlyInThisAudit": 0,
+    "sourceEligibleNotInRatings": 6
+  }
 }
