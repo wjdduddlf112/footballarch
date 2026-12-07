@@ -296,34 +296,32 @@ function renderTournament() {
   });
 }
 
-const homeSections = [
-  ["competitions","Domestic Leagues", Object.entries(domestic).map(([id, name]) => [name,seasonLink(id,"2025-26"),id,"2025-26"])],
-  ["europe","European Competitions", Object.entries(european).map(([id,name]) => [name,seasonLink(id,"2025-26"),id,"2025-26"])],
-  ["international","International Competitions", [["FIFA World Cup","./worldcup.html","worldcup","2022"]]],
-  ["world-collection","World Collection", [["World Class","./world.html"],["World Best XI","./world.html?view=xi"],["Hall of Fame","./hall-of-fame.html"]]],
-  ["players","Players", [["Player Database","./players.html"],["Player Search","./players.html?search=1"],["Player Comparison","./compare.html"]]]
-];
 
-const collectionIcons = {
-  "World Class":'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',
-  "World Best XI":'<path d="M7 4h10v7a5 5 0 0 1-10 0V4ZM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 4v4m-4 0h8"/>',
-  "Hall of Fame":'<circle cx="12" cy="14" r="5"/><path d="M9 10 6 4h5l2 5m2 1 3-6h-5m-1 8v4"/>',
-  "Player Database":'<path d="M5 4h14v16H5zM8 4v16"/><circle cx="13.5" cy="9" r="2"/><path d="M10.5 16a3 3 0 0 1 6 0"/>',
-  "Player Search":'<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
-  "Player Comparison":'<path d="M3.5 5h7v14h-7zM13.5 5h7v14h-7zM6 9h2m-2 4h2m8-4h2m-2 4h2"/>'
-};
-function collectionIcon(title) {
-  return '<svg class="collection-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + collectionIcons[title] + '</svg>';
+/* Open Board home, adapted from Unslop by Damir Sokolovsky (CC BY 4.0). */
+const homeTemplate = "<section class=\"stadium\"><div class=\"stadium-top\"><span class=\"meta\">Digital football collection</span></div><div class=\"stadium-mid\"><img alt=\"Football Archive gold football pitch and archive page emblem\" class=\"emblem\" src=\"./assets/open-board-brand.webp\"/><div><h1>Football Archive</h1><p class=\"description\">The seasons. The players. The game.</p></div></div><div class=\"stadium-foot\"><span class=\"meta\">Selected archive season</span><strong class=\"selected\">2025/26</strong></div></section><div class=\"competitions\"><section class=\"group\" id=\"domestic\"><div class=\"sectionhead\"><span class=\"index\">01</span><h2>Domestic leagues</h2><span class=\"meta hoverhint\">Hover to reveal</span></div><div class=\"rows\"><a class=\"league\" data-league=\"premierleague\" data-reveal-league=\"premierleague\" href=\"./?league=premierleague&amp;season=2025-26\"><span class=\"code\">ENG</span><span class=\"lname\">Premier League</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"laliga\" data-reveal-league=\"laliga\" href=\"./?league=laliga&amp;season=2025-26\"><span class=\"code\">ESP</span><span class=\"lname\">La Liga</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"seriea\" data-reveal-league=\"seriea\" href=\"./?league=seriea&amp;season=2025-26\"><span class=\"code\">ITA</span><span class=\"lname\">Serie A</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"bundesliga\" data-reveal-league=\"bundesliga\" href=\"./?league=bundesliga&amp;season=2025-26\"><span class=\"code\">GER</span><span class=\"lname\">Bundesliga</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"ligue1\" data-reveal-league=\"ligue1\" href=\"./?league=ligue1&amp;season=2025-26\"><span class=\"code\">FRA</span><span class=\"lname\">Ligue 1</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a></div></section><section class=\"group\" id=\"european\"><div class=\"sectionhead\"><span class=\"index\">02</span><h2>European competitions</h2></div><div class=\"rows\"><a class=\"league\" data-league=\"ucl\" data-reveal-league=\"ucl\" href=\"./?league=ucl&amp;season=2025-26\"><span class=\"code\">UCL</span><span class=\"lname\">Champions League</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"uel\" data-reveal-league=\"uel\" href=\"./?league=uel&amp;season=2025-26\"><span class=\"code\">UEL</span><span class=\"lname\">UEFA Cup / Europa League</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a><a class=\"league\" data-league=\"uecl\" data-reveal-league=\"uecl\" href=\"./?league=uecl&amp;season=2025-26\"><span class=\"code\">UECL</span><span class=\"lname\">Conference League</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a></div></section><section class=\"group\" id=\"international\"><div class=\"sectionhead\"><span class=\"index\">03</span><h2>International competitions</h2></div><div class=\"rows\"><a class=\"league\" data-reveal-league=\"worldcup\" href=\"./worldcup.html\"><span class=\"code\">FIFA</span><span class=\"lname\">World Cup</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg><span aria-hidden=\"true\" class=\"reveal\"></span></a></div></section></div><section class=\"worldsection\" id=\"world\"><div class=\"sectionhead\"><span class=\"index\">04</span><h2>World collection</h2><span class=\"meta worldyear\">2025/26</span></div><div class=\"worldgrid\"><a class=\"worldcard\" data-world=\"class\" href=\"./world.html?view=class\"><span class=\"symbol\">WC</span><div><h3>World Class</h3><p>Seasonal player evaluations</p></div><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"worldcard\" data-world=\"xi\" href=\"./world.html?view=xi\"><span class=\"symbol\">XI</span><div><h3>World Best XI</h3><p>The selected eleven</p></div><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"worldcard\" data-world=\"managers\" href=\"./world.html?view=managers\"><span class=\"symbol\">WM</span><div><h3>World Managers</h3><p>Seasonal manager evaluations</p></div><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"worldcard\" href=\"./hall-of-fame.html\"><span class=\"symbol\">HOF</span><div><h3>Hall of Fame</h3><p>Recognition across seasons</p></div><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a></div></section><section class=\"db\" id=\"database\"><div class=\"sectionhead\"><span class=\"index\">05</span><h2>Database</h2></div><div class=\"directorygrid\"><a class=\"directory\" href=\"./players.html\"><span>Player database</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"directory\" href=\"./players.html?search=1\"><span>Player search</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"directory\" href=\"./compare.html\"><span>Player comparison</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"directory\" href=\"./managers.html\"><span>Manager database</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"directory\" href=\"./managers.html?view=compare\"><span>Manager comparison</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a><a class=\"directory\" href=\"./clubs.html\"><span>Club database</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h13m-5-5 5 5-5 5\"></path></svg></a></div></section>";
+function home() { return '<div class="open-board-home">'+homeTemplate+'</div>'; }
+function refreshHomeSeason() {
+  if(!st?.home) return;
+  const season=window.archiveNavSeason || "2025-26";
+  const year=Number(season.slice(0,4));
+  const content=$("content");
+  content.querySelectorAll(".selected,.worldyear").forEach(e=>e.textContent=season.replace("-","/"));
+  content.querySelectorAll("[data-league]").forEach(a=>{
+    a.href=seasonLink(a.dataset.league,season);
+    a.hidden=a.dataset.league==="uecl"&&year<2021;
+  });
+  content.querySelectorAll("[data-world]").forEach(a=>a.href=seasonLink("world",season,a.dataset.world));
+  content.querySelectorAll("[data-reveal-league]").forEach(a=>{
+    const id=a.dataset.revealLeague;
+    const logoSeason=id==="worldcup"?"2022":season;
+    const reveal=a.querySelector(".reveal");
+    if(reveal) reveal.innerHTML=competitionLogo(id,logoSeason);
+    const img=reveal?.querySelector("img");
+    if(img){const mark=()=>a.classList.toggle("has-reveal",img.naturalWidth>0);img.addEventListener("load",mark);img.addEventListener("error",()=>a.classList.remove("has-reveal"));mark();}
+    else a.classList.remove("has-reveal");
+  });
 }
-
-function home() {
-  return `<section class="home-intro"><div><p>Digital Football Collection</p><h1>Football Archive</h1>
-    <p class="home-range">1999–00 ~ 2025–26</p></div>
-    <img src="./assets/football-archive-emblem.svg" width="218" height="218" alt="">
-    </section>${homeSections.map(([id,name,items]) => `<section class="collection-section" id="${id}">
-      <h2>${name}</h2><div class="collection-grid">${items.map(([title,href,competition,season]) =>
-        `<a class="collection-entry" href="${href}"${competition ? ` data-home-logo="${competition}" data-home-season="${season}"` : ""}>${competition ? competitionLogo(competition,season) : collectionIcon(title)}<strong>${esc(title)}</strong></a>`).join("")}</div></section>`).join("")}`;
-}
+window.addEventListener("archive-nav-season-change",refreshHomeSeason);
 
 function render() {
   document.body.classList.toggle("is-home", st.home);
@@ -331,6 +329,7 @@ function render() {
   if (st.home) {
     document.title = "Football Archive — Digital Football Collection";
     content.innerHTML = home();
+    refreshHomeSeason();
     return;
   }
   document.title = label() + " " + st.season + " · Football Archive";
@@ -405,9 +404,7 @@ function route() {
     render();
     loadEmblems({catalog:false}).then(() => {
       if (!st.home) return;
-      for (const link of $("content").querySelectorAll("[data-home-logo]")) {
-        link.firstElementChild.outerHTML = competitionLogo(link.dataset.homeLogo,link.dataset.homeSeason);
-      }
+      refreshHomeSeason();
     });
   } else if (st && !st.home && st.league === next.league && st.season === next.season && data) {
     st = next;
