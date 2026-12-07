@@ -63,7 +63,7 @@ try {
     const seasonNav = '<div class="club-season-controls" aria-label="구단 시즌 및 대회 선택">'+
       '<label>시즌<select id="club-season">'+seasons.slice().reverse().map(season => option(season,season,season===period)).join("")+'</select></label>'+
       '<label>대회<select id="club-competition">'+Object.entries(events).map(([id,label]) => option(id,label,id===event)).join("")+'</select></label>'+
-      '<div class="season-nav">'+step(-1,"이전 시즌","‹")+step(1,"다음 시즌","›")+'</div></div>';
+      '<div class="season-nav">'+step(-1,"이전 시즌","&lt;")+step(1,"다음 시즌","&gt;")+'</div></div>';
     document.title = title + " · Football Archive";
     root.innerHTML = `<header class="pagehead"><div><h1>${teamMarkup(club,period)}</h1><p>${club.country ? nationality(club.country) : ""}${club.city ? (club.country ? " · " : "") + escape(club.city) : ""}</p></div></header>
       ${seasonNav}${selected}
