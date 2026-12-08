@@ -1,13 +1,13 @@
 {
-  "finished": "2026-12-08T04:28:20.161679+00:00",
-  "started": "2026-12-08T04:27:36+00:00",
-  "publishReason": "no_new_changes",
+  "finished": "2026-12-08T06:40:24.327411+00:00",
+  "started": "2026-12-08T06:35:59+00:00",
+  "publishReason": "staged_for_pr",
   "inventory": {
     "profiles": {
       "players": {
         "total": 7790,
-        "photo": 5714,
-        "localPhoto": 5681,
+        "photo": 5715,
+        "localPhoto": 5682,
         "externalPhoto": 33,
         "nationality": 7767,
         "displayCountry": 7767,
@@ -48,7 +48,7 @@
         },
         "competitionTopClass": {
           "total": 3217,
-          "withPhoto": 2798
+          "withPhoto": 2799
         }
       }
     },
@@ -183,27 +183,31 @@
     },
     "inductedPlayers": 78
   },
-  "run": "47986600575",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/47986600575",
-  "event": "schedule",
-  "status": "SUCCESS_NO_CHANGES",
+  "run": "48003428023",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/48003428023",
+  "event": "push",
+  "status": "PARTIAL_SUCCESS",
   "collect": "success",
   "validate": "success",
   "publish": "skipped",
   "publishEnabled": false,
   "commit": null,
   "mainApplied": 0,
+  "stagedBranch": "automation/top-class-portraits-48003428023-1",
+  "stage": "success",
   "pagesVerified": false,
   "players": {
-    "added": 0,
+    "added": 1,
     "apply": true,
-    "attempted": 5,
-    "blockedProviders": [],
-    "capacity": 5,
+    "attempted": 100,
+    "blockedProviders": [
+      "discovery"
+    ],
+    "capacity": 100,
     "coverage": {
       "all": {
         "total": 7790,
-        "withPhoto": 5681
+        "withPhoto": 5682
       },
       "competitionBestXi": {
         "total": 925,
@@ -211,7 +215,7 @@
       },
       "competitionTopClass": {
         "total": 3217,
-        "withPhoto": 2765
+        "withPhoto": 2766
       },
       "hallOfFame": {
         "total": 78,
@@ -227,57 +231,69 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-08T04:27:43+00:00",
+    "finished": "2026-12-08T06:39:23+00:00",
     "imageIssues": [],
-    "missing": 2109,
+    "missing": 415,
     "module": "player-portraits",
-    "nextCapacity": 10,
+    "nextCapacity": null,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "fallback": 1,
-      "primary": 5
+      "discovery": 5,
+      "fallback": 100,
+      "primary": 100
     },
     "providerErrors": [],
     "providerYield": {
-      "fallback": {
-        "fraction": 0.0,
-        "identitiesAttempted": 1,
-        "photosStaged": 0
-      },
-      "primary": {
+      "discovery": {
         "fraction": 0.0,
         "identitiesAttempted": 5,
         "photosStaged": 0
+      },
+      "fallback": {
+        "fraction": 0.0,
+        "identitiesAttempted": 100,
+        "photosStaged": 0
+      },
+      "primary": {
+        "fraction": 0.01,
+        "identitiesAttempted": 100,
+        "photosStaged": 1
       }
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "club_not_corroborated": 3,
-      "commons_depicts_a_different_subject": 1,
-      "no_free_profile_image": 1
+      "external_candidates_manual_review": 2,
+      "fallback_identity_unconfirmed": 95,
+      "provider_error": 2,
+      "staged": 1
     },
-    "selected": 5,
-    "sourceCommit": "78009f8442da2e2966121d014efb6a4ff4445c95",
-    "started": "2026-12-08T04:27:36+00:00",
+    "scope": "competitionTopClass_excluding_competitionBestXi",
+    "scopeAfter": {
+      "eligibleForCollection": 415,
+      "excludedBestXi": 921,
+      "heldRegisteredIds": [],
+      "missing": 415,
+      "total": 2296,
+      "unverifiedExternalReferences": 0,
+      "withVerifiedPhoto": 1881
+    },
+    "scopeBefore": {
+      "eligibleForCollection": 416,
+      "excludedBestXi": 921,
+      "heldRegisteredIds": [],
+      "missing": 416,
+      "total": 2296,
+      "unverifiedExternalReferences": 0,
+      "withVerifiedPhoto": 1880
+    },
+    "selected": 100,
+    "sourceCommit": "eb86fde02b8b5fd16cfb6df3b960533998f37f28",
+    "started": "2026-12-08T06:35:59+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
-  "managers": {
-    "missingBefore": 221,
-    "added": 0,
-    "reused": 0,
-    "outcomes": {
-      "commons_metadata_unavailable": 5
-    },
-    "errors": []
-  },
-  "emblems": {
-    "reused": 0,
-    "added": 0,
-    "pending": [],
-    "attemptedExternal": 0,
-    "errors": []
-  },
+  "managers": {},
+  "emblems": {},
   "cron": "17 */3 * * *"
 }
