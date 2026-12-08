@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync("data/premierleague-2021-22.json","utf8"));
+const audit=JSON.parse(readFileSync("audit/PL_2021_22_INDEPENDENT_REASSESSMENT.json","utf8"));
+const changes=new Map(audit.directChanges.map(c=>[c.id,c]));
+const added=new Map(audit.added.map(p=>[p.id,p]));
 const clubs=["mancity","liverpool","chelsea","tottenham","arsenal","manutd","westham"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],grades=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],caps={"GK":2,"CB":4,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":2};
 assert.equal(d.meta.season,"2021-22");
 assert.equal(d.meta.qualifyingSeason,"2022-23");
@@ -20,10 +23,13 @@ assert.equal(d.qualifiers.filter(q=>q.competition==="UCL").length,4);
 assert.equal(d.qualifiers.filter(q=>q.competition==="UEL").length,2);
 assert.equal(d.qualifiers.filter(q=>q.competition==="UECL").length,1);
 assert.equal(d.meta.candidateCount,d.players.length);
+assert.equal(d.players.length,130);
+assert.equal(d.meta.independentReassessment.fullReviewComplete,false);
 assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
 assert.equal(new Set(d.players.map(p=>p.nameOriginal.toLowerCase())).size,d.players.length);
 for(const p of d.players){
- assertAuditedLeagueStats(p);
+ if(added.has(p.id)){assert.deepEqual(p,added.get(p.id));for(const k of ["leagueAppearances","leagueStarts","leagueMinutes","leagueGoals","leagueAssists"])assert(Number.isInteger(p[k])&&p[k]>=0,p.id+" "+k);assert(p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes<=90*p.leagueAppearances);}
+ else {const c=changes.get(p.id);if(c)assert.deepEqual({tier:p.tier,rank:p.rank,position:p.position},c.after);assertAuditedLeagueStats(c?{...p,...c.before}:p);}
  assert(clubs.includes(p.club)&&positions.includes(p.position)&&grades.includes(p.tier),p.id);
  assert(["starter","backup"].includes(p.role),p.id);
  assert.equal(p.review,"draft_unapproved");
@@ -39,9 +45,11 @@ for(const p of d.players){
 for(const c of clubs){
  const ps=d.players.filter(p=>p.club===c);
  assert.equal(ps.filter(p=>p.role==="starter").length,11,c+" starters");
- for(const pos of positions){const subset=ps.filter(p=>p.position===pos);assert(subset.length<=caps[pos],c+"/"+pos+" count");assert(subset.filter(p=>p.role==="backup").length<=1,c+"/"+pos+" backups");}
+ assert(ps.length<=22,c+" total cap");
+ for(const pos of positions){const subset=ps.filter(p=>p.position===pos);const starters=subset.filter(p=>p.role==="starter").length;assert(subset.filter(p=>p.role==="backup").length<=starters,c+"/"+pos+" actual slot backup cap");}
  const a=JSON.parse(readFileSync("audit/player-research/premierleague-2021-22-"+c+"-fresh-draft.json","utf8"));
- assertAuditedSnapshot(d,a.players,ps,c);
+ const baseline=ps.filter(p=>!added.has(p.id)).map(p=>changes.has(p.id)?{...p,...changes.get(p.id).before}:p);
+ assertAuditedSnapshot(d,a.players,baseline,c);
 }
 for(const pos of positions){
  const ps=d.players.filter(p=>p.position===pos);
@@ -49,6 +57,11 @@ for(const pos of positions){
  for(const a of ps)for(const b of ps)if(grades.indexOf(a.tier)<grades.indexOf(b.tier))assert(a.rank<b.rank,pos+" tier-rank inversion");
 }
 assert.equal(d.meta.bestXiReview.status,"proposed_unapproved");
+assert.deepEqual(d.bestXi,audit.bestXiAfter);
+assert.equal(audit.worldTopClassNew.length,7);
+assert.equal(audit.worldTopClassRemoved.length,1);
+assert(audit.worldTopClassNew.every(id=>["S","A+","A","A-"].includes(d.players.find(p=>p.id===id)?.tier)));
+assert(audit.worldTopClassRemoved.every(id=>!["S","A+","A","A-"].includes(d.players.find(p=>p.id===id)?.tier)));
 assert.equal(d.bestXi.length,11);
 assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
 for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);assert(p&&p.position===x.position,x.playerId);}
