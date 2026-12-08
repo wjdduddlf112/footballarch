@@ -79,6 +79,28 @@ test("all season player links, lineup slots, competitions and stats resolve", ()
       assert.equal(record.age,ageAt(p.born,ageReference(competition,season,data.meta)),key);
       records++;
     }
+    const archived = data.archivedPlayers || [];
+    assert.equal(new Set(archived.map(p => p.id)).size,archived.length,file);
+    for (const p of archived) {
+      const key = context + ":" + p.id, profile = profiles[aliases[key]];
+      assert(!data.players.some(active => active.id === p.id) && !picked.has(p.id) && !eligible(p),key);
+      assert(!sourceKeys.has(key),key);
+      sourceKeys.add(key);
+      assert(profile,key);
+      const record = profile.records.find(r => r.competition === competition && r.season === season && r.sourceId === p.id);
+      assert(record,key);
+      assert.deepEqual(record.stats,playerStats(p,data,competition),key);
+      assert.equal(record.teamId,p.club,key);
+      assert.equal(record.position,p.position,key);
+      assert.equal(record.age,ageAt(p.born,ageReference(competition,season,data.meta)),key);
+      assert.equal(record.archivedCandidate,true,key);
+      assert.equal(record.archivedTier,normalizeTier(p.tier),key);
+      assert.equal(record.archivedRank,p.rank ?? null,key);
+      assert.equal(record.tier,null,key);
+      assert.equal(record.rank,null,key);
+      assert.equal(record.top,false,key);
+      records++;
+    }
     if (!data.matches?.length) continue;
     const model = tournamentModel(data);
     assert.deepEqual(model.matches.map(matchKey).sort(),data.matches.map(matchKey).sort(),context);
