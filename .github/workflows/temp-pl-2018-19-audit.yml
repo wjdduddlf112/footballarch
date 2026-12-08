@@ -1,0 +1,56 @@
+name: Temporary PL 2018-19 audit regeneration
+on:
+  push:
+    branches: [audit/pl-2018-19-independent-reassessment]
+    paths:
+      - '.github/workflows/temp-pl-2018-19-audit.yml'
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild and verify source eligibility
+        run: |
+          node scripts/verify-pl-2018-19-draft.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {playerBucket} from './assets/player-data.mjs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const d=read('data/premierleague-2018-19.json'), w=read('data/world-index.json'), season=w.seasons['2018-19'];
+          const audit=read('audit/PL_2018_19_INDEPENDENT_REASSESSMENT.json'),newIds=audit.worldTopClassNew;
+          const alias=(id,year='2018-19')=>{const key='premierleague-'+year+':'+id;return read('data/players/aliases/'+playerBucket(key)+'.json')[key];};
+          const candidates=d.players.filter(p=>['S','A+','A','A-'].includes(p.tier)).map(p=>({profileId:alias(p.id),sourceId:p.id,clubId:p.club,position:p.position,tier:p.tier,rank:p.rank,qualified:true}));
+          assert(candidates.every(p=>p.profileId));
+          assert.equal(new Set(candidates.map(p=>p.profileId)).size,candidates.length);
+          assert.equal(newIds.length,11);
+          assert(newIds.every(id=>candidates.some(c=>c.sourceId===id)));
+          assert.equal(alias('pl-2018-19-mancity-19'),alias('pl-2017-18-mancity-02','2017-18'));
+          assert.equal(alias('pl-2018-19-liverpool-17'),alias('pl-2017-18-liverpool-04','2017-18'));
+          season.sourceEligibilityByCompetition ??= {};
+          season.sourceEligibilityByCompetition.premierleague={sourceFile:'data/premierleague-2018-19.json',updated:'2026-12-09',status:'source_eligibility_only_world_assessment_unchanged',candidateCount:candidates.length,newlyQualifiedSourceIds:newIds,candidates};
+          writeFileSync('data/world-index.json',JSON.stringify(w)+'\n');
+          console.log('World source eligibility',candidates.length,newIds.length);
+          JS
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/test-archive-2.mjs
+          node scripts/test-manager-archive.mjs
+          node scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit derived records on audit branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/players data/managers/index.json data/managers/coverage.json data/world-index.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate derived records and source eligibility for PL 2018-19'
+            git push origin HEAD:audit/pl-2018-19-independent-reassessment
+          fi
