@@ -38,7 +38,12 @@ for(const p of d.players){
   assert.deepEqual([p.leagueAppearances,p.leagueStarts,p.leagueMinutes,p.leagueGoals,p.leagueAssists,p.position,p.tier,p.rank],additions.get(p.id));
   assert(p.leagueStarts<=p.leagueAppearances&&p.leagueMinutes<=90*p.leagueAppearances,p.id);
   assert.equal(p.role,"backup");assert.equal(p.currentSeasonStatsStatus,"independent_reassessment_supplied_stats_pending_full_crosscheck");
- }else assertAuditedLeagueStats(p);
+ }else{
+  // Historical audit deltas are evaluated against the audited prior snapshot;
+  // the newer rating/rank delta is checked separately below.
+  const change=reassessed.get(p.id);
+  assertAuditedLeagueStats(change?{...p,tier:change.before[0],rank:change.before[1]}:p);
+ }
  if(reassessed.has(p.id))assert.deepEqual([p.tier,p.rank],reassessed.get(p.id).after,p.id+" reassessment delta");
  assert(eligible.includes(p.club),p.id);assert(order.includes(p.position),p.id);assert(tiers.includes(p.tier),p.id);
  assert(["starter","backup"].includes(p.role),p.id);assert.equal(p.review,"draft_unapproved");
