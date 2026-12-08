@@ -344,7 +344,12 @@ test("new portraits use one attributed local asset per canonical player", () => 
     const {identity,sha256} = portraitAudit[id];
     assert(directory.has(id) && !Object.hasOwn(redirects,id),id);
     assert.equal(identity.birthDate,directory.get(id)[3],id);
-    assert(identity.matchedClubs.length && identity.citizenships.length,id);
+    assert(identity.matchedClubs?.length,id);
+    if (identity.identityProvider === 'reviewed_official_club') {
+      assert(identity.archiveNationality?.length && identity.playerPage && identity.sourceReview,id);
+    } else {
+      assert(identity.citizenships?.length,id);
+    }
     assert.match(identity.wikidata,/^Q[0-9]+$/);
     assert(!verifiedPeople.has(identity.wikidata),id + " shares a verified portrait subject");
     verifiedPeople.add(identity.wikidata);
