@@ -119,19 +119,21 @@ jobs:
           set -e
           cat /tmp/pl06-target.tap
           echo "Baseline suite exit: $base; Target suite exit: $target"
-          python - <<'PY'
+          python - "$base" "$target" <<'PY'
           from pathlib import Path
-          import re
+          import re, sys
           def failures(path):
               data=Path(path).read_text()
               blocks=re.split(r'(?=^not ok \d+ - )',data,flags=re.M)[1:]
               result={}
               for b in blocks:
                   title=re.match(r'not ok \d+ - (.*)',b).group(1)
-                  result[title]=b.split('  ...',1)[0]
+                  result[title]=b
               return result
           before=failures('/tmp/pl06-baseline.tap')
           after=failures('/tmp/pl06-target.tap')
+          assert (int(sys.argv[1]) == 0) == (not before), 'Baseline runner error'
+          assert (int(sys.argv[2]) == 0) == (not after), 'Target runner error'
           print('Baseline failed tests:',list(before))
           print('Target failed tests:',list(after))
           for name,block in after.items():
