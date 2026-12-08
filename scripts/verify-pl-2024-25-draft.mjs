@@ -29,17 +29,29 @@ assert.equal(d.qualifiers.find(q=>q.club==="tottenham").competition,"UCL");
 assert.equal(d.standings.find(s=>s.club==="tottenham").rank,17);
 assert.equal(d.standings.find(s=>s.club==="crystalpalace").rank,12);
 assert.deepEqual(d.standings.filter(s=>s.competition).map(s=>s.club).sort(),clubs.slice().sort());
-assert.equal(d.players.length,161);
-assert.equal(d.meta.candidateCount,161);
-assert.equal(new Set(d.players.map(p=>p.id)).size,161);
+assert.equal(d.players.length,163);
+assert.equal(d.meta.candidateCount,163);
+assert.equal(new Set(d.players.map(p=>p.id)).size,163);
 assert.equal(d.players.filter(p=>p.role==="starter").length,99);
-assert.equal(d.players.filter(p=>p.role==="backup").length,62);
+assert.equal(d.players.filter(p=>p.role==="backup").length,64);
+const independent=d.meta.independentReview202425;
+assert.equal(independent.status,"partial_applied");
+const changed=new Map(independent.changes.map(c=>[c.id,c]));
+const added=new Set(independent.added);
+assert.equal(added.size,2);
+const baseline=JSON.parse(JSON.stringify(d));
+baseline.players=baseline.players.filter(p=>!added.has(p.id));
+for(const p of baseline.players){const c=changed.get(p.id);if(c)Object.assign(p,c.before);}
 for(const p of d.players){
- assertAuditedLeagueStats(p);
+ if(added.has(p.id)){
+  assert.equal(p.currentSeasonStatsStatus,"independent_review_2026_12_09",p.id);
+  for(const k of ["leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes"])assert(Number.isInteger(p[k])&&p[k]>=0,p.id+" "+k);
+ }else assertAuditedLeagueStats(p);
+ const c=changed.get(p.id);if(c)assert.deepEqual({tier:p.tier,rank:p.rank},c.after,p.id+" independent delta");
  assert(clubs.includes(p.club)&&pos.includes(p.position)&&tiers.includes(p.tier),p.id);
  assert(["starter","backup"].includes(p.role),p.id);
  assert.equal(p.review,"draft_unapproved",p.id);
- assert.equal(p.rankStatus,(p.externalAuditSegment3?.changes?.some(x=>x.field==="rank")||d.meta.externalAuditSegment3.addedPlayers.some(x=>x.record.id===p.id))?"proposed_unapproved":"draft_unapproved",p.id);
+ assert.equal(p.rankStatus,(changed.has(p.id)||added.has(p.id)||p.externalAuditSegment3?.changes?.some(x=>x.field==="rank")||d.meta.externalAuditSegment3.addedPlayers.some(x=>x.record.id===p.id))?"proposed_unapproved":"draft_unapproved",p.id);
  assert(p.nameKo&&p.nameOriginal&&p.clubNameOriginal&&p.assessmentRationale&&p.sources.length>=2,p.id);
  assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
  assert(Number.isInteger(p.leagueStarts)&&p.leagueStarts>0,p.id);
@@ -51,13 +63,14 @@ for(const p of d.players){
 for(const club of clubs){
  const a=d.players.filter(p=>p.club===club);
  assert.equal(a.filter(p=>p.role==="starter").length,11,club+" starting 11");
+ assert(a.length<=22,club+" total cap");
  for(const position of pos){
   const group=a.filter(p=>p.position===position);
   assert(group.length<=caps[position],club+"/"+position+" candidate cap");
-  assert(group.filter(p=>p.role==="backup").length<=1,club+"/"+position+" duplicate backups");
+  assert(group.filter(p=>p.role==="backup").length<=(position==="CB"?group.filter(p=>p.role==="starter").length:1),club+"/"+position+" backup slots");
  }
  const file=read("audit/player-research/premierleague-2024-25-"+club+"-fresh-draft.json");
- assertAuditedSnapshot(d,file.players,a,club);
+ assertAuditedSnapshot(baseline,file.players,baseline.players.filter(p=>p.club===club),club);
 }
 for(const position of pos){
  const group=d.players.filter(p=>p.position===position);
@@ -74,7 +87,16 @@ for(const x of d.bestXi){
 for(const [p,n] of Object.entries({GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1}))
  assert.equal(d.bestXi.filter(x=>x.position===p).length,n,p+" best XI formation");
 assert(!d.players.some(p=>p.club==="astonvilla"&&p.nameOriginal==="Marcus Rashford"));
-assert(!d.players.some(p=>p.club==="chelsea"&&p.nameOriginal==="Trevoh Chalobah"));
+const chalobah=d.players.find(p=>p.id==="pl-2024-25-chelsea-180736");
+const davies=d.players.find(p=>p.id==="pl-2024-25-tottenham-115556");
+assert(chalobah&&chalobah.role==="backup"&&chalobah.leagueAppearances===13&&chalobah.leagueStarts===11&&chalobah.leagueMinutes===910&&chalobah.leagueGoals===0&&chalobah.leagueAssists===1);
+assert(davies&&davies.role==="backup"&&davies.leagueAppearances===17&&davies.leagueStarts===14&&davies.leagueMinutes===1330);
+assert.equal(d.players.filter(p=>p.nameOriginal==="Trevoh Chalobah").length,1);
+assert.equal(d.players.filter(p=>p.club==="chelsea"&&p.position==="CB").length,4);
+assert.equal(d.players.filter(p=>p.club==="tottenham"&&p.position==="CB").length,4);
+assert.equal(d.bestXi.find(x=>x.position==="GK").playerId,"pl-2024-25-arsenal-154561");
+assert.equal(d.bestXi.find(x=>x.position==="DM").playerId,"pl-2024-25-chelsea-486672");
+assert.equal(d.bestXi.find(x=>x.position==="ST").playerId,"pl-2024-25-mancity-223094");
 assert(!d.players.some(p=>p.club==="mancity"&&p.nameOriginal==="Rodri"));
 const salah=d.players.find(p=>p.club==="liverpool"&&p.nameOriginal==="Mohamed Salah");
 assert(salah&&salah.position==="RW"&&salah.leagueGoals===29&&salah.leagueAssists===18);
@@ -82,4 +104,4 @@ const isak=d.players.find(p=>p.club==="newcastle"&&p.nameOriginal==="Alexander I
 assert(isak&&isak.leagueGoals===23);
 const palace=d.players.filter(p=>p.club==="crystalpalace");
 assert.equal(palace.filter(p=>p.role==="starter"&&p.position==="CB").length,3);
-console.log("PASS: PL 2024-25 structural DRAFT, 9 UEFA clubs, 161 retained players, 4-2-3-1 Best XI.");
+console.log("PASS: PL 2024-25 structural DRAFT, 9 UEFA clubs, 163 retained players, 4-2-3-1 Best XI.");
