@@ -18,7 +18,7 @@ on:
     inputs:
       limit:
         description: Max player identities (1-100)
-        default: '100'
+        default: '40'
         required: false
 permissions:
   contents: read
@@ -95,7 +95,7 @@ jobs:
       - name: Collect and apply in isolated checkout
         if: success() || failure()
         env:
-          BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '20' || inputs.limit || '100' }}
+          BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '40' || inputs.limit || '40' }}
         run: |
           [[ "$BATCH_LIMIT" =~ ^[0-9]+$ ]] && (( BATCH_LIMIT >= 1 && BATCH_LIMIT <= 100 ))
           python scripts/automation-player-portraits.py --top-class --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --seconds 840 --apply
@@ -197,7 +197,7 @@ jobs:
   publish:
     outputs:
       sha: ${{ steps.apply.outputs.sha }}
-    if: github.ref == 'refs/heads/main' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH == 'true'
+    if: github.ref == 'refs/heads/main' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH != 'false'
     needs: collect
     permissions:
       contents: write
@@ -272,7 +272,7 @@ jobs:
           exit 1
 
   stage:
-    if: github.ref == 'refs/heads/main' && needs.collect.result == 'success' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH != 'true'
+    if: github.ref == 'refs/heads/main' && needs.collect.result == 'success' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH == 'false'
     needs: collect
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -360,7 +360,7 @@ jobs:
           COLLECT: ${{ needs.collect.result }}
           VERIFY: ${{ needs.collect.outputs.verify }}
           PUBLISH: ${{ needs.publish.result }}
-          ENABLED: ${{ vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH }}
+          ENABLED: ${{ vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH != 'false' }}
           SHA: ${{ needs.publish.outputs.sha }}
           STAGED_BRANCH: ${{ needs.stage.outputs.branch }}
           STAGE: ${{ needs.stage.result }}
