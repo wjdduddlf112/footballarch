@@ -1,0 +1,32 @@
+name: PL 2023-24 one-off audit validation
+on:
+  push:
+    branches:
+      - audit/pl-2023-24-independent-review
+    paths:
+      - '.github/workflows/pl-2023-24-audit-once.yml'
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate derived player directory
+        run: node scripts/build-player-directory.mjs
+      - name: Run archive and World integration tests
+        run: |
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit generated directory and remove temporary workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/players
+          git rm .github/workflows/pl-2023-24-audit-once.yml
+          git commit -m 'Regenerate player directory after PL 2023-24 audit'
+          git push
