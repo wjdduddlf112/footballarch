@@ -282,6 +282,8 @@ def run(args):
         before = load(CATALOG)
         command(sys.executable,"scripts/apply-player-portraits.py",*(str(p) for p in staged),timeout=180)
         after = load(CATALOG)
+        if args.top_class and not (set(after)-set(before)).issubset(set(missing)):
+            raise RuntimeError("New portrait outside Competition Top Class scope")
         if any(after.get(k)!=v for k,v in before.items()):
             raise RuntimeError("Existing portrait modified")
         added = len(after)-len(before)
