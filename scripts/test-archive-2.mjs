@@ -517,3 +517,24 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
   assert.equal(ed.rankings.find(x=>x.id==="m-club-ad3fbff6dac0ab2f").tier,"A+");
   assert.equal(ed.rankings[0].id,"m-club-f42203d1c64eb984");
 });
+
+test("PL 2008-09 independent review preserves candidate, profile, and World source eligibility integrity", () => {
+  const context="premierleague-2008-09", d=read("data/"+context+".json"), active=d.players.filter(eligible);
+  assert.equal(active.length,123); assert.equal(d.meta.candidateCount,123);
+  assert.equal(new Set(active.map(p=>p.id)).size,123);
+  assert.equal(d.meta.independentReview20261208.tierChanges,11);
+  assert.equal(d.meta.independentReview20261208.rankChanges,24);
+  for(const pos of new Set(active.map(p=>p.position))){const rows=active.filter(p=>p.position===pos).sort((a,b)=>a.rank-b.rank);rows.forEach((p,i)=>{assert.equal(p.rank,i+1);if(i)assert(tiers.indexOf(normalizeTier(rows[i-1].tier))<=tiers.indexOf(normalizeTier(p.tier)));});}
+  for(const club of new Set(active.map(p=>p.club)))assert(active.filter(p=>p.club===club).length<=22);
+  assert.equal(active.filter(p=>p.club==="liverpool"&&p.position==="CB"&&p.role==="backup").length,2);
+  assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
+  assert(d.bestXi.some(x=>x.playerId==="pl-2008-09-liverpool-11"&&x.actualPosition==="CAM"&&x.position==="CM"));
+  assert(!d.bestXi.some(x=>x.playerId==="pl-2008-09-manutd-10"));
+  const key=context+":pl-2008-09-new-liverpool-hyypia", id=read("data/players/aliases/"+playerBucket(key)+".json")[key];assert.equal(id,"world-samihyypia-1973-10-07");
+  const h=read("data/players/profiles/"+playerBucket(id)+".json")[id];assert(h.records.some(x=>x.sourceId==="pl-2008-09-new-liverpool-hyypia"&&x.rank===21&&x.tier==="B+"));
+  const source=read("data/world-index.json").seasons["2008-09"].sourceEligibilityByCompetition.premierleague;
+  assert.equal(source.candidateCount,62);assert.equal(source.newlyQualifiedSourceIds.length,5);
+  for(const x of source.candidates){const p=active.find(p=>p.id===x.sourceId);assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);const k=context+":"+p.id;assert.equal(read("data/players/aliases/"+playerBucket(k)+".json")[k],x.profileId);}
+  const matches=read("data/managers/"+context+".json").matches;assert.equal(matches.length,224);assert.equal(new Set(matches.map(x=>x.id)).size,224);
+  const ed=read("data/manager-assessments.json").editions[context];assert.equal(ed.rankings[3].id,"m-club-94fa6a65d88ceda0");assert.equal(ed.rankings[3].tier,"A+");assert.equal(ed.rankings[4].id,"m-fjelstul-168");assert.equal(ed.rankings[4].tier,"A+");assert.equal(ed.rankings[0].id,"m-club-f42203d1c64eb984");
+});
