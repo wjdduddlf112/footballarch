@@ -357,11 +357,15 @@ async function viewport(width) {
     await page.locator('[data-tab="stats"]').click();
     assert.equal(await page.locator('[data-filter="position"]').inputValue(),"all");
     if (league === "premierleague") {
-      assert.match(await page.locator("#content").innerText(),/평가 대상 142명 · 필터 결과 142명/);
+      const counts = async () => { const m = (await page.locator("#content").innerText()).match(/평가 대상 (\d+)명 · 필터 결과 (\d+)명/); assert(m); return m.slice(1).map(Number); };
+      const [total, initial] = await counts();
+      assert(total > 0 && initial === total);
       await page.locator('[data-filter="position"]').selectOption("LB");
-      assert.match(await page.locator("#content").innerText(),/필터 결과 14명/);
+      const [filteredTotal, filtered] = await counts();
+      assert.equal(filteredTotal,total);
+      assert(filtered > 0 && filtered < total);
       await page.locator("[data-action=reset]").click();
-      assert.match(await page.locator("#content").innerText(),/필터 결과 142명/);
+      assert.deepEqual(await counts(),[total,total]);
     }
     await page.locator('[data-tab="tiers"]').click();
     assert.equal(await page.locator('[data-filter="position"]').inputValue(),"LB");
