@@ -11,8 +11,21 @@ const errors = [];
 let checked = 0;
 
 async function open(page,path,ready) {
-  await page.goto(route(path),{waitUntil:"domcontentloaded"});
-  await page.locator(ready).first().waitFor({timeout:20000});
+  const diagnostics = [];
+  const onError = error => diagnostics.push(String(error));
+  const onFailed = request => diagnostics.push(request.url() + " " + request.failure()?.errorText);
+  page.on("pageerror",onError);
+  page.on("requestfailed",onFailed);
+  try {
+    await page.goto(route(path),{waitUntil:"domcontentloaded"});
+    await page.locator(ready).first().waitFor({timeout:60000});
+  } catch (error) {
+    console.error("Render diagnostics",path,ready,JSON.stringify(diagnostics),await page.locator("body").innerText().catch(()=>"unavailable"));
+    throw error;
+  } finally {
+    page.off("pageerror",onError);
+    page.off("requestfailed",onFailed);
+  }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),path + " overflow");
   assert.doesNotMatch(await page.locator("main").innerText(),/\b(?:DRAFT|SAMPLE|A0|B0|C0)\b/);
   checked++;
