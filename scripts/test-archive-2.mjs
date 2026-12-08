@@ -411,3 +411,64 @@ test("JSON cache coalesces requests, bounds retention, and revalidates stale or 
   fail = false;
   assert.equal((await readRecent("d")).revision,7);
 });
+
+test("PL 2006-07 independent review preserves active candidate and archived identity boundaries", () => {
+  const context = "premierleague-2006-07";
+  const d = read("data/" + context + ".json");
+  const active = d.players.filter(eligible);
+  assert.equal(active.length,151);
+  assert.equal(d.meta.candidateCount,active.length);
+  assert.equal(new Set(active.map(p => p.id)).size,151);
+  assert.equal(d.meta.playerCandidateReview.leagueStartsEntered,151);
+  assert.equal(d.meta.playerCandidateReview.leagueStartsMissing,0);
+  assert.equal(d.meta.playerCandidateReview.leagueStartsIndependentlyCrossVerified,null);
+  const review = d.meta.independentReview20261208;
+  assert.equal(review.tierChanges,14);
+  assert.equal(review.rankChanges,38);
+  assert.equal(review.changedExistingPlayers,43);
+  assert.equal(review.heldPositions.length,15);
+  assert.equal(review.excludedOriginalRows.length,2);
+  const expected = {manutd:19,chelsea:21,liverpool:20,arsenal:20,tottenham:19,everton:18,bolton:16,blackburn:18};
+  for (const [club,count] of Object.entries(expected)) {
+    const rows = active.filter(p => p.club === club);
+    assert.equal(rows.length,count);
+    assert(rows.length <= 22);
+  }
+  for (const [club,position,count] of [["chelsea","GK",2],["arsenal","CB",4],["everton","ST",2],["blackburn","ST",4]]) {
+    assert.equal(active.filter(p => p.club === club && p.position === position).length,count);
+  }
+  for (const position of new Set(active.map(p => p.position))) {
+    const rows = active.filter(p => p.position === position).sort((a,b) => a.rank-b.rank);
+    rows.forEach((p,i) => {
+      assert.equal(p.rank,i+1);
+      if (i) assert(tiers.indexOf(normalizeTier(rows[i-1].tier)) <= tiers.indexOf(normalizeTier(p.tier)));
+    });
+  }
+  assert(d.bestXi.some(x => x.playerId === "pl-2006-07-fresh-chelsea-04"));
+  assert(!d.bestXi.some(x => x.playerId === "pl-2006-07-fresh-manutd-04"));
+  assert(d.bestXi.find(x => x.playerId === "pl-2006-07-fresh-manutd-12").reason.includes("램퍼드와 역할 분담"));
+  const sourceEligibility = read("data/world-index.json").seasons["2006-07"].sourceEligibilityByCompetition.premierleague;
+  const top = active.filter(p => ["S","A+","A","A-"].includes(p.tier));
+  assert.equal(top.length,58);
+  assert.equal(sourceEligibility.candidateCount,58);
+  assert.equal(sourceEligibility.newlyQualifiedSourceIds.length,4);
+  for (const p of top) {
+    const row = sourceEligibility.candidates.find(x => x.sourceId === p.id);
+    assert(row);
+    assert.equal(row.tier,p.tier);
+    assert.equal(row.rank,p.rank);
+    const alias = context + ":" + p.id;
+    assert.equal(read("data/players/aliases/" + playerBucket(alias) + ".json")[alias],row.profileId);
+  }
+  const id = "p-82c6fa3a0392d6603614";
+  const profile = read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+  assert.equal(profile.records.length,0);
+  assert.equal(profile.archivedRecords.length,1);
+  assert.equal(profile.archivedRecords[0].sourceId,"pl-2006-07-fresh-everton-18");
+  assert(read("data/portraits.json")[id]);
+  assert(read("data/player-master.json")[id].archivedRecords.length);
+  const manager = read("data/manager-assessments.json").editions[context];
+  assert.equal(manager.tenureVerification20261208["m-club-e185d4710d0d18d2"].matches,36);
+  assert.equal(manager.tenureVerification20261208["m-club-492b38e66836ead5"].matches,2);
+  assert.equal(manager.rankings[0].id,"m-club-f42203d1c64eb984");
+});
