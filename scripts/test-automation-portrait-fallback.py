@@ -60,7 +60,7 @@ class FallbackTests(unittest.TestCase):
             for i in range(2):
                 outcomes,photos,stage,errors=auto.route_batch(*args,root/str(i),time.monotonic()+300,blocked,Counter(),[5])
                 self.assertEqual(outcomes["example"]["status"],"no_free_profile_image")
-            self.assertEqual(calls,["primary","fallback","fallback"])
+            self.assertEqual(calls,["primary","fallback","discovery","fallback","discovery"])
             self.assertIn("www.wikidata.org",blocked)
 
     def test_discovery_after_both_routes_fail(self):
@@ -94,6 +94,19 @@ class FallbackTests(unittest.TestCase):
             out,photos,stage,errors=auto.route_batch([dict(self.player,id="bad"),self.player],{},root,root/"stage",time.monotonic()+300,set(),Counter(),[5])
             self.assertIn("example",out)
             self.assertNotIn("bad",out)
+
+    def test_fallback_no_identity_continues_to_primary(self):
+        calls=[]
+        def fake(inp,cache,stage,timeout,route):
+            calls.append(route)
+            status = "fallback_identity_unconfirmed" if route == "fallback" else "commons_depicts_a_different_subject"
+            auto.save(stage/"outcomes.json",{"example":{"status":status}})
+            auto.save(stage/"portraits.json",{})
+            return SimpleNamespace(returncode=0,stdout="ok")
+        with tempfile.TemporaryDirectory() as d,patch.object(auto,"collect_batch",fake):
+            root=Path(d)
+            auto.route_batch([self.player],{},root,root/"stage",time.monotonic()+300,set(),Counter(),[5],routes=("fallback","primary","discovery"))
+        self.assertEqual(calls,["fallback","primary"])
 
     def test_capacity_bounds(self):
         self.assertEqual(auto.next_capacity(25,25,0,False),50)

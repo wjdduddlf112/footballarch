@@ -55,6 +55,8 @@ reason = (
         else (
             "no_new_changes"
             if not added
+            else "staged_for_pr" if env.get("STAGED_BRANCH")
+            else "stage_failed" if env.get("STAGE") == "failure"
             else "disabled" if env.get("ENABLED") != "true" else "publish_failed"
         )
     )
@@ -84,6 +86,8 @@ r = {
     "publishEnabled": env.get("ENABLED") == "true",
     "commit": env.get("SHA") or None,
     "mainApplied": added if env.get("SHA") else 0,
+    "stagedBranch": env.get("STAGED_BRANCH") or None,
+    "stage": env.get("STAGE") or None,
     "pagesVerified": env["PUBLISH"] == "success",
     "players": coverage,
     "managers": managers,

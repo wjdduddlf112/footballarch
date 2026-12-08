@@ -126,7 +126,8 @@ def search(rows,sources):
         proof=matches[0]
         images=[proof["articleImage"]] if proof.get("articleImage") else []
         # Article image plus file search; only singleton Commons depiction can pass automation.
-        images=core.alternative_files(sources,proof,p["nameOriginal"])+images
+        # Keep the actual verified article image first; a search result cannot displace it.
+        images=images+core.alternative_files(sources,proof,p["nameOriginal"])
         plan[p["id"]]={**base,"proof":proof,"images":list(dict.fromkeys(images))[:10],
           "status":"identity_confirmed" if images else "no_free_profile_image"}
     seen=defaultdict(list)
