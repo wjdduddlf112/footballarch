@@ -118,15 +118,17 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
                 metrics[route + "_staged"] += len(photos)
                 if route == "discovery" and any(v.get("error") for v in outcomes.values()):
                     blocked.add("discovery")
-                if route == "primary":
+                if route in ("primary","fallback"):
                     # Search alternatives for genuine missing results, never override an explicit identity conflict.
                     retryable={"no_free_profile_image","no_matching_wikimedia_person","commons_metadata_unavailable",
-                               "image_subject_not_corroborated","source_file_already_used"}
+                               "image_subject_not_corroborated","source_file_already_used",
+                               "fallback_identity_unconfirmed","club_not_corroborated","nationality_not_corroborated"}
                     unresolved=[row for row in selected if row["id"] not in photos and
                                 outcomes.get(row["id"],{}).get("status") in retryable]
-                    if unresolved and deadline-time.monotonic()>=30:
+                    remaining_routes = tuple(r for r in routes[routes.index(route)+1:] if r != route)
+                    if unresolved and remaining_routes and deadline-time.monotonic()>=30:
                         more,extra,extra_stage,extra_errors=route_batch(unresolved,initial,cache,stage/"alternate",
-                            deadline,blocked,metrics,discovery_budget,allow_discovery,("fallback","discovery"))
+                            deadline,blocked,metrics,discovery_budget,allow_discovery,remaining_routes)
                         errors.extend(extra_errors)
                         for id_,outcome in more.items():
                             if id_ in extra or outcome.get("status") in TRANSIENT:
@@ -162,8 +164,9 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
             return outcomes,photos,stage,errors
     return {},{},stage,errors
 
-def inventory():
-    return json.loads(command("node","scripts/player-portrait-inventory.mjs",output=True))
+def inventory(top_class=False):
+    extra = ["--competition-top-class"] if top_class else []
+    return json.loads(command("node","scripts/player-portrait-inventory.mjs",*extra,output=True))
 
 def audit_images():
     from PIL import Image
@@ -190,9 +193,11 @@ def run(args):
     state = args.state
     held = load(state/"held.json", {})
     prior = load(PRIOR, {}).get("players", {})
-    initial = inventory()
+    initial = inventory(args.top_class)
+    outside_held = {k:v for k,v in held.items()} if args.top_class else {}
     missing = {p["id"]:p for p in initial["missing"]}
     held = {k:v for k,v in held.items() if k in missing}
+    outside_held = {k:v for k,v in outside_held.items() if k not in missing}
     # Historical results are preserved as evidence. First run rechecks them only
     # within the batch budget; subsequent runs respect each persisted retry date.
     previous_capacity = load(state/"capacity.json",{}).get("nextCapacity",25)
@@ -202,6 +207,9 @@ def run(args):
         probe_ids = set(load(args.probe,[]))
         chosen = [p for p in initial["missing"] if p["id"] in probe_ids][:capacity]
     else:
+        # Untried identities first, then due retries. Preserve existing retry dates.
+        if args.top_class:
+            initial["missing"].sort(key=lambda row: (row["id"] in held, held.get(row["id"],{}).get("lastAttempt","")))
         chosen = select(initial, held, started, capacity)
     work = state/"work"
     work.mkdir(parents=True, exist_ok=True)
@@ -215,8 +223,13 @@ def run(args):
     stop_reason = None
     blocked = set()
     metrics = Counter()
-    discovery_budget = [5]
+    discovery_budget = [min(30,capacity) if args.top_class else 5]
     route_errors = []
+    # Prefer independent Wikipedia + Commons after a recent Wikidata outage.
+    history = load(state/"run-history.json",[])
+    recent_wikidata_outage = any("www.wikidata.org" in str(e.get("error","")) and provider_outage(str(e.get("error","")))
+        for report in history[-3:] for e in report.get("providerErrors",[]))
+    routes = ("fallback","primary","discovery") if args.top_class and recent_wikidata_outage else ("primary","fallback","discovery")
     for index in range(0,len(chosen),args.batch):
         remaining = int(deadline-time.monotonic())
         if remaining < 30:
@@ -228,7 +241,7 @@ def run(args):
         if stage.exists():
             shutil.rmtree(stage)
         stage.mkdir()
-        outcomes,photos,stage,errors = route_batch(rows,initial,cache,stage,deadline,blocked,metrics,discovery_budget)
+        outcomes,photos,stage,errors = route_batch(rows,initial,cache,stage,deadline,blocked,metrics,discovery_budget,routes=routes)
         route_errors.extend(errors)
         if not outcomes and not errors:
             stop_reason = "all_routes_unavailable_or_budget_exhausted"
@@ -260,7 +273,7 @@ def run(args):
         save(stage/"portraits.json",accepted)
         if accepted:
             staged.append(stage)
-        save(state/"held.json",held)
+        save(state/"held.json",{**outside_held,**held})
         if not outcomes and blocked:
             stop_reason = "all_routes_unavailable_or_budget_exhausted"
             break
@@ -273,10 +286,10 @@ def run(args):
             raise RuntimeError("Existing portrait modified")
         added = len(after)-len(before)
         command("node","scripts/build-player-directory.mjs",timeout=180)
-    current = inventory()
+    current = inventory(args.top_class)
     pending = {p["id"] for p in current["missing"]}
     held = {k:v for k,v in held.items() if k in pending}
-    save(state/"held.json",held)
+    save(state/"held.json",{**outside_held,**held})
     finished = datetime.now(timezone.utc)
     next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+len(route_errors)+len(blocked),bool(stop_reason),args.limit)
     if args.adaptive:
@@ -287,6 +300,8 @@ def run(args):
               "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
               "results":dict(results),"added":added,"apply":args.apply,
               "coverage":current["coverage"],"missing":len(pending),
+              "scope":"competitionTopClass_excluding_competitionBestXi" if args.top_class else "all",
+              "scopeBefore":initial.get("topClassScope"),"scopeAfter":current.get("topClassScope"),
               "imageIssues":audit_images(),"testStatus":"not_run","deployment":"not_run",
               "sourceCommit":command("git","rev-parse","HEAD",output=True).strip(),
               "requestLimitPerBatch":60,"capacity":capacity,"nextCapacity":next_limit if args.adaptive else None,
@@ -294,7 +309,7 @@ def run(args):
               "providerYield":{r:{"identitiesAttempted":metrics[r],"photosStaged":metrics[r+"_staged"],
                                   "fraction":metrics[r+"_staged"]/metrics[r]} for r in routes_used},"blockedProviders":sorted(blocked),"providerErrors":route_errors}
     save(ROOT/"coverage.json",report)
-    save(ROOT/"held.json",held)
+    save(ROOT/"held.json",{**outside_held,**held})
     history = load(state/"run-history.json",[])
     history = (history+[dict(report,imageIssues=len(report["imageIssues"]))])[-90:]
     save(state/"run-history.json",history)
@@ -308,6 +323,7 @@ if __name__ == "__main__":
     p.add_argument("--seconds",type=int,default=600)
     p.add_argument("--state",type=Path,default=Path(".automation-state"))
     p.add_argument("--apply",action="store_true")
+    p.add_argument("--top-class",action="store_true",help="Only Competition Top Class, excluding every Competition Best XI identity")
     p.add_argument("--adaptive",action="store_true",help="Adjust capacity between five and the supplied ceiling across runs")
     p.add_argument("--probe",type=Path,help="Explicit candidate identity list for live smoke test")
     a = p.parse_args()

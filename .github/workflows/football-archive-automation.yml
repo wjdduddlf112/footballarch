@@ -5,6 +5,7 @@ on:
       - 'scripts/automation-*'
       - 'scripts/test-automation-*'
       - 'scripts/*player-portraits.py'
+      - 'scripts/player-portrait-inventory.mjs'
       - '.github/workflows/football-archive-automation.yml'
   push:
     branches: [main]
@@ -42,7 +43,11 @@ jobs:
       - run: python scripts/test-automation-archive-images.py
       - run: python scripts/test-automation-portrait-fallback.py
       - run: python -m py_compile scripts/automation-player-portraits.py scripts/collect-player-portraits.py scripts/apply-player-portraits.py scripts/automation-portrait-fallback.py
-      - run: node scripts/player-portrait-inventory.mjs > /tmp/player-inventory.json
+      - run: node scripts/player-portrait-inventory.mjs --competition-top-class > /tmp/player-inventory.json
+      - name: Check target scope
+        run: |
+          jq -e '.topClassScope.eligibleForCollection == (.missing | length)' /tmp/player-inventory.json
+          jq '.topClassScope' /tmp/player-inventory.json
       - run: node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
   collect:
     if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
@@ -86,25 +91,20 @@ jobs:
           fi
       - name: Capture existing audit
         run: node scripts/audit-service-completion.mjs > /tmp/before.json
-      - run: python scripts/automation-archive-images.py emblems
-      - run: python scripts/automation-archive-images.py managers
-        if: success() || failure()
       - name: Collect and apply in isolated checkout
         if: success() || failure()
         env:
-          BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '5' || inputs.limit || '100' }}
+          BATCH_LIMIT: ${{ github.event_name == 'pull_request' && '20' || inputs.limit || '100' }}
         run: |
           [[ "$BATCH_LIMIT" =~ ^[0-9]+$ ]] && (( BATCH_LIMIT >= 1 && BATCH_LIMIT <= 100 ))
-          EXTRA=()
-          if [[ '${{ github.event_name }}' == 'schedule' || '${{ github.event_name }}' == 'push' ]]; then EXTRA+=(--adaptive); fi
-          python scripts/automation-player-portraits.py --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --apply "${EXTRA[@]}"
+          python scripts/automation-player-portraits.py --top-class --limit "$BATCH_LIMIT" --batch "$((BATCH_LIMIT < 5 ? BATCH_LIMIT : 5))" --seconds 840 --apply
       - name: Live acquisition smoke test and idempotent replay
         if: (github.event_name == 'pull_request' && github.head_ref == 'automation/positive-portrait-acquisition')
         run: |
           cp -a audit/automation /tmp/normal-automation-report
-          python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
+          python scripts/automation-player-portraits.py --top-class --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
           cp audit/automation/coverage.json /tmp/probe-first.json
-          python scripts/automation-player-portraits.py --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
+          python scripts/automation-player-portraits.py --top-class --limit 5 --batch 5 --state .automation-probe --probe audit/automation/portrait-probe-ids.json --apply
           cp audit/automation/coverage.json /tmp/probe-replay.json
           python - <<'PY'
           import json
@@ -142,8 +142,9 @@ jobs:
       - name: Prepare validated patch
         id: patch
         run: |
-          git add -A -- data/portraits.json data/portraits-external.json data/manager-master.json data/emblems.json assets/collection/manager-portraits assets/collection/clubs data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
+          git add -A -- data/portraits.json data/portraits-external.json data/players assets/collection/portraits audit/player-portrait-sources-2026-12.json
           git diff --cached --check
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert all(p in ("data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("data/players/","assets/collection/portraits/")) for p in paths),paths'
           git diff --cached --binary > /tmp/portrait.patch
           git rev-parse HEAD > /tmp/portrait-base
           if git diff --cached --quiet; then
@@ -227,7 +228,7 @@ jobs:
           git apply --check --index "$PATCH"
           git apply --index "$PATCH"
           git diff --cached --check
-          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/manager-master.json","data/emblems.json","data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("assets/collection/clubs/","assets/collection/manager-portraits/","data/players/","assets/collection/portraits/")) for p in paths),paths'
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("data/players/","assets/collection/portraits/")) for p in paths),paths'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
