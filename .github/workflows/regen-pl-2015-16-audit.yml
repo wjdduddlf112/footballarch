@@ -1,0 +1,38 @@
+name: Regenerate PL 2015-16 audit branch
+on:
+  push:
+    branches: [audit/pl-2015-16-independent-reassessment]
+    paths:
+      - '.github/workflows/regen-pl-2015-16-audit.yml'
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate derived directories and source evidence only
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+      - name: Verify unchanged world selections and target structure
+        run: |
+          git diff --exit-code -- data/world-index.json data/world-candidate-ratings.json.gz
+          node scripts/verify-pl-2015-16-draft.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-manager-archive.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit generated evidence to audit branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate derived directories and world evidence for PL 2015-16'
+            git push origin HEAD:refs/heads/audit/pl-2015-16-independent-reassessment
+          fi
