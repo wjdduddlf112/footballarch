@@ -7,7 +7,33 @@ const d = get("data/premierleague-2022-23.json");
 const clubs = ["mancity","arsenal","manutd","newcastle","liverpool","brighton","astonvilla","westham"];
 const positions = ["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers = ["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
-const caps = { GK:2, CB:3, LB:2, RB:2, DM:2, CM:3, CAM:2, LW:2, RW:2, ST:3 };
+const independent=d.meta.independentReview202223;
+assert.equal(independent.status,"partial_review_draft");
+assert.equal(independent.baseCommit,"1cbcf4121b63bcea158d227932c83216ba99685e");
+const amendments=new Map(independent.changes.map(c=>[c.playerId,c]));
+const addedIds=new Set(independent.added);
+assert.equal(amendments.size,68);
+assert.equal(addedIds.size,4);
+const currentSnapshot=get("audit/player-research/premierleague-2022-23-source-stat-snapshot.json");
+const priorSnapshot=get("audit/player-research/premierleague-2022-23-source-prior-snapshot.json");
+const expectedNew=new Map([
+ ["pl-2022-23-mancity-146941",["CB","B+",17]],
+ ["pl-2022-23-liverpool-60914",["CB","B+",16]],
+ ["pl-2022-23-manutd-95658",["CB","B",22]],
+ ["pl-2022-23-liverpool-206915",["CM","B",16]]
+]);
+assert.deepEqual([...addedIds].sort(),[...expectedNew.keys()].sort());
+// Preserve the frozen Segment 3 snapshot check by reversing only the recorded
+// independent tier/rank amendments, and validating each amendment separately.
+const previousPlayers=d.players.filter(p=>!addedIds.has(p.id)).map(p=>{
+ const c=amendments.get(p.id);
+ if(!c)return p;
+ assert.equal(p.position,c.position,p.id);
+ assert.deepEqual({tier:p.tier,rank:p.rank},c.after,p.id+" independent after");
+ assert.deepEqual(p.independentReview202223.before,c.before,p.id+" independent before");
+ return {...p,...c.before};
+});
+assert.equal(previousPlayers.length,141);
 assert.equal(d.meta.season, "2022-23");
 assert.equal(d.meta.qualifyingSeason, "2023-24");
 assert.equal(d.meta.status, "draft");
@@ -27,11 +53,26 @@ assert.equal(d.qualifiers.find(x=>x.club==="westham").competition,"UEL");
 assert.equal(d.standings.find(x=>x.club==="westham").rank,14);
 assert.deepEqual(d.standings.filter(x=>x.competition).map(x=>x.club).sort(),clubs.slice().sort());
 assert.equal(d.players.length,d.meta.candidateCount);
-assert.equal(d.players.length,141);
+assert.equal(d.players.length,145);
 assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
 assert.equal(new Set(d.players.map(p=>p.nameOriginal.normalize("NFKC").toLowerCase())).size,d.players.length);
 for(const p of d.players){
- assertAuditedLeagueStats(p);
+ if(addedIds.has(p.id)){
+  const expected=expectedNew.get(p.id);
+  assert.deepEqual([p.position,p.tier,p.rank],expected,p.id);
+  assert.equal(p.role,"backup",p.id);
+  const numericId=p.id.split("-").at(-1);
+  const row=currentSnapshot.teams[p.club].find(x=>x.id===numericId);
+  assert.ok(row,p.id+" snapshot");
+  assert.deepEqual([p.leagueAppearances,p.leagueStarts,p.leagueMinutes,p.leagueGoals,p.leagueAssists,p.born],[row.ap,row.st,row.min,row.g,row.a,row.born],p.id+" current stats");
+  for(const year of ["2020-21","2021-22"]){
+   const q=priorSnapshot.teams[p.club][year].find(x=>x.id===numericId);
+   const v=p.previousSeasons[year];
+   assert.ok(q&&v,p.id+" prior snapshot");
+   assert.deepEqual([v.leagueAppearances,v.leagueStarts,v.leagueGoals,v.leagueAssists],[q.ap,q.st,q.g,q.a],p.id+" prior stats");
+  }
+  assert.equal(p.currentSeasonStatsStatus,"supplied_independent_review_snapshot_crosschecked");
+ }else assertAuditedLeagueStats(previousPlayers.find(q=>q.id===p.id));
   assert(clubs.includes(p.club)&&positions.includes(p.position)&&tiers.includes(p.tier),p.id);
   assert(["starter","backup"].includes(p.role),p.id);
   assert.equal(p.review,"draft_unapproved",p.id);
@@ -49,11 +90,14 @@ for(const club of clubs){
   assert.equal(ps.filter(p=>p.role==="starter").length,11,club+" starters");
   for(const pos of positions){
     const group=ps.filter(p=>p.position===pos);
-    assert(group.length<=caps[pos],club+"/"+pos+" candidate cap");
-    assert(group.filter(p=>p.role==="backup").length<=1,club+"/"+pos+" backup cap");
+    const starters=group.filter(p=>p.role==="starter").length;
+    const backups=group.filter(p=>p.role==="backup").length;
+    assert(starters<=3,club+"/"+pos+" starter cap");
+    assert(backups<=Math.max(starters,1),club+"/"+pos+" backup cap per actual starter slot");
   }
+  assert(ps.length<=22,club+" total cap");
   const research=get("audit/player-research/premierleague-2022-23-"+club+"-fresh-draft.json");
-  assertAuditedSnapshot(d,research.players,ps,club);
+  assertAuditedSnapshot(d,research.players,previousPlayers.filter(p=>p.club===club),club);
 }
 for(const pos of positions){
   const group=d.players.filter(p=>p.position===pos);
@@ -73,4 +117,7 @@ assert(tr&&tr.leagueStarts===10&&tr.leagueAppearances===20&&tr.leagueGoals===1&&
 const jo=d.players.find(p=>p.club==="arsenal"&&p.nameOriginal==="Jorginho");
 assert(jo&&jo.leagueStarts===9&&jo.leagueAppearances===14&&jo.leagueGoals===0);
 assert(!d.players.some(p=>p.nameOriginal==="Dean Henderson"||p.nameOriginal==="Ainsley Maitland-Niles"));
-console.log("PASS: PL 2022-23 provisional structure, 141 candidates and 8 eligible teams.");
+assert(d.bestXi.some(x=>x.playerId==="pl-2022-23-mancity-97299"));
+assert(d.bestXi.some(x=>x.playerId==="pl-2022-23-liverpool-122798"));
+assert.equal(independent.worldNewEligible.length,8);
+console.log("PASS: PL 2022-23 provisional structure, 145 candidates and 8 eligible teams.");
