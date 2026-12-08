@@ -1,0 +1,76 @@
+name: Temporary PL 2014-15 audit regeneration
+on:
+  push:
+    branches: [audit/pl-2014-15-independent-reassessment]
+    paths: [.github/workflows/pl-2014-15-audit-regenerate.yml]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild and verify source eligibility
+        shell: bash
+        run: |
+          node scripts/verify-pl-2014-15-draft.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {playerBucket} from './assets/player-data.mjs';
+          import {normalizeName} from './assets/archive.mjs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const baseline='556409c0436420ad2db7dbcfa37552b4f652d66e';
+          const old=p=>JSON.parse(execFileSync('git',['show',baseline+':'+p],{encoding:'utf8',maxBuffer:100*1024*1024}));
+          const sourceFile='data/premierleague-2014-15.json', d=read(sourceFile), prev=old(sourceFile), w=read('data/world-index.json'), worldBefore=old('data/world-index.json'), season=w.seasons['2014-15'];
+          const audit=read('audit/PL_2014_15_INDEPENDENT_REASSESSMENT.json');
+          assert.deepEqual(d.standings,prev.standings);assert.deepEqual(d.clubs,prev.clubs);assert.deepEqual(d.qualifiers,prev.qualifiers);
+          for(const p of prev.players){const q=d.players.find(x=>x.id===p.id);assert(q);for(const k of ['club','position','role','nameOriginal','nameKo','born','leagueStarts','leagueAppearances','leagueGoals','leagueAssists','leagueMinutes','leagueGoalsConceded'])assert.deepEqual(q[k],p[k],p.id+' '+k);}
+          const alias=(id,year='2014-15')=>{const key='premierleague-'+year+':'+id;return read('data/players/aliases/'+playerBucket(key)+'.json')[key];};
+          const tiers=['S','A+','A','A-'];
+          const candidates=d.players.filter(p=>tiers.includes(p.tier)).map(p=>({profileId:alias(p.id),sourceId:p.id,clubId:p.club,position:p.position,tier:p.tier,rank:p.rank,qualified:true}));
+          assert(candidates.every(p=>p.profileId));assert.equal(new Set(candidates.map(p=>p.profileId)).size,candidates.length);
+          assert.equal(audit.worldTopClassNew.length,5);assert.equal(audit.worldTopClassLost.length,1);
+          assert(audit.worldTopClassNew.every(id=>candidates.some(c=>c.sourceId===id)));assert(audit.worldTopClassLost.every(id=>!candidates.some(c=>c.sourceId===id)));
+          const oldProfiles=Object.assign({},...readdirSync('data/players/profiles').filter(f=>f.endsWith('.json')).map(f=>old('data/players/profiles/'+f)));
+          for(const p of audit.added){
+            const id=alias(p.id);assert(id,p.id+' alias missing');
+            const existing=Object.values(oldProfiles).filter(x=>x.born===p.born&&[x.nameOriginal,...(x.aliases||[])].some(n=>normalizeName(n)===normalizeName(p.nameOriginal)));
+            if(existing.length===1)assert.equal(id,existing[0].id,p.id+' global identity changed');
+            const profile=read('data/players/profiles/'+playerBucket(id)+'.json')[id];
+            assert(profile&&profile.records.some(r=>r.sourceId===p.id&&r.season==='2014-15'),p.id+' profile record absent');
+            console.log('Global identity',p.nameOriginal,id,existing.length);
+          }
+          assert.equal(alias('pl-2014-15-liverpool-20'),alias('pl-2013-14-liverpool-19','2013-14'));
+          season.sourceEligibilityByCompetition??={};
+          season.sourceEligibilityByCompetition.premierleague={sourceFile,updated:'2026-12-09',status:'source_eligibility_only_world_assessment_unchanged',candidateCount:candidates.length,newlyQualifiedSourceIds:audit.worldTopClassNew,noLongerQualifiedSourceIds:audit.worldTopClassLost,candidates};
+          const copy=JSON.parse(JSON.stringify(w));if(worldBefore.seasons['2014-15'].sourceEligibilityByCompetition)copy.seasons['2014-15'].sourceEligibilityByCompetition=worldBefore.seasons['2014-15'].sourceEligibilityByCompetition;else delete copy.seasons['2014-15'].sourceEligibilityByCompetition;
+          assert.deepEqual(copy,worldBefore,'World integrated evaluations unchanged');
+          writeFileSync('data/world-index.json',JSON.stringify(w,null,2)+'\n');
+          const ma=read('data/manager-assessments.json'), mb=old('data/manager-assessments.json');ma.editions['premierleague-2014-15']=mb.editions['premierleague-2014-15'];ma.world['2014-15'].held=mb.world['2014-15'].held;if(!mb.world['2014-15'].held)delete ma.world['2014-15'].held;assert.deepEqual(ma,mb,'other manager evaluations unchanged');
+          console.log('World source eligibility',candidates.length,5,1);
+          JS
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/test-archive-2.mjs
+          node scripts/test-manager-archive.mjs
+          node scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit derived records on audit branch
+        shell: bash
+        run: |
+          git add data/players data/managers/index.json data/managers/coverage.json data/world-index.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Regenerate player, manager and World candidate evidence for PL 2014-15'
+            git push origin HEAD:audit/pl-2014-15-independent-reassessment
+          fi
