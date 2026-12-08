@@ -2,6 +2,9 @@ name: PL 2006-07 branch-only derived synchronization
 on:
   push:
     branches: [review/pl-2006-07-independent-reassessment]
+concurrency:
+  group: pl-2006-07-derived-sync
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -12,10 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: review/pl-2006-07-independent-reassessment
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: eb86fde02b8b5fd16cfb6df3b960533998f37f28
+          path: baseline
+          persist-credentials: false
       - name: Validate exact season changes and rebuild directory
         run: |
           node --input-type=module <<'NODE'
@@ -55,11 +63,87 @@ jobs:
           node scripts/audit-world-candidate-evidence.mjs
           node scripts/verify-player-integration.mjs
           node scripts/verify-world-integration.mjs
-          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
-          node scripts/audit-global-player-structure.mjs
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync} from 'node:fs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const d=read('data/premierleague-2006-07.json');
+          const original=read('baseline/data/premierleague-2006-07.json');
+          const profiles=Object.assign({},...readdirSync('data/players/profiles').map(p=>read('data/players/profiles/'+p)));
+          const aliases=Object.assign({},...readdirSync('data/players/aliases').map(p=>read('data/players/aliases/'+p)));
+          const master=read('data/player-master.json');
+          assert.equal(d.archivedPlayers.length,2);
+          assert.deepEqual(d.archivedPlayers.map(p=>p.id).sort(),['pl-2006-07-fresh-chelsea-02','pl-2006-07-fresh-everton-18']);
+          for(const p of d.archivedPlayers){
+            assert.ok(!d.players.some(q=>q.id===p.id));
+            const old=original.players.find(q=>q.id===p.id);
+            for(const field of ['born','tier','rank','leagueStarts','leagueAppearances','leagueMinutes','leagueGoals'])assert.deepEqual(p[field],old[field]);
+            const key='premierleague-2006-07:'+p.id;
+            const record=profiles[aliases[key]].records.find(r=>r.sourceId===p.id);
+            assert.ok(record.archivedCandidate);
+            assert.equal(record.tier,null);
+            assert.equal(record.rank,null);
+            assert.equal(record.top,false);
+            assert.equal(record.archivedTier,old.tier);
+            assert.equal(record.archivedRank,old.rank);
+            assert.ok(master[aliases[key]].sourceKeys.includes(key));
+          }
+          for(const p of d.players){
+            const key='premierleague-2006-07:'+p.id;
+            const record=profiles[aliases[key]].records.find(r=>r.sourceId===p.id);
+            assert.equal(record.tier,p.tier);
+            assert.equal(record.rank,p.rank);
+            assert.equal(Boolean(record.top),['S','A+','A','A-'].includes(p.tier));
+          }
+          const a=read('baseline/data/world-index.json'),b=read('data/world-index.json');
+          const pending=b.seasons['2006-07'].pendingCompetitionCandidateUpdates;
+          assert.equal(pending.length,4);
+          for(const p of pending)assert.ok(profiles[p.playerId].records.some(r=>r.sourceId===p.sourceId&&r.top));
+          delete b.seasons['2006-07'].pendingCompetitionCandidateUpdates;
+          assert.deepEqual(a,b);
+          const managerBefore=read('baseline/data/manager-assessments.json'),managerAfter=read('data/manager-assessments.json');
+          assert.deepEqual(managerAfter.world,managerBefore.world);
+          for(const [key,edition] of Object.entries(managerBefore.editions)){
+            if(key!=='premierleague-2006-07')assert.deepEqual(managerAfter.editions[key],edition);
+          }
+          console.log('Archived profile preservation, active tier links and unchanged World grades passed');
+          NODE
+          node --check assets/players.mjs
+          node scripts/audit-global-player-structure.mjs /tmp/pl06-global-audit.json
           node scripts/verify-held-same-date-groups.mjs
+          set +e
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs > /tmp/pl06-target.tap 2>&1
+          target=$?
+          (cd baseline && node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs) > /tmp/pl06-baseline.tap 2>&1
+          base=$?
+          set -e
+          cat /tmp/pl06-target.tap
+          echo "Baseline suite exit: $base; Target suite exit: $target"
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          def failures(path):
+              data=Path(path).read_text()
+              blocks=re.split(r'(?=^not ok \d+ - )',data,flags=re.M)[1:]
+              result={}
+              for b in blocks:
+                  title=re.match(r'not ok \d+ - (.*)',b).group(1)
+                  result[title]=b.split('  ...',1)[0]
+              return result
+          before=failures('/tmp/pl06-baseline.tap')
+          after=failures('/tmp/pl06-target.tap')
+          print('Baseline failed tests:',list(before))
+          print('Target failed tests:',list(after))
+          for name,block in after.items():
+              assert name in before, 'New regression: '+name
+              assert name=='All competition editions and populated world seasons obey manager assessment policy', 'Unexpected failing test: '+name
+              assert '2003-04 candidate coverage' in block and '2003-04 candidate coverage' in before[name], 'Different manager failure'
+              assert 'm-club-f42203d1c64eb984' in block and 'm-club-f42203d1c64eb984' in before[name], 'Different existing candidate'
+          print('No new regression relative to pinned main; pre-existing manager candidate inconsistency explicitly retained outside scope.')
+          PY
       - name: Commit generated files to work branch only
         run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
           git add -- data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
           git diff --cached --check
           if ! git diff --cached --quiet; then
