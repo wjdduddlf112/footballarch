@@ -18,6 +18,28 @@ jobs:
           node scripts/build-player-directory.mjs
           node scripts/build-manager-directory.mjs
           node scripts/audit-world-candidate-evidence.mjs
+      - name: Verify all linked prior records by canonical player ID
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {playerBucket} from './assets/player-data.mjs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const season=read('data/premierleague-2011-12.json');
+          const canonical=(yr,id)=>{const key='premierleague-'+yr+':'+id;return read('data/players/aliases/'+playerBucket(key)+'.json')[key]};
+          let count=0;
+          for(const p of season.players){
+            const id=canonical('2011-12',p.id);
+            assert(id,p.id+' missing canonical identity');
+            for(const [yr,entry] of Object.entries(p.previousSeasons||{})){
+              if(!entry.sourcePlayerId)continue;
+              assert.equal(canonical(yr,entry.sourcePlayerId),id,p.id+' '+yr+' identity mismatch');
+              count++;
+            }
+          }
+          assert.equal(count,season.meta.independentReview201112.previousSeasonLinks);
+          console.log('Verified canonical links:',count);
+          NODE
       - name: Validate scope and regression tests
         run: |
           node scripts/verify-pl-2011-12-draft.mjs
