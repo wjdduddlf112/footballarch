@@ -329,9 +329,10 @@ async function viewport(width) {
     if (new URL(response.url()).origin === root.origin && response.status() >= 400 && !response.url().endsWith("/favicon.ico")) errors.push(response.status() + " " + response.url());
   });
   page.on("request",request => requests.push(request.url()));
-  await open(page,"",".collection-grid");
-  assert.equal(await page.locator(".collection-grid").count(),5);
-  assert.equal(await page.locator(".collection-icon").count(),6);
+  await open(page,"",".open-board-home");
+  assert.equal(await page.locator(".open-board-home .group").count(),3);
+  assert.equal(await page.locator(".open-board-home a.directory").count(),6);
+  assert.equal(await page.locator(".open-board-home a[data-league]").count(),8);
   assert(!requests.some(url => /data\/(players\/|portraits|clubs|countries|[a-z]+-\d{4})/.test(url)));
   await page.locator(".global-search-button").click();
   await page.locator(".global-search input").fill("티에리 앙리");
