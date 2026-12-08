@@ -219,3 +219,39 @@ write("redirects.json",redirects);
 write("world-teams.json",worldTeams);
 write("coverage.json",{...stats, players:exportProfiles.length, linkedRecords:aliases.size});
 console.log(JSON.stringify({...stats,players:exportProfiles.length,linkedRecords:aliases.size}));
+
+/* Temporary PL 2020-21 draft-branch generator transport. Removed before merging.
+ * Run the existing generators without changing their calculation or validation.
+ * Emit only whitelisted generated changes, with Git blob SHA for byte-level verification.
+ */
+import {execFileSync as emitExec} from "node:child_process";
+import {createHash as emitHash} from "node:crypto";
+if (process.env.GITHUB_ACTIONS === "true") {
+  emitExec("node",["scripts/audit-world-candidate-evidence.mjs"],{stdio:"inherit"});
+  const paths = emitExec("git",["diff","--name-only","--","data/players","audit/world-candidate-evidence-2-1-0.json.gz","audit/world-candidate-evidence-summary-2-1-0.json"],{encoding:"utf8"}).trim().split("\n").filter(Boolean);
+  const pack = (before,after,idOf) => {
+    const old = new Map(before.map(x => [idOf(x),x]));
+    const next = new Set(after.map(idOf));
+    const set = after.flatMap((x,i) => JSON.stringify(x) === JSON.stringify(old.get(idOf(x))) ? [] : [[i,x]]);
+    const remove = before.map(idOf).filter(id => !next.has(id));
+    return {set,remove};
+  };
+  for (const path of paths) {
+    const now = readFileSync(path);
+    const sha = emitHash("sha1").update("blob "+now.length+"\0").update(now).digest("hex");
+    const before = emitExec("git",["show","HEAD:"+path],{maxBuffer:128*1024*1024});
+    let payload;
+    if (path.endsWith(".gz")) payload = {path,sha,kind:"binary",data:now.toString("base64")};
+    else if (path === "data/players/search.json") {
+      const a=JSON.parse(before), b=JSON.parse(now);
+      payload={path,sha,kind:"search",...pack(a[0],b[0],x=>x[0]),clubs:JSON.stringify(a[1])===JSON.stringify(b[1])?null:b[1]};
+    } else if (/^data\/players\/(profiles|aliases)\//.test(path)) {
+      payload={path,sha,kind:"object",...pack(Object.entries(JSON.parse(before)),Object.entries(JSON.parse(now)),x=>x[0])};
+    } else payload={path,sha,kind:"text",data:now.toString("utf8")};
+    const encoded=Buffer.from(JSON.stringify(payload),"utf8").toString("base64");
+    const chunk=12000,total=Math.ceil(encoded.length/chunk);
+    for(let i=0;i<total;i++) console.log("PL202021_GEN "+path+" "+i+"/"+total+" "+encoded.slice(i*chunk,(i+1)*chunk));
+  }
+  console.log("PL202021_GEN_DONE "+JSON.stringify(paths));
+  process.exit(79); // transport-only draft run; real regression checks run on restored branch.
+}
