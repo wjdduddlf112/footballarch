@@ -1,0 +1,42 @@
+name: Stage PL 2017-18 derived records (temporary)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.head_ref == 'audit/pl-2017-18-independent-reassessment' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/audit/pl-2017-18-independent-reassessment
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate and test without changing world evaluations
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/verify-pl-2017-18-draft.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-manager-archive.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          git diff --exit-code -- data/world-index.json data/world-candidate-ratings.json.gz
+      - name: Commit generated outputs only to the work branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-summary-2-1-0.json audit/world-candidate-evidence-2-1-0.json.gz
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate PL 2017-18 linked profiles and candidate evidence"
+          git push origin HEAD:refs/heads/audit/pl-2017-18-independent-reassessment
