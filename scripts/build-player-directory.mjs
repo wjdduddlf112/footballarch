@@ -125,6 +125,15 @@ function buildDirectory() {
     }
   }
 
+  // Preserve deliberately excluded last-candidate identities and their historical evidence.
+  // Archived records do not count as active source rows and do not create source aliases.
+  for (const [id, entry] of Object.entries(master)) {
+    if (!Array.isArray(entry.archivedRecords) || !entry.archivedRecords.length) continue;
+    const p = profile(id,entry);
+    p.archivedRecords = entry.archivedRecords.filter(a => !p.records.some(r =>
+      r.competition === a.competition && r.season === a.season && r.sourceId === a.sourceId));
+  }
+
   for (const key of sourceBindings.keys()) {
     if (!aliases.has(key)) throw new Error("Verified source binding missing: " + key);
   }
@@ -154,7 +163,7 @@ function buildDirectory() {
   }
 
   function clubTerms(p) {
-    return [...p.records.flatMap(r => {
+    return [...[...p.records,...(p.archivedRecords || [])].flatMap(r => {
       const club = r.competition === "worldcup" ? null : clubFor({id:r.teamId,name:r.team});
       return [r.team,r.teamKo,club?.name,club?.nameKo,...(club?.aliases || []),...(club?.nameHistory || []).map(row => row.name),r.clubAtTournament];
     }),
@@ -176,13 +185,13 @@ function buildDirectory() {
     const nationalTeams = [...p.countries];
     const country = knownNationalities[0] ?? (nationalTeams.length === 1 ? nationalTeams[0] : nationalities[0] ?? null);
     const tally = new Map();
-    for (const {position} of p.records.length ? p.records : p.selections) tally.set(position,(tally.get(position) || 0) + 1);
+    for (const {position} of p.records.length ? p.records : p.selections.length ? p.selections : p.archivedRecords || []) tally.set(position,(tally.get(position) || 0) + 1);
     const primary = [...tally].sort((a,b) => b[1] - a[1] || positions.indexOf(a[0]) - positions.indexOf(b[0]))[0]?.[0] ?? null;
     p.records.sort((a,b) => Number(b.season.slice(0,4)) - Number(a.season.slice(0,4)) || a.competition.localeCompare(b.competition));
     p.selections.reverse();
     return {id:p.id,nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,
       country, ...(nationalities.length ? {nationalities} : {}), nationalTeams, ...(provenance ? {nationalitySource:provenance.source} : {}),
-      ...(provenance?.birthCountry ? {birthCountry:nationName(provenance.birthCountry)} : {}), primary, records:p.records, selections:p.selections, hallOfFame:p.hallOfFame,
+      ...(provenance?.birthCountry ? {birthCountry:nationName(provenance.birthCountry)} : {}), primary, records:p.records, ...(p.archivedRecords?.length ? {archivedRecords:p.archivedRecords} : {}), selections:p.selections, hallOfFame:p.hallOfFame,
       ...(careers[p.id] ? {earlyCareer:careers[p.id]} : {}),
       ...(clubCareers[p.id] ? {clubCareer:clubCareers[p.id]} : {}),
       aliases:[...p.aliases].filter(value => value !== p.nameKo && value !== p.nameOriginal)};
