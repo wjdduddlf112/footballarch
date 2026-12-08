@@ -22,30 +22,6 @@
     "reason": "no_matching_wikimedia_person",
     "version": 2
   },
-  "p-02634c1c6356a63fa581": {
-    "attempts": 1,
-    "evidence": {
-      "outcome": {
-        "name": "Daniel Muñoz",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
-      },
-      "previous": {
-        "group": "competitionTopClass",
-        "result": "birth_date_mismatch"
-      },
-      "routeErrors": []
-    },
-    "fingerprint": "e779323eb1425539299c5bf88d00e8b084b31a5f44a5147c192c78a51118cc68",
-    "lastAttempt": "2026-12-06T00:13:11+00:00",
-    "name": "Daniel Muñoz",
-    "nextAttempt": "2026-12-20T00:13:11+00:00",
-    "priority": "competitionTopClass",
-    "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
-    "version": 2
-  },
   "p-03002135eb7d169fdcc9": {
     "attempts": 1,
     "evidence": {
@@ -93,6 +69,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-034ed7ff172da23face4": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Miloš Krasić",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "9f36c093c6d0d375248768b0dc4d60265105410ec3499eaa81e5426da14c8cd1",
+    "lastAttempt": "2026-12-08T14:25:43+00:00",
+    "name": "Miloš Krasić",
+    "nextAttempt": "2026-12-08T17:25:43+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-04113799d18cbcf157c1": {
     "attempts": 2,
@@ -298,10 +298,12 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Crysencio Summerville",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "provider": "reviewed_sources",
+        "references": [
+          "https://www.whufc.com/en/news/crysencio-summerville-career-pictures"
+        ],
+        "review": "Named photographer caption, CC BY-SA 4.0, subject and stadium explicitly listed separately. Official club confirms identity.",
+        "status": "reviewed_archive_identity_mismatch"
       },
       "previous": {
         "group": "competitionTopClass",
@@ -309,19 +311,20 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 8.2166666666667 seconds lagged.', 'host': 'wdqs1022', 'lag': 8.216666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 493, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 8.2166666666667 seconds lagged.', 'host': 'wdqs1022', 'lag': 8.216666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 493, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
         }
       ]
     },
     "fingerprint": "74e11e272e71c1830af4015b3506ca9ed2436bebb3fe55e76d44abb6273f1a89",
-    "lastAttempt": "2026-12-06T00:13:09+00:00",
+    "lastAttempt": "2026-12-08T14:23:09+00:00",
     "name": "Crysencio Summerville",
-    "nextAttempt": "2026-12-20T00:13:09+00:00",
+    "nextAttempt": "2026-12-08T17:23:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
-    "version": 2
+    "reason": "reviewed_archive_identity_mismatch",
+    "sourceReviewRevision": 1,
+    "version": 3
   },
   "p-0a4ac806387a43c80312": {
     "attempts": 1,
@@ -423,6 +426,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-0d2cb5ae758730b8af87": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nicolae Dică",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "32242beb1dce398690d4ef95a79837518e7a07fb332cfa6d1274107a15eb0005",
+    "lastAttempt": "2026-12-08T14:27:31+00:00",
+    "name": "Nicolae Dică",
+    "nextAttempt": "2026-12-08T17:27:31+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-0e5a666b33be76b4c919": {
     "attempts": 1,
@@ -654,6 +681,54 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-12166066b13136221d5c": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Oleh Ocheretko",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "birth_date_mismatch"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "6449f98d028e4820a6f00a6a131c5c972a725134ec8dee026accbd8c3c70d9cf",
+    "lastAttempt": "2026-12-08T14:28:29+00:00",
+    "name": "Oleh Ocheretko",
+    "nextAttempt": "2026-12-08T17:28:29+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
+  "p-12320e92eed5a27ab539": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mohamed Kallon",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "6feb2c3b0b932b41bb2836edf6b92815a499229839cf50c085344056a871c18a",
+    "lastAttempt": "2026-12-08T14:25:43+00:00",
+    "name": "Mohamed Kallon",
+    "nextAttempt": "2026-12-08T17:25:43+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-1294a7596e0bed379a81": {
     "attempts": 1,
@@ -994,6 +1069,30 @@
     "reason": "no_matching_wikimedia_person",
     "version": 2
   },
+  "p-1dc844ca23fdfb2540aa": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Michalis Konstantinou",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "22d87957d459f0b9d9d323f095fa881994f7f06ce8842b670b6967ae7e96da41",
+    "lastAttempt": "2026-12-08T14:25:10+00:00",
+    "name": "Michalis Konstantinou",
+    "nextAttempt": "2026-12-08T17:25:10+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-1ee51ea2a2f6c4e75e9e": {
     "attempts": 1,
     "evidence": {
@@ -1300,6 +1399,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-26829dd5b24c6bc72f33": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mika Biereth",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "a0ebe552d31b7ddc4fde9836298c4e6ad96c9ba9fb38f41a9bf29807a2f9fd84",
+    "lastAttempt": "2026-12-08T14:25:10+00:00",
+    "name": "Mika Biereth",
+    "nextAttempt": "2026-12-08T17:25:10+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-26d98707d024b38633f4": {
     "attempts": 1,
     "evidence": {
@@ -1425,6 +1548,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-2ca2c455f9661f7c0f53": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mikel Roteta",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "e641605e79c6f6d59907a031e7b4f398758467bae6245e2e528eb4ea9cd8f4e0",
+    "lastAttempt": "2026-12-08T14:25:43+00:00",
+    "name": "Mikel Roteta",
+    "nextAttempt": "2026-12-08T17:25:43+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-2d2a84f030e0be5d1614": {
     "attempts": 1,
@@ -2038,6 +2185,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-3a6c3458fae7fd1c342e": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mugurel Buga",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "42c0355af7a821de25bc9755b8dbda822d6f6edbbde4eaa2813ca6e67bb40dfd",
+    "lastAttempt": "2026-12-08T14:26:54+00:00",
+    "name": "Mugurel Buga",
+    "nextAttempt": "2026-12-08T17:26:54+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-3b5e6fb4d541fdfb9794": {
     "attempts": 1,
     "evidence": {
@@ -2294,6 +2465,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-457959a00f2f772de115": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mohamed Camara",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "524dea5163a02bb16948fe6d5572879f8901086b4aa61865d5f44135b36e0c6e",
+    "lastAttempt": "2026-12-08T14:25:43+00:00",
+    "name": "Mohamed Camara",
+    "nextAttempt": "2026-12-08T17:25:43+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-457dd8d9db3775ea7958": {
     "attempts": 1,
     "evidence": {
@@ -2418,6 +2613,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-46c3026043615b231a42": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nico van Kerckhoven",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "0466e06133aa3707c99aa5a9f0e9963e692d759c1b2928cdce49f2cf4c0cb76c",
+    "lastAttempt": "2026-12-08T14:27:31+00:00",
+    "name": "Nico van Kerckhoven",
+    "nextAttempt": "2026-12-08T17:27:31+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-48adf668ef1f5ac5ef8d": {
     "attempts": 1,
     "evidence": {
@@ -2524,6 +2743,30 @@
     "provider": "Wikimedia",
     "reason": "no_free_profile_image",
     "version": 2
+  },
+  "p-493cd00811240eb9052e": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mehmet Aurélio",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "bed92710d815bf29484256be474ce6d655ed5f73785a4bcebe556e7a32e20a44",
+    "lastAttempt": "2026-12-08T14:25:10+00:00",
+    "name": "Mehmet Aurélio",
+    "nextAttempt": "2026-12-08T17:25:10+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-49c1c73fd06f1a6537cd": {
     "attempts": 1,
@@ -2644,6 +2887,62 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-4bd22b631e9e079eb2cc": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "foreign_landing_url": "https://archive.org/details/VentaKawaiiCopia",
+              "identifier": "VentaKawaiiCopia",
+              "title": "Venta Kawaii Copia"
+            },
+            {
+              "creator": "Associação Amapaense de Folclore e Cultura Popular (AAFCP)",
+              "foreign_landing_url": "https://archive.org/details/dona-nene-e-familiares",
+              "identifier": "dona-nene-e-familiares",
+              "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+              "title": "Dona Nenê e familiares"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/2015041421.10.40",
+              "identifier": "2015041421.10.40",
+              "title": "2015 04 14 21.10.40"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/2nd-tombstone-without-his-family",
+              "identifier": "2nd-tombstone-without-his-family",
+              "title": "2nd Tombstone Without His Family"
+            },
+            {
+              "creator": "angel gus",
+              "foreign_landing_url": "https://archive.org/details/FONDODELNENE",
+              "identifier": "FONDODELNENE",
+              "title": "FONDO DEL NENE"
+            }
+          ],
+          "openverse": []
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "5566c132b1f49dba5688ac72f4bd83479c4c8d1d0ff3dd9d3ef2eb308662d467",
+    "lastAttempt": "2026-12-08T14:27:31+00:00",
+    "name": "Nenê",
+    "nextAttempt": "2026-12-08T16:27:31+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
   },
   "p-4c3293bc7d9f6816b165": {
     "attempts": 1,
@@ -2979,6 +3278,75 @@
     "reason": "no_matching_wikimedia_person",
     "version": 2
   },
+  "p-550c560019f5a662fd55": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "National Sporting Library & Museum",
+              "foreign_landing_url": "https://archive.org/details/rappahannock-races-1987_20230105_2032",
+              "identifier": "rappahannock-races-1987_20230105_2032",
+              "title": "Rappahannock Races; 1987"
+            },
+            {
+              "creator": "Crowell Hadden (b. 1943)",
+              "foreign_landing_url": "https://archive.org/details/dsc-1402-copy",
+              "identifier": "dsc-1402-copy",
+              "title": "Polo Match at Banbury Cross; Middleburg, Virginia, September 15, 2019"
+            },
+            {
+              "creator": "Crowell Hadden (b. 1943)",
+              "foreign_landing_url": "https://archive.org/details/dsc-1450-copy",
+              "identifier": "dsc-1450-copy",
+              "title": "Polo Match at Banbury Cross; Middleburg, Virginia, September 15, 2019"
+            },
+            {
+              "creator": "Crowell Hadden (b. 1943)",
+              "foreign_landing_url": "https://archive.org/details/dsc-2547-copy",
+              "identifier": "dsc-2547-copy",
+              "title": "Polo Match at Banbury Cross; Middleburg, Virginia, October 6, 2019"
+            },
+            {
+              "creator": "Crowell Hadden (b. 1943)",
+              "foreign_landing_url": "https://archive.org/details/dsc-2593-copy",
+              "identifier": "dsc-2593-copy",
+              "title": "Polo Match at Banbury Cross; Middleburg, Virginia, October 6, 2019"
+            }
+          ],
+          "openverse": [
+            {
+              "creator": "Anual",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=16948387",
+              "license": "by-sa",
+              "license_version": "3.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Nélson Augusto Tomar Marcos 2011",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/N%C3%A9lson_Augusto_Tomar_Marcos_2011.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "5ca8d4af885391d876b0eb727e7d925da7a5b48c88816d903f46047f6a72d154",
+    "lastAttempt": "2026-12-08T14:26:54+00:00",
+    "name": "Nélson",
+    "nextAttempt": "2026-12-08T16:26:54+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
+  },
   "p-55b067d3ff884e6eb4ac": {
     "attempts": 1,
     "evidence": {
@@ -3026,6 +3394,76 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-560d2db76aec8a94c3f7": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Michael Hartmann",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "d0885a4e6c43d631b79e5eee1cd437a5f182f4c4b54c0edd082fa6c7a252a1e3",
+    "lastAttempt": "2026-12-08T14:25:10+00:00",
+    "name": "Michael Hartmann",
+    "nextAttempt": "2026-12-08T17:25:10+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
+  "p-5683b7f2b0afe97601f6": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "บังอู๋ครีเอท (buungau)",
+              "foreign_landing_url": "https://archive.org/details/michail-antonio",
+              "identifier": "michail-antonio",
+              "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+              "title": "อันโตนิโอ"
+            }
+          ],
+          "openverse": [
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=153326302",
+              "license": "cc0",
+              "license_version": "1.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Michail Antonio 14092024",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Michail_Antonio_14092024.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "nationality_conflict"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "8abee9b9ef522c5524ed1253d19cc7807444e852d4b31b398c01a3a24a7e3d04",
+    "lastAttempt": "2026-12-08T14:25:10+00:00",
+    "name": "Michail Antonio",
+    "nextAttempt": "2026-12-08T16:25:10+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
   },
   "p-569423272178363124f7": {
     "attempts": 1,
@@ -3223,6 +3661,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-5c875305db77c6c6a8b1": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Maximiliano Araújo",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "6aee1ebea4d3caab80b35971cbed59640e856a5f1ec95bab2062a7ef8d13e3b5",
+    "lastAttempt": "2026-12-08T14:24:19+00:00",
+    "name": "Maximiliano Araújo",
+    "nextAttempt": "2026-12-08T17:24:19+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-5d84259309e0d5c030ea": {
     "attempts": 1,
     "evidence": {
@@ -3318,6 +3780,54 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-60362d3945aacd8eaaff": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Moussa N'Diaye",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "birth_date_mismatch"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "c7e758a5c6cedc1829c53fd4cdcc2b5cb838f6b22a4320620ea59453d3251345",
+    "lastAttempt": "2026-12-08T14:26:13+00:00",
+    "name": "Moussa N'Diaye",
+    "nextAttempt": "2026-12-08T17:26:13+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
+  "p-607b19de8dc04ada4223": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Odin Bjørtuft",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "birth_date_mismatch"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "4f7313d2d79bbc6b1919fa813853ed10799c8a7327fea096ecf967b4a5af069c",
+    "lastAttempt": "2026-12-08T14:28:29+00:00",
+    "name": "Odin Bjørtuft",
+    "nextAttempt": "2026-12-08T17:28:29+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-61334ea94b4713622a1e": {
     "attempts": 1,
@@ -3623,6 +4133,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-6aaac58ff2e7313a091c": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Newertton",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "b3f23a9f730dbe28d190c6d9043da193747d821b080e95e41ff78b0cccf58f96",
+    "lastAttempt": "2026-12-08T14:27:31+00:00",
+    "name": "Newertton",
+    "nextAttempt": "2026-12-08T17:27:31+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-6b0e2c30cea1d48c6d05": {
     "attempts": 2,
     "evidence": {
@@ -3872,6 +4406,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-706821505b3bd36ba6b9": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nenad Cvetković",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "ecbb123cdfe189b4773cf42215694b65f7d1fd62b13bb0f921c410eda7389f58",
+    "lastAttempt": "2026-12-08T14:26:54+00:00",
+    "name": "Nenad Cvetković",
+    "nextAttempt": "2026-12-08T17:26:54+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-70884fac1d4c30867141": {
     "attempts": 1,
@@ -4236,6 +4794,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-7c4870b4c6072ca6f1d0": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nam-il Kim",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "15eb2f6331b45ffed3be15ae131e2ed13a181f92059e89021944e86001cdf272",
+    "lastAttempt": "2026-12-08T14:26:54+00:00",
+    "name": "Nam-il Kim",
+    "nextAttempt": "2026-12-08T17:26:54+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-7d95963e982ab0356b0b": {
     "attempts": 1,
     "evidence": {
@@ -4283,6 +4865,38 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-7e52d0fffdf5cc4c6d2d": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Kenan Yıldız",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "followUpResults": {
+          "alternate-portraits": "license_or_attribution_unconfirmed"
+        },
+        "group": "competitionTopClass",
+        "result": "license_or_attribution_unconfirmed"
+      },
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
+    },
+    "fingerprint": "94f51f7f66b49c7b0fe46bf34d46f5aa98638d72ad6cb1ac0027825bac734168",
+    "lastAttempt": "2026-12-08T14:23:09+00:00",
+    "name": "Kenan Yıldız",
+    "nextAttempt": "2026-12-08T17:23:09+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-7f62cad748676fb65df3": {
     "attempts": 1,
@@ -4840,6 +5454,35 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-90b6cbe7efa8e7bdcb74": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Matías Galarza",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
+    },
+    "fingerprint": "7468605aa1a2a6c677ecefe6f684ceea7207226f8a350cbec846a1d9d957a518",
+    "lastAttempt": "2026-12-08T14:23:09+00:00",
+    "name": "Matías Galarza",
+    "nextAttempt": "2026-12-08T17:23:09+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-917bc2acf4df523728f7": {
     "attempts": 1,
     "evidence": {
@@ -4863,6 +5506,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-935483375e6bbede4e30": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Moisés Hurtado",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "a08c2a9a46bb407cf613c39c07537abe9673dbe84d9b0113b409aae472653dd6",
+    "lastAttempt": "2026-12-08T14:26:13+00:00",
+    "name": "Moisés Hurtado",
+    "nextAttempt": "2026-12-08T17:26:13+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-93bce98c81bec8d39734": {
     "attempts": 1,
@@ -4991,6 +5658,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-9659dbd7fc6081d3b345": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Olivier Bernard",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "77f7b2de9b18c9b9eba56931a7235845052a007c0274ff8c3a1b9875b893d0a7",
+    "lastAttempt": "2026-12-08T14:28:29+00:00",
+    "name": "Olivier Bernard",
+    "nextAttempt": "2026-12-08T17:28:29+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-968ab6741ada587cb5b4": {
     "attempts": 1,
@@ -5233,6 +5924,44 @@
     "provider": "Wikimedia",
     "reason": "image_too_small",
     "version": 2
+  },
+  "p-9a775e63b141de78a8f5": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [],
+          "openverse": [
+            {
+              "creator": "James Steakley",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=177826683",
+              "license": "by",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Noah Atubolu",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Noah_Atubolu.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "4fc29e036cdde7442dd1ff65572040f66a8946bd44b3abd12defffdf84408d2d",
+    "lastAttempt": "2026-12-08T14:28:29+00:00",
+    "name": "Noah Atubolu",
+    "nextAttempt": "2026-12-08T16:28:29+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
   },
   "p-9c3ab2dfc61703840915": {
     "attempts": 1,
@@ -5800,6 +6529,51 @@
     "reason": "commons_depicts_a_different_subject",
     "version": 2
   },
+  "p-a908364317bb0352dcd7": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "FiveThirtyEight",
+              "foreign_landing_url": "https://archive.org/details/fivethirtyeight-image-4b1699241556",
+              "identifier": "fivethirtyeight-image-4b1699241556",
+              "title": "Matt Turner is stopping shots like no other"
+            }
+          ],
+          "openverse": [
+            {
+              "creator": "B Rosen",
+              "foreign_landing_url": "https://www.flickr.com/photos/82763263@N00/3416520701",
+              "license": "by-nd",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "181/365 - buy me some peanuts and cracker jacks.",
+              "url": "https://live.staticflickr.com/3662/3416520701_cea7bcf315_b.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "2279d72ed1cac09a76185fba52817d1f55f973a5ed69ef32b73b8a163f4fd92a",
+    "lastAttempt": "2026-12-08T14:24:19+00:00",
+    "name": "Matt Turner",
+    "nextAttempt": "2026-12-08T16:24:19+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
+  },
   "p-a96e0e2ee00b18620114": {
     "attempts": 1,
     "evidence": {
@@ -5960,6 +6734,30 @@
     "provider": "Wikimedia",
     "reason": "image_subject_not_corroborated",
     "version": 2
+  },
+  "p-abb46e8b188223a0f93e": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Moussa Ndiaye",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "1c8ea629093e20c07249c6a2a9f2abad9238e72c529d3810cf7ae513fa516525",
+    "lastAttempt": "2026-12-08T14:26:13+00:00",
+    "name": "Moussa Ndiaye",
+    "nextAttempt": "2026-12-08T17:26:13+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-ada98a5123a65f416b82": {
     "attempts": 1,
@@ -6520,6 +7318,30 @@
     "reason": "no_matching_wikimedia_person",
     "version": 2
   },
+  "p-c0b5c0ac109549c052b1": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mohammed Diomande",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "e894135630b156a7c4ec388e6edd303ec8f754ddf14502bd45d36244ae5df9c8",
+    "lastAttempt": "2026-12-08T14:26:13+00:00",
+    "name": "Mohammed Diomande",
+    "nextAttempt": "2026-12-08T17:26:13+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-c173f631ab9da7d5a0b6": {
     "attempts": 1,
     "evidence": {
@@ -6683,6 +7505,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-c4589caa652b766c7501": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mohanad Lasheen",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "birth_date_mismatch"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "e28f1ac0412cbdad98fd823418088dbb70c62906a2a681350ea84f2672baf218",
+    "lastAttempt": "2026-12-08T14:26:13+00:00",
+    "name": "Mohanad Lasheen",
+    "nextAttempt": "2026-12-08T17:26:13+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-c59d73d479b1bee23c3a": {
     "attempts": 1,
@@ -6865,6 +7711,59 @@
     "provider": "Wikimedia",
     "reason": "no_free_profile_image",
     "version": 2
+  },
+  "p-ccae3b8cbe33888b72f4": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "foreign_landing_url": "https://archive.org/details/screenshot-20250704-173637-samsung-internet",
+              "identifier": "screenshot-20250704-173637-samsung-internet",
+              "title": "Shoot out 05/06 NUNO VALENTE"
+            },
+            {
+              "creator": "Topps",
+              "foreign_landing_url": "https://archive.org/details/internet-20250712-184326-85",
+              "identifier": "internet-20250712-184326-85",
+              "title": "Match Attax 08/09 NUNO VALENTE"
+            },
+            {
+              "creator": "Topps",
+              "foreign_landing_url": "https://archive.org/details/internet-20250705-124223-118",
+              "identifier": "internet-20250705-124223-118",
+              "title": "Match attax 07/08 NUNO VALENTE"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/internet-20250701-183423-119",
+              "identifier": "internet-20250701-183423-119",
+              "title": "Shoot out 06/07 NUNO VALENTE"
+            }
+          ],
+          "openverse": []
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "followUpResults": {
+          "alternate-portraits": "commons_depicts_a_different_subject"
+        },
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "d27a64c3ba0d64b97401e0ce52b8fb5b3809db370b3fd45e25cf03dfd297a262",
+    "lastAttempt": "2026-12-08T14:28:29+00:00",
+    "name": "Nuno Valente",
+    "nextAttempt": "2026-12-08T16:28:29+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
   },
   "p-cd991029207cd6a9cee6": {
     "attempts": 1,
@@ -7101,6 +8000,30 @@
     "reason": "no_free_profile_image",
     "version": 2
   },
+  "p-d2110a637d2fa6af82fe": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Matteo Politano",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "e41fae9d5025fe4e2753f8ceed346a2331a18547b240b9afb908b189e9fa3dc7",
+    "lastAttempt": "2026-12-08T14:24:19+00:00",
+    "name": "Matteo Politano",
+    "nextAttempt": "2026-12-08T17:24:19+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-d293994dc885adc744e0": {
     "attempts": 1,
     "evidence": {
@@ -7149,6 +8072,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-d453eef83ff951958cda": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nathanaël Mbuku",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "nationality_conflict"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "84db9cb541bbe03b22c2f7bbefbcd125acee65a3f6b0f8260a0642d9afce07bc",
+    "lastAttempt": "2026-12-08T14:26:54+00:00",
+    "name": "Nathanaël Mbuku",
+    "nextAttempt": "2026-12-08T17:26:54+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-d530101d0f53b8ac5ed7": {
     "attempts": 1,
     "evidence": {
@@ -7195,6 +8142,147 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-d69cec923570bab804fa": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "Matheus Augusto Ribeiro Sampaio, 1847 - 1915",
+              "foreign_landing_url": "https://archive.org/details/matheus-augusto-pereira-sampaio-1847-1915-7",
+              "identifier": "matheus-augusto-pereira-sampaio-1847-1915-7",
+              "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "title": "Matheus Augusto Pereira Sampaio , 1847 1915 7"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/httpswww.facebook.comlux.crown.52",
+              "identifier": "httpswww.facebook.comlux.crown.52",
+              "title": "1724067021 Captura De Tela 2024 08 19 Às 08.24.33"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-11042023-murillo-fernades",
+              "identifier": "cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-11042023-murillo-fernades",
+              "title": "CEE Políticas Públicas Destinadas às Pessoas em Situação de Rua 11/04/2023 Fotos: Murillo Fernandes"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/470201117-8415650258535068-1994074945504182573-n_202503",
+              "identifier": "470201117-8415650258535068-1994074945504182573-n_202503",
+              "title": "470201117 8415650258535068 1994074945504182573 N"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-02052023-murillo-fernades",
+              "identifier": "cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-02052023-murillo-fernades",
+              "title": "CEE Políticas Públicas Destinadas às Pessoas em Situação de Rua 02/05/2023 Fotos: Murillo Fernandes"
+            }
+          ],
+          "openverse": [
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38643984356",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4558/38643984356_9ec1b1ecc0_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/37967016244",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4551/37967016244_a408e66f0c_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38771652661",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4536/38771652661_18d5edc3a1_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38051608014",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4560/38051608014_4cdc64f5a8_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38771752501",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4546/38771752501_af90f0022c_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38055009884",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4578/38055009884_2dc88ea738_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38650163046",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4562/38650163046_2081125a6c_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38685860671",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4565/38685860671_5708efceae_b.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_matching_wikimedia_person"
+      },
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 200.23333333333 seconds lagged.', 'host': 'wdqs1012', 'lag': 200.23333333333332, 'type': 'wikibase-queryservice', 'queryserviceLag': 12014, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
+    },
+    "fingerprint": "abfc8cd1fe803ce32c6e9c3f7f0077b50467fb7aebcf83fad77f8a4e5fa9530d",
+    "lastAttempt": "2026-12-08T14:23:09+00:00",
+    "name": "Matheus",
+    "nextAttempt": "2026-12-08T16:23:09+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
   },
   "p-d7bf80340c634cee8b74": {
     "attempts": 1,
@@ -7661,6 +8749,30 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-e02d3d1a4c5f94c17f01": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Milan Osterc",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "no_free_profile_image"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "82d9d99d0dce028a35f0bb13c9c90c9949c05ffbd904a0dfbee0d56b901594ba",
+    "lastAttempt": "2026-12-08T14:25:43+00:00",
+    "name": "Milan Osterc",
+    "nextAttempt": "2026-12-08T17:25:43+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
+  },
   "p-e1382c3ff7f40f3e78f4": {
     "attempts": 1,
     "evidence": {
@@ -7824,6 +8936,54 @@
     "reason": "fallback_identity_unconfirmed",
     "version": 2
   },
+  "p-e5160eb08cf49a657279": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "candidates": {
+          "internet_archive": [],
+          "openverse": [
+            {
+              "creator": "Original: LittleWhites / Derivative work: Danyele",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=176663733",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Soulé ASRoma 2025 (cropped)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Soul%C3%A9_ASRoma_2025_%28cropped%29.jpeg"
+            },
+            {
+              "creator": "LittleWhites",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=176662517",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Soulé ASRoma 2025",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Soul%C3%A9_ASRoma_2025.jpeg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "aa315587f2097b9233e8e9200f90cea4078b441c09d1665f4d7cc677f07e7daa",
+    "lastAttempt": "2026-12-08T14:24:19+00:00",
+    "name": "Matías Soulé",
+    "nextAttempt": "2026-12-08T16:24:19+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "external_candidates_manual_review",
+    "version": 3
+  },
   "p-e54e32aa382964ec34f1": {
     "attempts": 1,
     "evidence": {
@@ -7846,6 +9006,30 @@
     "provider": "Wikimedia",
     "reason": "birth_date_mismatch",
     "version": 2
+  },
+  "p-e97685f7d98a46e09576": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Nicolò Rovella",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "club_not_corroborated"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "0305a6b2605e4817268e922bfae4d6a4692f1955f02650d3b2a7d9cd47cf4867",
+    "lastAttempt": "2026-12-08T14:27:31+00:00",
+    "name": "Nicolò Rovella",
+    "nextAttempt": "2026-12-08T17:27:31+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-eae1c60a142a3217785a": {
     "attempts": 1,
@@ -8130,6 +9314,30 @@
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 2
+  },
+  "p-efecc792e7092c7f3117": {
+    "attempts": 1,
+    "evidence": {
+      "outcome": {
+        "name": "Mauro Zárate",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
+      },
+      "previous": {
+        "group": "competitionTopClass",
+        "result": "birth_date_mismatch"
+      },
+      "routeErrors": []
+    },
+    "fingerprint": "927c4fff2643384955e2071f32c7be4ef7cc0832b1654809493196b725714ca0",
+    "lastAttempt": "2026-12-08T14:24:19+00:00",
+    "name": "Mauro Zárate",
+    "nextAttempt": "2026-12-08T17:24:19+00:00",
+    "priority": "competitionTopClass",
+    "provider": "Wikimedia",
+    "reason": "fallback_identity_unconfirmed",
+    "version": 3
   },
   "p-f03c192f46d33d551407": {
     "attempts": 1,
