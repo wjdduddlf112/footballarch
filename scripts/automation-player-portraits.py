@@ -15,7 +15,7 @@ PRIOR = Path("audit/player-portrait-outcomes-2026-12.json")
 CATALOG = Path("data/portraits.json")
 LEGACY = Path("data/emblems.json")
 TRANSIENT = {"image_download_or_decode_failed", "commons_metadata_unavailable", "provider_error", "external_candidates_manual_review"}
-VERSION = 2
+VERSION = 3
 
 def load(path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
@@ -53,7 +53,7 @@ def record(row, result, old, now, evidence=None):
         # Staging is not publication; retry promptly if main did not change.
         delay = timedelta(hours=3)
     else:
-        delay = timedelta(days=min(90, 14*2**min(attempts-1, 3)))
+        delay = timedelta(hours=min(48, 3*2**min(attempts-1, 4)))
     return {"name":row["nameOriginal"], "priority":row["priority"], "reason":result,
             "provider":"Wikimedia", "fingerprint":fingerprint(row), "version":VERSION,
             "attempts":attempts, "lastAttempt":iso(now), "nextAttempt":iso(now+delay),
@@ -234,7 +234,7 @@ def run(args):
     stop_reason = None
     blocked = set()
     metrics = Counter()
-    discovery_budget = [min(30,capacity) if args.top_class else 5]
+    discovery_budget = [capacity if args.top_class else 5]
     route_errors = []
     # Prefer independent Wikipedia + Commons after a recent Wikidata outage.
     history = load(state/"run-history.json",[])
