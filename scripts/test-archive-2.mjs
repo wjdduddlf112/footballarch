@@ -472,3 +472,48 @@ test("PL 2006-07 independent review preserves active candidate and archived iden
   assert.equal(manager.tenureVerification20261208["m-club-492b38e66836ead5"].matches,2);
   assert.equal(manager.rankings[0].id,"m-club-f42203d1c64eb984");
 });
+
+test("PL 2007-08 independent review preserves active, archived and source eligibility records", () => {
+  const context = "premierleague-2007-08";
+  const d = read("data/" + context + ".json"), active = d.players.filter(eligible);
+  assert.equal(active.length,172);
+  assert.equal(d.meta.candidateCount,active.length);
+  assert.equal(new Set(active.map(p=>p.id)).size,172);
+  const review=d.meta.independentReview20261208;
+  assert.equal(review.tierChanges,14);
+  assert.equal(review.rankChanges,48);
+  assert.equal(review.changedExistingPlayers,52);
+  assert.equal(review.heldPositions.length,14);
+  assert.equal(review.excludedOriginalRows.length,1);
+  assert.equal(d.bestXi.length,11);
+  for (const position of new Set(active.map(p=>p.position))) {
+    const rows=active.filter(p=>p.position===position).sort((a,b)=>a.rank-b.rank);
+    rows.forEach((p,i)=>{assert.equal(p.rank,i+1);if(i)assert(tiers.indexOf(normalizeTier(rows[i-1].tier))<=tiers.indexOf(normalizeTier(p.tier)));});
+  }
+  for (const club of new Set(active.map(p=>p.club))) assert(active.filter(p=>p.club===club).length<=22);
+  assert.equal(active.filter(p=>p.club==="arsenal"&&p.position==="ST"&&p.role==="backup").length,2);
+  assert.equal(active.filter(p=>p.club==="everton"&&p.position==="CM"&&p.role==="backup").length,1);
+  assert(!active.some(p=>p.id==="pl-2007-08-everton-12"));
+  const archived=read("data/player-master.json")["p-be2548d2fd421d4cf63a"].archivedRecords;
+  assert(archived.some(x=>x.sourceId==="pl-2007-08-everton-12"));
+  const source=read("data/world-index.json").seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
+  assert.equal(source.newlyQualifiedSourceIds.length,6);
+  assert.equal(source.candidateCount,76);
+  assert.equal(source.candidateCount,active.filter(p=>["S","A+","A","A-"].includes(p.tier)).length);
+  for(const x of source.candidates){
+    const p=active.find(p=>p.id===x.sourceId);
+    assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
+    const key=context+":"+p.id;
+    assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
+  }
+  const matches=read("data/managers/"+context+".json").matches;
+  assert.equal(matches.length,270);
+  assert.equal(new Set(matches.map(x=>x.id)).size,270);
+  assert.equal(matches.filter(x=>x.home.team==="tottenham"||x.away.team==="tottenham").length,38);
+  const match=matches.find(x=>x.id==="2007-10-28:tottenham:blackburn");
+  assert.deepEqual(match.score,[1,2]);
+  assert.equal(match.home.managers.length,2);
+  const ed=read("data/manager-assessments.json").editions[context];
+  assert.equal(ed.rankings.find(x=>x.id==="m-club-ad3fbff6dac0ab2f").tier,"A+");
+  assert.equal(ed.rankings[0].id,"m-club-f42203d1c64eb984");
+});
