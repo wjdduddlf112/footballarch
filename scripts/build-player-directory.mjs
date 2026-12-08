@@ -85,7 +85,15 @@ function buildDirectory() {
       }
     }
     const selected = new Map(archivedSelection(d).map(slot => [slot.id,slot]));
-    const sourcePlayers = (d.players || []).filter(p => eligible(p) || selected.has(p.id));
+    const activePlayers = (d.players || []).filter(p => eligible(p) || selected.has(p.id));
+    const archivePlayers = d.archivedPlayers || [];
+    const activeIds = new Set(activePlayers.map(p => p.id));
+    if (archivePlayers.some(p => activeIds.has(p.id) || eligible(p) || selected.has(p.id)) ||
+        new Set(archivePlayers.map(p => p.id)).size !== archivePlayers.length) {
+      throw new Error("Invalid inactive candidate archive: " + context);
+    }
+    const archivedIds = new Set(archivePlayers.map(p => p.id));
+    const sourcePlayers = [...activePlayers,...archivePlayers];
     const identityCounts = new Map();
     for (const p of sourcePlayers) {
       const key = identity(nameOf(p),p.born);
@@ -109,13 +117,15 @@ function buildDirectory() {
       if (p.nationality && typeof p.nationality === "string") entry.nationalities.add(nationName(p.nationality));
       if (competition === "worldcup" && p.nationalTeam) entry.countries.add(nationName(p.nationalTeam));
       const team = teams.get(p.club);
-      const tier = normalizeTier(p.tier);
+      const archivedCandidate = archivedIds.has(p.id);
+      const tier = archivedCandidate ? null : normalizeTier(p.tier);
       const top = ["S","A+","A","A-"].includes(tier);
       const lineup = selected.get(p.id);
       const record = {
         competition, season, sourceId:p.id, teamId:p.club, team:team?.name || p.clubNameOriginal || p.club,
         teamKo:team?.nameKo, flag:competition === "worldcup" ? team?.flag : undefined, clubAtTournament:p.clubAtTournament,
-        position:p.position, tier, rank:p.rank ?? null, age:ageAt(p.born,ageReference(competition,season,d.meta)),
+        position:p.position, tier, rank:archivedCandidate ? null : p.rank ?? null, age:ageAt(p.born,ageReference(competition,season,d.meta)),
+        ...(archivedCandidate ? {archivedCandidate:true, archivedTier:normalizeTier(p.tier), archivedRank:p.rank ?? null, archiveReason:p.archiveReason} : {}),
         stats:playerStats(p,d,competition), top, xi:lineup?.label
       };
       const sources = (p.sources || p.source || []).filter?.(source => typeof source === "string" && /^https:\/\//.test(source)) || [];
