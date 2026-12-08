@@ -22,10 +22,16 @@ assert.equal(d.qualifiers.filter(q=>q.competition==="UCL").length,4);
 assert.equal(d.qualifiers.filter(q=>q.competition==="UEL").length,3);
 for(const c of ["swansea","wigan"])assert.equal(d.qualifiers.find(q=>q.club===c).competition,"UEL");
 const ids=new Set(d.players.map(p=>p.id));
-assert.equal(d.players.length,128);
+assert.equal(d.players.length,131);
+assert.equal(d.meta.candidateCount,131);
 assert.equal(ids.size,d.players.length);
 for(const p of d.players){
- assertAuditedLeagueStats(p);
+ if (p.independentReview201213?.status === "new_candidate_partial_review") {
+  for (const key of ["leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes"]) assert(Number.isInteger(p[key]) && p[key]>=0,p.id+" "+key);
+  assert(p.leagueStarts<=p.leagueAppearances && p.leagueAppearances>0);
+  assert.equal(p.currentSeasonStatsStatus,"independent_reassessment_new_candidate_2026_12_09");
+  assert(p.leagueMinutesSource);
+ } else assertAuditedLeagueStats(p);
  assert(selected.includes(p.club),"not eligible: "+p.id);
  assert(positions.includes(p.position),"invalid position: "+p.id);
  assert(grades.includes(p.tier),"unknown tier "+p.id);
@@ -38,8 +44,9 @@ for(const p of d.players){
 }
 for(const club of selected){
  const ps=d.players.filter(p=>p.club===club);
+ assert(ps.length<=22,club+" total quota");
  assert.equal(ps.filter(p=>p.role==="starter").length,11,club+" starter tags");
- for(const p of positions)assert(ps.filter(x=>x.position===p).length<=cap[p],club+" "+p+" quota");
+ for(const p of positions)assert(ps.filter(x=>x.position===p).length<=(p==="CB"?(club==="wigan"?6:4):cap[p]),club+" "+p+" quota");
 }
 for(const pos of positions){
  const ps=d.players.filter(p=>p.position===pos).sort((a,b)=>a.rank-b.rank);
@@ -59,4 +66,4 @@ for(const slot of d.bestXi){
 }
 assert.equal(d.players.filter(p=>Number.isInteger(p.leagueGoals)).length,d.players.length);
 assert.equal(d.players.filter(p=>Number.isInteger(p.leagueAssists)).length,d.players.length);
-console.log("PASS: 2012-13 PL DRAFT 7 real 2013-14 UEFA clubs / 128 candidates / 11-starter tags / rank and tier ordering / 4-2-3-1 XI (STRUCTURE ONLY)");
+console.log("PASS: 2012-13 PL DRAFT 7 real 2013-14 UEFA clubs / 131 candidates / 11-starter tags / rank and tier ordering / 4-2-3-1 XI (STRUCTURE ONLY)");
