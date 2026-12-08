@@ -17,7 +17,7 @@ const recordLabel = record => record.season.replace("-","–") + " · " + labelC
 const recordKey = record => [record.competition,record.season,record.sourceId].join(":");
 const team = record => teamMarkup({id:record.teamId,name:record.team,nameKo:record.teamKo,flag:record.flag},record.season,{country:record.competition === "worldcup", flags:true});
 const recordIndex = (player, scope) => player.records.filter(record => scope === "all" || record.competition === scope);
-const achievement = record => [record.top ? "Top Class" : null, record.xi ? "Best XI · " + record.xi : null].filter(Boolean).join(" · ") || "—";
+const achievement = record => record.archivedCandidate ? "후보 제외 · 이전 평가 " + (record.archivedTier || "—") + (record.archivedRank == null ? "" : " / " + record.archivedRank + "위") : [record.top ? "Top Class" : null, record.xi ? "Best XI · " + record.xi : null].filter(Boolean).join(" · ") || "—";
 const imageOrPlaceholder = p => playerPhoto(p.id);
 const playerNationality = p => p.nationalities?.length ? p.nationalities.map(nationality).join(" · ") : nationality(p.country);
 
