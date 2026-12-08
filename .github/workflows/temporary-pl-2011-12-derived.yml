@@ -1,0 +1,35 @@
+name: PL 2011-12 derived records (one-time)
+on:
+  push:
+    branches: [audit/pl-2011-12-reassessment-20261208]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild existing derived data
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+      - name: Validate scope and regression tests
+        run: |
+          node scripts/verify-pl-2011-12-draft.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit generated output to this work branch only
+        run: |
+          git add -- data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate player and manager records after PL 2011-12 reassessment'
+          git push origin HEAD:refs/heads/audit/pl-2011-12-reassessment-20261208
