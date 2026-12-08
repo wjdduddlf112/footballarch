@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - uses: actions/checkout@v4
         with:
-          ref: eb86fde02b8b5fd16cfb6df3b960533998f37f28
+          ref: 3d7243ff940a361a482b5a6587a266a4ba0fb89b
           path: baseline
           persist-credentials: false
       - name: Validate exact season changes and rebuild directory
@@ -141,7 +141,8 @@ jobs:
               assert name=='All competition editions and populated world seasons obey manager assessment policy', 'Unexpected failing test: '+name
               assert '2003-04 candidate coverage' in block and '2003-04 candidate coverage' in before[name], 'Different manager failure'
               assert 'm-club-f42203d1c64eb984' in block and 'm-club-f42203d1c64eb984' in before[name], 'Different existing candidate'
-          print('No new regression relative to pinned main; pre-existing manager candidate inconsistency explicitly retained outside scope.')
+          assert not after, 'Latest main fix must be preserved; no regression allowed'
+          print('Full regression suite passed against updated main.')
           PY
       - name: Commit generated files to work branch only
         run: |
