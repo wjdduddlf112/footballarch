@@ -207,6 +207,7 @@ def run(args):
     # within the batch budget; subsequent runs respect each persisted retry date.
     previous_capacity = load(state/"capacity.json",{}).get("nextCapacity",25)
     capacity = min(args.limit,max(5,previous_capacity)) if args.adaptive else args.limit
+    reviews = load(Path("audit/top-class-portrait-source-reviews.json"),{}) if args.top_class else {}
     if args.probe:
         # A separate real acquisition smoke test on known missing identities; never invent an asset.
         probe_ids = set(load(args.probe,[]))
@@ -214,7 +215,6 @@ def run(args):
     else:
         # Untried identities first, then due retries. Preserve existing retry dates.
         if args.top_class:
-            reviews = load(Path("audit/top-class-portrait-source-reviews.json"),{})
             # One fresh reviewed route per manifest revision, not repeated forever.
             for row in initial["missing"]:
                 id_ = row["id"]
