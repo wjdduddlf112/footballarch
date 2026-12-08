@@ -140,18 +140,36 @@ def search(rows,sources):
                 plan[id_]["status"]="entity_matches_multiple_archive_ids"
     return plan
 
-def openverse(sources,player):
-    # Discovery only; retain source page, title and advertised license, never trust it as proof.
-    url="https://api.openverse.org/v1/images/?"+urlencode({"q":player["nameOriginal"],"page_size":5})
+def cached_json(sources,url):
     from hashlib import sha256
     cache=sources.cache/(sha256(url.encode()).hexdigest()+".json")
     if not cache.exists():
-        result=json.loads(sources.get(url,2_000_000))
-        if not isinstance(result.get("results"),list):
-            raise ValueError("Openverse unexpected response")
-        core.write(cache,result)
-    return [{k:item.get(k) for k in ("title","creator","license","license_version","foreign_landing_url","provider","source")}
-            for item in core.read(cache)["results"][:5]]
+        core.write(cache,json.loads(sources.get(url,2_000_000)))
+    return core.read(cache)
+
+def openverse(sources,player):
+    # Non-Wikimedia discovery only. Preserve actual landing and image URLs,
+    # creator, advertised rights and provider. No automatic rights inference.
+    name=player["nameOriginal"]
+    club=next((x[1] for x in player.get("teams",[]) if len(x)>1),"")
+    q=name+" "+club if club else name+" football"
+    providers={}
+    errors={}
+    queries={"openverse":("https://api.openverse.org/v1/images/?"+urlencode({"q":q,"page_size":8}),"results"),
+             "internet_archive":("https://archive.org/advancedsearch.php?"+urlencode({"q":'mediatype:image AND (title:"'+name.replace('"','')+'" OR description:"'+name.replace('"','')+'")',"fl[]":["identifier","title","creator","licenseurl"],"rows":5,"output":"json"},doseq=True),"response")}
+    for provider,(url,key) in queries.items():
+        try:
+            payload=cached_json(sources,url)
+            items=payload[key] if provider=="openverse" else payload[key]["docs"]
+            if not isinstance(items,list):
+                raise ValueError("unexpected response")
+            if provider=="openverse":
+                providers[provider]=[{k:item.get(k) for k in ("title","creator","license","license_version","foreign_landing_url","url","provider","source")} for item in items[:8]]
+            else:
+                providers[provider]=[{**item,"foreign_landing_url":"https://archive.org/details/"+item["identifier"]} for item in items if item.get("identifier")]
+        except (OSError,ValueError,RuntimeError,KeyError) as exc:
+            errors[provider]=str(exc)[:1000]
+    return providers,errors
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
@@ -167,9 +185,9 @@ if __name__=="__main__":
         plan={}
         for row in rows:
             try:
-                candidates=openverse(sources,row)
-                plan[row["id"]]={"status":"external_candidates_manual_review" if candidates else "provider_error",
-                                 "provider":"openverse","candidates":candidates}
+                candidates,errors=openverse(sources,row)
+                status="external_candidates_manual_review" if any(candidates.values()) else ("provider_error" if errors and not candidates else "no_external_candidates")
+                plan[row["id"]]={"status":status,"provider":"openverse_internet_archive","candidates":candidates,"providerErrors":errors}
             except (OSError,ValueError,RuntimeError) as exc:
                 plan[row["id"]]={"status":"provider_error","provider":"openverse","error":str(exc)[:1000]}
                 break

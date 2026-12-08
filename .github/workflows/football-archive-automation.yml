@@ -6,6 +6,7 @@ on:
       - 'scripts/test-automation-*'
       - 'scripts/*player-portraits.py'
       - 'scripts/player-portrait-inventory.mjs'
+      - 'audit/top-class-portrait-source-reviews.json'
       - '.github/workflows/football-archive-automation.yml'
   push:
     branches: [main]
@@ -42,7 +43,7 @@ jobs:
       - run: python scripts/test-automation-player-portraits.py
       - run: python scripts/test-automation-archive-images.py
       - run: python scripts/test-automation-portrait-fallback.py
-      - run: python -m py_compile scripts/automation-player-portraits.py scripts/collect-player-portraits.py scripts/apply-player-portraits.py scripts/automation-portrait-fallback.py
+      - run: python -m py_compile scripts/automation-player-portraits.py scripts/collect-player-portraits.py scripts/apply-player-portraits.py scripts/automation-portrait-fallback.py scripts/automation-reviewed-portrait-sources.py
       - run: node scripts/player-portrait-inventory.mjs --competition-top-class > /tmp/player-inventory.json
       - name: Check target scope
         run: |

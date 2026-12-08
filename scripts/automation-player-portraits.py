@@ -66,7 +66,8 @@ def command(*args, timeout=180, output=False):
 
 def collect_batch(inp, cache, stage, timeout, route="primary"):
     """Return the collector output so provider failure reasons remain auditable."""
-    script = "scripts/collect-player-portraits.py" if route == "primary" else "scripts/automation-portrait-fallback.py"
+    script = ("scripts/automation-reviewed-portrait-sources.py" if route == "reviewed" else
+              "scripts/collect-player-portraits.py" if route == "primary" else "scripts/automation-portrait-fallback.py")
     extra = ["--discovery-only"] if route == "discovery" else []
     return subprocess.run([sys.executable,script,str(inp),str(cache),str(stage),*extra],
                           timeout=timeout,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
@@ -88,6 +89,8 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
     """Keep provider failures scoped; never retry a known overloaded host this run."""
     errors = []
     for route in routes:
+        if route == "reviewed" and blocked.intersection({"commons.wikimedia.org","reviewed"}):
+            continue
         if route == "primary" and blocked.intersection({"www.wikidata.org","en.wikipedia.org","commons.wikimedia.org","primary"}):
             continue
         if route == "fallback" and blocked.intersection({"en.wikipedia.org","commons.wikimedia.org","fallback"}):
@@ -118,20 +121,22 @@ def route_batch(rows, initial, cache, stage, deadline, blocked, metrics, discove
                 metrics[route + "_staged"] += len(photos)
                 if route == "discovery" and any(v.get("error") for v in outcomes.values()):
                     blocked.add("discovery")
-                if route in ("primary","fallback"):
+                if route in ("primary","fallback","reviewed"):
                     # Search alternatives for genuine missing results, never override an explicit identity conflict.
                     retryable={"no_free_profile_image","no_matching_wikimedia_person","commons_metadata_unavailable",
                                "image_subject_not_corroborated","source_file_already_used",
                                "fallback_identity_unconfirmed","club_not_corroborated","nationality_not_corroborated"}
                     unresolved=[row for row in selected if row["id"] not in photos and
-                                outcomes.get(row["id"],{}).get("status") in retryable]
+                                (route == "reviewed" or outcomes.get(row["id"],{}).get("status") in retryable)]
                     remaining_routes = tuple(r for r in routes[routes.index(route)+1:] if r != route)
                     if unresolved and remaining_routes and deadline-time.monotonic()>=30:
                         more,extra,extra_stage,extra_errors=route_batch(unresolved,initial,cache,stage/"alternate",
                             deadline,blocked,metrics,discovery_budget,allow_discovery,remaining_routes)
                         errors.extend(extra_errors)
                         for id_,outcome in more.items():
-                            if id_ in extra or outcome.get("status") in TRANSIENT:
+                            if id_ in extra or id_ not in outcomes or outcome.get("status") in TRANSIENT:
+                                if id_ in outcomes and outcomes[id_].get("references"):
+                                    outcome["reviewedReferences"] = outcomes[id_]["references"]
                                 outcomes[id_]=outcome
                         for id_,photo in extra.items():
                             import shutil
@@ -209,7 +214,13 @@ def run(args):
     else:
         # Untried identities first, then due retries. Preserve existing retry dates.
         if args.top_class:
-            initial["missing"].sort(key=lambda row: (row["id"] in held, held.get(row["id"],{}).get("lastAttempt","")))
+            reviews = load(Path("audit/top-class-portrait-source-reviews.json"),{})
+            # One fresh reviewed route per manifest revision, not repeated forever.
+            for row in initial["missing"]:
+                id_ = row["id"]
+                if id_ in reviews and reviews[id_].get("files") and held.get(id_,{}).get("sourceReviewRevision") != 1:
+                    held.get(id_,{}).pop("nextAttempt",None)
+            initial["missing"].sort(key=lambda row: (not bool(reviews.get(row["id"],{}).get("files")),row["id"] in held, held.get(row["id"],{}).get("lastAttempt","")))
         chosen = select(initial, held, started, capacity)
     work = state/"work"
     work.mkdir(parents=True, exist_ok=True)
@@ -230,6 +241,8 @@ def run(args):
     recent_wikidata_outage = any("www.wikidata.org" in str(e.get("error","")) and provider_outage(str(e.get("error","")))
         for report in history[-3:] for e in report.get("providerErrors",[]))
     routes = ("fallback","primary","discovery") if args.top_class and recent_wikidata_outage else ("primary","fallback","discovery")
+    if args.top_class:
+        routes = ("reviewed",)+routes
     for index in range(0,len(chosen),args.batch):
         remaining = int(deadline-time.monotonic())
         if remaining < 30:
@@ -270,6 +283,8 @@ def run(args):
             results[result] += 1
             held[id_] = record(row,result,held.get(id_,{}),datetime.now(timezone.utc),
                                {"outcome":outcome,"previous":prior.get(id_,{}),"routeErrors":errors})
+            if args.top_class and id_ in reviews and reviews[id_].get("files"):
+                held[id_]["sourceReviewRevision"]=1
         save(stage/"portraits.json",accepted)
         if accepted:
             staged.append(stage)
@@ -296,7 +311,7 @@ def run(args):
     next_limit = next_capacity(capacity,sum(results.values()),results["provider_error"]+len(route_errors)+len(blocked),bool(stop_reason),args.limit)
     if args.adaptive:
         save(state/"capacity.json",{"nextCapacity":next_limit,"lastCapacity":capacity,"updated":iso(finished)})
-    routes_used = [r for r in ("primary","fallback","discovery") if metrics[r]]
+    routes_used = [r for r in ("reviewed","primary","fallback","discovery") if metrics[r]]
     report = {"module":"player-portraits","started":iso(started),"finished":iso(finished),
               "nextScheduled":"every three hours at minute 17 UTC (when enabled)","selected":len(chosen),"attempted":sum(results.values()),
               "notAttempted":len(chosen)-sum(results.values()),"stopReason":stop_reason,
