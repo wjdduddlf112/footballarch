@@ -60,7 +60,7 @@ class FallbackTests(unittest.TestCase):
             for i in range(2):
                 outcomes,photos,stage,errors=auto.route_batch(*args,root/str(i),time.monotonic()+300,blocked,Counter(),[5])
                 self.assertEqual(outcomes["example"]["status"],"no_free_profile_image")
-            self.assertEqual(calls,["primary","fallback","fallback"])
+            self.assertEqual(calls,["primary","fallback","discovery","fallback","discovery"])
             self.assertIn("www.wikidata.org",blocked)
 
     def test_discovery_after_both_routes_fail(self):
