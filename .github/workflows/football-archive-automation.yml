@@ -270,9 +270,78 @@ jobs:
           done
           exit 1
 
+  stage:
+    if: github.ref == 'refs/heads/main' && needs.collect.result == 'success' && needs.collect.outputs.changed == 'true' && vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH != 'true'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      branch: ${{ steps.stage.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: portrait-collection-report
+          path: /tmp/report
+      - name: Stage verified patch without pushing to main
+        id: stage
+        run: |
+          set -euo pipefail
+          BASE=$(find /tmp/report -name portrait-base -type f)
+          PATCH=$(find /tmp/report -name portrait.patch -type f)
+          test "$(git rev-parse HEAD)" = "$(cat "$BASE")"
+          node scripts/player-portrait-inventory.mjs --competition-top-class > /tmp/scope-before.json
+          git apply --check --index "$PATCH"
+          git apply --index "$PATCH"
+          git diff --cached --check
+          git diff --cached --name-only | python -c 'import sys; paths=sys.stdin.read().splitlines(); assert paths and all(p in ("data/portraits-external.json","data/portraits.json","audit/player-portrait-sources-2026-12.json") or p.startswith(("data/players/","assets/collection/portraits/")) for p in paths),paths'
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          from PIL import Image
+          scope={p["id"] for p in json.load(open("/tmp/scope-before.json"))["missing"]}
+          before=json.loads(subprocess.check_output(["git","show","HEAD:data/portraits.json"]))
+          after=json.load(open("data/portraits.json"))
+          audit=json.load(open("audit/player-portrait-sources-2026-12.json"))
+          ids=set(after)-set(before)
+          assert ids and ids<=scope
+          assert all(after.get(k)==v for k,v in before.items())
+          for i in ids:
+              p=Path(after[i]["image"])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==audit[i]["sha256"]
+              assert audit[i]["imageIdentity"]=="commons_structured_depiction"
+              assert all(after[i].get(k) for k in ("license","credit","source"))
+              with Image.open(p) as im:
+                  im.load()
+                  assert im.format=="WEBP"
+          print("Validated new scoped portraits:",len(ids))
+          PY
+          node scripts/build-player-directory.mjs
+          git diff --exit-code -- data/players
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Register verified Competition Top Class portraits'
+          BRANCH="automation/top-class-portraits-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "Verified patch staged on $BRANCH; open PR and run required CI before merging." >> "$GITHUB_STEP_SUMMARY"
+
   report:
     if: always() && github.ref == 'refs/heads/main'
-    needs: [validate, collect, publish]
+    needs: [validate, collect, publish, stage]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -292,6 +361,8 @@ jobs:
           PUBLISH: ${{ needs.publish.result }}
           ENABLED: ${{ vars.FOOTBALL_ARCHIVE_AUTO_PUBLISH }}
           SHA: ${{ needs.publish.outputs.sha }}
+          STAGED_BRANCH: ${{ needs.stage.outputs.branch }}
+          STAGE: ${{ needs.stage.result }}
         run: |
           python scripts/automation-run-report.py
           if git ls-remote --exit-code origin refs/heads/automation-state; then
