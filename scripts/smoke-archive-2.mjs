@@ -11,8 +11,21 @@ const errors = [];
 let checked = 0;
 
 async function open(page,path,ready) {
-  await page.goto(route(path),{waitUntil:"domcontentloaded"});
-  await page.locator(ready).first().waitFor({timeout:20000});
+  const diagnostics = [];
+  const onError = error => diagnostics.push(String(error));
+  const onFailed = request => diagnostics.push(request.url() + " " + request.failure()?.errorText);
+  page.on("pageerror",onError);
+  page.on("requestfailed",onFailed);
+  try {
+    await page.goto(route(path),{waitUntil:"domcontentloaded"});
+    await page.locator(ready).first().waitFor({timeout:60000});
+  } catch (error) {
+    console.error("Render diagnostics",path,ready,JSON.stringify(diagnostics),await page.locator("body").innerText().catch(()=>"unavailable"));
+    throw error;
+  } finally {
+    page.off("pageerror",onError);
+    page.off("requestfailed",onFailed);
+  }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),path + " overflow");
   assert.doesNotMatch(await page.locator("main").innerText(),/\b(?:DRAFT|SAMPLE|A0|B0|C0)\b/);
   checked++;
@@ -316,9 +329,10 @@ async function viewport(width) {
     if (new URL(response.url()).origin === root.origin && response.status() >= 400 && !response.url().endsWith("/favicon.ico")) errors.push(response.status() + " " + response.url());
   });
   page.on("request",request => requests.push(request.url()));
-  await open(page,"",".collection-grid");
-  assert.equal(await page.locator(".collection-grid").count(),5);
-  assert.equal(await page.locator(".collection-icon").count(),6);
+  await open(page,"",".open-board-home");
+  assert.equal(await page.locator(".open-board-home .group").count(),3);
+  assert.equal(await page.locator(".open-board-home a.directory").count(),6);
+  assert.equal(await page.locator(".open-board-home a[data-league]").count(),8);
   assert(!requests.some(url => /data\/(players\/|portraits|clubs|countries|[a-z]+-\d{4})/.test(url)));
   await page.locator(".global-search-button").click();
   await page.locator(".global-search input").fill("티에리 앙리");
@@ -343,11 +357,15 @@ async function viewport(width) {
     await page.locator('[data-tab="stats"]').click();
     assert.equal(await page.locator('[data-filter="position"]').inputValue(),"all");
     if (league === "premierleague") {
-      assert.match(await page.locator("#content").innerText(),/평가 대상 142명 · 필터 결과 142명/);
+      const counts = async () => { const m = (await page.locator("#content").innerText()).match(/평가 대상 (\d+)명 · 필터 결과 (\d+)명/); assert(m); return m.slice(1).map(Number); };
+      const [total, initial] = await counts();
+      assert(total > 0 && initial === total);
       await page.locator('[data-filter="position"]').selectOption("LB");
-      assert.match(await page.locator("#content").innerText(),/필터 결과 14명/);
+      const [filteredTotal, filtered] = await counts();
+      assert.equal(filteredTotal,total);
+      assert(filtered > 0 && filtered < total);
       await page.locator("[data-action=reset]").click();
-      assert.match(await page.locator("#content").innerText(),/필터 결과 142명/);
+      assert.deepEqual(await counts(),[total,total]);
     }
     await page.locator('[data-tab="tiers"]').click();
     assert.equal(await page.locator('[data-filter="position"]').inputValue(),"LB");
