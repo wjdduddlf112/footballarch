@@ -1,3 +1,3 @@
 import {verifyLaLigaPRSeason} from "./verify-laliga-pr-browser.mjs";
 
-await verifyLaLigaPRSeason("2008-09",129);
+await verifyLaLigaPRSeason("2008-09",131);
