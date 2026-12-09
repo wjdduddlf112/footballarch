@@ -101,4 +101,14 @@ assert.deepEqual(d.bestXi,audit.bestXiAfter);
 const ed=JSON.parse(readFileSync("data/manager-assessments.json","utf8")).editions["premierleague-2013-14"];
 assert.deepEqual(ed.seasonWeights,[60,30,10]);assert.deepEqual(ed,additional.manager.after);
 assert.equal(ed.rankings.length,8);assert.equal(ed.rankings.filter(x=>x.bestManager).length,1);assert.equal(ed.rankings[0].id,"m-club-b58012053fbca744");
+const world=JSON.parse(readFileSync("data/world-index.json","utf8"));
+const eligibility=world.seasons["2013-14"].sourceEligibilityByCompetition.premierleague;
+assert.equal(eligibility.candidateCount,52);
+assert.equal(eligibility.candidates.length,52);
+assert.equal(new Set(eligibility.candidates.map(x=>x.sourceId)).size,52);
+for(const row of eligibility.candidates){
+ const p=d.players.find(x=>x.id===row.sourceId);
+ assert(p && ["S","A+","A","A-"].includes(p.tier));
+ assert.deepEqual([row.position,row.tier,row.rank,row.clubId,row.qualified],[p.position,p.tier,p.rank,p.club,true]);
+}
 console.log("PASS 2013-14: 7 UEFA clubs, 132 candidates, ranks, tactical XI, 8 managers (STRUCTURAL ONLY)");
