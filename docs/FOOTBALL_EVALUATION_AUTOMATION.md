@@ -48,3 +48,19 @@ Each player-season has a separate inference call and is checkpointed to disk. Mo
 - Production data modification or approval.
 
 A report with held items is not an evaluation-complete result. No production changes may be inferred from it. Use a separate reviewed patch workflow for eventual modification.
+
+## Accuracy-first benchmark (La Liga 1999-00)
+
+```sh
+node scripts/football-quality.mjs --self-test
+node scripts/football-blind-tasks.mjs laliga 1999-00 automation/evidence/laliga-1999-00-recognition.json > blind-tasks.json
+node scripts/football-quality.mjs data/laliga-1999-00.json prediction.json reference.json > quality.json
+```
+
+The blind task file contains names, IDs, target club, an unverified position nomination, role-specific research prompts, the three assessment seasons and sourced positive recognition hints. It excludes archive tiers, ranks, Best XI and existing evaluation rationales. The historical recognition registry is a manually checked partial set of 38 observations across 22 of the 168 baseline candidates; it is not a complete evaluation. ESM covers multiple competitions and must not be mistaken for league-only performance. Don Balón and ESM reprints are not new independent origins. No award is not evidence of poor performance.
+
+The benchmark needs two separate outputs, one by the blind evaluator and one by an independent reference reviewer. Both must have matching competition, season and baseline commit, and `players` objects keyed by actual candidate IDs. Prediction requires `kind: "blind_prediction"`, `blindToExisting: true`, `evaluator`; reference requires `kind: "independent_review"`, `blindToExisting: true`, `reviewer`. Each player record requires tier, rank, position, rationale, identityVerified, positionVerified and evidence keyed by season and criterion (performance, positionStats, tacticalImpact, contemporaryReview, consistency). Reference records additionally require reviewStatus="independently_reviewed". Each criterion contains judgment and sources with type, season, origin, url, excerpt, quote, claim; contemporary reports and match analyses also require publicationDate, season awards require awardScope="season". See synthetic fixture in the quality script for structure. No synthetic data is a real reference. Source declarations and literal quote matching are only structural checks; external review of source content, provenance and interpretation remains necessary.
+
+Pilot target: complete position cohorts and full coverage; exact tier agreement >=80%, within one step >=95%, no unresolved >=2-tier discrepancy. The implementation conservatively blocks threshold success for any >=2-tier discrepancy until it is resolved. Metrics are null if no valid comparison exists. The benchmark never authorizes release, even when thresholds pass. Validate on independent subsequent seasons, including a different data era, before considering production automation. Manager, candidate completeness, actual tactical positions and Best XI require separate validation. Do not calibrate on the current archive tiers or the final holdout.
+
+Next development dependencies: collect reliable match reports and earlier season individual records; run local inference; obtain independently reviewed reference labels; compare disagreements; calibrate using separate development and holdout sets. The standalone dashboard displays the actual pilot quality snapshot, not a live model inference progress feed.
