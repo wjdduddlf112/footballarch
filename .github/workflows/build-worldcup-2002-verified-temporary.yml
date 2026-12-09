@@ -37,7 +37,7 @@ jobs:
             const p = read('data/players/profiles/' + playerBucket(canonical) + '.json')[canonical];
             const record = p.records.find(x => x.competition === 'worldcup' && x.season === '2002' && x.sourceId === id);
             assert.ok(record, id);
-            const row = master[canonical] ||= {nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born};
+            const row = master[canonical] ||= {nameKo:p.nameKo,nameOriginal:p.nameOriginal,born:p.born,previousIds:[]};
             if (row.sourceKeys) row.sourceKeys = row.sourceKeys.filter(k=>k!==key);
             row.archivedRecords ||= [];
             if (!row.archivedRecords.some(x=>x.competition==='worldcup' && x.season==='2002' && x.sourceId===id))
