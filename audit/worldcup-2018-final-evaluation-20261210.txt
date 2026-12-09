@@ -1,0 +1,455 @@
+STATUS: COMPLETE
+FOOTBALL ARCHIVE — FIFA WORLD CUP 2018 독립 최종 평가 / 수정 전담 GPT 실행 명세
+기준일: 2026-12-10 | 대회 ID: worldcup | year: 2018 | player meta.season: 2017-18 | manager season: 2018
+저장소: https://github.com/wjdduddlf112/footballarch
+브랜치: main
+기준 커밋 SHA: fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+기준 커밋 URL: https://github.com/wjdduddlf112/footballarch/commit/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+서비스: https://wjdduddlf112.github.io/footballarch/
+범위: 2018 월드컵 본선 100%; 16강 대표팀만. 조회 전용 평가이며 저장소 변경, 테스트, 커밋, 배포는 하지 않았다. 평가 확정값은 아래 표가 단일 권위 원본이다.
+
+[1] 실제 기준 파일과 동기화 범위
+data/worldcup-2018.json | 선수·순위·포지션·후보·bestXi·elite·topClass 및 평가 메타데이터 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/worldcup-2018.json
+data/managers/worldcup-2018.json | eligibleTeams/matches 보존, evaluations 신규 채움 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/managers/worldcup-2018.json
+data/manager-assessments.json | editions[worldcup-2018] 기존 rankings 대체 및 context/status/held 정리; world 변경 금지 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-assessments.json
+data/manager-master.json | 감독 ID 및 정체성 조회용, 변경 없음 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-master.json
+data/player-master.json | 선수 ID 연결 확인용, 기존 정체성 보호 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/player-master.json
+data/world-index.json | 2017-18 통합 데이터 참조; 기존 통합 티어·순위·Best XI 변경 금지 | https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/world-index.json
+파생 선수 디렉터리 및 후보 연계는 저장소의 기존 생성 경로만 사용. 존재하지 않는 경로를 새로 만들지 말 것. data/world-index.json의 2017-18은 reviewCoverage candidateCount 269/gradedCount 269/worldClassCount 52이고 candidates는 52행; 월드컵 source ID 직접 참조가 없으므로 World Class 목록을 후보 원천 목록으로 오인하지 말 것.
+
+[2] 완료 수 및 집계
+선수: 기존 268명 전원 평가, 신규 3명 평가, 최종 적격 271명 중 271명 평가 완료. 유지 76 / 변경 192 / 추가 3 / 제외 0 / 미평가 0. 유지·변경은 (주 포지션, 티어, 해당 포지션 순위) 전체 일치 기준이며 순위만 변경도 포함. 기존 후보 268명과 누락 기록 40명의 적격성 검토 범위는 기존 후보 규칙 및 실제 슬롯이다.
+감독: 경기 기록상 16명 검토 / 적격 15명 / 평가 완료 15명 / 미평가 0 / 제외 1명(이에로). 대회별 evaluations 기준 신규 15명, 통합 기존 잠정 rankings 기준 유지 12명·변경 3명·제외 1명(티어/순위 기준). 근거 및 상태는 적격 전원 갱신.
+대회별 선수 티어 분포: S 5, A+ 23, A 35, A- 38, B+ 63, B 63, B- 18, C+ 19, C 4, C- 3, D 0
+포지션별 수: GK 19, CB 46, LB 23, RB 28, DM 26, CM 32, CAM 14, LW 25, RW 24, ST 34
+국가별 수: ARG 17, BEL 18, BRA 17, COL 16, CRO 19, DEN 16, ENG 18, ESP 15, FRA 20, JPN 17, MEX 15, POR 16, RUS 17, SUI 16, SWE 17, URU 17
+Competition Top Class: 105 -> 101 (유입 4, 이탈 8). elite(S/A+): 33 -> 28. 순위는 동일 주 포지션 내 1부터 연속이며 티어는 내림차순.
+
+[3] 선수 전원 최종값 / 기존값 대조 (271행)
+형식: ID | 이름 | 기존 포지션/티어/순위 | 최종 포지션/티어/순위 | 처리. ADD는 기존 행 없음. 이름은 원본 name 값, 신규는 공식 등록명. 모든 순위는 각 포지션 내부 순위. 아래 표는 유지 행 포함 전수 평가 결과이자 정확한 변경 목록이다.
+
+## GK
+wc18-bel-01 | Thibaut Courtois | GK/S/1 | GK/S/1 | KEEP
+wc18-den-01 | Kasper Schmeichel | GK/A+/3 | GK/A+/2 | CHANGE
+wc18-mex-13 | Guillermo Ochoa | GK/A+/7 | GK/A+/3 | CHANGE
+wc18-cro-23 | Danijel Subašić | GK/A+/2 | GK/A+/4 | CHANGE
+wc18-eng-01 | Jordan Pickford | GK/A+/4 | GK/A+/5 | CHANGE
+wc18-fra-01 | Hugo Lloris | GK/A+/5 | GK/A+/6 | CHANGE
+wc18-rus-01 | Igor Akinfeev | GK/A+/6 | GK/A/7 | CHANGE
+wc18-sui-01 | Yann Sommer | GK/A/9 | GK/A/8 | CHANGE
+wc18-swe-01 | Robin Olsen | GK/A/8 | GK/A/9 | CHANGE
+wc18-col-01 | David Ospina | GK/A-/12 | GK/A/10 | CHANGE
+wc18-uru-01 | Fernando Muslera | GK/A-/11 | GK/A-/11 | KEEP
+wc18-bra-01 | Alisson | GK/A-/10 | GK/A-/12 | CHANGE
+wc18-por-01 | Rui Patrício | GK/B+/13 | GK/B+/13 | KEEP
+wc18-arg-12 | Franco Armani | GK/B/14 | GK/B/14 | KEEP
+wc18-fra-16 | Steve Mandanda | GK/B/15 | GK/B/15 | KEEP
+wc18-cro-12 | Lovre Kalinić | GK/B/16 | GK/B/16 | KEEP
+wc18-jpn-01 | Eiji Kawashima | GK/B-/17 | GK/B-/17 | KEEP
+wc18-esp-01 | David de Gea | GK/C+/18 | GK/C-/18 | CHANGE
+wc18-arg-23 | Willy Caballero | GK/C-/19 | GK/C-/19 | KEEP
+
+## CB
+wc18-fra-04 | Raphaël Varane | CB/A+/1 | CB/A+/1 | KEEP
+wc18-uru-03 | Diego Godín | CB/A+/2 | CB/A+/2 | KEEP
+wc18-bra-02 | Thiago Silva | CB/A+/3 | CB/A+/3 | KEEP
+wc18-col-13 | Yerry Mina | CB/A+/4 | CB/A+/4 | KEEP
+wc18-cro-21 | Domagoj Vida | CB/A/9 | CB/A/5 | CHANGE
+wc18-cro-06 | Dejan Lovren | CB/A/8 | CB/A/6 | CHANGE
+wc18-swe-04 | Andreas Granqvist | CB/A+/5 | CB/A/7 | CHANGE
+wc18-eng-06 | Harry Maguire | CB/A+/6 | CB/A/8 | CHANGE
+wc18-fra-05 | Samuel Umtiti | CB/A/7 | CB/A/9 | CHANGE
+wc18-uru-02 | José Giménez | CB/A/11 | CB/A/10 | CHANGE
+wc18-bel-02 | Toby Alderweireld | CB/A/12 | CB/A/11 | CHANGE
+wc18-eng-05 | John Stones | CB/A/14 | CB/A/12 | CHANGE
+wc18-bra-03 | Miranda | CB/A/10 | CB/A/13 | CHANGE
+wc18-bel-05 | Jan Vertonghen | CB/A/13 | CB/A/14 | CHANGE
+wc18-den-04 | Simon Kjær | CB/A-/21 | CB/A-/15 | CHANGE
+wc18-col-23 | Davinson Sánchez | CB/A-/18 | CB/A-/16 | CHANGE
+wc18-sui-05 | Manuel Akanji | CB/A-/19 | CB/A-/17 | CHANGE
+wc18-swe-03 | Victor Lindelöf | CB/A-/22 | CB/A-/18 | CHANGE
+wc18-rus-04 | Sergei Ignashevich | CB/A/15 | CB/A-/19 | CHANGE
+wc18-eng-02 | Kyle Walker | CB/A-/24 | CB/A-/20 | CHANGE
+wc18-por-03 | Pepe | CB/A-/16 | CB/A-/21 | CHANGE
+wc18-jpn-22 | Maya Yoshida | CB/A-/20 | CB/A-/22 | CHANGE
+wc18-rus-03 | Ilya Kutepov | CB/A-/17 | CB/A-/23 | CHANGE
+wc18-den-06 | Andreas Christensen | CB/A-/23 | CB/B+/24 | CHANGE
+wc18-bel-04 | Vincent Kompany | CB/A-/25 | CB/B+/25 | CHANGE
+wc18-esp-15 | Sergio Ramos | CB/B+/27 | CB/B+/26 | CHANGE
+wc18-bel-20 | Dedryck Boyata | NONE | CB/B+/27 | ADD
+wc18-esp-03 | Gerard Piqué | CB/B/31 | CB/B+/28 | CHANGE
+wc18-mex-03 | Carlos Salcedo | CB/B+/26 | CB/B+/29 | CHANGE
+wc18-jpn-03 | Gen Shoji | CB/B+/29 | CB/B+/30 | CHANGE
+wc18-sui-22 | Fabian Schär | CB/B+/28 | CB/B+/31 | CHANGE
+wc18-mex-15 | Héctor Moreno | CB/B+/30 | CB/B+/32 | CHANGE
+wc18-den-13 | Mathias Jørgensen | CB/B/34 | CB/B+/33 | CHANGE
+wc18-arg-16 | Marcos Rojo | CB/B/33 | CB/B+/34 | CHANGE
+wc18-por-06 | José Fonte | CB/B/32 | CB/B/35 | CHANGE
+wc18-mex-02 | Hugo Ayala | CB/B/35 | CB/B/36 | CHANGE
+wc18-sui-20 | Johan Djourou | CB/B/36 | CB/B/37 | CHANGE
+wc18-swe-18 | Pontus Jansson | CB/B/39 | CB/B/38 | CHANGE
+wc18-fra-03 | Presnel Kimpembe | CB/B/42 | CB/B/39 | CHANGE
+wc18-uru-19 | Sebastián Coates | CB/B/40 | CB/B/40 | KEEP
+wc18-col-03 | Óscar Murillo | CB/B/38 | CB/B/41 | CHANGE
+wc18-jpn-20 | Tomoaki Makino | CB/B/37 | CB/B/42 | CHANGE
+wc18-cro-05 | Vedran Ćorluka | CB/B/41 | CB/B/43 | CHANGE
+wc18-arg-17 | Nicolás Otamendi | CB/B-/43 | CB/B-/44 | CHANGE
+wc18-eng-16 | Phil Jones | NONE | CB/B-/45 | ADD
+wc18-rus-14 | Vladimir Granat | CB/C+/44 | CB/C+/46 | CHANGE
+
+## LB
+wc18-fra-21 | Lucas Hernandez | LB/A/1 | LB/A/1 | KEEP
+wc18-esp-18 | Jordi Alba | LB/A-/3 | LB/A-/2 | CHANGE
+wc18-bra-12 | Marcelo | LB/A-/2 | LB/A-/3 | CHANGE
+wc18-swe-06 | Ludwig Augustinsson | LB/A-/5 | LB/A-/4 | CHANGE
+wc18-jpn-05 | Yuto Nagatomo | LB/A-/6 | LB/A-/5 | CHANGE
+wc18-uru-17 | Diego Laxalt | LB/A-/4 | LB/A-/6 | CHANGE
+wc18-sui-13 | Ricardo Rodríguez | LB/B+/10 | LB/A-/7 | CHANGE
+wc18-eng-18 | Ashley Young | LB/A-/8 | LB/B+/8 | CHANGE
+wc18-por-05 | Raphaël Guerreiro | LB/B/17 | LB/B+/9 | CHANGE
+wc18-cro-03 | Ivan Strinić | LB/B+/13 | LB/B+/10 | CHANGE
+wc18-mex-23 | Jesús Gallardo | LB/B+/12 | LB/B+/11 | CHANGE
+wc18-col-17 | Johan Mojica | LB/B+/9 | LB/B+/12 | CHANGE
+wc18-rus-13 | Fyodor Kudryashov | LB/B+/15 | LB/B+/13 | CHANGE
+wc18-den-17 | Jens Stryger Larsen | LB/B+/14 | LB/B+/14 | KEEP
+wc18-arg-03 | Nicolás Tagliafico | LB/B+/11 | LB/B+/15 | CHANGE
+wc18-bra-06 | Filipe Luís | LB/B+/16 | LB/B+/16 | KEEP
+wc18-rus-18 | Yuri Zhirkov | LB/B/18 | LB/B/17 | CHANGE
+wc18-bel-11 | Yannick Carrasco | LB/B/19 | LB/B/18 | CHANGE
+wc18-eng-03 | Danny Rose | LB/B/21 | LB/B/19 | CHANGE
+wc18-cro-22 | Josip Pivarić | LB/B/22 | LB/B/20 | CHANGE
+wc18-den-05 | Jonas Knudsen | LB/B/20 | LB/B/21 | CHANGE
+wc18-swe-05 | Martin Olsson | LB/C+/23 | LB/C+/22 | CHANGE
+wc18-fra-22 | Benjamin Mendy | LB/C/24 | LB/C/23 | CHANGE
+
+## RB
+wc18-eng-12 | Kieran Trippier | RB/A+/1 | RB/A+/1 | KEEP
+wc18-rus-02 | Mário Fernandes | RB/A+/2 | RB/A+/2 | KEEP
+wc18-bel-15 | Thomas Meunier | RB/A/4 | RB/A/3 | CHANGE
+wc18-cro-02 | Šime Vrsaljko | RB/A/5 | RB/A/4 | CHANGE
+wc18-fra-02 | Benjamin Pavard | RB/A/3 | RB/A/5 | CHANGE
+wc18-jpn-19 | Hiroki Sakai | RB/A-/6 | RB/A-/6 | KEEP
+wc18-uru-22 | Martín Cáceres | RB/A-/7 | RB/A-/7 | KEEP
+wc18-bel-22 | Nacer Chadli | LB/A-/7 | RB/A-/8 | CHANGE
+wc18-den-14 | Henrik Dalsgaard | RB/B+/8 | RB/B+/9 | CHANGE
+wc18-swe-02 | Mikael Lustig | RB/B+/11 | RB/B+/10 | CHANGE
+wc18-col-04 | Santiago Arias | RB/B+/9 | RB/B+/11 | CHANGE
+wc18-bra-22 | Fagner | RB/B+/10 | RB/B+/12 | CHANGE
+wc18-sui-02 | Stephan Lichtsteiner | RB/B+/13 | RB/B+/13 | KEEP
+wc18-esp-04 | Nacho | RB/B+/14 | RB/B+/14 | KEEP
+wc18-mex-21 | Edson Álvarez | RB/B+/12 | RB/B+/15 | CHANGE
+wc18-arg-02 | Gabriel Mercado | RB/B/15 | RB/B+/16 | CHANGE
+wc18-esp-02 | Dani Carvajal | RB/B/17 | RB/B/17 | KEEP
+wc18-por-21 | Cédric | RB/B/16 | RB/B/18 | CHANGE
+wc18-uru-04 | Guillermo Varela | RB/B/18 | RB/B/19 | CHANGE
+wc18-por-15 | Ricardo Pereira | RB/B/19 | RB/B/20 | CHANGE
+wc18-swe-16 | Emil Krafth | RB/B/20 | RB/B/21 | CHANGE
+wc18-eng-22 | Trent Alexander-Arnold | RB/B/23 | RB/B/22 | CHANGE
+wc18-bra-14 | Danilo | RB/B/21 | RB/B/23 | CHANGE
+wc18-cro-13 | Tin Jedvaj | RB/B/22 | RB/B/24 | CHANGE
+wc18-arg-18 | Eduardo Salvio | RB/B-/24 | RB/B-/25 | CHANGE
+wc18-fra-19 | Djibril Sidibé | RB/B-/26 | RB/B-/26 | KEEP
+wc18-sui-06 | Michael Lang | RB/B-/25 | RB/B-/27 | CHANGE
+wc18-rus-23 | Igor Smolnikov | RB/C-/27 | RB/C-/28 | CHANGE
+
+## DM
+wc18-fra-13 | N'Golo Kanté | DM/A+/1 | DM/A+/1 | KEEP
+wc18-bel-06 | Axel Witsel | DM/A/4 | DM/A/2 | CHANGE
+wc18-bra-05 | Casemiro | DM/A/2 | DM/A/3 | CHANGE
+wc18-cro-11 | Marcelo Brozović | DM/A/3 | DM/A/4 | CHANGE
+wc18-uru-14 | Lucas Torreira | DM/A/6 | DM/A/5 | CHANGE
+wc18-eng-08 | Jordan Henderson | DM/A/5 | DM/A/6 | CHANGE
+wc18-esp-05 | Sergio Busquets | DM/B+/9 | DM/A-/7 | CHANGE
+wc18-den-08 | Thomas Delaney | DM/B+/11 | DM/A-/8 | CHANGE
+wc18-rus-11 | Roman Zobnin | DM/A-/7 | DM/A-/9 | CHANGE
+wc18-col-05 | Wilmar Barrios | DM/A-/8 | DM/A-/10 | CHANGE
+wc18-jpn-17 | Makoto Hasebe | DM/B+/14 | DM/A-/11 | CHANGE
+wc18-por-14 | William Carvalho | DM/B+/10 | DM/B+/12 | CHANGE
+wc18-mex-18 | Andrés Guardado | DM/B+/13 | DM/B+/13 | KEEP
+wc18-sui-11 | Valon Behrami | DM/B+/12 | DM/B+/14 | CHANGE
+wc18-eng-04 | Eric Dier | DM/B/15 | DM/B/15 | KEEP
+wc18-fra-15 | Steven Nzonzi | DM/B/18 | DM/B/16 | CHANGE
+wc18-cro-19 | Milan Badelj | DM/B/19 | DM/B/17 | CHANGE
+wc18-bel-19 | Mousa Dembélé | DM/B/17 | DM/B/18 | CHANGE
+wc18-jpn-16 | Hotaru Yamaguchi | DM/B/16 | DM/B/19 | CHANGE
+wc18-arg-14 | Javier Mascherano | DM/B-/20 | DM/B-/20 | KEEP
+wc18-bra-17 | Fernandinho | DM/B-/22 | DM/B-/21 | CHANGE
+wc18-col-06 | Carlos Sánchez | DM/B-/21 | DM/B-/22 | CHANGE
+wc18-sui-17 | Denis Zakaria | DM/C+/25 | DM/C+/23 | CHANGE
+wc18-mex-04 | Rafael Márquez | DM/C+/23 | DM/C+/24 | CHANGE
+wc18-arg-05 | Lucas Biglia | DM/C+/24 | DM/C+/25 | CHANGE
+wc18-den-07 | William Kvist | DM/C+/26 | DM/C+/26 | KEEP
+
+## CM
+wc18-bel-07 | Kevin De Bruyne | CM/A+/1 | CM/A+/1 | KEEP
+wc18-fra-06 | Paul Pogba | CM/A+/2 | CM/A+/2 | KEEP
+wc18-cro-07 | Ivan Rakitić | CM/A+/3 | CM/A/3 | CHANGE
+wc18-sui-10 | Granit Xhaka | CM/A-/6 | CM/A-/4 | CHANGE
+wc18-swe-08 | Albin Ekdal | CM/A-/8 | CM/A-/5 | CHANGE
+wc18-jpn-07 | Gaku Shibasaki | CM/A-/4 | CM/A-/6 | CHANGE
+wc18-uru-06 | Rodrigo Bentancur | CM/A-/5 | CM/A-/7 | CHANGE
+wc18-eng-07 | Jesse Lingard | CM/A-/10 | CM/A-/8 | CHANGE
+wc18-bel-08 | Marouane Fellaini | CM/A-/11 | CM/A-/9 | CHANGE
+wc18-bra-15 | Paulinho | CM/A-/9 | CM/B+/10 | CHANGE
+wc18-mex-16 | Héctor Herrera | CM/A-/7 | CM/B+/11 | CHANGE
+wc18-arg-07 | Éver Banega | CM/B+/15 | CM/B+/12 | CHANGE
+wc18-eng-20 | Dele Alli | CM/B+/17 | CM/B+/13 | CHANGE
+wc18-uru-15 | Matías Vecino | CM/B+/13 | CM/B+/14 | CHANGE
+wc18-swe-07 | Sebastian Larsson | CM/B+/14 | CM/B+/15 | CHANGE
+wc18-rus-08 | Yury Gazinsky | CM/B+/18 | CM/B+/16 | CHANGE
+wc18-rus-07 | Daler Kuzyayev | CM/B+/16 | CM/B+/17 | CHANGE
+wc18-col-16 | Jefferson Lerma | CM/B+/12 | CM/B+/18 | CHANGE
+wc18-eng-21 | Ruben Loftus-Cheek | CM/B+/19 | CM/B+/19 | KEEP
+wc18-bel-17 | Youri Tielemans | CM/B/27 | CM/B/20 | CHANGE
+wc18-fra-12 | Corentin Tolisso | CM/B/25 | CM/B/21 | CHANGE
+wc18-por-08 | João Moutinho | CM/B/23 | CM/B/22 | CHANGE
+wc18-den-19 | Lasse Schöne | CM/B/21 | CM/B/23 | CHANGE
+wc18-esp-08 | Koke | CM/B/20 | CM/B/24 | CHANGE
+wc18-eng-17 | Fabian Delph | NONE | CM/B/25 | ADD
+wc18-col-15 | Mateus Uribe | CM/B/24 | CM/B/26 | CHANGE
+wc18-cro-08 | Mateo Kovačić | CM/B/28 | CM/B/27 | CHANGE
+wc18-swe-13 | Gustav Svensson | CM/B/26 | CM/B/28 | CHANGE
+wc18-esp-10 | Thiago | CM/B/29 | CM/B/29 | KEEP
+wc18-arg-15 | Enzo Pérez | CM/B/22 | CM/B/30 | CHANGE
+wc18-por-23 | Adrien Silva | CM/B-/30 | CM/B-/31 | CHANGE
+wc18-bra-08 | Renato Augusto | CM/C+/31 | CM/C+/32 | CHANGE
+
+## CAM
+wc18-cro-10 | Luka Modrić | CAM/S/1 | CAM/S/1 | KEEP
+wc18-fra-07 | Antoine Griezmann | CAM/S/2 | CAM/S/2 | KEEP
+wc18-bra-11 | Philippe Coutinho | CAM/A+/3 | CAM/A+/3 | KEEP
+wc18-esp-22 | Isco | CAM/A/6 | CAM/A+/4 | CHANGE
+wc18-col-20 | Juan Fernando Quintero | CAM/A/5 | CAM/A/5 | KEEP
+wc18-rus-17 | Aleksandr Golovin | CAM/A+/4 | CAM/A/6 | CHANGE
+wc18-den-10 | Christian Eriksen | CAM/A/7 | CAM/A/7 | KEEP
+wc18-mex-11 | Carlos Vela | CAM/A-/8 | CAM/A-/8 | KEEP
+wc18-jpn-10 | Shinji Kagawa | CAM/A-/9 | CAM/A-/9 | KEEP
+wc18-cro-09 | Andrej Kramarić | CAM/B+/10 | CAM/B+/10 | KEEP
+wc18-jpn-04 | Keisuke Honda | CAM/B+/11 | CAM/B+/11 | KEEP
+wc18-sui-15 | Blerim Džemaili | CAM/B/12 | CAM/B/12 | KEEP
+wc18-rus-15 | Aleksei Miranchuk | CAM/C+/13 | CAM/C+/13 | KEEP
+wc18-fra-18 | Nabil Fekir | CAM/C+/14 | CAM/C+/14 | KEEP
+
+## LW
+wc18-bel-10 | Eden Hazard | LW/S/1 | LW/S/1 | KEEP
+wc18-bra-10 | Neymar | LW/A+/3 | LW/A+/2 | CHANGE
+wc18-cro-04 | Ivan Perišić | LW/A+/2 | LW/A+/3 | CHANGE
+wc18-rus-06 | Denis Cheryshev | LW/A+/4 | LW/A/4 | CHANGE
+wc18-jpn-14 | Takashi Inui | LW/A/5 | LW/A/5 | KEEP
+wc18-mex-22 | Hirving Lozano | LW/A/6 | LW/A/6 | KEEP
+wc18-swe-10 | Emil Forsberg | LW/A/7 | LW/A-/7 | CHANGE
+wc18-fra-14 | Blaise Matuidi | LW/A-/8 | LW/A-/8 | KEEP
+wc18-col-10 | James Rodríguez | LW/B+/12 | LW/B+/9 | CHANGE
+wc18-arg-11 | Ángel Di María | LW/B+/11 | LW/B+/10 | CHANGE
+wc18-sui-14 | Steven Zuber | LW/B+/10 | LW/B+/11 | CHANGE
+wc18-esp-06 | Andrés Iniesta | LW/B+/9 | LW/B/12 | CHANGE
+wc18-por-10 | João Mário | LW/B/13 | LW/B/13 | KEEP
+wc18-den-11 | Martin Braithwaite | LW/B/14 | LW/B/14 | KEEP
+wc18-den-23 | Pione Sisto | LW/B/15 | LW/B/15 | KEEP
+wc18-sui-07 | Breel Embolo | LW/B/16 | LW/B/16 | KEEP
+wc18-uru-07 | Cristian Rodríguez | LW/B/17 | LW/B/17 | KEEP
+wc18-esp-20 | Marco Asensio | LW/B/18 | LW/B/18 | KEEP
+wc18-uru-10 | Giorgian De Arrascaeta | LW/B-/19 | LW/B-/19 | KEEP
+wc18-bel-16 | Thorgan Hazard | LW/C+/24 | LW/C+/20 | CHANGE
+wc18-fra-08 | Thomas Lemar | LW/C+/25 | LW/C+/21 | CHANGE
+wc18-arg-08 | Marcos Acuña | LW/C+/20 | LW/C+/22 | CHANGE
+wc18-por-16 | Bruno Fernandes | LW/C+/21 | LW/C+/23 | CHANGE
+wc18-col-21 | José Izquierdo | LW/C+/23 | LW/C+/24 | CHANGE
+wc18-jpn-11 | Takashi Usami | LW/C+/22 | LW/C+/25 | CHANGE
+
+## RW
+wc18-fra-10 | Kylian Mbappé | RW/S/1 | RW/S/1 | KEEP
+wc18-col-11 | Juan Cuadrado | RW/A-/3 | RW/A/2 | CHANGE
+wc18-sui-23 | Xherdan Shaqiri | RW/A-/5 | RW/A-/3 | CHANGE
+wc18-bra-19 | Willian | RW/A-/2 | RW/A-/4 | CHANGE
+wc18-cro-18 | Ante Rebić | RW/A-/4 | RW/A-/5 | CHANGE
+wc18-bel-14 | Dries Mertens | RW/A-/7 | RW/B+/6 | CHANGE
+wc18-uru-08 | Nahitan Nández | RW/A-/6 | RW/B+/7 | CHANGE
+wc18-jpn-08 | Genki Haraguchi | RW/B+/12 | RW/B+/8 | CHANGE
+wc18-swe-17 | Viktor Claesson | RW/B+/8 | RW/B+/9 | CHANGE
+wc18-den-20 | Yussuf Poulsen | RW/B+/11 | RW/B+/10 | CHANGE
+wc18-por-20 | Ricardo Quaresma | RW/B+/13 | RW/B+/11 | CHANGE
+wc18-bra-07 | Douglas Costa | RW/B+/14 | RW/B+/12 | CHANGE
+wc18-mex-07 | Miguel Layún | RW/B+/9 | RW/B+/13 | CHANGE
+wc18-rus-19 | Aleksandr Samedov | RW/B+/10 | RW/B+/14 | CHANGE
+wc18-por-11 | Bernardo Silva | RW/B/16 | RW/B/15 | CHANGE
+wc18-esp-21 | David Silva | RW/B/15 | RW/B/16 | CHANGE
+wc18-uru-05 | Carlos Sánchez | RW/B/17 | RW/B/17 | KEEP
+wc18-fra-11 | Ousmane Dembélé | RW/B/18 | RW/B/18 | KEEP
+wc18-arg-22 | Cristian Pavón | RW/B-/20 | RW/B-/19 | CHANGE
+wc18-arg-13 | Maximiliano Meza | RW/B-/19 | RW/B-/20 | CHANGE
+wc18-cro-20 | Marko Pjaca | RW/C+/21 | RW/C+/21 | KEEP
+wc18-mex-17 | Jesús Manuel Corona | RW/C+/22 | RW/C+/22 | KEEP
+wc18-jpn-21 | Gōtoku Sakai | RW/C/23 | RW/C/23 | KEEP
+wc18-swe-21 | Jimmy Durmaz | RW/C/24 | RW/C/24 | KEEP
+
+## ST
+wc18-eng-09 | Harry Kane | ST/A+/1 | ST/A+/1 | KEEP
+wc18-uru-21 | Edinson Cavani | ST/A+/3 | ST/A+/2 | CHANGE
+wc18-bel-09 | Romelu Lukaku | ST/A+/2 | ST/A+/3 | CHANGE
+wc18-cro-17 | Mario Mandžukić | ST/A+/4 | ST/A+/4 | KEEP
+wc18-por-07 | Cristiano Ronaldo | ST/A+/5 | ST/A+/5 | KEEP
+wc18-uru-09 | Luis Suárez | ST/A/6 | ST/A/6 | KEEP
+wc18-arg-10 | Lionel Messi | ST/A-/9 | ST/A/7 | CHANGE
+wc18-rus-22 | Artem Dzyuba | ST/A/8 | ST/A/8 | KEEP
+wc18-esp-19 | Diego Costa | ST/A/7 | ST/A/9 | CHANGE
+wc18-arg-19 | Sergio Agüero | ST/A-/10 | ST/B+/10 | CHANGE
+wc18-fra-09 | Olivier Giroud | ST/B+/14 | ST/B+/11 | CHANGE
+wc18-col-09 | Radamel Falcao | ST/B+/11 | ST/B+/12 | CHANGE
+wc18-mex-14 | Javier Hernández | ST/B+/12 | ST/B+/13 | CHANGE
+wc18-swe-20 | Ola Toivonen | ST/B+/13 | ST/B+/14 | CHANGE
+wc18-jpn-15 | Yuya Osako | ST/B+/15 | ST/B+/15 | KEEP
+wc18-eng-10 | Raheem Sterling | ST/B+/16 | ST/B+/16 | KEEP
+wc18-bra-20 | Roberto Firmino | ST/B/24 | ST/B/17 | CHANGE
+wc18-swe-09 | Marcus Berg | ST/B/17 | ST/B/18 | CHANGE
+wc18-den-09 | Nicolai Jørgensen | ST/B/18 | ST/B/19 | CHANGE
+wc18-sui-19 | Josip Drmić | ST/B/22 | ST/B/20 | CHANGE
+wc18-den-21 | Andreas Cornelius | ST/B/20 | ST/B/21 | CHANGE
+wc18-bel-21 | Michy Batshuayi | ST/B/25 | ST/B/22 | CHANGE
+wc18-esp-17 | Iago Aspas | ST/B/26 | ST/B/23 | CHANGE
+wc18-eng-19 | Marcus Rashford | ST/B/23 | ST/B/24 | CHANGE
+wc18-sui-09 | Haris Seferovic | ST/B/21 | ST/B/25 | CHANGE
+wc18-rus-10 | Fyodor Smolov | ST/B/19 | ST/B/26 | CHANGE
+wc18-bra-09 | Gabriel Jesus | ST/B-/27 | ST/B-/27 | KEEP
+wc18-por-17 | Gonçalo Guedes | ST/B-/28 | ST/B-/28 | KEEP
+wc18-por-09 | André Silva | ST/B-/29 | ST/B-/29 | KEEP
+wc18-col-07 | Carlos Bacca | ST/B-/30 | ST/B-/30 | KEEP
+wc18-uru-11 | Cristhian Stuani | ST/B-/31 | ST/B-/31 | KEEP
+wc18-mex-09 | Raúl Jiménez | ST/C+/33 | ST/C+/32 | CHANGE
+wc18-jpn-09 | Shinji Okazaki | ST/C+/32 | ST/C+/33 | CHANGE
+wc18-swe-22 | Isaac Kiese Thelin | ST/C/34 | ST/C/34 | KEEP
+
+[4] 주 포지션 변경 및 전술 슬롯 정리
+wc18-bel-22 Nacer Chadli: LB -> RB, A- 7 -> A- 8. 경기별 RM 180분/LM 122분/MF 25분. 조별 잉글랜드전과 프랑스 준결승 우측 윙백/풀백, 일본·브라질·3위전 좌측 역할. 우측이 대회 최빈 확인 슬롯이므로 RB로 분류하되 좌우 겸업 명시. positionSource 원자료 자체 변경 금지.
+기존 기타 위치는 유지. 윙백은 LB/RB, 측면 미드필더는 LW/RW로 대응하되 실제 역할 기록 보존. 잉글랜드 Walker CB 유지, Trippier RB 유지, Sterling ST(투톱) 유지. 프랑스 Matuidi LW(수비적 좌측 미드필더), Griezmann CAM(세컨드 스트라이커), Kanté DM. Modrić CAM(AM 419분/CM 275분), Best XI에서만 CM 슬롯으로 활용. Messi ST(원자료 CF 180, RF 90, AM 90; 가짜 9번/투톱·자유 역할 포함); 단일 대회 배치 기준이며 커리어 주 포지션과 동일하다고 주장하지 않음. Knudsen LB는 크로아티아전 실배치에 따른 기존 보정 유지. Mário Fernandes, Meunier, Trippier는 윙백을 RB로 대응. 실제 좌우를 바꾸지 말 것.
+
+[5] 신규 선수 후보 및 적격성
+ADD wc18-bel-20 | Dedryck Boyata | 데드리크 보야타 | born 1990-11-28 | club BEL | nationalTeam Belgium | clubAtTournament Celtic | shirtNumber 20 | CB | role backup/rotation(콤파니 복귀 전 중앙 CB 주전) | appearances 3 | starts 3 | minutes 270 | teamMinutes 630 | goals 0 | assists 0 | redCards 0 | B+ rank 27. 조별 PAN/TUN/ENG 모두 90분 CB 선발, 3경기 2실점. 3백의 중앙 대체 자원으로 3선발을 누락할 이유가 없으며 기존 3CB와 중복이 아닌 별도 실제 슬롯. sources: https://www.11v11.com/competitions/fifa-world-cup/2018/squads/belgium/ ; https://fbref.com/en/squads/361422b9/2018/s1710/Belgium-Men-Stats ; https://www.rsssf.org/tables/2018full.html
+matchLogs: M-2018-13 PAN 2018-06-18 starter=true minutes=90 CB; M-2018-27 TUN 2018-06-23 starter=true minutes=90 CB; M-2018-47 ENG 2018-06-28 starter=true minutes=90 CB.
+ADD wc18-eng-17 | Fabian Delph | 파비안 델프 | born 1989-11-21 | club ENG | nationalTeam England | clubAtTournament Manchester City | shirtNumber 17 | CM | role backup/rotation | appearances 4 | starts 2 | minutes 220 | teamMinutes 690 | goals 0 | assists 0 | redCards 0 | B rank 25. 두 벨기에전 선발, 파나마·스웨덴전 교체. 잉글랜드 3-5-2의 좌측 중앙 미드필더 대체, 국가별 22명 상한 및 두 CM 전술 슬롯의 후보 범위 내. sources: https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2018-in-russia/teams/england?datacenter_name=data-center ; https://dr.statbunker.com/players/GetHistoryStats?comps_type=-1&dates=-1&player_id=19400 ; https://fbref.com/en/players/111c3236/matchlogs/2018/c1/summary/Fabian-Delph-Match-Logs ; https://www.rsssf.org/tables/2018full.html
+matchLogs: PAN 2018-06-24 starter=false minutes=27 CM; BEL 2018-06-28 starter=true minutes=90 CM; SWE 2018-07-07 starter=false minutes=13 CM; BEL 2018-07-14 starter=true minutes=90 CM. matchId는 기준 파일의 날짜+양 팀으로 정확히 연결. 신규 후보의 FIFA ID/externalPlayerId는 기존 선수 마스터·대회 ID 정체성 대조로 연결하며 임의 생성 금지. 출전과 역할 확정값은 재평가하지 말 것. 필수 키와 role 열거값은 기존 스키마에 맞춰 기계적 동기화.
+ADD wc18-eng-16 | Phil Jones | 필 존스 | born 1992-02-21 | club ENG | nationalTeam England | clubAtTournament Manchester United | shirtNumber 16 | CB | role backup/rotation | appearances 2 | starts 2 | minutes 180 | teamMinutes 690 | goals 0 | assists 0 | redCards 0 | B- rank 45. 두 벨기에전 오른쪽 CB 선발 풀타임. 기존 England CB 세 명 모두 주전이고 백스리의 명확한 대체 슬롯이 있어 후보 자격 인정. 두 경기 수비 기여는 제한적이고 3위전 전환 대응에서 약점이 있어 B-. sources: https://fbref.com/en/squads/1862c019/2018/England-Men-Stats ; https://www.soccerpunter.com/players/97299-Phil-Jones ; https://www.rsssf.org/tables/2018full.html
+matchLogs: BEL 2018-06-28 starter=true minutes=90 CB; BEL 2018-07-14 starter=true minutes=90 CB. 기존 경기별 ID와 정확히 연결; 외부 선수 ID는 정체성 매칭 후 기록.
+기존 후보 제외 0. 40명 누락 목록 중 보야타·델프·존스 추가; 나머지 37명은 기존 누락 사유 유지. Vardy(157분/1선발), Higuaín(132분/1선발), Vermaelen(132분/1선발), Januzaj(86분/1선발 1골), Gavranović(113분/1선발), Ćaleta-Car(90분/1선발), Lucas Vázquez(83분/1선발) 등은 이미 선정된 동슬롯 주전·대체 자원과 비교해 추가 필요성 부족. 나머지 출전량 제한/중복 슬롯 후보도 추가하지 않는다. 40명은 적격성 확인용 누락풀이지 전원 티어 산정 대상이 아니다. 미출전 등록 선수는 확대하지 않는다.
+
+[6] 감독 전수 평가 및 적용값
+감독 정책: 실제 본선 100%, 기존 통합 policy.dimensions 유지. FIFA가 interim이라고 명시한 Fernando Hierro는 단기 대행 제외 정책 적용. 스페인 eligibleTeams와 4경기 감독 attribution은 역사적 사실로 보존. 니시노는 4월 정식 감독 임명 후 본선을 준비하고 지휘한 감독으로 대행 아님. 기존 대회별 evaluations는 [], 통합 editions[worldcup-2018].rankings는 16개 DRAFT. 아래 15개를 양쪽 평가 원본에 동일 반영.
+형식: manager ID | team | name | 기존 tier/rank | 최종 tier/rank | tactic | reason. status는 최종 평가 상태에 맞춰 기존 스키마의 정식 enum 사용. bestManager는 CRO만 true. 각 감독 sources는 아래 공통 및 관련 국가별 자료 URL.
+m-fjelstul-090 | CRO | Zlatko Dalić | S/1 | S/1 | 4-2-3-1/4-3-3; 브로조비치 활용과 모드리치·라키티치의 위치 조정 | 강한 조에서 3승, 연장 3경기와 두 차례 승부차기 돌파. 전력 대비 첫 결승과 중원 운용을 가장 높이 평가. 결승 수비 전환 한계는 감점.
+m-fjelstul-097 | FRA | Didier Deschamps | S/2 | S/2 | 4-2-3-1/4-3-3; 마튀디의 비대칭 좌측 보강, 빠른 전환과 세트피스 | 무패 우승. 음바페·그리즈만·지루 역할 최적화, 상대별 실리적 접근. 높은 사전 전력까지 감안하면 달리치 바로 아래.
+m-fjelstul-243 | BEL | Roberto Martínez | A+/3 | A+/3 | 3-4-3 기반, 브라질전 비대칭 전환 및 루카쿠 우측 활용 | 6승·16득점, 일본전 교체 성공과 브라질전 전술 적중. 프랑스의 압축 수비에는 해법 부족.
+m-fjelstul-014 | SWE | Janne Andersson | A+/4 | A+/4 | 4-4-2 블록과 직접 전개 | 조 1위, 스위스 제압, 8강. 제한된 공격 창의력을 집단 조직력으로 보완.
+m-fjelstul-078 | RUS | Stanislav Cherchesov | A+/5 | A+/5 | 4-2-3-1 기반, 스페인전 백스리/백파이브, 주바 활용 | 개최국 이점을 감안해도 스페인전 승부차기 승리 및 크로아티아와 접전. 강팀 상대 공간 차단과 역습.
+m-fjelstul-405 | ENG | Gareth Southgate | A/6 | A/6 | 3-5-2, 측면 윙백과 세트피스 | 젊은 선수단의 준결승 및 승부차기 극복. 중원 압박에 대한 대응과 크로아티아전 리드 관리가 한계.
+m-fjelstul-419 | URU | Óscar Tabárez | A/7 | A/7 | 4-4-2/다이아몬드 중원, 두 공격수의 연계 | 4연승 및 포르투갈 제압. 토레이라 중심 중원 변화가 효과적, 카바니 결장 후 프랑스전 공격 제한.
+m-fjelstul-289 | JPN | Akira Nishino | A-/8 | A-/8 | 4-2-3-1, 전방 연계와 측면 전개 | 정식 감독 교체 후 본선 지휘. 조 통과 및 벨기에전 두 골 리드, 경기 마무리와 전환 수비의 실패를 함께 반영.
+m-fjelstul-158 | DEN | Åge Hareide | A-/9 | A-/9 | 4-2-3-1/4-3-3, 압축 수비와 에릭센 활용 | 정규·연장 무패, 크로아티아와 승부차기까지 접전. 공격의 단조로움 때문에 상향 제한.
+m-fjelstul-315 | COL | José Pékerman | B+/11 | B+/10 | 4-2-3-1/수비적 4-3-2-1, 킨테로와 하메스의 연결 | 첫 경기 퇴장 악재에도 조 1위. 하메스 부상 후 잉글랜드전 승부차기 패배. 전력 대비 치치보다 근소 우위.
+m-fjelstul-429 | BRA | Tite | B+/10 | B+/11 | 4-3-3, 카세미루 보호와 측면 오버로드 | 5경기 8득점 3실점, 공격 생산은 양호. 우승 후보 전력 및 벨기에전 전환 대응 실패를 감안.
+m-fjelstul-304 | MEX | Juan Carlos Osorio | B+/12 | B+/12 | 4-2-3-1/4-3-3 전환과 빠른 측면 역습 | 독일전 전술 성공과 조 통과. 스웨덴전 대패와 브라질전 공격 마무리 부재.
+m-fjelstul-319 | SUI | Vladimir Petković | B/13 | B/13 | 4-2-3-1, 샤키리·자카 중심 전개 | 브라질전 무승부, 세르비아전 역전. 스웨덴의 밀집 수비를 공략하지 못함.
+m-fjelstul-377 | POR | Fernando Santos | B/14 | B/14 | 4-4-2, 호날두 중심의 직접 전개 | 스페인전 접전 후 조 통과. 공격 구조가 특정 선수에게 의존했고 우루과이전 추격 실패.
+m-fjelstul-370 | ARG | Jorge Sampaoli | B-/16 | C+/15 | 4-2-3-1/3-4-3/4-2-2-2/4-3-3 전환 | 선발과 전술 변화에 비해 조직 안정성 부족. 4경기 9실점, 크로아티아전 붕괴 및 프랑스전 전환 수비 노출. 기대치 대비 낮은 성과.
+EXCLUDE m-fjelstul-169 | ESP | Fernando Hierro | 기존 B-/15 -> 순위 및 티어 없음. FIFA가 명시한 대회 직전 임시 감독이며 본선 후 정식 감독 Luis Enrique로 교체. matches/eligibleTeams/manager-master 기록은 삭제하지 않음. sources: https://inside.fifa.com/news/luis-enrique-appointed-spain-coach ; https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/shock-announcement-as-spain-coach-departs
+Best Manager: m-fjelstul-090 Zlatko Dalić / CRO / S / rank 1. 기존 선정 유지. 월드컵 감독은 World Manager에 연계하지 않는다.
+
+[7] 대표 포메이션 및 최종 Best XI
+4-2-3-1 유지. 실제 최빈 전술 시스템 연구와 프랑스·크로아티아의 활용을 근거로 하며, 풀백 두 명과 수비형 미드필더가 전환 수비를 보장하고 모드리치가 빌드업, 그리즈만이 라인 사이를 맡는다. 선정은 주 포지션 기계적 1위가 아니라 역할 적합성 고려.
+GK | wc18-bel-01 | Thibaut Courtois | 주 포지션 GK | S | rank 1
+RB | wc18-eng-12 | Kieran Trippier | 주 포지션 RB | A+ | rank 1
+RCB | wc18-fra-04 | Raphaël Varane | 주 포지션 CB | A+ | rank 1
+LCB | wc18-uru-03 | Diego Godín | 주 포지션 CB | A+ | rank 2
+LB | wc18-fra-21 | Lucas Hernandez | 주 포지션 LB | A | rank 1
+DM | wc18-fra-13 | N'Golo Kanté | 주 포지션 DM | A+ | rank 1
+CM | wc18-cro-10 | Luka Modrić | 주 포지션 CAM | S | rank 1
+RW | wc18-fra-10 | Kylian Mbappé | 주 포지션 RW | S | rank 1
+CAM | wc18-fra-07 | Antoine Griezmann | 주 포지션 CAM | S | rank 2
+LW | wc18-bel-10 | Eden Hazard | 주 포지션 LW | S | rank 1
+ST | wc18-eng-09 | Harry Kane | 주 포지션 ST | A+ | rank 1
+CB 전술 슬롯 RCB/LCB는 기존 bestXi.position이 CB만 지원하면 CB 두 행으로 보존하고 배치 순서로 구별한다. 기존 배열 순서/스키마를 지키되 선수 ID 기준 정확히 동기화. CAM Modrić는 CM 슬롯, Griezmann은 CAM 슬롯으로 선정; 중복 없음. 기존 bestXi에서 CM De Bruyne 제외, Griezmann 추가, Modrić CAM->CM 전술 슬롯 변경. De Bruyne의 CM A+ 1위 자체는 유지. 기존 원본 bestXi의 11명 중 10명 유지. Kane은 득점왕이지만 PK 비중·후반 생산성 때문에 S까지 올리지는 않음; 카바니·루카쿠·만주키치와 근소 차이.
+
+[8] Competition Top Class 및 World Collection 후보 원천 변경
+최종 topClass: S/A+/A/A-인 아래 101명. elite: S/A+ 28명. 기존 배열과 정확히 대조해 갱신; 선수의 티어/순위 변경 사항을 World 최종 티어로 복사하지 않는다.
+GK: wc18-bel-01, wc18-den-01, wc18-mex-13, wc18-cro-23, wc18-eng-01, wc18-fra-01, wc18-rus-01, wc18-sui-01, wc18-swe-01, wc18-col-01, wc18-uru-01, wc18-bra-01
+CB: wc18-fra-04, wc18-uru-03, wc18-bra-02, wc18-col-13, wc18-cro-21, wc18-cro-06, wc18-swe-04, wc18-eng-06, wc18-fra-05, wc18-uru-02, wc18-bel-02, wc18-eng-05, wc18-bra-03, wc18-bel-05, wc18-den-04, wc18-col-23, wc18-sui-05, wc18-swe-03, wc18-rus-04, wc18-eng-02, wc18-por-03, wc18-jpn-22, wc18-rus-03
+LB: wc18-fra-21, wc18-esp-18, wc18-bra-12, wc18-swe-06, wc18-jpn-05, wc18-uru-17, wc18-sui-13
+RB: wc18-eng-12, wc18-rus-02, wc18-bel-15, wc18-cro-02, wc18-fra-02, wc18-jpn-19, wc18-uru-22, wc18-bel-22
+DM: wc18-fra-13, wc18-bel-06, wc18-bra-05, wc18-cro-11, wc18-uru-14, wc18-eng-08, wc18-esp-05, wc18-den-08, wc18-rus-11, wc18-col-05, wc18-jpn-17
+CM: wc18-bel-07, wc18-fra-06, wc18-cro-07, wc18-sui-10, wc18-swe-08, wc18-jpn-07, wc18-uru-06, wc18-eng-07, wc18-bel-08
+CAM: wc18-cro-10, wc18-fra-07, wc18-bra-11, wc18-esp-22, wc18-col-20, wc18-rus-17, wc18-den-10, wc18-mex-11, wc18-jpn-10
+LW: wc18-bel-10, wc18-bra-10, wc18-cro-04, wc18-rus-06, wc18-jpn-14, wc18-mex-22, wc18-swe-10, wc18-fra-14
+RW: wc18-fra-10, wc18-col-11, wc18-sui-23, wc18-bra-19, wc18-cro-18
+ST: wc18-eng-09, wc18-uru-21, wc18-bel-09, wc18-cro-17, wc18-por-07, wc18-uru-09, wc18-arg-10, wc18-rus-22, wc18-esp-19
+elite: wc18-bel-01, wc18-den-01, wc18-mex-13, wc18-cro-23, wc18-eng-01, wc18-fra-01, wc18-fra-04, wc18-uru-03, wc18-bra-02, wc18-col-13, wc18-eng-12, wc18-rus-02, wc18-fra-13, wc18-bel-07, wc18-fra-06, wc18-cro-10, wc18-fra-07, wc18-bra-11, wc18-esp-22, wc18-bel-10, wc18-bra-10, wc18-cro-04, wc18-fra-10, wc18-eng-09, wc18-uru-21, wc18-bel-09, wc18-cro-17, wc18-por-07
+ADD_WC_SOURCE_ELIGIBILITY
+wc18-den-08 | Thomas Delaney | P-57615 | B+ -> A-
+wc18-esp-05 | Sergio Busquets | P-28010 | B+ -> A-
+wc18-jpn-17 | Makoto Hasebe | P-91793 | B+ -> A-
+wc18-sui-13 | Ricardo Rodríguez | P-43367 | B+ -> A-
+REMOVE_WC_SOURCE_ELIGIBILITY
+wc18-arg-19 | Sergio Agüero | P-36870 | A- -> B+
+wc18-bel-04 | Vincent Kompany | P-95269 | A- -> B+
+wc18-bel-14 | Dries Mertens | P-84852 | A- -> B+
+wc18-bra-15 | Paulinho | P-54013 | A- -> B+
+wc18-den-06 | Andreas Christensen | P-18923 | A- -> B+
+wc18-eng-18 | Ashley Young | P-09246 | A- -> B+
+wc18-mex-16 | Héctor Herrera | P-42911 | A- -> B+
+wc18-uru-08 | Nahitan Nández | P-85532 | A- -> B+
+유입 4명은 2017-18 통합 후보의 월드컵 원천 자격 확보; 이탈 8명은 월드컵 원천만 제거. 다른 리그/유럽대항전 출처로 이미 자격이 있으면 전체 후보는 유지. 동일 인물 중복 금지. 실제 data/world-index.json의 기존 World Class 52명, rankings 및 Best XI는 고정. Busquets와 Agüero는 이미 world-index의 확정 World Class에 존재하므로 특히 보호. 확정 통합 데이터에 worldTier 미평가 신규 후보를 억지로 삽입하지 말고 기존 후보 수집/연계 체계에만 반영. 기존 확정 World Class, World Best XI, Hall of Fame 및 World Manager 통합 결과는 변경 금지.
+
+[9] 주요 평가 판단 및 자료 사용 범위
+선수 30/25/20/15/10 비중은 정성적으로 사용. 출전·선발·분·득점·도움·포지션은 pinned archive의 검증된 기초 기록을 공통 출발점으로 사용했고, 기존 티어·순위는 결론의 근거가 아닌 비교값이다. 동시대 결산·라인업·FIFA 공식 수상·통계 평점의 대표 항목과 축구 전문 지식을 결합했다. 모든 선수의 경기별 평점·영상과 세부 방어 지표까지 독립 확보한 것은 아니며 낮은 출전량 후보는 실제 역할과 기록, 팀 전술 맥락에 따른 편집 평가이다. 임의 수치 평점 없음. 개인 기여도에 팀 성적 자체를 직접 가산하지 않음. 다음은 주요 결정에 대한 공통 근거이며 개별 선수 장문 보고서가 아니다.
+GK: 쿠르투아의 선방과 브라질전 영향, FIFA 골든글러브로 S. 슈마이켈·오초아의 개인 선방 성과를 우선; 수바시치의 승부차기, 픽퍼드의 녹아웃 대응, 요리스의 안정성을 A+로 구분. 아킨페예프의 스페인전 승부차기는 강점이나 대회 전체 개인 성과의 일관성은 A. 데헤아는 실제 실점 대응 부진·포르투갈전 실수로 C-, 카바예로 역시 크로아티아전 오류와 제한된 기여로 C-.
+CB: 바란과 고딘은 대인·커버와 안정성에서 최상위, 티아구 실바의 안정적 경기력과 미나의 3득점·수비를 함께 고려. 미나는 300분으로 지속성에서 앞의 세 명에 미달. 비다·로브렌·그란크비스트·매과이어는 A, PK 두 골이나 팀 진출 단계만으로 A+ 부여하지 않음. 스톤스의 전개 및 공중볼, 히메네스의 수비/득점, 알데르베이럴트의 빌드업을 평가. 크리스텐센·콤파니는 B+로 하향(교체·출전 안정성과 개인 영향 비교), 피케는 B+로 상향(점유 상황 볼 전개와 4경기 풀타임, 러시아전 핸드볼은 감점).
+LB/RB: 에르난데스의 공수 균형과 전 경기 기여를 LB 1위. 알바·마르셀루는 공격 생산성과 가용성을 비교해 A-. 리카르도 로드리게스는 4경기 풀타임과 수비·전개 안정성으로 A-. 영은 주전 기여는 충분하나 공수 최고 경합에서 B+. 트리피어 세트피스/크로스, 페르난데스 양방향 활동 및 크로아티아전 동점골이 A+ 근거. 뫼니에·브르살리코·파바르는 A; 파바르의 한 골만으로 자동 1위 부여하지 않음. 차들리는 양쪽 윙백 및 일본전 결승골/3위전 도움으로 A- 유지.
+DM/CM: 캉테의 볼 회수·커버와 전술적 필수성 A+, 결승 교체를 고려 S 보류. 비첼은 중앙 안정과 전환에서 A, 카세미루·브로조비치·토레이라·헨더슨과 비교. 부스케츠의 볼 순환·탈압박은 팀의 16강 탈락과 별개로 A-. 델라니의 압박·수비 기여 및 하세베의 중원 균형·조율 A-. 데브라위너는 브라질전 전술 핵심, 포그바는 양방향 전개와 결승골로 A+. 라키티치는 높은 출전 및 연결·승부차기 기여에도 개인 지배력 비교상 A. 파울리뉴·에레라 B+; 팀 핵심이지만 대회 탑클래스 경계에서 하향. 델프는 로테이션이지만 2선발·실제 경기 기여 B.
+CAM: 모드리치의 빌드업·템포 조절·활동량, 그리즈만의 4골과 전방 압박/창조성으로 S. 쿠티뉴의 2골·2도움 및 전개, 이스코의 볼 운반/찬스 창출·당시 평점으로 A+. 골로빈·킨테로·에릭센 A; 러시아의 성과 자체로 골로빈을 A+에 고정하지 않음. 혼다는 짧은 출전 대비 득점·도움으로 B+ 유지, 선발 지속성 차이로 A- 아님.
+LW/RW: 아자르의 드리블·찬스 창출·3골 2도움 및 실버볼, 음바페의 속도·공간 침투·4골 및 최우수 신인으로 S. 네이마르의 찬스 생산/드리블과 페리시치의 양방향 기여/3골로 A+. 체리셰프의 4골은 매우 우수하나 3선발과 지속적 관여를 종합해 A. 이누이·로사노 A. 포르스베리는 수비 부담과 창조성을 인정하되 A-. 콰드라도 A, 샤키리·윌리안·레비치 A-. 메르턴스·난데스는 팀 전술 기여에도 지속성과 위협 생산의 상대 차이로 B+. 하라구치의 역습과 벨기에전 득점 B+.
+ST: 케인 6골(3 PK), 카바니 4경기 3골과 포르투갈전 2골, 루카쿠 4골 및 공격 연계, 만주키치의 결승·준결승 기여와 활동량, 호날두 4골 및 스페인전 해트트릭이 A+ 근거. 수아레스·메시는 직접 득점 및 연계/창조성을 고려 A(메시는 대회 전반 기복과 PK 실축으로 A+ 미달); 주바·디에고 코스타 A. 아궤로 2골은 효율적이지만 178분/2선발로 B+. 지루는 무득점이어도 포스트플레이·공간 창출과 전방 압박 B+, 제주스는 5선발 무득점과 결정력으로 B-. 피르미누는 짧은 출전에 비해 효과적이나 B.
+감독: 전력 대비 성과·실제 성적·전술·자원 활용·경기 운영을 종합. 달리치와 데샹 모두 S이나 기대치 대비 성과로 달리치 우선. 러시아/스웨덴은 상대 전력과 집단 조직력의 개선을 평가. 치치는 우승 후보 기대치, 페케르만은 퇴장 및 하메스 부상 상황에서의 수습을 고려해 근소한 순위 변경. 삼파올리는 일관되지 않은 시스템 및 수비 실패로 C+.
+자료 한계 및 적용 결정: 원본 선수 268명과 누락 40명은 GitHub에 보존된 출전풀 기준으로 판단. 원본의 외부 선수 ID 신규 연결 및 파생 파일 경로는 실행 GPT가 기계적 정체성 매칭/스키마 확인해야 한다(평가 판단 위임 아님). 기존 선수 통계 원본은 독립 전수 재산출하지 않음. 공개 평점은 서로 다른 집계 방식이므로 평균을 임의 합성하지 않았다. 이에로의 제외는 임시 감독 문구를 우선 적용한 편집 결정이다. 정확한 슬롯별 세부 쿼터 원문은 저장소에서 찾지 못해 운영 지침의 슬롯별 1주전+1후보/최대 22명과 기존 실제 포메이션 및 누락 사유를 함께 적용하였다.
+
+[10] 실제 조회한 출처 URL
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/will-world-cup-stars-shine-at-the-best | FIFA 공식 대회 개인상
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/fifa-technical-study-group-publishes-2018-fifa-world-cup-russia-report | FIFA TSG 보고서 소개 및 대회 전술 통계
+https://www.rsssf.org/tables/2018full.html | 전체 경기 라인업·포메이션·교체·득점·승부차기 및 후보 추가 검증
+https://www.fotmob.com/leagues/77/stats/season/9731/players/rating/world-cup | 대회 통계 평점 순위, 상위 및 경계 비교
+https://www.theguardian.com/football/2018/jul/16/world-cup-2018-the-guardian-team-of-the-tournament | 동시대 대회 베스트팀 및 역할 평가; 독자평점 기반이라는 점 감안
+https://www.theguardian.com/football/2018/jul/17/world-cup-2018-player-ratings-marks-for-every-single-performance-in-russia | 대회 전체 독자 평점의 공개 자료; 전원 수치 전사하지 않음
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/four-semi-finalists-four-key-attributes | 4강 전술 및 주요 역할
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/belgium-analysis-2983853 | 벨기에 감독·교체·전술
+https://www.thefa.com/news/2018/jul/20/world-cup-analysis-6-200718 | FA 대회 전술 결산
+https://www.uefa.com/news-media/news/0249-0f8e63d5f5b3-ac820313e51f-1000--europe-s-world-cup-success-highlighted-at-fifa-summit/ | UEFA 대회 전술 평가
+https://learning.coachesvoice.com/tactics-france-croatia-mbappe-pogba-griezmann-lloris-perisic/ | 결승 전술
+https://learning.coachesvoice.com/tactics-croatia-denmark-modric-mandzukic-eriksen-christensen/ | 크로아티아-덴마크 전술
+https://learning.coachesvoice.com/tactics-russia-croatia-modric-rakitic-vida-lovren-kramaric/ | 러시아-크로아티아 전술
+https://learning.coachesvoice.com/tactics-brazil-belgium-hazard-debruyne-fellaini-lukaku-neymar/ | 브라질-벨기에 전술
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/worldcupathome-belgium-japan-russia2018-3071468 | 벨기에-일본 교체와 라인업
+https://dialnet.unirioja.es/servlet/articulo?codigo=7260947 | 2018 최빈 포메이션 4-2-3-1
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9309202/ | 벨기에 실제 포메이션 연구
+https://fbref.com/en/comps/1/2018/stats/2018-Copa-do-Mundo-estatisticas | 대회 기초 통계
+https://fbref.com/en/squads/361422b9/2018/s1710/Belgium-Men-Stats | 보야타 기록
+https://www.11v11.com/competitions/fifa-world-cup/2018/squads/belgium/ | 보야타 신원·구단
+https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2018-in-russia/teams/england?datacenter_name=data-center | 델프 신원
+https://dr.statbunker.com/players/GetHistoryStats?comps_type=-1&dates=-1&player_id=19400 | 델프 출전 기록
+https://fbref.com/en/players/111c3236/matchlogs/2018/c1/summary/Fabian-Delph-Match-Logs | 델프 3위전 CM 선발 및 기록 검색 결과
+https://inside.fifa.com/news/luis-enrique-appointed-spain-coach | 이에로 임시 감독 명시
+https://www.jfa.jp/eng/national_team/news/00016840/ | 니시노 정식 감독 임명
+https://fbref.com/en/squads/1862c019/2018/England-Men-Stats | 존스 2선발 180분
+https://www.soccerpunter.com/players/97299-Phil-Jones | 존스 신원·출전 기록
+https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/shock-announcement-as-spain-coach-departs | 이에로 대회 직전 교체
+https://www.theguardian.com/football/live/2018/jul/10/france-belgium-world-cup-2018-semi-finals-live?page=with%3Ablock-5b44e410e4b0f86cea746d60 | 차들리 우측 역할
+https://www.tntsports.co.uk/football/world-cup/2018/world-cup-2018-gonzalo-higuain-dropped-for-argentina-france-unchanged-in-last-16-clash_sto6827130/story.shtml | 메시 프랑스전 false 9
+
+[11] 수정 전담 GPT 실행 지시 — 평가를 다시 하지 말 것
+1. 최신 main과 위 확정 수정사항을 대조한다. 기준 SHA 이후 타 작업 변경 보호; 대상 2018만 변경.
+2. 위 전수 표의 최종 평가값만 반영한다. 신규 3명 신원 매핑 및 필수 필드 보완은 사실·스키마 동기화이며 경기력 재평가 금지. 기존 순위는 포지션별로 정확히 대체.
+3. 관련 파생 데이터, 선수 링크, elite/topClass, Best XI, 감독 두 평가 저장소, 월드컵 원천 후보 자격을 동기화한다. World 통합 평가와 Hall of Fame은 변경 금지. omittedAppearedPlayers에서 세 신규 선수 제거 및 candidate count/역할/verification 메타데이터 정합화. 기존 factual holds 중 이번 평가로 해소된 평가 항목만 정리.
+4. 기존 정상 데이터·다른 대회의 평가·경기 및 역사 기록을 보호한다. 임시 감독 역사 attribution 보존.
+5. 데이터 정합성(271 unique player IDs, 15 ranked managers, 11 unique Best XI, 101 topClass, 28 elite), 허용 티어·연속 포지션 순위·후보 슬롯 및 감독 데이터 검증. 신규 후보 정체성 및 ID 중복 검증.
+6. 저장소의 정상 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages main/root 배포 방식으로 배포한다.
+10. 실서비스 JSON과 화면에서 실제 반영 및 배포 결과를 확인하고 결과를 보고한다.
+END OF PATCH — STATUS COMPLETE
