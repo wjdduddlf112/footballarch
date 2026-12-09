@@ -536,3 +536,108 @@ body[data-cup-year] .worldcup-award > strong {
   }
   body[data-cup-year] .worldcup-award { padding:.4rem .5rem; }
 }
+
+/* World Cup: two actual finalist paths converge on a centered final. */
+body[data-cup-year] .bracket-mirrored {
+  grid-auto-columns:minmax(144px,1fr);
+  gap:12px;
+  min-height:400px;
+}
+body[data-cup-year] .bracket-mirrored > section > h3 {
+  text-align:center;
+  font-size:.83rem;
+  line-height:1.3;
+  min-height:1.1rem;
+  margin:0;
+}
+body[data-cup-year] .bracket-mirrored > .bracket-wing > div {
+  display:grid;
+  grid-auto-rows:minmax(76px,1fr);
+  gap:0;
+}
+body[data-cup-year] .bracket-node {
+  display:grid;
+  align-items:center;
+  position:relative;
+  min-width:0;
+}
+body[data-cup-year] .bracket-mirrored .bracket-tie {
+  position:relative;
+  padding:.18rem .35rem;
+}
+body[data-cup-year] .bracket-mirrored .bracket-tie > div {
+  gap:.2rem;
+  font-size:.75rem;
+}
+body[data-cup-year] .bracket-mirrored .team-label { gap:.2rem; }
+body[data-cup-year] .bracket-mirrored .team-name { overflow-wrap:anywhere; }
+body[data-cup-year] .bracket-mirrored .archive-flag { width:19px; height:auto; flex:none; }
+body[data-cup-year] .bracket-mirrored .bracket-tie b { flex:none; }
+body[data-cup-year] .bracket-mirrored > .bracket-center::before {
+  content:"";
+  height:1.1rem;
+  flex:none;
+}
+body[data-cup-year] .bracket-mirrored > .bracket-center > .bracket-center-stage {
+  position:relative;
+  min-height:340px;
+}
+body[data-cup-year] .bracket-final {
+  position:absolute;
+  inset-inline:0;
+  top:50%;
+  transform:translateY(-50%);
+}
+body[data-cup-year] .bracket-final > h3 {
+  position:absolute;
+  bottom:100%;
+  width:100%;
+  margin:0 0 .45rem;
+  text-align:center;
+  color:var(--accent);
+}
+body[data-cup-year] .bracket-final > .bracket-tie { border-color:var(--accent); }
+body[data-cup-year] .bracket-final > .bracket-third-place {
+  position:absolute;
+  top:calc(100% + 1.6rem);
+  width:100%;
+}
+body[data-cup-year] .bracket-final > .bracket-third-place > h3 {
+  font-size:.83rem;
+  text-align:center;
+  margin:0 0 .35rem;
+}
+/* Each equal-height pair joins the next round in the inter-column gap. */
+body[data-cup-year] .bracket-wing .bracket-node::after,
+body[data-cup-year] .bracket-wing .bracket-node:not(:only-child)::before,
+body[data-cup-year] .bracket-wing-left:not(:first-child) .bracket-tie::before,
+body[data-cup-year] .bracket-wing-right:not(:last-child) .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+body[data-cup-year] .bracket-wing .bracket-node::after,
+body[data-cup-year] .bracket-wing-left:not(:first-child) .bracket-tie::before,
+body[data-cup-year] .bracket-wing-right:not(:last-child) .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::after {
+  top:50%;
+  width:6px;
+  border-top:1px solid var(--line);
+}
+body[data-cup-year] .bracket-wing-left .bracket-node::after,
+body[data-cup-year] .bracket-wing-right:not(:last-child) .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::after { left:100%; }
+body[data-cup-year] .bracket-wing-right .bracket-node::after,
+body[data-cup-year] .bracket-wing-left:not(:first-child) .bracket-tie::before,
+body[data-cup-year] .bracket-final > .bracket-tie::before { right:100%; }
+body[data-cup-year] .bracket-wing .bracket-node:not(:only-child)::before {
+  height:50%;
+  border-left:1px solid var(--line);
+}
+body[data-cup-year] .bracket-wing-left .bracket-node::before { left:calc(100% + 6px); }
+body[data-cup-year] .bracket-wing-right .bracket-node::before { right:calc(100% + 5px); }
+body[data-cup-year] .bracket-wing .bracket-node:nth-child(odd)::before { top:50%; }
+body[data-cup-year] .bracket-wing .bracket-node:nth-child(even)::before { top:0; }
