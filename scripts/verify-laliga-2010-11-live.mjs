@@ -6,7 +6,7 @@ import {strict as assert} from "node:assert";
 const url="https://wjdduddlf112.github.io/footballarch/?league=laliga&season=2010-11&view=overview";
 await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","laliga-2010-11");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
-const page=await browser.newPage({viewport:{width:1280,height:860}});
+const page=await browser.newPage({viewport:{width:1320,height:860}});
 const errors=[];
 let observed=null;
 page.on("pageerror",e=>errors.push(String(e)));
@@ -21,11 +21,11 @@ try{
        }catch(e){return{error:String(e)}}
      });
      console.log("Live GitHub Pages probe "+(n+1)+": "+JSON.stringify(observed));
-     if(observed?.players===128&&observed?.season==="2010-11"&&observed?.status==="draft")break;
+     if(observed?.players===132&&observed?.season==="2010-11"&&observed?.status==="draft")break;
    }catch(e){console.log("Site attempt "+n+" error: "+String(e));}
    await sleep(10000);
  }
- assert.equal(observed?.players,128,"GitHub Pages JSON not deployed for 2010-11");
+ assert.equal(observed?.players,132,"GitHub Pages JSON not deployed for 2010-11");
  assert.equal(observed?.status,"draft");
  const tabs=["overview","formation","top","table","stats"],tabAudit=[];
  for(const t of tabs){
