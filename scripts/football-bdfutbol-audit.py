@@ -45,9 +45,11 @@ def parse_roster(html):
     for row in parser.rows:
         cells = [x["text"].strip() for x in row]
         headers = {v.lower(): i for i, v in enumerate(cells)}
-        namecols = [i for i, v in enumerate(cells) if normal(v) in ("apodo y nombre", "nickname and name", "name", "nickname")]
-        if namecols and {"pj", "pt", "min", "g"} <= headers.keys():
-            fields = {"name": namecols[0], "appearances": headers["pj"], "starts": headers["pt"], "minutes": headers["min"], "goalsRaw": headers["g"]}
+        namecols = [i for i, v in enumerate(cells) if normal(v) in ("apodo y nombre", "nick and name", "nickname and name", "name", "nickname", "nick", "apodo")]
+        played = next((k for k in ("pj","pm") if k in headers), None)
+        started = next((k for k in ("pt","sm") if k in headers), None)
+        if namecols and played and started and {"min","g"} <= headers.keys():
+            fields = {"name": namecols[0], "appearances": headers[played], "starts": headers[started], "minutes": headers["min"], "goalsRaw": headers["g"]}
             continue
         if fields is None or len(row) <= max(fields.values()):
             continue
@@ -107,6 +109,8 @@ def self_test():
     html='<table><tr><th>Apodo y Nombre</th><th>PJ</th><th>PT</th><th>Min</th><th>G</th></tr><tr><td><a title="Víctor Valdés">Víctor Valdés</a></td><td>31</td><td>31</td><td>2790</td><td>-33</td></tr></table>'
     rows = parse_roster(html)
     assert len(rows)==1
+    english=html.replace("Apodo y Nombre","Nick and name").replace(">PJ<",">PM<").replace(">PT<",">SM<")
+    assert parse_roster(english)==rows
     got = compare({"name":"Victor Valdes","position":"GK"},rows,{"starts":30})
     assert got["sourceStats"]["goalsConceded"]==33 and got["differences"]["starts"]["source"]==31
     assert compare({"name":"Pinto"},rows,{})["matchCount"]==0
@@ -154,7 +158,10 @@ def main():
                 else:
                     result.update(compare(p,rows,stored))
             results.append(result)
-    print(json.dumps({"competition":args.competition,"season":args.season,"mode":"read_only_source_comparison","pagesAttempted":len(cache),"results":results},ensure_ascii=False,indent=2))
+    from collections import Counter
+    current_rows=[r for r in results if r["season"]==args.season]
+    summary={"currentCandidates":len(data["players"]),"currentStatuses":dict(Counter(r["status"] for r in current_rows)),"currentWithDifferences":sum(bool(r.get("differences")) for r in current_rows),"successfulPages":sum(isinstance(v,list) for v in cache.values()),"failedPages":sum(isinstance(v,str) for v in cache.values())}
+    print(json.dumps({"competition":args.competition,"season":args.season,"mode":"read_only_source_comparison","pagesAttempted":len(cache),"summary":summary,"results":results},ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     main()
