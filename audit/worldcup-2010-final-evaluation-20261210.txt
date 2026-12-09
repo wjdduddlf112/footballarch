@@ -1,0 +1,441 @@
+FOOTBALL ARCHIVE — FIFA WORLD CUP 2010 FINAL PATCH
+STATUS: COMPLETE
+평가 기준일: 2026-12-10 KST | 본선 활약 100% | 평가 완료는 정성적 상대평가 완료를 뜻하며 전체 선수 경기별 독립 평점 전수확보를 뜻하지 않음.
+저장소: https://github.com/wjdduddlf112/footballarch | branch: main | base SHA: fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+기준 main: https://github.com/wjdduddlf112/footballarch/commit/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+대회 ID: worldcup | year: 2010 | 선수 파일 귀속 시즌: 2009-10 | 감독 파일 season: 2010 | manager-assessments key: worldcup-2010
+실제 수정 대상: data/worldcup-2010.json; data/managers/worldcup-2010.json; data/manager-assessments.json (editions.worldcup-2010만); 관련 data/player-master.json / data/world-index.json의 대회 참조 및 후보 자격 동기화가 필요한 경우만. data/manager-master.json은 ID 조회용이며 신원 수정 지시 없음. World 통합 독립 평가와 압축 월드 평점 파일의 기존 등급 보존.
+읽기 전용 원칙: 본 평가 채팅에서는 코드/저장소 수정·커밋·PR·저장소 테스트·배포를 수행하지 않았다.
+
+[1] 완료 집계
+선수: 기존 277명 / 평가 대상 277명 / 평가 완료 277명 / 미평가 0명 / 유지 79명 / 변경 198명 / 추가 0명 / 제외 0명. 변경은 position,tier,rank 중 하나 이상 변경인 ID의 합집합. 티어 변경 50명, 포지션 변경 8명, 순위 숫자 변경 186명(중복 가능).
+감독: 적격 16명 / 완료 16명 / 미평가 0명 / 제외 0명. 대회 파일 evaluations 0→16 신규 기록. 통합 editions.worldcup-2010 기존 잠정 16명과 비교: 티어/순위 유지 7명, 변경 9명. 신규 감독 신원 0명.
+대상 팀: URU MEX ARG KOR USA ENG GER GHA NED JPN PAR SVK BRA POR ESP CHI. 64경기, 16강 진출팀만 평가. 역할 필드 starter/backup은 기존 176/101 유지(이번 평가와 실제 선발 횟수는 별개).
+티어별 인원(기존→최종): S 5→6, A+ 26→22, A 33→40, A- 30→39, B+ 61→51, B 40→40, B- 29→27, C+ 28→27, C 20→17, C- 4→7, D 1→1
+포지션별 최종 인원: GK 18, CB 43, LB 24, RB 25, DM 28, CM 31, CAM 16, LW 25, RW 27, ST 40
+
+[2] 전체 선수 확정 평가 및 기존값 대조 — 277명 전수
+형식: playerId | 원어 이름 | 최종 position | 최종 tier | 최종 rank | 기존 position/tier/rank | 변경상태. 각 포지션 rank는 1부터 연속, 동일 티어 내에서도 정렬 순서 확정. 변경 행만 수정하되 모든 행은 확정값이다.
+
+GK
+wc10-esp-01 | Iker Casillas | GK | A+ | 1 | GK/A+/1 | KEEP
+wc10-por-01 | Eduardo | GK | A+ | 2 | GK/A+/3 | CHANGE
+wc10-ned-01 | Maarten Stekelenburg | GK | A+ | 3 | GK/A+/2 | CHANGE
+wc10-gha-22 | Richard Kingson | GK | A | 4 | GK/A-/7 | CHANGE
+wc10-ger-01 | Manuel Neuer | GK | A | 5 | GK/A+/4 | CHANGE
+wc10-jpn-21 | Eiji Kawashima | GK | A | 6 | GK/A/5 | CHANGE
+wc10-par-01 | Justo Villar | GK | A | 7 | GK/A-/8 | CHANGE
+wc10-uru-01 | Fernando Muslera | GK | A- | 8 | GK/A-/9 | CHANGE
+wc10-bra-01 | Júlio César | GK | A- | 9 | GK/A/6 | CHANGE
+wc10-usa-01 | Tim Howard | GK | A- | 10 | GK/A-/10 | KEEP
+wc10-chi-01 | Claudio Bravo | GK | B+ | 11 | GK/B+/12 | CHANGE
+wc10-arg-22 | Sergio Romero | GK | B+ | 12 | GK/B+/11 | CHANGE
+wc10-svk-01 | Ján Mucha | GK | B+ | 13 | GK/B+/13 | KEEP
+wc10-mex-01 | Óscar Pérez | GK | B+ | 14 | GK/B+/14 | KEEP
+wc10-eng-01 | David James | GK | B | 15 | GK/B/16 | CHANGE
+wc10-kor-18 | Sung-ryong Jung | GK | B | 16 | GK/B/15 | CHANGE
+wc10-ger-22 | Hans-Jörg Butt | GK | C+ | 17 | GK/B/17 | CHANGE
+wc10-eng-12 | Robert Green | GK | D | 18 | GK/D/18 | KEEP
+
+CB
+wc10-esp-03 | Gerard Piqué | CB | A+ | 1 | CB/A+/3 | CHANGE
+wc10-esp-05 | Carles Puyol | CB | A+ | 2 | CB/A+/1 | CHANGE
+wc10-par-14 | Paulo da Silva | CB | A+ | 3 | CB/A-/15 | CHANGE
+wc10-ger-03 | Arne Friedrich | CB | A+ | 4 | CB/A+/2 | CHANGE
+wc10-bra-04 | Juan | CB | A | 5 | CB/A/8 | CHANGE
+wc10-uru-02 | Diego Lugano | CB | A | 6 | CB/A+/4 | CHANGE
+wc10-por-06 | Ricardo Carvalho | CB | A | 7 | CB/A/10 | CHANGE
+wc10-bra-03 | Lúcio | CB | A | 8 | CB/A/7 | CHANGE
+wc10-par-21 | Antolín Alcaraz | CB | A | 9 | CB/A/12 | CHANGE
+wc10-ned-04 | Joris Mathijsen | CB | A | 10 | CB/A/5 | CHANGE
+wc10-jpn-04 | Marcus Tulio Tanaka | CB | A | 11 | CB/A-/16 | CHANGE
+wc10-jpn-22 | Yuji Nakazawa | CB | A | 12 | CB/A-/17 | CHANGE
+wc10-ned-03 | John Heitinga | CB | A | 13 | CB/A/6 | CHANGE
+wc10-gha-05 | John Mensah | CB | A- | 14 | CB/A-/18 | CHANGE
+wc10-uru-03 | Diego Godín | CB | A- | 15 | CB/A/13 | CHANGE
+wc10-kor-14 | Jung-soo Lee | CB | A- | 16 | CB/A-/14 | CHANGE
+wc10-ger-17 | Per Mertesacker | CB | A- | 17 | CB/A/9 | CHANGE
+wc10-por-02 | Bruno Alves | CB | A- | 18 | CB/A/11 | CHANGE
+wc10-chi-03 | Waldo Ponce | CB | A- | 19 | CB/B+/26 | CHANGE
+wc10-chi-17 | Gary Medel | CB | B+ | 20 | CB/B+/25 | CHANGE
+wc10-svk-03 | Martin Škrtel | CB | B+ | 21 | CB/B+/23 | CHANGE
+wc10-mex-02 | Francisco Javier Rodríguez | CB | B+ | 22 | CB/B+/20 | CHANGE
+wc10-gha-08 | Jonathan Mensah | CB | B+ | 23 | CB/B+/28 | CHANGE
+wc10-usa-03 | Carlos Bocanegra | CB | B+ | 24 | CB/B+/19 | CHANGE
+wc10-uru-06 | Mauricio Victorino | CB | B+ | 25 | CB/B+/27 | CHANGE
+wc10-svk-16 | Ján Ďurica | CB | B+ | 26 | CB/B+/21 | CHANGE
+wc10-gha-15 | Isaac Vorsah | CB | B+ | 27 | CB/B+/29 | CHANGE
+wc10-arg-04 | Nicolás Burdisso | CB | B+ | 28 | CB/B+/24 | CHANGE
+wc10-usa-15 | Jay DeMerit | CB | B+ | 29 | CB/B+/22 | CHANGE
+wc10-kor-04 | Yong-hyung Cho | CB | B | 30 | CB/B/31 | CHANGE
+wc10-mex-15 | Héctor Moreno | CB | B | 31 | CB/B/32 | CHANGE
+wc10-eng-06 | John Terry | CB | B | 32 | CB/B/30 | CHANGE
+wc10-arg-13 | Walter Samuel | CB | B | 33 | CB/B/33 | KEEP
+wc10-ned-13 | André Ooijer | CB | B | 34 | CB/B/36 | CHANGE
+wc10-par-05 | Julio César Cáceres | CB | B | 35 | CB/B/35 | KEEP
+wc10-svk-21 | Kornel Saláta | CB | B | 36 | CB/B/34 | CHANGE
+wc10-arg-02 | Martín Demichelis | CB | B- | 37 | CB/B-/37 | KEEP
+wc10-eng-15 | Matthew Upson | CB | B- | 38 | CB/B-/38 | KEEP
+wc10-eng-18 | Jamie Carragher | CB | B- | 39 | CB/B-/40 | CHANGE
+wc10-usa-05 | Oguchi Onyewu | CB | B- | 40 | CB/B-/39 | CHANGE
+wc10-gha-19 | Lee Addy | CB | B- | 41 | LB/B-/21 | CHANGE
+wc10-chi-02 | Ismael Fuentes | CB | B- | 42 | CB/B-/41 | CHANGE
+wc10-esp-04 | Carlos Marchena | CB | C- | 43 | CB/C/42 | CHANGE
+
+LB
+wc10-por-23 | Fábio Coentrão | LB | A+ | 1 | LB/A+/1 | KEEP
+wc10-esp-11 | Joan Capdevila | LB | A | 2 | LB/A+/2 | CHANGE
+wc10-uru-04 | Jorge Fucile | LB | A | 3 | LB/A/4 | CHANGE
+wc10-ned-05 | Giovanni van Bronckhorst | LB | A | 4 | LB/A/3 | CHANGE
+wc10-mex-03 | Carlos Salcido | LB | A | 5 | LB/A-/6 | CHANGE
+wc10-jpn-05 | Yuto Nagatomo | LB | A | 6 | LB/A-/5 | CHANGE
+wc10-eng-03 | Ashley Cole | LB | A- | 7 | LB/A-/7 | KEEP
+wc10-par-03 | Claudio Morel | LB | A- | 8 | LB/B+/8 | CHANGE
+wc10-kor-12 | Young-pyo Lee | LB | A- | 9 | LB/B+/9 | CHANGE
+wc10-bra-06 | Michel Bastos | LB | B+ | 10 | LB/B+/10 | KEEP
+wc10-ger-20 | Jérôme Boateng | LB | B+ | 11 | LB/B+/15 | CHANGE
+wc10-gha-02 | Hans Sarpei | LB | B+ | 12 | LB/B+/11 | CHANGE
+wc10-chi-18 | Gonzalo Jara | LB | B+ | 13 | LB/B+/12 | CHANGE
+wc10-arg-06 | Gabriel Heinze | LB | B+ | 14 | LB/B+/13 | CHANGE
+wc10-svk-05 | Radoslav Zabavník | LB | B+ | 15 | LB/B+/14 | CHANGE
+wc10-uru-22 | Martín Cáceres | LB | B | 16 | LB/B/17 | CHANGE
+wc10-usa-12 | Jonathan Bornstein | LB | B | 17 | LB/B/16 | CHANGE
+wc10-svk-04 | Marek Čech | LB | B | 18 | LB/B/19 | CHANGE
+wc10-arg-03 | Clemente Rodríguez | LB | B | 19 | LB/B/20 | CHANGE
+wc10-ger-14 | Holger Badstuber | LB | B- | 20 | LB/B/18 | CHANGE
+wc10-bra-16 | Gilberto | LB | C | 21 | LB/C/23 | CHANGE
+wc10-por-05 | Duda | LB | C | 22 | LB/C/22 | KEEP
+wc10-ned-15 | Edson Braafheid | LB | C | 23 | LB/C/24 | CHANGE
+wc10-kor-15 | Dong-jin Kim | LB | C- | 24 | LB/C-/25 | CHANGE
+
+RB
+wc10-esp-15 | Sergio Ramos | RB | A+ | 1 | RB/A+/1 | KEEP
+wc10-ger-16 | Philipp Lahm | RB | A+ | 2 | RB/A+/2 | KEEP
+wc10-bra-02 | Maicon | RB | A+ | 3 | RB/A+/3 | KEEP
+wc10-uru-16 | Maxi Pereira | RB | A | 4 | RB/A/4 | KEEP
+wc10-usa-06 | Steve Cherundolo | RB | A- | 5 | RB/A-/5 | KEEP
+wc10-gha-04 | John Paintsil | RB | A- | 6 | RB/B+/6 | CHANGE
+wc10-chi-04 | Mauricio Isla | RB | A- | 7 | RB/B+/8 | CHANGE
+wc10-ned-02 | Gregory van der Wiel | RB | B+ | 8 | RB/B+/11 | CHANGE
+wc10-jpn-03 | Yūichi Komano | RB | B+ | 9 | RB/B+/7 | CHANGE
+wc10-svk-02 | Peter Pekarík | RB | B+ | 10 | RB/B+/10 | KEEP
+wc10-kor-22 | Du-ri Cha | RB | B+ | 11 | RB/B+/9 | CHANGE
+wc10-par-06 | Carlos Bonet | RB | B+ | 12 | RB/B+/12 | KEEP
+wc10-eng-02 | Glen Johnson | RB | B | 13 | RB/B/14 | CHANGE
+wc10-gha-07 | Samuel Inkoom | RB | B | 14 | RB/B/16 | CHANGE
+wc10-ned-12 | Khalid Boulahrouz | RB | B | 15 | RB/B/17 | CHANGE
+wc10-mex-05 | Ricardo Osorio | RB | B | 16 | RB/B/13 | CHANGE
+wc10-par-02 | Darío Verón | RB | B | 17 | RB/B/18 | CHANGE
+wc10-por-21 | Ricardo Costa | RB | B | 18 | RB/B/15 | CHANGE
+wc10-arg-17 | Jonás Gutiérrez | RB | B- | 19 | RB/B-/20 | CHANGE
+wc10-arg-15 | Nicolás Otamendi | RB | B- | 20 | RB/B-/19 | CHANGE
+wc10-kor-02 | Beom-seok Oh | RB | B- | 21 | RB/B-/21 | KEEP
+wc10-por-03 | Paulo Ferreira | RB | B- | 22 | RB/B-/22 | KEEP
+wc10-mex-12 | Paul Aguilar | RB | C+ | 23 | RB/B-/23 | CHANGE
+wc10-esp-17 | Álvaro Arbeloa | RB | C | 24 | RB/C/24 | KEEP
+wc10-jpn-15 | Yasuyuki Konno | RB | C- | 25 | RB/C-/25 | KEEP
+
+DM
+wc10-esp-16 | Sergio Busquets | DM | A+ | 1 | DM/A+/1 | KEEP
+wc10-ned-06 | Mark van Bommel | DM | A | 2 | CM/A+/2 | CHANGE
+wc10-gha-06 | Anthony Annan | DM | A | 3 | DM/A-/7 | CHANGE
+wc10-uru-15 | Diego Pérez | DM | A | 4 | DM/A-/6 | CHANGE
+wc10-ned-08 | Nigel de Jong | DM | A | 5 | DM/A/3 | CHANGE
+wc10-bra-08 | Gilberto Silva | DM | A | 6 | DM/A/4 | CHANGE
+wc10-mex-04 | Rafael Márquez | DM | A- | 7 | DM/A-/9 | CHANGE
+wc10-arg-14 | Javier Mascherano | DM | A- | 8 | DM/A/5 | CHANGE
+wc10-jpn-02 | Yuki Abe | DM | A- | 9 | DM/A-/8 | CHANGE
+wc10-kor-08 | Jung-woo Kim | DM | A- | 10 | DM/B+/10 | CHANGE
+wc10-chi-06 | Carlos Carmona | DM | B+ | 11 | DM/B+/11 | KEEP
+wc10-par-15 | Víctor Cáceres | DM | B+ | 12 | DM/B+/13 | CHANGE
+wc10-svk-06 | Zdeno Štrba | DM | B+ | 13 | DM/B+/12 | CHANGE
+wc10-por-08 | Pedro Mendes | DM | B+ | 14 | DM/B+/14 | KEEP
+wc10-usa-19 | Maurice Edu | DM | B | 15 | DM/B/15 | KEEP
+wc10-por-15 | Pepe | DM | B | 16 | DM/B/16 | KEEP
+wc10-par-20 | Néstor Ortigoza | DM | B | 17 | DM/B/17 | KEEP
+wc10-bra-05 | Felipe Melo | DM | B- | 18 | CM/B-/24 | CHANGE
+wc10-eng-14 | Gareth Barry | DM | B- | 19 | DM/B-/18 | CHANGE
+wc10-usa-13 | Ricardo Clark | DM | B- | 20 | DM/B-/19 | CHANGE
+wc10-svk-20 | Kamil Kopúnek | DM | C+ | 21 | DM/C+/24 | CHANGE
+wc10-arg-05 | Mario Bolatti | DM | C+ | 22 | DM/C+/22 | KEEP
+wc10-ned-14 | Demy de Zeeuw | DM | C+ | 23 | DM/C+/23 | KEEP
+wc10-mex-08 | Israel Castro | DM | C | 24 | DM/C/26 | CHANGE
+wc10-bra-17 | Josué | DM | C | 25 | DM/C/25 | KEEP
+wc10-kor-05 | Nam-il Kim | DM | C | 26 | DM/C+/21 | CHANGE
+wc10-esp-20 | Javi Martínez | DM | C | 27 | DM/C/27 | KEEP
+wc10-chi-13 | Marco Estrada | DM | C- | 28 | DM/B-/20 | CHANGE
+
+CM
+wc10-ger-07 | Bastian Schweinsteiger | CM | S | 1 | CM/S/1 | KEEP
+wc10-esp-14 | Xabi Alonso | CM | A+ | 2 | CM/A/3 | CHANGE
+wc10-uru-17 | Egidio Arévalo Ríos | CM | A | 3 | CM/A/8 | CHANGE
+wc10-usa-04 | Michael Bradley | CM | A | 4 | CM/A/4 | KEEP
+wc10-jpn-07 | Yasuhito Endō | CM | A | 5 | CM/A/5 | KEEP
+wc10-ger-06 | Sami Khedira | CM | A | 6 | DM/A/2 | CHANGE
+wc10-gha-23 | Kevin-Prince Boateng | CM | A | 7 | CM/A/6 | CHANGE
+wc10-par-16 | Cristian Riveros | CM | A | 8 | CM/A/7 | CHANGE
+wc10-par-13 | Enrique Vera | CM | A- | 9 | CM/A-/11 | CHANGE
+wc10-jpn-17 | Makoto Hasebe | CM | A- | 10 | CM/A-/9 | CHANGE
+wc10-mex-06 | Gerardo Torrado | CM | A- | 11 | CM/B+/14 | CHANGE
+wc10-gha-21 | Kwadwo Asamoah | CM | A- | 12 | CAM/B+/6 | CHANGE
+wc10-por-16 | Raul Meireles | CM | A- | 13 | CM/A-/10 | CHANGE
+wc10-svk-17 | Marek Hamšík | CM | A- | 14 | CM/B+/15 | CHANGE
+wc10-por-19 | Tiago | CM | A- | 15 | CM/A-/13 | CHANGE
+wc10-chi-08 | Arturo Vidal | CM | A- | 16 | CM/A-/12 | CHANGE
+wc10-kor-16 | Sung-yueng Ki | CM | B+ | 17 | CM/B+/16 | CHANGE
+wc10-mex-16 | Efraín Juárez | CM | B+ | 18 | CM/B+/17 | CHANGE
+wc10-eng-08 | Frank Lampard | CM | B+ | 19 | CM/B/18 | CHANGE
+wc10-usa-22 | Benny Feilhaber | CM | B | 20 | CM/B/21 | CHANGE
+wc10-arg-08 | Juan Sebastián Verón | CM | B | 21 | CM/B/22 | CHANGE
+wc10-bra-18 | Ramires | CM | B | 22 | CM/B/23 | CHANGE
+wc10-svk-19 | Juraj Kucka | CM | B | 23 | CM/B/19 | CHANGE
+wc10-par-11 | Jonathan Santana | CM | B | 24 | RW/C+/23 | CHANGE
+wc10-uru-05 | Walter Gargano | CM | C+ | 25 | CM/C+/28 | CHANGE
+wc10-chi-20 | Rodrigo Millar | CM | C+ | 26 | CM/C+/25 | CHANGE
+wc10-gha-10 | Stephen Appiah | CM | C+ | 27 | CM/C+/27 | KEEP
+wc10-par-08 | Édgar Barreto | CM | C+ | 28 | CM/C+/26 | CHANGE
+wc10-jpn-14 | Kengo Nakamura | CM | C+ | 29 | CM/C+/29 | KEEP
+wc10-usa-16 | José Francisco Torres | CM | C | 30 | CM/C/30 | KEEP
+wc10-por-14 | Miguel Veloso | CM | C | 31 | CM/C/31 | KEEP
+
+CAM
+wc10-ned-10 | Wesley Sneijder | CAM | S | 1 | CAM/S/1 | KEEP
+wc10-esp-08 | Xavi | CAM | S | 2 | CAM/A+/3 | CHANGE
+wc10-arg-10 | Lionel Messi | CAM | A+ | 3 | CAM/A+/4 | CHANGE
+wc10-ger-08 | Mesut Özil | CAM | A+ | 4 | CAM/A+/2 | CHANGE
+wc10-bra-10 | Kaká | CAM | A | 5 | CAM/A+/5 | CHANGE
+wc10-esp-10 | Cesc Fàbregas | CAM | B+ | 6 | CAM/B+/8 | CHANGE
+wc10-chi-10 | Jorge Valdivia | CAM | B+ | 7 | CAM/B+/7 | KEEP
+wc10-chi-14 | Matías Fernández | CAM | B | 8 | CM/B/20 | CHANGE
+wc10-mex-10 | Cuauhtémoc Blanco | CAM | C+ | 9 | CAM/C+/9 | KEEP
+wc10-ger-18 | Toni Kroos | CAM | C+ | 10 | CAM/C+/13 | CHANGE
+wc10-svk-08 | Ján Kozák | CAM | C+ | 11 | CAM/C+/10 | CHANGE
+wc10-bra-19 | Júlio Baptista | CAM | C+ | 12 | CAM/C+/11 | CHANGE
+wc10-por-20 | Deco | CAM | C+ | 13 | CAM/C+/12 | CHANGE
+wc10-arg-23 | Javier Pastore | CAM | C | 14 | CAM/C/15 | CHANGE
+wc10-ned-20 | Ibrahim Afellay | CAM | C | 15 | CAM/C/16 | CHANGE
+wc10-uru-14 | Nicolás Lodeiro | CAM | C- | 16 | CAM/C/14 | CHANGE
+
+LW
+wc10-usa-10 | Landon Donovan | LW | A+ | 1 | LW/A+/1 | KEEP
+wc10-bra-11 | Robinho | LW | A | 2 | LW/A/2 | KEEP
+wc10-gha-13 | André Ayew | LW | A | 3 | LW/A/3 | KEEP
+wc10-ger-10 | Lukas Podolski | LW | A | 4 | LW/A/4 | KEEP
+wc10-kor-07 | Ji-sung Park | LW | A- | 5 | LW/A-/5 | KEEP
+wc10-chi-15 | Jean Beausejour | LW | A- | 6 | LW/A-/6 | KEEP
+wc10-eng-04 | Steven Gerrard | LW | A- | 7 | LW/B+/7 | CHANGE
+wc10-uru-11 | Álvaro Pereira | LW | B+ | 8 | LW/B+/10 | CHANGE
+wc10-arg-07 | Ángel Di María | LW | B+ | 9 | LW/B+/9 | KEEP
+wc10-jpn-16 | Yoshito Ōkubo | LW | B+ | 10 | LW/B+/8 | CHANGE
+wc10-esp-18 | Pedro | LW | B+ | 11 | LW/B+/14 | CHANGE
+wc10-ned-23 | Rafael van der Vaart | LW | B+ | 12 | LW/B+/13 | CHANGE
+wc10-por-11 | Simão | LW | B+ | 13 | LW/B+/11 | CHANGE
+wc10-svk-15 | Miroslav Stoch | LW | B+ | 14 | LW/B+/12 | CHANGE
+wc10-mex-18 | Andrés Guardado | LW | B | 15 | LW/B/15 | KEEP
+wc10-chi-11 | Mark González | LW | B | 16 | LW/B/16 | KEEP
+wc10-ned-17 | Eljero Elia | LW | B | 17 | LW/B/17 | KEEP
+wc10-gha-11 | Sulley Muntari | LW | B | 18 | LW/B-/19 | CHANGE
+wc10-ger-02 | Marcell Jansen | LW | B | 19 | LW/C+/20 | CHANGE
+wc10-mex-11 | Carlos Vela | LW | B- | 20 | LW/B-/18 | CHANGE
+wc10-par-10 | Édgar Benítez | LW | C+ | 21 | LW/C+/21 | KEEP
+wc10-par-17 | Aureliano Torres | LW | C+ | 22 | LW/C+/22 | KEEP
+wc10-eng-11 | Joe Cole | LW | C+ | 23 | LW/C/23 | CHANGE
+wc10-esp-13 | Juan Mata | LW | C | 24 | LW/C/24 | KEEP
+wc10-usa-07 | DaMarcus Beasley | LW | C- | 25 | LW/C-/25 | KEEP
+
+RW
+wc10-ger-13 | Thomas Müller | RW | S | 1 | RW/S/1 | KEEP
+wc10-esp-06 | Andrés Iniesta | RW | A+ | 2 | RW/A+/3 | CHANGE
+wc10-ned-11 | Arjen Robben | RW | A+ | 3 | RW/A+/2 | CHANGE
+wc10-ned-07 | Dirk Kuyt | RW | A | 4 | RW/A/4 | KEEP
+wc10-usa-08 | Clint Dempsey | RW | A | 5 | RW/A/5 | KEEP
+wc10-jpn-08 | Daisuke Matsui | RW | A- | 6 | RW/B+/13 | CHANGE
+wc10-chi-07 | Alexis Sánchez | RW | A- | 7 | RW/A-/8 | CHANGE
+wc10-kor-17 | Chung-yong Lee | RW | A- | 8 | RW/A-/6 | CHANGE
+wc10-mex-17 | Giovani dos Santos | RW | A- | 9 | RW/A-/7 | CHANGE
+wc10-bra-07 | Elano | RW | A- | 10 | RW/A-/9 | CHANGE
+wc10-por-07 | Cristiano Ronaldo | RW | A- | 11 | RW/B+/10 | CHANGE
+wc10-svk-07 | Vladimír Weiss | RW | B+ | 12 | RW/B+/12 | KEEP
+wc10-bra-13 | Dani Alves | RW | B+ | 13 | RW/B+/14 | CHANGE
+wc10-arg-20 | Maxi Rodríguez | RW | B+ | 14 | RW/B+/11 | CHANGE
+wc10-eng-16 | James Milner | RW | B+ | 15 | RW/B+/15 | KEEP
+wc10-esp-22 | Jesús Navas | RW | B+ | 16 | RW/B/18 | CHANGE
+wc10-mex-07 | Pablo Barrera | RW | B+ | 17 | RW/C+/22 | CHANGE
+wc10-por-10 | Danny | RW | B | 18 | RW/B/16 | CHANGE
+wc10-gha-12 | Prince Tagoe | RW | B | 19 | RW/B/17 | CHANGE
+wc10-eng-07 | Aaron Lennon | RW | B- | 20 | RW/B-/20 | KEEP
+wc10-svk-09 | Stanislav Šesták | RW | B- | 21 | RW/B-/21 | KEEP
+wc10-kor-13 | Jae-sung Kim | RW | C+ | 22 | RW/C+/24 | CHANGE
+wc10-ger-15 | Piotr Trochowski | RW | C+ | 23 | RW/C+/25 | CHANGE
+wc10-uru-20 | Álvaro Fernández | RW | C+ | 24 | RW/C+/26 | CHANGE
+wc10-gha-20 | Quincy Owusu-Abeyie | RW | C | 25 | RW/C/27 | CHANGE
+wc10-jpn-10 | Shunsuke Nakamura | RW | C | 26 | RW/C/28 | CHANGE
+wc10-usa-11 | Stuart Holden | RW | C- | 27 | RW/C-/29 | CHANGE
+
+ST
+wc10-uru-10 | Diego Forlán | ST | S | 1 | ST/S/1 | KEEP
+wc10-esp-07 | David Villa | ST | S | 2 | ST/S/2 | KEEP
+wc10-uru-09 | Luis Suárez | ST | A+ | 3 | ST/A+/3 | KEEP
+wc10-gha-03 | Asamoah Gyan | ST | A+ | 4 | ST/A+/5 | CHANGE
+wc10-ger-11 | Miroslav Klose | ST | A+ | 5 | ST/A+/4 | CHANGE
+wc10-jpn-18 | Keisuke Honda | ST | A+ | 6 | ST/A+/6 | KEEP
+wc10-svk-11 | Róbert Vittek | ST | A | 7 | ST/A/7 | KEEP
+wc10-bra-09 | Luís Fabiano | ST | A | 8 | ST/A/10 | CHANGE
+wc10-arg-11 | Carlos Tevez | ST | A | 9 | ST/A/9 | KEEP
+wc10-arg-09 | Gonzalo Higuaín | ST | A | 10 | ST/A/8 | CHANGE
+wc10-uru-07 | Edinson Cavani | ST | A- | 11 | ST/A-/11 | KEEP
+wc10-mex-14 | Javier Hernández | ST | A- | 12 | ST/A-/12 | KEEP
+wc10-kor-10 | Chu-young Park | ST | A- | 13 | ST/B+/13 | CHANGE
+wc10-usa-17 | Jozy Altidore | ST | B+ | 14 | ST/B+/14 | KEEP
+wc10-par-18 | Nelson Valdez | ST | B+ | 15 | ST/B+/15 | KEEP
+wc10-par-19 | Lucas Barrios | ST | B+ | 16 | ST/B+/16 | KEEP
+wc10-por-18 | Hugo Almeida | ST | B+ | 17 | ST/B+/17 | KEEP
+wc10-ned-09 | Robin van Persie | ST | B | 18 | ST/B/18 | KEEP
+wc10-ger-19 | Cacau | ST | B | 19 | ST/B/21 | CHANGE
+wc10-eng-19 | Jermain Defoe | ST | B | 20 | ST/B/20 | KEEP
+wc10-svk-18 | Erik Jendrišek | ST | B | 21 | ST/B/19 | CHANGE
+wc10-jpn-09 | Shinji Okazaki | ST | B | 22 | ST/C+/32 | CHANGE
+wc10-eng-10 | Wayne Rooney | ST | B- | 23 | ST/B-/22 | CHANGE
+wc10-esp-09 | Fernando Torres | ST | B- | 24 | ST/B-/26 | CHANGE
+wc10-par-09 | Roque Santa Cruz | ST | B- | 25 | RW/B-/19 | CHANGE
+wc10-mex-09 | Guillermo Franco | ST | B- | 26 | ST/B-/23 | CHANGE
+wc10-kor-19 | Ki-hun Yeom | ST | B- | 27 | ST/B-/24 | CHANGE
+wc10-eng-21 | Emile Heskey | ST | B- | 28 | ST/B-/25 | CHANGE
+wc10-usa-20 | Robbie Findley | ST | B- | 29 | ST/B-/27 | CHANGE
+wc10-par-07 | Óscar Cardozo | ST | B- | 30 | ST/B-/28 | CHANGE
+wc10-chi-09 | Humberto Suazo | ST | B- | 31 | ST/B-/29 | CHANGE
+wc10-por-09 | Liédson | ST | B- | 32 | ST/B-/30 | CHANGE
+wc10-bra-21 | Nilmar | ST | C+ | 33 | ST/C+/31 | CHANGE
+wc10-arg-16 | Sergio Agüero | ST | C+ | 34 | ST/C+/33 | CHANGE
+wc10-ned-21 | Klaas-Jan Huntelaar | ST | C+ | 35 | ST/C/39 | CHANGE
+wc10-chi-22 | Esteban Paredes | ST | C+ | 36 | ST/C+/35 | CHANGE
+wc10-usa-09 | Herculez Gomez | ST | C+ | 37 | ST/C+/34 | CHANGE
+wc10-gha-18 | Dominic Adiyiah | ST | C+ | 38 | ST/C+/36 | CHANGE
+wc10-kor-20 | Dong-gook Lee | ST | C | 39 | ST/C/37 | CHANGE
+wc10-svk-13 | Filip Hološko | ST | C | 40 | ST/C/38 | CHANGE
+
+[3] 포지션 변경 — 확정
+wc10-gha-19 | Lee Addy | LB→CB | 137분 중 CB 90분 및 일반 DF 47분; LB보다 CB 근거가 명확.
+wc10-ned-06 | Mark van Bommel | CM→DM | 더블 피벗에서 수비적 역할과 DM 코드 390분(CM 270분).
+wc10-bra-05 | Felipe Melo | CM→DM | 지우베르투 실바와 수비형 더블 피벗. LM 코드 134분은 실제 측면 공격수가 아닌 좌측 중앙 피벗 역할로 해석.
+wc10-ger-06 | Sami Khedira | DM→CM | 슈바인슈타이거와 짝을 이루는 전진형 중앙 미드필더. CM 360분, DM 248분.
+wc10-gha-21 | Kwadwo Asamoah | CAM→CM | CM 210분, CAM 150분, RW 120분; 연결과 운반을 담당하는 중앙 미드필더.
+wc10-par-11 | Jonathan Santana | RW→CM | RM 90분 및 일반 MF 30분; 파라과이의 중앙 미드필더/측면으로 이동하는 중원 역할, 공격 윙어보다 CM.
+wc10-chi-14 | Matías Fernández | CM→CAM | 비엘사의 3-3-1-3에서 전방 연결 및 창조를 담당하는 공격형 미드필더. LM 155분 코드는 좌측 공격 연결 위치로 해석.
+wc10-par-09 | Roque Santa Cruz | RW→ST | CF·SS 성격의 공격수로서 바리오스와 함께 전방을 담당. RW 94분 외에 중앙 공격/연결 SS 90, AM 90, FW 40분.
+겸업 처리: Forlán은 ST 유지(자유로운 2선 겸업), Villa는 ST 유지(왼쪽 인사이드 포워드 가능), Xavi CAM 유지(전진 플레이메이커·CM 겸업), Iniesta RW 유지(좌우 자유 역할), Cavani ST 유지(측면 겸업), Honda ST 유지(이번 대회 최전방), Gerrard LW 유지(이번 대회 측면 출전 비중), Dani Alves RW 유지(마이콘과 공존하는 오른쪽 미드필더), Cristiano Ronaldo RW 유지(좌우·중앙 순환), Holden RW 유지(4분 교체의 세부 위치 불명확하여 원래 위치 유지). positionSource의 실제 기록 코드는 삭제하거나 임의 수정하지 않는다.
+
+[4] 후보 적격성 및 추가·제외
+기존 후보 277명 전원 실제 대회 출전 기록이 있으며 16개 적격팀 소속. 김동진(wc10-kor-15)은 나이지리아전 종료 직전 교체 출전 1회, 정규 명목 출전시간 0분이므로 무출전으로 간주하지 않고 C- 유지. 기존 포지션별 출전 후보 선발 구조 및 주전 11명 배정 유지. 미포함 출전 선수 35명도 누락 후보 관점에서 확인했으나 기존 해당 포지션의 주요 선수 대비 명백히 더 우선할 사례는 없어 추가 0명으로 확정.
+누락 검토(기존 meta.verification.omittedAppearedPlayers 35명): URU Ignacio González 63분, Sebastián Eguren 3분, Sebastián Abreu 74분, Sebastián Fernández 7분, Andrés Scotti 95분; KOR Seung-yeoul Lee 3분; ARG Diego Milito 91분, Martín Palermo 10분; ENG Ledley King 46분, Peter Crouch 17분, Shaun Wright-Phillips 89분; USA Edson Buddle 39분; GER Marko Marin 29분, Mario Gómez 56분, Stefan Kießling 24분, Serdar Tasci 0분, Dennis Aogo 90분; JPN Kisho Yano 8분, Junichi Inamoto 2분, Keiji Tamada 27분; POR Rúben Amorim 5분, Miguel 90분; CHI Pablo Contreras 55분, Fabián Orellana 25분, Rodrigo Tello 44분; ESP David Silva 66분, Fernando Llorente 32분; GHA Matthew Amoah 11분; PAR Denis Caniza 90분; SVK Martin Petráš 0분, Marek Sapara 3분, Martin Jakubko 2분; BRA Grafite 5분, Kléberson 9분; MEX Adolfo Bautista 46분.
+핵심 경계: Abreu는 가나전 승부차기의 중요한 성공을 인정하지만 필드 활약 74분 및 기존 Forlán·Suárez·Cavani 3인과 비교하여 신규 우선 후보로 분류하지 않음. Silva·Milito·King은 구단/커리어 명성과 별개로 출전·영향 제한; Aogo·Miguel·Scotti·Caniza는 출전 실적이 있으나 기존 해당 포지션 주력 후보보다 우선할 정도는 아님. 나머지는 단시간 로테이션 또는 기존 포지션 슬롯 경쟁. 포지션 재분류는 적격성 제거의 사유가 아님.
+제약: 월드컵 전용 후보 정원 규칙의 원문 전문은 회수되지 않아 저장소 기존 감사(312명 출전 풀·277명 선정·팀별 11명 role starter·35명 제외 이유)와 실제 경기 역할을 적용했다. 국내리그 슬롯 규칙을 기계적으로 덮어쓰지 않는다. 후보 추가 없음에 따라 신규 ID/신원 데이터 없음.
+
+[5] 감독 16명 전체 평가 — 확정
+ID | 국가 | 감독 | 최종 tier/rank | 기존 통합 tier/rank | 근거. 대회 파일에 신규 evaluation 16개를 만들고 통합 editions.worldcup-2010.rankings 동일 값 반영. manager-master에 실제 ID 존재 확인. 임시대행 추가 없음.
+m-fjelstul-419 | URU | Óscar Tabárez | S/1 | S/2 | 지역예선 플레이오프를 거친 전력으로 4강. 수비 압축, 투톱과 포를란의 자유로운 역할, 포메이션 조정 및 핵심 전력 활용을 높게 평가.
+m-fjelstul-094 | ESP | Vicente del Bosque | S/2 | S/1 | 첫 경기 패배 이후 안정된 점유 및 압박 체계, 더블 피벗과 빌라 역할 조절, 토너먼트 연속 무실점. 우승 자체보다 구조와 조정 능력을 평가.
+m-fjelstul-234 | GER | Joachim Löw | A+/3 | A+/3 | 젊은 공격진의 전환과 외질·뮐러의 공간 활용, 슈바인슈타이거 중심 중원. 잉글랜드·아르헨티나전 강점, 스페인전 대응 한계.
+m-fjelstul-342 | GHA | Milovan Rajevac | A+/4 | A+/5 | 에시엔 결장에도 안난 중심의 압박·중원과 기안 활용으로 8강. 공격 마무리 및 토너먼트 운영의 일부 한계.
+m-fjelstul-446 | NED | Bert van Marwijk | A+/5 | A+/4 | 더블 피벗으로 전환 안정성 확보, 스네이더르와 로번에게 자유 부여. 결승까지의 효율 높으나 공격의 유연성과 결승 운영에 한계.
+m-fjelstul-293 | JPN | Takeshi Okada | A/6 | A/6 | 아베의 앵커와 혼다의 최전방 배치, 수비 조직으로 기대 이상의 원정 16강. 파라과이전 득점 창출 한계.
+m-fjelstul-244 | PAR | Gerardo Martino | A/7 | A/7 | 밀도 높은 수비·중원 조직으로 첫 8강, 스페인 상대로도 접전. 공격 창출과 득점 한계.
+m-fjelstul-465 | SVK | Vladimír Weiss | A-/8 | A-/8 | 첫 독립국 본선에서 이탈리아를 꺾고 16강. 비테크 활용과 공격 조정 우수, 수비 안정성 부족.
+m-fjelstul-043 | CHI | Marcelo Bielsa | A-/9 | A-/9 | 전방 압박과 공격 폭, 다이내믹한 3백 운영으로 조별 2승. 수비 뒷공간 및 브라질전 대응 한계.
+m-fjelstul-058 | USA | Bob Bradley | A-/10 | B+/10 | 공격적 교체와 역전·추격, 조 1위. 가나전과 조별리그에서 반복된 초기 실점 때문에 상위 티어 제한.
+m-fjelstul-177 | KOR | Huh Jung-moo | B+/11 | B+/11 | 첫 원정 16강, 박지성·이청용·박주영 활용. 아르헨티나전 수비 간격 및 실점 관리의 약점.
+m-fjelstul-241 | ARG | Diego Maradona | B/12 | B+/12 | 조별 3승과 공격 재능 활용. 독일전 중원 균형 및 전환 수비 문제, 상대 전력 대비 기대치를 크게 넘지 못함.
+m-fjelstul-108 | BRA | Dunga | B/13 | B/14 | 카카·호비뉴·마이콘의 전환 공격 및 수비 구조는 유효. 네덜란드전 리드 상실 이후 대응 미흡.
+m-fjelstul-006 | MEX | Javier Aguirre | B/14 | B/13 | 유연한 빌드업과 프랑스전 승리, 선발 공격 구성 및 수비 안정성에서 한계.
+m-fjelstul-339 | POR | Carlos Queiroz | B-/15 | B/15 | 수비 조직은 좋았으나 북한전 외 세 경기 무득점, 공격수 활용과 전진 구조가 기대에 못 미침.
+m-fjelstul-071 | ENG | Fabio Capello | B-/16 | B-/16 | 4-4-2 내 역할 충돌과 공격 정체, 전환 수비 약점. 전력 대비 조별리그 및 16강 운영 부진.
+BEST MANAGER: m-fjelstul-419 | URU | Óscar Tabárez | S | rank 1. 기존 통합 잠정 1위 del Bosque를 2위로 변경. 실제 우승 감독 자동 선정하지 않음. World Manager 통합 평가에는 절대 포함하지 않음.
+
+[6] Best XI — 대표 포메이션 4-2-3-1 유지
+slot | playerId | name | primaryPosition | tier | positionRank
+GK | wc10-esp-01 | Iker Casillas | GK | A+ | 1
+RB | wc10-esp-15 | Sergio Ramos | RB | A+ | 1
+RCB | wc10-esp-03 | Gerard Piqué | CB | A+ | 1
+LCB | wc10-esp-05 | Carles Puyol | CB | A+ | 2
+LB | wc10-por-23 | Fábio Coentrão | LB | A+ | 1
+DM | wc10-esp-16 | Sergio Busquets | DM | A+ | 1
+CM | wc10-ger-07 | Bastian Schweinsteiger | CM | S | 1
+RW | wc10-ger-13 | Thomas Müller | RW | S | 1
+CAM | wc10-ned-10 | Wesley Sneijder | CAM | S | 1
+LW | wc10-esp-07 | David Villa | ST | S | 2
+ST | wc10-uru-10 | Diego Forlán | ST | S | 1
+CB는 저장소 스키마의 position=CB 두 행으로 유지하고 전술 슬롯 RCB/LCB는 지원되는 방식으로 구별. 포메이션은 실제 널리 쓰인 4-2-3-1. Villa는 Torres와 함께 출전한 경기에서 실제 왼쪽 인사이드 포워드로 기능했으므로 LW 전술 슬롯에 배치하되 선수 본래 position=ST는 그대로 둔다. 기존 XI에서 Arne Friedrich→Gerard Piqué, Landon Donovan→David Villa. 나머지 9명 유지. 11명 ID 중복 없음.
+선정 논점: Piqué의 수비 및 전진 배급, Puyol의 커버와 리더십을 함께 고려. Ramos의 공수 기여 및 Castrol 1위, Coentrão의 전진과 수비를 채택. Busquets가 균형을 잡고 Schweinsteiger가 후방 전개와 전환을 주도. Sneijder는 5골과 연결·침투. Xavi 역시 S이나 같은 자리 경쟁과 2피벗의 전술 균형으로 XI 미선정. Iniesta·Robben·Donovan은 상위 후보이나 Villa의 왼쪽 침투 및 Müller의 오른쪽 생산성이 우선. Forlán은 가장 종합적인 공격 기여로 ST.
+
+[7] Competition Top Class / elite / World Collection 후보
+Competition Top Class: 94→107명 | 신규 진입 13 | 자격 상실 0. topClass 배열은 아래 전체 명단으로 재생성(순서: 포지션별 rank).
+신규 진입:
+wc10-chi-03 | Waldo Ponce | B+→A- | CB rank 19 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-par-03 | Claudio Morel | B+→A- | LB rank 8 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-kor-12 | Young-pyo Lee | B+→A- | LB rank 9 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-gha-04 | John Paintsil | B+→A- | RB rank 6 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-chi-04 | Mauricio Isla | B+→A- | RB rank 7 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-kor-08 | Jung-woo Kim | B+→A- | DM rank 10 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-mex-06 | Gerardo Torrado | B+→A- | CM rank 11 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-gha-21 | Kwadwo Asamoah | B+→A- | CM rank 12 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-svk-17 | Marek Hamšík | B+→A- | CM rank 14 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-eng-04 | Steven Gerrard | B+→A- | LW rank 7 | world-stevengerrard-1980-05-30 (2009-10 후보 목록에서 미확인; 독립 평점 추가/변경 금지)
+wc10-jpn-08 | Daisuke Matsui | B+→A- | RW rank 6 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+wc10-por-07 | Cristiano Ronaldo | B+→A- | RW rank 11 | world-cristianoronaldo-1985-02-05 (2009-10 기존 후보 확인, 기존 World grade 유지)
+wc10-kor-10 | Chu-young Park | B+→A- | ST rank 13 | world-index에서 해당 이름·생년월일의 정확한 기존 ID 일치 미확인; 후보 자격만 확정, 프로필 동일인 확인 후 연결/대기 기록
+자격 상실: 없음.
+topClass 최종 IDs: wc10-esp-01, wc10-por-01, wc10-ned-01, wc10-gha-22, wc10-ger-01, wc10-jpn-21, wc10-par-01, wc10-uru-01, wc10-bra-01, wc10-usa-01, wc10-esp-03, wc10-esp-05, wc10-par-14, wc10-ger-03, wc10-bra-04, wc10-uru-02, wc10-por-06, wc10-bra-03, wc10-par-21, wc10-ned-04, wc10-jpn-04, wc10-jpn-22, wc10-ned-03, wc10-gha-05, wc10-uru-03, wc10-kor-14, wc10-ger-17, wc10-por-02, wc10-chi-03, wc10-por-23, wc10-esp-11, wc10-uru-04, wc10-ned-05, wc10-mex-03, wc10-jpn-05, wc10-eng-03, wc10-par-03, wc10-kor-12, wc10-esp-15, wc10-ger-16, wc10-bra-02, wc10-uru-16, wc10-usa-06, wc10-gha-04, wc10-chi-04, wc10-esp-16, wc10-ned-06, wc10-gha-06, wc10-uru-15, wc10-ned-08, wc10-bra-08, wc10-mex-04, wc10-arg-14, wc10-jpn-02, wc10-kor-08, wc10-ger-07, wc10-esp-14, wc10-uru-17, wc10-usa-04, wc10-jpn-07, wc10-ger-06, wc10-gha-23, wc10-par-16, wc10-par-13, wc10-jpn-17, wc10-mex-06, wc10-gha-21, wc10-por-16, wc10-svk-17, wc10-por-19, wc10-chi-08, wc10-ned-10, wc10-esp-08, wc10-arg-10, wc10-ger-08, wc10-bra-10, wc10-usa-10, wc10-bra-11, wc10-gha-13, wc10-ger-10, wc10-kor-07, wc10-chi-15, wc10-eng-04, wc10-ger-13, wc10-esp-06, wc10-ned-11, wc10-ned-07, wc10-usa-08, wc10-jpn-08, wc10-chi-07, wc10-kor-17, wc10-mex-17, wc10-bra-07, wc10-por-07, wc10-uru-10, wc10-esp-07, wc10-uru-09, wc10-gha-03, wc10-ger-11, wc10-jpn-18, wc10-svk-11, wc10-bra-09, wc10-arg-11, wc10-arg-09, wc10-uru-07, wc10-mex-14, wc10-kor-10
+elite(S/A+) 기존 31→28명. 이는 대회 elite 배열이며 통합 World Class와 별개.
+elite 최종 IDs: wc10-esp-01, wc10-por-01, wc10-ned-01, wc10-esp-03, wc10-esp-05, wc10-par-14, wc10-ger-03, wc10-por-23, wc10-esp-15, wc10-ger-16, wc10-bra-02, wc10-esp-16, wc10-ger-07, wc10-esp-14, wc10-ned-10, wc10-esp-08, wc10-arg-10, wc10-ger-08, wc10-usa-10, wc10-ger-13, wc10-esp-06, wc10-ned-11, wc10-uru-10, wc10-esp-07, wc10-uru-09, wc10-gha-03, wc10-ger-11, wc10-jpn-18
+World Collection: 귀속 시즌 2009-10의 Competition Top Class 후보 근거 자격 13명 신규 진입, 0명 상실. 기존 world-index의 2009-10 candidates에는 월드컵 source ID 직접 참조가 확인되지 않음. 후보 자격 증빙 및 대회 참조만 동기화한다. 기존 World grade가 있는 Ronaldo는 값 보존, 나머지 정확한 기존 등급/신원 미확인 건은 기존 pendingCompetitionCandidateSync 관행에 따라 worldcup-2010 아래 후보 자격 근거/대기 상태로 남긴다. 추정 World 등급이나 신규 확정 world ID 생성 금지. World Class/World Best XI/Hall of Fame/World Manager 및 다른 시즌 불변. 이전 대회 또는 클럽 대회에서 이미 자격이 있으면 중복 인원 생성하지 않는다.
+
+[8] 공동 판단 근거 및 주요 변경 사유
+평가 방법: 기준 파일의 277명 실출전/선발/명목 분·득점·경기별 포지션 코드와 역할, FIFA TSG의 전술·팀별 핵심선수 평가, 대회 결과 및 당시 결산을 함께 사용하여 본선 기여를 정성 평가했다. 30/25/20/15/10 비중은 비교 관점으로 사용했으며 가짜 경기별 평점·개인 통계·소수점 평가점수를 만들지 않았다. 기존 잠정 티어와 동일한 경우에도 기록과 역할을 검토하고 비교 순위를 부여했다. 팀 성적 직접 가산, 구단 성적 및 이후 커리어 가산 금지.
+GK: Casillas는 위기 선방과 5경기 무실점 및 공식 골든글러브. Eduardo는 4경기 1실점 및 스페인전 선방, Stekelenburg의 토너먼트 공헌과 경쟁. Kingson은 가나 수비 부담하 선방, Villar는 파라과이의 수비 유지로 A 상승. Neuer는 안정적이었지만 대회 최상위 3명 아래. Júlio César는 네덜란드전 실점 관여로 A-. Green은 명확한 잉글랜드-미국전 실점 오류와 제한된 출전으로 D 유지; 다른 단시간 후보는 근거 없는 D 부여 금지.
+CB: Piqué·Puyol·Friedrich·Paulo da Silva는 최상위. Paulo da Silva는 480분 소화와 수비 조직 및 당시 Guardian 선정, 회고 Sofascore 결산으로 A+ 상승. 일본 중앙 수비수 두 명은 4경기 풀타임과 강한 조직력으로 A. Waldo Ponce는 FIFA TSG 팀별 주목 선수 및 수비 역할로 A-. Godín·Mertesacker·Bruno Alves는 상위권이지만 상대 비교에서 A-. Lugano는 일부 경기 이탈을 반영해 A.
+LB/RB: Coentrão의 적극적 전진, Salcido의 공수 기여, Nagatomo의 왕성한 왕복을 상향. Capdevila는 매우 안정적이나 최상위 중 상대 비교에서 A. Morel·이영표·Paintsil·Isla는 꾸준한 실전 역할로 A-. Ramos·Lahm·Maicon의 균형 및 전진 능력은 최상위 유지. Komano의 승부차기 실축만으로 전체 평가를 과도하게 감점하지 않음.
+DM/CM: Busquets의 포지셔닝, Schweinsteiger의 전개·전환·활동량, Xabi Alonso의 점유 유지 및 장거리 전환을 높게 평가. Annan은 에시엔 부재 시 가나 중심, Pérez와 Arévalo는 우루과이의 중원 안정, 김정우는 4경기 수비형 핵심 및 TSG 주목 선수, Torrado는 멕시코 전개, Asamoah·Hamšík는 중앙 운반/연결 역할로 상향. Van Bommel은 수비형 역할 재분류 및 반칙·경기 운영을 고려 A. Felipe Melo는 네덜란드전 퇴장과 실점 관여로 B-.
+CAM: Sneijder는 5골 및 전방 연결, Xavi는 기회 창출과 전개로 S. Messi는 무득점이나 높은 드리블·기회 창출·관여를 고려하여 A+ 유지, Özil과 함께 높은 평가. Kaká는 창조성·도움은 인정하나 퇴장과 전체 지속성에서 A. Lodeiro는 짧은 출전 및 퇴장으로 C-. Fàbregas는 결승 도움을 포함한 교체 영향으로 B+ 유지.
+LW/RW: Donovan의 3골과 결정적 역할, Robinho·Ayew·Podolski의 기여를 상위권 유지. Gerrard는 공격 기여·역할 변경에도 비교적 안정적이어서 A-; Matsui의 직접 전진과 창조성은 FIFA 팀별 주목 선수로 A-. Ronaldo는 1골 및 팀 전체의 공격 정체를 반영하되 개인 돌파와 슈팅 생성으로 A-; 장기 명성 가산 없음. Müller 5골 3도움 및 큰 경기 활약 S. Iniesta의 결승골·전개와 Robben의 돌파는 A+. Barrera는 짧은 교체시간에도 활력과 프랑스전 PK 유도 등으로 B+ 상승.
+ST: Forlán의 5골과 공격 조립·공식 골든볼, Villa의 5골 및 결정력 S. Gyan은 3골과 단독 전방 역할, Suárez는 3골과 연계, Klose는 4골, Honda는 2골과 최전방 연결로 A+. Vittek은 4골로 A. Higuaín은 4골이지만 경로 전체의 영향력과 일관성에서 A. 박주영은 4선발·348분 및 1골, 전방 연결과 프리킥 등으로 A-. Okazaki는 교체 득점/움직임으로 B, Huntelaar는 교체 득점으로 C+. Torres·Rooney는 무득점과 기대 대비 개인 기여 부족으로 B-.
+팀별 공통 비교: ESP 점유·압박과 수비 회복; NED 더블 피벗 및 스네이더르-로번 중심 전환; GER 빠른 전환과 공간 활용; URU 전방 다기능과 중원 밀도; GHA 탄탄한 중원 및 단독 ST; PAR 수비 안정·공격 제한; JPN 압축 수비 및 혼다/엔도 역할; BRA 전환과 마이콘 전진; ARG 공격 재능 대비 균형 문제; POR 수비 조직·공격 정체; MEX 빌드업과 전방 교체 활용; KOR 측면 및 활동량과 수비 약점; USA 추격과 중원 활동·초반 실점; ENG 역할 충돌과 전환 취약; SVK 비테크·함시크 중심 전방 기여; CHI 전방 압박과 공격적 측면 역할. 이 공통 맥락 및 개별 출전 기록을 하위티어에도 적용함.
+불확실성: 전수 독립 경기별 평점이 아니라 기록·공동 기술평가·전문 지식 기반 편집 평가. 경기 로그의 정규 명목 시간과 FIFA 기록의 추가시간 반영 방식이 다를 수 있음. Lee Addy 생년월일 기존 분쟁은 평가 범위 밖이므로 유지. 모든 구단·생년월일 독립 검증을 완료했다고 주장하지 않음. 공식 PDF 원본 접근 실패로 FIFA 기술보고서의 HTML 재현본을 사용했다.
+
+[9] 실제 확인한 자료 URL
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/worldcup-2010.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/managers/worldcup-2010.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/audit/worldcup-2010-progress.md
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/assets/worldcup.js
+https://inside.fifa.com/en/tournaments/mens/worldcup/2010south-africa/news/pride-for-africa-spain-strike-gold-2247372
+https://inside.fifa.com/tournaments/mens/worldcup/2010south-africa/news/when-forlan-stole-the-show-in-south-africa
+https://studylib.es/doc/6687793/technical-report-and-statistics
+https://www.yumpu.com/fr/document/view/26658383/reportwm2010-web
+https://www.rsssf.org/tables/2010full.html
+https://www.theguardian.com/football/blog/2010/jul/12/world-cup-2010-team-tournament
+https://www.theguardian.com/sport/blog/2010/jul/09/world-cup-2010-tactics-the-question
+https://www.prnewswire.com/news-releases/ramos-tops-first-ever-fifa-world-cuptm-castrol-index-98311369.html
+https://www.sofascore.com/news/world-cup-2010-best-xi-by-sofascore-rating
+https://www.theguardian.com/football/blog/2010/jul/02/world-cup-2010-david-villa-spain
+https://www.theguardian.com/football/blog/2010/jul/04/world-cup-2010-david-villa-fernando-torres
+https://www.theguardian.com/football/2010/jul/03/world-cup-2010-paraguay-spain-live
+https://fbref.com/en/matches/8342135f/England-USA-June-12-2010-World-Cup
+https://theanalyst.com/articles/uruguay-ghana-2010-world-cup-stats
+https://www.11v11.com/competitions/fifa-world-cup/2010/
+https://www.fourfourtwo.com/features/ranked-10-best-players-world-cup-2010
+참고: Fjelstul 경기별 데이터는 저장소에 들어 있는 matchLogs·positionSource 및 기존 source 필드로 활용했으며 외부 원자료 277명 전체를 이번에 별도 다운로드한 것은 아님.
+
+[10] 수정 전담 GPT 실행 지시 — 본 평가 재수행 금지
+1. 최신 main과 기준 SHA 및 확정 수정사항을 대조한다. ID별 변경을 검증하되 독립 평가 재실행 금지. 이후 변경과 충돌 시 다른 데이터 보호 및 충돌 보고.
+2. 277명 최종 position/tier/rank만 정확히 반영한다. role, 출전시간, 신원 및 경기 로그는 유지한다. 선수 review·대회 meta.status·bestXiReview.status는 현행 스키마의 확정 평가 상태에 맞춰 표시하되 미완료된 객관 검증을 완료로 허위 표시하지 않는다.
+3. bestXi 11명, topClass, elite, 감독 evaluations 16명, manager-assessments editions.worldcup-2010.rankings와 기존 관련 프로필 대회 참조를 동기화한다. 감독 신규 평가 스키마는 기존 정상 대회 형식을 확인하여 동일 적용. 실제 원자료의 `sources`·`source` 등 필요한 필드를 보존. 근거는 본 TXT의 해당 항목 사용. World 후보 신규 13명의 자격 근거만 연결/대기 등록한다.
+4. 다른 대회·다른 시즌·정상 데이터 및 기존 World Class, World Best XI, Hall of Fame, World Manager 통합 평가 보호. 2009-10 World 통합 독립 티어·순위 변경 금지.
+5. 데이터 정합성, 포지션별 rank의 연속성·고유성, 허용 티어, 팀별 주전수, Best XI 슬롯·중복 ID, 감독 16명과 Best Manager, Top Class·elite 배열 및 프로필 참조를 검증한다. Villa ST/LW 슬롯 구분을 보존. 기존 검증 스냅샷은 대상 대회 확정값에 한해 갱신하고, 검증 자체를 무력화하지 않는다.
+6. 기존 프로젝트 테스트·감사 및 브라우저 검증 수행. 검증 오류가 발생하면 원인을 기록하고 구조적으로 해결하되 경기력 재평가 금지.
+7. 변경 내용을 커밋하고 PR 생성. 8. 검증 성공 후 main 병합. 9. 기존 GitHub Pages 배포 방식으로 배포. 10. 실제 반영·배포 결과 및 서비스 표시 검증. 본 TXT는 평가 전담 결과이며 실행 작업은 수정 전담 채팅에만 위임.
+
+END OF PATCH
