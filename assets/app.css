@@ -423,3 +423,32 @@ a.world-history-cell:hover { outline:1px solid var(--accent); }
   .world-history-stats strong { font-size:1.2rem; }
   .world-history-grid { grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); }
 }
+
+/* World Cup: equal side rails keep scores at the card midpoint. */
+body[data-cup-year] .match-row {
+  grid-template-columns:3.4rem minmax(0,1fr) 3.4rem;
+  padding-inline:.55rem;
+  column-gap:.5rem;
+}
+body[data-cup-year] .match-row > .match-date { grid-column:1; grid-row:1; }
+body[data-cup-year] .match-row > .match-score { grid-column:2; grid-row:1; }
+body[data-cup-year] .match-score > .team-label:first-child {
+  justify-content:flex-start;
+  flex-direction:row-reverse;
+  text-align:right;
+}
+body[data-cup-year] .match-score > .team-label:last-child {
+  justify-content:flex-start;
+  text-align:left;
+}
+body[data-cup-year] .match-score .team-name { min-width:0; overflow-wrap:anywhere; }
+body[data-cup-year] .match-score > strong { white-space:nowrap; }
+body[data-cup-year] .match-details summary { right:.55rem; }
+@media (max-width:520px) {
+  body[data-cup-year] .match-row {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    row-gap:.35rem;
+  }
+  body[data-cup-year] .match-row > .match-date { grid-column:1; grid-row:1; }
+  body[data-cup-year] .match-row > .match-score { grid-column:1/-1; grid-row:2; }
+}

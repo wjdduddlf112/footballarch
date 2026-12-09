@@ -95,7 +95,7 @@ const directoryPlayers = () => view === "top" ? orderedPlayers.filter(topClass) 
 function playerDirectory() {
   const all = directoryPlayers(), visible = filterRows(all);
   return section(view === "top" ? "World Cup Top Class" : "All Tiers · 포지션별 순위",
-    filterControls(all) + `<div data-player-results>${playerTable(visible,view === "top")}</div>`,
+    filterControls(all) + `<div data-player-results>${playerTable(visible,true)}</div>`,
     `<small data-player-count>${visible.length} / ${all.length}명</small>`);
 }
 
@@ -150,7 +150,7 @@ function filterChange(control) {
   state()[field] = control.value;
   if (field === "search") {
     const all = directoryPlayers(), visible = filterRows(all);
-    content.querySelector("[data-player-results]").innerHTML = playerTable(visible,view === "top");
+    content.querySelector("[data-player-results]").innerHTML = playerTable(visible,true);
     content.querySelector("[data-player-count]").textContent = `${visible.length} / ${all.length}명`;
     return;
   }
