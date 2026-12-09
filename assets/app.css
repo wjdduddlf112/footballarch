@@ -443,8 +443,51 @@ body[data-cup-year] .match-score > .team-label:last-child {
 }
 body[data-cup-year] .match-score .team-name { min-width:0; overflow-wrap:anywhere; }
 body[data-cup-year] .match-score > strong { white-space:nowrap; }
-body[data-cup-year] .match-details summary { right:.55rem; }
+body[data-cup-year] .match-details summary {
+  right:.55rem;
+  white-space:nowrap;
+  width:max-content;
+}
+body[data-cup-year] .match-detail-content {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.3rem .85rem;
+  text-align:left;
+}
+body[data-cup-year] .match-detail-content > p { margin:0; min-width:0; }
+body[data-cup-year] .match-detail-content > a { white-space:nowrap; }
+body[data-cup-year] .match-detail-content > ol {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.2rem .8rem;
+  list-style:none;
+  counter-reset:cup-goals;
+  padding:0;
+  margin:0;
+  min-width:0;
+}
+body[data-cup-year] .match-detail-content > ol > li {
+  counter-increment:cup-goals;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+body[data-cup-year] .match-detail-content > ol > li::before {
+  content:counter(cup-goals) ". ";
+}
 @media (max-width:520px) {
+  body[data-cup-year] .match-row {
+    grid-template-columns:2.7rem minmax(0,1fr) 2.7rem;
+    column-gap:.22rem;
+    padding-inline:.35rem;
+  }
+  body[data-cup-year] .match-details summary { right:.35rem; }
+  body[data-cup-year] .match-score { gap:.18rem; }
+  body[data-cup-year] .match-score .team-label { font-size:.72rem; }
+  body[data-cup-year] .match-score .archive-flag { width:18px; height:auto; }
+}
+@media (max-width:390px) {
   body[data-cup-year] .match-row {
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     row-gap:.35rem;
