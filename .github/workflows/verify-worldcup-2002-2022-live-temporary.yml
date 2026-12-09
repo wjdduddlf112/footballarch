@@ -47,8 +47,10 @@ jobs:
                 await page.waitForFunction(n=>document.querySelector('[data-player-count]')?.textContent.includes(n+' / '+n),n);
                 console.log('LIVE '+year+' '+view+' '+n);
               }
-              await page.goto(url+'bestxi');
+              await page.goto(url+'overview');
               await page.locator('[data-best-manager] a[href*="'+id+'"]').waitFor();
+              await page.goto(url+'best');
+              await page.locator('.archive-slot').first().waitFor();
               assert.equal(await page.locator('.archive-slot').count(),11);
               console.log('LIVE '+year+' best XI 11; Best Manager '+id);
               await page.goto(url+'managers');
