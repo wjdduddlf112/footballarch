@@ -1,0 +1,144 @@
+name: Reconcile and rebuild World Cup 2010 only
+on:
+  push:
+    branches:
+      - patch/worldcup-2010-final-evaluation-20261210
+    paths:
+      - .github/workflows/rebuild-worldcup-2010-temporary.yml
+permissions:
+  contents: write
+concurrency:
+  group: wc2010-rebuild
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile against current main without replacing unrelated edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          PATCH=5069694bee930383857b37d74856a838f53bd040
+          git fetch origin main
+          MAIN=$(git rev-parse origin/main)
+          BASE=$(git merge-base "$PATCH" "$MAIN")
+          export PATCH MAIN BASE
+          git merge-base --is-ancestor "$PATCH" HEAD
+          echo "Patch=$PATCH Main=$MAIN Base=$BASE"
+          # Make a merge commit on the existing draft branch, using current main as
+          # the starting tree and applying only the existing 2010 patch delta.
+          git merge -s ours --no-commit --no-ff "$MAIN"
+          git read-tree --reset -u "$MAIN"
+          git checkout "$GITHUB_SHA" -- .github/workflows/rebuild-worldcup-2010-temporary.yml
+          python3 - <<'PY'
+          import os, json, subprocess, pathlib
+          P,M,B=(os.environ[k] for k in ('PATCH','MAIN','BASE'))
+          def get(ref,p):
+              r=subprocess.run(['git','show',f'{ref}:{p}'],capture_output=True)
+              return r.stdout if r.returncode==0 else None
+          def write(p,b):
+              pathlib.Path(p).parent.mkdir(parents=True,exist_ok=True)
+              pathlib.Path(p).write_bytes(b)
+          for p in ['audit/worldcup-2010-final-evaluation-20261210.txt','data/worldcup-2010.json','data/managers/worldcup-2010.json']:
+              old,main,patch=(get(r,p) for r in (B,M,P))
+              assert main==old or main==patch, f'Unexpected concurrent edit: {p}'
+              assert patch is not None
+              write(p,patch)
+          missing=object()
+          def merge(b,m,p,path):
+              if p==b or p==m: return m
+              if m==b: return p
+              if all(isinstance(x,dict) for x in (b,m,p)):
+                  result={}
+                  for k in dict.fromkeys([*m,*p,*b]):
+                      v=merge(b.get(k,missing),m.get(k,missing),p.get(k,missing),path+'/'+k)
+                      if v is not missing: result[k]=v
+                  return result
+              if all(isinstance(x,list) for x in (b,m,p)):
+                  if len(b)==len(m)==len(p):
+                      return [merge(x,y,z,path+'/'+str(i)) for i,(x,y,z) in enumerate(zip(b,m,p))]
+                  if m[:len(b)]==b and p[:len(b)]==b:
+                      return m+[x for x in p[len(b):] if x not in m[len(b):]]
+              raise AssertionError('Overlapping incompatible edits: '+path)
+          for p in ['data/manager-assessments.json','data/world-index.json']:
+              b,m,s=(json.loads(get(r,p)) for r in (B,M,P))
+              out=merge(b,m,s,p)
+              if p.endswith('manager-assessments.json'):
+                  assert out['editions']['worldcup-2010']==s['editions']['worldcup-2010']
+                  assert {k:v for k,v in out['editions'].items() if k!='worldcup-2010'}=={k:v for k,v in m['editions'].items() if k!='worldcup-2010'}
+                  assert {k:v for k,v in out.items() if k!='editions'}=={k:v for k,v in m.items() if k!='editions'}
+              if p.endswith('world-index.json'):
+                  import copy
+                  baseline=copy.deepcopy(m)
+                  baseline['meta']['pendingCompetitionCandidateSync']['worldcup-2010']=s['meta']['pendingCompetitionCandidateSync']['worldcup-2010']
+                  assert out==baseline, 'Unexpected World data change'
+              write(p,(json.dumps(out,ensure_ascii=False,indent=2)+'\n').encode())
+          # Keep the current multi-edition verifier and insert the exact 2010 patch assertion.
+          p='scripts/verify-worldcup-audit.mjs'
+          main=get(M,p).decode()
+          source=get(P,p).decode()
+          decl=next(l for l in source.splitlines() if 'const final2010=' in l)
+          check=next(l for l in source.splitlines() if l.lstrip().startswith('if(final2010){'))
+          assert 'const final2010=' not in main
+          lines=main.splitlines()
+          idx=next(i for i,l in enumerate(lines) if l.lstrip().startswith('const final2002='))
+          lines.insert(idx+1,decl)
+          n=next(i for i,l in enumerate(lines) if l.lstrip().startswith('if(final2006){'))
+          lines[n]=check+'\n else '+lines[n].lstrip()
+          lines=[l.replace('!final2002','!final2002&&!final2010') if '!final2002' in l else l for l in lines]
+          write(p,('\n'.join(lines)+'\n').encode())
+          print('Scoped merge complete; other manager editions preserved')
+          PY
+          git add audit/worldcup-2010-final-evaluation-20261210.txt data/worldcup-2010.json data/managers/worldcup-2010.json data/manager-assessments.json data/world-index.json scripts/verify-worldcup-audit.mjs
+      - name: Rebuild and validate derived data
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          # Compare any failure against the exact main revision; never change tests.
+          git worktree add --detach "$RUNNER_TEMP/wc-main" origin/main
+          set +e
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs > "$RUNNER_TEMP/wc-branch-tests.txt" 2>&1
+          RESULT=$?
+          set -e
+          cat "$RUNNER_TEMP/wc-branch-tests.txt"
+          if [ "$RESULT" -ne 0 ]; then
+            (cd "$RUNNER_TEMP/wc-main" && node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs) > "$RUNNER_TEMP/wc-main-tests.txt" 2>&1 || true
+            python3 - <<'PY'
+          import os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          def signature(p):
+              t=(root/p).read_text().splitlines()
+              return [l for l in t if l.startswith('not ok ')],[l for l in t if l.startswith('  error: ')]
+          a,b=signature('wc-branch-tests.txt'),signature('wc-main-tests.txt')
+          print('Branch failures:',a,'Main failures:',b)
+          assert a==b and len(a[0])==1 and len(a[1])==1 and 'worldcup-2018 missing m-fjelstul-169:ESP' in a[1][0], 'Unexpected or new regression; no commit'
+          print('Known main failure reproduced; draft branch only. Full CI remains blocked.')
+          PY
+          fi
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-held-same-date-groups.mjs
+          node scripts/verify-world-integration.mjs
+          git worktree add --detach "$RUNNER_TEMP/wc-baseline" fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+          node scripts/verify-worldcup-audit.mjs "$RUNNER_TEMP/wc-baseline"
+          git add data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --cached --check origin/main
+          git diff --cached --name-only origin/main | python3 -c "import sys; allowed={'audit/worldcup-2010-final-evaluation-20261210.txt','data/worldcup-2010.json','data/managers/worldcup-2010.json','data/manager-assessments.json','data/world-index.json','scripts/verify-worldcup-audit.mjs','data/managers/index.json','data/managers/coverage.json','audit/world-candidate-evidence-summary-2-1-0.json','.github/workflows/rebuild-worldcup-2010-temporary.yml'}; bad=[p for p in sys.stdin.read().splitlines() if p not in allowed and not p.startswith('data/players/')]; assert not bad,bad"
+      - name: Commit verified generated data to draft branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --cached --stat origin/main
+          git commit -m 'Reconcile latest main and regenerate World Cup 2010 derived data'
+          git push origin HEAD:refs/heads/patch/worldcup-2010-final-evaluation-20261210
