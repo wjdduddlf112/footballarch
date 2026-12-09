@@ -1,0 +1,52 @@
+name: Generate and validate 2018 World Cup patch
+on:
+  push:
+    branches:
+      - patch/worldcup-2018-final-evaluation-20261210
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: patch/worldcup-2018-final-evaluation-20261210
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate using existing directory builders
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+      - name: Run normal data tests
+        run: |
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Validate exact patch and protected data
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          const d=read('data/worldcup-2018.json'),m=read('data/managers/worldcup-2018.json'),a=read('data/manager-assessments.json');
+          const spec=fs.readFileSync('audit/worldcup-2018-final-evaluation-20261210.txt','utf8');
+          const rows=[...spec.matchAll(/^(wc18-\S+) \| (.*?) \| (.*?) \| (\w+\/[^/]+\/\d+) \| (KEEP|CHANGE|ADD)$/gm)];
+          assert.equal(rows.length,271);
+          assert.deepEqual(d.players.map(p=>[p.id,p.position+'/'+p.tier+'/'+p.rank]),rows.map(r=>[r[1],r[4]]));
+          assert.equal(d.topClass.length,101); assert.equal(d.elite.length,28); assert.equal(d.bestXi.length,11);
+          assert.equal(new Set(d.players.map(p=>p.externalPlayerId)).size,271);
+          assert.deepEqual(m.evaluations,a.editions['worldcup-2018'].rankings); assert.equal(m.evaluations.length,15);
+          JS
+          git diff --name-only
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/players data/managers/index.json data/managers/coverage.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate player and manager directories for 2018 World Cup"
+            git push origin HEAD:patch/worldcup-2018-final-evaluation-20261210
+          fi
