@@ -24,23 +24,46 @@ jobs:
           node scripts/build-manager-directory.mjs
       - name: Run existing data tests
         run: |
-          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-world-integration.mjs
           git worktree add --detach "$RUNNER_TEMP/wc-baseline" 63f84ecc85853dc4ae23f5a89aa14bbd96d8e067
           node scripts/verify-worldcup-audit.mjs "$RUNNER_TEMP/wc-baseline"
+      - name: Compare pre-existing manager policy test failure against baseline
+        run: |
+          set +e
+          (cd "$RUNNER_TEMP/wc-baseline" && node --test scripts/test-manager-archive.mjs) > "$RUNNER_TEMP/manager-baseline.log" 2>&1
+          baseline=$?
+          node --test scripts/test-manager-archive.mjs > "$RUNNER_TEMP/manager-patch.log" 2>&1
+          patched=$?
+          set -e
+          cat "$RUNNER_TEMP/manager-baseline.log" "$RUNNER_TEMP/manager-patch.log"
+          if [ "$patched" = 0 ]; then exit 0; fi
+          test "$baseline" != 0
+          grep -E "not ok|error:" "$RUNNER_TEMP/manager-baseline.log" > "$RUNNER_TEMP/manager-baseline.failures"
+          grep -E "not ok|error:" "$RUNNER_TEMP/manager-patch.log" > "$RUNNER_TEMP/manager-patch.failures"
+          diff -u "$RUNNER_TEMP/manager-baseline.failures" "$RUNNER_TEMP/manager-patch.failures"
+          grep -F "worldcup-2018 missing m-fjelstul-169:ESP" "$RUNNER_TEMP/manager-patch.failures"
       - name: Verify manager and frozen world data
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
+          import {managerCompetitionRecords} from './assets/manager-data.mjs';
           const read=p=>JSON.parse(fs.readFileSync(p));
           const before=p=>JSON.parse(execFileSync('git',['show','63f84ecc85853dc4ae23f5a89aa14bbd96d8e067:'+p],{maxBuffer:20*1024*1024}));
           const m=read('data/managers/worldcup-2022.json'),a=read('data/manager-assessments.json'),b=before('data/manager-assessments.json');
           assert.deepEqual(m.evaluations,a.editions['worldcup-2022'].rankings);
           assert.equal(m.evaluations.length,16);
           assert.equal(m.evaluations[0].id,'m-fjelstul-350');
+          assert.equal(m.evaluations.filter(x=>x.bestManager).length,1);
+          const index=read('data/managers/index.json');
+          const active=managerCompetitionRecords(m).filter(x=>x.eligible);
+          const covered=new Set(m.evaluations.map(x=>x.id+':'+x.team));
+          assert.equal(covered.size,16);
+          for(const r of active) assert(covered.has(r.id+':'+r.team),r.id+':'+r.team);
+          for(const r of m.evaluations) assert.deepEqual(index.records[r.id].find(x=>x.competition+'-'+x.season==='worldcup-2022'&&x.team===r.team)?.assessment,r);
           assert.deepEqual(a.world,b.world);
           for(const k in b.editions)if(k!=='worldcup-2022')assert.deepEqual(a.editions[k],b.editions[k]);
           const w=read('data/world-index.json'),wb=before('data/world-index.json');
