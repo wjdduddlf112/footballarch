@@ -132,7 +132,7 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/wc-baseline" fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
           node scripts/verify-worldcup-audit.mjs "$RUNNER_TEMP/wc-baseline"
           git add data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-summary-2-1-0.json
-          git diff --cached --check
+          git diff --cached --check origin/main
           git diff --cached --name-only origin/main | python3 -c "import sys; allowed={'audit/worldcup-2006-final-evaluation-20261210.txt','data/worldcup-2006.json','data/managers/worldcup-2006.json','data/manager-assessments.json','data/world-index.json','scripts/verify-worldcup-audit.mjs','data/managers/index.json','data/managers/coverage.json','audit/world-candidate-evidence-summary-2-1-0.json','.github/workflows/rebuild-worldcup-2006-temporary.yml'}; bad=[p for p in sys.stdin.read().splitlines() if p not in allowed and not p.startswith('data/players/')]; assert not bad,bad"
       - name: Commit verified generated data to draft branch only
         shell: bash
