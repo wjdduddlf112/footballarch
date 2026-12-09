@@ -1,22 +1,22 @@
 {
-  "finished": "2026-12-09T05:55:24.247339+00:00",
-  "started": "2026-12-09T05:53:24+00:00",
+  "finished": "2026-12-09T21:15:08.409434+00:00",
+  "started": "2026-12-09T21:13:04+00:00",
   "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
       "players": {
-        "total": 7797,
+        "total": 7812,
         "photo": 5715,
         "localPhoto": 5682,
         "externalPhoto": 33,
         "nationality": 7767,
-        "displayCountry": 7767,
+        "displayCountry": 7782,
         "birthCountry": 4393,
-        "birthDate": 7797,
-        "originalName": 7797,
-        "koreanLabel": 7797,
-        "representativeTeam": 1712,
-        "clubHistory": 7796,
+        "birthDate": 7812,
+        "originalName": 7812,
+        "koreanLabel": 7812,
+        "representativeTeam": 1742,
+        "clubHistory": 7811,
         "sourcedClubSpells": 3600
       },
       "managers": {
@@ -43,12 +43,12 @@
           "withPhoto": 385
         },
         "competitionBestXi": {
-          "total": 915,
-          "withPhoto": 913
+          "total": 914,
+          "withPhoto": 911
         },
         "competitionTopClass": {
-          "total": 3225,
-          "withPhoto": 2805
+          "total": 3189,
+          "withPhoto": 2771
         }
       }
     },
@@ -66,50 +66,50 @@
         "percent": 100
       },
       "ratedPlayerRows": {
-        "total": 31516,
-        "registered": 30764,
-        "missing": 752,
-        "percent": 97.61
+        "total": 31564,
+        "registered": 30821,
+        "missing": 743,
+        "percent": 97.65
       },
       "playerRowsWithSources": {
-        "total": 31516,
-        "registered": 31008,
+        "total": 31564,
+        "registered": 31056,
         "missing": 508,
         "percent": 98.39
       },
       "appearances": {
-        "total": 31516,
-        "registered": 31460,
+        "total": 31564,
+        "registered": 31508,
         "missing": 56,
         "percent": 99.82
       },
       "starts": {
-        "total": 31516,
-        "registered": 31461,
+        "total": 31564,
+        "registered": 31509,
         "missing": 55,
         "percent": 99.83
       },
       "minutes": {
-        "total": 31516,
-        "registered": 31287,
-        "missing": 229,
-        "percent": 99.27
+        "total": 31564,
+        "registered": 31341,
+        "missing": 223,
+        "percent": 99.29
       },
       "goals": {
-        "total": 31516,
-        "registered": 31446,
+        "total": 31564,
+        "registered": 31494,
         "missing": 70,
         "percent": 99.78
       },
       "assists": {
-        "total": 31516,
-        "registered": 10762,
-        "missing": 20754,
-        "percent": 34.15
+        "total": 31564,
+        "registered": 10784,
+        "missing": 20780,
+        "percent": 34.17
       },
       "goalsConceded": {
-        "total": 2913,
-        "registered": 2809,
+        "total": 2914,
+        "registered": 2810,
         "missing": 104,
         "percent": 96.43
       },
@@ -132,8 +132,8 @@
         "percent": 99.96
       },
       "managerRowsWithSources": {
-        "total": 2531,
-        "registered": 2531,
+        "total": 2530,
+        "registered": 2530,
         "missing": 0,
         "percent": 100
       }
@@ -183,10 +183,10 @@
     },
     "inductedPlayers": 78
   },
-  "run": "48239338414",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/48239338414",
+  "run": "48406387118",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/48406387118",
   "event": "schedule",
-  "status": "SUCCESS_NO_CHANGES",
+  "status": "PARTIAL_SUCCESS",
   "collect": "success",
   "validate": "success",
   "publish": "skipped",
@@ -200,20 +200,22 @@
     "added": 0,
     "apply": true,
     "attempted": 40,
-    "blockedProviders": [],
+    "blockedProviders": [
+      "www.wikidata.org"
+    ],
     "capacity": 40,
     "coverage": {
       "all": {
-        "total": 7797,
+        "total": 7812,
         "withPhoto": 5682
       },
       "competitionBestXi": {
-        "total": 915,
-        "withPhoto": 880
+        "total": 914,
+        "withPhoto": 879
       },
       "competitionTopClass": {
-        "total": 3225,
-        "withPhoto": 2772
+        "total": 3189,
+        "withPhoto": 2739
       },
       "hallOfFame": {
         "total": 78,
@@ -229,24 +231,29 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-09T05:54:47+00:00",
+    "finished": "2026-12-09T21:14:30+00:00",
     "imageIssues": [],
-    "missing": 418,
+    "missing": 415,
     "module": "player-portraits",
     "nextCapacity": null,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "discovery": 29,
+      "discovery": 40,
       "fallback": 40,
-      "primary": 40,
+      "primary": 5,
       "reviewed": 40
     },
-    "providerErrors": [],
+    "providerErrors": [
+      {
+        "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "route": "primary"
+      }
+    ],
     "providerYield": {
       "discovery": {
         "fraction": 0.0,
-        "identitiesAttempted": 29,
+        "identitiesAttempted": 40,
         "photosStaged": 0
       },
       "fallback": {
@@ -256,7 +263,7 @@
       },
       "primary": {
         "fraction": 0.0,
-        "identitiesAttempted": 40,
+        "identitiesAttempted": 5,
         "photosStaged": 0
       },
       "reviewed": {
@@ -267,32 +274,32 @@
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "external_candidates_manual_review": 3,
-      "fallback_identity_unconfirmed": 36,
+      "external_candidates_manual_review": 10,
+      "fallback_identity_unconfirmed": 29,
       "reviewed_archive_identity_mismatch": 1
     },
     "scope": "competitionTopClass_excluding_competitionBestXi",
     "scopeAfter": {
-      "eligibleForCollection": 418,
-      "excludedBestXi": 911,
+      "eligibleForCollection": 415,
+      "excludedBestXi": 910,
       "heldRegisteredIds": [],
-      "missing": 418,
-      "total": 2314,
+      "missing": 415,
+      "total": 2279,
       "unverifiedExternalReferences": 0,
-      "withVerifiedPhoto": 1896
+      "withVerifiedPhoto": 1864
     },
     "scopeBefore": {
-      "eligibleForCollection": 418,
-      "excludedBestXi": 911,
+      "eligibleForCollection": 415,
+      "excludedBestXi": 910,
       "heldRegisteredIds": [],
-      "missing": 418,
-      "total": 2314,
+      "missing": 415,
+      "total": 2279,
       "unverifiedExternalReferences": 0,
-      "withVerifiedPhoto": 1896
+      "withVerifiedPhoto": 1864
     },
     "selected": 40,
-    "sourceCommit": "296490db57fcbcd8b7798748cdd3c0a694bcf781",
-    "started": "2026-12-09T05:53:24+00:00",
+    "sourceCommit": "5777c28238e284af9aeb2e846a65985fb01aee08",
+    "started": "2026-12-09T21:13:04+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
