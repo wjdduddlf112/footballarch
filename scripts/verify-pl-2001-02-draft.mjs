@@ -39,7 +39,7 @@ for(const [pos,n] of Object.entries(expectedXI))if(data.bestXi.filter(x=>x.posit
 if(data.meta.bestXiReview?.status!=="proposed_unapproved")errors.push("Best XI erroneously treated as approved");
 const wc=data.players.filter(p=>["S","A+"].includes(p.tier)).length,top=data.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
 // Final supplied decision: S/A+ and Competition Top Class totals; not World selection.
-if(wc!==19||top!==59)errors.push("World Class/League Top Class distribution mismatch");
+if(wc!==20||top!==60)errors.push("World Class/League Top Class distribution mismatch");
 const expectedCounts={arsenal:20,liverpool:17,manutd:20,newcastle:18,leeds:18,chelsea:19,blackburn:20,fulham:18,astonvilla:20,ipswich:18};
 const expectedPositions={GK:18,CB:30,LB:17,RB:16,DM:12,CM:28,CAM:3,LW:13,RW:16,ST:35};
 for(const [club,n] of Object.entries(expectedCounts))if(caps[club]!==n)errors.push("Club count "+club);

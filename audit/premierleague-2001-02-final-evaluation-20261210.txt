@@ -1,0 +1,421 @@
+STATUS: COMPLETE
+Football Archive — Premier League 2001-02 독립 최종 평가
+repository: https://github.com/wjdduddlf112/footballarch
+competition: premierleague
+season: 2001-02
+baseCommitSha: 6dccd060590e362bd5514cb60260d38e63a50145
+기준 선수 blob: 9e322a609866ca22830e6bbea336980a2511b29c
+기준 감독 경기 blob: 06738579cf080813fc5c0f8d7d421b3bb7a901a7
+기준 감독 평가 blob: fe1d7017499c3ea8ae3c218c8295ce44f12cd456
+
+실제 경로: data/premierleague-2001-02.json (players, bestXi, meta); data/managers/premierleague-2001-02.json (evaluations; 경기 기록 보존); data/manager-assessments.json (editions.premierleague-2001-02; 다른 editions 및 world 보존); data/manager-master.json (신원 조회만, 변경 없음); data/world-index.json 및 data/world-candidate-ratings.json.gz (관련 대회 후보 출처 연계만, World 통합 평가·선정·순위 변경 금지). data/player-master.json 및 data/players/는 기존 신원/프로필 동기화 경로가 필요한 경우만 현재 구조에 따라 해당 시즌 대회 평가 참조를 갱신; 신원 신규 작성 없음.
+적격 구단 10: Arsenal, Liverpool, Manchester United, Newcastle United(UCL); Leeds United(리그), Chelsea(FA Cup 준우승 승계; 리그 6위), Blackburn Rovers(리그컵 우승), Ipswich Town(Fair Play 추첨) UEFA Cup; Aston Villa 및 Fulham(Intertoto, Fulham은 UEFA Cup 진출). 2002-03 자료는 참가 자격 확인에만 사용. Southampton의 Wayne Bridge 등 비적격 선수 제외.
+선수 기존 188 / 최종 188 / 완료 188 / 유지 123 / 변경 65 (티어 변경 18, 순위 포함) / 신규 0 / 제외 0 / 미평가 0.
+감독 적격 12 / 완료 12 / 유지 7 / 변경 5 / 신규 0 / 제외(단기 대행) 2 / 미평가 0.
+티어 분포: {"S":6,"A+":14,"A":21,"A-":19,"B+":40,"B":47,"B-":24,"C+":14,"C":3,"C-":0,"D":0}
+기존 후보 188명은 적격 구단 시즌 후보로 전수 정성 비교 완료. 기존 전술 슬롯 및 starter/backup 역할 유지: 최대 22명 이내, 정원 기계적 충원 없음. 포지션 변경 0: 당시 4-4-2의 측면 미드필더를 LW/RW로, Keane은 DM으로 유지(전술 슬롯 CM), Bergkamp는 세컨드 스트라이커 ST, Wiltord는 우측 공격/공격수 겸업으로 RW 유지. 중앙·측면 겸업자의 정확한 경기별 포지션 빈도까지 검증한 것은 아니며, 명백히 확정 가능한 주 포지션 변경 없음. 평가 과정에서는 2001-02 출전·득점·도움, 이전 두 시즌 확인 가능한 PL 기록, 동시대 수상·전술·해외/하부리그 이전 커리어에 대한 정성적 맥락을 60/30/10으로 적용했다. 미확인 이전 기록이나 경기별 평점은 수치화하지 않았고 자료 부족을 부진으로 처리하지 않았다. 각 선수의 팀 성적 자체는 가산하지 않았다. 전체 선수의 독립 정성 판단 완료와 사료 전수 검증은 구별한다.
+
+[선수 전수 최종값: position|rank|tier|id|name|oldPosition|oldRank|oldTier]
+GK|1|A+|pl-2001-02-fresh-newcastle-01|Shay Given|GK|1|A+
+GK|2|A+|pl-2001-02-fresh-liverpool-01|Jerzy Dudek|GK|2|A+
+GK|3|A+|pl-2001-02-fresh-fulham-01|Edwin van der Sar|GK|3|A
+GK|4|A|pl-2001-02-fresh-leeds-01|Nigel Martyn|GK|4|A
+GK|5|A|pl-2001-02-fresh-chelsea-01|Carlo Cudicini|GK|5|A
+GK|6|A|pl-2001-02-fresh-manutd-01|Fabien Barthez|GK|7|A-
+GK|7|A-|pl-2001-02-fresh-blackburn-01|Brad Friedel|GK|6|A-
+GK|8|A-|pl-2001-02-fresh-arsenal-01|David Seaman|GK|8|A-
+GK|9|B+|pl-2001-02-fresh-astonvilla-01|Peter Schmeichel|GK|9|B+
+GK|10|B|pl-2001-02-fresh-ipswich-01|Matteo Sereni|GK|10|B-
+GK|11|B|pl-2001-02-fresh-arsenal-02|Richard Wright|GK|11|B-
+GK|12|B-|pl-2001-02-fresh-astonvilla-02|Peter Enckelman|GK|12|B-
+GK|13|C+|pl-2001-02-fresh-chelsea-02|Ed de Goey|GK|13|C+
+GK|14|C+|pl-2001-02-fresh-ipswich-02|Andy Marshall|GK|14|C+
+GK|15|C+|pl-2001-02-fresh-manutd-02|Roy Carroll|GK|15|C+
+GK|16|C|pl-2001-02-final-audit-blackburn-alan-kelly|Alan Kelly|GK|16|C
+GK|17|C|pl-2001-02-final-audit-fulham-maik-taylor|Maik Taylor|GK|17|C
+GK|18|C|pl-2001-02-fresh-liverpool-02|Chris Kirkland|GK|18|C
+CB|1|A+|pl-2001-02-fresh-liverpool-03|Sami Hyypiä|CB|1|A+
+CB|2|A+|pl-2001-02-fresh-leeds-02|Rio Ferdinand|CB|3|A+
+CB|3|A+|pl-2001-02-fresh-arsenal-03|Sol Campbell|CB|2|A+
+CB|4|A|pl-2001-02-fresh-chelsea-03|Marcel Desailly|CB|4|A
+CB|5|A|pl-2001-02-fresh-liverpool-04|Stéphane Henchoz|CB|5|A
+CB|6|A-|pl-2001-02-fresh-chelsea-04|John Terry|CB|8|A-
+CB|7|A-|pl-2001-02-fresh-chelsea-05|William Gallas|CB|6|A-
+CB|8|A-|pl-2001-02-fresh-arsenal-04|Martin Keown|CB|7|A-
+CB|9|B+|pl-2001-02-fresh-blackburn-02|Henning Berg|CB|10|B+
+CB|10|B+|pl-2001-02-fresh-astonvilla-04|Olof Mellberg|CB|9|B+
+CB|11|B+|pl-2001-02-fresh-newcastle-02|Nikos Dabizas|CB|11|B+
+CB|12|B+|pl-2001-02-fresh-leeds-03|Dominic Matteo|CB|12|B+
+CB|13|B+|pl-2001-02-fresh-fulham-03|Alain Goma|CB|15|B+
+CB|14|B+|pl-2001-02-fresh-fulham-02|Andy Melville|CB|14|B+
+CB|15|B+|pl-2001-02-fresh-newcastle-03|Andy O'Brien|CB|13|B+
+CB|16|B+|pl-2001-02-fresh-manutd-03|Laurent Blanc|CB|17|B+
+CB|17|B+|pl-2001-02-fresh-blackburn-03|Craig Short|CB|16|B+
+CB|18|B+|pl-2001-02-fresh-manutd-04|Wes Brown|CB|18|B+
+CB|19|B|pl-2001-02-fresh-astonvilla-05|Steve Staunton|CB|19|B
+CB|20|B|pl-2001-02-fresh-astonvilla-03|Alpay Özalan|CB|21|B
+CB|21|B|pl-2001-02-fresh-newcastle-04|Sylvain Distin|CB|20|B
+CB|22|B|pl-2001-02-fresh-leeds-04|Jonathan Woodgate|CB|25|B
+CB|23|B|pl-2001-02-fresh-arsenal-05|Tony Adams|CB|22|B
+CB|24|B|pl-2001-02-fresh-ipswich-03|Mark Venus|CB|23|B
+CB|25|B|pl-2001-02-fresh-ipswich-04|John McGreal|CB|24|B
+CB|26|B-|pl-2001-02-fresh-ipswich-05|Titus Bramble|CB|26|B-
+CB|27|B-|pl-2001-02-final-audit-arsenal-matthew-upson|Matthew Upson|CB|27|B-
+CB|28|B-|pl-2001-02-fresh-blackburn-04|Martin Taylor|CB|28|B-
+CB|29|B-|pl-2001-02-fresh-manutd-05|Ronny Johnsen|CB|29|B-
+CB|30|C+|pl-2001-02-fresh-fulham-04|Zat Knight|CB|30|C+
+LB|1|A|pl-2001-02-fresh-leeds-05|Ian Harte|LB|1|A
+LB|2|A|pl-2001-02-fresh-liverpool-05|John Arne Riise|LB|2|A
+LB|3|A|pl-2001-02-fresh-arsenal-06|Ashley Cole|LB|3|A
+LB|4|A-|pl-2001-02-fresh-manutd-06|Mikaël Silvestre|LB|4|A-
+LB|5|B+|pl-2001-02-fresh-chelsea-07|Graeme Le Saux|LB|5|B+
+LB|6|B+|pl-2001-02-fresh-ipswich-06|Hermann Hreiðarsson|LB|6|B+
+LB|7|B+|pl-2001-02-fresh-fulham-05|Rufus Brevett|LB|7|B+
+LB|8|B|pl-2001-02-fresh-astonvilla-06|Alan Wright|LB|8|B
+LB|9|B|pl-2001-02-fresh-chelsea-06|Celestine Babayaro|LB|9|B
+LB|10|B|pl-2001-02-fresh-manutd-07|Denis Irwin|LB|11|B
+LB|11|B|pl-2001-02-fresh-blackburn-05|Stig Inge Bjørnebye|LB|10|B
+LB|12|B|pl-2001-02-fresh-newcastle-05|Robbie Elliott|LB|12|B
+LB|13|B-|pl-2001-02-fresh-ipswich-07|Jamie Clapham|LB|13|B-
+LB|14|B-|pl-2001-02-fresh-blackburn-06|Nils-Eric Johansson|LB|14|B-
+LB|15|B-|pl-2001-02-fresh-astonvilla-07|Jlloyd Samuel|LB|16|B-
+LB|16|C+|pl-2001-02-fresh-newcastle-06|Olivier Bernard|LB|15|B-
+LB|17|C+|pl-2001-02-final-audit-fulham-jon-harley|Jon Harley|LB|17|C+
+RB|1|A+|pl-2001-02-fresh-fulham-06|Steve Finnan|RB|1|A
+RB|2|A|pl-2001-02-fresh-manutd-08|Gary Neville|RB|2|A
+RB|3|A-|pl-2001-02-fresh-liverpool-06|Jamie Carragher|RB|3|A-
+RB|4|A-|pl-2001-02-fresh-arsenal-07|Lauren|RB|4|A-
+RB|5|B+|pl-2001-02-fresh-chelsea-08|Mario Melchiot|RB|5|B+
+RB|6|B+|pl-2001-02-fresh-newcastle-07|Aaron Hughes|RB|6|B+
+RB|7|B+|pl-2001-02-fresh-leeds-06|Danny Mills|RB|7|B+
+RB|8|B+|pl-2001-02-fresh-blackburn-07|Lucas Neill|RB|8|B+
+RB|9|B+|pl-2001-02-fresh-leeds-07|Garry Kelly|RB|9|B+
+RB|10|B+|pl-2001-02-fresh-manutd-09|Phil Neville|RB|10|B+
+RB|11|B|pl-2001-02-fresh-astonvilla-08|Mark Delaney|RB|11|B
+RB|12|B|pl-2001-02-fresh-arsenal-08|Oleg Luzhny|RB|12|B
+RB|13|B|pl-2001-02-fresh-ipswich-08|Chris Makin|RB|14|B
+RB|14|B|pl-2001-02-fresh-liverpool-07|Abel Xavier|RB|13|B
+RB|15|B-|pl-2001-02-final-audit-ipswich-fabian-wilnis|Fabian Wilnis|RB|15|B-
+RB|16|C+|pl-2001-02-fresh-blackburn-08|John Curtis|RB|16|C+
+DM|1|S|pl-2001-02-fresh-manutd-10|Roy Keane|DM|1|S
+DM|2|A|pl-2001-02-fresh-liverpool-08|Dietmar Hamann|DM|2|A
+DM|3|A-|pl-2001-02-fresh-chelsea-09|Emmanuel Petit|DM|3|A-
+DM|4|B+|pl-2001-02-fresh-astonvilla-09|George Boateng|DM|4|B+
+DM|5|B+|pl-2001-02-fresh-manutd-11|Nicky Butt|DM|5|B+
+DM|6|B+|pl-2001-02-fresh-leeds-09|Olivier Dacourt|DM|6|B+
+DM|7|B+|pl-2001-02-fresh-leeds-08|David Batty|DM|7|B+
+DM|8|B|pl-2001-02-fresh-fulham-07|Sylvain Legwinski|DM|8|B
+DM|9|B|pl-2001-02-fresh-blackburn-09|Garry Flitcroft|DM|9|B
+DM|10|B|pl-2001-02-final-audit-arsenal-gilles-grimandi|Gilles Grimandi|DM|10|B
+DM|11|B|pl-2001-02-final-audit-newcastle-clarence-acuna|Clarence Acuña|DM|11|B
+DM|12|C+|pl-2001-02-fresh-chelsea-10|Slaviša Jokanović|DM|12|C+
+CM|1|S|pl-2001-02-fresh-arsenal-09|Patrick Vieira|CM|1|S
+CM|2|A+|pl-2001-02-fresh-manutd-13|Paul Scholes|CM|2|A+
+CM|3|A+|pl-2001-02-fresh-liverpool-09|Steven Gerrard|CM|3|A+
+CM|4|A|pl-2001-02-fresh-manutd-12|Juan Sebastián Verón|CM|4|A
+CM|5|A-|pl-2001-02-fresh-newcastle-08|Gary Speed|CM|5|A-
+CM|6|A-|pl-2001-02-fresh-chelsea-11|Frank Lampard|CM|8|A-
+CM|7|A-|pl-2001-02-fresh-blackburn-10|Tugay Kerimoğlu|CM|6|A-
+CM|8|A-|pl-2001-02-fresh-blackburn-11|David Dunn|CM|7|A-
+CM|9|B+|pl-2001-02-fresh-ipswich-09|Matt Holland|CM|9|B+
+CM|10|B+|pl-2001-02-fresh-arsenal-10|Ray Parlour|CM|10|B+
+CM|11|B+|pl-2001-02-fresh-newcastle-09|Kieron Dyer|CM|11|B+
+CM|12|B+|pl-2001-02-fresh-astonvilla-10|Gareth Barry|CM|13|B+
+CM|13|B+|pl-2001-02-fresh-liverpool-11|Gary McAllister|CM|12|B+
+CM|14|B+|pl-2001-02-fresh-astonvilla-11|Lee Hendrie|CM|14|B+
+CM|15|B|pl-2001-02-fresh-leeds-10|Eirik Bakke|CM|15|B+
+CM|16|B|pl-2001-02-fresh-fulham-08|John Collins|CM|17|B
+CM|17|B|pl-2001-02-fresh-fulham-09|Sean Davis|CM|16|B
+CM|18|B|pl-2001-02-fresh-chelsea-12|Samuele Dalla Bona|CM|18|B
+CM|19|B|pl-2001-02-fresh-arsenal-11|Giovanni van Bronckhorst|CM|19|B
+CM|20|B|pl-2001-02-fresh-newcastle-10|Rob Lee|CM|20|B
+CM|21|B|pl-2001-02-final-audit-arsenal-edu-gaspar|Edu Gaspar|CM|21|B
+CM|22|B|pl-2001-02-fresh-ipswich-10|Jim Magilton|CM|22|B-
+CM|23|B-|pl-2001-02-fresh-ipswich-11|Sixto Peralta|CM|24|B-
+CM|24|B-|pl-2001-02-fresh-leeds-12|Seth Johnson|CM|25|B-
+CM|25|B-|pl-2001-02-fresh-astonvilla-12|Ian Taylor|CM|23|B-
+CM|26|B-|pl-2001-02-final-audit-blackburn-craig-hignett|Craig Hignett|CM|26|B-
+CM|27|B-|pl-2001-02-final-audit-fulham-lee-clark|Lee Clark|CM|27|B-
+CM|28|C+|pl-2001-02-final-audit-newcastle-jermaine-jenas|Jermaine Jenas|CM|28|C+
+CAM|1|B+|pl-2001-02-fresh-astonvilla-13|Paul Merson|CAM|1|B+
+CAM|2|B+|pl-2001-02-final-audit-liverpool-jari-litmanen|Jari Litmanen|CAM|3|B
+CAM|3|B|pl-2001-02-final-audit-astonvilla-mustapha-hadji|Mustapha Hadji|CAM|2|B
+LW|1|S|pl-2001-02-fresh-arsenal-12|Robert Pirès|LW|1|S
+LW|2|A+|pl-2001-02-fresh-manutd-14|Ryan Giggs|LW|2|A+
+LW|3|A|pl-2001-02-fresh-newcastle-11|Laurent Robert|LW|3|A
+LW|4|A|pl-2001-02-fresh-blackburn-12|Damien Duff|LW|4|A
+LW|5|A|pl-2001-02-fresh-leeds-13|Harry Kewell|LW|5|A-
+LW|6|B+|pl-2001-02-fresh-liverpool-12|Patrik Berger|LW|6|B+
+LW|7|B+|pl-2001-02-fresh-fulham-10|Luis Boa Morte|LW|7|B
+LW|8|B|pl-2001-02-final-audit-astonvilla-hassan-kachloul|Hassan Kachloul|LW|8|B
+LW|9|B|pl-2001-02-fresh-chelsea-13|Boudewijn Zenden|LW|9|B-
+LW|10|B-|pl-2001-02-fresh-ipswich-12|Martijn Reuser|LW|10|B-
+LW|11|B-|pl-2001-02-final-audit-manutd-quinton-fortune|Quinton Fortune|LW|11|B-
+LW|12|B-|pl-2001-02-final-audit-blackburn-alan-mahon|Alan Mahon|LW|12|B-
+LW|13|C+|pl-2001-02-fresh-leeds-14|Jason Wilcox|LW|13|C+
+RW|1|A+|pl-2001-02-fresh-manutd-15|David Beckham|RW|1|S
+RW|2|A+|pl-2001-02-fresh-arsenal-13|Freddie Ljungberg|RW|2|A+
+RW|3|A|pl-2001-02-fresh-newcastle-12|Nolberto Solano|RW|3|A
+RW|4|A-|pl-2001-02-fresh-liverpool-10|Danny Murphy|RW|5|A-
+RW|5|A-|pl-2001-02-fresh-leeds-11|Lee Bowyer|RW|4|A-
+RW|6|A-|pl-2001-02-fresh-fulham-11|Steed Malbranque|RW|7|A-
+RW|7|A-|pl-2001-02-fresh-arsenal-14|Sylvain Wiltord|RW|6|A-
+RW|8|B|pl-2001-02-fresh-blackburn-13|Keith Gillespie|RW|8|B
+RW|9|B|pl-2001-02-fresh-chelsea-14|Mario Stanić|RW|9|B
+RW|10|B|pl-2001-02-fresh-liverpool-13|Vladimír Šmicer|RW|10|B
+RW|11|B|pl-2001-02-fresh-astonvilla-14|Steve Stone|RW|11|B
+RW|12|B|pl-2001-02-fresh-chelsea-15|Jesper Grønkjær|RW|12|B
+RW|13|B|pl-2001-02-fresh-ipswich-14|Finidi George|RW|13|B-
+RW|14|B-|pl-2001-02-fresh-ipswich-13|Jermaine Wright|RW|14|B-
+RW|15|B-|pl-2001-02-final-audit-fulham-bjarne-goldbaek|Bjarne Goldbæk|RW|15|B-
+RW|16|C+|pl-2001-02-final-audit-manutd-luke-chadwick|Luke Chadwick|RW|16|C+
+ST|1|S|pl-2001-02-fresh-arsenal-15|Thierry Henry|ST|1|S
+ST|2|S|pl-2001-02-fresh-chelsea-16|Jimmy Floyd Hasselbaink|ST|2|S
+ST|3|S|pl-2001-02-fresh-manutd-16|Ruud van Nistelrooy|ST|3|S
+ST|4|A+|pl-2001-02-fresh-liverpool-14|Michael Owen|ST|4|A+
+ST|5|A+|pl-2001-02-fresh-newcastle-13|Alan Shearer|ST|5|A+
+ST|6|A|pl-2001-02-fresh-manutd-17|Ole Gunnar Solskjær|ST|6|A+
+ST|7|A|pl-2001-02-fresh-arsenal-16|Dennis Bergkamp|ST|7|A
+ST|8|A|pl-2001-02-fresh-chelsea-17|Eiður Guðjohnsen|ST|9|A
+ST|9|A|pl-2001-02-fresh-newcastle-14|Craig Bellamy|ST|8|A
+ST|10|A|pl-2001-02-fresh-leeds-16|Robbie Fowler|ST|10|A
+ST|11|A|pl-2001-02-fresh-blackburn-15|Andrew Cole|ST|11|A
+ST|12|A-|pl-2001-02-fresh-leeds-15|Mark Viduka|ST|12|A-
+ST|13|A-|pl-2001-02-fresh-liverpool-15|Emile Heskey|ST|13|B+
+ST|14|B+|pl-2001-02-fresh-astonvilla-15|Juan Pablo Ángel|ST|14|B+
+ST|15|B+|pl-2001-02-fresh-astonvilla-16|Darius Vassell|ST|15|B+
+ST|16|B+|pl-2001-02-fresh-blackburn-14|Matt Jansen|ST|16|B+
+ST|17|B+|pl-2001-02-fresh-fulham-12|Louis Saha|ST|18|B+
+ST|18|B+|pl-2001-02-fresh-chelsea-18|Gianfranco Zola|ST|17|B+
+ST|19|B+|pl-2001-02-fresh-leeds-17|Alan Smith|ST|20|B
+ST|20|B|pl-2001-02-final-audit-leeds-robbie-keane|Robbie Keane|ST|19|B
+ST|21|B|pl-2001-02-fresh-liverpool-16|Nicolas Anelka|ST|21|B
+ST|22|B|pl-2001-02-final-audit-astonvilla-dion-dublin|Dion Dublin|ST|22|B
+ST|23|B|pl-2001-02-fresh-arsenal-17|Nwankwo Kanu|ST|23|B
+ST|24|B|pl-2001-02-fresh-ipswich-17|Marcus Stewart|ST|27|B
+ST|25|B|pl-2001-02-fresh-manutd-18|Dwight Yorke|ST|24|B
+ST|26|B|pl-2001-02-fresh-fulham-13|Barry Hayles|ST|25|B
+ST|27|B|pl-2001-02-fresh-ipswich-15|Marcus Bent|ST|26|B
+ST|28|B-|pl-2001-02-fresh-fulham-14|Steve Marlet|ST|28|B-
+ST|29|B-|pl-2001-02-fresh-ipswich-16|Alun Armstrong|ST|29|B-
+ST|30|B-|pl-2001-02-final-audit-astonvilla-peter-crouch|Peter Crouch|ST|30|B-
+ST|31|B-|pl-2001-02-final-audit-newcastle-lomana-lualua|Lomana LuaLua|ST|31|B-
+ST|32|B-|pl-2001-02-final-audit-chelsea-mikael-forssell|Mikael Forssell|ST|32|B-
+ST|33|C+|pl-2001-02-final-audit-blackburn-corrado-grabbi|Corrado Grabbi|ST|33|B-
+ST|34|C+|pl-2001-02-final-audit-blackburn-mark-hughes|Mark Hughes|ST|34|C+
+ST|35|C+|pl-2001-02-fresh-newcastle-15|Shola Ameobi|ST|35|C+
+
+[변경 선수: id|name|기존 position/rank/tier -> 확정 position/rank/tier]
+pl-2001-02-fresh-fulham-01|Edwin van der Sar|GK/3/A -> GK/3/A+
+pl-2001-02-fresh-manutd-01|Fabien Barthez|GK/7/A- -> GK/6/A
+pl-2001-02-fresh-blackburn-01|Brad Friedel|GK/6/A- -> GK/7/A-
+pl-2001-02-fresh-ipswich-01|Matteo Sereni|GK/10/B- -> GK/10/B
+pl-2001-02-fresh-arsenal-02|Richard Wright|GK/11/B- -> GK/11/B
+pl-2001-02-fresh-leeds-02|Rio Ferdinand|CB/3/A+ -> CB/2/A+
+pl-2001-02-fresh-arsenal-03|Sol Campbell|CB/2/A+ -> CB/3/A+
+pl-2001-02-fresh-chelsea-04|John Terry|CB/8/A- -> CB/6/A-
+pl-2001-02-fresh-chelsea-05|William Gallas|CB/6/A- -> CB/7/A-
+pl-2001-02-fresh-arsenal-04|Martin Keown|CB/7/A- -> CB/8/A-
+pl-2001-02-fresh-blackburn-02|Henning Berg|CB/10/B+ -> CB/9/B+
+pl-2001-02-fresh-astonvilla-04|Olof Mellberg|CB/9/B+ -> CB/10/B+
+pl-2001-02-fresh-fulham-03|Alain Goma|CB/15/B+ -> CB/13/B+
+pl-2001-02-fresh-newcastle-03|Andy O'Brien|CB/13/B+ -> CB/15/B+
+pl-2001-02-fresh-manutd-03|Laurent Blanc|CB/17/B+ -> CB/16/B+
+pl-2001-02-fresh-blackburn-03|Craig Short|CB/16/B+ -> CB/17/B+
+pl-2001-02-fresh-astonvilla-03|Alpay Özalan|CB/21/B -> CB/20/B
+pl-2001-02-fresh-newcastle-04|Sylvain Distin|CB/20/B -> CB/21/B
+pl-2001-02-fresh-leeds-04|Jonathan Woodgate|CB/25/B -> CB/22/B
+pl-2001-02-fresh-arsenal-05|Tony Adams|CB/22/B -> CB/23/B
+pl-2001-02-fresh-ipswich-03|Mark Venus|CB/23/B -> CB/24/B
+pl-2001-02-fresh-ipswich-04|John McGreal|CB/24/B -> CB/25/B
+pl-2001-02-fresh-manutd-07|Denis Irwin|LB/11/B -> LB/10/B
+pl-2001-02-fresh-blackburn-05|Stig Inge Bjørnebye|LB/10/B -> LB/11/B
+pl-2001-02-fresh-astonvilla-07|Jlloyd Samuel|LB/16/B- -> LB/15/B-
+pl-2001-02-fresh-newcastle-06|Olivier Bernard|LB/15/B- -> LB/16/C+
+pl-2001-02-fresh-fulham-06|Steve Finnan|RB/1/A -> RB/1/A+
+pl-2001-02-fresh-ipswich-08|Chris Makin|RB/14/B -> RB/13/B
+pl-2001-02-fresh-liverpool-07|Abel Xavier|RB/13/B -> RB/14/B
+pl-2001-02-fresh-chelsea-11|Frank Lampard|CM/8/A- -> CM/6/A-
+pl-2001-02-fresh-blackburn-10|Tugay Kerimoğlu|CM/6/A- -> CM/7/A-
+pl-2001-02-fresh-blackburn-11|David Dunn|CM/7/A- -> CM/8/A-
+pl-2001-02-fresh-astonvilla-10|Gareth Barry|CM/13/B+ -> CM/12/B+
+pl-2001-02-fresh-liverpool-11|Gary McAllister|CM/12/B+ -> CM/13/B+
+pl-2001-02-fresh-leeds-10|Eirik Bakke|CM/15/B+ -> CM/15/B
+pl-2001-02-fresh-fulham-08|John Collins|CM/17/B -> CM/16/B
+pl-2001-02-fresh-fulham-09|Sean Davis|CM/16/B -> CM/17/B
+pl-2001-02-fresh-ipswich-10|Jim Magilton|CM/22/B- -> CM/22/B
+pl-2001-02-fresh-ipswich-11|Sixto Peralta|CM/24/B- -> CM/23/B-
+pl-2001-02-fresh-leeds-12|Seth Johnson|CM/25/B- -> CM/24/B-
+pl-2001-02-fresh-astonvilla-12|Ian Taylor|CM/23/B- -> CM/25/B-
+pl-2001-02-final-audit-liverpool-jari-litmanen|Jari Litmanen|CAM/3/B -> CAM/2/B+
+pl-2001-02-final-audit-astonvilla-mustapha-hadji|Mustapha Hadji|CAM/2/B -> CAM/3/B
+pl-2001-02-fresh-leeds-13|Harry Kewell|LW/5/A- -> LW/5/A
+pl-2001-02-fresh-fulham-10|Luis Boa Morte|LW/7/B -> LW/7/B+
+pl-2001-02-fresh-chelsea-13|Boudewijn Zenden|LW/9/B- -> LW/9/B
+pl-2001-02-fresh-manutd-15|David Beckham|RW/1/S -> RW/1/A+
+pl-2001-02-fresh-liverpool-10|Danny Murphy|RW/5/A- -> RW/4/A-
+pl-2001-02-fresh-leeds-11|Lee Bowyer|RW/4/A- -> RW/5/A-
+pl-2001-02-fresh-fulham-11|Steed Malbranque|RW/7/A- -> RW/6/A-
+pl-2001-02-fresh-arsenal-14|Sylvain Wiltord|RW/6/A- -> RW/7/A-
+pl-2001-02-fresh-ipswich-14|Finidi George|RW/13/B- -> RW/13/B
+pl-2001-02-fresh-manutd-17|Ole Gunnar Solskjær|ST/6/A+ -> ST/6/A
+pl-2001-02-fresh-chelsea-17|Eiður Guðjohnsen|ST/9/A -> ST/8/A
+pl-2001-02-fresh-newcastle-14|Craig Bellamy|ST/8/A -> ST/9/A
+pl-2001-02-fresh-liverpool-15|Emile Heskey|ST/13/B+ -> ST/13/A-
+pl-2001-02-fresh-fulham-12|Louis Saha|ST/18/B+ -> ST/17/B+
+pl-2001-02-fresh-chelsea-18|Gianfranco Zola|ST/17/B+ -> ST/18/B+
+pl-2001-02-fresh-leeds-17|Alan Smith|ST/20/B -> ST/19/B+
+pl-2001-02-final-audit-leeds-robbie-keane|Robbie Keane|ST/19/B -> ST/20/B
+pl-2001-02-fresh-ipswich-17|Marcus Stewart|ST/27/B -> ST/24/B
+pl-2001-02-fresh-manutd-18|Dwight Yorke|ST/24/B -> ST/25/B
+pl-2001-02-fresh-fulham-13|Barry Hayles|ST/25/B -> ST/26/B
+pl-2001-02-fresh-ipswich-15|Marcus Bent|ST/26/B -> ST/27/B
+pl-2001-02-final-audit-blackburn-corrado-grabbi|Corrado Grabbi|ST/33/B- -> ST/33/C+
+포지션 변경 없음. 신규 후보 없음. 제외 후보 없음. 최종 순위는 포지션 내 연속 순위이며 기존 순위 결번 정리. ID 및 기타 신원·역사 필드는 유지.
+
+[감독 최종값: rank|tier|id|team|name|oldRank|oldTier|reason]
+1|S|m-club-2ef183724fd883c1|arsenal|Arsène Wenger|1|S|38경기 26승9무3패, 87점, 79-36. 무패 원정, 전 경기 득점, Vieira 중심 전환과 Henry·Pirès의 결합 및 부상 이후 Ljungberg 활용.
+2|A+|m-club-8765c3699df4b9d9|newcastle|Bobby Robson|2|A+|38경기 21승8무9패, 71점, 74-52. 중위권 전력에서 4위, Bellamy의 속도와 Shearer의 연계, Robert·Solano 폭 활용. 수비 불안으로 Wenger 아래.
+3|A+|m-club-8183b112d33bcbf9|liverpool|Phil Thompson|3|A|24경기 14승7무3패, 49점, 41-18. Houllier 부재 중 안정적 지휘, 수비 블록과 역습 체계 유지, 실제 장기 지휘로 평가.
+4|A|m-club-4479d918cbdff9f7|liverpool|Gérard Houllier|4|A|14경기 10승1무3패, 31점, 26-12. 강력한 중앙수비 및 Owen 중심 공격, 복귀 후에도 경쟁력. 실제 지휘 기간만 평가.
+5|A-|m-club-f42203d1c64eb984|manutd|Alex Ferguson|5|A|38경기 24승5무9패, 77점, 87-45. 리그 최다득점과 후반기 반등은 높게 평가, Stam 이탈 후 수비 불안과 중원 재배치 시행착오, 우승 기대 미달.
+6|A-|m-club-31ce9acaa54e2076|blackburn|Graeme Souness|6|A-|38경기 12승10무16패, 46점, 55-51. 승격팀 10위, Duff·Dunn·Tugay 활용 및 공격 생산력. 리그 성과만 반영.
+7|B+|m-club-c5c7e10942082e2b|chelsea|Claudio Ranieri|7|B+|38경기 17승13무8패, 64점, 66-38. 공격 듀오 활용, Lampard·Terry 통합, 무승부 과다와 상위권 진입 실패.
+8|B+|m-club-3fb5f1893fc15902|fulham|Jean Tigana|9|B+|38경기 10승14무14패, 44점, 36-44. 승격 후 생존, 패스 중심 체계와 안정적 수비, 득점력 부족.
+9|B|m-club-829044c87a218ff9|leeds|David O'Leary|8|B+|38경기 18승12무8패, 66점, 53-37. 초반 경쟁력과 수비력에도 우승 경쟁 이탈, 좋은 전력 대비 5위 및 공격의 일관성 부족.
+10|B|m-club-2652b4dbfcb9d51a|astonvilla|John Gregory|10|B|23경기 9승8무6패, 35점, 31-28. 초반 상위권 경쟁, 공격 역할 배치와 수비 활용은 준수하나 중반 정체.
+11|C+|m-club-0e639f69ce587d3c|astonvilla|Graham Taylor|11|C+|13경기 3승4무6패, 13점, 15-19. 짧은 실질 지휘 기간에 공격·수비 개선 제한.
+12|C-|m-club-715ab9f3ca833b44|ipswich|George Burley|12|C|38경기 9승9무20패, 36점, 41-64. 제한된 전력 감안해도 수비 취약과 일관된 운영 실패로 강등. D까지 내릴 근거는 부족.
+제외: m-club-d4f6983cc45cae93 Stuart Gray, m-club-edb5f90535d18b9e John Deehan, Aston Villa 각각 1경기 공동 대행. 경기 기록은 보존, 티어·순위·상 수여 제외. Phil Thompson은 24경기 지휘하여 적격. 실제 국내 리그 기간만 평가, 이전 시즌 및 컵 성적 직접 가산 없음.
+Best Manager: m-club-2ef183724fd883c1|arsenal|Arsène Wenger|S|1
+
+[Best XI]
+대표 포메이션: 4-4-2
+전술 슬롯|playerId|실제 position|name|tier|rank
+GK|pl-2001-02-fresh-newcastle-01|GK|Shay Given|A+|1
+LB|pl-2001-02-fresh-leeds-05|LB|Ian Harte|A|1
+LCB|pl-2001-02-fresh-leeds-02|CB|Rio Ferdinand|A+|2
+RCB|pl-2001-02-fresh-liverpool-03|CB|Sami Hyypiä|A+|1
+RB|pl-2001-02-fresh-fulham-06|RB|Steve Finnan|A+|1
+LM|pl-2001-02-fresh-arsenal-12|LW|Robert Pirès|S|1
+LCM|pl-2001-02-fresh-arsenal-09|CM|Patrick Vieira|S|1
+RCM|pl-2001-02-fresh-manutd-10|DM|Roy Keane|S|1
+RM|pl-2001-02-fresh-manutd-15|RW|David Beckham|A+|1
+LS|pl-2001-02-fresh-arsenal-15|ST|Thierry Henry|S|1
+RS|pl-2001-02-fresh-chelsea-16|ST|Jimmy Floyd Hasselbaink|S|2
+기존 bestXi의 position/displayPosition/actualPosition 구조에 맞춰 반영: LCB/RCB는 CB, LM/RM은 LW/RW, LCM/RCM은 CM, LS/RS는 ST로 표기하되 배열 순서로 좌우 구분. actualPosition은 위 실제 position. 기존과 달리 Ferdinand를 Campbell 대신 선택. PFA와 당해 수비 수준·기존 웨스트햄/리즈 활약을 종합; Hyypiä와 Ferdinand 조합. Harte는 이전 두 시즌 포함 공격 전개와 세트피스, Finnan은 당해 38선발 및 PFA. Pirès는 FWA 올해의 선수, 9골 15도움. Vieira와 Keane은 상호 보완적 중앙 조합. Beckham은 Ljungberg의 시즌 후반 결정력 및 시즌상에도 불구하고 이전 두 시즌의 우수한 창조력과 킥, 당해 11골을 고려해 우측 1위. Henry는 24골 득점왕과 창조력, Hasselbaink는 3시즌 리그 24·23·23골의 일관성과 당해 35선발로 Van Nistelrooy에 근소 우위. PFA 올해의 선수 Van Nistelrooy 역시 S, 2000-01 부상 공백을 30% 기간에 고려.
+
+[Competition Top Class / World Collection]
+최종 Competition Top Class 60명: S/A+/A/A- 전체. 나머지는 제외.
+pl-2001-02-fresh-newcastle-01|Shay Given|GK|A+|1
+pl-2001-02-fresh-liverpool-01|Jerzy Dudek|GK|A+|2
+pl-2001-02-fresh-fulham-01|Edwin van der Sar|GK|A+|3
+pl-2001-02-fresh-leeds-01|Nigel Martyn|GK|A|4
+pl-2001-02-fresh-chelsea-01|Carlo Cudicini|GK|A|5
+pl-2001-02-fresh-manutd-01|Fabien Barthez|GK|A|6
+pl-2001-02-fresh-blackburn-01|Brad Friedel|GK|A-|7
+pl-2001-02-fresh-arsenal-01|David Seaman|GK|A-|8
+pl-2001-02-fresh-liverpool-03|Sami Hyypiä|CB|A+|1
+pl-2001-02-fresh-leeds-02|Rio Ferdinand|CB|A+|2
+pl-2001-02-fresh-arsenal-03|Sol Campbell|CB|A+|3
+pl-2001-02-fresh-chelsea-03|Marcel Desailly|CB|A|4
+pl-2001-02-fresh-liverpool-04|Stéphane Henchoz|CB|A|5
+pl-2001-02-fresh-chelsea-04|John Terry|CB|A-|6
+pl-2001-02-fresh-chelsea-05|William Gallas|CB|A-|7
+pl-2001-02-fresh-arsenal-04|Martin Keown|CB|A-|8
+pl-2001-02-fresh-leeds-05|Ian Harte|LB|A|1
+pl-2001-02-fresh-liverpool-05|John Arne Riise|LB|A|2
+pl-2001-02-fresh-arsenal-06|Ashley Cole|LB|A|3
+pl-2001-02-fresh-manutd-06|Mikaël Silvestre|LB|A-|4
+pl-2001-02-fresh-fulham-06|Steve Finnan|RB|A+|1
+pl-2001-02-fresh-manutd-08|Gary Neville|RB|A|2
+pl-2001-02-fresh-liverpool-06|Jamie Carragher|RB|A-|3
+pl-2001-02-fresh-arsenal-07|Lauren|RB|A-|4
+pl-2001-02-fresh-manutd-10|Roy Keane|DM|S|1
+pl-2001-02-fresh-liverpool-08|Dietmar Hamann|DM|A|2
+pl-2001-02-fresh-chelsea-09|Emmanuel Petit|DM|A-|3
+pl-2001-02-fresh-arsenal-09|Patrick Vieira|CM|S|1
+pl-2001-02-fresh-manutd-13|Paul Scholes|CM|A+|2
+pl-2001-02-fresh-liverpool-09|Steven Gerrard|CM|A+|3
+pl-2001-02-fresh-manutd-12|Juan Sebastián Verón|CM|A|4
+pl-2001-02-fresh-newcastle-08|Gary Speed|CM|A-|5
+pl-2001-02-fresh-chelsea-11|Frank Lampard|CM|A-|6
+pl-2001-02-fresh-blackburn-10|Tugay Kerimoğlu|CM|A-|7
+pl-2001-02-fresh-blackburn-11|David Dunn|CM|A-|8
+pl-2001-02-fresh-arsenal-12|Robert Pirès|LW|S|1
+pl-2001-02-fresh-manutd-14|Ryan Giggs|LW|A+|2
+pl-2001-02-fresh-newcastle-11|Laurent Robert|LW|A|3
+pl-2001-02-fresh-blackburn-12|Damien Duff|LW|A|4
+pl-2001-02-fresh-leeds-13|Harry Kewell|LW|A|5
+pl-2001-02-fresh-manutd-15|David Beckham|RW|A+|1
+pl-2001-02-fresh-arsenal-13|Freddie Ljungberg|RW|A+|2
+pl-2001-02-fresh-newcastle-12|Nolberto Solano|RW|A|3
+pl-2001-02-fresh-liverpool-10|Danny Murphy|RW|A-|4
+pl-2001-02-fresh-leeds-11|Lee Bowyer|RW|A-|5
+pl-2001-02-fresh-fulham-11|Steed Malbranque|RW|A-|6
+pl-2001-02-fresh-arsenal-14|Sylvain Wiltord|RW|A-|7
+pl-2001-02-fresh-arsenal-15|Thierry Henry|ST|S|1
+pl-2001-02-fresh-chelsea-16|Jimmy Floyd Hasselbaink|ST|S|2
+pl-2001-02-fresh-manutd-16|Ruud van Nistelrooy|ST|S|3
+pl-2001-02-fresh-liverpool-14|Michael Owen|ST|A+|4
+pl-2001-02-fresh-newcastle-13|Alan Shearer|ST|A+|5
+pl-2001-02-fresh-manutd-17|Ole Gunnar Solskjær|ST|A|6
+pl-2001-02-fresh-arsenal-16|Dennis Bergkamp|ST|A|7
+pl-2001-02-fresh-chelsea-17|Eiður Guðjohnsen|ST|A|8
+pl-2001-02-fresh-newcastle-14|Craig Bellamy|ST|A|9
+pl-2001-02-fresh-leeds-16|Robbie Fowler|ST|A|10
+pl-2001-02-fresh-blackburn-15|Andrew Cole|ST|A|11
+pl-2001-02-fresh-leeds-15|Mark Viduka|ST|A-|12
+pl-2001-02-fresh-liverpool-15|Emile Heskey|ST|A-|13
+신규 대회 Top Class 및 해당 대회발 World Collection 후보 자격 획득 1명:
+pl-2001-02-fresh-liverpool-15|Emile Heskey|B+->A-|기존 world-index exact name+DOB: 동일 신원 확인 필요(기존 master 규칙 사용)
+대회발 자격 상실 0명:
+없음
+다른 대회 S~A- 자격이 있으면 World Collection 후보 유지. 기존 World Class/Best XI/Hall of Fame/World Manager의 평가·순위·선정값은 변경 금지. 해당 대회 출처의 tier/rank만 동기화; 기존 World A0 표기는 변경 금지(이번 대회 평가에는 A0/B0/C0 사용 금지). 신규 후보의 동일 신원 world-index 연결은 기존 master 규칙을 적용하며 통합 평가값을 새로 추정하지 않는다.
+
+[공동 판단 근거]
+GK: Given은 38선발·PFA, Dudek은 35선발과 Liverpool 수비 안정성·Feyenoord 경력, Van der Sar는 Juventus/Ajax 시기까지 연결되는 경험과 Fulham의 안정성으로 A+; Martyn은 Leeds에서 꾸준했고 Cudicini는 안정된 선방, Barthez는 직전 시즌 강점에도 당해 기복. Wright는 Arsenal에서 불안정했지만 Ipswich 직전 주전 경력으로 B. Sereni의 강등은 개인 부진과 동일시하지 않음.
+CB: Hyypiä·Ferdinand·Campbell A+, Desailly의 수비 리딩과 Henchoz의 지속성 A, Terry·Gallas의 당해 활약과 Keown의 3시즌 경험 A-. Berg·Mellberg·Dabizas·Matteo·Goma·Melville·O'Brien은 팀의 주요 주전 역할, Blanc은 빌드업 강점과 기동성 문제 공존. Woodgate·Adams는 부상/출전 제한과 기존 활약을 함께 반영.
+LB/RB: Harte의 세트피스와 이전 시즌 생산성, Riise의 전진·7골, Cole의 왕성한 오버랩, Silvestre의 수비/공격 균형. Finnan은 38선발과 동시대 최고 평가로 A+, Gary Neville은 기존 3시즌의 연속성, Carragher·Lauren은 수비 안정/전진 기여. Bernard는 제한된 선발 대비 후보 기여.
+DM/CM: Keane·Vieira는 3시즌 중원 지배력, Scholes·Gerrard는 창조·전진 및 수비 관여. Verón은 Lazio 이전 활약을 인정하되 당해 적응 편차로 A. Hamann의 균형·압박, Petit의 기존 수준과 당해 역할; Speed의 안정성, Lampard의 West Ham 및 Chelsea 성장, Tugay의 패스·템포, Dunn의 전진·득점으로 A-. Holland는 강등과 별개로 꾸준한 38선발. Dacourt·Batty·Boateng의 압박·회수, Butt의 수비 안정성. CAM Merson은 직전 시즌 주전 기여, Litmanen은 제한된 출전에도 연결 및 창조력, Hadji는 주전과 후보 중간 정도의 개인 기여.
+LW/RW: Pirès·Giggs 최상위, Robert의 8골11도움 및 왼발 킥, Duff의 돌파, Kewell은 1999-00 수준과 당해 8골로 A. Beckham과 Ljungberg A+; Beckham 직전 시즌 우수성, Ljungberg의 당해 12골과 침투. Solano의 37선발·7골·9도움, Murphy의 볼 배급, Bowyer의 이전 시즌 공격·압박, Malbranque의 8골8도움, Wiltord의 다용도 공격 기여. 이전 시즌을 고려해 부상과 교체 출전의 일시적 제한을 조정.
+ST: Henry/Hasselbaink/Van Nistelrooy S, Owen·Shearer A+. Owen의 속도·마무리, Shearer의 23골과 연계. Solskjær 17골과 이전 경쟁력은 A(출전량/역할 고려), Bergkamp의 9골12도움·창조력, Gudjohnsen의 14골과 연계, Bellamy의 압박·속도 및 PFA 신인상, Fowler/Cole의 이적 전후 활약과 이전 기록 A. Viduka·Heskey는 이전 시즌 17/14골과 당해 연계·기여를 반영해 A-. Yorke는 당해 출전 제한에도 과거 두 시즌 가중치 적용하여 B, Stewart는 직전 19골과 당해 하락을 동시에 고려. Saha와 Hayles의 하부리그 맥락은 PL 성과와 구분. Grabbi는 제한된 기여로 C+, D는 명확한 개인 부진 증거 부족으로 부여하지 않음.
+감독: Wenger와 Robson은 리그 결과와 전력 대비 성과 모두 뛰어남. Thompson의 장기 공백 대행 성과는 실제 지휘 기록만으로 평가. 경기별 전술 빈도/선수 육성의 정량 추정은 하지 않았음.
+자료 한계: 모든 경기별 평점, 해외 이전 시즌의 전체 출전 기록, 겸업자 실제 슬롯별 빈도까지 개별 대조하지 않았다. 공동 자료와 당시 역할에 대한 축구 전문 지식을 사용한 정성 최종값이다. 출처에서 직접 확인한 사실과 정성적 비교를 구분하며, 확인되지 않은 수치 생성 금지.
+
+[확인한 출처 URL]
+https://www.premierleague.com/en/news/59014
+https://www.11v11.com/competitions/premier-league/2002/
+https://www.theguardian.com/football/2002/apr/15/newsstory.sport4
+https://fbref.com/en/comps/9/2001-2002/stats/2001-2002-Premier-League-Stats
+https://fbref.com/en/comps/9/2000-2001/2000-2001-Premier-League-Stats
+https://www.rsssf.org/tablese/eng02.html
+https://www.rsssf.org/tablesu/uic02.html
+https://www.uefa.com/uefaeuropaleague/news/0185-0e6a457d7fe2-6cc5f81db13d-1000--uefa-cup-bonus-for-ipswich-and-sigma/
+https://www.theguardian.com/football/2002/jan/11/sport.comment1
+https://fbref.com/en/players/db8a04d1/Jimmy-Floyd-Hasselbaink
+https://www.uefa.com/news-media/news/017e-0f8432d8a560-7432a8ce7dfb-1000--blackburn-snap-up-johansson/
+https://www.transfermarkt.com/premier-league/transfers/wettbewerb/GB1/saison_id/2001
+https://en.wikipedia.org/wiki/PFA_Team_of_the_Year_%282000s%29
+https://en.wikipedia.org/wiki/2001%E2%80%9302_Liverpool_F.C._season
+https://en.wikipedia.org/wiki/2001%E2%80%9302_Newcastle_United_F.C._season
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/premierleague-2001-02.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/premierleague-2000-01.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/premierleague-1999-00.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/managers/premierleague-2001-02.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/6dccd060590e362bd5514cb60260d38e63a50145/docs/WORLD_ARCHIVE_SCHEMA.md
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 기준 SHA 및 확정 수정사항을 대조한다. 동시 수정 충돌은 최신 신원/경기 기록 보호 원칙에 따라 해결하되 평가값을 재평가하지 않는다.
+2. 위 188명 전체 최종 tier/rank/position 및 Best XI, 감독 12명 최종값만 반영한다. 동일 값은 유지하며 확정 상태 메타데이터를 갱신한다.
+3. 해당 대회 선수 프로필·감독 평가 중복 저장·Competition Top Class·World Collection 후보 출처 연계를 기존 규칙/실제 구조에 맞춰 동기화한다.
+4. 기존 정상 데이터 및 다른 대회·시즌, World 통합 등급·순위·수상자를 보호한다.
+5. 188명 unique ID, 포지션별 연속 순위·티어, 적격 구단, 11인 Best XI, 12명 감독 및 단기 대행 제외, 통합 참조 일관성을 검증한다.
+6. 기존 저장소 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식으로 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다.

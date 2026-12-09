@@ -7,7 +7,7 @@ const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const grades=new Set(["S","A+","A","A-","B+","B","B-","C+","C","C-","D"]);
 const expectedEurope={manutd:"UCL",arsenal:"UCL",leeds:"UCL",liverpool:"UEFA Cup",chelsea:"UEFA Cup",leicester:"UEFA Cup",astonvilla:"Intertoto Cup",bradford:"Intertoto Cup"};
 if(d.meta?.leagueId!=="premierleague"||d.meta?.season!=="1999-00"||d.meta?.status!=="draft")errors.push("Invalid season, league or review status");
-if(d.players?.length!==145)errors.push("Expected 145 final-decision season records");
+if(d.players?.length!==146)errors.push("Expected 146 final-decision season records");
 if(d.standings?.length!==20||d.standings.some((r,i)=>r.rank!==i+1))errors.push("Historical PL league table invalid");
 const qualifiers=new Set(d.qualifiers.map(q=>q.club));
 if(qualifiers.size!==8||expected.some(k=>!qualifiers.has(k))||d.qualifiers.some(q=>expectedEurope[q.club]!==q.competition))errors.push("European entrant list incorrect");
@@ -39,7 +39,7 @@ for(const [pos,ranks] of Object.entries(posRanks)){
  const entries=d.players.filter(p=>p.position===pos&&p.rank!=null).sort((a,b)=>a.rank-b.rank);
  if(entries.some((p,i)=>i&&gradeRanks.indexOf(p.tier)<gradeRanks.indexOf(entries[i-1].tier)))errors.push("Rank tier ordering mismatch "+pos);
 }
-if(d.players.filter(p=>p.tier!=null).length!==145||d.players.filter(p=>p.rank!=null).length!==144)errors.push("1999-00 individual tier/rank count changed");
+if(d.players.filter(p=>p.tier!=null).length!==146||d.players.filter(p=>p.rank!=null).length!==145)errors.push("1999-00 individual tier/rank count changed");
 if(d.players.filter(p=>p.starts==null).length!==0)errors.push("1999-00 league starts evidence not populated for each candidate");
 if(d.players.filter(p=>p.tier==null).some(p=>p.rank!=null))errors.push("Unrated player has a rank");
 const allocated=new Set();for(const p of d.players.filter(p=>p.role==="backup")){const s=d.players.find(x=>x.id===p.backupFor);if(!s||s.club!==p.club||s.role!=="starter"||p.tacticalSlot!==s.tacticalSlot||allocated.has(s.id))errors.push("Invalid backup slot "+p.id);else allocated.add(s.id);}

@@ -39,7 +39,7 @@ for(const [pos,n] of Object.entries(expectedXI))if(data.bestXi.filter(x=>x.posit
 if(data.meta.bestXiReview?.status!=="proposed_unapproved")errors.push("Best XI erroneously treated as approved");
 const wc=data.players.filter(p=>["S","A+"].includes(p.tier)).length,top=data.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
 // Final supplied decision: S/A+ and Competition Top Class totals; not World selection.
-if(wc!==18||top!==56)errors.push("World Class/League Top Class distribution mismatch");
+if(wc!==17||top!==62)errors.push("World Class/League Top Class distribution mismatch");
 const result={passed:errors.length===0,scope:"structural_only_not_full_historical_audit",season:"2000-01",candidates:data.players.length,graded:data.players.filter(p=>p.tier).length,ranked:data.players.filter(p=>p.rank!=null).length,worldClass:wc,leagueTopClass:top,bestXI:data.bestXi.length,actualBrowserTest:"NOT_EXECUTED_BY_THIS_SCRIPT",errors};
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
 if(errors.length)process.exitCode=1;
