@@ -32,7 +32,11 @@ export async function checkWorldCupBrowser({modern = false} = {}) {
         if (view === "players") {
           const keeper = data.players.find(p => p.position === "GK");
           assert.match(await page.locator("#content thead").textContent(),/실점 \(GK\)/);
-          if (year === 2026) assert.match(await page.locator("#content thead").textContent(),/FIFA 시간/);
+          if (year === 2026) {
+            // Current stat-display policy hides incomplete FIFA stoppage-inclusive minutes.
+            assert.ok((await page.locator("#content thead th").allTextContents()).includes("시간"));
+            assert.doesNotMatch(await page.locator("#content thead").textContent(),/FIFA 시간/);
+          }
           await page.locator(`#content a[href="${linkTo(keeper.id)}"]`).click();
           await page.locator(".profile-header").waitFor();
           assert.equal(await page.locator("h1").textContent(),keeper.nameOriginal || keeper.originalName || keeper.name);
