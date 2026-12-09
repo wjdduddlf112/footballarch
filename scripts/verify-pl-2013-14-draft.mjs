@@ -23,8 +23,8 @@ assert.equal(d.qualifiers.filter(x=>x.competition==="UEL").length,3);
 assert.equal(d.qualifiers.find(x=>x.club==="hull").competition,"UEL");
 assert(!d.qualifiers.some(x=>x.club==="manutd"),"7th place United not eligible");
 const ids=new Set(d.players.map(x=>x.id));
-assert.equal(d.players.length,131);
-assert.equal(d.meta.candidateCount,131);
+assert.equal(d.players.length,132);
+assert.equal(d.meta.candidateCount,132);
 assert.equal(d.meta.formationCoverage.status,'sample_only');
 assert.equal(ids.size,d.players.length);
 for(const p of d.players){
@@ -50,7 +50,7 @@ for(const club of eligible){
  assert.equal(ps.filter(x=>x.role==="starter").length,11,"11 representative starters "+club);
  assert(ps.length<=22,"club cap "+club);
  for(const [p,n] of Object.entries({...cap,...capsByClub[club]}))assert(ps.filter(x=>x.position===p).length<=n,"cap "+club+" "+p);
- assert.equal(ps.length,{mancity:19,liverpool:16,chelsea:19,arsenal:21,everton:18,tottenham:20,hull:18}[club]);
+ assert.equal(ps.length,{mancity:20,liverpool:16,chelsea:19,arsenal:21,everton:18,tottenham:20,hull:18}[club]);
 }
 for(const pos of order){
  const ps=d.players.filter(p=>p.position===pos).sort((a,b)=>a.rank-b.rank);
@@ -77,12 +77,38 @@ for(const slot of d.bestXi){
 assert.equal(d.players.filter(x=>Number.isInteger(x.leagueGoals)).length,d.players.length);
 assert.equal(d.players.filter(x=>Number.isInteger(x.leagueAssists)).length,d.players.length);
 const audit=JSON.parse(readFileSync("audit/PL_2013_14_INDEPENDENT_REASSESSMENT.json","utf8"));
-for(const c of audit.directChanges){const p=d.players.find(p=>p.id===c.id);assert.deepEqual({tier:p.tier,rank:p.rank},c.after);}
+const additional=audit.additionalReview20261209;
+const overlay=new Map([...additional.goalkeepers,...additional.cascade].map(c=>[c.id,c]));
+for(const c of audit.directChanges){const p=d.players.find(p=>p.id===c.id);assert.deepEqual({tier:p.tier,rank:p.rank},overlay.get(c.id)?.after??c.after);}
+for(const c of overlay.values()){const p=d.players.find(p=>p.id===c.id);assert.deepEqual({tier:p.tier,rank:p.rank},c.after);}
+assert.equal(additional.goalkeepers.length,13);
+assert.equal(additional.coverage.notIndependentlyCompleted,118);
+assert.equal(d.meta.independentReview20261209.allCandidatesIndependentlyReviewed,false);
+assert.equal(d.meta.additionalReview20261209.allCandidatesIndependentlyReviewed,false);
+for(const p of additional.added)assert.deepEqual(d.players.find(x=>x.id===p.id),p);
+for(const c of additional.statChanges)assert.equal(d.players.find(x=>x.id===c.id)[c.field],c.after);
+assert.deepEqual(d.meta.formationCoverage.eligibleTeamSample,additional.formation);
+const sourceFormations=JSON.parse(readFileSync("data/managers/premierleague-2013-14.json","utf8"));
+const counts={};for(const match of sourceFormations.matches)for(const side of [match.home,match.away])if(sourceFormations.eligibleTeams.includes(side.team))counts[side.formation]=(counts[side.formation]||0)+1;
+assert.deepEqual(Object.fromEntries(additional.formation.rankedKnown),counts);
+assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),266);
+assert.equal(counts["4-2-3-1"],126);
+assert.equal(d.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,52);
 assert(!ids.has("pl-2013-14-chelsea-19"));
 assert.equal(audit.worldTopClassNew.length,7);
 assert(audit.worldTopClassNew.every(id=>["S","A+","A","A-"].includes(d.players.find(p=>p.id===id)?.tier)));
 assert.deepEqual(d.bestXi,audit.bestXiAfter);
 const ed=JSON.parse(readFileSync("data/manager-assessments.json","utf8")).editions["premierleague-2013-14"];
-assert.deepEqual(ed.seasonWeights,[60,30,10]);assert.deepEqual(ed,audit.manager.after);
+assert.deepEqual(ed.seasonWeights,[60,30,10]);assert.deepEqual(ed,additional.manager.after);
 assert.equal(ed.rankings.length,8);assert.equal(ed.rankings.filter(x=>x.bestManager).length,1);assert.equal(ed.rankings[0].id,"m-club-b58012053fbca744");
-console.log("PASS 2013-14: 7 UEFA clubs, 131 candidates, ranks, tactical XI, 8 managers (STRUCTURAL ONLY)");
+const world=JSON.parse(readFileSync("data/world-index.json","utf8"));
+const eligibility=world.seasons["2013-14"].sourceEligibilityByCompetition.premierleague;
+assert.equal(eligibility.candidateCount,52);
+assert.equal(eligibility.candidates.length,52);
+assert.equal(new Set(eligibility.candidates.map(x=>x.sourceId)).size,52);
+for(const row of eligibility.candidates){
+ const p=d.players.find(x=>x.id===row.sourceId);
+ assert(p && ["S","A+","A","A-"].includes(p.tier));
+ assert.deepEqual([row.position,row.tier,row.rank,row.clubId,row.qualified],[p.position,p.tier,p.rank,p.club,true]);
+}
+console.log("PASS 2013-14: 7 UEFA clubs, 132 candidates, ranks, tactical XI, 8 managers (STRUCTURAL ONLY)");
