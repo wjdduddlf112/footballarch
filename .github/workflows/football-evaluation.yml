@@ -10,12 +10,12 @@ on:
       start:
         description: First season (YYYY-YY)
         required: true
-        default: '2012-13'
+        default: '1999-00'
         type: string
       end:
         description: Last season (YYYY-YY)
         required: true
-        default: '2012-13'
+        default: '1999-00'
         type: string
   pull_request:
     paths:
@@ -39,8 +39,8 @@ jobs:
       - name: Run season diagnostics
         env:
           COMPETITION: ${{ inputs.competition || 'laliga' }}
-          START: ${{ inputs.start || '2012-13' }}
-          END: ${{ inputs.end || '2012-13' }}
+          START: ${{ inputs.start || '1999-00' }}
+          END: ${{ inputs.end || '1999-00' }}
         run: node scripts/football-evaluation-batch.mjs "$COMPETITION" "$START" "$END" "$RUNNER_TEMP/football-evaluation"
       - name: Upload read-only reports
         if: always()
