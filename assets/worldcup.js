@@ -1,6 +1,6 @@
 import {loadSeasonData} from "./json-data.mjs?v=20261205-perf";
 import {
-  ageAt, archivedSelection, distributions, escape, gridTable, matchesAge, normalizeName, normalizeTier,
+  ageAt, archivedSelection, distributions, escape, matchesAge, normalizeName, normalizeTier,
   positions, seasonLink, tiers, worldCupYears
 } from "./archive.mjs?v=20261205-stability";
 import {competitionLogo, cupSymbol, loadEmblems, teamName} from "./emblems.mjs?v=20261205-stability";
@@ -25,6 +25,7 @@ let year, view, data, teams, orderedPlayers, request = 0, goals, tournament;
 const context = () => "worldcup-" + year;
 const team = id => teamMarkup(teams.get(id) || {id}, year, {country:true, flags:true});
 const age = player => ageAt(player.born, data.meta.startDate);
+const dateLabel = value => escape(String(value ?? "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1.$2.$3"));
 const state = () => {
   if (!filters.has(view)) filters.set(view, defaults());
   return filters.get(view);
@@ -51,15 +52,15 @@ function overview() {
   const shortlist = data.players.filter(topClass);
   const countries = data.participants.map(id => typeof id === "string" ? id : id.club ?? id.id);
   return `<section class="panel worldcup-edition"><div class="worldcup-edition-logo">${competitionLogo("worldcup",year)}</div>
-      <div class="worldcup-edition-info"><p class="worldcup-hosts">${hosts}</p><p>${escape(data.meta.startDate)} – ${escape(data.meta.endDate)}</p></div>${cupSymbol(year)}
+      <div class="worldcup-edition-info"><p class="worldcup-hosts">${hosts}</p><p>${dateLabel(data.meta.startDate)} – ${dateLabel(data.meta.endDate)}</p></div>${cupSymbol(year)}
     </section>
     <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
     ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>
+    ${section("개인상", '<div class="worldcup-awards-grid">' + awardTable.map(([label, value]) => `<div class="worldcup-award"><span>${escape(label)}</span><strong>${escape(value)}</strong></div>`).join("") + '</div>')}
     <div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${section("Best XI",'<p class="muted small">대회 선정 선수와 전술 배치</p>',button("Best XI 보기","best"))}</div>
     ${section("World Cup Top Class", playerTable(shortlist.slice(0,8),true), button("전체 보기","top"))}
     ${section("포지션별 선수 순위", '<div class="pills">' + positions.map(pos => `<button type="button" class="pill" data-position-link="${pos}">${pos}</button>`).join("") + "</div>", button("All Tiers","players"))}
     ${section("대회 결과", '<div class="pills">' + button("조별리그","groups") + button("토너먼트","knockout") + "</div>")}
-    ${section("개인상", gridTable(["시상","선수"], awardTable.map(row => row.map(escape))))}
     ${section("참가국", '<div class="participant-grid">' + countries.map(team).join("") + '</div>')}
     ${section("Statistics", "", button("통계 보기","stats"))}`;
 }
@@ -87,7 +88,7 @@ function filterControls(all) {
 
 function stats() {
   const all = orderedPlayers, subset = filterRows(all);
-  return section("Statistics", `<p class="muted small">평가 대상 ${all.length}명 · 필터 결과 ${subset.length}명 · 개막일 기준 ${escape(data.meta.startDate)}</p>` +
+  return section("Statistics", `<p class="muted small">평가 대상 ${all.length}명 · 필터 결과 ${subset.length}명 · 개막일 기준 ${dateLabel(data.meta.startDate)}</p>` +
     filterControls(all)) + distributions(subset, age, team, archivedSelection(data), topClass, "국가별 분포");
 }
 
