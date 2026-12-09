@@ -9,10 +9,20 @@ for(const g of audit.records){
  const season=read("data/"+g.season+".json");
  for(const p of g.players){
   const source=season.players.find(x=>x.id===p.sourceId);
-  assert(source,"Missing "+p.sourceId);
-  assert.equal(source.born,g.date);
-  assert.equal(source.club,g.club);
-  const profileId=links[g.season+":"+p.sourceId];
+  let profileId=links[g.season+":"+p.sourceId];
+  if(source){
+   assert.equal(source.born,g.date);
+   assert.equal(source.club,g.club);
+  }else{
+   // A documented candidate exclusion retains the original identity and actual match record.
+   assert(!profileId,"Excluded candidate must not have an active source alias");
+   profileId=p.profileId;
+   const archived=profiles[profileId]?.archivedRecords?.find(r=>r.competition+"-"+r.season===g.season&&r.sourceId===p.sourceId);
+   assert(archived,"Missing active or archived source "+p.sourceId);
+   assert.equal(archived.teamId,g.club);
+   assert.equal(archived.archiveStatus,"excluded_from_active_candidate_pool");
+   assert(Number.isInteger(archived.stats?.appearances)&&Number.isInteger(archived.stats?.starts),"Missing historical appearances "+p.sourceId);
+  }
   assert(profileId&&profiles[profileId],"Missing profile "+p.sourceId);
   assert.equal(profiles[profileId].born,g.date);
   p.profileId=profileId;p.source=p.source??g.sources[g.players.indexOf(p)];
