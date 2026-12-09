@@ -1,6 +1,6 @@
 # Premier League 2018-19 — Complete Football Archive DRAFT review
 
-**DRAFT / unapproved.** Tiers, roles and ranks are qualitative, not independently validated 3-season statistical results.
+**DRAFT / unapproved.** Sections 1–6 and 8–9 are historical pre-reassessment draft records, not current values; the current follow-up is §10. Tiers, roles and ranks are qualitative, not independently validated 3-season statistical results.
 
 ## 1. Actual 2019-20 UEFA qualifiers
 
@@ -385,23 +385,23 @@ World Class S/A+: **16**. League Top Class S/A+/A0/A-: **40** including all Worl
 - A0 (6): 은골로 캉테 (Chelsea FC), 토비 알데르베이럴트 (Tottenham Hotspur FC), 얀 베르통언 (Tottenham Hotspur FC), 크리스티안 에릭센 (Tottenham Hotspur FC), 손흥민 (Tottenham Hotspur FC), 폴 포그바 (Manchester United FC)
 - A- (18): 카일 워커 (Manchester City), 일카이 귄도안 (Manchester City), 르로이 사네 (Manchester City), 조엘 마티프 (Liverpool FC), 파비뉴 (Liverpool FC), 조르지니오 베이날뒴 (Liverpool FC), 호베르투 피르미누 (Liverpool FC), 다비드 루이스 (Chelsea FC), 안토니오 뤼디거 (Chelsea FC), 세사르 아스필리쿠에타 (Chelsea FC), 위고 요리스 (Tottenham Hotspur FC), 무사 시소코 (Tottenham Hotspur FC), 알렉상드르 라카제트 (Arsenal FC), 다비드 데 헤아 (Manchester United FC), 맷 도허티 (Wolverhampton Wanderers FC), 후벵 네베스 (Wolverhampton Wanderers FC), 주앙 무티뉴 (Wolverhampton Wanderers FC), 라울 히메네스 (Wolverhampton Wanderers FC)
 
-## 7. Best XI 4-3-3 proposed_unapproved
+## 7. Best XI 4-3-3 proposed_unapproved — current lineup
 
-| POS | 한글명 | Original | Club original | Tier | Role rank |
-|---|---|---|---|---|---:|
-| GK | 알리송 베케르 | Alisson Becker | Liverpool FC | A+ | 1 |
-| CB | 버질 판데이크 | Virgil van Dijk | Liverpool FC | S | 1 |
-| CB | 에므리크 라포르트 | Aymeric Laporte | Manchester City | A+ | 2 |
-| LB | 앤드루 로버트슨 | Andrew Robertson | Liverpool FC | A+ | 1 |
-| RB | 트렌트 알렉산더아널드 | Trent Alexander-Arnold | Liverpool FC | A+ | 1 |
-| DM | 페르난지뉴 | Fernandinho | Manchester City | A+ | 1 |
-| CM | 다비드 실바 | David Silva | Manchester City | A+ | 1 |
-| CAM | 베르나르두 실바 | Bernardo Silva | Manchester City | A+ | 1 |
-| LW | 에덴 아자르 | Eden Hazard | Chelsea FC | S | 1 |
-| RW | 라힘 스털링 | Raheem Sterling | Manchester City | S | 1 |
-| ST | 세르히오 아궤로 | Sergio Agüero | Manchester City | A+ | 1 |
+| Slot | Player | Registered position | Tier |
+|---|---|---|---|
+| GK | Alisson Becker | GK | A+ |
+| CB | Virgil van Dijk | CB | S |
+| CB | Aymeric Laporte | CB | A+ |
+| LB | Andrew Robertson | LB | A+ |
+| RB | Trent Alexander-Arnold | RB | A+ |
+| DM | Fernandinho | DM | A+ |
+| CM | Bernardo Silva | CM | A+ |
+| CM | Christian Eriksen | CAM | A+ |
+| LW | Eden Hazard | LW | S |
+| RW | Mohamed Salah | RW | S |
+| ST | Sergio Agüero | ST | S |
 
-In this 4-3-3, CAM refers to an advanced No.8. RW Sterling and Salah are both elite but only a single RW can be selected without forcing one into an unverified position; ST Agüero wins a one-slot comparison with Aubameyang, Kane and Firmino.
+Bernardo Silva는 실제 등록 포지션 CM으로, Christian Eriksen과 함께 4-3-3의 두 중앙 미드필더 슬롯을 구성한다. Eriksen의 실제 포지션 CAM은 별도로 유지한다.
 
 ## 8. Structural and individual historical audit distinction
 
@@ -426,3 +426,47 @@ In this 4-3-3, CAM refers to an advanced No.8. RW Sterling and Salah are both el
 - Chelsea switched striker midseason (Morata/Higuaín); UEL-heavy Giroud not automatically a PL starter. Tottenham Son LW/ST and Eriksen CM/CAM provisional.
 - Arsenal Aubameyang ST/LW vs Lacazette ST, Man Utd Rashford ST/LW, Wolves Jota ST/LW and wingbacks nominal LB/RB still provisional.
 - No match statistics fabricated. Player tiers/role rankings are subjective pending formal user review.
+
+## 10. Confirmed follow-up — 2026-12-09 (current; partial)
+
+Baseline: `7bc9832859163bb89bfacfc9a8877d746077ac6b`. 124 candidates / 77 starters / 47 backups / 7 clubs. GK 9, CB 23, CM 22, CAM 5; S 8, B- 20, C+ 1; Competition Top Class 51. No additions/removals. Best XI and Best Manager Pep Guardiola unchanged, draft retained.
+
+| Player | Before | After | Reason |
+|---|---|---|---|
+| Petr Čech | GK B- 9 | GK B- 8 | 2016-17·2017-18 Arsenal 주전 기여와 대상 시즌 7선발을 고려해 B- 유지, Gazzaniga보다 우위. |
+| Paulo Gazzaniga | GK B- 8 | GK C+ 9 | Rayo 32경기 이후 Tottenham 리그 1·3경기; 경쟁력 있는 백업이나 주전급 지속성 부족. |
+| Jordan Henderson | CAM B+ 4 | CM B+ 12 | 21선발 중 CM 14·DM 6, 후반 박스투박스 역할; 32경기 21선발 1골 3도움. B+ 유지, CM 12위. 실제 역할 시간 전수 검증 미완료. |
+| James Milner | CM B+ 12 | CM B+ 13 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Mateo Kovačić | CM B+ 13 | CM B+ 14 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Leander Dendoncker | CM B+ 14 | CM B+ 15 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Ruben Loftus-Cheek | CM B+ 15 | CM B+ 16 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Naby Keïta | CM B+ 16 | CM B+ 17 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Ross Barkley | CM B 17 | CM B 18 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Matteo Guendouzi | CM B 18 | CM B 19 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Fred | CM B- 19 | CM B- 20 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Morgan Gibbs-White | CM B- 20 | CM B- 21 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Victor Wanyama | CM B- 21 | CM B- 22 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Mesut Özil | CAM B+ 5 | CAM B+ 4 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+| Andreas Pereira | CAM B- 6 | CAM B- 5 | Henderson CM 편입에 따른 기계적 순위 조정; 독립 경기력 재평가 아님. |
+
+Retained qualitative comparisons (8):
+- Alisson Becker: 2016-17 Roma 출전 제한, 2017-18 37경기, 2018-19 Liverpool 38경기 21클린시트. 선방 영향력 1위 유지.
+- Ederson: Benfica 27경기, City 36·38경기. 빌드업과 출전 지속성; Alisson 근소 우위.
+- David de Gea: 2016-17 14클린시트, 2017-18 18클린시트 Golden Glove, 대상 시즌 하락; A 유지.
+- Hugo Lloris: 34·36·33경기, 선방 및 지속성, 실수·기복을 고려해 A- 유지.
+- Bernd Leno: Leverkusen 34·33경기, Arsenal 32경기; 수비 부담 속 선방과 주전 정착.
+- Kepa Arrizabalaga: Athletic 주전 정착 및 Chelsea 36선발; 리그 최고 GK와 격차, B+ 유지.
+- Rui Patrício: Sporting 31·34경기, Wolves 37경기; 승격팀 안정적인 주전.
+- David Luiz: 2016-17 스리백 중앙 기여, 2017-18 출전 제한, 2018-19 포백 CB 36선발과 후방 전개; CB A- 6위 유지.
+
+11 qualitatively reviewed in this follow-up, 113 not reviewed in this follow-up (includes previously partially assessed players); 12 mechanical rank changes do not count as independent evaluations. No match-level census or full three-year verification. All manager evaluations remain partial; Global manager evaluation target season 100%; existing edition 60:30:10 retained, unresolved. No new manager evaluation.
+
+Repository 4-3-3 161/760, 4-2-3-1 133, 4-4-2 98; PL tactical report 160/760 and 134 respectively; same modal formation.
+
+Position review held: Raheem Sterling, Pierre-Emerick Aubameyang, Son Heung-min, Christian Eriksen, Dele Alli, Aaron Ramsey, Diogo Jota, Matt Doherty, Jonny, Ainsley Maitland-Niles, Leander Dendoncker, Marcus Rashford.
+
+Candidate review held: Romain Saïss, Adama Traoré, Scott McTominay, Eric Bailly, Victor Wanyama 외 중원 후보, Juan Foyth, Liverpool 추가 수비 자원, Daniel Sturridge 외 공격 후보, Phil Foden, Mesut Özil 외 측면 자원.
+
+Paul Pogba already CM A rank 4; no duplicate change. Olivier Giroud not added: Chelsea single ST slot and league starts (7 vs Higuaín 13, Morata 11); eligibility itself not denied. Otamendi and Lovren already added; 11 prior top-class candidates already applied.
+
+Historical audit preserved in `directChanges` and `bestXiAfter`; the follow-up records the next snapshot independently. World Class, World XI, World Manager and Hall of Fame unchanged.
