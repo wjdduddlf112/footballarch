@@ -655,24 +655,26 @@ body[data-cup-year] .worldcup-awards-surface {
   overflow:hidden;
   background:var(--bg);
 }
-body[data-cup-year] .worldcup-awards-watermark {
+body[data-cup-year] .worldcup-award {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+body[data-cup-year] .worldcup-award-watermark {
   position:absolute;
-  inset:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  pointer-events:none;
+  width:72px;
+  height:72px;
+  max-width:48%;
+  right:.3rem;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:.19;
   z-index:-1;
-  opacity:.10;
+  pointer-events:none;
 }
-body[data-cup-year] .worldcup-awards-watermark .cup-symbol {
-  width:min(45%,260px);
-  height:160%;
-  max-height:200px;
-  object-fit:contain;
-  filter:grayscale(1);
-}
-body[data-cup-year] .worldcup-awards-watermark .crest-fallback { display:none; }
+body[data-cup-year] .award-tone-gold { color:#d4b478; }
+body[data-cup-year] .award-tone-silver { color:#c8cbd0; }
+body[data-cup-year] .award-tone-bronze { color:#ba8259; }
 body[data-cup-year] .worldcup-award {
   background:transparent;
   border:0;
@@ -707,5 +709,5 @@ body[data-cup-year] .bracket-final > .bracket-tie::after {
 }
 @media(max-width:560px) {
   body[data-cup-year] .worldcup-award { padding:.4rem calc(.5rem + 1px); }
-  body[data-cup-year] .worldcup-awards-watermark .cup-symbol { width:65%; }
+  body[data-cup-year] .worldcup-award-watermark { width:62px; height:62px; }
 }
