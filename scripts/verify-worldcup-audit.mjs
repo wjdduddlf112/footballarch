@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 const base=process.argv[2];
 assert.ok(base,'baseline path required');
 const read=(y,root='.')=>JSON.parse(fs.readFileSync(path.join(root,'data',`worldcup-${y}.json`),'utf8'));
@@ -53,7 +54,24 @@ for(const [i,y] of years.entries()){
 assert.equal(count,1938);assert.equal(held,14);
 const current2026=fs.readFileSync('data/worldcup-2026.json');
 const base2026=fs.readFileSync(path.join(base,'data/worldcup-2026.json'));
-if (!base2026.equals(current2026)) {
+const final2026=JSON.parse(current2026).audit.independentFinalEvaluation;
+const receiptPath='audit/evaluation-applied/worldcup-2026.json';
+if (!base2026.equals(current2026) && final2026?.status==='COMPLETE' && fs.existsSync(receiptPath) && !fs.existsSync(path.join(base,receiptPath))) {
+ const receipt=JSON.parse(fs.readFileSync(receiptPath,'utf8'));
+ assert.equal(receipt.schema,'football-archive-applied-v1');
+ assert.equal(receipt.competition,'worldcup');assert.equal(receipt.season,'2026');assert.equal(receipt.status,'APPLIED');
+ for(const k of ['sourceBlobSha','sourceCommitSha','baseCommitSha'])assert.equal(receipt[k],final2026[k]);
+ assert.equal(receipt.sourcePath,'audit/evaluation-inbox/worldcup-2026.json');
+ assert.equal(receipt.sourceBranch,'archive-eval/worldcup-2026');
+ assert.equal(receipt.verificationSummary.players,569);
+ const before=JSON.parse(base2026),after=JSON.parse(current2026);
+ const allowed=new Set(['meta','players','bestXi','bestXiReview','elite','topClass','audit']);
+ for(const k of new Set([...Object.keys(before),...Object.keys(after)]))if(!allowed.has(k))assert.deepEqual(after[k],before[k],k);
+ const {independentFinalEvaluation,...priorAudit}=after.audit;
+ assert.deepEqual(priorAudit,before.audit);
+ for(const k of new Set([...Object.keys(before.meta),...Object.keys(after.meta)]))if(!['verification','tierMethod'].includes(k))assert.deepEqual(after.meta[k],before.meta[k],k);
+ execFileSync(process.execPath,['scripts/verify-worldcup-2026-audit.mjs',base],{stdio:'inherit'});
+} else if (!base2026.equals(current2026)) {
  const baseline=JSON.parse(base2026);
  const danilo=baseline.players.find(p=>p.id==='wc26-bra-18');
  const corrections=JSON.parse(fs.readFileSync('audit/player-source-corrections-2-0-2.json'));
