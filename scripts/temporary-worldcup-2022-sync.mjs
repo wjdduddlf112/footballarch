@@ -36,8 +36,9 @@ assert.deepEqual(grades.columns,['playerId','primaryPosition','worldTier','world
 const rows=grades.seasons['2022-23'];const ratingIds=new Set(rows.map(r=>r[0]));
 const norm=x=>normalizeName(x||'');
 function matchingGrade(p,profileId){
- const same=Object.entries(grades.players).filter(([id,q])=>ratingIds.has(id)&&q.born===p.born&&(
- id===profileId||norm(q.nameOriginal||q.name)===norm(p.nameOriginal)||q.nameKo===p.nameKo));
+ const prof=getProfile(profileId), names=new Set([p.nameOriginal,p.nameKo,prof?.nameOriginal,prof?.nameKo,...(prof?.aliases||[])].filter(Boolean).map(norm));
+ const same=Object.entries(grades.players).filter(([id,q])=>ratingIds.has(id)&&(grades.identityEvidence?.[id]?.born||q.born||q[2])===p.born&&(
+ id===profileId||names.has(norm(q.nameOriginal||q.name||q[1]))||names.has(norm(q.nameKo||q[0]))));
  if(same.length===1)return same[0][0];if(same.length>1)throw Error('ambiguous rating '+p.id);
  if(ratingIds.has(profileId))return profileId;return null;
 }
