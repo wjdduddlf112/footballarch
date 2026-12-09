@@ -1,6 +1,12 @@
 name: Verify Football Archive PL 2018-19 DRAFT
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/premierleague-2018-19.json'
+      - 'audit/PL_2018_19_INDEPENDENT_REASSESSMENT.json'
+      - 'scripts/verify-pl-2018-19-draft.mjs'
+      - '.github/workflows/verify-pl-2018-19-draft.yml'
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -9,4 +15,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: node scripts/verify-pl-2018-19-draft.mjs
+      - run: node scripts/verify-player-integration.mjs
+      - run: node scripts/verify-world-integration.mjs
+      - run: python scripts/verify-profile-integration.py
+      - run: node scripts/build-player-directory.mjs
       - run: node scripts/verify-pl-2018-19-draft.mjs
