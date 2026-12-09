@@ -134,18 +134,55 @@ function tieMarkup(tie,team,scorers,teamScorers = false) {
     ${tie.legs.map((match,i) => matchMarkup(match,team,scorers,i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기",teamScorers)).join("")}</article>`;
 }
 
+// Trace each finalist backwards by actual winners, not by match date or array order.
+function worldCupBracketSides(model, phases) {
+  const finals = model.ties.filter(tie => tie.phase === "final");
+  if (finals.length !== 1) return null;
+  const final = finals[0];
+  const rounds = phases.filter(phase => phase !== "final");
+  const buildSide = finalist => {
+    let entrants = [finalist];
+    const columns = [];
+    for (const phase of rounds.slice().reverse()) {
+      const pool = model.ties.filter(tie => tie.phase === phase);
+      const matches = entrants.map(id => pool.filter(tie => tie.winner === id));
+      if (matches.some(group => group.length !== 1)) return null;
+      const ties = matches.map(group => group[0]);
+      if (new Set(ties).size !== ties.length) return null;
+      columns.unshift({phase,ties});
+      entrants = ties.flatMap(tie => [tie.home,tie.away]);
+    }
+    return columns;
+  };
+  const left = buildSide(final.home), right = buildSide(final.away);
+  if (!left || !right) return null;
+  for (let i=0; i<rounds.length; i++) {
+    const all = [...left[i].ties,...right[i].ties];
+    if (new Set(all).size !== all.length || all.length !== model.ties.filter(tie => tie.phase === rounds[i]).length) return null;
+  }
+  return {left,right,final};
+}
+
 function bracket(model, team, fullBracket = false) {
   const bracketRounds = fullBracket ? ["round_of_32","round_of_16","quarter_final","semi_final","final"] : ["quarter_final","semi_final","final"];
   const phases = model.rounds.filter(phase => bracketRounds.includes(phase));
   if (phases.length < 2) return "";
-  const renderTies = phase => model.ties.filter(tie => tie.phase === phase).map(tie => {
+  const renderTie = tie => {
     const total = pair(tie.aggregate || [tie.homeGoals, tie.awayGoals]);
     return `<div class="bracket-tie">${[tie.home, tie.away].map((id, i) =>
       `<div class="${id === tie.winner ? "bracket-winner" : ""}">${team(id)}<b>${escape(total[i])}</b></div>`).join("")}</div>`;
-  }).join("");
+  };
+  const renderTies = phase => model.ties.filter(tie => tie.phase === phase).map(renderTie).join("");
   const thirdPlace = fullBracket ? renderTies("third_place") : "";
+  const bronze = thirdPlace ? `<div class="bracket-third-place"><h3>${roundTitle("third_place")}</h3>${thirdPlace}</div>` : "";
+  const sides = fullBracket ? worldCupBracketSides(model, phases) : null;
+  if (sides) {
+    const column = (entry, side) => `<section class="bracket-wing bracket-wing-${side}"><h3>${roundTitle(entry.phase)}</h3><div>${entry.ties.map(renderTie).join("")}</div></section>`;
+    const center = `<section class="bracket-center"><div class="bracket-center-stage"><div class="bracket-final"><h3>${roundTitle("final")}</h3>${renderTie(sides.final)}${bronze}</div></div></section>`;
+    return `<section class="panel"><h2>토너먼트 대진표</h2><div class="bracket bracket-mirrored" tabindex="0" aria-label="좌우 대칭 토너먼트 대진표">${sides.left.map(entry => column(entry,"left")).join("")}${center}${sides.right.slice().reverse().map(entry => column(entry,"right")).join("")}</div></section>`;
+  }
   return `<section class="panel"><h2>토너먼트 대진표</h2><div class="bracket" tabindex="0" aria-label="토너먼트 대진표">
-    ${phases.map(phase => `<section><h3>${roundTitle(phase)}</h3><div>${renderTies(phase)}${phase === "final" && thirdPlace ? `<div class="bracket-third-place"><h3>${roundTitle("third_place")}</h3>${thirdPlace}</div>` : ""}</div></section>`).join("")}</div></section>`;
+    ${phases.map(phase => `<section><h3>${roundTitle(phase)}</h3><div>${renderTies(phase)}${phase === "final" ? bronze : ""}</div></section>`).join("")}</div></section>`;
 }
 
 const groupTitle = group => group.name || "Group " + (group.code ?? group.id ?? "");
