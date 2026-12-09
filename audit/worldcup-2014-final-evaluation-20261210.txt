@@ -1,0 +1,471 @@
+STATUS: COMPLETE
+FOOTBALL ARCHIVE — FIFA WORLD CUP 2014 — 독립 최종 평가 및 확정 수정 지시
+평가일: 2026-12-10 (KST) | UTF-8 | 수정 전담 GPT용 단일 산출물
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 브랜치: main
+실제 기준 커밋 SHA: fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+커밋: https://github.com/wjdduddlf112/footballarch/commit/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+대회 ID: worldcup | 연도: 2014 | World 시즌: 2013-14
+실서비스: https://wjdduddlf112.github.io/footballarch/
+
+[1] 완료 현황 및 범위
+기존 선수 후보 258/258 평가 완료(제외 판정 2명 포함); 신규 3/3 평가 완료.
+전체 평가 결정 대상 261명 / 완료 261명 / 미평가 0명.
+최종 등록 평가 대상 259명 / 티어 및 순위 확정 259명.
+기존 유지 66명(포지션·티어·순위 동일), 변경 190명, 추가 3명, 제외 2명.
+기존 258명 = 유지 66 + 변경 190 + 제외 2. 최종 259명 = 유지 66 + 변경 190 + 추가 3.
+16강 진출 16개국의 실제 출전 선수 309명 중 기존 미선정 51명을 적격·누락 여부 관점으로 검토; 그중 3명을 추가하고 48명은 후보 정원/역할 경쟁으로 미선정 유지. 미선정자는 티어 평가 대상에 포함하지 않는다. 총 미선정 50명(기존 제외 2 포함).
+감독 적격 16/16 평가 완료, 미평가 0, 제외 0. 대회 감독 파일 evaluations 배열은 기존 공란이므로 16명 신규 반영. 통합 감독 평가 파일에는 기존 잠정 16명 존재(아래 변경/유지 비교).
+대표팀: BRA MEX NED CHI COL GRE CRC URU FRA SUI ARG NGA GER USA BEL ALG.
+대회 본선 활약 100%; 구단·이전/이후 대회·장기 명성은 제외. 선수 30/25/20/15/10, 감독 30/25/20/15/10 기준을 정성 비교에 적용. 개인의 팀 진출 결과 자체에 점수를 가산하지 않음. 직접 확보하지 못한 평점 및 정량 지표는 생성하지 않았음. 이 문서는 경기력 평가 확정이며 모든 사실 필드나 모든 경기별 평점의 전수 재검증 보고서가 아님.
+평가 당시 GitHub 조회만 수행. 코드 수정, 저장소 변경, 테스트, 커밋, PR 및 배포 미수행.
+
+[2] 수정 파일과 보호 범위
+- data/worldcup-2014.json : players 평가 및 후보/역할 정원, bestXi, bestXiReview, elite, topClass, meta.formation, 관련 검증 집계.
+- data/managers/worldcup-2014.json : evaluations 16명 확정, 기존 matches와 eligibleTeams 보존.
+- data/manager-assessments.json : editions["worldcup-2014"]의 해당 대회 순위/근거만 동기화. World Manager는 변경 금지.
+- data/world-index.json : seasons["2013-14"].sourceEligibilityByCompetition.worldcup의 소스 후보 자격만 생성/동기화. 최종 World Class, World Best XI, Hall of Fame, 다른 competition 블록 변경 금지.
+- audit/worldcup-2014-progress.md : 필요할 경우 이번 확정 평가와 후보 수치 기록만 동기화.
+조회한 data/manager-master.json, data/player-master.json은 기존 식별자 보호. 신규 선수의 프로필 연결은 확인된 동일 인물만 연결; 별도의 불확실한 전역 ID를 만들어 연결하지 말 것. 기존 대회 기록/골/경기/국적/생년월일을 평가와 무관하게 변경하지 말 것.
+기존 후보 정책은 저장소의 2+1 CB 및 대표팀 nominal starter/backup 구성, 기존 포지션별 후보 정원을 존중. 최신 사용자 프롬프트가 우선. 기본/상위 운영지침의 별도 원문 전체는 이번 조회 범위에서 직접 확보하지 않았으며, 저장소 audit/schema 및 명시된 이번 지침을 적용.
+
+[3] 전체 확정 평가표 — 모든 최종 선수 (순위는 해당 포지션 내 1부터)
+형식: playerId | 선수명 | 최종 position/tier/rank | 기존 position/tier/rank | 결정
+ADD는 신규, KEEP은 세 필드 동일, CHANGE는 하나 이상 변경. 기존값도 함께 기록하므로 변경 선수의 이전/이후 값 대조표 역할을 함.
+
+--- GK (19명) ---
+wc14-ger-01 | Manuel Neuer | GK/S/1 | GK/S/1 | KEEP
+wc14-crc-01 | Keylor Navas | GK/S/2 | GK/S/2 | KEEP
+wc14-mex-13 | Guillermo Ochoa | GK/A+/3 | GK/S/3 | CHANGE
+wc14-usa-01 | Tim Howard | GK/A+/4 | GK/A+/5 | CHANGE
+wc14-alg-23 | Raïs M'Bolhi | GK/A+/5 | GK/A+/6 | CHANGE
+wc14-arg-01 | Sergio Romero | GK/A+/6 | GK/A+/4 | CHANGE
+wc14-nga-01 | Vincent Enyeama | GK/A/7 | GK/A+/7 | CHANGE
+wc14-chi-01 | Claudio Bravo | GK/A/8 | GK/A/10 | CHANGE
+wc14-col-01 | David Ospina | GK/A/9 | GK/A/9 | KEEP
+wc14-bel-01 | Thibaut Courtois | GK/A-/10 | GK/A/11 | CHANGE
+wc14-sui-01 | Diego Benaglio | GK/A-/11 | GK/A-/13 | CHANGE
+wc14-fra-01 | Hugo Lloris | GK/A-/12 | GK/A-/12 | KEEP
+wc14-ned-01 | Jasper Cillessen | GK/A-/13 | GK/A/8 | CHANGE
+wc14-gre-01 | Orestis Karnezis | GK/B+/14 | GK/B+/14 | KEEP
+wc14-bra-12 | Júlio César | GK/B/15 | GK/B/16 | CHANGE
+wc14-uru-01 | Fernando Muslera | GK/B/16 | GK/B/17 | CHANGE
+wc14-ned-23 | Tim Krul | GK/B-/17 | GK/B+/15 | CHANGE
+wc14-gre-12 | Panagiotis Glykos | GK/C+/18 | GK/B/18 | CHANGE
+wc14-col-22 | Faryd Mondragón | GK/C-/19 | GK/C/19 | CHANGE
+--- CB (47명) ---
+wc14-ger-05 | Mats Hummels | CB/A+/1 | CB/A+/1 | KEEP
+wc14-ger-20 | Jérôme Boateng | CB/A+/2 | CB/A+/4 | CHANGE
+wc14-arg-02 | Ezequiel Garay | CB/A+/3 | CB/A+/2 | CHANGE
+wc14-ned-02 | Ron Vlaar | CB/A+/4 | CB/A+/3 | CHANGE
+wc14-crc-03 | Giancarlo González | CB/A+/5 | CB/A+/6 | CHANGE
+wc14-ned-03 | Stefan de Vrij | CB/A+/6 | CB/A+/5 | CHANGE
+wc14-bra-03 | Thiago Silva | CB/A/7 | CB/A/7 | KEEP
+wc14-chi-17 | Gary Medel | CB/A/8 | CB/A/12 | CHANGE
+wc14-uru-03 | Diego Godín | CB/A/9 | CB/A/8 | CHANGE
+wc14-col-03 | Mario Yepes | CB/A/10 | CB/A/10 | KEEP
+wc14-mex-04 | Rafael Márquez | CB/A/11 | CB/A/11 | KEEP
+wc14-bel-15 | Daniel Van Buyten | CB/A/12 | CB/A/13 | CHANGE
+wc14-fra-04 | Raphaël Varane | CB/A/13 | CB/A/9 | CHANGE
+wc14-crc-04 | Michael Umaña | CB/A-/14 | CB/A-/19 | CHANGE
+wc14-gre-04 | Kostas Manolas | CB/A-/15 | CB/A-/16 | CHANGE
+wc14-gre-19 | Sokratis Papastathopoulos | CB/A-/16 | CB/A-/14 | CHANGE
+wc14-mex-15 | Héctor Moreno | CB/A-/17 | CB/A-/18 | CHANGE
+wc14-mex-02 | Francisco Javier Rodríguez | CB/A-/18 | CB/A-/15 | CHANGE
+wc14-arg-15 | Martín Demichelis | CB/A-/19 | CB/A-/25 | CHANGE
+wc14-col-02 | Cristián Zapata | CB/A-/20 | CB/A-/21 | CHANGE
+wc14-alg-05 | Rafik Halliche | CB/A-/21 | CB/A-/17 | CHANGE
+wc14-crc-06 | Óscar Duarte | CB/A-/22 | CB/A-/24 | CHANGE
+wc14-bel-04 | Vincent Kompany | CB/A-/23 | CB/A-/20 | CHANGE
+wc14-fra-05 | Mamadou Sakho | CB/A-/24 | CB/A-/22 | CHANGE
+wc14-ger-17 | Per Mertesacker | CB/A-/25 | CB/A-/23 | CHANGE
+wc14-bra-04 | David Luiz | CB/B+/26 | CB/B+/26 | KEEP
+wc14-nga-22 | Kenneth Omeruo | CB/B+/27 | CB/B+/28 | CHANGE
+wc14-chi-05 | Francisco Silva | CB/B+/28 | CB/B+/33 | CHANGE
+wc14-chi-18 | Gonzalo Jara | CB/B+/29 | CB/B+/27 | CHANGE
+wc14-usa-05 | Matt Besler | CB/B+/30 | CB/B+/30 | KEEP
+wc14-alg-04 | Essaïd Belkalem | CB/B+/31 | CB/B+/36 | CHANGE
+wc14-sui-22 | Fabian Schär | CB/B+/32 | CB/B+/37 | CHANGE
+wc14-ned-04 | Bruno Martins Indi | CB/B+/33 | CB/B+/34 | CHANGE
+wc14-uru-13 | José Giménez | CB/B+/34 | CB/B+/32 | CHANGE
+wc14-usa-03 | Omar Gonzalez | CB/B+/35 | CB/B+/39 | CHANGE
+wc14-arg-17 | Federico Fernández | CB/B+/36 | CB/B+/35 | CHANGE
+wc14-fra-21 | Laurent Koscielny | CB/B+/37 | CB/B+/40 | CHANGE
+wc14-usa-20 | Geoff Cameron | CB/B+/38 | CB/B+/31 | CHANGE
+wc14-nga-02 | Joseph Yobo | CB/B+/39 | CB/B+/29 | CHANGE
+wc14-alg-02 | Madjid Bougherra | CB/B+/40 | 없음 | ADD
+wc14-sui-20 | Johan Djourou | CB/B/41 | CB/B/41 | KEEP
+wc14-sui-05 | Steve von Bergen | CB/B/42 | CB/B/42 | KEEP
+wc14-bel-18 | Nicolas Lombaerts | CB/B/43 | CB/B/44 | CHANGE
+wc14-col-16 | Éder Álvarez Balanta | CB/B/44 | CB/B/43 | CHANGE
+wc14-nga-14 | Godfrey Oboabona | CB/B-/45 | CB/B/45 | CHANGE
+wc14-uru-02 | Diego Lugano | CB/B-/46 | CB/B-/46 | KEEP
+wc14-bra-13 | Dante | CB/C+/47 | CB/B-/47 | CHANGE
+--- LB (21명) ---
+wc14-ned-05 | Daley Blind | LB/A+/1 | LB/A+/1 | KEEP
+wc14-sui-13 | Ricardo Rodríguez | LB/A+/2 | LB/A+/2 | KEEP
+wc14-arg-16 | Marcos Rojo | LB/A/3 | LB/A/3 | KEEP
+wc14-bel-05 | Jan Vertonghen | LB/A/4 | LB/A/4 | KEEP
+wc14-crc-15 | Júnior Díaz | LB/A/5 | LB/A-/6 | CHANGE
+wc14-ger-04 | Benedikt Höwedes | LB/A-/6 | LB/A-/5 | CHANGE
+wc14-mex-07 | Miguel Layún | LB/A-/7 | LB/A-/7 | KEEP
+wc14-col-07 | Pablo Armero | LB/A-/8 | LB/A-/8 | KEEP
+wc14-usa-07 | DaMarcus Beasley | LB/A-/9 | LB/A-/10 | CHANGE
+wc14-chi-02 | Eugenio Mena | LB/A-/10 | LB/B+/11 | CHANGE
+wc14-fra-03 | Patrice Evra | LB/B+/11 | LB/B+/15 | CHANGE
+wc14-bra-06 | Marcelo | LB/B+/12 | LB/B+/14 | CHANGE
+wc14-gre-20 | José Holebas | LB/B+/13 | LB/B+/12 | CHANGE
+wc14-nga-13 | Juwon Oshaniwa | LB/B+/14 | LB/B+/13 | CHANGE
+wc14-alg-03 | Faouzi Ghoulam | LB/B+/15 | LB/A-/9 | CHANGE
+wc14-uru-06 | Álvaro Pereira | LB/B/16 | LB/B/16 | KEEP
+wc14-alg-06 | Djamel Mesbah | LB/B/17 | LB/B/17 | KEEP
+wc14-arg-23 | José María Basanta | LB/B/18 | LB/B/19 | CHANGE
+wc14-fra-17 | Lucas Digne | LB/B/19 | LB/B/18 | CHANGE
+wc14-bra-14 | Maxwell | LB/B/20 | LB/B/20 | KEEP
+wc14-bel-03 | Thomas Vermaelen | LB/C+/21 | LB/C+/21 | KEEP
+--- RB (22명) ---
+wc14-arg-04 | Pablo Zabaleta | RB/A/1 | RB/A/1 | KEEP
+wc14-ned-15 | Dirk Kuyt | RB/A/2 | RB/A-/7 | CHANGE
+wc14-chi-04 | Mauricio Isla | RB/A/3 | RB/A-/5 | CHANGE
+wc14-sui-02 | Stephan Lichtsteiner | RB/A-/4 | RB/A-/2 | CHANGE
+wc14-crc-16 | Cristian Gamboa | RB/A-/5 | RB/A-/6 | CHANGE
+wc14-bel-02 | Toby Alderweireld | RB/A-/6 | RB/A-/4 | CHANGE
+wc14-usa-23 | Fabian Johnson | RB/A-/7 | RB/A-/3 | CHANGE
+wc14-mex-22 | Paul Aguilar | RB/A-/8 | RB/B+/10 | CHANGE
+wc14-uru-22 | Martín Cáceres | RB/A-/9 | RB/B+/9 | CHANGE
+wc14-fra-02 | Mathieu Debuchy | RB/B+/10 | RB/B+/13 | CHANGE
+wc14-alg-20 | Aïssa Mandi | RB/B+/11 | RB/B+/14 | CHANGE
+wc14-col-18 | Juan Camilo Zúñiga | RB/B+/12 | RB/B+/12 | KEEP
+wc14-gre-15 | Vasilis Torosidis | RB/B+/13 | RB/B+/11 | CHANGE
+wc14-ned-07 | Daryl Janmaat | RB/B+/14 | RB/B+/15 | CHANGE
+wc14-nga-05 | Efe Ambrose | RB/B+/15 | RB/B+/8 | CHANGE
+wc14-usa-02 | DeAndre Yedlin | RB/B+/16 | RB/B+/16 | KEEP
+wc14-bra-02 | Dani Alves | RB/B/17 | RB/B/17 | KEEP
+wc14-bra-23 | Maicon | RB/B/18 | RB/B-/22 | CHANGE
+wc14-col-04 | Santiago Arias | RB/B/19 | RB/B/18 | CHANGE
+wc14-fra-15 | Bacary Sagna | RB/B/20 | RB/B/19 | CHANGE
+wc14-ger-21 | Shkodran Mustafi | RB/B/21 | RB/B/20 | CHANGE
+wc14-uru-16 | Maxi Pereira | RB/B-/22 | RB/B-/21 | CHANGE
+--- DM (26명) ---
+wc14-arg-14 | Javier Mascherano | DM/S/1 | DM/S/1 | KEEP
+wc14-ger-16 | Philipp Lahm | DM/A+/2 | DM/A+/2 | KEEP
+wc14-chi-21 | Marcelo Díaz | DM/A/3 | DM/A-/7 | CHANGE
+wc14-ned-06 | Nigel de Jong | DM/A/4 | DM/A/3 | CHANGE
+wc14-col-06 | Carlos Sánchez | DM/A/5 | DM/A-/5 | CHANGE
+wc14-mex-23 | José Juan Vázquez | DM/A/6 | DM/A-/9 | CHANGE
+wc14-crc-17 | Yeltsin Tejeda | DM/A-/7 | DM/A-/6 | CHANGE
+wc14-fra-06 | Yohan Cabaye | DM/A-/8 | DM/A-/4 | CHANGE
+wc14-bel-06 | Axel Witsel | DM/A-/9 | DM/A-/8 | CHANGE
+wc14-bra-17 | Luiz Gustavo | DM/A-/10 | DM/B+/14 | CHANGE
+wc14-uru-17 | Egidio Arévalo Ríos | DM/A-/11 | DM/B+/10 | CHANGE
+wc14-usa-15 | Kyle Beckerman | DM/A-/12 | DM/B+/15 | CHANGE
+wc14-alg-12 | Carl Medjani | DM/B+/13 | DM/B+/16 | CHANGE
+wc14-gre-02 | Giannis Maniatis | DM/B+/14 | DM/B+/12 | CHANGE
+wc14-sui-11 | Valon Behrami | DM/B+/15 | DM/B+/13 | CHANGE
+wc14-nga-10 | John Obi Mikel | DM/B+/16 | DM/B+/11 | CHANGE
+wc14-gre-10 | Giorgos Karagounis | DM/B+/17 | DM/B+/17 | KEEP
+wc14-alg-22 | Mehdi Mostefa | DM/B+/18 | CB/B+/38 | CHANGE
+wc14-col-15 | Alexander Mejía | DM/B/19 | DM/B/19 | KEEP
+wc14-crc-22 | José Miguel Cubero | DM/B/20 | DM/B/21 | CHANGE
+wc14-ned-16 | Jordy Clasie | DM/B/21 | DM/B/22 | CHANGE
+wc14-mex-03 | Carlos Salcido | DM/B/22 | DM/B/20 | CHANGE
+wc14-fra-22 | Morgan Schneiderlin | DM/B/23 | DM/B/23 | KEEP
+wc14-uru-05 | Walter Gargano | DM/B-/24 | DM/B-/24 | KEEP
+wc14-ger-23 | Christoph Kramer | DM/C+/25 | DM/C+/26 | CHANGE
+wc14-sui-16 | Gélson Fernandes | DM/C+/26 | DM/C+/25 | CHANGE
+--- CM (33명) ---
+wc14-ger-18 | Toni Kroos | CM/S/1 | CM/S/1 | KEEP
+wc14-ger-07 | Bastian Schweinsteiger | CM/A+/2 | CM/A+/2 | KEEP
+wc14-arg-07 | Ángel Di María | CM/A+/3 | CM/A/6 | CHANGE
+wc14-chi-20 | Charles Aránguiz | CM/A/4 | CM/A/7 | CHANGE
+wc14-mex-18 | Andrés Guardado | CM/A/5 | CM/A/5 | KEEP
+wc14-fra-14 | Blaise Matuidi | CM/A/6 | CM/A/3 | CHANGE
+wc14-fra-19 | Paul Pogba | CM/A/7 | CM/A/4 | CHANGE
+wc14-usa-13 | Jermaine Jones | CM/A/8 | CM/A/8 | KEEP
+wc14-mex-06 | Héctor Herrera | CM/A-/9 | CM/A-/11 | CHANGE
+wc14-crc-05 | Celso Borges | CM/A-/10 | CM/A-/10 | KEEP
+wc14-ger-06 | Sami Khedira | CM/A-/11 | CM/A-/12 | CHANGE
+wc14-ned-20 | Georginio Wijnaldum | CM/A-/12 | CM/A-/9 | CHANGE
+wc14-arg-06 | Lucas Biglia | CM/A-/13 | CM/B+/18 | CHANGE
+wc14-bel-08 | Marouane Fellaini | CM/A-/14 | CM/B+/15 | CHANGE
+wc14-nga-17 | Ogenyi Onazi | CM/A-/15 | CM/B+/14 | CHANGE
+wc14-alg-14 | Nabil Bentaleb | CM/B+/16 | CM/B+/16 | KEEP
+wc14-sui-08 | Gökhan Inler | CM/B+/17 | CM/B+/13 | CHANGE
+wc14-col-08 | Abel Aguilar | CM/B+/18 | CM/B+/17 | CHANGE
+wc14-uru-20 | Álvaro González | CM/B/19 | CM/B/19 | KEEP
+wc14-gre-22 | Andreas Samaris | CM/B/20 | CM/B/26 | CHANGE
+wc14-gre-08 | Panagiotis Kone | CM/B/21 | CM/B/23 | CHANGE
+wc14-bra-08 | Paulinho | CM/B/22 | CM/B/20 | CHANGE
+wc14-bra-05 | Fernandinho | CM/B/23 | CM/B/22 | CHANGE
+wc14-ned-08 | Jonathan de Guzmán | CM/B/24 | CM/B/27 | CHANGE
+wc14-alg-19 | Saphir Taïder | CM/B/25 | CM/B/24 | CHANGE
+wc14-col-13 | Fredy Guarín | CM/B/26 | CM/B/25 | CHANGE
+wc14-arg-05 | Fernando Gago | CM/B/27 | CM/B/21 | CHANGE
+wc14-bel-19 | Mousa Dembélé | CM/B/28 | CM/B/28 | KEEP
+wc14-chi-16 | Felipe Gutiérrez | CM/B/29 | CAM/B/11 | CHANGE
+wc14-gre-21 | Kostas Katsouranis | CM/B-/30 | CM/B-/29 | CHANGE
+wc14-bel-22 | Nacer Chadli | CM/C+/31 | 없음 | ADD
+wc14-nga-15 | Ramon Azeez | CM/C+/32 | CM/C+/30 | CHANGE
+wc14-bra-18 | Hernanes | CM/C+/33 | CM/C/31 | CHANGE
+--- CAM (16명) ---
+wc14-col-10 | James Rodríguez | CAM/S/1 | CAM/S/1 | KEEP
+wc14-arg-10 | Lionel Messi | CAM/S/2 | CAM/S/2 | KEEP
+wc14-bel-07 | Kevin De Bruyne | CAM/A/3 | CAM/A/4 | CHANGE
+wc14-ned-10 | Wesley Sneijder | CAM/A/4 | CAM/A/3 | CHANGE
+wc14-bra-11 | Oscar | CAM/A-/5 | CAM/A-/5 | KEEP
+wc14-alg-11 | Yacine Brahimi | CAM/A-/6 | CAM/A-/6 | KEEP
+wc14-chi-08 | Arturo Vidal | CAM/A-/7 | CAM/A-/8 | CHANGE
+wc14-nga-08 | Peter Odemwingie | CAM/B+/8 | CAM/A-/7 | CHANGE
+wc14-sui-10 | Granit Xhaka | CAM/B+/9 | CAM/B+/10 | CHANGE
+wc14-usa-04 | Michael Bradley | CAM/B+/10 | CAM/B+/9 | CHANGE
+wc14-uru-14 | Nicolás Lodeiro | CAM/B/11 | CAM/B/12 | CHANGE
+wc14-chi-10 | Jorge Valdivia | CAM/B/12 | 없음 | ADD
+wc14-sui-15 | Blerim Džemaili | CAM/C+/13 | CAM/C+/14 | CHANGE
+wc14-crc-14 | Randall Brenes | CAM/C+/14 | CAM/C+/13 | CHANGE
+wc14-mex-08 | Marco Fabián | CAM/C+/15 | CAM/C+/15 | KEEP
+wc14-uru-18 | Gastón Ramírez | CAM/C/16 | CAM/C/16 | KEEP
+--- LW (21명) ---
+wc14-bra-10 | Neymar | LW/S/1 | LW/S/1 | KEEP
+wc14-bel-10 | Eden Hazard | LW/A/2 | LW/A/3 | CHANGE
+wc14-ger-09 | André Schürrle | LW/A/3 | LW/A+/2 | CHANGE
+wc14-crc-07 | Christian Bolaños | LW/A-/4 | LW/A-/5 | CHANGE
+wc14-alg-18 | Abdelmoumene Djabou | LW/A-/5 | LW/A-/7 | CHANGE
+wc14-ned-21 | Memphis Depay | LW/A-/6 | LW/A-/4 | CHANGE
+wc14-arg-22 | Ezequiel Lavezzi | LW/A-/7 | LW/B+/11 | CHANGE
+wc14-sui-18 | Admir Mehmedi | LW/A-/8 | LW/A-/6 | CHANGE
+wc14-uru-07 | Cristian Rodríguez | LW/B+/9 | LW/B+/8 | CHANGE
+wc14-ger-19 | Mario Götze | LW/B+/10 | LW/B+/12 | CHANGE
+wc14-fra-11 | Antoine Griezmann | LW/B+/11 | LW/B+/9 | CHANGE
+wc14-gre-16 | Lazaros Christodoulopoulos | LW/B+/12 | LW/B+/10 | CHANGE
+wc14-col-20 | Juan Fernando Quintero | LW/B+/13 | LW/B+/13 | KEEP
+wc14-usa-11 | Alejandro Bedoya | LW/B/14 | LW/B/14 | KEEP
+wc14-col-14 | Víctor Ibarbo | LW/B/15 | LW/B/15 | KEEP
+wc14-nga-18 | Michael Babatunde | LW/B/16 | LW/B/16 | KEEP
+wc14-nga-11 | Victor Moses | LW/B/17 | LW/B/17 | KEEP
+wc14-sui-14 | Valentin Stocker | LW/B-/18 | LW/B-/18 | KEEP
+wc14-chi-15 | Jean Beausejour | LW/C+/19 | LW/C+/20 | CHANGE
+wc14-usa-16 | Julian Green | LW/C+/20 | LW/C+/22 | CHANGE
+wc14-bra-20 | Bernard | LW/C/21 | LW/C+/19 | CHANGE
+--- RW (18명) ---
+wc14-ger-13 | Thomas Müller | RW/S/1 | ST/S/2 | CHANGE
+wc14-col-11 | Juan Cuadrado | RW/A+/2 | RW/A+/1 | CHANGE
+wc14-sui-23 | Xherdan Shaqiri | RW/A+/3 | RW/A+/2 | CHANGE
+wc14-fra-08 | Mathieu Valbuena | RW/A/4 | RW/A/4 | KEEP
+wc14-crc-10 | Bryan Ruiz | RW/A/5 | RW/A/7 | CHANGE
+wc14-alg-10 | Sofiane Feghouli | RW/A/6 | RW/A/6 | KEEP
+wc14-nga-07 | Ahmed Musa | RW/A/7 | RW/A/5 | CHANGE
+wc14-ger-08 | Mesut Özil | RW/A/8 | RW/A/3 | CHANGE
+wc14-bel-14 | Dries Mertens | RW/B+/9 | RW/B+/9 | KEEP
+wc14-arg-08 | Enzo Pérez | RW/B+/10 | RW/B+/10 | KEEP
+wc14-usa-19 | Graham Zusi | RW/B+/11 | RW/B+/8 | CHANGE
+wc14-bra-07 | Hulk | RW/B/12 | RW/B/11 | CHANGE
+wc14-bel-11 | Kevin Mirallas | RW/B/13 | RW/B/15 | CHANGE
+wc14-uru-11 | Cristhian Stuani | RW/B/14 | RW/B/13 | CHANGE
+wc14-fra-18 | Moussa Sissoko | RW/B/15 | RW/B/14 | CHANGE
+wc14-gre-14 | Dimitris Salpingidis | RW/B/16 | RW/B/12 | CHANGE
+wc14-bra-16 | Ramires | RW/B/17 | RW/B-/16 | CHANGE
+wc14-gre-18 | Giannis Fetfatzidis | RW/C+/18 | RW/C+/17 | CHANGE
+--- ST (36명) ---
+wc14-ned-11 | Arjen Robben | ST/S/1 | ST/S/1 | KEEP
+wc14-fra-10 | Karim Benzema | ST/A+/2 | ST/A+/5 | CHANGE
+wc14-ned-09 | Robin van Persie | ST/A+/3 | ST/A+/3 | KEEP
+wc14-chi-07 | Alexis Sánchez | ST/A+/4 | ST/A+/4 | KEEP
+wc14-crc-09 | Joel Campbell | ST/A/5 | ST/A/6 | CHANGE
+wc14-alg-13 | Islam Slimani | ST/A/6 | ST/A/7 | CHANGE
+wc14-usa-08 | Clint Dempsey | ST/A/7 | ST/A/8 | CHANGE
+wc14-uru-09 | Luis Suárez | ST/A-/8 | ST/A-/9 | CHANGE
+wc14-ger-11 | Miroslav Klose | ST/A-/9 | ST/A-/11 | CHANGE
+wc14-chi-11 | Eduardo Vargas | ST/A-/10 | ST/A-/10 | KEEP
+wc14-mex-10 | Giovani dos Santos | ST/A-/11 | ST/A-/13 | CHANGE
+wc14-gre-07 | Georgios Samaras | ST/A-/12 | ST/A-/12 | KEEP
+wc14-col-21 | Jackson Martínez | ST/B+/13 | ST/A-/14 | CHANGE
+wc14-uru-21 | Edinson Cavani | ST/B+/14 | ST/B+/15 | CHANGE
+wc14-nga-09 | Emmanuel Emenike | ST/B+/15 | ST/B+/16 | CHANGE
+wc14-arg-09 | Gonzalo Higuaín | ST/B+/16 | ST/B+/18 | CHANGE
+wc14-mex-19 | Oribe Peralta | ST/B+/17 | ST/B+/17 | KEEP
+wc14-col-09 | Teófilo Gutiérrez | ST/B+/18 | ST/B+/19 | CHANGE
+wc14-bel-17 | Divock Origi | ST/B+/19 | ST/B+/20 | CHANGE
+wc14-ned-19 | Klaas-Jan Huntelaar | ST/B+/20 | ST/B/28 | CHANGE
+wc14-mex-14 | Javier Hernández | ST/B+/21 | ST/B+/21 | KEEP
+wc14-bel-09 | Romelu Lukaku | ST/B+/22 | ST/B/25 | CHANGE
+wc14-sui-09 | Haris Seferovic | ST/B/23 | ST/B/26 | CHANGE
+wc14-sui-19 | Josip Drmić | ST/B/24 | ST/B/22 | CHANGE
+wc14-fra-09 | Olivier Giroud | ST/B/25 | ST/B/24 | CHANGE
+wc14-crc-21 | Marco Ureña | ST/B/26 | ST/B/27 | CHANGE
+wc14-alg-15 | Hillal Soudani | ST/B/27 | ST/B/23 | CHANGE
+wc14-arg-20 | Sergio Agüero | ST/B-/28 | ST/B-/29 | CHANGE
+wc14-gre-09 | Kostas Mitroglou | ST/B-/29 | ST/B-/30 | CHANGE
+wc14-uru-10 | Diego Forlán | ST/B-/30 | ST/B-/31 | CHANGE
+wc14-arg-18 | Rodrigo Palacio | ST/C+/31 | ST/C+/33 | CHANGE
+wc14-chi-09 | Mauricio Pinilla | ST/C+/32 | ST/C+/34 | CHANGE
+wc14-bra-09 | Fred | ST/C/33 | ST/C+/32 | CHANGE
+wc14-nga-23 | Shola Ameobi | ST/C/34 | ST/C/35 | CHANGE
+wc14-usa-17 | Jozy Altidore | ST/C/35 | ST/C/36 | CHANGE
+wc14-bra-21 | Jô | ST/C-/36 | ST/C-/37 | CHANGE
+
+티어 인원: S=9, A+=20, A=37, A-=53, B+=58, B=49, B-=10, C+=16, C=5, C-=2, D=0
+
+[4] 포지션/역할 변경과 후보 추가·제외
+포지션 변경 (3명):
+wc14-alg-22 | Mehdi Mostefa | CB/B+/38 → DM/B+/18
+wc14-chi-16 | Felipe Gutiérrez | CAM/B/11 → CM/B/29
+wc14-ger-13 | Thomas Müller | ST/S/2 → RW/S/1
+Müller: 조별 일부/알제리전 중앙 공격수, 프랑스·브라질·아르헨티나전 오른쪽 공격 역할; 오른쪽 전방 역할 합계가 중앙보다 길어 RW. ST 전술 슬롯 가능.
+Felipe Gutiérrez: 중원 및 교체 활용, CM 후보로 정리. Mostefa: 벨기에전 RB, 독일전 중원(DM); 기존 독일전 CB 분류 오류는 전술 역할을 DM으로 교정. 기존 matchLogs 원본 코드의 출처는 보존하되 sourcePrimary/assessment와 실제 역할 설명을 구분할 것.
+Lahm은 DM 390분/RB 300분이므로 주포지션 DM 유지, XI에서는 RB. Robben은 네덜란드 백3 체제의 전방 투톱/세컨드 스트라이커 ST 유지, XI RW 가능. Özil은 RW 299분, LW+LF 293분 등 경계 사례로 RW 유지. Quintero는 일본전 왼쪽 미드필드 및 짧은 교체 출전으로 기존 LW 유지. Omeruo/Oshaniwa는 원자료 CB/LB 코드의 역전에도 실제 역할상 기존 CB/LB 유지.
+명목 role 조정: GER wc14-ger-08 Mesut Özil starter→backup, wc14-ger-11 Miroslav Klose backup→starter, wc14-ger-13 Müller starter 유지. 이는 11개 명목 슬롯 정합성용이지 실제 선발 횟수의 변경이 아님. 다른 유지 선수의 role은 변경하지 않고 신규 3명은 backup. 실제 starts는 보존.
+
+신규 선수 (3명; 아래 확정 평가값은 재평가 금지):
+wc14-alg-02 | Madjid Bougherra / 마지드 부게라 | ALG Algeria | born 1982-10-07 | Lekhwiya SC (QAT) | shirtNumber 2 | externalPlayerId P-21116 | CB | role backup | appearances 3 | starts 2 | minutes 202 | teamMinutes 390 | goals 0 | redCards 0
+  출전: M-2014-15 BEL 90 선발; M-2014-31 KOR 89 선발; M-2014-54 GER 23 교체. CB. 최종 B+/40. 조별 두 차례 선발과 독일전 교체, 기존 CB 누락 보완.
+wc14-chi-10 | Jorge Valdivia / 호르헤 발디비아 | CHI Chile | born 1983-10-19 | Palmeiras (BRA) | shirtNumber 10 | externalPlayerId P-65631 | CAM | role backup | appearances 3 | starts 1 | minutes 93 | teamMinutes 390 | goals 1 | redCards 0
+  출전: M-2014-04 AUS 68 선발; M-2014-19 ESP 5 교체; M-2014-34 NED 20 교체. 호주전 중앙 공격 창조자/false nine, CAM 분류. 최종 B/12. 호주전 득점과 연계, 나머지 출전 제한.
+wc14-bel-22 | Nacer Chadli / 나세르 샤들리 | BEL Belgium | born 1989-08-02 | Tottenham Hotspur FC (ENG) | shirtNumber 22 | externalPlayerId P-69919 | CM | role backup | appearances 4 | starts 1 | minutes 99 | teamMinutes 480 | goals 0 | redCards 0
+  출전: M-2014-15 ALG 45 선발; M-2014-48 KOR 30 교체; M-2014-56 USA 9 교체; M-2014-60 ARG 15 교체. 중원 선발 및 양측 공격 교체. 최종 C+/31. FIFA 기술보고서의 99분 및 RSSSF 교체 시점 합계 기준(기존 omitted 후보 메타 100분과 1분 차이). 이 차이는 명시 기록. 중앙 미드필드 로테이션 후보 추가.
+신규 선수 FIFA 고유 player ID 및 원자료의 세부 positionCode는 직접 확인하지 못했다. 기존 규격상 필수인 경우 명시된 외부 ID 및 공식 스쿼드/경기 기록으로 사실 필드만 확인·정규화하여 입력. 임의 숫자, 연결 ID, 불명확한 세부 코드를 만들어 넣지 말 것. 날짜·상대·선발/교체 및 분은 상기 확정값을 사용. 기존 원자료 코드와 편집상 전술 역할은 분리. 신규 평가 티어/순위는 변경 금지.
+
+제외 (2명; 별도 개인 평가 및 후보 적격성 검토 완료):
+
+wc14-alg-08 | Mehdi Lacen | 기존 DM/B/18 | 독립 판단 DM/B/최종 등록 순위 없음 | EXCLUDE | 실제 출전 3경기/1선발/152분. 기존 자격 자체는 있으나 Mostefa의 중원 재분류와 정원 내 경쟁에서 제외. 부족한 자료를 부진으로 처리한 것이 아님.
+wc14-bel-20 | Adnan Januzaj | 기존 LW/C+/21 | 독립 판단 RW/C+/최종 등록 순위 없음 | EXCLUDE | 한국전 60분, 실제 오른쪽 공격 역할. RW 내 Mertens/Mirallas 경쟁 및 정원상 제외. LW 기존 분류는 적절하지 않음.
+미선정 유지 주요 경계: Willian(149분/1선발)은 Bernard 등 측면 후보와 비교해 명백한 추가 필요 없음. Gekas(182분/1선발)는 Mitroglou와 비교하여 정원 내 교체 필요 없음. Acosta(163분/1선발)는 코스타리카 CB 3인 대비 출전 비중이 낮음. Lens(127분/1선발), Mahrez(71분/1선발), Brooks(44분 교체·득점), Adrián Ramos(139분)도 해당 포지션 정원 및 역할 경쟁을 뒤집을 근거 부족. 다른 짧은 출전 후보도 정원 외 유지. 이는 미선정 선수의 부진 판정이 아님.
+
+[5] 감독 — 최종 순위·티어 (전원 해당 대회 본선 100%)
+기존 대회 파일 evaluations=[]; 아래 기존값은 data/manager-assessments.json의 잠정 순위. 승/무/패는 승부차기 이전 기준. 대회 파일에는 전원 신규, 통합 해당 대회 항목에는 기존값 대조 후 갱신. status는 저장소의 실제 확정 평가 규격 적용. World Manager에는 포함 금지.
+형식: 최종 rank | tier | ID | 이름 | 팀 | 기존 rank/tier | 근거
+
+1 | S | m-fjelstul-326 | Jorge Luis Pinto | CRC | 1/S | 5경기 2승3무0패 5-2, 승부차기 1승1패. 강호 3팀 조에서 1위, 8강. 5-4-1/백3 변형, 라인 간격·측면 전환, 제한된 자원으로 최대 성과.
+2 | S | m-fjelstul-444 | Louis van Gaal | NED | 3/S | 7경기 5승2무0패 15-4, 승부차기 1승1패. 백3 전환, 스페인전 전환 공격, 멕시코전 전술 변경, Krul 교체 등 대회 내 적응과 전력 대비 3위.
+3 | S | m-fjelstul-234 | Joachim Löw | GER | 2/S | 7경기 6승1무0패 18-4. Lahm의 RB 복귀와 중원 재편, 다양한 공격 구조, 결승 교체 적중. 강한 기존 선수층을 감안해 3위지만 S.
+4 | A+ | m-fjelstul-367 | Alejandro Sabella | ARG | 5/A+ | 7경기 5승1무1패 8-4, 승부차기 1승. Biglia·Demichelis 활용과 수비 균형 개선, 부상 속 결승. 공격 의존과 제한된 득점은 약점.
+5 | A+ | m-fjelstul-315 | José Pékerman | COL | 4/A+ | 5경기 4승1패 12-4. Falcao 부재 속 James 중심 창조적 공격과 측면 연계, 8강. 브라질전 대응 한계.
+6 | A+ | m-fjelstul-370 | Jorge Sampaoli | CHI | 7/A | 4경기 2승1무1패 6-4. 강한 압박, 백3/변형, 스페인전 승리, 개최국과 승부차기 접전. 전력 대비 전술 완성도.
+7 | A+ | m-fjelstul-152 | Vahid Halilhodžić | ALG | 6/A+ | 4경기 1승1무2패 7-7. 첫 16강, 한국전 적극 공격과 독일전 역습/연장 접전. 상대별 전술 조정.
+8 | A | m-fjelstul-165 | Miguel Herrera | MEX | 8/A | 4경기 2승1무1패 5-3. 백3 기반 수비/윙백 활용, 브라질전 무승부, 네덜란드전 후반 리드 관리 실패.
+9 | A | m-fjelstul-097 | Didier Deschamps | FRA | 9/A | 5경기 3승1무1패 10-3. 4-3-3 중원 및 공격 균형, 독일과 8강 접전, 최종 득점 해법 부족.
+10 | A- | m-fjelstul-204 | Jürgen Klinsmann | USA | 10/A- | 4경기 1승1무2패 5-6. 강한 조 통과와 벨기에전 연장, 활동량·수비 조직에 비해 공격 전개 제한.
+11 | A- | m-fjelstul-377 | Fernando Santos | GRE | 11/B+ | 4경기 1승2무1패 3-5. 첫 16강 및 승부차기 탈락, 제한된 공격 자원으로 회복과 조직 유지.
+12 | B+ | m-fjelstul-468 | Marc Wilmots | BEL | 13/B+ | 5경기 4승1패 6-3. 교체 카드 효과와 8강, 풍부한 자원 대비 정형화된 공격과 창조성 한계.
+13 | B+ | m-fjelstul-170 | Ottmar Hitzfeld | SUI | 12/B+ | 4경기 2승2패 7-7. 프랑스전 수비 붕괴 후 회복, 아르헨티나전 연장 접전, 전술 안정성은 제한.
+14 | B+ | m-fjelstul-196 | Stephen Keshi | NGA | 14/B | 4경기 1승1무2패 3-5. 16강 진출과 프랑스전 상당 시간 경쟁, 공격 효율 및 후반 대응 한계.
+15 | B | m-fjelstul-419 | Óscar Tabárez | URU | 15/B | 4경기 2승2패 4-6. 잉글랜드·이탈리아전 승리, 코스타리카전 패배와 Suárez 부재 시 공격 대안 부족.
+16 | B- | m-fjelstul-389 | Luiz Felipe Scolari | BRA | 16/B- | 7경기 3승2무2패 11-14, 승부차기 1승. 개최국 우승 기대 대비 4위, 핵심 선수 이탈 이후 전술 대안과 수비 조직 실패.
+통합 감독 평가 기존 대비 유지 6, 변경 10, 추가 0, 제외 0. 대회 파일 신규 16.
+Best Manager: m-fjelstul-326 | Jorge Luis Pinto | CRC | S | rank 1.
+
+[6] 대표 포메이션 및 Best XI
+대표 포메이션: 4-2-3-1 유지. 기존 대회 분석 자료에서 최다 활용 포메이션으로 채택된 형태이며, 독일·콜롬비아 등 주요 팀의 구조 및 선수 배치를 고려해 적합하다. 기존 집계의 64회 수치는 이번에 독립 재계산하지 않음.
+최종 XI (전술 슬롯 | ID | 선수 | 등록 주포지션/tier/rank):
+GK | wc14-ger-01 | Manuel Neuer | GK/S/1
+RB | wc14-ger-16 | Philipp Lahm | DM/A+/2
+CB | wc14-ger-05 | Mats Hummels | CB/A+/1
+CB | wc14-ger-20 | Jérôme Boateng | CB/A+/2
+LB | wc14-ned-05 | Daley Blind | LB/A+/1
+DM | wc14-arg-14 | Javier Mascherano | DM/S/1
+CM | wc14-ger-18 | Toni Kroos | CM/S/1
+RW | wc14-ned-11 | Arjen Robben | ST/S/1
+CAM | wc14-arg-10 | Lionel Messi | CAM/S/2
+LW | wc14-col-10 | James Rodríguez | CAM/S/1
+ST | wc14-ger-13 | Thomas Müller | RW/S/1
+기존 XI 대비 제외: Pablo Zabaleta, Ezequiel Garay, Juan Cuadrado, Neymar. 신규 XI 진입: Philipp Lahm, Jérôme Boateng, Lionel Messi, Thomas Müller. 기존 XI 잔류 7명 중 Robben ST→RW, James CAM→LW 슬롯 이동. 기존 선수의 실제 주포지션을 XI 슬롯으로 덮어쓰지 않는다.
+전술: Lahm의 후방 전개와 오른쪽 안정성, Boateng의 커버/전진 패스와 Hummels의 전진 수비, Blind의 폭. Mascherano의 수비 균형과 Kroos의 배급. Robben의 오른쪽 침투, Messi의 중앙 창조, James의 왼쪽 하프스페이스 공격, Müller의 중앙 침투 및 연계. James는 콜롬비아에서 중앙뿐 아니라 왼쪽 공격 역할도 수행; 전통적인 터치라인 LW를 요구하지 않고 Blind가 폭을 제공. Neymar는 S 유지이나 5경기 부상 이탈과 XI 역할 조합을 고려해 이번 XI 미선정. XI 미선정은 티어 하향 근거가 아님.
+
+[7] Competition Top Class 및 World Collection 소스 자격
+S/A+/A/A-만 Top Class. 기존 112 → 최종 119 (+7). elite(S/A+) 기존 30 → 최종 29. World 통합 평가는 손대지 않는다.
+신규 자격 진입:
+wc14-chi-02 | Eugenio Mena | LB/B+/11 → LB/A-/10
+wc14-mex-22 | Paul Aguilar | RB/B+/10 → RB/A-/8
+wc14-uru-22 | Martín Cáceres | RB/B+/9 → RB/A-/9
+wc14-bra-17 | Luiz Gustavo | DM/B+/14 → DM/A-/10
+wc14-uru-17 | Egidio Arévalo Ríos | DM/B+/10 → DM/A-/11
+wc14-usa-15 | Kyle Beckerman | DM/B+/15 → DM/A-/12
+wc14-arg-06 | Lucas Biglia | CM/B+/18 → CM/A-/13
+wc14-bel-08 | Marouane Fellaini | CM/B+/15 → CM/A-/14
+wc14-nga-17 | Ogenyi Onazi | CM/B+/14 → CM/A-/15
+wc14-arg-22 | Ezequiel Lavezzi | LW/B+/11 → LW/A-/7
+자격 상실 (다른 대회 자격이나 World 평가 자체에는 영향 없음):
+wc14-alg-03 | Faouzi Ghoulam | LB/A-/9 → LB/B+/15
+wc14-nga-08 | Peter Odemwingie | CAM/A-/7 → CAM/B+/8
+wc14-col-21 | Jackson Martínez | ST/A-/14 → ST/B+/13
+최종 topClass 전체 ID (포지션 순서, 해당 순위 순서):
+GK: wc14-ger-01, wc14-crc-01, wc14-mex-13, wc14-usa-01, wc14-alg-23, wc14-arg-01, wc14-nga-01, wc14-chi-01, wc14-col-01, wc14-bel-01, wc14-sui-01, wc14-fra-01, wc14-ned-01
+CB: wc14-ger-05, wc14-ger-20, wc14-arg-02, wc14-ned-02, wc14-crc-03, wc14-ned-03, wc14-bra-03, wc14-chi-17, wc14-uru-03, wc14-col-03, wc14-mex-04, wc14-bel-15, wc14-fra-04, wc14-crc-04, wc14-gre-04, wc14-gre-19, wc14-mex-15, wc14-mex-02, wc14-arg-15, wc14-col-02, wc14-alg-05, wc14-crc-06, wc14-bel-04, wc14-fra-05, wc14-ger-17
+LB: wc14-ned-05, wc14-sui-13, wc14-arg-16, wc14-bel-05, wc14-crc-15, wc14-ger-04, wc14-mex-07, wc14-col-07, wc14-usa-07, wc14-chi-02
+RB: wc14-arg-04, wc14-ned-15, wc14-chi-04, wc14-sui-02, wc14-crc-16, wc14-bel-02, wc14-usa-23, wc14-mex-22, wc14-uru-22
+DM: wc14-arg-14, wc14-ger-16, wc14-chi-21, wc14-ned-06, wc14-col-06, wc14-mex-23, wc14-crc-17, wc14-fra-06, wc14-bel-06, wc14-bra-17, wc14-uru-17, wc14-usa-15
+CM: wc14-ger-18, wc14-ger-07, wc14-arg-07, wc14-chi-20, wc14-mex-18, wc14-fra-14, wc14-fra-19, wc14-usa-13, wc14-mex-06, wc14-crc-05, wc14-ger-06, wc14-ned-20, wc14-arg-06, wc14-bel-08, wc14-nga-17
+CAM: wc14-col-10, wc14-arg-10, wc14-bel-07, wc14-ned-10, wc14-bra-11, wc14-alg-11, wc14-chi-08
+LW: wc14-bra-10, wc14-bel-10, wc14-ger-09, wc14-crc-07, wc14-alg-18, wc14-ned-21, wc14-arg-22, wc14-sui-18
+RW: wc14-ger-13, wc14-col-11, wc14-sui-23, wc14-fra-08, wc14-crc-10, wc14-alg-10, wc14-nga-07, wc14-ger-08
+ST: wc14-ned-11, wc14-fra-10, wc14-ned-09, wc14-chi-07, wc14-crc-09, wc14-alg-13, wc14-usa-08, wc14-uru-09, wc14-ger-11, wc14-chi-11, wc14-mex-10, wc14-gre-07
+최종 elite 전체 ID: wc14-ger-01, wc14-crc-01, wc14-mex-13, wc14-usa-01, wc14-alg-23, wc14-arg-01, wc14-ger-05, wc14-ger-20, wc14-arg-02, wc14-ned-02, wc14-crc-03, wc14-ned-03, wc14-ned-05, wc14-sui-13, wc14-arg-14, wc14-ger-16, wc14-ger-18, wc14-ger-07, wc14-arg-07, wc14-col-10, wc14-arg-10, wc14-bra-10, wc14-ger-13, wc14-col-11, wc14-sui-23, wc14-ned-11, wc14-fra-10, wc14-ned-09, wc14-chi-07
+World Collection: seasons["2013-14"].sourceEligibilityByCompetition.worldcup에 sourceFile="data/worldcup-2014.json", status="source_eligibility_only_world_assessment_unchanged", candidateCount=119, 위 신규/상실 ID 및 최종 119명의 sourceId·position·tier·rank·qualified=true를 기록. 다른 소스 블록의 기존 구조를 참조해 clubId=대표팀 코드, profileId는 기존 확인된 동일인 매핑만 사용. 원래 World 후보에 해당 인물이 존재하는지와 무관하게 해당 대회 소스 자격만 확정한다. 자격 상실 3명은 월드컵 소스에서만 제외. 최종 World Class/World Best XI/Hall of Fame 및 별도 통합 평가 점수/등급/선정은 수정 금지. 압축 통합 평가 파일은 이번 읽기에서 열지 않았으며 변경 대상으로 지정하지 않는다.
+
+[8] 주요 판단 및 공동 근거
+GK: Neuer의 넓은 수비 범위와 안정적 후방 운용, Navas의 고난도 선방 및 일관성은 S. Ochoa는 브라질전 등 높은 수준이나 네 경기 전체 비교에서 A+. Howard, M'Bolhi, Romero도 A+. Krul은 승부차기 교체의 실질 공헌은 인정하나 정규 경기 출전 0분으로 B-, Mondragón은 5분 출전에 C-. 
+CB: Hummels는 수비 영향 및 2득점, Boateng은 결승 포함 지속적 커버와 전개, Garay/Vlaar/González/de Vrij는 조직 및 개인 수비로 A+. Thiago Silva A 유지, David Luiz는 전반기 기여와 후반 수비 불안의 혼재로 B+. 
+LB/RB: Blind와 Ricardo Rodríguez A+, Rojo/Vertonghen/Júnior Díaz A. Layún·Isla·Gamboa·Aguilar 등 윙백 실제 역할을 고려. Zabaleta는 RB 1위 A, Lahm은 실제 DM 분류와 XI RB를 구분.
+DM/CM: Mascherano의 결승까지 수비 중심 역할, Kroos의 경기 제어·전개·득점으로 S. Lahm A+, Schweinsteiger A+; Di María는 전진 운반과 창조력, 스위스전 결정적 득점 등을 반영 A+. Díaz, Aránguiz, Guardado, Matuidi, Pogba, Jones의 실제 역할을 반영. Biglia·Fellaini·Onazi 상향은 중앙 안정/연결/경합 기여도. 
+CAM/LW/RW/ST: James는 5경기 6득점과 창조성, Messi는 7경기 4득점 및 창조적 경기 영향력으로 S, 각각 CAM 1·2위. Neymar의 5경기 4득점과 위협은 S. Müller 5득점·다수 도움과 무볼 움직임, Robben의 돌파와 전환 위협 S. Schürrle은 짧은 출전 대비 3골 및 결승 도움, A(244분으로 A+ 지속성에는 미달). Cuadrado의 측면 창조와 Shaqiri의 득점은 A+. Suárez의 실제 2득점 및 짧은 178분을 함께 고려 A-; 징계 자체를 도덕적 감점으로 적용하지 않음. Jackson Martínez는 일본전 2득점이나 194분의 제한된 영향으로 B+. Fred 472분 1득점 C; 팀 공격 구조도 고려해 D까지 낮추지 않음. Altidore는 부상에 따른 출전 제한을 개인 부진으로 간주하지 않음.
+팀별 공동 판단:
+GER: Kroos/Schweinsteiger 중심 전개, Lahm 전술 이동, Hummels/Boateng 및 Müller의 공간 공격. Schürrle의 교체 효율, Klose의 중앙 역할.
+ARG: Messi와 Mascherano 양축, Romero 및 CB 안정, Biglia의 균형과 Lavezzi의 공간 활용. Higuaín·Agüero의 제한적 일관성.
+NED: Robben/Van Persie 전환, Blind의 전개, Vlaar/de Vrij의 조직, Kuyt의 다기능 측면, Krul의 제한적 특수 공헌.
+CRC: Navas·González 등 백3, 측면 Díaz/Gamboa와 Tejeda/Borges, Ruiz/Campbell의 역습 및 결정력.
+COL: James/Cuadrado 창조, Yepes·Zapata와 Sánchez 중원, 짧은 출전 선수와 일관된 주전 분리.
+BRA: Neymar 공격 의존, Oscar 창조, Thiago Silva·Luiz Gustavo의 역할, 후반 대회 수비 불안 및 공격수 개인 영향 제한.
+MEX: Ochoa, Márquez, Guardado/Herrera, Layún/Aguilar/Vázquez의 역할 분담과 조별 안정성.
+CHI: Díaz/Aránguiz 중원, Medel, Isla/Mena, Sánchez의 전진과 압박. Vidal은 몸상태/출전 제약 고려.
+GRE: 중앙 수비 조직, Karagounis/Maniatis의 노동, Samaras 공격 기여와 전반적인 생산성 제한.
+URU: Godín의 수비와 득점, Cáceres/Arévalo의 활동, Suárez 단기 임팩트, Cavani의 노동 대비 제한된 결정력.
+FRA: Benzema/Valbuena 창조와 득점, Matuidi/Pogba/Cabaye 중원 및 Varane 수비, 조별과 토너먼트 편차.
+SUI: Rodríguez의 폭·전개, Shaqiri의 해트트릭, Benaglio 선방, 중앙 수비의 불안정성.
+NGA: Enyeama의 선방과 Musa의 전진/득점, Onazi의 중원 역할, Mikel·Emenike 등 포지션별 기여, Odemwingie의 일관성 제한.
+USA: Howard 선방, Jones/Dempsey/Beckerman의 역할, 측면 수비 및 Bradley의 공격 전개 편차.
+BEL: De Bruyne 창조, Hazard의 위협과 득점 부재, Van Buyten 수비, Fellaini 및 Origi/Lukaku의 역할과 교체 활용.
+ALG: M'Bolhi의 선방, Slimani/Feghouli/Djabou/Brahimi의 공격, Ghoulam의 제한 출전, Mostefa의 중원 분류 교정.
+정량 근거는 기존 출전/득점 데이터와 대회 공식 기술보고서 및 경기 기록을 이용했다. 전체 후보의 순위는 독립적 정성 판단이며 동티어 내 미세 순위에는 불가피한 편집 판단이 포함된다. 전수 개별 경기 평점, FIFA 신규 식별 ID 등 확인되지 않은 사실은 추정하지 않았다.
+
+[9] 실제 조회 출처 URL
+
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/worldcup-2014.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/managers/worldcup-2014.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/player-master.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/audit/worldcup-2014-progress.md
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/docs/WORLD_ARCHIVE_SCHEMA.md
+https://studylib.es/doc/5143908/2014fwc_tsg_report_15082014-web
+https://rsssf.org/tables/2014full.html
+https://www.fourfourtwo.com/features/stats-zone-world-cup-2014-team-tournament
+https://www.theguardian.com/football/blog/2014/jul/15/world-cup-statistics-best-howard-messi-neymar-robben-muller
+https://www.theguardian.com/football/2014/jul/13/germany-argentina-brazil-2014-worlds-cup-final-player-ratings
+https://www.theguardian.com/football/blog/2014/jul/04/world-cup-2014-low-lahm-germany-france
+https://www.theguardian.com/football/blog/2014/jul/13/germany-argentina-world-cup-final-2014-tactics
+https://www.the42.ie/tactical-breakdown-world-cup-final-won-lost-1571677-Jul2014/
+https://www.the42.ie/toni-kroos-best-player-world-cup-1571460-Jul2014/
+https://www.theguardian.com/football/blog/2014/jun/26/costa-rica-holland-world-cup-england-louis-van-gaal-colombia
+https://inside.fifa.com/tournaments/mens/worldcup/2014brazil/news/worldcupathome-huntelaar-ruins-mexican-party-3069987
+https://www.abc.net.au/news/2014-07-03/world-cup-final-eight27s-strengths-and-weaknesses-identified/5569050
+https://www.theguardian.com/football/blog/2014/jul/02/world-cup-2014-power-rankings-last-16-colombia-france
+https://www.11v11.com/matches/germany-v-algeria-30-june-2014-308706/
+https://datencenter.dfb.de/en/data-center/fifa-world-cup/2014-in-brasil/round-of-sixteen/germany-algeria-513321
+https://www.tottenhamhotspur.com/news/1060284/point-for-paulinho-belgians-victorious
+https://repositorio.ufjf.br/items/5d885c7c-1aa8-4861-a559-26e4a80df4a7/full
+https://github.com/jfjelstul/worldcup/blob/35a8667f518b07469182ae16d35574dd0e7a00fb/data-csv/players.csv
+https://github.com/jfjelstul/worldcup/blob/35a8667f518b07469182ae16d35574dd0e7a00fb/data-csv/squads.csv
+
+[10] 수정 전담 GPT 실행 지시 — 이 파일의 확정값만 적용
+1. 최신 main과 실제 기준 SHA 및 확정 수정사항을 대조한다. 최신 main이 변경되었으면 2014 대상 필드 충돌만 확인하고 무관한 변경을 보존한다.
+2. 확정된 평가값만 반영한다. [3]의 최종 259명 전체 값이 권위 있는 수정 지시이며, [4]의 3명 추가 및 2명 제외, role 변경을 반영한다. 경기력 재평가 금지. 선수 및 대회 review/status는 실제 저장소의 확정 상태 규격과 일치시키되 검증하지 않은 사실에 검증 완료 플래그를 붙이지 않는다.
+3. 관련 데이터를 동기화한다. 후보/포지션별 순위/elite/topClass/Best XI/감독 evaluations 및 통합 해당 대회 평가/World 후보 자격을 같은 확정값으로 맞춘다. 신규 선수의 사실 필드·프로필 연결만 필요시 확인하며 임의 값 생성 금지.
+4. 기존 정상 데이터, 다른 대회의 평가, 실제 경기 결과, 감독 master 신원 및 World Class/World Best XI/Hall of Fame/World Manager를 보호한다.
+5. 데이터 정합성, 모든 포지션의 연속 순위, 허용 티어, 후보 정원, role 개수, 259명 고유 ID, 119명 Top Class, 29명 elite, XI 고유 11명/전술 슬롯, 감독 16명 및 Best Manager를 검증한다. 신규 후보와 제외 후보의 메타 집계 동기화. 원본 고정 audit 검증과 의도된 평가 수정이 충돌하면 사실 기록 보호를 유지하며 이번 확정 평가만 예외 처리할 수 있도록 검증 기준을 갱신한다.
+6. 저장소의 해당 검증 및 회귀 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식으로 배포한다.
+10. 실제 반영 및 배포 결과를 확인하고 커밋 SHA, PR, 테스트, 배포 및 실서비스 확인 결과를 보고한다.
+이 TXT는 평가 전담 작업의 최종 산출물이다. 수정 전담 GPT는 이 파일의 확정값에 대해 실제 경기력 재평가를 수행하지 않는다.
+END OF PATCH
