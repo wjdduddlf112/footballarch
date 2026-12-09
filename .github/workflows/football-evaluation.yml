@@ -22,6 +22,9 @@ on:
       - 'scripts/football-evaluation*.mjs'
       - '.github/workflows/football-evaluation.yml'
       - 'scripts/football-bdfutbol-audit.py'
+      - 'scripts/football-quality.mjs'
+      - 'scripts/football-blind-tasks.mjs'
+      - 'automation/evidence/**'
 permissions:
   contents: read
 jobs:
@@ -36,12 +39,18 @@ jobs:
         run: |
           node scripts/football-evaluation.mjs --self-test
           python3 scripts/football-bdfutbol-audit.py --self-test
+          node scripts/football-quality.mjs --self-test
       - name: Run season diagnostics
         env:
           COMPETITION: ${{ inputs.competition || 'laliga' }}
           START: ${{ inputs.start || '1999-00' }}
           END: ${{ inputs.end || '1999-00' }}
         run: node scripts/football-evaluation-batch.mjs "$COMPETITION" "$START" "$END" "$RUNNER_TEMP/football-evaluation"
+      - name: Build blind benchmark tasks (pilot)
+        if: github.event_name == 'pull_request' || (inputs.competition == 'laliga' && inputs.start == '1999-00')
+        run: |
+          node scripts/football-blind-tasks.mjs laliga 1999-00 automation/evidence/laliga-1999-00-recognition.json > "$RUNNER_TEMP/football-evaluation/laliga-1999-00-blind-tasks.json"
+          node --input-type=module -e 'import fs from "node:fs"; const x=JSON.parse(fs.readFileSync(process.argv[1])); if(!x.tasks.length||x.tasks.some(t=>"tier" in t||"rank" in t||"existing" in t))throw Error("Blind task leakage"); console.log("Blind task coverage:",x.sourceCoverage);' "$RUNNER_TEMP/football-evaluation/laliga-1999-00-blind-tasks.json"
       - name: Upload read-only reports
         if: always()
         uses: actions/upload-artifact@v4
