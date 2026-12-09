@@ -41,6 +41,22 @@ function xi(detail) {
   return seasonBestXi({data, team, findTeam:id => teams.get(id), season:year, competition:"worldcup", context:context(), detail});
 }
 
+// Decorative vector interpretations of the actual award forms (not official trophy photographs).
+// Visual references: https://planetafobal.com/notas/adidas-presenta-los-premios-del-mundial-2022/
+// https://www.fifa.com/en/articles/lionel-messi-argentina-wins-golden-ball-award-best-player-fifa-world-cup-qatar-2022
+function awardWatermark(label) {
+  const kind = label === "Golden Boot" ? "boot" : /Glove|Yashin/i.test(label) ? "glove" : label === "Best Young Player" ? "young" : "ball";
+  const tone = label === "Silver Ball" || kind === "young" ? "silver" : label === "Bronze Ball" ? "bronze" : "gold";
+  const ball = '<circle cx="50" cy="23" r="19"/><path d="M50 10 61 18 57 31 43 31 39 18Z M50 10 50 4 M61 18 67 14 M57 31 62 37 M43 31 38 37 M39 18 33 14" fill="none" stroke="#151515" stroke-width="1.6" stroke-linejoin="round"/>';
+  const shapes = {
+    ball: ball + '<path d="M36 29 Q48 43 53 58 Q59 75 53 87 L62 89 Q70 69 63 51 Q59 40 55 38 L46 40 Q53 59 53 73 Q49 51 36 29Z"/><ellipse cx="53" cy="89" rx="23" ry="6"/>',
+    young: ball + '<path d="M44 41 H56 Q54 63 68 82 H32 Q46 63 44 41Z"/><rect x="26" y="82" width="48" height="7" rx="1.5"/>',
+    boot: '<path d="M19 17 27 24 35 23 41 36 Q48 46 68 55 L85 61 Q95 66 90 74 L83 78 54 71 28 55 10 42 Q6 38 11 30Z"/><path d="M13 42 28 54 54 69 83 76 90 72 87 81 78 84 73 80 63 79 59 82 48 77 47 72 35 66 31 69 23 62 24 57 13 49Z"/><path d="M39 38 32 47 M47 45 40 54 M55 51 48 59" stroke="#151515" stroke-width="2.7" fill="none" stroke-linecap="round"/><path d="M56 73 63 77 60 89 54 89Z"/><rect x="42" y="88" width="30" height="6" rx="1.5"/>',
+    glove: '<path d="M39 80 38 65 Q36 59 26 50 L15 39 Q10 32 16 28 Q22 25 30 34 L39 41 34 17 Q33 10 39 8 Q45 7 46 14 L50 30 47 8 Q47 1 54 2 Q59 3 59 10 L62 29 62 9 Q63 4 68 6 Q73 8 73 14 L73 33 76 18 Q77 13 82 15 Q87 17 86 23 L83 48 Q80 65 67 71 L65 80Z"/><path d="M39 42 Q51 44 57 56 M54 34 74 46 M53 40 70 52" stroke="#151515" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="39" y="78" width="27" height="8" rx="1"/><rect x="33" y="86" width="39" height="8" rx="1.5"/>'
+  };
+  return `<svg class="worldcup-award-watermark award-tone-${tone}" viewBox="0 0 100 100" aria-hidden="true" focusable="false" fill="currentColor">${shapes[kind]}</svg>`;
+}
+
 function overview() {
   const hosts = themes[year].hosts.map(([id,nameKo]) => teamMarkup({id,nameKo},year,{country:true})).join("");
   const awards = data.awards;
@@ -56,7 +72,7 @@ function overview() {
     </section>
     <div class="cards season-summary">${data.placements.slice(0,4).map((id,i) => card(["우승","준우승","3위","4위"][i],team(id))).join("")}
     ${card("참가국", countries.length)}${card("경기",data.matches.length)}</div>
-    ${section("개인상", '<div class="worldcup-awards-surface"><div class="worldcup-awards-watermark" aria-hidden="true">' + cupSymbol(year) + '</div><div class="worldcup-awards-grid">' + awardTable.map(([label, value]) => `<div class="worldcup-award"><span>${escape(label)}</span><strong>${escape(value)}</strong></div>`).join("") + '</div></div>')}
+    ${section("개인상", '<div class="worldcup-awards-surface"><div class="worldcup-awards-grid">' + awardTable.map(([label, value]) => `<div class="worldcup-award">${awardWatermark(label)}<span>${escape(label)}</span><strong>${escape(value)}</strong></div>`).join("") + '</div></div>')}
     <div class="overview-selection"><div class="overview-manager" data-best-manager><p class="muted small">감독 평가 조회 중</p></div>${section("Best XI",'<p class="muted small">대회 선정 선수와 전술 배치</p>',button("Best XI 보기","best"))}</div>
     ${section("World Cup Top Class", playerTable(shortlist.slice(0,8),true), button("전체 보기","top"))}
     ${section("포지션별 선수 순위", '<div class="pills">' + positions.map(pos => `<button type="button" class="pill" data-position-link="${pos}">${pos}</button>`).join("") + "</div>", button("All Tiers","players"))}
