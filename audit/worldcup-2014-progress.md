@@ -10,3 +10,7 @@
 - Structural checks {"matches":true,"groupMatches":true,"goals":true,"participants":true,"evaluatedClubs":true,"groupTables":true,"uniqueIds":true,"uniqueExternalIds":true,"xi":true,"xiPositionRanks":true,"quota":true,"starterCounts":true,"rank":true,"births":true,"clubs":true,"positions":true,"pool":true,"starterCountsRule":"11 nominal slots, or 10 plus documented third CB in 2+1 candidate slot; detailed tactical roles remain editorial","allClubReferencesPresent":true,"matchScoreCrosscheck":true}.
 - Added 2014 year to existing World Cup UI; existing data preserved. Real deployed page interaction not verified.
 - Status draft_unapproved.
+
+## 2026-12-10 independent final evaluation (pending separate approval)
+- 259 players; 190 changed, 66 retained, 3 added, 2 excluded; 50 omitted; 119 Top Class, 29 Elite; 16 managers, Best Manager Jorge Luis Pinto; 4-2-3-1 XI. See audit/worldcup-2014-final-evaluation-20261210.txt.
+- Chadli's Argentina match ID corrected to M-2014-59 from the existing fixtures, not M-2014-60. Historical factual audit retained. Unverified FIFA ID/position codes not invented; limitations recorded. World source eligibility only.

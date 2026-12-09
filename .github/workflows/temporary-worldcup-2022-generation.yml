@@ -27,7 +27,7 @@ jobs:
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-world-integration.mjs
-          git worktree add --detach "$RUNNER_TEMP/wc-baseline" 63f84ecc85853dc4ae23f5a89aa14bbd96d8e067
+          git worktree add --detach "$RUNNER_TEMP/wc-baseline" 8d1012215e2bc2143bf01a2767615b8d1ea225e4
           node scripts/verify-worldcup-audit.mjs "$RUNNER_TEMP/wc-baseline"
       - name: Compare pre-existing manager policy test failure against baseline
         run: |
@@ -52,7 +52,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {managerCompetitionRecords} from './assets/manager-data.mjs';
           const read=p=>JSON.parse(fs.readFileSync(p));
-          const before=p=>JSON.parse(execFileSync('git',['show','63f84ecc85853dc4ae23f5a89aa14bbd96d8e067:'+p],{maxBuffer:20*1024*1024}));
+          const before=p=>JSON.parse(execFileSync('git',['show','8d1012215e2bc2143bf01a2767615b8d1ea225e4:'+p],{maxBuffer:20*1024*1024}));
           const m=read('data/managers/worldcup-2022.json'),a=read('data/manager-assessments.json'),b=before('data/manager-assessments.json');
           assert.deepEqual(m.evaluations,a.editions['worldcup-2022'].rankings);
           assert.equal(m.evaluations.length,16);
