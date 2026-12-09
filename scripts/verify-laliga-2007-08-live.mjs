@@ -21,11 +21,11 @@ try{
        }catch(e){return{error:String(e)}}
      });
      console.log("Live GitHub Pages probe "+(n+1)+": "+JSON.stringify(observed));
-     if(observed?.players===154&&observed?.season==="2007-08"&&observed?.status==="draft")break;
+     if(observed?.players===156&&observed?.season==="2007-08"&&observed?.status==="draft")break;
    }catch(e){console.log("Site attempt "+n+" error: "+String(e));}
    await sleep(10000);
  }
- assert.equal(observed?.players,154,"GitHub Pages JSON not deployed for 2007-08");
+ assert.equal(observed?.players,156,"GitHub Pages JSON not deployed for 2007-08");
  assert.equal(observed?.status,"draft");
  const tabs=["overview","formation","top","table","stats"],tabAudit=[];
  for(const t of tabs){
