@@ -1,4 +1,4 @@
-import {competitions,escape,gridTable,normalizeName,profileLink,originalLabel} from "./archive.mjs?v=20261205-stability";
+import {competitions,escape,gridTable,normalizeName,normalizeTier,profileLink,originalLabel} from "./archive.mjs?v=20261205-stability";
 import {canonicalClub,loadEmblems,nationality,nationalityName,teamName} from "./emblems.mjs?v=20261205-stability";
 import {loadManagerAssessments,loadManagerDirectory,loadManagerMaster,managerHonors,managerLink,managerNameMatches,managerSearchRows} from "./manager-data.mjs?v=20261205-stability";
 import {teamMarkup} from "./season.mjs?v=20261205-stability";
@@ -72,7 +72,7 @@ function directory(managers) {
   const all = managers.flatMap(item => item.records);
   const unique = items => [...new Set(items)];
   const field = (name,label,values) => `<label>${label}<select name="${name}">${option("","전체","")}${values.map(([value,label]) =>
-    option(value,label,params.get(name))).join("")}</select></label>`;
+    option(value,label,name === "tier" ? normalizeTier(params.get(name)) : params.get(name))).join("")}</select></label>`;
   const values = (list,display = value => value) => unique(list).sort().map(value => [value,display(value)]);
   content.innerHTML = heading("감독 데이터베이스") + panel("감독 검색",
     `<div class="toolbar archive-toolbar"><label>이름<input name="q" type="search" value="${escape(params.get("q") || "")}"></label>
@@ -80,7 +80,7 @@ function directory(managers) {
     ${field("club","팀",[...new Map(all.map(row => [row.team,row]))].map(([id,row]) => [id,clubLabel(row)]).sort((a,b) => a[1].localeCompare(b[1],"ko")))}
     ${field("season","시즌",values(all.map(row => row.season)).reverse())}
     ${field("competition","대회",values(all.map(row => row.competition),name => competitions[name]))}
-    ${field("tier","티어",values(all.map(row => row.assessment?.tier).filter(Boolean)))}</div>
+    ${field("tier","티어",values(all.map(row => normalizeTier(row.assessment?.tier)).filter(Boolean)))}</div>
     <div id="manager-results" aria-live="polite"></div><p><a href="./managers.html?view=compare">감독 비교</a></p>`);
   const controls = content.querySelector(".archive-toolbar");
   const result = content.querySelector("#manager-results");
@@ -145,7 +145,7 @@ function directory(managers) {
       (!filter.nation || manager.nationalities.includes(filter.nation)) && manager.records.some(row =>
         (!filter.club || row.team === filter.club) && (!filter.season || row.season === filter.season) &&
         (!filter.competition || row.competition === filter.competition) &&
-        (!filter.tier || row.assessment?.tier === filter.tier)));
+        (!filter.tier || normalizeTier(row.assessment?.tier) === normalizeTier(filter.tier))));
     renderRows(candidates);
   };
   controls.addEventListener("input",render);

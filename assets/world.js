@@ -29,7 +29,7 @@ function loadTeams() {
 }
 
 function loadManagers(target,selectedSeason,options) {
-  import("./manager-world.mjs?v=20261205-stability").then(({mountWorldManagers}) => {
+  import("./manager-world.mjs?v=20261209-tier").then(({mountWorldManagers}) => {
     if (target.isConnected) return mountWorldManagers(target,selectedSeason,options);
   }).catch(() => { target.textContent = "세계 감독 평가를 불러올 수 없습니다."; }).finally(() => {
     if (target.isConnected) content.setAttribute("aria-busy","false");
@@ -104,7 +104,7 @@ function draw() {
 try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
   // A manager deep link can fetch its data alongside the season selector.
-  if (managerView) import("./manager-world.mjs?v=20261205-stability").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
+  if (managerView) import("./manager-world.mjs?v=20261209-tier").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
   [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
   availableSeasons = Object.keys(db.seasons).sort();
   selector.innerHTML = availableSeasons.slice().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
