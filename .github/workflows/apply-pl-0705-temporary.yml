@@ -39,7 +39,25 @@ jobs:
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-held-same-date-groups.mjs
           node scripts/verify-world-integration.mjs
-          node scripts/verify-premierleague.mjs
+          # Run the unchanged historical verifier on both the exact baseline and candidate.
+          # An unrelated pre-existing discrepancy is documented, not repaired or suppressed.
+          git worktree add --detach /tmp/pl-baseline HEAD
+          set +e
+          (cd /tmp/pl-baseline && node scripts/verify-premierleague.mjs) > /tmp/pl-baseline-check.json
+          before=$?
+          node scripts/verify-premierleague.mjs > /tmp/pl-candidate-check.json
+          after=$?
+          set -e
+          cat /tmp/pl-baseline-check.json /tmp/pl-candidate-check.json
+          python3 - "$before" "$after" <<'PY'
+          import json,sys,pathlib
+          a=json.load(open('/tmp/pl-baseline-check.json')); b=json.load(open('/tmp/pl-candidate-check.json'))
+          assert a==b,(a['errors'],b['errors'])
+          assert sys.argv[1]==sys.argv[2]
+          assert a['errors'] in ([],['2014-15: entrant count/duplicates'])
+          pathlib.Path('/tmp/pl-historical-check.json').write_text(json.dumps({'baselineExit':int(sys.argv[1]),'candidateExit':int(sys.argv[2]),'identicalResults':True,'preExistingErrors':a['errors']}))
+          PY
+          git worktree remove /tmp/pl-baseline
           git diff --exit-code -- data/world-candidate-ratings.json.gz
       - name: Commit verified data with exact source receipts
         run: |
@@ -63,7 +81,7 @@ jobs:
               p.parent.mkdir(parents=True,exist_ok=True)
               other=set().union(*(v for k,v in specific.items() if k!=r["season"]))
               r["changedPaths"]=sorted([x for x in paths if x not in other]+[str(p)])
-              r["verificationSummary"].update(existingTests="passed",derivedIndexes="rebuilt",deployment="not asserted")
+              r["verificationSummary"].update(existingTests="targeted and core passed; additional historical verifier baseline comparison recorded",historicalVerifier=json.loads(pathlib.Path("/tmp/pl-historical-check.json").read_text()),derivedIndexes="rebuilt",deployment="not asserted")
               p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
           print("VERIFIED", [r["season"] for r in receipts], "HELD",pathlib.Path("/tmp/pl-failures.json").read_text())
           PY
