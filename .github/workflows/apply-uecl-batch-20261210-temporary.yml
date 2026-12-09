@@ -54,6 +54,8 @@ jobs:
       - name: Commit verified data and exact source receipts only
         run: |
           set -euo pipefail
+          # Remove trailing spaces in the local text copies only; pinned source blobs are unchanged.
+          for f in audit/uecl-*-final-evaluation-20261210.txt; do sed -i 's/[[:blank:]]\+$//' "$f"; done
           git add data/uecl-*.json data/managers/uecl-*.json data/manager-assessments.json data/world-index.json data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/uecl-*-final-evaluation-20261210.txt scripts/verify-uecl-2021-22-2025-26-audit.mjs
           git diff --cached --check
           python3 - <<'PY'
