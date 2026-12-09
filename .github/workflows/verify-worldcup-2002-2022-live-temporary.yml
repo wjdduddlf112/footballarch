@@ -1,0 +1,61 @@
+name: Verify published World Cup 2002 and 2022 screens
+on:
+  push:
+    branches:
+      - 'verify/worldcup-2002-2022-published-20261210'
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare deployed data to merged files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in data/worldcup-2002.json data/worldcup-2022.json data/managers/worldcup-2002.json data/managers/worldcup-2022.json data/manager-assessments.json; do
+            curl -fsSL --retry 3 "https://wjdduddlf112.github.io/footballarch/$f?verification=6dccd060" -o /tmp/published.json
+            cmp "$f" /tmp/published.json
+            echo "EXACT LIVE MATCH: $f"
+          done
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wc-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/wc-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify live World Cup screens
+        shell: bash
+        run: |
+          export SITE=https://wjdduddlf112.github.io/footballarch
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/wc-browser/node_modules/playwright/index.mjs"
+          node scripts/smoke-worldcup-audit.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
+          const browser=await chromium.launch({headless:true});
+          try {
+            const page=await browser.newPage();
+            for (const [year,players,top,managers,id] of [[2002,255,104,17,'m-fjelstul-168'],[2022,277,123,16,'m-fjelstul-350']]) {
+              const url=process.env.SITE+'/worldcup.html?year='+year+'&view=';
+              for(const [view,n] of [['players',players],['top',top]]) {
+                await page.goto(url+view);
+                await page.waitForFunction(n=>document.querySelector('[data-player-count]')?.textContent.includes(n+' / '+n),n);
+                console.log('LIVE '+year+' '+view+' '+n);
+              }
+              await page.goto(url+'bestxi');
+              await page.locator('[data-best-manager] a[href*="'+id+'"]').waitFor();
+              assert.equal(await page.locator('.archive-slot').count(),11);
+              console.log('LIVE '+year+' best XI 11; Best Manager '+id);
+              await page.goto(url+'managers');
+              await page.locator('.manager-compact table').first().waitFor();
+              const ranks=await page.locator('.manager-compact table').first().locator('tbody tr').evaluateAll(rows=>rows.map(r=>Number(r.querySelector('td')?.textContent.trim())));
+              assert.deepEqual(ranks,Array.from({length:managers},(_,i)=>i+1));
+              console.log('LIVE '+year+' manager ranks '+managers);
+            }
+          } finally {await browser.close();}
+          JS
