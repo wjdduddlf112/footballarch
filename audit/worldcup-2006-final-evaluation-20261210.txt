@@ -1,0 +1,473 @@
+STATUS: COMPLETE
+FIFA World Cup 2006 — 독립 최종 평가 / 수정 전담 GPT 적용 지시
+기준일: 2026-12-10 (KST)
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BRANCH: main
+BASE_COMMIT: fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+BASE_COMMIT_URL: https://github.com/wjdduddlf112/footballarch/commit/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b
+LIVE: https://wjdduddlf112.github.io/footballarch/
+COMPETITION_ID: worldcup
+EDITION: 2006
+SEASON: 2005-06
+수정 대상: data/worldcup-2006.json; data/managers/worldcup-2006.json; data/manager-assessments.json (editions.worldcup-2006); data/world-index.json (2005-06 후보 자격 출처 메타데이터만). data/manager-master.json은 조회 완료, 신규 감독 ID가 없으므로 변경 불필요. 관련 선수 프로필/파생 인덱스는 기존 생성 경로에 따라 해당 대회 항목만 동기화. 파일명이 확인되지 않은 파생 파일은 새로 만들지 말고 기존 스키마를 확인하여 적용.
+
+[1] 집계
+기존 선수: 275 / 평가 완료 275
+추가 선수: 4 / 평가 완료 4
+최종 평가 대상: 279 / 평가 완료 279
+기존값 완전 유지: 42 / 변경: 233 / 추가: 4 / 제외: 0 / 미평가: 0
+티어 변경 기존 선수: 59 / 포지션 변경: 7 / 순위 변경(포지션 이동 포함 단순 수치 비교): 223
+감독: 적격 16 / 평가 완료 16 / 유지 6 / 변경 10 (기존 통합 초안 티어·순위 기준) / 신규 ID 0 / 제외 0 / 미평가 0
+감독 월드컵 개별 파일 evaluations: 기존 0 → 16건 신규 기입. 기존 통합 파일 editions.worldcup-2006: 16건 전체 확정으로 대체.
+티어별 선수: S=5, A+=24, A=33, A-=41, B+=68, B=51, B-=28, C+=17, C=10, C-=2, D=0
+평가 범위: 16강 16개국. 기존 275명 및 기존 누락 명단 36명의 적격성을 검토하여 기여·포지션 후보 필요성을 기준으로 4명 예외 추가. 다른 누락 32명은 종전 포지션별 후보 선정 범위를 유지하며 추가하지 않음(정확한 자리 수의 별도 운영 지침 원문은 확인되지 않아 기존 누락 목록과 후보 구성을 기준으로 판단)(등록 전체 재구축 아님). Daniel Andersson은 명목 0분이지만 기록상 1회 실출전이므로 제외하지 않으며 C-; Cufré는 실출전 1경기와 종료 후 징계가 별개이므로 유지. 선수의 평가기간 2006 본선 100%, 팀 성적 직접 가산 금지. 순위는 포지션별 1부터 연속 정수. 티어는 편집적 정성 평가로 수치 평점 또는 임의 점수 생성하지 않음. 공통 자료는 저장소 후보 전원의 출전·선발/분·득점·징계 통계와 주요 경기 로그, 당대 언론 종합평점(이탈리아 편향 및 최소 출전 제한 감안), 올스타·개인상, 전술 비교에 사용. 출전시간은 종전 명목 분 기준을 유지함. 선수 개개인의 모든 경기 평점이나 전 경기 영상 전수 확인은 하지 않았음.
+
+[2] 전체 확정 선수 목록 및 기존값 비교 (한 줄 = 하나의 확정 평가)
+ID | 이름 | 기존 포지션/티어/순위 | 확정 포지션/티어/순위 | 상태
+동일 값은 유지, 변경은 실제 수정, 신규는 아래 신원정보와 연결. 모든 기존 평가 review는 기존 시스템의 최종 승인 상태 규칙에 맞춰 갱신하며 공개 승인 절차를 우회하지 말 것.
+
+## GK (22명)
+wc06-ita-01 | Gianluigi Buffon | GK/S/1 | GK/S/1 | KEEP
+wc06-por-01 | Ricardo | GK/A+/2 | GK/A+/2 | KEEP
+wc06-ger-01 | Jens Lehmann | GK/A+/3 | GK/A+/3 | KEEP
+wc06-ukr-01 | Oleksandr Shovkovski | GK/A/5 | GK/A/4 | CHANGE
+wc06-arg-01 | Roberto Abbondanzieri | GK/A/8 | GK/A/5 | CHANGE
+wc06-ned-01 | Edwin Van Der Sar | GK/A/7 | GK/A/6 | CHANGE
+wc06-sui-01 | Pascal Zuberbuehler | GK/A/6 | GK/A/7 | CHANGE
+wc06-bra-01 | Dida | GK/A-/10 | GK/A-/8 | CHANGE
+wc06-fra-16 | Fabien Barthez | GK/A/4 | GK/A-/9 | CHANGE
+wc06-mex-01 | Oswaldo Sanchez | GK/A-/9 | GK/A-/10 | CHANGE
+wc06-gha-22 | Richard Kingson | GK/B+/14 | GK/A-/11 | CHANGE
+wc06-swe-01 | Andreas Isaksson | GK/B+/15 | GK/A-/12 | CHANGE
+wc06-aus-01 | Mark Schwarzer | GK/A-/11 | GK/B+/13 | CHANGE
+wc06-ecu-12 | Cristian Mora | GK/B+/13 | GK/B+/14 | CHANGE
+wc06-esp-01 | Iker Casillas | GK/B+/16 | GK/B+/15 | CHANGE
+wc06-eng-01 | Paul Robinson | GK/B+/12 | GK/B+/16 | CHANGE
+wc06-ger-12 | Oliver Kahn | GK/B/19 | GK/B/17 | CHANGE
+wc06-swe-23 | Rami Shaaban | GK/B/17 | GK/B/18 | CHANGE
+wc06-esp-19 | Santiago Canizares | GK/B/18 | GK/B/19 | CHANGE
+wc06-arg-12 | Leonardo Franco | GK/C+/20 | GK/C+/20 | KEEP
+wc06-aus-18 | Zeljko Kalac | GK/C/21 | GK/C/21 | KEEP
+wc06-bra-12 | Rogerio Ceni | GK/C/22 | GK/C/22 | KEEP
+
+## CB (47명)
+wc06-ita-05 | Fabio Cannavaro | CB/S/1 | CB/S/1 | KEEP
+wc06-fra-15 | Lilian Thuram | CB/A+/2 | CB/A+/2 | KEEP
+wc06-ita-23 | Marco Materazzi | CB/A+/3 | CB/A+/3 | KEEP
+wc06-arg-02 | Roberto Ayala | CB/A+/4 | CB/A+/4 | KEEP
+wc06-por-16 | Ricardo Carvalho | CB/A+/5 | CB/A+/5 | KEEP
+wc06-mex-04 | Rafael Marquez | CB/A/7 | CB/A/6 | CHANGE
+wc06-eng-06 | John Terry | CB/A+/6 | CB/A/7 | CHANGE
+wc06-fra-05 | William Gallas | CB/A/9 | CB/A/8 | CHANGE
+wc06-por-05 | Fernando Meira | CB/A/8 | CB/A/9 | CHANGE
+wc06-eng-05 | Rio Ferdinand | CB/A/13 | CB/A/10 | CHANGE
+wc06-bra-03 | Lucio | CB/A/10 | CB/A/11 | CHANGE
+wc06-sui-04 | Philippe Senderos | CB/A-/15 | CB/A/12 | CHANGE
+wc06-ger-17 | Per Mertesacker | CB/A/14 | CB/A-/13 | CHANGE
+wc06-sui-20 | Patrick Mueller | CB/A-/19 | CB/A-/14 | CHANGE
+wc06-gha-05 | John Mensah | CB/A-/18 | CB/A-/15 | CHANGE
+wc06-mex-03 | Carlos Salcido | CB/A/11 | CB/A-/16 | CHANGE
+wc06-aus-02 | Lucas Neill | CB/A/12 | CB/A-/17 | CHANGE
+wc06-bra-04 | Juan | CB/A-/16 | CB/A-/18 | CHANGE
+wc06-ned-13 | Andre Ooijer | CB/A-/17 | CB/A-/19 | CHANGE
+wc06-arg-06 | Gabriel Heinze | CB/A-/21 | CB/A-/20 | CHANGE
+wc06-ecu-03 | Ivan Hurtado | CB/A-/22 | CB/B+/21 | CHANGE
+wc06-ita-13 | Alessandro Nesta | CB/A-/23 | CB/B+/22 | CHANGE
+wc06-ger-21 | Christoph Metzelder | CB/A-/20 | CB/B+/23 | CHANGE
+wc06-aus-03 | Craig Moore | CB/B+/24 | CB/B+/24 | KEEP
+wc06-mex-05 | Ricardo Osorio | CB/B+/27 | CB/B+/25 | CHANGE
+wc06-ecu-17 | Giovanny Espinoza | CB/B+/30 | CB/B+/26 | CHANGE
+wc06-gha-07 | Illiasu Shilla | CB/B+/31 | CB/B+/27 | CHANGE
+wc06-esp-05 | Carles Puyol | CB/B+/32 | CB/B+/28 | CHANGE
+wc06-swe-03 | Olof Mellberg | CB/B+/28 | CB/B+/29 | CHANGE
+wc06-ukr-06 | Andriy Rusol | CB/B+/25 | CB/B+/30 | CHANGE
+wc06-aus-14 | Scott Chipperfield | CB/B+/29 | CB/B+/31 | CHANGE
+wc06-esp-22 | Pablo | CB/B+/33 | CB/B+/32 | CHANGE
+wc06-ukr-22 | Vyacheslav Sviderskyi | CB/B+/35 | CB/B/33 | CHANGE
+wc06-ned-04 | Joris Mathijsen | CB/B+/34 | CB/B/34 | CHANGE
+wc06-ita-06 | Andrea Barzagli | — | CB/B/35 | ADD
+wc06-esp-20 | Juanito | CB/B/36 | CB/B/36 | KEEP
+wc06-arg-15 | Gabriel Milito | CB/B/39 | CB/B/37 | CHANGE
+wc06-swe-04 | Teddy Lucic | CB/B/37 | CB/B/38 | CHANGE
+wc06-ecu-02 | Jorge Guagua | CB/B-/40 | CB/B-/39 | CHANGE
+wc06-sui-02 | Johan Djourou | CB/B-/41 | CB/B-/40 | CHANGE
+wc06-gha-04 | Samuel Kuffour | CB/C+/42 | CB/C+/41 | CHANGE
+wc06-ger-04 | Robert Huth | CB/C+/44 | CB/C+/42 | CHANGE
+wc06-por-04 | Ricardo Costa | CB/C+/43 | CB/C+/43 | KEEP
+wc06-mex-22 | Francisco Rodriguez | CB/C+/45 | CB/C+/44 | CHANGE
+wc06-aus-06 | Tony Popovic | CB/C+/46 | CB/C+/45 | CHANGE
+wc06-swe-13 | Petter Hansson | CB/C/47 | CB/C/46 | CHANGE
+wc06-eng-12 | Sol Campbell | CB/C/48 | CB/C/47 | CHANGE
+
+## LB (25명)
+wc06-ger-16 | Philipp Lahm | LB/A+/2 | LB/A+/1 | CHANGE
+wc06-ita-03 | Fabio Grosso | LB/A+/1 | LB/A+/2 | CHANGE
+wc06-arg-03 | Juan Sorin | LB/A/4 | LB/A/3 | CHANGE
+wc06-fra-03 | Eric Abidal | LB/A/3 | LB/A/4 | CHANGE
+wc06-eng-03 | Ashley Cole | LB/A-/5 | LB/A/5 | CHANGE
+wc06-sui-03 | Ludovic Magnin | LB/B+/8 | LB/A-/6 | CHANGE
+wc06-ned-05 | Giovanni Van Bronckhorst | LB/A-/6 | LB/B+/7 | CHANGE
+wc06-ecu-18 | Néicer Reasco | LB/B+/9 | LB/B+/8 | CHANGE
+wc06-mex-14 | Gonzalo Pineda | LB/B+/10 | LB/B+/9 | CHANGE
+wc06-ukr-02 | Andriy Nesmachnyi | CB/B+/26 | LB/B+/10 | CHANGE
+wc06-por-14 | Nuno Valente | LB/B+/7 | LB/B+/11 | CHANGE
+wc06-esp-03 | Mariano Pernia | LB/B/14 | LB/B/12 | CHANGE
+wc06-swe-05 | Erik Edman | LB/B/12 | LB/B/13 | CHANGE
+wc06-bra-16 | Gilberto Melo | LB/B/11 | LB/B/14 | CHANGE
+wc06-gha-13 | Habib Mohamed | LB/B/15 | LB/B/15 | KEEP
+wc06-gha-06 | Emmanuel Pappoe | LB/B/16 | LB/B/16 | KEEP
+wc06-bra-06 | Roberto Carlos | LB/B/13 | LB/B-/17 | CHANGE
+wc06-ned-15 | Tim De Cler | LB/B-/18 | LB/B-/18 | KEEP
+wc06-esp-12 | Antonio Lopez | LB/B-/17 | LB/B-/19 | CHANGE
+wc06-sui-17 | Christoph Spycher | LB/B-/19 | LB/B-/20 | CHANGE
+wc06-por-03 | Marco Caneira | LB/B-/20 | LB/B-/21 | CHANGE
+wc06-fra-13 | Mikael Silvestre | LB/B-/21 | LB/B-/22 | CHANGE
+wc06-ger-02 | Marcell Jansen | LB/C+/24 | LB/C+/23 | CHANGE
+wc06-ecu-13 | Paul Ambrosi | LB/C+/22 | LB/C+/24 | CHANGE
+wc06-arg-17 | Leandro Cufre | LB/C+/23 | LB/C+/25 | CHANGE
+
+## RB (24명)
+wc06-ita-19 | Gianluca Zambrotta | RB/A+/1 | RB/A+/1 | KEEP
+wc06-fra-19 | Willy Sagnol | RB/A/2 | RB/A/2 | KEEP
+wc06-por-13 | Miguel | RB/A/3 | RB/A/3 | KEEP
+wc06-esp-15 | Sergio Ramos | RB/B+/10 | RB/A-/4 | CHANGE
+wc06-sui-23 | Philipp Degen | RB/B+/4 | RB/A-/5 | CHANGE
+wc06-ecu-04 | Ulises De La Cruz | RB/B+/6 | RB/A-/6 | CHANGE
+wc06-eng-02 | Gary Neville | RB/B+/11 | RB/B+/7 | CHANGE
+wc06-mex-16 | Mario Mendez | RB/B+/7 | RB/B+/8 | CHANGE
+wc06-arg-21 | Nicolas Burdisso | RB/B+/12 | RB/B+/9 | CHANGE
+wc06-ger-03 | Arne Friedrich | RB/B+/8 | RB/B+/10 | CHANGE
+wc06-gha-15 | John Pantsil | RB/B+/5 | RB/B+/11 | CHANGE
+wc06-bra-02 | Cafu | RB/B+/9 | RB/B/12 | CHANGE
+wc06-swe-07 | Niclas Alexandersson | RB/B/13 | RB/B/13 | KEEP
+wc06-eng-15 | Jamie Carragher | RB/B/15 | RB/B/14 | CHANGE
+wc06-bra-13 | Cicinho | RB/B/17 | RB/B/15 | CHANGE
+wc06-por-02 | Paulo Ferreira | RB/B/18 | RB/B/16 | CHANGE
+wc06-arg-13 | Lionel Scaloni | — | RB/B/17 | ADD
+wc06-esp-02 | Michel Salgado | RB/B/16 | RB/B/18 | CHANGE
+wc06-ned-14 | John Heitinga | RB/B/14 | RB/B/19 | CHANGE
+wc06-arg-04 | Fabricio Coloccini | RB/B-/19 | RB/B/20 | CHANGE
+wc06-ned-02 | Kew Jaliens | RB/B-/20 | RB/B-/21 | CHANGE
+wc06-ukr-05 | Vladimir Yezerskyi | RB/B-/22 | RB/B-/22 | KEEP
+wc06-ned-03 | Khalid Boulahrouz | CB/B/38 | RB/B-/23 | CHANGE
+wc06-ita-02 | Cristian Zaccardo | RB/B-/21 | RB/B-/24 | CHANGE
+
+## DM (29명)
+wc06-ita-21 | Andrea Pirlo | DM/S/1 | DM/S/1 | KEEP
+wc06-ita-08 | Gennaro Gattuso | DM/A+/3 | DM/A+/2 | CHANGE
+wc06-gha-08 | Michael Essien | DM/A/6 | DM/A+/3 | CHANGE
+wc06-fra-06 | Claude Makelele | DM/A+/2 | DM/A+/4 | CHANGE
+wc06-ger-08 | Torsten Frings | DM/A/4 | DM/A/5 | CHANGE
+wc06-arg-08 | Javier Mascherano | DM/A/5 | DM/A/6 | CHANGE
+wc06-eng-16 | Owen Hargreaves | DM/A/7 | DM/A/7 | KEEP
+wc06-sui-06 | Johann Vogel | DM/A-/10 | DM/A-/8 | CHANGE
+wc06-esp-14 | Xabi Alonso | DM/A-/8 | DM/A-/9 | CHANGE
+wc06-ukr-04 | Anatoliy Tymoshchuk | DM/A-/9 | DM/A-/10 | CHANGE
+wc06-aus-13 | Vince Grella | DM/B+/12 | DM/A-/11 | CHANGE
+wc06-ecu-14 | Segundo Castillo | DM/B+/13 | DM/A-/12 | CHANGE
+wc06-bra-17 | Gilberto Silva | DM/B+/15 | DM/B+/13 | CHANGE
+wc06-swe-06 | Tobias Linderoth | DM/B+/11 | DM/B+/14 | CHANGE
+wc06-mex-08 | Pavel Pardo | CM/B+/17 | DM/B+/15 | CHANGE
+wc06-ger-05 | Sebastian Kehl | DM/B/22 | DM/B+/16 | CHANGE
+wc06-ukr-14 | Andriy Gusin | DM/B+/14 | DM/B+/17 | CHANGE
+wc06-bra-05 | Emerson | DM/B+/16 | DM/B+/18 | CHANGE
+wc06-esp-16 | Marcos Senna | DM/B/21 | DM/B+/19 | CHANGE
+wc06-por-08 | Petit | DM/B/18 | DM/B+/20 | CHANGE
+wc06-mex-06 | Gerardo Torrado | DM/B/19 | DM/B/21 | CHANGE
+wc06-gha-18 | Eric Addo | DM/B/20 | DM/B/22 | CHANGE
+wc06-eng-18 | Michael Carrick | DM/B/23 | DM/B/23 | KEEP
+wc06-por-06 | Costinha | DM/B+/17 | DM/B/24 | CHANGE
+wc06-fra-18 | Alou Diarra | DM/B-/25 | DM/B/25 | CHANGE
+wc06-ita-04 | Daniele De Rossi | DM/B-/24 | DM/B-/26 | CHANGE
+wc06-ecu-15 | Marlon Ayovi | DM/C+/26 | DM/C+/27 | CHANGE
+wc06-ned-16 | Hedwiges Maduro | DM/C/27 | DM/C/28 | CHANGE
+wc06-swe-19 | Daniel Andersson | DM/C/28 | DM/C-/29 | CHANGE
+
+## CM (32명)
+wc06-fra-04 | Patrick Vieira | CM/A+/1 | CM/A+/1 | KEEP
+wc06-bra-11 | Ze Roberto | CM/A+/3 | CM/A+/2 | CHANGE
+wc06-gha-10 | Stephen Appiah | CM/A/5 | CM/A+/3 | CHANGE
+wc06-por-18 | Maniche | CM/A+/4 | CM/A+/4 | KEEP
+wc06-ger-13 | Michael Ballack | CM/A+/2 | CM/A+/5 | CHANGE
+wc06-gha-11 | Sulley Muntari | CM/A-/7 | CM/A/6 | CHANGE
+wc06-esp-18 | Cesc Fabregas | CM/B+/21 | CM/A-/7 | CHANGE
+wc06-esp-08 | Xavi Hernandez | CM/A-/9 | CM/A-/8 | CHANGE
+wc06-arg-05 | Esteban Cambiasso | CM/A-/8 | CM/A-/9 | CHANGE
+wc06-bra-19 | Juninho Pernambucano | CM/B+/11 | CM/B+/10 | CHANGE
+wc06-sui-07 | Ricardo Cabanas | CM/B+/13 | CM/B+/11 | CHANGE
+wc06-ecu-20 | Edwin Tenorio | CM/B+/14 | CM/B+/12 | CHANGE
+wc06-ned-08 | Phillip Cocu | CM/B+/12 | CM/B+/13 | CHANGE
+wc06-eng-04 | Steven Gerrard | CM/A-/6 | CM/B+/14 | CHANGE
+wc06-ned-20 | Wesley Sneijder | CM/B+/16 | CM/B+/15 | CHANGE
+wc06-aus-07 | Brett Emerton | CM/B+/18 | CM/B+/16 | CHANGE
+wc06-ukr-08 | Oleg Shelayev | CM/B+/15 | CM/B+/17 | CHANGE
+wc06-swe-16 | Kim Kallstrom | CM/B+/19 | CM/B+/18 | CHANGE
+wc06-ned-18 | Mark Van Bommel | CM/B+/20 | CM/B+/19 | CHANGE
+wc06-por-19 | Tiago | CM/B+/22 | CM/B/20 | CHANGE
+wc06-sui-22 | Hakan Yakin | CM/B/25 | CM/B/21 | CHANGE
+wc06-ukr-11 | Serhiy Rebrov | CM/B/23 | CM/B/22 | CHANGE
+wc06-arg-22 | Luis Gonzalez | CM/B/26 | CM/B/23 | CHANGE
+wc06-eng-08 | Frank Lampard | CM/B/24 | CM/B/24 | KEEP
+wc06-esp-13 | Andres Iniesta | CM/B-/28 | CM/B/25 | CHANGE
+wc06-ned-10 | Rafael Van Der Vaart | CM/B-/27 | CM/B-/26 | CHANGE
+wc06-swe-08 | Anders Svensson | CM/B-/29 | CM/B-/27 | CHANGE
+wc06-mex-15 | Jose Castro | CM/C+/30 | CM/C+/28 | CHANGE
+wc06-ecu-06 | Patricio Urrutia | CM/C+/31 | CM/C+/29 | CHANGE
+wc06-ita-17 | Simone Barone | CM/C+/32 | CM/C+/30 | CHANGE
+wc06-fra-08 | Vikash Dhorasoo | CM/C+/33 | CM/C/31 | CHANGE
+wc06-ger-15 | Thomas Hitzlsperger | CM/C/34 | CM/C/32 | CHANGE
+
+## CAM (13명)
+wc06-fra-10 | Zinedine Zidane | CAM/S/1 | CAM/S/1 | KEEP
+wc06-arg-10 | Juan Riquelme | CAM/A+/2 | CAM/A+/2 | KEEP
+wc06-ita-10 | Francesco Totti | CAM/A+/3 | CAM/A/3 | CHANGE
+wc06-aus-04 | Tim Cahill | CAM/A/4 | CAM/A/4 | KEEP
+wc06-por-20 | Deco | CAM/A-/7 | CAM/A-/5 | CHANGE
+wc06-bra-08 | Kaka | CAM/A-/5 | CAM/A-/6 | CHANGE
+wc06-aus-10 | Harry Kewell | CAM/A-/6 | CAM/B+/7 | CHANGE
+wc06-aus-23 | Mark Bresciano | CAM/B+/9 | CAM/B+/8 | CHANGE
+wc06-ita-07 | Alessandro Del Piero | CAM/B+/8 | CAM/B+/9 | CHANGE
+wc06-mex-07 | Zinha | CM/B+/10 | CAM/B+/10 | CHANGE
+wc06-bra-10 | Ronaldinho | CAM/B/10 | CAM/B/11 | CHANGE
+wc06-arg-16 | Pablo Aimar | CAM/B/11 | CAM/B/12 | CHANGE
+wc06-ukr-16 | Andriy Vorobey | CAM/B-/12 | CAM/B-/13 | CHANGE
+
+## LW (19명)
+wc06-ned-11 | Arjen Robben | LW/A+/1 | LW/A+/1 | KEEP
+wc06-por-17 | Cristiano Ronaldo | LW/A/2 | LW/A/2 | KEEP
+wc06-esp-21 | David Villa | RW/A/3 | LW/A/3 | CHANGE
+wc06-ger-07 | Bastian Schweinsteiger | LW/A/4 | LW/A/4 | KEEP
+wc06-ita-20 | Simone Perrotta | LW/A-/9 | LW/A/5 | CHANGE
+wc06-ecu-08 | Edison Mendez | LW/A-/8 | LW/A-/6 | CHANGE
+wc06-fra-07 | Florent Malouda | LW/A-/10 | LW/A-/7 | CHANGE
+wc06-ukr-19 | Maksym Kalinichenko | LW/A-/7 | LW/A-/8 | CHANGE
+wc06-eng-11 | Joe Cole | LW/A-/6 | LW/A-/9 | CHANGE
+wc06-swe-09 | Fredrik Ljungberg | LW/A-/5 | LW/A-/10 | CHANGE
+wc06-por-11 | Simao | LW/B+/11 | LW/B+/11 | KEEP
+wc06-sui-08 | Raphael Wicky | LW/B+/13 | LW/B+/12 | CHANGE
+wc06-aus-05 | Jason Culina | LW/B+/12 | LW/B+/13 | CHANGE
+wc06-ger-18 | Tim Borowski | LW/B+/14 | LW/B+/14 | KEEP
+wc06-mex-18 | Andres Guardado | LW/B/15 | LW/B/15 | KEEP
+wc06-esp-10 | Jose Antonio Reyes | LW/B-/17 | LW/B-/16 | CHANGE
+wc06-ukr-21 | Ruslan Rotan | LW/B-/16 | LW/B-/17 | CHANGE
+wc06-eng-20 | Stewart Downing | LW/C+/18 | LW/C+/18 | KEEP
+wc06-ecu-07 | Christian Lara | LW/C/19 | LW/C/19 | KEEP
+
+## RW (25명)
+wc06-arg-18 | Maxi Rodriguez | RW/A+/2 | RW/A+/1 | CHANGE
+wc06-por-07 | Luis Figo | RW/A+/1 | RW/A+/2 | CHANGE
+wc06-fra-22 | Franck Ribéry | RW/A/5 | RW/A/3 | CHANGE
+wc06-sui-16 | Tranquillo Barnetta | RW/A-/7 | RW/A-/4 | CHANGE
+wc06-ned-17 | Robin Van Persie | RW/A-/8 | RW/A-/5 | CHANGE
+wc06-eng-07 | David Beckham | RW/A/4 | RW/A-/6 | CHANGE
+wc06-ger-19 | Bernd Schneider | RW/A/6 | RW/A-/7 | CHANGE
+wc06-ecu-16 | Antonio Valencia | RW/B+/10 | RW/A-/8 | CHANGE
+wc06-ita-16 | Mauro Camoranesi | RW/B+/11 | RW/B+/9 | CHANGE
+wc06-ukr-09 | Oleg Husyev | RW/B+/9 | RW/B+/10 | CHANGE
+wc06-esp-17 | Joaquín | RW/B/18 | RW/B+/11 | CHANGE
+wc06-ger-22 | David Odonkor | RW/B-/23 | RW/B+/12 | CHANGE
+wc06-fra-11 | Sylvain Wiltord | RW/B+/12 | RW/B+/13 | CHANGE
+wc06-gha-23 | Haminu Dramani | RW/B/13 | RW/B/14 | CHANGE
+wc06-aus-21 | Mile Sterjovski | RW/B/14 | RW/B/15 | CHANGE
+wc06-swe-21 | Christian Wilhelmsson | RW/B/15 | RW/B/16 | CHANGE
+wc06-esp-11 | Luis Garcia | ST/B/31 | RW/B/17 | CHANGE
+wc06-ned-07 | Dirk Kuyt | RW/B/16 | RW/B/18 | CHANGE
+wc06-aus-20 | Luke Wilkshire | RW/B/17 | RW/B/19 | CHANGE
+wc06-eng-19 | Aaron Lennon | RW/B-/21 | RW/B/20 | CHANGE
+wc06-swe-18 | Mattias Jonson | RW/B-/19 | RW/B-/21 | CHANGE
+wc06-gha-09 | Derek Boateng | RW/B-/20 | RW/B-/22 | CHANGE
+wc06-ukr-15 | Artem Milevskiy | RW/B-/22 | RW/B-/23 | CHANGE
+wc06-mex-21 | Jesus Arellano | RW/C/24 | RW/C/24 | KEEP
+wc06-sui-19 | Valon Behrami | RW/C/25 | RW/C-/25 | CHANGE
+
+## ST (43명)
+wc06-ger-11 | Miroslav Klose | ST/A+/1 | ST/S/1 | CHANGE
+wc06-fra-12 | Thierry Henry | ST/A+/2 | ST/A+/2 | KEEP
+wc06-esp-09 | Fernando Torres | LW/A/3 | ST/A+/3 | CHANGE
+wc06-arg-09 | Hernan Crespo | ST/A+/3 | ST/A+/4 | CHANGE
+wc06-ger-20 | Lukas Podolski | ST/A/4 | ST/A/5 | CHANGE
+wc06-bra-09 | Ronaldo | ST/A/5 | ST/A/6 | CHANGE
+wc06-ecu-21 | Tenorio | ST/A-/11 | ST/A/7 | CHANGE
+wc06-arg-11 | Carlos Tevez | ST/B+/18 | ST/A/8 | CHANGE
+wc06-sui-09 | Alexander Frei | ST/A/6 | ST/A/9 | CHANGE
+wc06-ita-09 | Luca Toni | ST/A/8 | ST/A/10 | CHANGE
+wc06-arg-07 | Javier Saviola | ST/A-/12 | ST/A-/11 | CHANGE
+wc06-ecu-11 | Agustin Delgado | ST/A/7 | ST/A-/12 | CHANGE
+wc06-ukr-07 | Andriy Shevchenko | ST/A-/9 | ST/A-/13 | CHANGE
+wc06-mex-19 | Omar Bravo | ST/A-/10 | ST/A-/14 | CHANGE
+wc06-arg-19 | Lionel Messi | — | ST/B+/15 | ADD
+wc06-ger-10 | Oliver Neuville | ST/B/29 | ST/B+/16 | CHANGE
+wc06-bra-23 | Robinho | ST/B+/23 | ST/B+/17 | CHANGE
+wc06-gha-03 | Asamoah Gyan | ST/B+/17 | ST/B+/18 | CHANGE
+wc06-mex-17 | Jose Fonseca | ST/B+/15 | ST/B+/19 | CHANGE
+wc06-ita-11 | Alberto Gilardino | ST/B+/19 | ST/B+/20 | CHANGE
+wc06-aus-15 | John Aloisi | ST/B+/20 | ST/B+/21 | CHANGE
+wc06-ita-15 | Vincenzo Iaquinta | — | ST/B+/22 | ADD
+wc06-aus-09 | Mark Viduka | ST/B+/21 | ST/B+/23 | CHANGE
+wc06-eng-21 | Peter Crouch | ST/B+/16 | ST/B+/24 | CHANGE
+wc06-ukr-10 | Andriy Voronin | ST/B+/22 | ST/B+/25 | CHANGE
+wc06-swe-11 | Henrik Larsson | ST/B+/14 | ST/B/26 | CHANGE
+wc06-swe-20 | Marcus Allback | ST/B/28 | ST/B/27 | CHANGE
+wc06-por-09 | Pauleta | ST/B/24 | ST/B/28 | CHANGE
+wc06-ecu-10 | Ivan Kaviedes | ST/B/27 | ST/B/29 | CHANGE
+wc06-esp-07 | Raul | ST/B/26 | ST/B/30 | CHANGE
+wc06-ned-09 | Ruud Van Nistelrooij | ST/B/25 | ST/B/31 | CHANGE
+wc06-bra-07 | Adriano | ST/B+/13 | ST/B/32 | CHANGE
+wc06-swe-10 | Zlatan Ibrahimovic | ST/B-/32 | ST/B-/33 | CHANGE
+wc06-eng-09 | Wayne Rooney | ST/B-/33 | ST/B-/34 | CHANGE
+wc06-mex-09 | Jared Borgetti | ST/B-/34 | ST/B-/35 | CHANGE
+wc06-gha-14 | Matthew Amoah | ST/B/30 | ST/B-/36 | CHANGE
+wc06-fra-20 | David Trezeguet | ST/B-/37 | ST/B-/37 | KEEP
+wc06-sui-11 | Marco Streller | ST/B-/35 | ST/B-/38 | CHANGE
+wc06-sui-10 | Daniel Gygax | ST/B-/36 | ST/B-/39 | CHANGE
+wc06-eng-10 | Michael Owen | ST/C+/39 | ST/C+/40 | CHANGE
+wc06-gha-19 | Razak Pimpong | ST/C+/38 | ST/C+/41 | CHANGE
+wc06-por-23 | Helder Postiga | ST/C+/40 | ST/C+/42 | CHANGE
+wc06-ukr-20 | Oleksiy Belik | ST/C/41 | ST/C/43 | CHANGE
+
+[3] 포지션 변경 근거
+실제 경기 전술 슬롯을 우선하되 경기별 원본 positionCode 및 출전 이벤트는 보존. positionSource.assessment에 tactical_role_mapping 및 근거 추가. 단순 등록 주 포지션을 대회 포지션으로 전용하지 말 것.
+wc06-ukr-02 | Andriy Nesmachnyi | CB → LB | 우크라이나 백포 왼쪽 풀백. 일부 원시 데이터 CB 분류와 달리 스페인·사우디·이탈리아전 등 실제 측면 역할을 우선.
+wc06-ned-03 | Khalid Boulahrouz | CB → RB | 아르헨티나전 CB 90분이나 세르비아·코트디부아르 교체 및 포르투갈전 주로 우측 풀백; 양쪽 포지션 수행, RB로 분류.
+wc06-mex-07 | Zinha | CM → CAM | La Volpe 체제의 창조적 공격형 미드필더/공격 연결, 전진형 역할을 기준으로 CAM.
+wc06-mex-08 | Pavel Pardo | CM → DM | 멕시코 중원 밑에서 배급·수비 균형을 맡은 깊은 플레이메이커로 DM.
+wc06-esp-09 | Fernando Torres | LW → ST | 4-3-3의 중앙 스트라이커. 원시 LW 코드가 실제 공격 배치와 상충.
+wc06-esp-21 | David Villa | RW → LW | 토레스 중앙, 비야 왼쪽에서 안으로 파고드는 공격수.
+wc06-esp-11 | Luis Garcia | ST → RW | 토레스 중앙, 루이스 가르시아 오른쪽 공격 슬롯. 시즌 일반 포지션과 실제 대회 전술 분리.
+
+[4] 추가 후보 4명 / 제외 0명
+ID는 기존 국가·등번호 패턴(wc06-xxx-NN)으로 확정. 메타데이터는 아래 값 사용. appearances/starts/minutes는 기존 저장소 누락 명단 명목 분 및 외부 실제 출전 확인 기준. 외부 ID·matchLogs는 Fjelstul 선수/등록/출전/교체 원자료에서 국가·등번호·생년월일로 정확히 조인해 추가(식별자 임의 생성 금지, 경기력 재평가 아님). 기존 후보 제한에서 실제 역할 및 기여에 따른 예외 추가; 기존 후보 강제 탈락 없음. 검증 후 meta.verification.selectedCandidates=279 및 omittedAppearedPlayers 4건 제거, appearedPlayerPool=311 유지. 기존 검증 불일치가 발견되면 해당 원시 기록만 정정하고 확정 티어·순위는 임의 변경 금지.
+wc06-arg-19 | name/nameOriginal=Lionel Messi | nameKo=리오넬 메시 | born=1987-06-24 | club=ARG | nationalTeam=Argentina | clubAtTournament=Barcelona | shirtNumber=19 | position=ST | role=rotation | appearances=3 | starts=1 | minutes=121 | goals=1 | redCards=0 | tier=B+ | rank=15 | teamMinutes=510 | 근거=세르비아몬테네그로전 교체 1골과 공격 전개, 네덜란드전 선발, 멕시코전 교체. 대회 당시의 짧지만 뚜렷한 기여만 평가.
+wc06-arg-13 | name/nameOriginal=Lionel Scaloni | nameKo=리오넬 스칼로니 | born=1978-05-16 | club=ARG | nationalTeam=Argentina | clubAtTournament=West Ham United (loan from Deportivo La Coruña) | shirtNumber=13 | position=RB | role=rotation | appearances=1 | starts=1 | minutes=120 | goals=0 | redCards=0 | tier=B | rank=17 | teamMinutes=510 | 근거=멕시코전 120분 선발 우측 수비. 후보 풀에 포함할 만한 토너먼트 실출전.
+wc06-ita-06 | name/nameOriginal=Andrea Barzagli | nameKo=안드레아 바르찰리 | born=1981-05-08 | club=ITA | nationalTeam=Italy | clubAtTournament=Palermo | shirtNumber=6 | position=CB | role=rotation | appearances=2 | starts=1 | minutes=124 | goals=0 | redCards=0 | tier=B | rank=35 | teamMinutes=690 | 근거=호주전 교체 및 우크라이나전 선발, 실제 중앙수비 교체 자원. 무실점은 단독 공로가 아님.
+wc06-ita-15 | name/nameOriginal=Vincenzo Iaquinta | nameKo=빈첸초 이아퀸타 | born=1979-11-21 | club=ITA | nationalTeam=Italy | clubAtTournament=Udinese | shirtNumber=15 | position=ST | role=rotation | appearances=5 | starts=0 | minutes=187 | goals=1 | redCards=0 | tier=B+ | rank=22 | teamMinutes=690 | 근거=가나전 교체 득점 및 다섯 경기 교체 출전, 준결승에서도 공격 자원으로 활용.
+신규 4명 source: RSSSF 대회 경기·선수단, FBref Argentina/Italy 팀 통계, Gazzetta 아르헨티나 등번호, Fjelstul 원자료(아래 URL). FBref 분 수는 공급자별 차이가 있어 기존 명목 분을 유지. 스칼로니의 당시 소속은 웨스트햄 임대(원소속 데포르티보)이며 기존 clubAtTournament 표기 관례에 따라 West Ham United로 정규화 가능.
+
+[5] 감독 최종 순위 / 기존 통합값 대조
+ID | 이름 | 팀 | 기존 티어/순위 | 확정 티어/순위 | 전술 | 판단 근거
+모든 감독은 실제 적격팀 matches에서 추출하고 manager-master의 신원과 대조함. 공동·임시 감독 없음. 기존 월드컵 파일 evaluations는 빈 배열, 통합 초안에만 값이 있음.
+m-fjelstul-225 | Marcello Lippi | ITA | S/1 | S/1 | 4-4-1-1 / 4-2-3-1 | 다양한 공격 조합과 부상·징계 대응, 균형 잡힌 수비 조직, 독일전 연장 공격적 교체. 우승 자체뿐 아니라 전술·운영의 완성도. | bestManager=true
+m-fjelstul-204 | Jürgen Klinsmann | GER | A+/2 | A+/2 | 4-4-2 | 개최국 이점은 감안. 빠른 공격 전개와 젊은 선수 기용, 조별 3승과 3위. 준결승 프링스 결장 대응에는 한계. | bestManager=false
+m-fjelstul-389 | Luiz Felipe Scolari | POR | A+/4 | A+/3 | 4-2-3-1 | 중앙 보호와 측면 공격을 조합해 4강, 네덜란드 및 잉글랜드전 수적·전술적 대응. 후반 토너먼트 득점 부족. | bestManager=false
+m-fjelstul-105 | Raymond Domenech | FRA | A+/3 | A+/4 | 4-2-3-1 | 조별 부진 이후 지단 중심 4-2-3-1과 중원 보호로 스페인·브라질·포르투갈 격파. 초반 운영 및 선수 의존 감점. | bestManager=false
+m-fjelstul-168 | Guus Hiddink | AUS | A/5 | A+/5 | 3-4-2-1 / 4-3-3 | 상대별 백스리·백포 전환, 일본전 교체로 역전, 크로아티아전 무승부로 16강. 이탈리아전까지 경쟁력, 전력 대비 큰 성과. | bestManager=false
+m-fjelstul-107 | Ratomir Dujković | GHA | A/6 | A+/6 | 4-4-2 | 첫 본선에서 체코·미국을 제압, 역동적인 중원 압박과 전환. 브라질전 마무리 및 뒷공간 관리 한계. | bestManager=false
+m-fjelstul-210 | Köbi Kuhn | SUI | A/7 | A/7 | 4-4-2 | 조별 1위 및 본선 무실점, 촘촘한 수비 구조. 우크라이나전 득점 실패와 승부차기 탈락. | bestManager=false
+m-fjelstul-050 | Oleg Blokhin | UKR | A-/9 | A/8 | 4-4-2 | 첫 본선 8강, 스페인전 대패 후 수비 재정비. 스위스전 견고했으나 전방 창조성과 이탈리아전 대응 부족. | bestManager=false
+m-fjelstul-413 | Luis Fernando Suárez | ECU | A-/8 | A/9 | 4-4-2 | 폴란드·코스타리카전 승리로 사상 첫 16강, 잉글랜드전도 경쟁력. 독일전 로테이션과 공격 마무리 한계. | bestManager=false
+m-fjelstul-315 | José Pékerman | ARG | A-/10 | A-/10 | 4-3-1-2 / 4-4-2 | 리켈메 중심 유기적 공격과 조별 선전. 독일전 리켈메 교체 이후 공격 주도권 약화, 승부차기 탈락. | bestManager=false
+m-fjelstul-211 | Ricardo La Volpe | MEX | B+/12 | B+/11 | 3-5-2 | 스리백과 전진형 윙백 활용, 아르헨티나에 연장까지 경쟁. 조별 성과 및 마무리 기복. | bestManager=false
+m-fjelstul-018 | Luis Aragonés | ESP | B/14 | B+/12 | 4-3-3 | 조별 3승과 공격적 4-3-3, 프랑스전 중원·수비 전환 문제로 16강 탈락. | bestManager=false
+m-fjelstul-443 | Marco van Basten | NED | B/13 | B/13 | 4-3-3 | 조별 무패, 로번 중심 폭과 전진. 포르투갈전 마무리와 경기 통제 부족. | bestManager=false
+m-fjelstul-212 | Lars Lagerbäck | SWE | B/15 | B/14 | 4-4-2 | 조별 무패, 조직적인 4-4-2. 독일전 초반 실점과 퇴장 이후 대응 한계. | bestManager=false
+m-fjelstul-118 | Sven-Göran Eriksson | ENG | B+/11 | B-/15 | 4-4-2 / 4-1-4-1 | 8강까지 무패이나 가용 전력 대비 공격 조직과 중원 조합 미흡, 루니 퇴장 이후 득점 실패. | bestManager=false
+m-fjelstul-311 | Carlos Alberto Parreira | BRA | B-/16 | B-/16 | 4-2-2-2 / 4-3-2-1 | 조별 3승과 16강 승리에도 스타 조합의 간격·압박·수비 전환 문제, 프랑스전 공격 무력화. | bestManager=false
+Best Manager: m-fjelstul-225 | Marcello Lippi | ITA | S / 1. World Manager 통합 평가에는 월드컵 감독을 넣지 않는다. 기존 타 대회 감독 및 world 필드 변경 금지. data/manager-assessments.json의 해당 edition rankings, status 및 held(빈 배열)와 개별 대회 evaluations를 동기화. 기존 스키마의 id, team, tier, rank, tactic, reason, sources, bestManager 활용.
+
+[6] 대표 포메이션 및 Best XI (확정)
+formation=4-4-2 diamond (4-3-1-2)
+대회에서 널리 활용된 4-4-2 계열. 중앙의 압축과 지단의 자유로운 창조적 역할, 측면 폭을 풀백이 제공. 기존 representative formation 유지. 선수의 position은 전술 슬롯과 별개. 기존 bestXi 배열의 position/playerId/id/nameKo/name/nationalTeam/tier/rank 구조를 유지.
+GK | wc06-ita-01 | Gianluigi Buffon | GK/S/1
+RB | wc06-ita-19 | Gianluca Zambrotta | RB/A+/1
+RCB | wc06-ita-05 | Fabio Cannavaro | CB/S/1
+LCB | wc06-fra-15 | Lilian Thuram | CB/A+/2
+LB | wc06-ger-16 | Philipp Lahm | LB/A+/1
+DM | wc06-ita-21 | Andrea Pirlo | DM/S/1
+RCM | wc06-fra-04 | Patrick Vieira | CM/A+/1
+LCM | wc06-bra-11 | Ze Roberto | CM/A+/2
+CAM | wc06-fra-10 | Zinedine Zidane | CAM/S/1
+RST | wc06-ger-11 | Miroslav Klose | ST/S/1
+LST | wc06-fra-12 | Thierry Henry | ST/A+/2
+전술 슬롯 저장 시 기존 배열 순서와 렌더러를 존중: RCB/LCB는 position=CB, RCM/LCM은 CM, RST/LST는 ST로 표기하되 배열 순서를 위와 같이 유지. 필요하다면 기존 스키마에 이미 있는 슬롯 필드만 사용. 기존 XI 대비 Grosso → Lahm, Ballack → Zé Roberto; 나머지 유지. Lahm의 690분과 지속적 공격·수비 기여, Zé Roberto의 전진·압박·커버를 선택. Grosso의 결정적 순간 기여는 A+ 인정. Henry는 단독 최전방에서 연계·움직임과 토너먼트 영향력, Klose는 제공권·공간 침투와 5골. Torres는 높은 경기력과 득점 효율로 A+이나 더 짧은 표본과 역할 조합에서 근소 열세.
+
+[7] Competition Top Class / elite / World Collection 후보 자격
+Top Class 기존 99 → 확정 103; 신규 진입 11, 탈락 7. topClass 전체 ID 목록(포지션 순, 순위 오름차순):
+GK: wc06-ita-01, wc06-por-01, wc06-ger-01, wc06-ukr-01, wc06-arg-01, wc06-ned-01, wc06-sui-01, wc06-bra-01, wc06-fra-16, wc06-mex-01, wc06-gha-22, wc06-swe-01
+CB: wc06-ita-05, wc06-fra-15, wc06-ita-23, wc06-arg-02, wc06-por-16, wc06-mex-04, wc06-eng-06, wc06-fra-05, wc06-por-05, wc06-eng-05, wc06-bra-03, wc06-sui-04, wc06-ger-17, wc06-sui-20, wc06-gha-05, wc06-mex-03, wc06-aus-02, wc06-bra-04, wc06-ned-13, wc06-arg-06
+LB: wc06-ger-16, wc06-ita-03, wc06-arg-03, wc06-fra-03, wc06-eng-03, wc06-sui-03
+RB: wc06-ita-19, wc06-fra-19, wc06-por-13, wc06-esp-15, wc06-sui-23, wc06-ecu-04
+DM: wc06-ita-21, wc06-ita-08, wc06-gha-08, wc06-fra-06, wc06-ger-08, wc06-arg-08, wc06-eng-16, wc06-sui-06, wc06-esp-14, wc06-ukr-04, wc06-aus-13, wc06-ecu-14
+CM: wc06-fra-04, wc06-bra-11, wc06-gha-10, wc06-por-18, wc06-ger-13, wc06-gha-11, wc06-esp-18, wc06-esp-08, wc06-arg-05
+CAM: wc06-fra-10, wc06-arg-10, wc06-ita-10, wc06-aus-04, wc06-por-20, wc06-bra-08
+LW: wc06-ned-11, wc06-por-17, wc06-esp-21, wc06-ger-07, wc06-ita-20, wc06-ecu-08, wc06-fra-07, wc06-ukr-19, wc06-eng-11, wc06-swe-09
+RW: wc06-arg-18, wc06-por-07, wc06-fra-22, wc06-sui-16, wc06-ned-17, wc06-eng-07, wc06-ger-19, wc06-ecu-16
+ST: wc06-ger-11, wc06-fra-12, wc06-esp-09, wc06-arg-09, wc06-ger-20, wc06-bra-09, wc06-ecu-21, wc06-arg-11, wc06-sui-09, wc06-ita-09, wc06-arg-07, wc06-ecu-11, wc06-ukr-07, wc06-mex-19
+elite 기존 28 → 확정 29 (S/A+): wc06-ita-01, wc06-por-01, wc06-ger-01, wc06-ita-05, wc06-fra-15, wc06-ita-23, wc06-arg-02, wc06-por-16, wc06-ger-16, wc06-ita-03, wc06-ita-19, wc06-ita-21, wc06-ita-08, wc06-gha-08, wc06-fra-06, wc06-fra-04, wc06-bra-11, wc06-gha-10, wc06-por-18, wc06-ger-13, wc06-fra-10, wc06-arg-10, wc06-ned-11, wc06-arg-18, wc06-por-07, wc06-ger-11, wc06-esp-09, wc06-fra-12, wc06-arg-09
+Top Class 진입(월드컵 출처 후보 자격 신규):
++ wc06-gha-22 | Richard Kingson | B+ → A-
++ wc06-swe-01 | Andreas Isaksson | B+ → A-
++ wc06-sui-03 | Ludovic Magnin | B+ → A-
++ wc06-esp-15 | Sergio Ramos | B+ → A-
++ wc06-sui-23 | Philipp Degen | B+ → A-
++ wc06-ecu-04 | Ulises De La Cruz | B+ → A-
++ wc06-aus-13 | Vince Grella | B+ → A-
++ wc06-ecu-14 | Segundo Castillo | B+ → A-
++ wc06-esp-18 | Cesc Fabregas | B+ → A-
++ wc06-ecu-16 | Antonio Valencia | B+ → A-
++ wc06-arg-11 | Carlos Tevez | B+ → A
+Top Class 이탈(월드컵 출처 후보 자격 제거):
+- wc06-aus-01 | Mark Schwarzer | A- → B+
+- wc06-ger-21 | Christoph Metzelder | A- → B+
+- wc06-ecu-03 | Ivan Hurtado | A- → B+
+- wc06-ita-13 | Alessandro Nesta | A- → B+
+- wc06-ned-05 | Giovanni Van Bronckhorst | A- → B+
+- wc06-eng-04 | Steven Gerrard | A- → B+
+- wc06-aus-10 | Harry Kewell | A- → B+
+World Collection 2005-06: 위의 +11/-7은 2006 월드컵 출처의 후보 자격 변경으로 확정. 타 리그·유럽대항전 자격 및 기존 독립 World 등급은 별개. World-index의 기존 source eligibility/pendingCompetitionCandidateSync 메타 규칙에 따라 해당 edition 출처만 기록/연결. 신규 World 등급 생성 금지; 이미 등급이 있으면 유지, 없으면 별도 pending으로 표시. World Class, World Best XI, Hall of Fame, World Manager 데이터는 변경 금지. 월드컵 출처 이탈만으로 World 등급/선수 기록을 삭제하지 말 것. 확인된 World identity: Sergio Ramos world-sergioramos-1986-03-30, Cesc Fàbregas world-cescfabregas-1987-05-04, Antonio Valencia world-antoniovalencia-1985-08-04, Carlos Tévez world-carlostevez-1984-02-05 (2005-06 표시 candidates에는 없음; 압축된 전체 독립 평가 파일까지 확인된 것은 아님). Nesta world-alessandronesta-1976-03-19 및 Gerrard world-stevengerrard-1980-05-30은 기존 2005-06 표시 candidates에 존재하므로 유지. 나머지 정확한 World ID 확인 전 신규 ID 추측 금지; 원본 대회 ID로 pending 처리 및 이름·생년월일 기반 검증. 기존 유지 Top Class 92명 중 티어/순위 변경도 해당 월드컵 출처 값만 동기화.
+
+[8] 주요 독립 판단 및 공통 근거
+- S: Buffon, Cannavaro, Pirlo, Zidane, Klose. 골든볼 수상과 별개로 지단은 토너먼트의 창조성과 영향력으로 S, 결승 퇴장 및 조별 결장은 감점했으나 티어를 내릴 만큼 전반 기여가 낮지 않음. Cannavaro는 수비 지휘와 대회 평점 최상위, Buffon은 야신상과 5경기 무실점, Pirlo는 후방 빌드업·세트피스·준결승 결정적 창조, Klose는 득점왕 및 전방 연계.
+- Materazzi: 득점 2, 결승 동점골과 높은 동시대 평가, 호주전 퇴장 및 짧은 표본을 고려해 A+. Thuram은 지속적 안정성으로 CB 2위. Ricardo는 승부차기 선방과 안정성, Lehmann은 독일전 장기 기여와 승부차기 선방. Shovkovskyi는 스위스전 승부차기 포함, 스페인전 대패를 감안해 A.
+- Essien·Appiah·Muntari는 가나의 역동적 중원과 강호 상대 성과, 당시 언론 평가가 강하게 지지. Tévez는 제한된 선발 횟수에도 독일전 포함 돌파·압박과 경기 영향력으로 A. Riquelme는 창조와 조율, Totti는 실제 기여와 불완전한 경기 체력의 균형으로 A.
+- Fabregas는 스페인 중원 전진과 대회 당시 좋은 평가로 A-. Nesta는 좋은 경기력에도 197분의 짧은 기여로 B+; 부상 자체를 부진으로 해석하지 않음. Gerrard는 두 골과 활동량에도 잉글랜드 중원 구성·경기력 기복으로 B+; Lampard는 득점 없는 반복 슈팅과 효율 저하로 B. Ronaldinho, Roberto Carlos, Adriano 등은 기존 커리어 명성 미반영.
+- 16강 탈락 국가라도 개인 기여로 상위 티어 허용: Robben의 돌파, Ecuador Méndez·Valencia·Castillo, 스위스 Vogel·Senderos·Barnetta, 호주 Cahill·Grella, 멕시코 Márquez 등을 별도 평가.
+- 하위 티어는 주로 짧은 교체 출전 및 제한된 역할을 반영. D를 부여할 정도의 확실한 현저한 부진 근거는 없다고 판단.
+- 후보 36명 중 추가하지 않은 32명은 종전 자리 제한 및 실제 기여를 고려. Vashchuk은 212분과 퇴장, 기존 CB 경쟁력 비교에서 제외된 상태 유지; Nuno Gomes, Inzaghi, Fred 등의 득점은 제한된 출전과 함께 고려. Albelda는 1선발 125분, 기존 DM 경쟁 구성을 바꿀 정도는 아님. 해당 판단은 후보 범위에 관한 결정이며 비선정 선수에게 별도의 확정 순위를 부여하지 않음.
+
+[9] 실제 확인 출처 URL (공동 자료)
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/worldcup-2006.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/managers/worldcup-2006.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/fa9cb7bd11097ab56f01a1ca5bc7a5db27b8863b/README.md
+https://rsssf.org/tables/2006full.html — 대회 기록 및 공식 개인상 재수록
+https://football-ratings.blogspot.com/2022/12/average-ratings-2006-world-cup.html — 8개 이탈리아 당대 매체 평균의 2022년 재집계, 최소 3회 평가 선수 중심. 단독 최종 기준 아님.
+https://www.irishtimes.com/sport/soccer/seven-italy-players-in-fifa-s-all-star-squad-1.1188573 — 2006년 7월 7일 FIFA TSG 올스타 발표 보도
+https://www.oneindia.com/2006/07/07/seven-italians-in-fifas-all-star-squad-1152283095.html — 23인 올스타 명단
+https://inside.fifa.com/en/tournaments/mens/worldcup/2006germany/news/world-cup-at-home-azzurri-late-show-dashes-german-dreams-3070918 — FIFA 준결승 회고
+https://www.theguardian.com/football/2006/jul/11/worldcup2006.sport — 리피 전술 결산
+https://www.theguardian.com/football/2006/jul/09/worldcup2006.sport — 리피 경기 운영
+https://totalfootballanalysis.com/match-analysis/fifa-world-cup-2006-italy-vs-france-tactical-analysis-tactics — 결승 전술
+https://fbref.com/en/comps/1/2006/stats/2006-World-Cup-Stats — 선수 통계 색인
+https://fbref.com/en/squads/f9fddd6e/2006/c1/Argentina-Men-Stats-World-Cup — 신규 후보 출전
+https://fbref.com/en/squads/998c5958/2006/Italy-Men-Stats — 신규 후보 출전
+https://www.gazzetta.it/Speciali/Mondiale_2006/squadre/rosa_argentina.shtml — 아르헨티나 등록 명단
+https://www.planetworldcup.com/CUPS/2006/squad_arg06.html — 아르헨티나 신원 및 당시 소속
+https://rsssf.org/miscellaneous/wcwinners.html — 이탈리아 신원 및 당시 소속
+https://www.oneindia.com/2006/05/24/spain-coach-put-emphasis-on-tactical-flexibility-1148487528.html — 스페인 중앙 토레스와 측면 비야·가르시아
+https://www.rsssf.org/tables/2006full.html — 실제 선발 명단
+https://historicalsoccer.com/world-cup/2006/matches/portugal-vs-netherlands — 불라루즈 RB
+https://historicalsoccer.com/world-cup/2006/matches/netherlands-vs-argentina — 불라루즈 CB
+https://www.transfermarkt.com/espana_ucrania/aufstellung/spielbericht/49239 — 네스마치니 LB
+https://api.zafronix.com/wc-explorer/matches/2006-058/ — 이탈리아전 네스마치니 LB
+Fjelstul 원자료는 저장소 출전 기록의 출처로 확인(원본 CSV 전체를 이번에 재다운로드하지 않음):
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/players.csv
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/squads.csv
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/player_appearances.csv
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/substitutions.csv
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/goals.csv
+https://github.com/jfjelstul/worldcup/blob/master/data-csv/bookings.csv
+
+[10] 수정 전담 GPT 실행 지시
+1. 최신 main과 기준 SHA 및 확정 수정값 대조. 변경이 겹칠 경우 최신 데이터의 정상 부분 보존, 해당 대회 확정값만 반영.
+2. 위 전체 목록의 최종 티어·순위 및 포지션을 그대로 적용. 기존 평가와 같아도 평가 완료로 처리. 신규 후보는 신원·출전 데이터를 검증 조인하고 지정 값 적용. 평가 재수행 금지.
+3. 관련 선수 데이터·프로필·topClass·elite·Best XI·감독 개별/통합 평가 및 World 후보 자격 출처를 동기화. 포지션별 순위 연속성 및 기존 참조 ID 보존.
+4. 다른 대회의 평가, 정상 기록, 통합 World 평가, World XI, World Manager, Hall of Fame 보호. 사용자 승인/공개 규칙 준수.
+5. 데이터 정합성, 티어, 순위, XI 11명, 감독 16명 및 Best Manager 1명, 평가자 수·후보 수·Top Class 및 파생 데이터 일치 검증. 원시 기록 확인과 평가 재실행은 구분.
+6. 기존 테스트 및 해당 대회 검증 실행.
+7. 커밋 및 PR 생성.
+8. 승인·필요 검증을 거쳐 main에 병합.
+9. 기존 GitHub Pages main 배포 방식으로 배포.
+10. 실제 데이터 및 사이트 반영 확인하고 결과 보고.
+이번 평가 채팅은 GitHub 조회만 수행; 저장소 수정·테스트·커밋·PR·배포를 수행하지 않음.
