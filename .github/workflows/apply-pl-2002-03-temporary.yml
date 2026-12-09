@@ -1,0 +1,93 @@
+name: Apply PL 2002-03 authorized rank fix
+on:
+  push:
+    branches: [apply/pl-2002-03-authorized-rank-fix]
+    paths: ['.github/workflows/apply-pl-2002-03-temporary.yml']
+permissions:
+  contents: write
+concurrency:
+  group: apply-pl-2002-03
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sync and fetch pinned result commits
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git merge --no-edit origin/main
+          for season in 2002-03; do git fetch origin "refs/heads/archive-eval/premierleague-$season"; done
+      - name: Apply exact sources, validate and isolate season conflicts
+        run: python3 scripts/apply-pl-2002-03-temporary.py
+      - name: Rebuild derived files and run existing archive checks
+        run: |
+          set -euo pipefail
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-held-same-date-groups.mjs
+          node scripts/verify-world-integration.mjs
+          # Run the unchanged historical verifier on both the exact baseline and candidate.
+          # An unrelated pre-existing discrepancy is documented, not repaired or suppressed.
+          git worktree add --detach /tmp/pl-baseline HEAD
+          set +e
+          (cd /tmp/pl-baseline && node scripts/verify-premierleague.mjs) > /tmp/pl-baseline-check.json
+          before=$?
+          node scripts/verify-premierleague.mjs > /tmp/pl-candidate-check.json
+          after=$?
+          set -e
+          cat /tmp/pl-baseline-check.json /tmp/pl-candidate-check.json
+          python3 - "$before" "$after" <<'PY'
+          import json,sys,pathlib
+          a=json.load(open('/tmp/pl-baseline-check.json')); b=json.load(open('/tmp/pl-candidate-check.json'))
+          assert a==b,(a['errors'],b['errors'])
+          assert sys.argv[1]==sys.argv[2]
+          assert a['errors'] in ([],['2014-15: entrant count/duplicates'])
+          pathlib.Path('/tmp/pl-historical-check.json').write_text(json.dumps({'baselineExit':int(sys.argv[1]),'candidateExit':int(sys.argv[2]),'identicalResults':True,'preExistingErrors':a['errors']}))
+          PY
+          git worktree remove /tmp/pl-baseline
+          git diff --exit-code -- data/world-candidate-ratings.json.gz
+      - name: Commit verified data with exact source receipts
+        run: |
+          set -euo pipefail
+          git add data/premierleague-*.json data/managers/premierleague-*.json data/manager-assessments.json data/world-index.json data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/premierleague-*-final-evaluation-20261210.txt scripts/verify-pl-*-draft.mjs
+          git diff --cached --check
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          paths=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          receipts=json.loads(pathlib.Path("/tmp/pl-receipts.json").read_text())
+          allowed={"data/manager-assessments.json","data/world-index.json","data/managers/index.json","data/managers/coverage.json","audit/world-candidate-evidence-2-1-0.json.gz","audit/world-candidate-evidence-summary-2-1-0.json"}
+          specific={}
+          for r in receipts:
+              s=r["season"]; key="premierleague-"+s
+              specific[s]={"data/"+key+".json","data/managers/"+key+".json","audit/"+key+"-final-evaluation-20261210.txt","scripts/verify-pl-"+s+"-draft.mjs"}
+              allowed.update(specific[s])
+          assert all(p in allowed or p.startswith("data/players/") for p in paths),paths
+          for r in receipts:
+              key="premierleague-"+r["season"]; p=pathlib.Path("audit/evaluation-applied/"+key+".json")
+              assert not p.exists()
+              p.parent.mkdir(parents=True,exist_ok=True)
+              other=set().union(*(v for k,v in specific.items() if k!=r["season"]))
+              r["changedPaths"]=sorted([x for x in paths if x not in other]+[str(p)])
+              r["verificationSummary"].update(existingTests="targeted and core passed; additional historical verifier baseline comparison recorded",historicalVerifier=json.loads(pathlib.Path("/tmp/pl-historical-check.json").read_text()),derivedIndexes="rebuilt",deployment="not asserted")
+              p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+          print("VERIFIED", [r["season"] for r in receipts], "HELD",pathlib.Path("/tmp/pl-failures.json").read_text())
+          PY
+          git add audit/evaluation-applied/premierleague-*.json
+          git diff --cached --check
+          git commit -m 'Apply PL 2002-03 with authorized CM rank correction'
+          git rm .github/workflows/apply-pl-2002-03-temporary.yml scripts/apply-pl-2002-03-temporary.py
+          git commit -m 'Remove isolated apply runner before PR'
+          git push origin HEAD:refs/heads/apply/pl-2002-03-authorized-rank-fix
