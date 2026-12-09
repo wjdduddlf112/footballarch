@@ -74,7 +74,7 @@ function selfTest(){
  delete e.players.b["2010-11"].performance;
  o=evaluate(a,"laliga","2012-13",e);assert(o.players[0].proposedRank===null,"incomplete cohort must not rank");
  let rejected=false;try{evaluate(a,"laliga","2011-12")}catch{rejected=true}assert(rejected,"scope check");
- return "7 assertions passed (synthetic fixtures)";
+ return "9 assertions passed (synthetic fixtures)";
 }
 const [competition, season, evidencePath] = process.argv.slice(2);
 if (competition === '--self-test') { console.log(selfTest()); } else {
