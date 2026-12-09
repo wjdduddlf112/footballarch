@@ -51,7 +51,7 @@ for(const [i,y] of years.entries()){
  assert.equal(d.topClass.length,104);assert.equal(d.elite.length,20);
  assert.equal(d.meta.verification.omittedAppearedPlayers.length,44);assert.equal(new Set(d.players.map(p=>p.externalPlayerId)).size,255);
  const xi=[...spec.matchAll(/^(GK|RB|CB-R|CB-L|LB|DM|CM|RW|LW|ST-SS|ST-CF) \| (wc-[^ ]+) \| .*? \| primaryPosition=(\w+) \| tier=([SABCD][+-]?) \| positionRank=(\d+)$/gm)];
- assert.equal(xi.length,11);assert.deepEqual(d.bestXi.map(p=>[p.position,p.playerId,p.tier,p.rank]),xi.map(r=>[r[1].split('-')[0],r[2],r[4],Number(r[5])]));
+ assert.equal(xi.length,11);const pitchOrder=[...xi];const right=pitchOrder.findIndex(r=>r[1]==='CB-R'),left=pitchOrder.findIndex(r=>r[1]==='CB-L');[pitchOrder[right],pitchOrder[left]]=[pitchOrder[left],pitchOrder[right]];assert.deepEqual(d.bestXi.map(p=>[p.position,p.playerId,p.tier,p.rank]),pitchOrder.map(r=>[r[1].split('-')[0],r[2],r[4],Number(r[5])]));
  const managers=JSON.parse(fs.readFileSync('data/managers/worldcup-2002.json','utf8'));const assessments=JSON.parse(fs.readFileSync('data/manager-assessments.json','utf8'));
  const mrows=[...spec.matchAll(/^(\d{2}) \| (m-fjelstul-\d+) \| (\w+) \| (.*?) \| 기존 .*? → ([SABCD][+-]?):(\d+) \| (.*?) \| (.*)$/gm)];
  assert.equal(mrows.length,17);assert.deepEqual(managers.evaluations.map(p=>[p.id,p.team,p.tier,p.rank,p.tactic,p.reason]),mrows.map(r=>[r[2],r[3],r[5],Number(r[6]),r[7],r[8]]));assert.deepEqual(managers.evaluations,assessments.editions['worldcup-2002'].rankings);assert.deepEqual(managers.evaluations.filter(p=>p.bestManager).map(p=>p.id),['m-fjelstul-168']);assert.deepEqual(d.matches,b.matches);assert.deepEqual(d.awards,b.awards);
