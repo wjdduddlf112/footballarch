@@ -133,7 +133,7 @@ def main():
         ev=p.get("evidence") or {}
         current={"starts":p.get("leagueStarts"),"appearances":p.get("leagueAppearances"),"minutes":p.get("leagueMinutes"),"goals":p.get("leagueGoals"),"goalsConceded":p.get("leagueGoalsConceded")}
         prior=[x for x in (ev.get("priorSeasons") or []) if isinstance(x,dict)]
-        records=[(args.season,ev.get("seasonPrimarySource"),current)]+[(x.get("season"),x.get("source"),x) for x in prior]
+        records=[(args.season,ev.get("seasonPrimarySource") or ev.get("currentSeason") or (data["meta"].get("playerCandidateSources") or {}).get(p.get("clubId") or p.get("club")),current)]+[(x.get("season"),x.get("source"),x) for x in prior]
         for season,url,stored in records:
             if season not in {args.season, *[f"{int(args.season[:4])-i}-{(int(args.season[:4])-i+1)%100:02d}" for i in (1,2)]}:
                 continue
