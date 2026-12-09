@@ -40,7 +40,7 @@ try{
     const headers=await row.locator("xpath=ancestor::table").locator("thead th").allTextContents();
     const cells=await row.locator("td").allTextContents();
     for(const [col,val] of [["생년월일",player.born],["선발",player.leagueStarts],["출전",player.leagueAppearances],
-      ["시간 (분)",player.leagueMinutes],["득점",player.leagueGoals],["실점 (GK)",player.position==="GK"?player.leagueGoalsConceded:null],["도움",player.leagueAssists]]){
+      ["시간",player.leagueMinutes],["득점",player.leagueGoals],["실점 (GK)",player.position==="GK"?player.leagueGoalsConceded:null],["도움",player.leagueAssists]]){
      if(val!=null)assert.equal(cells[headers.indexOf(col)],String(val),season+" "+player.id+" "+col);
      else if(headers.includes(col))assert.equal(cells[headers.indexOf(col)],"—",season+" "+player.id+" "+col);
     }

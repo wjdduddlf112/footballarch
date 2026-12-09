@@ -1,5 +1,5 @@
 import {visibleStatFields} from "./stat-display.mjs?v=20261207-minutes";
-import {competitions, escape, gridTable, positions, profileLink, seasonLink, tierBadge, tiers, originalLabel} from "./archive.mjs?v=20261205-stability";
+import {competitions, escape, gridTable, positions, profileLink, seasonLink, tierBadge, tiers, originalLabel, normalizeTier} from "./archive.mjs?v=20261205-stability";
 import {canonicalClub, loadEmblems, loadPhotos, nationality, nationalityName, photoCredit, playerPhoto, teamName} from "./emblems.mjs?v=20261205-stability";
 import {directorySearch, loadDirectory, loadPlayer, prepareDirectorySearch} from "./player-data.mjs?v=20261205-stability";
 import {teamMarkup} from "./season.mjs?v=20261207-minutes";
@@ -92,7 +92,7 @@ function careerTimeline(rows) {
   return `<div class="career-timeline">${byCompetition.map(id => {
     const series = rows.filter(row => row.competition === id).slice().reverse();
     return `<div><h3>${escape(competitions[id])}</h3><div class="timeline-strip">${series.map(r =>
-      `<a href="${escape(seasonLink(r.competition,r.season))}" title="${escape([recordLabel(r),r.team,r.position,r.tier].join(" · "))}">
+      `<a href="${escape(seasonLink(r.competition,r.season))}" title="${escape([recordLabel(r),r.team,r.position,normalizeTier(r.tier)].join(" · "))}">
       <span>${escape(r.season.slice(0,4))}</span>${tierBadge(r.tier)}<small>${escape(r.position)}</small></a>`).join("")}</div></div>`;
   }).join("")}</div>`;
 }
@@ -118,8 +118,8 @@ function worldTimeline(history) {
   return range + legend + (history.timeline.length ?
     `<div class="world-history-grid">${history.timeline.map(({season,state,selection}) => {
       const displayState = state === "unknown" ? "unlisted" : state;
-      const label = season + " · " + labels[displayState] + (selection?.tier ? " · " + selection.tier : "");
-      const inner = `<span>${escape(season)}</span><strong>${marks[displayState]}</strong>${selection?.tier ? `<small>${escape(selection.tier)}</small>` : ""}`;
+      const label = season + " · " + labels[displayState] + (selection?.tier ? " · " + normalizeTier(selection.tier) : "");
+      const inner = `<span>${escape(season)}</span><strong>${marks[displayState]}</strong>${selection?.tier ? `<small>${escape(normalizeTier(selection.tier))}</small>` : ""}`;
       const attrs = `class="world-history-cell world-history-${displayState}" title="${escape(label)}" aria-label="${escape(label)}"`;
       return selection ? `<a ${attrs} href="${escape(seasonLink("world",season,selection.xi ? "xi" : "class"))}">${inner}</a>` : `<div ${attrs}>${inner}</div>`;
     }).join("")}</div>` : '<p class="empty">수록된 클럽 시즌 기록 없음</p>');
@@ -140,7 +140,7 @@ async function profile() {
   const label = originalLabel(player.nameOriginal);
   const world = worldHistory(player);
   const teams = careerClubs(player,player.records,true);
-  const peak = player.records.filter(r => r.tier).reduce((best,row) => Math.min(best,tiers.indexOf(row.tier)),Infinity);
+  const peak = tiers.findIndex(t => player.records.some(row => normalizeTier(row.tier) === t));
   const compare = new URLSearchParams({p1:player.id});
   document.title = label + " · Football Archive";
   content.innerHTML = `<header class="panel profile-header">${playerPhoto(player.id,{eager:true})}<div><h1>${escape(label)}</h1>
@@ -154,7 +154,7 @@ async function profile() {
     (player.records.length ? section("수록 커리어", `<p class="muted small">Football Archive에 수록된 시즌과 대회 기록</p>
       <label class="inline-control">대회 <select id="profile-competition">${competitionOptions(player.records)}</select></label>
       <div id="profile-career"></div>`) : "") +
-    (Number.isFinite(peak) && peak >= 0 ? section("최고 티어 시즌", '<div class="pills">' + player.records.filter(r => r.tier === tiers[peak]).map(r =>
+    (Number.isFinite(peak) && peak >= 0 ? section("최고 티어 시즌", '<div class="pills">' + player.records.filter(r => normalizeTier(r.tier) === tiers[peak]).map(r =>
       `<a class="pill" href="${escape(seasonLink(r.competition,r.season))}">${escape(recordLabel(r))} · ${escape(teamName({id:r.teamId,name:r.team,nameKo:r.teamKo}))}</a>`).join("") + "</div>") : "") + earlyCareer(player);
   const filter = document.getElementById("profile-competition");
   const draw = () => {
@@ -237,7 +237,7 @@ function careerSummary(entry) {
   const totalXI = comps => new Set(records.filter(r => r.xi && comps.includes(r.competition)).map(r => r.competition + r.season)).size;
   const selections = player.selections.filter(s => all || years.has(s.season));
   const sel = selections.filter(s => s.worldClass);
-  const peak = tiers.find(t => sel.some(s => s.tier === t));
+  const peak = tiers.find(t => sel.some(s => normalizeTier(s.tier) === t));
   return {
     "국적":playerNationality(player),"생년월일":escape(player.born),"주요 소속팀":clubsHtml || "—",
     "국가대표팀":player.nationalTeams.map(nationality).join(" · ") || "—","주 포지션":escape(player.primary),

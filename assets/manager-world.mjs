@@ -40,7 +40,7 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
 }
 
 export function mountManagerHall(root,[{world},master]) {
-  const render = rows => rows.length ? gridTable(["감독","선정 시즌 수","S","A+","A0","A-","World Best Manager","선정 기록"],rows.map(row => [
+  const render = rows => rows.length ? gridTable(["감독","선정 시즌 수","S","A+","A","A-","World Best Manager","선정 기록"],rows.map(row => [
     label(master,row.id),row.seasons.length,row.tiers.S,row.tiers["A+"],row.tiers.A,row.tiers["A-"],row.bestManager,row.seasons.map(item =>
       '<a href="./world.html?view=managers&amp;season=' + encodeURIComponent(item.season) + '">' +
       escape(item.season) + '</a> ' + team(item.team,item.season) + " " + managerTierBadge(item.tier)).join("<br>")
