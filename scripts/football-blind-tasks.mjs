@@ -11,12 +11,74 @@ const seasons=[0,1,2].map(i=>(year-i)+'-'+String((year-i+1)%100).padStart(2,'0')
 const registry=recognitionPath?JSON.parse(fs.readFileSync(recognitionPath,'utf8')):{players:{},sources:{}};
 if(recognitionPath&&(registry.competition!==competition||registry.season!==season))throw Error('Recognition scope mismatch');
 const weights={performance:.30,positionStats:.25,tacticalImpact:.20,contemporaryReview:.15,consistency:.10};
+const roleRubric={
+  "GK": [
+    "shot-stopping and difficult saves",
+    "errors, handling and positioning",
+    "distribution and area command",
+    "availability; goals conceded only with defensive context"
+  ],
+  "CB": [
+    "duels, aerial ability and defending space",
+    "positioning and anticipation",
+    "progression and build-up",
+    "errors and defensive partner context"
+  ],
+  "LB": [
+    "one-on-one defending and recovery",
+    "overlap/underlap and crossing",
+    "progression and width",
+    "availability and tactical balance"
+  ],
+  "RB": [
+    "one-on-one defending and recovery",
+    "overlap/underlap and crossing",
+    "progression and width",
+    "availability and tactical balance"
+  ],
+  "DM": [
+    "screening and interceptions",
+    "positional discipline and transition protection",
+    "ball retention and first-phase passing",
+    "press resistance and role context"
+  ],
+  "CM": [
+    "progression and chance construction",
+    "press resistance and ball retention",
+    "defensive work and spatial control",
+    "tempo and availability"
+  ],
+  "CAM": [
+    "chance creation and final-third decisions",
+    "movement between lines and link-up",
+    "goal threat and set-piece role",
+    "consistency and tactical freedom"
+  ],
+  "LW": [
+    "chance creation, dribbling and ball progression",
+    "scoring threat relative to role",
+    "off-ball runs and defensive work",
+    "width or inside-forward role"
+  ],
+  "RW": [
+    "chance creation, dribbling and ball progression",
+    "scoring threat relative to role",
+    "off-ball runs and defensive work",
+    "width or inside-forward role"
+  ],
+  "ST": [
+    "finishing and goals relative to chances/playing time",
+    "movement and link-up",
+    "chance creation and defensive work",
+    "penalty role and teammate/service context"
+  ]
+};
 const ids=new Set(data.players.map(p=>p.id));
 if(ids.size!==data.players.length||Object.keys(registry.players).some(id=>!ids.has(id)))throw Error('Candidate identity mismatch');
 const tasks=data.players.map(p=>{
  const entry=registry.players[p.id];
  if(entry&&entry.name!==(p.nameOriginal||p.name)&&entry.name!==p.name)throw Error('Recognition name mismatch: '+p.id);
- return {id:p.id,name:p.nameOriginal||p.name,born:p.born??null,club:p.clubNameOriginal||p.club,positionNomination:p.position,positionVerified:false,seasonTasks:seasons.map((s,i)=>({season:s,weight:[.6,.3,.1][i],criteria:weights,recognitionHints:(entry?.signals||[]).filter(x=>x.season===s).map(x=>({...x,source:registry.sources[x.source]})),status:'research_required'}))};
+ return {id:p.id,name:p.nameOriginal||p.name,born:p.born??null,club:p.clubNameOriginal||p.club,positionNomination:p.position,positionVerified:false,roleEvidencePrompts:roleRubric[p.position]||[],seasonTasks:seasons.map((s,i)=>({season:s,weight:[.6,.3,.1][i],criteria:weights,recognitionHints:(entry?.signals||[]).filter(x=>x.season===s).map(x=>({...x,source:registry.sources[x.source]})),status:'research_required'}))};
 });
 // Deterministic ID order, not archive ranking order.
 tasks.sort((a,b)=>a.id.localeCompare(b.id));
