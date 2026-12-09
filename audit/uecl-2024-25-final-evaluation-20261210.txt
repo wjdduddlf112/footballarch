@@ -1,0 +1,391 @@
+STATUS: COMPLETE
+UEFA Conference League | uecl | 2024-25
+Repository https://github.com/wjdduddlf112/footballarch
+Base main SHA: 5777c28238e284af9aeb2e846a65985fb01aee08
+범위: 실제 8강 8팀, 기존 138명 전원 및 신규 7명 검토, 제외 3명(평가 후 슬롯 탈락), 최종 142명 전원 티어/포지션 순위 확정. 미평가 0. 유지 13, 변경 122, 추가 7, 제외 3 (순위 null 확정도 변경). 감독 기존 11명 검토, 적격 10명 평가 완료, 임시 대행 1명 제외, 미평가 0. 로컬 감독 평가 배열 신규 10건, 통합 기존 11건.
+팀별 후보수: {"chelsea":20,"rapid-wien":17,"fiorentina":19,"jagiellonia":16,"real-betis":19,"djurgarden":18,"legia":18,"celje":15}
+실제 수정 대상: data/uecl-2024-25.json (players,meta,bestXi,competitionTopClass), data/managers/uecl-2024-25.json (evaluations), data/manager-assessments.json (editions.uecl-2024-25 only), data/world-index.json (2024-25 source records 및 qualified만), data/player-master.json (신규 선수 기존 ID 대조 필요시). 파생 인덱스 기존 생성 방식에 따름. data/manager-master.json 신원 조회만, 모든 감독 ID 존재. 대회 로컬 worldClass는 별개 legacy 필드이므로 기존 소비 규칙 확인, World 최종 선정 목록 변경 금지.
+방법: 현 시즌 본선 60%, 2023-24 30%, 2022-23 10% 정성적 가중, 임의 수치 없음. 전원 저장소 출전/선발/시간/득점, UEFA 결산, FBref 팀별 자료 및 전술 자료 기반. 이전 시즌 Chelsea/Fiorentina/Isco/Zec/Chodyna 등 직접 확인 및 나머지 동시대 경력 지식으로 판단; 이전 시즌 전원 개별 원자료 확인은 하지 않음. 실제 배치와 대표 역할 비교, 전 경기 모달 슬롯 수치 전수 확인은 하지 않음. S 부여 없음: 세계 최정상 및 대체 불가능 동시 기준. 팀 성적 자체를 선수 티어에 가산하지 않음. 포지션 내 연속 순위.
+전체 확정 선수 (position | rank | tier | id | name):
+GK | 1 | A+ | filip-j-rgensen | Filip Jørgensen
+GK | 2 | A | niklas-hedl | Niklas Hedl
+GK | 3 | A | david-de-gea | David de Gea
+GK | 4 | A- | slawomir-abramowicz | Sławomir Abramowicz
+GK | 5 | A- | fran-vieites | Fran Vieites
+GK | 6 | B+ | jacob-rinne | Jacob Rinne
+GK | 7 | B+ | kacper-tobiasz | Kacper Tobiasz
+GK | 8 | B+ | adrian | Adrián
+GK | 9 | B+ | pietro-terracciano | Pietro Terracciano
+GK | 10 | B | ricardo-silva | Ricardo Silva
+GK | 11 | B | gabriel-kobylak | Gabriel Kobylak
+GK | 12 | B | matjaz-rozman | Matjaž Rozman
+GK | 13 | C+ | oscar-jansson | Oscar Jansson
+CB | 1 | A+ | natan | Natan
+CB | 2 | A+ | tosin-adarabioyo | Tosin Adarabioyo
+CB | 3 | A | marc-bartra | Marc Bartra
+CB | 4 | A | luca-ranieri | Luca Ranieri
+CB | 5 | A | benoit-badiashile | Benoît Badiashile
+CB | 6 | A | serge-philippe-raux-yao | Serge-Philippe Raux-Yao
+CB | 7 | A- | nenad-cvetkovic | Nenad Cvetković
+CB | 8 | A- | steve-kapuadi | Steve Kapuadi
+CB | 9 | A- | marcus-danielson | Marcus Danielson
+CB | 10 | A- | mateusz-skrzypczak | Mateusz Skrzypczak
+CB | 11 | A- | david-zec | David Zec
+CB | 12 | A- | jacob-une-larsson | Jacob Une Larsson
+CB | 13 | B+ | axel-disasi | Axel Disasi
+CB | 14 | B+ | pietro-comuzzo | Pietro Comuzzo
+CB | 15 | B+ | diego-llorente | Diego Llorente
+CB | 16 | B+ | klemen-nemanic | Klemen Nemanič
+CB | 17 | B+ | marin-pongracic | Marin Pongračić
+CB | 18 | B+ | radovan-pankov | Radovan Pankov
+CB | 19 | B+ | juanjo-nieto | Juanjo Nieto
+CB | 20 | B+ | miro-tenho | Miro Tenho
+CB | 21 | B+ | dusan-stojinovic | Dušan Stojinović
+CB | 22 | B | enzo-ebosse | Enzo Ebosse
+CB | 23 | B | damjan-vuklisevic | Damjan Vukliševič
+CB | 24 | B | jan-ziolkowski | Jan Ziółkowski
+CB | 25 | B | artur-jedrzejczyk | Artur Jędrzejczyk
+CB | 26 | C | amin-groller | Amin Gröller
+LB | 1 | A+ | marc-cucurella | Marc Cucurella
+LB | 2 | A+ | robin-gosens | Robin Gosens
+LB | 3 | A | keita-kosugi | Keita Kosugi
+LB | 4 | A | ruben-vinagre | Rúben Vinagre
+LB | 5 | A- | zan-karnicnik | Žan Karničnik
+LB | 6 | A- | ricardo-rodriguez | Ricardo Rodríguez
+LB | 7 | A- | jonas-auer | Jonas Auer
+LB | 8 | B+ | joao-moutinho | João Moutinho
+LB | 9 | B+ | renato-veiga | Renato Veiga
+LB | 10 | B+ | fabiano-parisi | Fabiano Parisi
+LB | 11 | B+ | romain-perraud | Romain Perraud
+LB | 12 | B | viktor-bergh | Viktor Bergh
+LB | 13 | C+ | benjamin-bockle | Benjamin Böckle
+RB | 1 | A | youssouf-sabaly | Youssouf Sabaly
+RB | 2 | A | pawel-wszolek | Paweł Wszołek
+RB | 3 | A- | reece-james | Reece James
+RB | 4 | A- | dodo | Dodô
+RB | 5 | A- | bendeguz-bolla | Bendegúz Bolla
+RB | 6 | B+ | adam-stahl | Adam Ståhl
+RB | 7 | B+ | malo-gusto | Malo Gusto
+RB | 8 | B+ | aitor-ruibal | Aitor Ruibal
+RB | 9 | B+ | josh-acheampong | Josh Acheampong
+RB | 10 | B | michael-kayode | Michael Kayode
+RB | 11 | B | moritz-oswald | Moritz Oswald
+RB | 12 | B | norbert-wojtuszek | Norbert Wojtuszek
+RB | 13 | B | tomas-silva | Tomás Silva
+DM | 1 | A+ | moises-caicedo | Moisés Caicedo
+DM | 2 | A | johnny-cardoso | Johnny Cardoso
+DM | 3 | A | mamadou-sangare | Mamadou Sangaré
+DM | 4 | A- | mark-zabukovnik | Mark Zabukovnik
+DM | 5 | A- | daniel-stensson | Daniel Stensson
+DM | 6 | A- | lukas-grgic | Lukas Grgić
+DM | 7 | A- | taras-romanczuk | Taras Romanczuk
+DM | 8 | B+ | besard-sabovic | Besard Šabović
+DM | 9 | B+ | sergi-altimira | Sergi Altimira
+DM | 10 | B+ | danilo-cataldi | Danilo Cataldi
+DM | 11 | B+ | rafal-augustyniak | Rafał Augustyniak
+DM | 12 | B | maxi-oyedele | Maxi Oyedele
+DM | 13 | B | marco-dulca | Marco Dulca
+DM | 14 | C+ | romeo-amane | Romeo Amane
+CM | 1 | A+ | enzo-fernandez | Enzo Fernández
+CM | 2 | A+ | rolando-mandragora | Rolando Mandragora
+CM | 3 | A | kiernan-dewsbury-hall | Kiernan Dewsbury-Hall
+CM | 4 | A | tamar-svetlin | Tamar Svetlin
+CM | 5 | A- | nicolo-fagioli | Nicolò Fagioli
+CM | 6 | A- | pablo-fornals | Pablo Fornals
+CM | 7 | B+ | giovani-lo-celso | Giovani Lo Celso
+CM | 8 | B+ | yacine-adli | Yacine Adli
+CM | 9 | B+ | hampus-finndell | Hampus Finndell
+CM | 10 | B+ | jaroslaw-kubicki | Jarosław Kubicki
+CM | 11 | B+ | amir-richardson | Amir Richardson
+CM | 12 | B+ | juergen-elitim | Juergen Elitim
+CM | 13 | B | leon-flach | Leon Flach
+CM | 14 | B | claude-goncalves | Claude Gonçalves
+CAM | 1 | A+ | isco | Isco
+CAM | 2 | A+ | cole-palmer | Cole Palmer
+CAM | 3 | A+ | svit-seslar | Svit Sešlar
+CAM | 4 | A | jesus-imaz | Jesús Imaz
+CAM | 5 | A | tobias-gulliksen | Tobias Gulliksen
+CAM | 6 | A | christopher-nkunku | Christopher Nkunku
+CAM | 7 | A- | albert-gu-mundsson | Albert Guðmundsson
+CAM | 8 | A- | matthias-seidl | Matthias Seidl
+CAM | 9 | A- | bartosz-kapustka | Bartosz Kapustka
+CAM | 10 | B+ | lucas-beltran | Lucas Beltrán
+CAM | 11 | B+ | mario-kvesic | Mario Kvesić
+CAM | 12 | B | logan-delaurier-chaubet | Logan Delaurier-Chaubet
+LW | 1 | A | tokmac-nguen | Tokmac Nguen
+LW | 2 | A | jadon-sancho | Jadon Sancho
+LW | 3 | A- | abde-ezzalzouli | Abde Ezzalzouli
+LW | 4 | A- | ryoya-morishita | Ryōya Morishita
+LW | 5 | A- | darko-churlinov | Darko Churlinov
+LW | 6 | B+ | luquinhas | Luquinhas
+LW | 7 | B+ | isak-jansson | Isak Jansson
+LW | 8 | B+ | gustav-wikheim | Gustav Wikheim
+LW | 9 | B+ | tyrique-george | Tyrique George
+LW | 10 | B+ | riccardo-sottil | Riccardo Sottil
+LW | 11 | B+ | jesus-rodriguez | Jesús Rodríguez
+LW | 12 | B | august-priske | August Priske
+RW | 1 | A+ | antony | Antony
+RW | 2 | A- | louis-schaub | Louis Schaub
+RW | 3 | A- | pedro-neto | Pedro Neto
+RW | 4 | A- | jonathan-ikone | Jonathan Ikoné
+RW | 5 | A- | kristoffer-normann-hansen | Kristoffer Normann Hansen
+RW | 6 | A- | kacper-chodyna | Kacper Chodyna
+RW | 7 | B+ | noni-madueke | Noni Madueke
+RW | 8 | B+ | aljosa-matko | Aljoša Matko
+RW | 9 | B+ | oskar-fallenius | Oskar Fallenius
+RW | 10 | B | santeri-haarala | Santeri Haarala
+RW | 11 | B | miki-villar | Miki Villar
+ST | 1 | A+ | afimico-pululu | Afimico Pululu
+ST | 2 | A+ | cedric-bakambu | Cédric Bakambu
+ST | 3 | A+ | moise-kean | Moise Kean
+ST | 4 | A | dion-drena-beljo | Dion Drena Beljo
+ST | 5 | A | armandas-kucys | Armandas Kučys
+ST | 6 | A- | marc-guiu | Marc Guiu
+ST | 7 | A- | nicolas-jackson | Nicolas Jackson
+ST | 8 | A- | marc-gual | Marc Gual
+ST | 9 | B+ | deniz-hummet | Deniz Hümmet
+ST | 10 | B+ | guido-burgstaller | Guido Burgstaller
+ST | 11 | B+ | chimy-avila | Chimy Ávila
+ST | 12 | B | tomas-pekhart | Tomáš Pekhart
+ST | 13 | B | ercan-kara | Ercan Kara
+ST | 14 | C+ | mohamed-lamine-diaby | Mohamed Lamine Diaby
+변경 선수 기존 -> 최종 (position/tier/rank):
+David de Gea | david-de-gea | GK/A-/null -> GK/A/3
+Sławomir Abramowicz | slawomir-abramowicz | GK/A-/null -> GK/A-/4
+Fran Vieites | fran-vieites | GK/A-/null -> GK/A-/5
+Jacob Rinne | jacob-rinne | GK/A-/null -> GK/B+/6
+Kacper Tobiasz | kacper-tobiasz | GK/B+/null -> GK/B+/7
+Adrián | adrian | GK/B/null -> GK/B+/8
+Pietro Terracciano | pietro-terracciano | GK/B+/null -> GK/B+/9
+Ricardo Silva | ricardo-silva | GK/B+/null -> GK/B/10
+Matjaž Rozman | matjaz-rozman | GK/B/null -> GK/B/12
+Oscar Jansson | oscar-jansson | GK/B/null -> GK/C+/13
+Natan | natan | CB/A+/2 -> CB/A+/1
+Tosin Adarabioyo | tosin-adarabioyo | CB/A+/1 -> CB/A+/2
+Marc Bartra | marc-bartra | CB/A-/null -> CB/A/3
+Benoît Badiashile | benoit-badiashile | CB/A-/null -> CB/A/5
+Serge-Philippe Raux-Yao | serge-philippe-raux-yao | CB/A-/null -> CB/A/6
+Nenad Cvetković | nenad-cvetkovic | CB/A/5 -> CB/A-/7
+Steve Kapuadi | steve-kapuadi | CB/A-/null -> CB/A-/8
+Marcus Danielson | marcus-danielson | CB/A/3 -> CB/A-/9
+Mateusz Skrzypczak | mateusz-skrzypczak | CB/A-/null -> CB/A-/10
+Jacob Une Larsson | jacob-une-larsson | CB/B+/null -> CB/A-/12
+Axel Disasi | axel-disasi | CB/B+/null -> CB/B+/13
+Pietro Comuzzo | pietro-comuzzo | CB/B+/null -> CB/B+/14
+Diego Llorente | diego-llorente | CB/B+/null -> CB/B+/15
+Klemen Nemanič | klemen-nemanic | CB/A-/null -> CB/B+/16
+Marin Pongračić | marin-pongracic | CB/B+/null -> CB/B+/17
+Radovan Pankov | radovan-pankov | CB/B+/null -> CB/B+/18
+Juanjo Nieto | juanjo-nieto | CB/A-/null -> CB/B+/19
+Miro Tenho | miro-tenho | CB/B+/null -> CB/B+/20
+Dušan Stojinović | dusan-stojinovic | CB/B/null -> CB/B+/21
+Enzo Ebosse | enzo-ebosse | CB/B+/null -> CB/B/22
+Damjan Vukliševič | damjan-vuklisevic | CB/B+/null -> CB/B/23
+Jan Ziółkowski | jan-ziolkowski | CB/B+/null -> CB/B/24
+Artur Jędrzejczyk | artur-jedrzejczyk | RB/B/null -> CB/B/25
+Amin Gröller | amin-groller | CB/B/null -> CB/C/26
+Marc Cucurella | marc-cucurella | LB/A/2 -> LB/A+/1
+Robin Gosens | robin-gosens | LB/A+/1 -> LB/A+/2
+Žan Karničnik | zan-karnicnik | LB/A-/null -> LB/A-/5
+Ricardo Rodríguez | ricardo-rodriguez | LB/B+/null -> LB/A-/6
+Jonas Auer | jonas-auer | LB/A-/null -> LB/A-/7
+João Moutinho | joao-moutinho | LB/A-/null -> LB/B+/8
+Renato Veiga | renato-veiga | LB/B+/null -> LB/B+/9
+Fabiano Parisi | fabiano-parisi | LB/B+/null -> LB/B+/10
+Romain Perraud | romain-perraud | LB/B+/null -> LB/B+/11
+Viktor Bergh | viktor-bergh | LB/B/null -> LB/B/12
+Benjamin Böckle | benjamin-bockle | LB/B/null -> LB/C+/13
+Youssouf Sabaly | youssouf-sabaly | RB/A+/1 -> RB/A/1
+Paweł Wszołek | pawel-wszolek | RB/A-/null -> RB/A/2
+Reece James | reece-james | DM/A-/null -> RB/A-/3
+Dodô | dodo | RB/A-/null -> RB/A-/4
+Adam Ståhl | adam-stahl | RB/A-/null -> RB/B+/6
+Malo Gusto | malo-gusto | RB/A-/null -> RB/B+/7
+Aitor Ruibal | aitor-ruibal | RB/B+/null -> RB/B+/8
+Josh Acheampong | josh-acheampong | RB/B/null -> RB/B+/9
+Michael Kayode | michael-kayode | RB/B/null -> RB/B/10
+Moritz Oswald | moritz-oswald | RB/B+/null -> RB/B/11
+Norbert Wojtuszek | norbert-wojtuszek | RB/B+/null -> RB/B/12
+Tomás Silva | tomas-silva | RB/B+/null -> RB/B/13
+Moisés Caicedo | moises-caicedo | DM/A/1 -> DM/A+/1
+Johnny Cardoso | johnny-cardoso | DM/A-/null -> DM/A/2
+Mamadou Sangaré | mamadou-sangare | DM/A-/null -> DM/A/3
+Mark Zabukovnik | mark-zabukovnik | DM/A-/null -> DM/A-/4
+Daniel Stensson | daniel-stensson | DM/A-/null -> DM/A-/5
+Lukas Grgić | lukas-grgic | CM/A-/null -> DM/A-/6
+Taras Romanczuk | taras-romanczuk | DM/A-/null -> DM/A-/7
+Besard Šabović | besard-sabovic | DM/A-/null -> DM/B+/8
+Sergi Altimira | sergi-altimira | DM/B+/null -> DM/B+/9
+Danilo Cataldi | danilo-cataldi | DM/A-/null -> DM/B+/10
+Rafał Augustyniak | rafal-augustyniak | DM/A-/null -> DM/B+/11
+Maxi Oyedele | maxi-oyedele | DM/B+/null -> DM/B/12
+Marco Dulca | marco-dulca | DM/B/null -> DM/B/13
+Romeo Amane | romeo-amane | DM/B/null -> DM/C+/14
+Kiernan Dewsbury-Hall | kiernan-dewsbury-hall | CM/A-/null -> CM/A/3
+Tamar Svetlin | tamar-svetlin | CM/A-/null -> CM/A/4
+Nicolò Fagioli | nicolo-fagioli | CM/A-/null -> CM/A-/5
+Pablo Fornals | pablo-fornals | CM/A-/null -> CM/A-/6
+Giovani Lo Celso | giovani-lo-celso | CM/A-/null -> CM/B+/7
+Yacine Adli | yacine-adli | CM/B+/null -> CM/B+/8
+Hampus Finndell | hampus-finndell | CM/B+/null -> CM/B+/9
+Jarosław Kubicki | jaroslaw-kubicki | CM/B+/null -> CM/B+/10
+Juergen Elitim | juergen-elitim | CM/B+/null -> CM/B+/12
+Leon Flach | leon-flach | CM/B/15 -> CM/B/13
+Claude Gonçalves | claude-goncalves | CM/B+/null -> CM/B/14
+Isco | isco | CAM/S/1 -> CAM/A+/1
+Jesús Imaz | jesus-imaz | CAM/A+/4 -> CAM/A/4
+Tobias Gulliksen | tobias-gulliksen | CM/A+/3 -> CAM/A/5
+Christopher Nkunku | christopher-nkunku | CAM/A/5 -> CAM/A/6
+Albert Guðmundsson | albert-gu-mundsson | CAM/A-/null -> CAM/A-/7
+Matthias Seidl | matthias-seidl | LW/A-/null -> CAM/A-/8
+Bartosz Kapustka | bartosz-kapustka | CAM/A-/null -> CAM/A-/9
+Lucas Beltrán | lucas-beltran | CAM/B+/null -> CAM/B+/10
+Mario Kvesić | mario-kvesic | CAM/B+/null -> CAM/B+/11
+Logan Delaurier-Chaubet | logan-delaurier-chaubet | ST/B+/null -> CAM/B/12
+Tokmac Nguen | tokmac-nguen | ST/A+/6 -> LW/A/1
+Jadon Sancho | jadon-sancho | LW/A/null -> LW/A/2
+Abde Ezzalzouli | abde-ezzalzouli | LW/A/null -> LW/A-/3
+Ryōya Morishita | ryoya-morishita | LW/A/null -> LW/A-/4
+Darko Churlinov | darko-churlinov | LW/A-/null -> LW/A-/5
+Luquinhas | luquinhas | RW/A-/null -> LW/B+/6
+Isak Jansson | isak-jansson | LW/B+/null -> LW/B+/7
+Gustav Wikheim | gustav-wikheim | LW/B+/null -> LW/B+/8
+Tyrique George | tyrique-george | LW/B+/null -> LW/B+/9
+Riccardo Sottil | riccardo-sottil | LW/B+/null -> LW/B+/10
+Jesús Rodríguez | jesus-rodriguez | LW/B+/null -> LW/B+/11
+August Priske | august-priske | LW/B/11 -> LW/B/12
+Louis Schaub | louis-schaub | RW/A-/null -> RW/A-/2
+Pedro Neto | pedro-neto | RW/A-/null -> RW/A-/3
+Jonathan Ikoné | jonathan-ikone | RW/B+/null -> RW/A-/4
+Kristoffer Normann Hansen | kristoffer-normann-hansen | RW/A-/null -> RW/A-/5
+Noni Madueke | noni-madueke | RW/A-/null -> RW/B+/7
+Aljoša Matko | aljosa-matko | RB/A-/null -> RW/B+/8
+Santeri Haarala | santeri-haarala | RW/B+/null -> RW/B/10
+Miki Villar | miki-villar | RW/B/null -> RW/B/11
+Dion Drena Beljo | dion-drena-beljo | ST/A+/4 -> ST/A/4
+Armandas Kučys | armandas-kucys | ST/A+/5 -> ST/A/5
+Marc Guiu | marc-guiu | ST/A/7 -> ST/A-/6
+Nicolas Jackson | nicolas-jackson | ST/A-/null -> ST/A-/7
+Marc Gual | marc-gual | ST/A-/null -> ST/A-/8
+Deniz Hümmet | deniz-hummet | ST/A-/null -> ST/B+/9
+Guido Burgstaller | guido-burgstaller | ST/B+/null -> ST/B+/10
+Tomáš Pekhart | tomas-pekhart | ST/B+/null -> ST/B/12
+Ercan Kara | ercan-kara | ST/B/null -> ST/B/13
+Mohamed Lamine Diaby | mohamed-lamine-diaby | ST/B/null -> ST/C+/14
+유지:
+Filip Jørgensen | filip-j-rgensen | GK/A+/1 -> GK/A+/1
+Niklas Hedl | niklas-hedl | GK/A/2 -> GK/A/2
+Luca Ranieri | luca-ranieri | CB/A/4 -> CB/A/4
+Keita Kosugi | keita-kosugi | LB/A/3 -> LB/A/3
+Rúben Vinagre | ruben-vinagre | LB/A/4 -> LB/A/4
+Enzo Fernández | enzo-fernandez | CM/A+/1 -> CM/A+/1
+Rolando Mandragora | rolando-mandragora | CM/A+/2 -> CM/A+/2
+Cole Palmer | cole-palmer | CAM/A+/2 -> CAM/A+/2
+Svit Sešlar | svit-seslar | CAM/A+/3 -> CAM/A+/3
+Antony | antony | RW/A+/1 -> RW/A+/1
+Afimico Pululu | afimico-pululu | ST/A+/1 -> ST/A+/1
+Cédric Bakambu | cedric-bakambu | ST/A+/2 -> ST/A+/2
+Moise Kean | moise-kean | ST/A+/3 -> ST/A+/3
+포지션 변경:
+artur-jedrzejczyk: RB -> CB
+reece-james: DM -> RB
+lukas-grgic: CM -> DM
+tobias-gulliksen: CM -> CAM
+matthias-seidl: LW -> CAM
+logan-delaurier-chaubet: ST -> CAM
+tokmac-nguen: ST -> LW
+luquinhas: RW -> LW
+aljosa-matko: RB -> RW
+신규 후보 데이터 (nameOriginal=name, clubNameOriginal 기존 club lookup; 신원 이름+생년월일로 기존 ID 대조 후 링크 보존, 확인되지 않은 수치 임의 입력 금지):
+{"id":"bendeguz-bolla","name":"Bendegúz Bolla","nameOriginal":"Bendegúz Bolla","nameKo":"벤데구즈 볼러","born":"1999-11-22","club":"rapid-wien","role":"starter","appearances":9,"starts":9,"minutes":771,"goals":1,"sources":["https://www.transfermarkt.com/bendeguz-bolla/profil/spieler/439351","https://fbref.com/en/squads/912e4c40/2024-2025/c882/Rapid-Wien-Stats-Conference-League"],"position":"RB","tier":"A-","rank":5}
+{"id":"gabriel-kobylak","name":"Gabriel Kobylak","nameOriginal":"Gabriel Kobylak","nameKo":"가브리엘 코빌라크","born":"2002-02-20","club":"legia","role":"backup","appearances":4,"starts":4,"minutes":360,"goals":0,"sources":["https://legia.com/articles/24-urodziny-gabriela-kobylaka","https://fbref.com/en/squads/a73408a7/2024-2025/c882/Legia-Warsaw-Stats-Conference-League"],"position":"GK","tier":"B","rank":11}
+{"id":"david-zec","name":"David Zec","nameOriginal":"David Zec","nameKo":"다비드 제츠","born":"2000-01-05","club":"celje","role":"starter","appearances":6,"starts":6,"minutes":540,"goals":2,"sources":["https://www.uefa.com/european-qualifiers/teams/players/250105338--david-zec/","https://fbref.com/en/squads/c56c28b0/2024-2025/c882/NK-Celje-Stats-Conference-League"],"position":"CB","tier":"A-","rank":11}
+{"id":"amir-richardson","name":"Amir Richardson","nameOriginal":"Amir Richardson","nameKo":"아미르 리처드슨","born":"2002-01-24","club":"fiorentina","role":"backup","appearances":10,"starts":5,"minutes":514,"sources":["https://www.transfermarkt.com/amir-richardson/profil/spieler/893675","https://fbref.com/en/squads/421387cf/2024-2025/c882/Fiorentina-Stats-Conference-League"],"position":"CM","tier":"B+","rank":11}
+{"id":"kacper-chodyna","name":"Kacper Chodyna","nameOriginal":"Kacper Chodyna","nameKo":"카츠페르 호디나","born":"1999-05-24","club":"legia","role":"starter","appearances":10,"starts":9,"minutes":781,"goals":2,"sources":["https://legia.com/articles/kacper-chodyna-zawodnikiem-legii","https://fbref.com/en/squads/a73408a7/2024-2025/c882/Legia-Warsaw-Stats-Conference-League"],"position":"RW","tier":"A-","rank":6}
+{"id":"oskar-fallenius","name":"Oskar Fallenius","nameOriginal":"Oskar Fallenius","nameKo":"오스카르 팔레니우스","born":"2001-11-01","club":"djurgarden","role":"starter","appearances":7,"starts":5,"minutes":362,"goals":1,"sources":["https://www.dif.se/nyheter/2023/valkommen-oskar-fallenius","https://fbref.com/en/squads/9423c05a/2024-2025/c882/Djurgarden-Stats-Conference-League"],"position":"RW","tier":"B+","rank":9}
+{"id":"chimy-avila","name":"Chimy Ávila","nameOriginal":"Chimy Ávila","nameKo":"치미 아빌라","born":"1994-02-06","club":"real-betis","role":"backup","appearances":11,"starts":8,"minutes":640,"goals":1,"sources":["https://en.realbetisbalompie.es/news/first_team/chimy-avila-new-real-betis-player-29846","https://fbref.com/en/squads/fc536746/2024-2025/c882/Real-Betis-Stats-Conference-League"],"position":"ST","tier":"B+","rank":11}
+제외:
+Vladan Kovačević | vladan-kovacevic | GK/B+/null | B: 겨울 합류 2선발 180분 4실점. GK 두 자리에서 4선발씩의 Tobiasz/Kobylak 우선.
+Vitor Roque | vitor-roque | ST/B/null | B-: 7경기 3선발 283분 무득점. Bakambu/Ávila의 실제 기여 우선.
+Nino Žugelj | nino-zugelj | RW/B/null | C+: 3선발 159분. 동일 슬롯 Fallenius 5선발 및 Haarala 우선.
+역할 조정: Bolla RB starter/Oswald backup; Fallenius RW starter/Haarala backup; Chodyna RW starter; Luquinhas LW, Morishita LW(좌/중앙 유동), Reece James RB(대회 일부 DM 인정), Caicedo DM; Grgić/Sangaré 더블 피벗, Amane 후보; Zec CB 전반기 주전; Richardson CM 3인 미드필드 로테이션. Nieto CB 유지(우측 CB/RB 혼용), Karničnik LB 유지(본선 좌측 활용, 일반 프로필 RB), Matko RW(전방 및 윙백), Delaurier-Chaubet CAM(측면 유동), Gulliksen CAM(중앙/측면), Seidl CAM(좌측 하프스페이스), Nguen LW(중앙 공격도 수행), Jędrzejczyk CB(측면 수비도 수행). 모호한 역할은 대표 역할로 판단. 다수 중앙수비/중앙미드필드/투톱 슬롯 허용. 이적 자체로 제외하지 않음.
+감독 (id | name | team | old -> new | reason)
+m-club-2df5c069f0c8a8b3 | Enzo Maresca | chelsea | S/1 -> A+/1 | 13경기 12승, 42득점. 강한 전력 기대 충족, 로테이션과 결승 후반 교체/배치 변경으로 역전.
+m-club-ce11f8483b4d55c8 | Albert Riera | celje | A/5 -> A+/2 | 12경기 4승3무5패, 25득점. 약한 전력으로 APOEL·Lugano 제압, Fiorentina와 1골 차. 압박 및 삼자 연계.
+m-uecl-historical-janihonkavaara | Jani Honkavaara | djurgarden | A+/2 -> A+/3 | 6경기 2승4패. Pafos/Rapid 상대 1차전 열세 역전, 첫 유럽 준결승. Rapid전 중원 재구성, 리그 페이즈는 타 감독 성과.
+m-club-b58012053fbca744 | Manuel Pellegrini | real-betis | A+/3 -> A/4 | 15경기 7승4무4패. 리그 페이즈 불안 후 Isco/Antony 중심 개선, 결승 전반 압박 성공 및 후반 대응 한계.
+m-uecl-historical-adriansiemieniec | Adrian Siemieniec | jagiellonia | A/4 -> A/5 | 12경기 6승3무3패. Copenhagen 원정 승리, TSC/Cercle 제압, Pululu·Imaz 연계 및 Betis 접전.
+m-club-523cde4abd11d4a5 | Gonçalo Feio | legia | A-/8 -> A-/6 | 10경기 6승4패. Betis/Chelsea 상대 승리, Molde 제압, 경기 간 기복 및 8강 홈 패배.
+m-club-2baa6af5cb25731a | Raffaele Palladino | fiorentina | A-/6 -> A-/7 | 12경기 6승3무3패 30득점. 3백/4백 전환 및 Kean·Gosens 활용, 전력 대비 수비 불안.
+m-club-1a0a9b769694956b | Robert Klauß | rapid-wien | B+/9 -> B+/8 | 10경기 6승2무2패. 압박/전환, Borac 제압. Djurgården 상대 홈 역전 허용.
+m-uecl-historical-kimbergstrand | Kim Bergstrand | djurgarden | B/10 -> B/9 | 정식 공동감독, LASK전 2-2 한 경기, 공동 동급이며 표기 순위는 ID 정렬.
+m-uecl-historical-thomaslagerlof | Thomas Lagerlöf | djurgarden | B/11 -> B/10 | 정식 공동감독, LASK전 2-2 한 경기, 개인 공헌 분리 불가.
+제외 감독 m-uecl-historical-roberthbjorknesjo | Roberth Björknesjö | djurgarden | A-/7 -> unranked. 구단 발표/공영방송 임시 지휘 확인. 5경기 4승1패 역사 기록 보존, 정식 공동감독은 적격. 로컬/통합 확정 10명 동기화, 기존 bestManager 플래그 초기화 후 1위만 true. 감독 이전 시즌 성과 직접 미반영.
+Best Manager: m-club-2df5c069f0c8a8b3 | Enzo Maresca | A+ | 1.
+대표 포메이션: 4-2-3-1 (Chelsea/Betis 다수 채택, 두 중앙 미드필더 역할 분리)
+Best XI (slot | id):
+GK | filip-j-rgensen
+RB | youssouf-sabaly
+RCB | tosin-adarabioyo
+LCB | natan
+LB | marc-cucurella
+DM | moises-caicedo
+CM | enzo-fernandez
+CAM | isco
+LW | tokmac-nguen
+RW | cole-palmer
+ST | afimico-pululu
+기존 bestXi 배열 {position,playerId,reason} 사용, RCB/LCB는 기존 CB 슬롯 두 개로 유지. Palmer는 CAM 주 포지션이나 RW 인사이드 플레이메이커, Nguen LW 안쪽 연계, Isco 중앙 자유도, Enzo 전진/Caicedo 후방 커버. Antony RW 1위이나 Palmer의 지난 시즌 우수성과 결승 2도움 및 전술 조합 고려. Cucurella vs Gosens는 Gosens UEFA XI/공격 생산성 인정, 이전 시즌 및 수비 균형을 합쳐 Cucurella 우선. Jørgensen 12선발 및 UEFA XI, Natan 15경기, Tosin 수비 영향. Pululu 8골 및 출전 지속성, Bakambu 7골/Kean 경기력과 비교하여 ST 1위. Guiu 6골 287분의 폭발력 및 표본/이전 시즌 제한 고려. Isco 공식 MVP 및 2023-24 회복, 2022-23 제한으로 A+. Enzo/Sešlar 공동 도움 상위, Dewsbury-Hall 13경기 4골과 Leicester 2023-24 기여, Mandragora 11선발 5골 및 이전 대회 기여. Gulliksen 장시간 창조와 4골/유망주상. Sangaré 볼 회수, Cardoso 지속성. Badiashile 장시간 선발, Bartra 조직력, Raux-Yao 지속 출전. Chodyna/Ikoné/Luquinhas 득점·직접 기여, Morishita 다역할. De Gea 2023-24 공백 및 본선 5경기 고려. 일부 백업/이적 선수 출전 표본 제한 반영. Kayode 전반기 5경기 4선발, 로테이션 B. 과거 개별 자료가 제한적인 선수는 정성적 판단의 불확실성이 높음.
+Competition Top Class 70명:
+filip-j-rgensen, niklas-hedl, david-de-gea, slawomir-abramowicz, fran-vieites, natan, tosin-adarabioyo, marc-bartra, luca-ranieri, benoit-badiashile, serge-philippe-raux-yao, nenad-cvetkovic, steve-kapuadi, marcus-danielson, mateusz-skrzypczak, david-zec, jacob-une-larsson, marc-cucurella, robin-gosens, keita-kosugi, ruben-vinagre, zan-karnicnik, ricardo-rodriguez, jonas-auer, youssouf-sabaly, pawel-wszolek, reece-james, dodo, bendeguz-bolla, moises-caicedo, johnny-cardoso, mamadou-sangare, mark-zabukovnik, daniel-stensson, lukas-grgic, taras-romanczuk, enzo-fernandez, rolando-mandragora, kiernan-dewsbury-hall, tamar-svetlin, nicolo-fagioli, pablo-fornals, isco, cole-palmer, svit-seslar, jesus-imaz, tobias-gulliksen, christopher-nkunku, albert-gu-mundsson, matthias-seidl, bartosz-kapustka, tokmac-nguen, jadon-sancho, abde-ezzalzouli, ryoya-morishita, darko-churlinov, antony, louis-schaub, pedro-neto, jonathan-ikone, kristoffer-normann-hansen, kacper-chodyna, afimico-pululu, cedric-bakambu, moise-kean, dion-drena-beljo, armandas-kucys, marc-guiu, nicolas-jackson, marc-gual
+Top Class 추가 6: david-zec, jacob-une-larsson, ricardo-rodriguez, bendeguz-bolla, jonathan-ikone, kacper-chodyna
+Top Class 제외 14: malo-gusto, noni-madueke, giovani-lo-celso, danilo-cataldi, jacob-rinne, adam-stahl, besard-sabovic, deniz-hummet, juanjo-nieto, klemen-nemanic, aljosa-matko, joao-moutinho, rafal-augustyniak, luquinhas
+World Collection: scripts/verify-world-integration.mjs의 verifySourceReferences 규칙에 따라 상기 Top Class의 UECL source qualified=true, 기타 false. 위 추가/제외는 UECL source-level 자격 변동. 다른 대회 qualified record 있으면 통합 자격 유지. 기존 World Tier/World Class/World Best XI/Hall of Fame/World Manager 최종값 변경 금지; 다른 대회 record 불변. 신규 선수 신원 대조.
+실제 확인 공동 자료:
+https://www.uefa.com/uefaconferenceleague/news/0299-1ddf88ed7508-8d7f67b21f73-1000--2024-25-uefa-conference-league-team-of-the-season/
+https://www.uefa.com/uefaconferenceleague/news/0299-1ddf890eafdc-be3746b02448-1000--isco-named-202425-uefa-conference-league-player-of-the-season/
+https://www.uefa.com/uefaconferenceleague/news/0290-1bbee2bdd4c2-dac8802cf83b-1000--2024-25-conference-league-all-the-results/
+https://www.uefa.com/uefaconferenceleague/history/seasons/2025/statistics/
+https://www.uefa.com/uefaconferenceleague/news/0299-1ddf6d23c730-f848e2d8b3d1-1000--conference-league-final-tactical-analysis-individual-qua/
+https://www.uefa.com/uefaconferenceleague/news/0298-1d7f1c88ce11-e71e3dcb4ad9-1000--uefa-conference-league-tactical-analysis-how-sk-rapid-gaine/
+https://www.uefa.com/uefaconferenceleague/news/0298-1d8d049b2959-882e3d452c8d-1000--uefa-conference-league-tactical-analysis-how-fiorentina-bea/
+https://fbref.com/en/comps/882/2024-2025/stats/
+https://fbref.com/en/squads/cff3d9bb/2024-2025/c882/Chelsea-Stats-Conference-League
+https://fbref.com/en/squads/fc536746/2024-2025/c882/Real-Betis-Stats-Conference-League
+https://fbref.com/en/squads/421387cf/2024-2025/c882/Fiorentina-Stats-Conference-League
+https://fbref.com/en/squads/9423c05a/2024-2025/c882/Djurgarden-Stats-Conference-League
+https://fbref.com/en/squads/912e4c40/2024-2025/c882/Rapid-Wien-Stats-Conference-League
+https://fbref.com/en/squads/c56c28b0/2024-2025/c882/NK-Celje-Stats-Conference-League
+https://fbref.com/en/squads/4f7b798d/2024-2025/c882/Jagiellonia-Stats-Conference-League
+https://fbref.com/en/squads/a73408a7/2024-2025/c882/Legia-Warsaw-Stats-Conference-League
+https://www.chelseafc.com/en/news/article/2023-24-the-stats-of-chelseas-season
+https://fbref.com/en/squads/cff3d9bb/2023-2024/c9/Chelsea-Stats-Premier-League
+https://fbref.com/en/squads/421387cf/2023-2024/c882/Fiorentina-Stats-Conference-League
+https://theanalyst.com/players/1527/isco/career
+https://theanalyst.com/players/345/david-zec/career
+https://www.dif.se/nyheter/2024/jani-honkavaara-blir-ny-huvudtranare-i-djurgarden
+https://www.svt.se/sport/fotboll/jani-honkavaara-klar-som-ny-tranare-for-djurgarden?lokalmeny=1
+https://frontend-stage.dif.se/nyheter/2024/roberth-bjorknesjo-tranar-djurgarden-sasongen-ut
+https://www.repubblica.it/sport/dirette/calcio/conference-league-2024/diretta-fiorentina-celje-g2512257/
+https://www.extratime.com/fixtures/202425-uefa-conference-league-league-phase/nk-celje-v-jagiellonia-bialystok/79225/0/match-centre/
+https://fbref.com/en/squads/912e4c40/2024-2025/all_comps/Rapid-Wien-Stats-All-Competitions
+https://theanalyst.com/players/1551/chimy-avila/career
+https://www.transfermarkt.com/bendeguz-bolla/profil/spieler/439351
+https://legia.com/articles/24-urodziny-gabriela-kobylaka
+https://www.uefa.com/european-qualifiers/teams/players/250105338--david-zec/
+https://www.transfermarkt.com/amir-richardson/profil/spieler/893675
+https://legia.com/articles/kacper-chodyna-zawodnikiem-legii
+https://www.dif.se/nyheter/2023/valkommen-oskar-fallenius
+https://en.realbetisbalompie.es/news/first_team/chimy-avila-new-real-betis-player-29846
+기준 저장소 자료:
+https://github.com/wjdduddlf112/footballarch/blob/5777c28238e284af9aeb2e846a65985fb01aee08/data/uecl-2024-25.json
+https://github.com/wjdduddlf112/footballarch/blob/5777c28238e284af9aeb2e846a65985fb01aee08/data/managers/uecl-2024-25.json
+https://github.com/wjdduddlf112/footballarch/blob/5777c28238e284af9aeb2e846a65985fb01aee08/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/5777c28238e284af9aeb2e846a65985fb01aee08/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/5777c28238e284af9aeb2e846a65985fb01aee08/scripts/verify-world-integration.mjs
+수정 전담 GPT 지시: 1 최신 main과 대조. 2 재평가 금지, 확정값만 반영. 3 해당 데이터 동기화. 4 기존 정상 데이터/다른 대회/통합 최종 평가 보호. 5 데이터 정합성/티어/연속 순위/Best XI 11명 유일 ID/감독 10명 검증. 6 테스트. 7 커밋 및 PR. 8 main 병합. 9 기존 GitHub Pages 방식 배포. 10 실서비스 반영/배포 확인. 평가 브랜치 자체에서 서비스 수정/PR/테스트/배포 금지.
+
+
+[USER-AUTHORIZED MANAGER RETENTION — 2026-12-10]
+{"id": "m-uecl-historical-roberthbjorknesjo", "team": "djurgarden", "tier": "A-", "previousRank": 7, "finalRank": 7, "reason": "User explicitly approved retaining substantive interim managers; preserve tier and relative order of all original final ranked managers."}
+All other manager tiers and relative ordering, player values and Best Manager follow the pinned source.
