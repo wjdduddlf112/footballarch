@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 function quality(data, prediction, reference){
  const tiers=["D","C-","C","C+","B-","B","B+","A-","A","A+","S"];
  const aspects=["performance","positionStats","tacticalImpact","contemporaryReview","consistency"];
@@ -21,7 +22,7 @@ function quality(data, prediction, reference){
    if(!s||s.season!==year||typeof s.url!=="string"||!/^https:\/\/[^/\s]+(?:\/|$)/.test(s.url)||!norm(s.origin)||!norm(s.excerpt)||!norm(s.quote)||!norm(s.excerpt).includes(norm(s.quote))||!norm(s.claim))return false;
    if(!["official_statistics","historical_statistics","contemporary_report","contemporary_award","match_analysis","lineup_record"].includes(s.type))return false;
    if(s.type==="contemporary_report"||s.type==="match_analysis"){
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(s.publicationDate||"")||s.publicationDate>`${Number(year.slice(0,4))+1}-06-30`)return false;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(s.publicationDate||"")||s.publicationDate<`${year.slice(0,4)}-07-01`||s.publicationDate>`${Number(year.slice(0,4))+1}-06-30`)return false;
    }
    const permitted={performance:["contemporary_report","match_analysis"],positionStats:["official_statistics","historical_statistics"],tacticalImpact:["contemporary_report","match_analysis"],contemporaryReview:["contemporary_report","contemporary_award"],consistency:["official_statistics","historical_statistics","lineup_record"]};
    if(!permitted[aspect].includes(s.type))return false;
@@ -40,14 +41,15 @@ function quality(data, prediction, reference){
    if(row.positionVerified!==true)issues.push("position_not_verified");
    if(requireReview&&row.reviewStatus!=="independently_reviewed")issues.push("reference_not_reviewed");
    for(const s of seasons){
-     const origins=new Set();
+     const origins=new Set(), urlOrigins=new Map();
      for(const a of aspects){
        const item=row.evidence?.[s]?.[a];
        const sources=Array.isArray(item?.sources)?item.sources.filter(x=>eligibleSource(x,s,a)):[];
        if(!item||!norm(item.judgment)||!sources.length)issues.push(`${s}:${a}:no_eligible_evidence`);
-       for(const src of sources)origins.add(norm(src.origin).toLowerCase());
+       for(const src of sources){const origin=norm(src.origin).toLowerCase();origins.add(origin);const key=src.url.split(/[?#]/)[0];if(!urlOrigins.has(key))urlOrigins.set(key,new Set());urlOrigins.get(key).add(origin);}
      }
-     if(origins.size<2)issues.push(`${s}:fewer_than_two_declared_origins`);
+     if(origins.size<2||urlOrigins.size<2)issues.push(`${s}:fewer_than_two_declared_origins`);
+     if([...urlOrigins.values()].some(x=>x.size>1))issues.push(`${s}:source_origin_conflict`);
    }
    return issues;
  }
@@ -83,7 +85,7 @@ function qualityTests(){
   for(const s of ["1999-00","1998-99","1997-98"]){
    evidence[s]={};
    for(const [a,type] of Object.entries({performance:"contemporary_report",positionStats:"historical_statistics",tacticalImpact:"match_analysis",contemporaryReview:"contemporary_award",consistency:"official_statistics"})){
-    evidence[s][a]={judgment:"synthetic only",sources:[{type,season:s,origin:type==="historical_statistics"?"Synthetic B":"Synthetic A",url:"https://example.com/test",excerpt:"Synthetic evidence only",quote:"Synthetic evidence",claim:"Synthetic claim",awardScope:"season",publicationDate:s.slice(0,4)+"-10-01"}]};
+    evidence[s][a]={judgment:"synthetic only",sources:[{type,season:s,origin:type==="historical_statistics"?"Synthetic B":"Synthetic A",url:type==="historical_statistics"?"https://example.org/test":"https://example.com/test",excerpt:"Synthetic evidence only",quote:"Synthetic evidence",claim:"Synthetic claim",awardScope:"season",publicationDate:s.slice(0,4)+"-10-01"}]};
    }
   }
   return {tier,rank,position:"ST",rationale:"synthetic",identityVerified:true,positionVerified:true,reviewStatus:"independently_reviewed",evidence};
@@ -97,4 +99,4 @@ function qualityTests(){
  return "5 benchmark tests passed (synthetic)";
 }
 const [dataPath,predictionPath,referencePath]=process.argv.slice(2);
-if(dataPath==='--self-test')console.log(qualityTests());else{if(!dataPath||!predictionPath||!referencePath)throw Error('Usage: node scripts/football-quality.mjs DATA.json PREDICTION.json REFERENCE.json');const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));console.log(JSON.stringify(quality(read(dataPath),read(predictionPath),read(referencePath)),null,2));}
+if(dataPath==='--self-test')console.log(qualityTests());else{if(!dataPath||!predictionPath||!referencePath)throw Error('Usage: node scripts/football-quality.mjs DATA.json PREDICTION.json REFERENCE.json');const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));const data=read(dataPath),prediction=read(predictionPath),reference=read(referencePath);const result=quality(data,prediction,reference);const expected='data/'+result.competition+'-'+result.season+'.json';const pinned=execFileSync('git',['show',result.baselineCommit+':'+expected],{maxBuffer:64*1024*1024});if(!pinned.equals(fs.readFileSync(dataPath)))throw Error('Data does not match pinned baseline commit');console.log(JSON.stringify(result,null,2));}
