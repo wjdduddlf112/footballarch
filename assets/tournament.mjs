@@ -86,12 +86,22 @@ export function matchNotes(m) {
   ].filter(Boolean);
 }
 
-function matchDetails(match, scorer, team) {
+function teamGoalDetails(match, scorer) {
+  if (!scorer) return "";
+  if (!scorer.goals.length) return '<p class="match-no-goals">경기 중 득점 없음</p>';
+  const goalLabel = goal => `<b>${escape(goal.minute)}′</b> ${escape(goal.name)}${goal.penalty ? " · PK" : ""}${goal.ownGoal ? " · 자책골" : ""}`;
+  const column = (id, side) => `<ul class="match-goals-${side}" aria-label="${side === "home" ? "왼쪽 팀" : "오른쪽 팀"} 득점">${scorer.goals.filter(goal => goal.team === id).map(goal => `<li>${goalLabel(goal)}</li>`).join("")}</ul>`;
+  const unknown = scorer.goals.filter(goal => goal.team !== match.home && goal.team !== match.away);
+  return `<div class="match-goals-by-team">${column(match.home,"home")}${column(match.away,"away")}</div>` +
+    (unknown.length ? `<ul class="match-goals-unknown" aria-label="팀 미확인 득점">${unknown.map(goal => `<li>${goalLabel(goal)}</li>`).join("")}</ul>` : "");
+}
+
+function matchDetails(match, scorer, team, teamScorers = false) {
   const source = scorer?.source || match.source;
   const venue = [match.venue || match.stadium,match.city].filter(Boolean).join(" · ");
-  const report = /^https:\/\//.test(source || "");
+  const report = !teamScorers && /^https:\/\//.test(source || "");
   if (!scorer && !venue && !report && !match.scorerNote) return "";
-  const details = scorer ? scorer.goals.length ? `<ol>${scorer.goals.map(goal =>
+  const details = teamScorers ? teamGoalDetails(match, scorer) : scorer ? scorer.goals.length ? `<ol>${scorer.goals.map(goal =>
     `<li><b>${escape(goal.minute)}′</b> ${escape(goal.name)} · ${team(goal.team)}${goal.penalty ? " · PK" : ""}${goal.ownGoal ? " · 자책골" : ""}</li>`).join("")}</ol>` :
     '<p>경기 중 득점 없음</p>' : "";
   return `<details class="match-details"><summary aria-label="경기 상세">상세</summary>
@@ -99,21 +109,21 @@ function matchDetails(match, scorer, team) {
     ${details}${match.scorerNote ? `<p>${escape(match.scorerNote)}</p>` : ""}${report ? `<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">경기 기록 출처</a>` : ""}</div></details>`;
 }
 
-export function matchMarkup(m,team,scorers = {},leg = "") {
+export function matchMarkup(m,team,scorers = {},leg = "",teamScorers = false) {
   const notes = matchNotes(m);
   const date = m.date || m.scheduledDate;
   return `<article class="match-row" data-match-id="${escape(m.id || matchKey(m))}">
     <div class="match-date">${leg ? `<span>${escape(leg)}</span>` : ""}<time datetime="${escape(date)}" title="${escape(date)}">${escape(date?.slice(5).replace("-","."))}</time></div>
     <div class="match-score">${team(m.home,date)}<strong>${escape(isCancelled(m) ? "—" : score(result(m)))}</strong>${team(m.away,date)}</div>
-    ${matchDetails(m,scorers[matchKey(m)],team)}
+    ${matchDetails(m,scorers[matchKey(m)],team,teamScorers)}
     ${notes.length ? `<div class="match-notes">${escape(notes.join(" · "))}</div>` : ""}</article>`;
 }
 
-function tieMarkup(tie,team,scorers) {
+function tieMarkup(tie,team,scorers,teamScorers = false) {
   if (isCancelled(tie)) return `<article class="tie" data-cancelled-tie>${team(tie.home)} · ${team(tie.away)} · UEFA 결정에 따른 취소${tie.winner ? " · 진출 " + team(tie.winner) : ""}</article>`;
   const winner = tie.winner ? "진출 " + team(tie.winner) : "";
   if (tie.legs.length === 1 && !tie.aggregate) {
-    return `<article class="single-tie">${matchMarkup(tie.legs[0],team,scorers)}${winner ? `<p class="tie-status">${winner}</p>` : ""}</article>`;
+    return `<article class="single-tie">${matchMarkup(tie.legs[0],team,scorers,"",teamScorers)}${winner ? `<p class="tie-status">${winner}</p>` : ""}</article>`;
   }
   const aggregate = tie.aggregate ?? [tie.homeGoals,tie.awayGoals];
   const pk = score(penalties(tie));
@@ -121,7 +131,7 @@ function tieMarkup(tie,team,scorers) {
     tie.awayGoalsRule === true && "원정 다득점",tie.disqualification && "실격",winner].filter(Boolean);
   return `<article class="tie"><div class="tie-head"><div class="match-score">${team(tie.home)}<strong>${score(pair(aggregate))}</strong>${team(tie.away)}</div>
     ${summary.length ? `<p class="tie-status">${summary.join(" · ")}</p>` : ""}</div>
-    ${tie.legs.map((match,i) => matchMarkup(match,team,scorers,i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기")).join("")}</article>`;
+    ${tie.legs.map((match,i) => matchMarkup(match,team,scorers,i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기",teamScorers)).join("")}</article>`;
 }
 
 function bracket(model, team, fullBracket = false) {
@@ -163,7 +173,7 @@ export async function scorerData(key) {
   }
 }
 
-export function mountTournament(container, data, {team, teamName, initial, state = {}, scorers = {}, fullBracket = false}) {
+export function mountTournament(container, data, {team, teamName, initial, state = {}, scorers = {}, fullBracket = false, teamScorers = false}) {
   const model = tournamentModel(data);
   if (!model.matches.length) {
     container.innerHTML = '<section class="panel"><p class="empty">경기 기록 없음</p></section>';
@@ -202,7 +212,7 @@ export function mountTournament(container, data, {team, teamName, initial, state
       (leagueTable?.length ? `<section class="panel"><h2>리그 페이즈</h2>${standings(leagueTable, team)}</section>` : "") +
       groupTables.map(group => `<details class="panel" ${groupTables.length === 1 ? "open" : ""}><summary>${escape(groupTitle(group))}</summary>${standings(group.table || group.standings || [], team)}${group.tieBreakNote ? `<p class="small muted">${escape(group.tieBreakNote)}</p>` : ""}</details>`).join("") +
       `<section class="panel"><div class="section-heading"><h2>경기 결과</h2><span class="muted small">${subset.length} / ${model.matches.length}경기</span></div>
-        <div class="match-cards">${ties.map(tie => tieMarkup(tie, team, scorers)).join("")}${visible.slice(0, limit).map(m => matchMarkup(m, team, scorers)).join("")}</div>
+        <div class="match-cards">${ties.map(tie => tieMarkup(tie, team, scorers, teamScorers)).join("")}${visible.slice(0, limit).map(m => matchMarkup(m, team, scorers, "", teamScorers)).join("")}</div>
         ${visible.length > limit ? '<button class="pill" type="button" data-more>경기 더 보기</button>' : ""}
         ${!subset.length ? '<p class="empty">조건에 맞는 경기 없음</p>' : ""}</section>`;
     container.querySelector("[data-more]")?.addEventListener("click", () => { state.limit = limit + 40; update(); });

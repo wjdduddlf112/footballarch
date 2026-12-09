@@ -449,32 +449,40 @@ body[data-cup-year] .match-details summary {
   width:max-content;
 }
 body[data-cup-year] .match-detail-content {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.3rem .85rem;
-  text-align:left;
+  display:grid;
+  gap:.35rem;
+  text-align:center;
 }
 body[data-cup-year] .match-detail-content > p { margin:0; min-width:0; }
-body[data-cup-year] .match-detail-content > a { white-space:nowrap; }
-body[data-cup-year] .match-detail-content > ol {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.2rem .8rem;
+body[data-cup-year] .match-goals-by-team {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:3.2rem;
+  padding-inline:3.9rem;
+  align-items:start;
+}
+body[data-cup-year] .match-goals-by-team ul,
+body[data-cup-year] .match-goals-unknown {
   list-style:none;
-  counter-reset:cup-goals;
-  padding:0;
   margin:0;
+  padding:0;
   min-width:0;
 }
-body[data-cup-year] .match-detail-content > ol > li {
-  counter-increment:cup-goals;
-  max-width:100%;
+body[data-cup-year] .match-goals-by-team li,
+body[data-cup-year] .match-goals-unknown li {
   overflow-wrap:anywhere;
+  line-height:1.5;
 }
-body[data-cup-year] .match-detail-content > ol > li::before {
-  content:counter(cup-goals) ". ";
+body[data-cup-year] .match-goals-home { text-align:right; }
+body[data-cup-year] .match-goals-away { text-align:left; }
+@media (max-width:520px) {
+  body[data-cup-year] .match-goals-by-team {
+    padding-inline:2.7rem;
+    column-gap:2.4rem;
+  }
+}
+@media (max-width:390px) {
+  body[data-cup-year] .match-goals-by-team { padding-inline:0; }
 }
 @media (max-width:520px) {
   body[data-cup-year] .match-row {
