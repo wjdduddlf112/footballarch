@@ -14,15 +14,17 @@ for(const [i,y] of years.entries()){
  assert.equal(d.matches.filter(m=>m.round==='group').length,48);
  assert.equal(d.groups.flatMap(g=>g.table.filter(r=>r.qualified)).length,16);
  const final2002=y===2002&&d.audit.independentFinalEvaluation?.status==='APPLIED_PENDING_APPROVAL';
- if(!final2002) assert.equal(d.players.length,b.players.length);
+ const final2018=y===2018&&d.audit.independentFinalEvaluation?.status==='APPLIED_PENDING_APPROVAL';
+ if(!final2002&&!final2018) assert.equal(d.players.length,b.players.length);
+ else if(final2018){ const spec=fs.readFileSync('audit/worldcup-2018-final-evaluation-20261210.txt','utf8'); const rows=[...spec.matchAll(/^(wc18-\S+) \| (.*?) \| (.*?) \| (\w+\/[^/]+\/\d+) \| (KEEP|CHANGE|ADD)$/gm)]; assert.equal(rows.length,271); assert.deepEqual(d.players.map(p=>[p.id,`${p.position}/${p.tier}/${p.rank}`]),rows.map(r=>[r[1],r[4]])); assert.equal(d.topClass.length,101); assert.equal(d.elite.length,28); assert.equal(d.meta.verification.omittedAppearedPlayers.length,37); assert.equal(new Set(d.players.map(p=>p.externalPlayerId)).size,271); const xi=[...spec.matchAll(/^(GK|RB|RCB|LCB|LB|DM|CM|RW|CAM|LW|ST) \| (wc18-\S+) \| .*? \| 주 포지션 .*? \| (\S+) \| rank (\d+)$/gm)]; assert.deepEqual(d.bestXi.map(p=>[p.position,p.playerId,`${p.tier}/${p.rank}`]),xi.map(r=>[['RCB','LCB'].includes(r[1])?'CB':r[1],r[2],`${r[3]}/${r[4]}`])); }
  else { const lines=fs.readFileSync('audit/worldcup-2002-final-evaluation-20261210.txt','utf8').split('\n'); const rows=lines.filter(l=>/^wc-[^|]+\|[^|]+\|(?:NEW|[A-Z]+\/[A-Z+-]+\/\d+)\|[A-Z]+\/[A-Z+-]+\/\d+\|/.test(l)).map(l=>l.split('|')); assert.equal(rows.length,264); assert.deepEqual(d.players.map(p=>[p.id,`${p.position}/${p.tier}/${p.rank}`]),rows.map(r=>[r[0],r[3]])); assert.equal(d.topClass.length,97); assert.equal(d.elite.length,22); assert.equal(d.meta.verification.omittedAppearedPlayers.length,35); assert.equal(new Set(d.players.map(p=>p.externalPlayerId)).size,264); const xi=lines.filter(l=>/^(GK|RB|CB|LB|DM|CM|RW|LW|ST)\|wc-/.test(l)).map(l=>l.split('|')); assert.deepEqual(d.bestXi.map(p=>[p.position,p.playerId,`${p.tier}/${p.rank}`]),xi.map(r=>[r[0],r[1],r[4]])); }
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(!final2002) assert.deepEqual(d.bestXi,b.bestXi);assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
+ if(!final2002&&!final2018) assert.deepEqual(d.bestXi,b.bestXi);assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
  assert.ok(d.bestXi.every(x=>d.players.some(p=>p.id===x.playerId)));
  assert.equal(d.meta.status,'draft_unapproved');assert.equal(a.status,'DRAFT');
  assert.equal(a.changes.length,expected[i]);count+=a.changes.length;held+=a.held.length;
  assert.ok(a.changes.every(c=>c.sources.every(s=>a.sources[s])));
- if(!final2002) assert.deepEqual(d.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]),b.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]));
+ if(!final2002&&!final2018) assert.deepEqual(d.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]),b.players.map(p=>[p.id,p.position,p.role,p.tier,p.rank]));
  for(const g of d.groups){
   assert.equal(g.table.length,4);
   const ms=d.matches.filter(m=>m.group===g.code);assert.equal(ms.length,6);
