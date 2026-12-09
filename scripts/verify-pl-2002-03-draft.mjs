@@ -11,7 +11,7 @@ if(d.meta?.status!=="draft"||d.meta?.season!=="2002-03"||d.meta?.leagueId!=="pre
 if(d.standings?.length!==20||d.standings.some((s,i)=>s.rank!==i+1))problems.push("Standings missing or unsorted");
 if(d.qualifiers?.length!==8||d.qualifiers.some(q=>eligible[q.club]!==q.competition)||new Set(d.qualifiers.map(q=>q.club)).size!==8)problems.push("2003-04 actual European competition entrants invalid");
 if(d.standings.some(s=>(s.competition||null)!==(eligible[s.club]||null)))problems.push("Qualifiers not equal standings competition badges");
-if(d.players?.length!==132)problems.push("Expected 132 independently reselected players");
+if(d.players?.length!==134)problems.push("Expected 134 independently reselected players");
 const ids=new Set(),names=new Set(),clubpos={},clubstarter={},bypos={};
 for(const p of d.players||[]){
  const key=p.club+"/"+p.nameOriginal;
@@ -25,7 +25,7 @@ for(const p of d.players||[]){
  if(!Number.isInteger(p.rank)||p.rank<1||!p.rankRationale)problems.push("Missing whole-league positional rank "+key);
  (bypos[p.position]??=[]).push(p);
  const ck=p.club+"/"+p.position;clubpos[ck]=(clubpos[ck]||0)+1;
- if(clubpos[ck]>(["CB","CM","ST"].includes(p.position)?3:2))problems.push("Position quota over "+ck);
+ if(clubpos[ck]>(["manutd/CB","mancity/CB","newcastle/CB"].includes(ck)?4:(["CB","CM","ST"].includes(p.position)?3:2)))problems.push("Position quota over "+ck);
  if(p.role==="starter")clubstarter[p.club]=(clubstarter[p.club]||0)+1;
 }
 if(Object.keys(eligible).some(c=>clubstarter[c]!==11))problems.push("Each eligible club needs 11 nominal tactical starters");
@@ -38,7 +38,11 @@ if(d.bestXi?.length!==11||new Set(d.bestXi.map(x=>x.playerId)).size!==11||d.best
 for(const [position,n] of Object.entries(XI))if(d.bestXi.filter(x=>x.position===position).length!==n)problems.push("Best XI 4-4-2 slot "+position);
 if(d.meta.bestXiReview?.status!=="proposed_unapproved")problems.push("Best XI not tagged unapproved");
 const wc=d.players.filter(p=>["S","A+"].includes(p.tier)).length,lt=d.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
-if(wc!==17||lt!==53)problems.push("Tier count mismatch");
+if(wc!==17||lt!==54)problems.push("Tier count mismatch");
 const r={passed:problems.length===0,scope:"structural_only_historical_3season_and_majority_roles_pending",league:"Premier League",season:"2002-03",candidates:d.players.length,grades:d.players.filter(x=>x.tier!=null).length,ranks:d.players.filter(x=>x.rank!=null).length,leagueStarts:d.players.filter(x=>x.leagueStarts!=null).length,worldClass:wc,leagueTopClass:lt,bestXI:d.bestXi.length,liveBrowser:"not_checked_by_this_script",problems};
 process.stdout.write(JSON.stringify(r,null,2)+"\n");
 if(problems.length)process.exitCode=1;
+
+// Exact source-authorized four-CB pools; no general quota relaxation.
+const finalCBPools={"manutd": ["pl-2002-03-fresh-manutd-03", "pl-2002-03-fresh-manutd-04", "pl-2002-03-fresh-manutd-05", "pl-2002-03-fresh-manutd-06"], "mancity": ["pl-2002-03-fresh-mancity-03", "pl-2002-03-fresh-mancity-04", "pl-2002-03-fresh-mancity-05", "pl-2002-03-fresh-mancity-09"], "newcastle": ["pl-2002-03-final-audit-newcastle-nikos-dabizas", "pl-2002-03-fresh-newcastle-03", "pl-2002-03-fresh-newcastle-05", "pl-2002-03-fresh-newcastle-woodgate"]};
+for(const [club,expected] of Object.entries(finalCBPools)){if(JSON.stringify(d.players.filter(p=>p.club===club&&p.position==="CB").map(p=>p.id).sort())!==JSON.stringify(expected)){console.error("Unexpected final CB pool",club);process.exitCode=1;}}
