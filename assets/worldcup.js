@@ -110,11 +110,11 @@ function render() {
     const draw = () => tournament.mountTournament(content, data, {team, teamName:id => {
       const entry = teams.get(id);
       return [entry?.name,entry?.nameKo,id].filter(Boolean).join(" ");
-    }, initial:view, state:states[view], scorers:goals, fullBracket:true});
+    }, initial:view, state:states[view], scorers:goals, fullBracket:true, teamScorers:true});
     if (goals) { draw(); return; }
     content.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
     const key = context();
-    import("./tournament.mjs?v=20261210-full-bracket").then(async module => {
+    import("./tournament.mjs?v=20261210-team-scorers").then(async module => {
       const records = await module.scorerData(key);
       if (seq !== request || view !== active) return;
       tournament = module;
