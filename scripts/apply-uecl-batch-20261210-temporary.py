@@ -199,6 +199,11 @@ for s,commit,blob,total,nadd,nexclude,nmgr,ntop in specs:
         # World Manager independent aggregate remains unchanged; hold season if it loses all qualifying supporting competition records.
         for result in a.get("world",{}).get(s,{}).get("rankings",[]):
             assert any(any(x["id"]==result["id"] and x["tier"] in tiers[:4] for x in a["editions"].get(c+"-"+s,{}).get("rankings",[])) for c in result["competitions"]),"World Manager supporting source conflict: "+result["id"]
+        world=a.get("world",{}).get(s)
+        if world:
+            candidates={x["id"] for c in ["premierleague","laliga","seriea","bundesliga","ligue1","ucl","uel","uecl"] for x in a["editions"].get(c+"-"+s,{}).get("rankings",[]) if x["tier"] in tiers[:4]}
+            covered={x["id"] for k in ["rankings","notSelected","held"] for x in world.get(k,[])}
+            assert candidates==covered, "World Manager candidate coverage conflict: removed="+str(sorted(covered-candidates))+" added="+str(sorted(candidates-covered))
         # Existing independent WORLD rating data is immutable. Source eligibility is synchronized in the established pending metadata format.
         ratingids={x[0] for x in ratings["seasons"][s]}
         wi=collections.defaultdict(set)
