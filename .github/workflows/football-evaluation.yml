@@ -1,0 +1,49 @@
+name: Football evaluation diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      competition:
+        description: Competition ID
+        required: true
+        type: choice
+        options: [laliga, premierleague, seriea, bundesliga, ligue1, ucl, uel, uecl]
+      start:
+        description: First season (YYYY-YY)
+        required: true
+        default: '2012-13'
+        type: string
+      end:
+        description: Last season (YYYY-YY)
+        required: true
+        default: '2012-13'
+        type: string
+  pull_request:
+    paths:
+      - 'scripts/football-evaluation*.mjs'
+      - '.github/workflows/football-evaluation.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unit checks
+        run: node scripts/football-evaluation.mjs --self-test
+      - name: Run season diagnostics
+        env:
+          COMPETITION: ${{ inputs.competition || 'laliga' }}
+          START: ${{ inputs.start || '2012-13' }}
+          END: ${{ inputs.end || '2012-13' }}
+        run: node scripts/football-evaluation-batch.mjs "$COMPETITION" "$START" "$END" "$RUNNER_TEMP/football-evaluation"
+      - name: Upload read-only reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-evaluation-diagnostics
+          path: ${{ runner.temp }}/football-evaluation/
+          if-no-files-found: warn
+          retention-days: 7
