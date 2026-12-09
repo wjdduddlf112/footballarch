@@ -115,7 +115,7 @@ function render() {
     if (goals) { draw(); return; }
     content.innerHTML = '<p class="empty">경기 기록을 불러오는 중입니다.</p>';
     const key = context();
-    import("./tournament.mjs?v=20261210-third-place").then(async module => {
+    import("./tournament.mjs?v=20261210-mirrored-bracket").then(async module => {
       const records = await module.scorerData(key);
       if (seq !== request || view !== active) return;
       tournament = module;
