@@ -1,0 +1,441 @@
+Football Archive — FIFA World Cup 2022 독립 최종 평가 / 수정 지시
+STATUS: COMPLETE
+작성 기준: 2026-12-10 KST | 대회: FIFA World Cup Qatar 2022 | competitionId=worldcup | 파일 연도=2022 | 선수 메타 시즌=2022-23 | 감독 파일 시즌=2022
+저장소: https://github.com/wjdduddlf112/footballarch | 기준 브랜치: main
+실제 기준 SHA: f951b61606a83fae2ea28d6e2214771501ca98a3 | https://github.com/wjdduddlf112/footballarch/commit/f951b61606a83fae2ea28d6e2214771501ca98a3
+실서비스: https://wjdduddlf112.github.io/footballarch/
+평가 전담 작업: 조회만 수행. 저장소 쓰기/테스트/커밋/PR/배포는 수행하지 않았음. 아래 결과는 평가 확정안이며 실제 반영 전 승인·배포 절차는 사용자 지시에 따름.
+
+[1] 수정 범위와 완결성
+직접 수정: data/worldcup-2022.json, data/managers/worldcup-2022.json, data/manager-assessments.json의 editions["worldcup-2022"].rankings만(다른 대회 및 world 보존).
+동기화 검토: data/world-index.json의 2022-23 후보 출처 연결, data/world-candidate-ratings.json.gz의 기존 후보 원본 연결 및 data/player-master.json, data/players/ 파생 인덱스. 기존 생성 규칙에 따라 후보 자격/출처·선수 ID·검색 표시만 동기화; worldTier/World Class/World Best XI/HOF/World Manager 평가 동결. data/manager-master.json은 감독 ID 확인용이며 기존 인적 정보 수정 없음.
+평가 대상 대표팀 16개: NED SEN ENG USA ARG POL FRA AUS JPN ESP MAR CRO BRA SUI POR KOR.
+기존 선수 277명 전원 판단 완료; 기존 유지 59명, 티어/순위/포지션 변경 215명, 후보 제외 3명(각각 활약과 적격성 판단 완료); 신규 추가 3명 평가 완료. 최종 후보 277명 / 277명; 전체 고유 판단 대상 280/280(기존 277+신규 3), 미평가 0. 제외 후보는 최종 순위 미부여.
+유지/변경 집계는 포지션·티어·순위의 조합 기준. 후보 교체와 중복 산정하지 않음. 같은 티어에서 순위만 이동한 선수도 변경에 포함.
+감독: 적격 16/16 완료, 미평가 0, 제외 0. 대회 파일 evaluations는 0행이므로 16행 신규 생성; 중앙 rankings에는 기존 16행이 있음.
+선수 티어 분포: S=8, A+=25, A=36, A-=54, B+=62, B=47, B-=13, C+=23, C=4, C-=5, D=0
+평가 기준: 대회 본선 100%, 개인 경기력·기록·전술 기여·동시대 평가·지속성. 277행의 실제 출전/선발/득점/도움/포지션 시간 자료와 주요 국가 전술 자료를 바탕으로 정성적으로 순위를 부여. 임의 평점이나 가중 합산 점수 생성 없음. 과거/이후 커리어, 팀 진출 단계 자동 가산 없음.
+자료 한계: 전 선수의 경기별 외부 평점을 별도로 확보한 것은 아니며, 하위 티어와 근소한 순위는 기록·역할 중심의 정성 판단. 기존 감사의 194행 출전시간 제공자 차이 및 도움 출처 차이 등 통계 보류 사항은 이번 평가 수정에서 임의로 변경하지 않음. 실제 포지션 분류는 해당 대회 최다 역할 기준(윙백은 LB/RB, 세컨드 스트라이커는 ST), 기존 좌우 분류와 실제 경기 역할을 대조. 포지션 변경 없음. 대회 대표팀별 선발 배치와 개인 주 포지션은 별개.
+
+[2] 전체 최종 평가 및 기존값 대비 변경표
+형식: 최종 포지션 | 최종 순위 | 최종 티어 | ID | 이름 | 기존 포지션/티어/순위 | 판정. 이 표는 전체 확정값이며 변경 선수만 별도 중복 목록으로 작성하지 않는다. 각 포지션 rank는 1부터 연속. 동일 선수 중복 없음. 이름 표기는 식별용이며 기존 정식 name/nameOriginal/nameKo 필드를 덮어쓰지 않는다.
+
+-- GK (20) --
+GK | 01 | S  | wc22-cro-01 | Dominik Livaković | GK/S/2 | CHANGE
+GK | 02 | A+ | wc22-pol-01 | Wojciech Szczęsny | GK/A+/4 | CHANGE
+GK | 03 | A+ | wc22-mar-01 | Yassine Bounou | GK/A+/3 | KEEP
+GK | 04 | A+ | wc22-arg-23 | Emiliano Martínez | GK/S/1 | CHANGE
+GK | 05 | A  | wc22-fra-01 | Hugo Lloris | GK/A/8 | CHANGE
+GK | 06 | A  | wc22-ned-23 | Andries Noppert | GK/A/5 | CHANGE
+GK | 07 | A  | wc22-eng-01 | Jordan Pickford | GK/A/6 | CHANGE
+GK | 08 | A  | wc22-bra-01 | Alisson | GK/A/9 | CHANGE
+GK | 09 | A  | wc22-jpn-12 | Shūichi Gonda | GK/A/7 | CHANGE
+GK | 10 | A- | wc22-aus-01 | Mathew Ryan | GK/A-/10 | KEEP
+GK | 11 | A- | wc22-usa-01 | Matt Turner | GK/A-/11 | KEEP
+GK | 12 | B+ | wc22-esp-23 | Unai Simón | GK/B+/13 | CHANGE
+GK | 13 | B+ | wc22-sui-01 | Yann Sommer | GK/B+/14 | CHANGE
+GK | 14 | B  | wc22-kor-01 | Kim Seung-gyu | GK/B+/12 | CHANGE
+GK | 15 | B  | wc22-por-22 | Diogo Costa | GK/B/16 | CHANGE
+GK | 16 | B  | wc22-sen-16 | Edouard Mendy | GK/B/17 | CHANGE
+GK | 17 | B  | wc22-mar-12 | Munir Mohamedi | GK/B+/15 | CHANGE
+GK | 18 | B- | wc22-sui-21 | Gregor Kobel | GK/B-/19 | CHANGE
+GK | 19 | B- | wc22-bra-23 | Ederson | GK/B/18 | CHANGE
+GK | 20 | B- | wc22-fra-16 | Steve Mandanda | GK/B-/20 | KEEP
+
+-- CB (48) --
+CB | 01 | S  | wc22-cro-20 | Joško Gvardiol | CB/S/1 | KEEP
+CB | 02 | A+ | wc22-arg-19 | Nicolás Otamendi | CB/A+/2 | KEEP
+CB | 03 | A+ | wc22-bra-03 | Thiago Silva | CB/A+/3 | KEEP
+CB | 04 | A+ | wc22-mar-06 | Romain Saïss | CB/A/13 | CHANGE
+CB | 05 | A  | wc22-ned-05 | Nathan Aké | CB/A/7 | CHANGE
+CB | 06 | A  | wc22-arg-13 | Cristian Romero | CB/A/11 | CHANGE
+CB | 07 | A  | wc22-fra-04 | Raphaël Varane | CB/A/12 | CHANGE
+CB | 08 | A  | wc22-ned-04 | Virgil van Dijk | CB/A/4 | CHANGE
+CB | 09 | A  | wc22-eng-06 | Harry Maguire | CB/A/9 | KEEP
+CB | 10 | A  | wc22-esp-16 | Rodri | CB/A/6 | CHANGE
+CB | 11 | A  | wc22-aus-19 | Harry Souttar | CB/A/5 | CHANGE
+CB | 12 | A  | wc22-bra-04 | Marquinhos | CB/A-/20 | CHANGE
+CB | 13 | A  | wc22-eng-05 | John Stones | CB/A/8 | CHANGE
+CB | 14 | A  | wc22-mar-05 | Nayef Aguerd | CB/A/14 | KEEP
+CB | 15 | A  | wc22-por-03 | Pepe | CB/A/10 | CHANGE
+CB | 16 | A  | wc22-fra-24 | Ibrahima Konaté | CB/A-/27 | CHANGE
+CB | 17 | A- | wc22-ned-02 | Jurriën Timber | CB/A-/22 | CHANGE
+CB | 18 | A- | wc22-cro-06 | Dejan Lovren | CB/A-/21 | CHANGE
+CB | 19 | A- | wc22-fra-18 | Dayot Upamecano | CB/A-/25 | CHANGE
+CB | 20 | A- | wc22-usa-13 | Tim Ream | CB/A-/18 | CHANGE
+CB | 21 | A- | wc22-jpn-04 | Ko Itakura | CB/A-/26 | CHANGE
+CB | 22 | A- | wc22-por-04 | Rúben Dias | CB/A-/23 | CHANGE
+CB | 23 | A- | wc22-sen-03 | Kalidou Koulibaly | CB/A-/15 | CHANGE
+CB | 24 | A- | wc22-sui-05 | Manuel Akanji | CB/A-/16 | CHANGE
+CB | 25 | A- | wc22-arg-25 | Lisandro Martínez | CB/B+/35 | CHANGE
+CB | 26 | A- | wc22-esp-24 | Aymeric Laporte | CB/A-/24 | CHANGE
+CB | 27 | B+ | wc22-jpn-22 | Maya Yoshida | CB/A-/17 | CHANGE
+CB | 28 | B+ | wc22-aus-04 | Kye Rowles | CB/B+/29 | CHANGE
+CB | 29 | B+ | wc22-mar-18 | Jawad El Yamiq | CB/B+/34 | CHANGE
+CB | 30 | B+ | wc22-pol-15 | Kamil Glik | CB/B+/28 | CHANGE
+CB | 31 | B+ | wc22-sen-22 | Abdou Diallo | CB/B+/30 | CHANGE
+CB | 32 | B+ | wc22-kor-19 | Kim Young-gwon | CB/A-/19 | CHANGE
+CB | 33 | B+ | wc22-kor-04 | Kim Min-jae | CB/B+/32 | CHANGE
+CB | 34 | B+ | wc22-jpn-03 | Shogo Taniguchi | CB/B+/33 | CHANGE
+CB | 35 | B+ | wc22-usa-03 | Walker Zimmerman | CB/B+/31 | CHANGE
+CB | 36 | B  | wc22-pol-14 | Jakub Kiwior | CB/B/36 | KEEP
+CB | 37 | B  | wc22-usa-20 | Cameron Carter-Vickers | CB/B/40 | CHANGE
+CB | 38 | B  | wc22-kor-20 | Kwon Kyung-won | CB/B/39 | CHANGE
+CB | 39 | B  | wc22-sui-04 | Nico Elvedi | CB/B/37 | CHANGE
+CB | 40 | B  | wc22-cro-24 | Josip Šutalo | CB/B/44 | CHANGE
+CB | 41 | B  | wc22-por-13 | Danilo Pereira | CB/B/43 | CHANGE
+CB | 42 | B  | wc22-bra-24 | Gleison Bremer | CB/B/42 | KEEP
+CB | 43 | B  | wc22-esp-04 | Pau Torres | CB/B/41 | CHANGE
+CB | 44 | B  | wc22-sen-04 | Pape Abou Cissé | CB/B/38 | CHANGE
+CB | 45 | B- | wc22-sui-22 | Fabian Schär | CB/B-/45 | KEEP
+CB | 46 | C+ | wc22-eng-15 | Eric Dier | CB/C+/46 | KEEP
+CB | 47 | C  | wc22-aus-08 | Bailey Wright | CB/C+/47 | CHANGE
+CB | 48 | C- | wc22-pol-05 | Jan Bednarek | CB/C-/48 | KEEP
+
+-- LB (27) --
+LB | 01 | A+ | wc22-fra-22 | Theo Hernández | LB/A+/1 | KEEP
+LB | 02 | A  | wc22-eng-03 | Luke Shaw | LB/A/2 | KEEP
+LB | 03 | A  | wc22-ned-17 | Daley Blind | LB/A-/5 | CHANGE
+LB | 04 | A- | wc22-arg-08 | Marcos Acuña | LB/A-/9 | CHANGE
+LB | 05 | A- | wc22-mar-03 | Noussair Mazraoui | LB/A-/8 | CHANGE
+LB | 06 | A- | wc22-jpn-09 | Kaoru Mitoma | LB/A-/10 | CHANGE
+LB | 07 | A- | wc22-usa-05 | Antonee Robinson | LB/A-/4 | CHANGE
+LB | 08 | A- | wc22-aus-16 | Aziz Behich | LB/A-/3 | CHANGE
+LB | 09 | A- | wc22-mar-25 | Yahya Attiat Allah | LB/B+/19 | CHANGE
+LB | 10 | A- | wc22-esp-18 | Jordi Alba | LB/A-/6 | CHANGE
+LB | 11 | A- | wc22-por-05 | Raphaël Guerreiro | LB/A-/7 | CHANGE
+LB | 12 | A- | wc22-arg-03 | Nicolás Tagliafico | LB/B+/17 | CHANGE
+LB | 13 | B+ | wc22-pol-18 | Bartosz Bereszyński | LB/B+/12 | CHANGE
+LB | 14 | B+ | wc22-cro-19 | Borna Sosa | LB/B+/15 | CHANGE
+LB | 15 | B+ | wc22-bra-02 | Danilo | LB/B+/16 | CHANGE
+LB | 16 | B+ | wc22-sui-13 | Ricardo Rodríguez | LB/B+/11 | CHANGE
+LB | 17 | B+ | wc22-sen-14 | Ismail Jakobs | LB/B+/14 | CHANGE
+LB | 18 | B+ | wc22-jpn-05 | Yuto Nagatomo | LB/B+/18 | KEEP
+LB | 19 | B+ | wc22-bra-06 | Alex Sandro | LB/B+/20 | CHANGE
+LB | 20 | B+ | wc22-kor-03 | Kim Jin-su | LB/B+/13 | CHANGE
+LB | 21 | B+ | wc22-fra-25 | Eduardo Camavinga | LB/B/22 | CHANGE
+LB | 22 | B  | wc22-esp-14 | Alejandro Balde | LB/B/21 | CHANGE
+LB | 23 | B  | wc22-cro-03 | Borna Barišić | LB/B/23 | KEEP
+LB | 24 | C+ | wc22-kor-14 | Hong Chul | LB/B-/24 | CHANGE
+LB | 25 | C+ | wc22-por-19 | Nuno Mendes | LB/C+/25 | KEEP
+LB | 26 | C  | wc22-pol-03 | Artur Jędrzejczyk | LB/C-/26 | CHANGE
+LB | 27 | C- | wc22-sen-12 | Fodé Ballo Touré | LB/C-/27 | KEEP
+
+-- RB (27) --
+RB | 01 | S  | wc22-mar-02 | Achraf Hakimi | RB/A+/1 | CHANGE
+RB | 02 | A+ | wc22-cro-22 | Josip Juranović | RB/A/3 | CHANGE
+RB | 03 | A  | wc22-arg-26 | Nahuel Molina | RB/A/4 | CHANGE
+RB | 04 | A  | wc22-ned-22 | Denzel Dumfries | RB/A+/2 | CHANGE
+RB | 05 | A  | wc22-fra-05 | Jules Koundé | RB/B+/13 | CHANGE
+RB | 06 | A  | wc22-por-02 | Diogo Dalot | RB/A/5 | CHANGE
+RB | 07 | A- | wc22-usa-02 | Sergiño Dest | RB/A-/6 | CHANGE
+RB | 08 | A- | wc22-eng-02 | Kyle Walker | RB/A-/9 | CHANGE
+RB | 09 | A- | wc22-jpn-14 | Junya Ito | RB/A-/7 | CHANGE
+RB | 10 | A- | wc22-bra-14 | Éder Militão | RB/A-/8 | CHANGE
+RB | 11 | B+ | wc22-sen-21 | Youssouf Sabaly | RB/B+/11 | KEEP
+RB | 12 | B+ | wc22-sui-03 | Silvan Widmer | RB/B+/12 | KEEP
+RB | 13 | B+ | wc22-eng-12 | Kieran Trippier | RB/B+/16 | CHANGE
+RB | 14 | B+ | wc22-por-20 | João Cancelo | RB/B+/14 | KEEP
+RB | 15 | B+ | wc22-kor-15 | Kim Moonhwan | RB/B+/10 | CHANGE
+RB | 16 | B+ | wc22-aus-02 | Miloš Degenek | RB/B+/15 | CHANGE
+RB | 17 | B  | wc22-pol-02 | Matty Cash | RB/B/17 | KEEP
+RB | 18 | B  | wc22-arg-04 | Gonzalo Montiel | RB/B/22 | CHANGE
+RB | 19 | B  | wc22-jpn-19 | Hiroki Sakai | RB/B/20 | CHANGE
+RB | 20 | B  | wc22-esp-02 | César Azpilicueta | RB/B/18 | CHANGE
+RB | 21 | B  | wc22-cro-02 | Josip Stanišić | RB/B/23 | CHANGE
+RB | 22 | B  | wc22-aus-05 | Fran Karačić | RB/B/21 | CHANGE
+RB | 23 | B  | wc22-esp-20 | Dani Carvajal | RB/B/19 | CHANGE
+RB | 24 | B- | wc22-sui-02 | Edimilson Fernandes | RB/B-/24 | KEEP
+RB | 25 | B- | wc22-bra-13 | Dani Alves | RB/B-/25 | KEEP
+RB | 26 | B- | wc22-fra-03 | Axel Disasi | RB/C+/26 | CHANGE
+RB | 27 | C+ | wc22-usa-22 | DeAndre Yedlin | RB/C+/27 | KEEP
+
+-- DM (30) --
+DM | 01 | S  | wc22-mar-04 | Sofyan Amrabat | DM/S/1 | KEEP
+DM | 02 | A+ | wc22-arg-24 | Enzo Fernández | DM/A+/2 | KEEP
+DM | 03 | A+ | wc22-bra-05 | Casemiro | DM/A+/3 | KEEP
+DM | 04 | A+ | wc22-cro-11 | Marcelo Brozović | DM/A/8 | CHANGE
+DM | 05 | A+ | wc22-fra-08 | Aurélien Tchouaméni | DM/A/6 | CHANGE
+DM | 06 | A+ | wc22-ned-21 | Frenkie de Jong | DM/A+/4 | CHANGE
+DM | 07 | A  | wc22-eng-04 | Declan Rice | DM/A/7 | KEEP
+DM | 08 | A  | wc22-usa-04 | Tyler Adams | DM/A/5 | CHANGE
+DM | 09 | A  | wc22-fra-14 | Adrien Rabiot | DM/A/9 | KEEP
+DM | 10 | A- | wc22-aus-13 | Aaron Mooy | DM/A-/10 | KEEP
+DM | 11 | A- | wc22-jpn-06 | Wataru Endo | DM/A-/13 | CHANGE
+DM | 12 | A- | wc22-bra-07 | Lucas Paquetá | DM/A-/14 | CHANGE
+DM | 13 | A- | wc22-esp-05 | Sergio Busquets | DM/A-/12 | CHANGE
+DM | 14 | A- | wc22-sui-10 | Granit Xhaka | DM/A-/11 | CHANGE
+DM | 15 | B+ | wc22-aus-22 | Jackson Irvine | DM/B+/15 | KEEP
+DM | 16 | B+ | wc22-sui-08 | Remo Freuler | DM/B+/17 | CHANGE
+DM | 17 | B+ | wc22-jpn-13 | Hidemasa Morita | DM/B+/20 | CHANGE
+DM | 18 | B+ | wc22-kor-06 | Hwang In-beom | DM/B+/16 | CHANGE
+DM | 19 | B+ | wc22-arg-05 | Leandro Paredes | DM/B+/22 | CHANGE
+DM | 20 | B+ | wc22-sen-06 | Nampalys Mendy | DM/B+/19 | CHANGE
+DM | 21 | B+ | wc22-por-18 | Rúben Neves | DM/B+/21 | KEEP
+DM | 22 | B+ | wc22-ned-15 | Marten de Roon | DM/B/26 | CHANGE
+DM | 23 | B  | wc22-kor-05 | Jung Woo-young | DM/B+/18 | CHANGE
+DM | 24 | B  | wc22-pol-10 | Grzegorz Krychowiak | DM/B/23 | CHANGE
+DM | 25 | B  | wc22-pol-06 | Krystian Bielik | DM/B/24 | CHANGE
+DM | 26 | B  | wc22-sen-11 | Pathé Ciss | DM/B/25 | CHANGE
+DM | 27 | C+ | wc22-por-06 | João Palhinha | DM/C+/30 | CHANGE
+DM | 28 | C+ | wc22-esp-08 | Koke | DM/C+/27 | CHANGE
+DM | 29 | C+ | wc22-usa-23 | Kellyn Acosta | DM/C+/28 | CHANGE
+DM | 30 | C+ | wc22-eng-14 | Kalvin Phillips | DM/C+/29 | CHANGE
+
+-- CM (24) --
+CM | 01 | S  | wc22-cro-10 | Luka Modrić | CM/S/1 | KEEP
+CM | 02 | A+ | wc22-arg-20 | Alexis Mac Allister | CM/A+/3 | CHANGE
+CM | 03 | A+ | wc22-cro-08 | Mateo Kovačić | CM/A+/2 | CHANGE
+CM | 04 | A+ | wc22-mar-08 | Azzedine Ounahi | CM/A+/5 | CHANGE
+CM | 05 | A+ | wc22-eng-22 | Jude Bellingham | CM/A+/4 | CHANGE
+CM | 06 | A  | wc22-arg-07 | Rodrigo De Paul | CM/A/7 | CHANGE
+CM | 07 | A  | wc22-esp-26 | Pedri | CM/A/6 | CHANGE
+CM | 08 | A- | wc22-eng-08 | Jordan Henderson | CM/A-/11 | CHANGE
+CM | 09 | A- | wc22-usa-06 | Yunus Musah | CM/B+/12 | CHANGE
+CM | 10 | A- | wc22-por-10 | Bernardo Silva | CM/A-/9 | CHANGE
+CM | 11 | A- | wc22-esp-09 | Gavi | CM/A-/10 | CHANGE
+CM | 12 | A- | wc22-pol-20 | Piotr Zieliński | CM/A-/8 | CHANGE
+CM | 13 | B+ | wc22-mar-15 | Selim Amallah | CM/B+/14 | CHANGE
+CM | 14 | B+ | wc22-usa-08 | Weston McKennie | CM/B+/13 | CHANGE
+CM | 15 | B+ | wc22-kor-18 | Lee Kang-in | CM/B+/17 | CHANGE
+CM | 16 | B+ | wc22-mar-11 | Abdelhamid Sabiri | CM/B+/18 | CHANGE
+CM | 17 | B+ | wc22-por-25 | Otávio | CM/B+/16 | CHANGE
+CM | 18 | B+ | wc22-por-14 | William Carvalho | CM/B+/15 | CHANGE
+CM | 19 | B  | wc22-pol-19 | Sebastian Szymański | CM/B/19 | KEEP
+CM | 20 | B  | wc22-esp-19 | Carlos Soler | CM/B/21 | CHANGE
+CM | 21 | B  | wc22-usa-11 | Brenden Aaronson | CM/B/20 | CHANGE
+CM | 22 | C+ | wc22-kor-08 | Paik Seung-ho | CM/C+/24 | CHANGE
+CM | 23 | C+ | wc22-arg-14 | Exequiel Palacios | CM/C+/23 | KEEP
+CM | 24 | C+ | wc22-fra-15 | Jordan Veretout | CM/C+/22 | CHANGE
+
+-- CAM (10) --
+CAM | 01 | S  | wc22-fra-07 | Antoine Griezmann | CAM/S/1 | KEEP
+CAM | 02 | A  | wc22-bra-10 | Neymar | CAM/A/2 | KEEP
+CAM | 03 | A- | wc22-ned-14 | Davy Klaassen | CAM/B+/5 | CHANGE
+CAM | 04 | B+ | wc22-bra-21 | Rodrygo | CAM/B+/6 | CHANGE
+CAM | 05 | B+ | wc22-sen-05 | Idrissa Gana Gueye | CAM/B+/3 | CHANGE
+CAM | 06 | B+ | wc22-sui-15 | Djibril Sow | CAM/B+/4 | CHANGE
+CAM | 07 | B  | wc22-eng-19 | Mason Mount | CAM/B/7 | KEEP
+CAM | 08 | C+ | wc22-sen-17 | Pape Matar Sarr | CAM/C+/9 | CHANGE
+CAM | 09 | C+ | wc22-kor-25 | Jeong Woo-yeong | CAM/B-/8 | CHANGE
+CAM | 10 | C  | wc22-sui-20 | Fabian Frei | CAM/C+/10 | CHANGE
+
+-- LW (29) --
+LW | 01 | S  | wc22-fra-10 | Kylian Mbappé | LW/S/1 | KEEP
+LW | 02 | A+ | wc22-cro-04 | Ivan Perišić | LW/A/2 | CHANGE
+LW | 03 | A  | wc22-bra-20 | Vinícius Júnior | LW/A/4 | CHANGE
+LW | 04 | A  | wc22-usa-10 | Christian Pulisic | LW/A/3 | CHANGE
+LW | 05 | A- | wc22-mar-17 | Sofiane Boufal | LW/A-/8 | CHANGE
+LW | 06 | A- | wc22-por-11 | João Félix | LW/A-/7 | CHANGE
+LW | 07 | A- | wc22-eng-20 | Phil Foden | LW/A-/10 | CHANGE
+LW | 08 | A- | wc22-aus-23 | Craig Goodwin | LW/A-/9 | CHANGE
+LW | 09 | A- | wc22-cro-18 | Mislav Oršić | LW/B+/15 | CHANGE
+LW | 10 | A- | wc22-esp-21 | Dani Olmo | LW/A-/6 | CHANGE
+LW | 11 | A- | wc22-sen-18 | Ismaïla Sarr | LW/A-/5 | CHANGE
+LW | 12 | B+ | wc22-fra-26 | Marcus Thuram | NONE | ADD
+LW | 13 | B+ | wc22-kor-07 | Son Heung-min | LW/B+/11 | CHANGE
+LW | 14 | B+ | wc22-por-15 | Rafael Leão | NONE | ADD
+LW | 15 | B+ | wc22-kor-11 | Hwang Hee-chan | LW/B+/14 | CHANGE
+LW | 16 | B+ | wc22-sui-17 | Ruben Vargas | LW/B+/13 | CHANGE
+LW | 17 | B+ | wc22-jpn-15 | Daichi Kamada | LW/B+/12 | CHANGE
+LW | 18 | B  | wc22-pol-24 | Przemysław Frankowski | LW/B/16 | CHANGE
+LW | 19 | B  | wc22-mar-14 | Zakaria Aboukhlal | LW/B/20 | CHANGE
+LW | 20 | B  | wc22-bra-26 | Gabriel Martinelli | LW/B/18 | CHANGE
+LW | 21 | B  | wc22-eng-10 | Raheem Sterling | LW/B/17 | CHANGE
+LW | 22 | B- | wc22-jpn-11 | Takefusa Kubo | LW/B-/21 | CHANGE
+LW | 23 | B- | wc22-arg-17 | Alejandro Gómez | LW/B-/22 | CHANGE
+LW | 24 | C+ | wc22-esp-25 | Ansu Fati | LW/C+/26 | CHANGE
+LW | 25 | C+ | wc22-sui-19 | Noah Okafor | LW/C+/24 | CHANGE
+LW | 26 | C+ | wc22-pol-21 | Nicola Zalewski | LW/C+/23 | CHANGE
+LW | 27 | C+ | wc22-aus-11 | Awer Mabil | LW/C+/27 | KEEP
+LW | 28 | C- | wc22-ned-12 | Noa Lang | LW/C-/28 | KEEP
+LW | 29 | C- | wc22-arg-16 | Thiago Almada | LW/C-/29 | KEEP
+
+-- RW (26) --
+RW | 01 | A+ | wc22-por-08 | Bruno Fernandes | RW/A+/1 | KEEP
+RW | 02 | A+ | wc22-eng-17 | Bukayo Saka | RW/A+/2 | KEEP
+RW | 03 | A+ | wc22-mar-07 | Hakim Ziyech | RW/A+/3 | KEEP
+RW | 04 | A  | wc22-arg-11 | Ángel Di María | RW/A/4 | KEEP
+RW | 05 | A  | wc22-fra-11 | Ousmane Dembélé | RW/B+/12 | CHANGE
+RW | 06 | A- | wc22-eng-11 | Marcus Rashford | RW/A-/9 | CHANGE
+RW | 07 | A- | wc22-jpn-08 | Ritsu Doan | RW/A-/8 | CHANGE
+RW | 08 | A- | wc22-aus-07 | Mathew Leckie | RW/A-/5 | CHANGE
+RW | 09 | A- | wc22-cro-09 | Andrej Kramarić | RW/A-/6 | CHANGE
+RW | 10 | A- | wc22-sui-23 | Xherdan Shaqiri | RW/A-/7 | CHANGE
+RW | 11 | B+ | wc22-usa-21 | Timothy Weah | RW/B+/10 | CHANGE
+RW | 12 | B+ | wc22-bra-11 | Raphinha | RW/B+/11 | CHANGE
+RW | 13 | B+ | wc22-esp-11 | Ferran Torres | RW/B+/13 | KEEP
+RW | 14 | B+ | wc22-cro-15 | Mario Pašalić | RW/B+/14 | KEEP
+RW | 15 | B+ | wc22-kor-10 | Lee Jae-sung | RW/B/17 | CHANGE
+RW | 16 | B  | wc22-sen-13 | Iliman Ndiaye | RW/B+/15 | CHANGE
+RW | 17 | B  | wc22-esp-12 | Nico Williams | RW/B/19 | CHANGE
+RW | 18 | B  | wc22-fra-20 | Kingsley Coman | RW/B/23 | CHANGE
+RW | 19 | B  | wc22-por-21 | Ricardo Horta | RW/B/22 | CHANGE
+RW | 20 | B  | wc22-sen-15 | Krépin Diatta | RW/B/18 | CHANGE
+RW | 21 | B  | wc22-pol-13 | Jakub Kamiński | RW/B/16 | CHANGE
+RW | 22 | B  | wc22-kor-17 | Na Sang-ho | RW/B/21 | CHANGE
+RW | 23 | B  | wc22-bra-19 | Antony | RW/B/20 | CHANGE
+RW | 24 | C+ | wc22-aus-10 | Ajdin Hrustic | RW/C+/25 | CHANGE
+RW | 25 | C+ | wc22-sui-25 | Fabian Rieder | RW/C+/24 | CHANGE
+RW | 26 | C- | wc22-usa-16 | Jordan Morris | RW/C-/26 | KEEP
+
+-- ST (36) --
+ST | 01 | S  | wc22-arg-10 | Lionel Messi | ST/S/1 | KEEP
+ST | 02 | A+ | wc22-arg-09 | Julián Álvarez | ST/A+/2 | KEEP
+ST | 03 | A+ | wc22-eng-09 | Harry Kane | ST/A+/4 | CHANGE
+ST | 04 | A+ | wc22-fra-09 | Olivier Giroud | ST/A+/5 | CHANGE
+ST | 05 | A+ | wc22-ned-08 | Cody Gakpo | ST/A+/3 | CHANGE
+ST | 06 | A  | wc22-bra-09 | Richarlison | ST/A+/6 | CHANGE
+ST | 07 | A  | wc22-esp-07 | Álvaro Morata | ST/A/8 | CHANGE
+ST | 08 | A  | wc22-mar-19 | Youssef En-Nesyri | ST/A/7 | CHANGE
+ST | 09 | A- | wc22-por-26 | Gonçalo Ramos | ST/A-/12 | CHANGE
+ST | 10 | A- | wc22-pol-09 | Robert Lewandowski | ST/A-/9 | CHANGE
+ST | 11 | A- | wc22-sui-07 | Breel Embolo | ST/A-/10 | CHANGE
+ST | 12 | A- | wc22-kor-09 | Cho Gue-sung | ST/A-/11 | CHANGE
+ST | 13 | A- | wc22-ned-19 | Wout Weghorst | ST/A-/13 | KEEP
+ST | 14 | A- | wc22-fra-12 | Randal Kolo Muani | ST/B+/21 | CHANGE
+ST | 15 | B+ | wc22-jpn-18 | Takuma Asano | NONE | ADD
+ST | 16 | B+ | wc22-cro-16 | Bruno Petković | ST/B+/20 | CHANGE
+ST | 17 | B+ | wc22-jpn-25 | Daizen Maeda | ST/B+/19 | CHANGE
+ST | 18 | B+ | wc22-aus-15 | Mitchell Duke | ST/B+/15 | CHANGE
+ST | 19 | B+ | wc22-sen-09 | Boulaye Dia | ST/B+/14 | CHANGE
+ST | 20 | B+ | wc22-ned-10 | Memphis Depay | ST/B+/17 | CHANGE
+ST | 21 | B+ | wc22-aus-14 | Riley McGree | ST/B+/16 | CHANGE
+ST | 22 | B+ | wc22-esp-10 | Marco Asensio | ST/B+/18 | CHANGE
+ST | 23 | B  | wc22-cro-14 | Marko Livaja | ST/B/25 | CHANGE
+ST | 24 | B  | wc22-usa-24 | Josh Sargent | ST/B/23 | CHANGE
+ST | 25 | B  | wc22-usa-19 | Haji Wright | ST/B/24 | CHANGE
+ST | 26 | B  | wc22-sen-20 | Bamba Dieng | ST/B/26 | KEEP
+ST | 27 | B  | wc22-sen-19 | Famara Diédhiou | ST/B/27 | KEEP
+ST | 28 | B- | wc22-por-07 | Cristiano Ronaldo | ST/B/22 | CHANGE
+ST | 29 | B- | wc22-arg-22 | Lautaro Martínez | ST/B-/28 | CHANGE
+ST | 30 | B- | wc22-bra-18 | Gabriel Jesus | ST/B-/30 | KEEP
+ST | 31 | B- | wc22-kor-16 | Hwang Ui-jo | ST/B-/29 | CHANGE
+ST | 32 | C+ | wc22-eng-24 | Callum Wilson | ST/C+/34 | CHANGE
+ST | 33 | C+ | wc22-mar-09 | Abderrazak Hamdallah | ST/C+/35 | CHANGE
+ST | 34 | C+ | wc22-aus-09 | Jamie Maclaren | ST/C+/31 | CHANGE
+ST | 35 | C+ | wc22-pol-16 | Karol Świderski | ST/C+/32 | CHANGE
+ST | 36 | C  | wc22-sui-09 | Haris Seferović | ST/C/36 | KEEP
+
+[3] 후보 교체 및 포지션 검토
+국가별 최대 22명, 실제 전술 슬롯별 주전·후보 정원 유지. 이번 3건 모두 같은 국가·포지션 backup 1:1 교체. 기존 3명은 실제 출전 사실을 부정하지 않고 후보 정원상 제외하며 역사 기록은 삭제하지 않는다. 다른 탈락 후보(77명 quota 목록 중 나머지 74명)는 동일 슬롯에서 주전/백업 경쟁 및 실제 대회 기여를 비교한 결과 유지 제외. 예: 베르흐베인/코프메이너르스/베르하위스는 기존 NED ST·DM 자원과 경쟁, 다나카/도미야스는 일본 DM·CB의 기존 주전 및 후보 대비 제한된 출전, 포파나는 프랑스 DM 두 슬롯, 다리는 모로코 CB 3인 정원, 블라시치/마예르는 크로아티아 RW 기존 주전/교체 자원과 경쟁. 불필요한 기계적 충원 금지.
+ADD wc22-fra-26 | Marcus Thuram | FRA #26 | DOB=1997-08-06 | clubAtTournament=Borussia Mönchengladbach | LW | role=backup | apps=5 starts=0 minutes=151 goals=0 assists=2 | tier=B+ rank=12 | 결승 교체 투입 후 음바페 동점골 연결, 폴란드전 도움. 왼쪽 공격수/센터포워드 교대 역할. 기존 누락 자료의 LW 분류 유지.
+EXCLUDE wc22-fra-06 | Mattéo Guendouzi | 기존 LW/C+/25 | 동일 슬롯에서 Marcus Thuram의 실제 출전 기여가 더 크므로 후보 제외. 원래 출전 기록·인물 마스터 보존.
+ADD wc22-por-15 | Rafael Leão | POR #15 | DOB=1999-06-10 | clubAtTournament=AC Milan | LW | role=backup | apps=5 starts=0 minutes=88 goals=2 assists=0 | tier=B+ rank=14 | 가나·스위스전 득점, 짧은 출전에도 역습 돌파·마무리 위협이 뚜렷한 LW 백업.
+EXCLUDE wc22-por-17 | João Mário | 기존 LW/B/19 | 동일 슬롯에서 Rafael Leão의 실제 출전 기여가 더 크므로 후보 제외. 원래 출전 기록·인물 마스터 보존.
+ADD wc22-jpn-18 | Takuma Asano | JPN #18 | DOB=1994-11-10 | clubAtTournament=VfL Bochum | ST | role=backup | apps=4 starts=0 minutes=165 goals=1 assists=0 | tier=B+ rank=15 | 독일전 역전 결승골 및 네 경기 교체 출전. 우에다보다 대회 내 실질적인 원톱 백업 기여가 큼.
+EXCLUDE wc22-jpn-21 | Ayase Ueda | 기존 ST/C+/33 | 동일 슬롯에서 Takuma Asano의 실제 출전 기여가 더 크므로 후보 제외. 원래 출전 기록·인물 마스터 보존.
+신규 identity: Marcus Thuram/마르쿠스 튀랑, Rafael Alexandre Conceição Leão/하파엘 레앙, Takuma Asano/아사노 다쿠마. ID·국가·등번호·생년월일로 동일 인물 확인, 기존 마스터 또는 원본 FIFA ID와 연결. 확인되지 않은 FIFA ID를 임의 생성하지 말 것. 다음 라인업은 실제 조회된 StatsBomb match ID이며 기존 audit/worldcup-2022-lineups-1..4.json에서 해당 team/등번호의 positions 및 대회 matches와 매핑해 동일 형식 matchLogs/positionSource 구성. 분 집계는 표시된 출전 기록 유지(구간합과 nominal minutes 차이 가능).
+FRA #26: 3857279,3857266,3869152,3869552,3869685. 포지션은 CF와 LW/LM; 최다 구간 LW/LM. POR #15: 3857298,3857270,3857262,3869254,3869486; 주 LW. JPN #18: 3857284,3857295,3857255,3869219; CF만. 추가 선수 source 필드는 공식 등록 명단과 StatsBomb 라인업 및 해당 경기 이벤트 참조. assistsProvider=StatsBomb 기준으로 이벤트 연결; 표시된 도움 수는 외부 기록과 교차 검증하고 제공자별 집계 불일치 시 기존 저장소 StatsBomb 정의 우선하되 평가 티어는 재평가 금지.
+포지션 검토 결정: Messi ST(세컨드 스트라이커 포함), Bruno Fernandes RW(우측 공격/중원 연결), Rodri CB, Kaoru Mitoma LB(LWB), Junya Ito RB(RWB), Danilo LB, Koundé RB, Camavinga LB, Griezmann CAM, Hwang In-beom DM(더블 피벗), Rabiot DM(더블 피벗), McGree ST(기록상 최다 전술 구간), Kramarić RW 등은 소속팀 통상 포지션보다 대회 실제 배치 우선. 기존 포지션 정정 없음.
+
+[4] 주요 선수 상대평가 근거
+GK: 리바코비치 S 1위. Opta 기준 선방으로 막은 실점 기대치 3.5, 선방 25회, 일본·브라질 승부차기 기여. 슈체스니는 두 번의 정규시간 PK 선방 및 높은 슈팅 대응, 부누는 밀집 수비의 마지막 대응과 스페인 승부차기, 에밀리아노는 결승의 결정적 선방과 승부차기에서 우수했으나 전체 선방 생산성·일관성에서 앞선 3명 비교 시 A+ 4위. 골든글러브 공식 수상은 그대로 유지. 한 경기 표본의 교체 GK는 장기 주전급과 동일하게 보지 않음.
+CB: 그바르디올의 지속적인 대인·커버·전진 운반을 최우선. 오타멘디는 제공권과 전진 수비, 티아고 실바는 안정적 라인 운영, 사이스는 수비 리딩과 공중볼로 A+. 아케/로메로/바란의 기여를 상향; 마르키뉴스의 수비·배급, 코나테의 대인 방어를 A로. 요시다/김영권의 기여는 인정하되 수비 장면 전체 비교에서 B+로 경계 조정. 리산드로는 303분, 상대 압박 대응과 커버에 실질적 기여 A-.
+LB/RB: 테오의 전진과 찬스 창출, 하키미의 공수 전환·태클·전진 반복을 최상위. 유라노비치의 브라질전 등 지속적 측면 기여를 단일 경기 공격포인트가 큰 둠프리스보다 상위. 몰리나의 전환과 네덜란드전 득점, 쿤데의 우측 수비 균형 상승. 아티야트 알라의 부상 대체와 포르투갈전 결승골 도움, 탈리아피코의 결승 포함 수비 안정성으로 A-. 미토마는 실제 윙백에서 전환 기여를 인정.
+DM/CM: 암라바트의 수비 커버·전환 저지 S. 엔소의 빌드업과 템포, 카세미루의 중앙 장악, 브로조비치의 압박 회피·중원 연결, 추아메니의 가로채기와 패스 안정성 A+. 모드리치 S, 맥앨리스터·코바치치·우나히·벨링엄 A+; 무사 압박 회피와 운반은 A-로. 일본/호주/미국 중원은 팀 결과가 아니라 대회 실제 활동·전개 역할을 반영.
+CAM: 그리즈만 S—Opta 기회 창출 22회, xA 3.6, 수비 복귀와 전개 연결; 네이마르는 세 경기에서 공격 조율과 2골로 A, 클라선은 1골 2도움과 연결로 A-.
+LW/RW: 음바페 S, 8골·돌파와 박스 진입. 페리시치는 7경기 1골 3도움 및 전술 유연성 A+. 비니시우스/풀리식 A. 브루노의 2골 3도움과 전진 패스, 사카의 3골, 지예흐의 수비 전환과 연결 A+. 뎀벨레는 결승 부진에도 그 이전까지의 폭과 돌파/창출로 A, 디마리아 A. 래시퍼드는 제한 출전에도 3골 A-. 오르시치는 짧지만 1골 2도움, 중요한 교체 기여 A-.
+ST: 메시 S—7골 3도움, 조별부터 결승까지 창출·마무리 영향력. 알바레스 4골과 전방 압박, 케인 2골 3도움과 연결, 지루 4골 및 포스트플레이, 학포 3골로 A+. 히샬리송 3골 A. 하무스의 해트트릭·도움과 베흐호르스트의 2골은 큰 기여이나 표본 제한 A-. 콜로 무아니의 후반 전환·결승 PK 획득과 준결승 득점 반영 A-. 호날두는 PK 1골·제한된 오픈플레이 기여, 라우타로는 무득점·결정력 저하 B-.
+대표팀별 공동 판단: ARG는 유동적 전진 구조와 중원/전방 연계, FRA는 그리즈만·음바페 중심의 측면/하프스페이스 창출, CRO는 중원 제어와 수비 전환, MAR는 중앙 차단 및 빠른 역습, NED는 윙백과 투톱 전환, ENG는 측면과 중원 침투, BRA는 압박과 폭, POR는 연결 및 측면 돌파, ESP는 점유와 밀집 수비 공략의 제한, JPN은 윙백 및 전환, AUS는 조직적 수비·측면 크로스, USA는 중원 압박·전진, SEN은 측면 전환, POL은 낮은 블록/긴 패스, SUI는 전환과 수비 기복, KOR는 빌드업과 측면 전개·전환 수비 취약. 개별 선수의 역할 및 기록과 결합하여 표의 순위를 판단했으며 팀 성적을 일괄 티어 가산하지 않았다.
+
+[5] 감독 전체 확정 (기존 중앙값 → 새 값)
+01 | S | m-fjelstul-350 | Walid Regragui | MAR | 기존 S/1 | KEEP | 중원·수비 간격과 전환을 통제하는 4-1-4-1/4-3-3; 강호 연속 상대에도 구조 유지, 기대치 초과 최상. 부상 누적 때 한계.
+02 | S | m-fjelstul-383 | Lionel Scaloni | ARG | 기존 S/2 | KEEP | 첫 경기 패배 후 엔소·알바레스 투입과 상대별 백4/백5·중원 구조 조정, 결승 초반 전술 우위. 리드 관리 약점에도 높은 완성도.
+03 | A+ | m-fjelstul-090 | Zlatko Dalić | CRO | 기존 A+/4 | CHANGE | 삼각 중원과 압박 회피, 브라질전 경기 운영 및 교체. 낮은 득점 생산성에도 전력 대비 큰 성과.
+04 | A+ | m-fjelstul-097 | Didier Deschamps | FRA | 기존 A+/3 | CHANGE | 주축 부상 속 그리즈만의 자유로운 8/10번 역할과 음바페 활용; 결승 조기 교체로 반전했지만 경기 초반 대응 한계.
+05 | A+ | m-fjelstul-273 | Hajime Moriyasu | JPN | 기존 A+/5 | KEEP | 독일·스페인전 후반 구조 전환과 교체 적중, 강호 상대 수비 및 전환. 코스타리카전 공격 한계와 승부차기 탈락.
+06 | A | m-fjelstul-022 | Graham Arnold | AUS | 기존 A/6 | KEEP | 덴마크·튀니지전 조직적 수비와 압박, 아르헨티나전 경쟁력; 제한 전력에서 높은 성과.
+07 | A | m-fjelstul-444 | Louis van Gaal | NED | 기존 A/7 | KEEP | 3-4-1-2/3-5-2의 전환과 측면 활용, 미국전 전술적 우위, 아르헨티나전 추격; 전진 공격의 변동성.
+08 | A | m-fjelstul-405 | Gareth Southgate | ENG | 기존 A/8 | KEEP | 공격형 중원 및 측면 조합 개선, 프랑스전에도 균형 있는 경기력. 강호 상대 세부 운영의 아쉬움.
+09 | B+ | m-fjelstul-036 | Paulo Bento | KOR | 기존 B+/9 | KEEP | 빌드업과 조직적 공격을 유지하며 포르투갈전 역전, 16강 진출; 브라질전 전환 수비 취약. 포르투갈전 징계는 임시 감독 독립 평가 사유 아님.
+10 | B+ | m-fjelstul-081 | Aliou Cissé | SEN | 기존 B+/10 | KEEP | 마네 부재 속 조별 두 승, 측면 전진과 전환; 잉글랜드전 수비 조직 붕괴.
+11 | B+ | m-fjelstul-039 | Gregg Berhalter | USA | 기존 B+/11 | KEEP | 젊은 중원과 높은 활동량, 조별리그 무패; 네덜란드전 측면 컷백 대응과 득점력 한계.
+12 | B+ | m-fjelstul-377 | Fernando Santos | POR | 기존 B+/12 | KEEP | 스위스전 하무스 기용 적중과 공격 조합; 모로코전 밀집 수비 공략 및 교체 대응 미흡.
+13 | B | m-fjelstul-429 | Tite | BRA | 기존 B/13 | KEEP | 공격진 활용과 압박 구조로 우수한 경기력, 크로아티아전 연장 리드 후 전환 관리 실패. 기대치 대비 하회.
+14 | B | m-fjelstul-261 | Czesław Michniewicz | POL | 기존 B/14 | KEEP | 조별 통과 성과, 프랑스전 일부 개선. 소극적 전술과 공격 연결 부재, 개인 GK 활약 의존.
+15 | B- | m-fjelstul-471 | Murat Yakin | SUI | 기존 B/15 | CHANGE | 조별 두 승에도 포르투갈전 시스템 변경과 전환 수비 실패, 전력 대비 낮은 완성도.
+16 | B- | m-fjelstul-116 | Luis Enrique | ESP | 기존 B-/16 | KEEP | 점유·전진 구조는 우수했으나 코스타리카전 이후 득점력 저하, 모로코전 밀집 수비 및 교체 대응 부족.
+중앙 기존 유지 13, 변경 3; 대회 evaluations 신규 16행, manager-master의 기존 ID 참조, 별도 신규 인물 0. 순위 제외 0. 임시 대행/징계 경기의 역사적 attribution은 기존 보존. Best Manager = Walid Regragui / m-fjelstul-350 / MAR / S / 1위. Scaloni도 S이며 전력 기대치 대비와 전술 실행의 차이로 2위. World Manager에는 반영하지 않는다.
+대회 evaluations 및 중앙 edition rankings에 동일 ID·team·tier·rank·reason·tactic/sources를 사용하고 현재 저장소의 정상 스키마와 승인 상태 정책을 준수. 중앙 held는 기존 정상 데이터 보호.
+
+[6] 대표 포메이션 및 Best XI
+4-3-3 / 1DM+2CM / 포메이션 유지. 월드컵 기술보고서 및 현 데이터의 대표 4-3-3에 근거. 중앙 3명 중 그리즈만은 주 포지션 CAM이지만 우측 8번/10번 하이브리드 전술 슬롯, 모드리치는 왼쪽 8번(빌드업과 조율); 암라바트가 홀딩. 브루노는 실제 우측 공격 연결, 메시 중앙 자유 역할, 음바페 좌측 침투. 두 CB는 우측 오타멘디, 좌측 그바르디올. 골키퍼와 CM 한 자리가 기존 XI에서 교체됨.
+GK | wc22-cro-01 | Dominik Livaković | primaryPosition=GK | tier=S | positionalRank=1
+RB | wc22-mar-02 | Achraf Hakimi | primaryPosition=RB | tier=S | positionalRank=1
+RCB | wc22-arg-19 | Nicolás Otamendi | primaryPosition=CB | tier=A+ | positionalRank=2
+LCB | wc22-cro-20 | Joško Gvardiol | primaryPosition=CB | tier=S | positionalRank=1
+LB | wc22-fra-22 | Theo Hernández | primaryPosition=LB | tier=A+ | positionalRank=1
+DM | wc22-mar-04 | Sofyan Amrabat | primaryPosition=DM | tier=S | positionalRank=1
+RCM | wc22-fra-07 | Antoine Griezmann | primaryPosition=CAM | tier=S | positionalRank=1
+LCM | wc22-cro-10 | Luka Modrić | primaryPosition=CM | tier=S | positionalRank=1
+RW | wc22-por-08 | Bruno Fernandes | primaryPosition=RW | tier=A+ | positionalRank=1
+ST | wc22-arg-10 | Lionel Messi | primaryPosition=ST | tier=S | positionalRank=1
+LW | wc22-fra-10 | Kylian Mbappé | primaryPosition=LW | tier=S | positionalRank=1
+기존 XI OUT: wc22-arg-23, wc22-cro-08. IN: wc22-cro-01, wc22-fra-07. bestXi 배열에서는 현재 UI가 기대하는 GK, CB, CB, LB, RB, DM, CM, CM, LW, RW, ST 슬롯 형식 및 순서를 유지하고 좌우 전술 슬롯은 필요한 필드에 별도 표시. Griezmann의 players.position=CAM을 변경하지 않는다. bestXi의 tier/rank는 각 선수 primary position의 최종 값으로 맞춤.
+
+[7] Competition Top Class / elite 및 World Collection 자격
+Top Class: 기존 116 → 최종 123명 (진입 9, 이탈 2, 순증 7). 기존 topClass 배열은 아래 ID 전체로 교체. elite는 기존 S/A+ 기준을 유지해 30 → 33명으로 동기화. A0/B0/C0는 이번 대회 평가에 생성 금지. World Collection 기존 통합 tier 표기나 최종 평가값은 변경하지 않는다.
+TOPCLASS_ENTER: wc22-arg-03(Nicolás Tagliafico), wc22-arg-25(Lisandro Martínez), wc22-cro-18(Mislav Oršić), wc22-fra-05(Jules Koundé), wc22-fra-11(Ousmane Dembélé), wc22-fra-12(Randal Kolo Muani), wc22-mar-25(Yahya Attiat Allah), wc22-ned-14(Davy Klaassen), wc22-usa-06(Yunus Musah)
+TOPCLASS_EXIT: wc22-jpn-22(Maya Yoshida), wc22-kor-19(Kim Young-gwon)
+ELITE_ENTER: wc22-cro-04(Ivan Perišić), wc22-cro-11(Marcelo Brozović), wc22-cro-22(Josip Juranović), wc22-fra-08(Aurélien Tchouaméni), wc22-mar-06(Romain Saïss)
+ELITE_EXIT: wc22-bra-09(Richarlison), wc22-ned-22(Denzel Dumfries)
+TOPCLASS_FINAL_IDS: wc22-cro-01, wc22-pol-01, wc22-mar-01, wc22-arg-23, wc22-fra-01, wc22-ned-23, wc22-eng-01, wc22-bra-01, wc22-jpn-12, wc22-aus-01, wc22-usa-01, wc22-cro-20, wc22-arg-19, wc22-bra-03, wc22-mar-06, wc22-ned-05, wc22-arg-13, wc22-fra-04, wc22-ned-04, wc22-eng-06, wc22-esp-16, wc22-aus-19, wc22-bra-04, wc22-eng-05, wc22-mar-05, wc22-por-03, wc22-fra-24, wc22-ned-02, wc22-cro-06, wc22-fra-18, wc22-usa-13, wc22-jpn-04, wc22-por-04, wc22-sen-03, wc22-sui-05, wc22-arg-25, wc22-esp-24, wc22-fra-22, wc22-eng-03, wc22-ned-17, wc22-arg-08, wc22-mar-03, wc22-jpn-09, wc22-usa-05, wc22-aus-16, wc22-mar-25, wc22-esp-18, wc22-por-05, wc22-arg-03, wc22-mar-02, wc22-cro-22, wc22-arg-26, wc22-ned-22, wc22-fra-05, wc22-por-02, wc22-usa-02, wc22-eng-02, wc22-jpn-14, wc22-bra-14, wc22-mar-04, wc22-arg-24, wc22-bra-05, wc22-cro-11, wc22-fra-08, wc22-ned-21, wc22-eng-04, wc22-usa-04, wc22-fra-14, wc22-aus-13, wc22-jpn-06, wc22-bra-07, wc22-esp-05, wc22-sui-10, wc22-cro-10, wc22-arg-20, wc22-cro-08, wc22-mar-08, wc22-eng-22, wc22-arg-07, wc22-esp-26, wc22-eng-08, wc22-usa-06, wc22-por-10, wc22-esp-09, wc22-pol-20, wc22-fra-07, wc22-bra-10, wc22-ned-14, wc22-fra-10, wc22-cro-04, wc22-bra-20, wc22-usa-10, wc22-mar-17, wc22-por-11, wc22-eng-20, wc22-aus-23, wc22-cro-18, wc22-esp-21, wc22-sen-18, wc22-por-08, wc22-eng-17, wc22-mar-07, wc22-arg-11, wc22-fra-11, wc22-eng-11, wc22-jpn-08, wc22-aus-07, wc22-cro-09, wc22-sui-23, wc22-arg-10, wc22-arg-09, wc22-eng-09, wc22-fra-09, wc22-ned-08, wc22-bra-09, wc22-esp-07, wc22-mar-19, wc22-por-26, wc22-pol-09, wc22-sui-07, wc22-kor-09, wc22-ned-19, wc22-fra-12
+ELITE_FINAL_IDS: wc22-cro-01, wc22-pol-01, wc22-mar-01, wc22-arg-23, wc22-cro-20, wc22-arg-19, wc22-bra-03, wc22-mar-06, wc22-fra-22, wc22-mar-02, wc22-cro-22, wc22-mar-04, wc22-arg-24, wc22-bra-05, wc22-cro-11, wc22-fra-08, wc22-ned-21, wc22-cro-10, wc22-arg-20, wc22-cro-08, wc22-mar-08, wc22-eng-22, wc22-fra-07, wc22-fra-10, wc22-cro-04, wc22-por-08, wc22-eng-17, wc22-mar-07, wc22-arg-10, wc22-arg-09, wc22-eng-09, wc22-fra-09, wc22-ned-08
+World Collection source eligibility: 대상 시즌은 대회 데이터 meta.season=2022-23. 해당 대회 S/A+/A/A- 전원이 월드 후보의 출처 자격. 아래는 2022-23의 5대 리그/UCL/UEL/UECL 선수 파일 8개와 기존 world-index.json의 2022-23 candidate rows를 대조한 결과. 같은 인물의 다른 적격 출처가 있으면 후보 자체를 중복 생성/삭제하지 말고 월드컵 출처만 추가/제거.
+새 월드컵 출처, 다른 적격 출처 이미 확인 4명: wc22-arg-25 Lisandro Martínez (PL A, UEL A); wc22-fra-05 Jules Koundé (La Liga A); wc22-fra-11 Ousmane Dembélé (La Liga A-); wc22-fra-12 Randal Kolo Muani (Bundesliga A+, UCL A-).
+새 월드컵 출처로 후보 자격 추가 5명(2022-23 다른 8개 대회에서 동일 생년월일/이름의 적격 행 확인되지 않음): wc22-mar-25 Yahya Attiat Allah, wc22-arg-03 Nicolás Tagliafico, wc22-usa-06 Yunus Musah, wc22-ned-14 Davy Klaassen, wc22-cro-18 Mislav Oršić. 기존 후보/인물의 동일인 ID가 존재하면 재사용; 새 worldTier 부여는 금지.
+월드컵 출처 자격 상실 2명: wc22-jpn-22 Maya Yoshida, wc22-kor-19 Kim Young-gwon. 다른 2022-23 대회 적격 행 확인되지 않으므로 이 대회를 근거로 한 월드 후보 자격은 제거. 기존 통합 확정 평가/HOF/과거 시즌은 손대지 않는다. 기존 world-index 2022-23에는 해당 11명의 월드컵 source reference가 명시되지 않았고 2022-23 후보 행 및 인물 표는 일부 축약됨. 압축 원본은 직접 해제 조회하지 못했으므로 실제 후보 저장 위치 및 기존 ID 동기화 시 원본 생성 규칙을 따르고, 신규 world 평가를 만들지 않는다. source eligibility 변경 자체는 위 목록으로 확정.
+
+[8] 실제 확인 자료 / URLs
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/worldcup-2022.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/managers/worldcup-2022.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/audit/worldcup-2022-progress.md
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/audit/worldcup-2022-lineups-1.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/audit/worldcup-2022-lineups-2.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/audit/worldcup-2022-lineups-3.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/audit/worldcup-2022-lineups-4.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/README.md
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/bundesliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/laliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/ligue1-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/premierleague-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/seriea-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/ucl-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/uecl-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/f951b61606a83fae2ea28d6e2214771501ca98a3/data/uel-2022-23.json
+FIFA TSG 대회 기술·전술 요약 | https://www.fifatrainingcentre.com/en/fwc2022/technical-and-tactical-analysis/technical-tactical-overview.php
+FIFA TSG 미드블록과 간격 | https://www.fifatrainingcentre.com/en/fwc2022/technical-and-tactical-analysis/controlling-the-game-without-the-ball--the-mid-block-and-compactness.php
+FIFA 4강 전술 분석 시리즈 | https://www.fifatrainingcentre.com/en/game/game-analysis/world-class-tactics/world-class-tactics-home.php
+FIFA 아르헨티나 대회 통계 | https://www.fifa.com/en/tournaments/mens/worldcup/qatar2022/articles/world-cup-2022-qatar-the-stats-behind-argentina-triumph
+FIFA 연간 보고서 대회 결과 | https://publications.fifa.com/en/annual-report-2022/2022-at-a-glance/fifa-world-cup-qatar-2022-summary
+Opta Analyst 대회 결산/Best XI 및 수치 | https://theanalyst.com/articles/world-cup-2022-the-facts-fifa-qatar
+Guardian 2022-12-19 Best XI 및 후보 | https://www.theguardian.com/football/2022/dec/19/world-cup-2022-team-of-the-tournament-martinez-mbappe
+Sporting News 통계 Best XI | https://www.sportingnews.com/us/soccer/news/world-cup-team-tournament-stats-best-players-qatar-2022/yrtmjweyu8o0n3h83q756emb
+CBS 대회 Best XI | https://mauth.cbssports.com/soccer/news/2022-world-cup-team-of-the-tournament-lionel-messi-kylian-mbappe-and-jude-bellingham-make-our-best-xi/
+FotMob 대회 통계/평점 목록 | https://www.fotmob.com/leagues/77/stats/world-cup/players?season=2022
+FBref 대회 통계 검색 결과 | https://fbref.com/en/comps/1/2022/stats/2022-World-Cup-Stats
+FBref 국가별 대회 결과 검색 결과 | https://fbref.com/en/comps/1/2022/2022-World-Cup-Stats
+OpenFootball 대회 경기·선발/교체 | https://openfootball.github.io/worldcup/more_2022_full.html
+UEFA 프랑스 스쿼드 및 대회 결산 | https://www.uefa.com/news/027b-169a7e398f21-87e26fc718e2-1000--france-at-the-2022-world-cup/
+JFA 공식 일본 대표 등록 선수 | https://www.jfa.jp/eng/national_team/news/00030869/
+FBref 일본 출전 시간/득점 검색 결과 | https://fbref.com/en/squads/ffcf1690/2022/Japan-Men-Stats
+FBref 프랑스 출전 시간 검색 결과 | https://fbref.com/en/squads/b1b36dcd/2022/France-Men-Stats
+기존 저장소 기록이 인용한 추가 원천(저장소에서 URL과 연결 확인; 별도 전체 원문 재검증은 아님): https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf ; https://github.com/hudl/open-data/tree/master/data/lineups ; https://github.com/statsbomb/open-data/tree/master/data/events ; https://github.com/stiles/world-cup/blob/main/data/processed/2022/players.json ; https://www.rsssf.org/tables/2022f.html ; https://cdn.conmebol.com/wp-content/uploads/2023/04/ORG_GET-Mundial-Qatar-2022-ING-DIGITAL-FINAL.pdf .
+
+[9] 수정 전담 GPT 실행 지시
+1. 최신 main과 기준 SHA 및 위 확정 수정사항을 대조한다. 동시에 다른 월드컵 PATCH가 적용된 경우 해당 변경을 보존하고 충돌 없는 2022 범위만 적용한다.
+2. 표의 평가 확정값만 반영한다. KEEP/CHANGE/ADD/EXCLUDE를 정확히 구분하고 수정 전담 채팅에서 선수/감독 경기력을 재평가하지 않는다.
+3. 관련 데이터를 동기화한다. 새 선수 identity·출전 메타데이터를 기존 source/lineup 형식으로 보완하고 World Collection 후보 출처 및 derived index만 수정한다. 명시된 3명의 후보 교체 외 추가/제외 금지. 정상 통계·대회 awards 보존.
+4. 기존 정상 데이터와 다른 대회의 평가, World Class·World Best XI·Hall of Fame 및 World Manager 통합 평가를 보호한다.
+5. 데이터 정합성, 후보 총원 277, unique ID, 연속 포지션 순위, 티어, topClass 123, elite 33, 11인 Best XI, 16인 감독 및 Best Manager를 검증한다. 새 후보의 선수 정식 ID/출처 매핑은 원본 조회로 확정한다. 데이터 충돌 시 통계 원본/승인 정책을 보존하고 불명확 사항을 보고한다.
+6. 저장소의 기존 테스트/검증 절차를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. 사용자 승인 범위 안에서 main에 병합한다.
+9. 기존 GitHub Pages 배포 방식을 통해 배포한다.
+10. 실제 main 반영 및 실서비스 배포 결과(선수/감독/Best XI/후보 표시)를 확인하고 커밋/PR 및 검증 결과를 보고한다.
+END OF PATCH
