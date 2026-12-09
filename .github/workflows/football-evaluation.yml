@@ -21,6 +21,7 @@ on:
     paths:
       - 'scripts/football-evaluation*.mjs'
       - '.github/workflows/football-evaluation.yml'
+      - 'scripts/football-bdfutbol-audit.py'
 permissions:
   contents: read
 jobs:
@@ -32,7 +33,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Unit checks
-        run: node scripts/football-evaluation.mjs --self-test
+        run: |
+          node scripts/football-evaluation.mjs --self-test
+          python3 scripts/football-bdfutbol-audit.py --self-test
       - name: Run season diagnostics
         env:
           COMPETITION: ${{ inputs.competition || 'laliga' }}
