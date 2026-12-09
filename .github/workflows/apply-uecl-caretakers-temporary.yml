@@ -1,0 +1,83 @@
+name: Apply UECL two seasons with authorized caretaker retention
+on:
+  push:
+    branches: [apply/uecl-2023-25-caretaker-retention]
+    paths: ['.github/workflows/apply-uecl-caretakers-temporary.yml']
+permissions:
+  contents: write
+concurrency:
+  group: uecl-caretaker-retention
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile latest main and fetch pinned evaluation sources
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git merge --no-edit origin/main
+          for season in 2023-24 2024-25; do git fetch origin "refs/heads/archive-eval/uecl-$season"; done
+          git worktree add --detach "$RUNNER_TEMP/eval-main" origin/main
+      - name: Apply and compare pinned exact season results
+        run: python3 scripts/apply-uecl-caretakers-temporary.py
+      - name: Rebuild derived data and run existing tests
+        run: |
+          set -euo pipefail
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-held-same-date-groups.mjs
+          node scripts/verify-world-integration.mjs
+          node scripts/verify-uecl-2021-22-2025-26-audit.mjs --baseline "$RUNNER_TEMP/eval-main"
+          git diff --exit-code -- data/world-candidate-ratings.json.gz
+      - name: Install Chromium and test five actual UECL views
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/eval-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/eval-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/eval-http.log" 2>&1 &
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/eval-browser/node_modules/playwright/index.mjs"
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/smoke-uecl-2021-22-2025-26-browser.mjs
+      - name: Commit verified data and exact source receipts only
+        run: |
+          set -euo pipefail
+          # Remove trailing spaces in the local text copies only; pinned source blobs are unchanged.
+          for f in audit/uecl-*-final-evaluation-20261210.txt; do sed -i 's/[[:blank:]]\+$//' "$f"; done
+          git add data/uecl-*.json data/managers/uecl-*.json data/manager-assessments.json data/world-index.json data/players data/managers/index.json data/managers/coverage.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/uecl-*-final-evaluation-20261210.txt scripts/verify-uecl-2021-22-2025-26-audit.mjs
+          git diff --cached --check
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          paths=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          allowed={"data/manager-assessments.json","data/world-index.json","data/managers/index.json","data/managers/coverage.json","audit/world-candidate-evidence-2-1-0.json.gz","audit/world-candidate-evidence-summary-2-1-0.json","scripts/verify-uecl-2021-22-2025-26-audit.mjs"}
+          receipts=json.loads(pathlib.Path("/tmp/uecl-apply-receipts.json").read_text())
+          for r in receipts:
+              key="uecl-"+r["season"]
+              allowed.update(["data/"+key+".json","data/managers/"+key+".json","audit/"+key+"-final-evaluation-20261210.txt"])
+          assert all(p in allowed or p.startswith("data/players/") for p in paths),paths
+          for r in receipts:
+              key="uecl-"+r["season"]
+              p=pathlib.Path("audit/evaluation-applied/"+key+".json")
+              assert not p.exists()
+              p.parent.mkdir(parents=True,exist_ok=True)
+              r["changedPaths"]=sorted([x for x in paths if x in ["data/"+key+".json","data/managers/"+key+".json","audit/"+key+"-final-evaluation-20261210.txt"] or x not in [y for z in receipts if z is not r for y in ["data/uecl-"+z["season"]+".json","data/managers/uecl-"+z["season"]+".json","audit/uecl-"+z["season"]+"-final-evaluation-20261210.txt"]]]+[str(p)])
+              r["verificationSummary"].update(existingTests="passed",derivedIndexes="rebuilt",browser="passed",deployment="not asserted")
+              p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+          print("VERIFIED", [r["season"] for r in receipts], "HELD",pathlib.Path("/tmp/uecl-apply-failures.json").read_text())
+          PY
+          git add audit/evaluation-applied/uecl-*.json
+          git diff --cached --check
+          git commit -m 'Apply final UECL 2023-24 and 2024-25 with authorized caretaker retention'
+          git push origin HEAD:refs/heads/apply/uecl-2023-25-caretaker-retention
