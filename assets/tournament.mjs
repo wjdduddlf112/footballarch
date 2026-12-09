@@ -124,8 +124,9 @@ function tieMarkup(tie,team,scorers) {
     ${tie.legs.map((match,i) => matchMarkup(match,team,scorers,i === 0 ? "1차전" : i === 1 ? "2차전" : "재경기")).join("")}</article>`;
 }
 
-function bracket(model, team) {
-  const phases = model.rounds.filter(phase => ["quarter_final","semi_final","final"].includes(phase));
+function bracket(model, team, fullBracket = false) {
+  const bracketRounds = fullBracket ? ["round_of_32","round_of_16","quarter_final","semi_final","final"] : ["quarter_final","semi_final","final"];
+  const phases = model.rounds.filter(phase => bracketRounds.includes(phase));
   if (phases.length < 2) return "";
   return `<section class="panel"><h2>토너먼트 대진표</h2><div class="bracket" tabindex="0" aria-label="토너먼트 대진표">
     ${phases.map(phase => `<section><h3>${roundTitle(phase)}</h3><div>${model.ties.filter(tie => tie.phase === phase).map(tie => {
@@ -162,7 +163,7 @@ export async function scorerData(key) {
   }
 }
 
-export function mountTournament(container, data, {team, teamName, initial, state = {}, scorers = {}}) {
+export function mountTournament(container, data, {team, teamName, initial, state = {}, scorers = {}, fullBracket = false}) {
   const model = tournamentModel(data);
   if (!model.matches.length) {
     container.innerHTML = '<section class="panel"><p class="empty">경기 기록 없음</p></section>';
@@ -215,7 +216,7 @@ export function mountTournament(container, data, {team, teamName, initial, state
       ${stageDays().length ? `<label>매치데이<select data-match-filter="day">${optionList([all, ...stageDays().map(day => [day,day])], state.day)}</select></label>` : ""}
       <label>팀 검색<input type="search" data-match-search value="${escape(state.search)}"></label>
       <button class="pill" type="button" data-match-reset>초기화</button></div></section>
-      <div class="tournament-results"></div>${bracket(model, team)}`;
+      <div class="tournament-results"></div>${bracket(model, team, fullBracket)}`;
     container.querySelectorAll("[data-match-filter]").forEach(input => input.addEventListener("change", () => {
       state[input.dataset.matchFilter] = input.value;
       if (input.dataset.matchFilter === "round") state.group = state.day = "all";
