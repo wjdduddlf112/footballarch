@@ -177,7 +177,7 @@ function bracket(model, team, fullBracket = false) {
   const bronze = thirdPlace ? `<div class="bracket-third-place"><h3>${roundTitle("third_place")}</h3>${thirdPlace}</div>` : "";
   const sides = fullBracket ? worldCupBracketSides(model, phases) : null;
   if (sides) {
-    const column = (entry, side) => `<section class="bracket-wing bracket-wing-${side}"><h3>${roundTitle(entry.phase)}</h3><div>${entry.ties.map(renderTie).join("")}</div></section>`;
+    const column = (entry, side) => `<section class="bracket-wing bracket-wing-${side}"><h3>${roundTitle(entry.phase)}</h3><div>${entry.ties.map(tie => `<div class="bracket-node">${renderTie(tie)}</div>`).join("")}</div></section>`;
     const center = `<section class="bracket-center"><div class="bracket-center-stage"><div class="bracket-final"><h3>${roundTitle("final")}</h3>${renderTie(sides.final)}${bronze}</div></div></section>`;
     return `<section class="panel"><h2>토너먼트 대진표</h2><div class="bracket bracket-mirrored" tabindex="0" aria-label="좌우 대칭 토너먼트 대진표">${sides.left.map(entry => column(entry,"left")).join("")}${center}${sides.right.slice().reverse().map(entry => column(entry,"right")).join("")}</div></section>`;
   }
