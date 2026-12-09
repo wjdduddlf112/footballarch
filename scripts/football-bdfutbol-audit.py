@@ -65,7 +65,7 @@ def url_ok(url, season):
     if not isinstance(url, str):
         return False
     u = urlsplit(url)
-    token = season.replace("-", "")
+    token = season
     return u.scheme == "https" and u.netloc.lower() in ("www.bdfutbol.com", "bdfutbol.com") and re.fullmatch(r"/(?:es|en)/t/t"+token+r"\d+\.html", u.path) is not None
 
 def fetch_roster(url, season):
@@ -135,6 +135,8 @@ def main():
         prior=[x for x in (ev.get("priorSeasons") or []) if isinstance(x,dict)]
         records=[(args.season,ev.get("seasonPrimarySource"),current)]+[(x.get("season"),x.get("source"),x) for x in prior]
         for season,url,stored in records:
+            if season not in {args.season, *[f"{int(args.season[:4])-i}-{(int(args.season[:4])-i+1)%100:02d}" for i in (1,2)]}:
+                continue
             result={"id":p["id"],"season":season,"url":url}
             if not isinstance(season,str) or not url_ok(url,season):
                 result["status"]="held_no_supported_source"
