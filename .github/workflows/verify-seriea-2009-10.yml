@@ -2,6 +2,9 @@ name: Verify Serie A 2009-10 DRAFT
 on:
   push:
     paths:
+      - 'data/seriea-2008-09.json'
+      - 'scripts/verify-seriea-2008-09.mjs'
+      - 'scripts/verify-seriea-final-source.mjs'
       - 'data/seriea-2009-10.json'
       - 'scripts/verify-seriea-2009-10.mjs'
       - '.github/workflows/verify-seriea-2009-10.yml'
@@ -20,3 +23,5 @@ jobs:
           node-version: '22'
       - name: Verify Serie A 2009-10 structural consistency
         run: node scripts/verify-seriea-2009-10.mjs
+      - name: Verify Serie A 2008-09 structural consistency
+        run: node scripts/verify-seriea-2008-09.mjs
