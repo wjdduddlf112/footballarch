@@ -1,0 +1,418 @@
+STATUS: COMPLETE
+Competition: Serie A (seriea)
+Season: 2003-04
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit SHA: a0581bb45914cabb65169b83f5e9566788335aa5
+원본 선수 118명 전원 평가, 추가 3명 평가, 최종 적격 121명/평가 완료 121명/미평가 0명. 기존 유지 14, 변경 104, 추가 3, 제외 0. 유지/변경은 position/tier/rank/role 중 하나라도 달라졌는지를 기준으로 집계. 기존 감독 8개 지휘 기록 중 7명 적격/평가 완료 7/미평가 0/단기 지휘 제외 1. 감독 로컬 evaluations 배열 비어 있음: 7개 생성; manager-assessments.editions 기존 7개와 비교하여 2개 tier/rank 유지, 나머지 수정.
+실제 수정 대상: data/seriea-2003-04.json (players, bestXi, meta, candidateAudit, positionStatus 등 해당 시즌만); data/managers/seriea-2003-04.json (evaluations), data/manager-assessments.json (editions.seriea-2003-04), data/world-index.json (해당 시즌 competition candidate sync만, 기존 World 평가값 보호), data/world-candidate-ratings.json.gz (기존 규칙에 따라 후보 연결/자격 동기화가 필요한 경우만, 확정 world 평가 변경 금지). data/player-master.json 및 기존 선수 프로필 연결은 신규 3인 기존 신원 재사용을 위한 조회/필요 최소 연결만. data/manager-master.json은 신원 확인용으로 수정 불필요.
+
+[전체 선수 최종값 — ID | 이름 | club | position | tier | rank | role]
+seriea-2003-04-juventus-gianluigibuffon | Gianluigi Buffon | juventus | GK | S | 1 | starter
+seriea-2003-04-milan-dida | Dida | milan | GK | A+ | 2 | starter
+seriea-2003-04-parma-sebastienfrey | Sébastien Frey | parma | GK | A | 3 | starter
+seriea-2003-04-inter-francescotoldo | Francesco Toldo | inter | GK | A | 4 | starter
+seriea-2003-04-roma-ivanpelizzoli | Ivan Pelizzoli | roma | GK | A | 5 | starter
+seriea-2003-04-udinese-morgandesanctis | Morgan De Sanctis | udinese | GK | A- | 6 | starter
+seriea-2003-04-lazio-angeloperuzzi | Angelo Peruzzi | lazio | GK | A- | 7 | starter
+seriea-2003-04-lazio-matteosereni | Matteo Sereni | lazio | GK | B | 8 | backup
+seriea-2003-04-milan-christianabbiati | Christian Abbiati | milan | GK | B- | 9 | backup
+seriea-2003-04-juventus-antoniochimenti | Antonio Chimenti | juventus | GK | C | 10 | backup
+seriea-2003-04-inter-albertofontana | Alberto Fontana | inter | GK | C | 11 | backup
+seriea-2003-04-roma-carlozotti | Carlo Zotti | roma | GK | C- | 12 | backup
+seriea-2003-04-milan-paolomaldini | Paolo Maldini | milan | CB | S | 1 | starter
+seriea-2003-04-milan-alessandronesta | Alessandro Nesta | milan | CB | S | 2 | starter
+seriea-2003-04-roma-waltersamuel | Walter Samuel | roma | CB | A+ | 3 | starter
+seriea-2003-04-lazio-jaapstam | Jaap Stam | lazio | CB | A+ | 4 | starter
+seriea-2003-04-roma-cristianchivu | Cristian Chivu | roma | CB | A | 5 | starter
+seriea-2003-04-inter-ivancordoba | Iván Córdoba | inter | CB | A | 6 | starter
+seriea-2003-04-inter-fabiocannavaro | Fabio Cannavaro | inter | CB | A- | 7 | starter
+seriea-2003-04-parma-matteoferrari | Matteo Ferrari | parma | CB | A- | 8 | starter
+seriea-2003-04-udinese-perkrldrup | Per Krøldrup | udinese | CB | B+ | 9 | starter
+seriea-2003-04-milan-alessandrocostacurta | Alessandro Costacurta | milan | CB | B+ | 10 | backup
+seriea-2003-04-roma-jonathanzebina | Jonathan Zebina | roma | CB | B+ | 11 | starter
+seriea-2003-04-udinese-valeriobertotto | Valerio Bertotto | udinese | CB | B+ | 12 | starter
+seriea-2003-04-parma-marcellocastellini | Marcello Castellini | parma | CB | B+ | 13 | starter
+seriea-2003-04-udinese-robertosensini | Roberto Sensini | udinese | CB | B+ | 14 | starter
+seriea-2003-04-lazio-sinisamihajlovic | Siniša Mihajlović | lazio | CB | B+ | 15 | starter
+seriea-2003-04-inter-danieleadani | Daniele Adani | inter | CB | B | 16 | backup
+seriea-2003-04-lazio-fernandocouto | Fernando Couto | lazio | CB | B | 17 | backup
+seriea-2003-04-juventus-ciroferrara | Ciro Ferrara | juventus | CB | B | 18 | backup
+seriea-2003-04-juventus-paolomontero | Paolo Montero | juventus | CB | B | 19 | starter
+seriea-2003-04-juventus-nicolalegrottaglie | Nicola Legrottaglie | juventus | CB | B | 20 | starter
+seriea-2003-04-parma-paolocannavaro | Paolo Cannavaro | parma | CB | B- | 21 | backup
+seriea-2003-04-roma-traianosdellas | Traianos Dellas | roma | CB | B- | 22 | backup
+seriea-2003-04-udinese-alessandropierini | Alessandro Pierini | udinese | CB | B- | 23 | backup
+seriea-2003-04-juventus-gianlucazambrotta | Gianluca Zambrotta | juventus | LB | A+ | 1 | starter
+seriea-2003-04-udinese-marekjankulovski | Marek Jankulovski | udinese | LB | A | 2 | starter
+seriea-2003-04-milan-giuseppepancaro | Giuseppe Pancaro | milan | LB | A- | 3 | starter
+seriea-2003-04-lazio-giuseppefavalli | Giuseppe Favalli | lazio | LB | A- | 4 | starter
+seriea-2003-04-parma-junior | Júnior | parma | LB | B+ | 5 | backup
+seriea-2003-04-milan-kakhakaladze | Kakha Kaladze | milan | LB | B+ | 6 | backup
+seriea-2003-04-lazio-lucianozauri | Luciano Zauri | lazio | LB | B | 7 | backup
+seriea-2003-04-roma-vincentcandela | Vincent Candela | roma | LB | B | 8 | backup
+seriea-2003-04-parma-anthonyseric | Anthony Šerić | parma | LB | B | 9 | starter
+seriea-2003-04-juventus-gianlucapessotto | Gianluca Pessotto | juventus | LB | B- | 10 | backup
+seriea-2003-04-udinese-mirkopieri | Mirko Pieri | udinese | LB | B- | 11 | backup
+seriea-2003-04-inter-giovannipasquale | Giovanni Pasquale | inter | LB | C+ | 12 | starter
+seriea-2003-04-inter-javierzanetti | Javier Zanetti | inter | RB | A+ | 1 | starter
+seriea-2003-04-milan-cafu | Cafú | milan | RB | A+ | 2 | starter
+seriea-2003-04-juventus-lilianthuram | Lilian Thuram | juventus | RB | A | 3 | starter
+seriea-2003-04-roma-christianpanucci | Christian Panucci | roma | RB | A | 4 | starter
+seriea-2003-04-lazio-massimooddo | Massimo Oddo | lazio | RB | A- | 5 | starter
+seriea-2003-04-parma-danielebonera | Daniele Bonera | parma | RB | A- | 6 | starter
+seriea-2003-04-udinese-albertovalentim | Alberto Valentim | udinese | RB | B | 7 | starter
+seriea-2003-04-inter-thomashelveg | Thomas Helveg | inter | RB | B | 8 | backup
+seriea-2003-04-milan-dariosimic | Dario Šimić | milan | RB | B | 9 | backup
+seriea-2003-04-juventus-alessandrobirindelli | Alessandro Birindelli | juventus | RB | B | 10 | backup
+seriea-2003-04-lazio-paolonegro | Paolo Negro | lazio | RB | B- | 11 | backup
+seriea-2003-04-milan-andreapirlo | Andrea Pirlo | milan | DM | S | 1 | starter
+seriea-2003-04-roma-emerson | Emerson | roma | DM | A+ | 2 | starter
+seriea-2003-04-juventus-alessiotacchinardi | Alessio Tacchinardi | juventus | DM | A- | 3 | starter
+seriea-2003-04-udinese-davidpizarro | David Pizarro | udinese | DM | A- | 4 | starter
+seriea-2003-04-parma-simonebarone | Simone Barone | parma | DM | A- | 5 | starter
+seriea-2003-04-inter-cristianozanetti | Cristiano Zanetti | inter | DM | B+ | 6 | starter
+seriea-2003-04-lazio-fabioliverani | Fabio Liverani | lazio | DM | B+ | 7 | starter
+seriea-2003-04-lazio-giulianogiannichedda | Giuliano Giannichedda | lazio | DM | B+ | 8 | backup
+seriea-2003-04-parma-manueleblasi | Manuele Blasi | parma | DM | B | 9 | backup
+seriea-2003-04-inter-matiasalmeyda | Matías Almeyda | inter | DM | B | 10 | backup
+seriea-2003-04-udinese-michelepazienza | Michele Pazienza | udinese | DM | C+ | 11 | backup
+seriea-2003-04-roma-danielederossi | Daniele De Rossi | roma | DM | C+ | 12 | backup
+seriea-2003-04-milan-clarenceseedorf | Clarence Seedorf | milan | CM | A | 1 | starter
+seriea-2003-04-milan-gennarogattuso | Gennaro Gattuso | milan | CM | A | 2 | starter
+seriea-2003-04-lazio-dejanstankovic | Dejan Stanković | lazio | CM | A | 3 | backup
+seriea-2003-04-roma-olivierdacourt | Olivier Dacourt | roma | CM | A- | 4 | starter
+seriea-2003-04-udinese-giampieropinzi | Giampiero Pinzi | udinese | CM | B+ | 5 | starter
+seriea-2003-04-juventus-stephenappiah | Stephen Appiah | juventus | CM | B+ | 6 | starter
+seriea-2003-04-juventus-enzomaresca | Enzo Maresca | juventus | CM | B+ | 7 | backup
+seriea-2003-04-milan-massimoambrosini | Massimo Ambrosini | milan | CM | B+ | 8 | backup
+seriea-2003-04-inter-emrebelozoglu | Emre Belözoğlu | inter | CM | B | 9 | starter
+seriea-2003-04-lazio-ousmanedabo | Ousmane Dabo | lazio | CM | B | 10 | starter
+seriea-2003-04-lazio-demetrioalbertini | Demetrio Albertini | lazio | CM | B | 11 | backup
+seriea-2003-04-roma-damianotommasi | Damiano Tommasi | roma | CM | B | 12 | backup
+seriea-2003-04-parma-marcodonadel | Marco Donadel | parma | CM | B- | 13 | starter
+seriea-2003-04-udinese-sulleymuntari | Sulley Muntari | udinese | CM | B- | 14 | backup
+seriea-2003-04-inter-giorgoskaragounis | Giorgos Karagounis | inter | CM | C | 15 | backup
+seriea-2003-04-roma-francescototti | Francesco Totti | roma | CAM | S | 1 | starter
+seriea-2003-04-milan-kaka | Kaká | milan | CAM | A+ | 2 | starter
+seriea-2003-04-milan-ruicosta | Rui Costa | milan | CAM | A- | 3 | backup
+seriea-2003-04-inter-alvarorecoba | Álvaro Recoba | inter | CAM | A- | 4 | backup
+seriea-2003-04-parma-domenicomorfeo | Domenico Morfeo | parma | CAM | B+ | 5 | starter
+seriea-2003-04-juventus-pavelnedved | Pavel Nedvěd | juventus | LW | A+ | 1 | starter
+seriea-2003-04-parma-markbresciano | Mark Bresciano | parma | LW | A- | 2 | starter
+seriea-2003-04-roma-franciscolima | Francisco Lima | roma | LW | B+ | 3 | starter
+seriea-2003-04-lazio-cesar | César | lazio | LW | B+ | 4 | starter
+seriea-2003-04-inter-kilygonzalez | Kily González | inter | LW | B | 5 | starter
+seriea-2003-04-roma-mancini | Mancini | roma | RW | A+ | 1 | starter
+seriea-2003-04-lazio-stefanofiore | Stefano Fiore | lazio | RW | A | 2 | starter
+seriea-2003-04-udinese-martinjrgensen | Martin Jørgensen | udinese | RW | A | 3 | starter
+seriea-2003-04-juventus-maurocamoranesi | Mauro Camoranesi | juventus | RW | A- | 4 | starter
+seriea-2003-04-parma-marcomarchionni | Marco Marchionni | parma | RW | A- | 5 | starter
+seriea-2003-04-inter-andyvandermeyde | Andy van der Meyde | inter | RW | C+ | 6 | starter
+seriea-2003-04-milan-andriyshevchenko | Andriy Shevchenko | milan | ST | S | 1 | starter
+seriea-2003-04-inter-adriano | Adriano | inter | ST | A+ | 2 | starter
+seriea-2003-04-inter-christianvieri | Christian Vieri | inter | ST | A+ | 3 | starter
+seriea-2003-04-juventus-davidtrezeguet | David Trezeguet | juventus | ST | A+ | 4 | starter
+seriea-2003-04-parma-albertogilardino | Alberto Gilardino | parma | ST | A+ | 5 | starter
+seriea-2003-04-roma-antoniocassano | Antonio Cassano | roma | ST | A+ | 6 | starter
+seriea-2003-04-juventus-alessandrodelpiero | Alessandro Del Piero | juventus | ST | A | 7 | starter
+seriea-2003-04-milan-jondahltomasson | Jon Dahl Tomasson | milan | ST | A- | 8 | starter
+seriea-2003-04-juventus-marcodivaio | Marco Di Vaio | juventus | ST | A- | 9 | backup
+seriea-2003-04-lazio-bernardocorradi | Bernardo Corradi | lazio | ST | A- | 10 | starter
+seriea-2003-04-udinese-vincenzoiaquinta | Vincenzo Iaquinta | udinese | ST | B+ | 11 | starter
+seriea-2003-04-udinese-dinofava | Dino Fava | udinese | ST | B+ | 12 | starter
+seriea-2003-04-milan-filippoinzaghi | Filippo Inzaghi | milan | ST | B+ | 13 | backup
+seriea-2003-04-lazio-claudiolopez | Claudio López | lazio | ST | B+ | 14 | starter
+seriea-2003-04-inter-obafemimartins | Obafemi Martins | inter | ST | B | 15 | backup
+seriea-2003-04-roma-vincenzomontella | Vincenzo Montella | roma | ST | B | 16 | backup
+seriea-2003-04-roma-johncarew | John Carew | roma | ST | B | 17 | backup
+seriea-2003-04-parma-benitocarbone | Benito Carbone | parma | ST | B- | 18 | backup
+seriea-2003-04-lazio-simoneinzaghi | Simone Inzaghi | lazio | ST | B- | 19 | backup
+seriea-2003-04-udinese-carstenjancker | Carsten Jancker | udinese | ST | C | 20 | backup
+
+[변경 선수 — ID | 이름 | 이전 position/tier/rank/role → 최종 position/tier/rank/role]
+seriea-2003-04-juventus-gianluigibuffon | Gianluigi Buffon | GK/A+/2/starter → GK/S/1/starter
+seriea-2003-04-milan-dida | Dida | GK/S/1/starter → GK/A+/2/starter
+seriea-2003-04-parma-sebastienfrey | Sébastien Frey | GK/A/5/starter → GK/A/3/starter
+seriea-2003-04-inter-francescotoldo | Francesco Toldo | GK/A/6/starter → GK/A/4/starter
+seriea-2003-04-roma-ivanpelizzoli | Ivan Pelizzoli | GK/A+/3/starter → GK/A/5/starter
+seriea-2003-04-udinese-morgandesanctis | Morgan De Sanctis | GK/A/4/starter → GK/A-/6/starter
+seriea-2003-04-lazio-angeloperuzzi | Angelo Peruzzi | GK/A/7/starter → GK/A-/7/starter
+seriea-2003-04-lazio-matteosereni | Matteo Sereni | GK/B-/8/backup → GK/B/8/backup
+seriea-2003-04-milan-christianabbiati | Christian Abbiati | GK/B-/12/backup → GK/B-/9/backup
+seriea-2003-04-juventus-antoniochimenti | Antonio Chimenti | GK/B-/11/backup → GK/C/10/backup
+seriea-2003-04-inter-albertofontana | Alberto Fontana | GK/B-/10/backup → GK/C/11/backup
+seriea-2003-04-roma-carlozotti | Carlo Zotti | GK/B-/9/backup → GK/C-/12/backup
+seriea-2003-04-milan-paolomaldini | Paolo Maldini | CB/A+/2/starter → CB/S/1/starter
+seriea-2003-04-milan-alessandronesta | Alessandro Nesta | CB/A+/3/starter → CB/S/2/starter
+seriea-2003-04-roma-waltersamuel | Walter Samuel | CB/S/1/starter → CB/A+/3/starter
+seriea-2003-04-lazio-jaapstam | Jaap Stam | CB/A/5/starter → CB/A+/4/starter
+seriea-2003-04-roma-cristianchivu | Cristian Chivu | LB/A/3/starter → CB/A/5/starter
+seriea-2003-04-inter-ivancordoba | Iván Córdoba | CB/A/4/starter → CB/A/6/starter
+seriea-2003-04-inter-fabiocannavaro | Fabio Cannavaro | CB/A-/12/starter → CB/A-/7/starter
+seriea-2003-04-parma-matteoferrari | Matteo Ferrari | CB/A-/7/starter → CB/A-/8/starter
+seriea-2003-04-udinese-perkrldrup | Per Krøldrup | CB/A-/9/starter → CB/B+/9/starter
+seriea-2003-04-milan-alessandrocostacurta | Alessandro Costacurta | CB/B+/18/backup → CB/B+/10/backup
+seriea-2003-04-roma-jonathanzebina | Jonathan Zebina | CB/A-/13/starter → CB/B+/11/starter
+seriea-2003-04-udinese-valeriobertotto | Valerio Bertotto | CB/A-/10/starter → CB/B+/12/starter
+seriea-2003-04-parma-marcellocastellini | Marcello Castellini | CB/A-/8/starter → CB/B+/13/starter
+seriea-2003-04-lazio-sinisamihajlovic | Siniša Mihajlović | CB/A-/11/starter → CB/B+/15/starter
+seriea-2003-04-inter-danieleadani | Daniele Adani | CB/B+/16/backup → CB/B/16/backup
+seriea-2003-04-lazio-fernandocouto | Fernando Couto | CB/B+/17/backup → CB/B/17/backup
+seriea-2003-04-juventus-ciroferrara | Ciro Ferrara | CB/B+/20/backup → CB/B/18/backup
+seriea-2003-04-juventus-paolomontero | Paolo Montero | CB/B+/19/starter → CB/B/19/starter
+seriea-2003-04-juventus-nicolalegrottaglie | Nicola Legrottaglie | CB/B+/15/starter → CB/B/20/starter
+seriea-2003-04-parma-paolocannavaro | Paolo Cannavaro | CB/B+/21/backup → CB/B-/21/backup
+seriea-2003-04-roma-traianosdellas | Traianos Dellas | CB/B/22/backup → CB/B-/22/backup
+seriea-2003-04-milan-giuseppepancaro | Giuseppe Pancaro | LB/A-/5/starter → LB/A-/3/starter
+seriea-2003-04-milan-kakhakaladze | Kakha Kaladze | LB/B-/12/backup → LB/B+/6/backup
+seriea-2003-04-lazio-lucianozauri | Luciano Zauri | LB/B/6/backup → LB/B/7/backup
+seriea-2003-04-roma-vincentcandela | Vincent Candela | LB/B/11/backup → LB/B/8/backup
+seriea-2003-04-parma-anthonyseric | Anthony Šerić | LB/B/7/starter → LB/B/9/starter
+seriea-2003-04-juventus-gianlucapessotto | Gianluca Pessotto | LB/B/10/backup → LB/B-/10/backup
+seriea-2003-04-udinese-mirkopieri | Mirko Pieri | LB/B/9/backup → LB/B-/11/backup
+seriea-2003-04-inter-giovannipasquale | Giovanni Pasquale | LB/B/8/starter → LB/C+/12/starter
+seriea-2003-04-milan-cafu | Cafú | RB/A+/3/starter → RB/A+/2/starter
+seriea-2003-04-juventus-lilianthuram | Lilian Thuram | RB/A/4/starter → RB/A/3/starter
+seriea-2003-04-roma-christianpanucci | Christian Panucci | CB/A/6/starter → RB/A/4/starter
+seriea-2003-04-lazio-massimooddo | Massimo Oddo | RB/A-/6/starter → RB/A-/5/starter
+seriea-2003-04-parma-danielebonera | Daniele Bonera | RB/A-/5/starter → RB/A-/6/starter
+seriea-2003-04-udinese-albertovalentim | Alberto Valentim | RB/B+/7/starter → RB/B/7/starter
+seriea-2003-04-inter-thomashelveg | Thomas Helveg | RB/B+/8/backup → RB/B/8/backup
+seriea-2003-04-milan-dariosimic | Dario Šimić | RB/B/11/backup → RB/B/9/backup
+seriea-2003-04-juventus-alessandrobirindelli | Alessandro Birindelli | RB/B/9/backup → RB/B/10/backup
+seriea-2003-04-lazio-paolonegro | Paolo Negro | RB/B/10/backup → RB/B-/11/backup
+seriea-2003-04-juventus-alessiotacchinardi | Alessio Tacchinardi | DM/A/4/starter → DM/A-/3/starter
+seriea-2003-04-udinese-davidpizarro | David Pizarro | DM/B/9/starter → DM/A-/4/starter
+seriea-2003-04-parma-simonebarone | Simone Barone | DM/A/3/starter → DM/A-/5/starter
+seriea-2003-04-lazio-fabioliverani | Fabio Liverani | DM/B+/5/starter → DM/B+/7/starter
+seriea-2003-04-lazio-giulianogiannichedda | Giuliano Giannichedda | DM/B/7/backup → DM/B+/8/backup
+seriea-2003-04-parma-manueleblasi | Manuele Blasi | DM/B/10/backup → DM/B/9/backup
+seriea-2003-04-udinese-michelepazienza | Michele Pazienza | DM/B/8/backup → DM/C+/11/backup
+seriea-2003-04-roma-danielederossi | Daniele De Rossi | DM/B-/11/backup → DM/C+/12/backup
+seriea-2003-04-milan-clarenceseedorf | Clarence Seedorf | CM/A+/1/starter → CM/A/1/starter
+seriea-2003-04-milan-gennarogattuso | Gennaro Gattuso | CM/A/3/starter → CM/A/2/starter
+seriea-2003-04-lazio-dejanstankovic | Dejan Stanković | RW/B+/4/backup → CM/A/3/backup
+seriea-2003-04-roma-olivierdacourt | Olivier Dacourt | CM/A-/4/backup → CM/A-/4/starter
+seriea-2003-04-udinese-giampieropinzi | Giampiero Pinzi | CM/A-/5/starter → CM/B+/5/starter
+seriea-2003-04-juventus-stephenappiah | Stephen Appiah | CM/A-/6/starter → CM/B+/6/starter
+seriea-2003-04-juventus-enzomaresca | Enzo Maresca | CM/B+/12/backup → CM/B+/7/backup
+seriea-2003-04-milan-massimoambrosini | Massimo Ambrosini | CM/B+/13/backup → CM/B+/8/backup
+seriea-2003-04-inter-emrebelozoglu | Emre Belözoğlu | CM/B+/11/starter → CM/B/9/starter
+seriea-2003-04-lazio-ousmanedabo | Ousmane Dabo | CM/B+/10/starter → CM/B/10/starter
+seriea-2003-04-lazio-demetrioalbertini | Demetrio Albertini | CM/B/14/backup → CM/B/11/backup
+seriea-2003-04-parma-marcodonadel | Marco Donadel | CM/B+/8/starter → CM/B-/13/starter
+seriea-2003-04-udinese-sulleymuntari | Sulley Muntari | CM/B+/9/backup → CM/B-/14/backup
+seriea-2003-04-inter-giorgoskaragounis | Giorgos Karagounis | CM/C+/15/backup → CM/C/15/backup
+seriea-2003-04-inter-alvarorecoba | Álvaro Recoba | CAM/A-/5/backup → CAM/A-/4/backup
+seriea-2003-04-parma-domenicomorfeo | Domenico Morfeo | CAM/A-/4/starter → CAM/B+/5/starter
+seriea-2003-04-parma-markbresciano | Mark Bresciano | LW/A/2/starter → LW/A-/2/starter
+seriea-2003-04-roma-franciscolima | Francisco Lima | CM/B+/7/starter → LW/B+/3/starter
+seriea-2003-04-lazio-cesar | César | LW/B/4/starter → LW/B+/4/starter
+seriea-2003-04-inter-kilygonzalez | Kily González | LW/B+/3/starter → LW/B/5/starter
+seriea-2003-04-roma-mancini | Mancini | RB/A+/2/starter → RW/A+/1/starter
+seriea-2003-04-lazio-stefanofiore | Stefano Fiore | RW/A/1/starter → RW/A/2/starter
+seriea-2003-04-udinese-martinjrgensen | Martin Jørgensen | CM/A/2/starter → RW/A/3/starter
+seriea-2003-04-juventus-maurocamoranesi | Mauro Camoranesi | RW/A-/3/starter → RW/A-/4/starter
+seriea-2003-04-parma-marcomarchionni | Marco Marchionni | RW/A/2/starter → RW/A-/5/starter
+seriea-2003-04-inter-andyvandermeyde | Andy van der Meyde | RW/B+/5/starter → RW/C+/6/starter
+seriea-2003-04-inter-adriano | Adriano | ST/A/5/starter → ST/A+/2/starter
+seriea-2003-04-inter-christianvieri | Christian Vieri | ST/A-/9/starter → ST/A+/3/starter
+seriea-2003-04-juventus-davidtrezeguet | David Trezeguet | ST/A/4/starter → ST/A+/4/starter
+seriea-2003-04-parma-albertogilardino | Alberto Gilardino | ST/A+/3/starter → ST/A+/5/starter
+seriea-2003-04-roma-antoniocassano | Antonio Cassano | ST/A+/2/starter → ST/A+/6/starter
+seriea-2003-04-juventus-alessandrodelpiero | Alessandro Del Piero | ST/A-/10/starter → ST/A/7/starter
+seriea-2003-04-milan-jondahltomasson | Jon Dahl Tomasson | ST/A-/11/starter → ST/A-/8/starter
+seriea-2003-04-juventus-marcodivaio | Marco Di Vaio | ST/B+/12/backup → ST/A-/9/backup
+seriea-2003-04-lazio-bernardocorradi | Bernardo Corradi | ST/A-/6/starter → ST/A-/10/starter
+seriea-2003-04-udinese-vincenzoiaquinta | Vincenzo Iaquinta | ST/A-/8/starter → ST/B+/11/starter
+seriea-2003-04-udinese-dinofava | Dino Fava | ST/A-/7/starter → ST/B+/12/starter
+seriea-2003-04-milan-filippoinzaghi | Filippo Inzaghi | ST/B/17/backup → ST/B+/13/backup
+seriea-2003-04-lazio-claudiolopez | Claudio López | ST/B/15/starter → ST/B+/14/starter
+seriea-2003-04-inter-obafemimartins | Obafemi Martins | ST/B+/13/backup → ST/B/15/backup
+seriea-2003-04-roma-vincenzomontella | Vincenzo Montella | ST/B-/19/backup → ST/B/16/backup
+seriea-2003-04-roma-johncarew | John Carew | ST/B+/14/starter → ST/B/17/backup
+seriea-2003-04-parma-benitocarbone | Benito Carbone | ST/B/16/backup → ST/B-/18/backup
+seriea-2003-04-lazio-simoneinzaghi | Simone Inzaghi | ST/B/18/backup → ST/B-/19/backup
+seriea-2003-04-udinese-carstenjancker | Carsten Jancker | ST/C+/20/backup → ST/C/20/backup
+
+[신규 후보 추가 — 확정값 및 실제 기록]
+{"id":"seriea-2003-04-parma-junior","nameOriginal":"Júnior","nameKo":"주니오르","born":"1973-06-20","club":"parma","clubName":"Parma Associazione Calcio","position":"LB","role":"backup","leagueAppearances":14,"leagueStarts":12,"leagueMinutes":1126,"leagueGoals":0,"leagueAssists":0,"sources":["https://www.bdfutbol.com/en/j/j96149.html","https://fbref.com/en/players/0f4a92dc/Junior"],"note":"왼쪽 풀백 후보 공석. 파르마 14경기 12선발 후 시에나 12경기 6선발; 파르마 등록 단일화. 2002-03 27선발, 2001-02 28선발. 이전 후보 ID seriea-2001-parma-06, seriea-2002-03-parma-junior.","name":"Júnior","originalName":"Júnior","clubId":"parma","starts":12,"statsScope":"Serie A regular 2003-04 only, nominated club spell","tier":"B+","rank":5,"review":"approved","verificationStatus":"sourced_2003_04_league_numeric"}
+{"id":"seriea-2003-04-roma-damianotommasi","nameOriginal":"Damiano Tommasi","nameKo":"다미아노 토마시","born":"1974-05-17","club":"roma","clubName":"AS Roma","position":"CM","role":"backup","leagueAppearances":20,"leagueStarts":7,"leagueMinutes":758,"leagueGoals":0,"leagueAssists":0,"sources":["https://fbref.com/en/squads/cf74a709/2003-2004/Roma-Stats","https://fbref.com/en/squads/cf74a709/2002-2003/Roma-Stats","https://fbref.com/en/squads/cf74a709/2001-2002/Roma-Stats"],"note":"다쿠르 주전 조정 후 중앙 미드필더 백업 공석. 2002-03 19경기 3골, 2001-02 33경기 2골; 현재는 제한적 로테이션이나 이전 두 시즌 반영. 이전 후보 ID seriea-2001-roma-11.","name":"Damiano Tommasi","originalName":"Damiano Tommasi","clubId":"roma","starts":7,"statsScope":"Serie A regular 2003-04 only, nominated club spell","tier":"B","rank":12,"review":"approved","verificationStatus":"sourced_2003_04_league_numeric"}
+{"id":"seriea-2003-04-inter-matiasalmeyda","nameOriginal":"Matías Almeyda","nameKo":"마티아스 알메이다","born":"1973-12-21","club":"inter","clubName":"FC Internazionale Milano","position":"DM","role":"backup","leagueAppearances":11,"leagueStarts":8,"leagueMinutes":761,"leagueGoals":0,"leagueAssists":1,"sources":["https://fbref.com/en/players/cea39bc0/Matias-Almeyda","https://www.bdfutbol.com/en/t/t2003-043008.html"],"note":"수비형 미드필더 백업 공석, 8선발; 2002-03 인테르 16경기, 2001-02 파르마 18선발. 현재 기여 제한과 과거 안정성 종합. 이전 후보 ID seriea-2001-parma-09, seriea-2002-03-inter-matiasalmeyda.","name":"Matías Almeyda","originalName":"Matías Almeyda","clubId":"inter","starts":8,"statsScope":"Serie A regular 2003-04 only, nominated club spell","tier":"B","rank":10,"review":"approved","verificationStatus":"sourced_2003_04_league_numeric"}
+제외 선수: 없음. 기존 후보 전원 평가 및 유지/수정. 시즌 중 이적자는 중복 생성 금지.
+
+[감독 최종값]
+m-club-c00fa57f15411785 | Carlo Ancelotti | milan | S | 1 | 34경기 25-7-2 | 기존 S/1 → S/1 | bestManager=true | 82점, 2패. 피를로 레지스타·가투소/세도르프 메짤라·카카 트레콰르티스타의 공존, 카푸 영입 후 우측 폭 확대. 경기 운영과 압도적 일관성, AIC 최우수 감독.
+m-fjelstul-334 | Cesare Prandelli | parma | A+ | 2 | 34경기 16-10-8 | 기존 A+/3 → A+/2 | bestManager=false | 재정 위기와 아드리아누 이적에도 58점, 4위와 1점 차. 질라르디노 중심 전환, 브레시아노·마르키온니의 생산성 활용. 기대 대비 성과가 매우 높음.
+m-fjelstul-071 | Fabio Capello | roma | A+ | 3 | 34경기 21-8-5 | 기존 A+/2 → A+/3 | bestManager=false | 71점, 리그 최다 68득점·최소 19실점. 3백/4백과 토티-카사노 조합, 만시니의 폭 활용. 높은 전력 대비 우승 실패는 소폭 감점.
+m-club-77d65880ec332c35 | Luciano Spalletti | udinese | A | 4 | 34경기 13-11-10 | 기존 B+/5 → A/4 | bestManager=false | 50점 7위, 제한된 전력으로 UEFA컵 확보. 3-5-2/4백 변형, 얀쿨로프스키·외르겐센의 폭과 파바·이아퀸타 활용. 피사로 계약 분쟁으로 결장했어도 구조 유지.
+m-club-b86076b00f339a62 | Roberto Mancini | lazio | A- | 5 | 34경기 16-8-10 | 기존 A/4 → A-/5 | bestManager=false | 56점 6위. 재정 악화에도 피오레·코라디 중심 전술 경쟁력 유지. 기복과 기대 대비 리그 하락은 감점. 컵 우승 자체는 리그 평가에 미가산.
+m-fjelstul-225 | Marcello Lippi | juventus | B+ | 6 | 34경기 21-6-7 | 기존 B+/6 → B+/6 | bestManager=false | 69점 3위, 공격 생산성은 유지했으나 42실점과 수비 구조 붕괴. 강한 기존 전력 대비 성과 아쉬움; 마레스카 등 활용은 긍정.
+m-fjelstul-473 | Alberto Zaccheroni | inter | B | 7 | 28경기 15-5-8 | 기존 B+/7 → B/7 | bestManager=false | 중도 부임 뒤 50점/28경기, 4위 확보. 3백 활용과 아드리아누 합류 후 공격 옵션 개선, 다만 전력 대비 기복·수비 안정 부족.
+제외: m-fjelstul-088 Héctor Cúper, inter, 6경기 2승3무1패, 국내 리그 11경기 하한 미달; 경기 기록 보존, 순위·티어 없음.
+Best Manager: m-club-c00fa57f15411785 | Carlo Ancelotti | S | rank 1.
+
+[대표 포메이션 및 Best XI]
+4-3-1-2
+GK | seriea-2003-04-juventus-gianluigibuffon | Gianluigi Buffon | registered=GK | S/1
+RB | seriea-2003-04-milan-cafu | Cafú | registered=RB | A+/2
+RCB | seriea-2003-04-milan-alessandronesta | Alessandro Nesta | registered=CB | S/2
+LCB | seriea-2003-04-milan-paolomaldini | Paolo Maldini | registered=CB | S/1
+LB | seriea-2003-04-juventus-gianlucazambrotta | Gianluca Zambrotta | registered=LB | A+/1
+DM | seriea-2003-04-milan-andreapirlo | Andrea Pirlo | registered=DM | S/1
+RCM | seriea-2003-04-milan-gennarogattuso | Gennaro Gattuso | registered=CM | A/2
+LCM | seriea-2003-04-juventus-pavelnedved | Pavel Nedvěd | registered=LW | A+/1
+CAM | seriea-2003-04-roma-francescototti | Francesco Totti | registered=CAM | S/1
+ST1 | seriea-2003-04-milan-andriyshevchenko | Andriy Shevchenko | registered=ST | S/1
+ST2 | seriea-2003-04-inter-adriano | Adriano | registered=ST | A+/2
+기존 Best XI 교체: Dida→Buffon, Walter Samuel→Maldini, Seedorf→Nedvěd(LCM), Gilardino→Adriano. Nesta, Cafu, Zambrotta, Pirlo, Gattuso, Totti, Shevchenko 유지.
+
+[Competition Top Class 및 World Collection]
+최종 Top Class 55명 (S/A+/A/A-), 신규 자격 3명, 자격 해제 10명.
+신규 자격:
+seriea-2003-04-udinese-davidpizarro | David Pizarro | udinese | DM | A- | 4 | starter
+seriea-2003-04-lazio-dejanstankovic | Dejan Stanković | lazio | CM | A | 3 | backup
+seriea-2003-04-juventus-marcodivaio | Marco Di Vaio | juventus | ST | A- | 9 | backup
+해제:
+seriea-2003-04-udinese-perkrldrup | Per Krøldrup | udinese | CB | B+ | 9 | starter
+seriea-2003-04-roma-jonathanzebina | Jonathan Zebina | roma | CB | B+ | 11 | starter
+seriea-2003-04-udinese-valeriobertotto | Valerio Bertotto | udinese | CB | B+ | 12 | starter
+seriea-2003-04-parma-marcellocastellini | Marcello Castellini | parma | CB | B+ | 13 | starter
+seriea-2003-04-lazio-sinisamihajlovic | Siniša Mihajlović | lazio | CB | B+ | 15 | starter
+seriea-2003-04-udinese-giampieropinzi | Giampiero Pinzi | udinese | CM | B+ | 5 | starter
+seriea-2003-04-juventus-stephenappiah | Stephen Appiah | juventus | CM | B+ | 6 | starter
+seriea-2003-04-parma-domenicomorfeo | Domenico Morfeo | parma | CAM | B+ | 5 | starter
+seriea-2003-04-udinese-vincenzoiaquinta | Vincenzo Iaquinta | udinese | ST | B+ | 11 | starter
+seriea-2003-04-udinese-dinofava | Dino Fava | udinese | ST | B+ | 12 | starter
+최종 전체 Top Class (해당 시즌 competition source 후보 자격 확정):
+seriea-2003-04-juventus-gianluigibuffon | Gianluigi Buffon | juventus | GK | S | 1 | starter
+seriea-2003-04-milan-dida | Dida | milan | GK | A+ | 2 | starter
+seriea-2003-04-parma-sebastienfrey | Sébastien Frey | parma | GK | A | 3 | starter
+seriea-2003-04-inter-francescotoldo | Francesco Toldo | inter | GK | A | 4 | starter
+seriea-2003-04-roma-ivanpelizzoli | Ivan Pelizzoli | roma | GK | A | 5 | starter
+seriea-2003-04-udinese-morgandesanctis | Morgan De Sanctis | udinese | GK | A- | 6 | starter
+seriea-2003-04-lazio-angeloperuzzi | Angelo Peruzzi | lazio | GK | A- | 7 | starter
+seriea-2003-04-milan-paolomaldini | Paolo Maldini | milan | CB | S | 1 | starter
+seriea-2003-04-milan-alessandronesta | Alessandro Nesta | milan | CB | S | 2 | starter
+seriea-2003-04-roma-waltersamuel | Walter Samuel | roma | CB | A+ | 3 | starter
+seriea-2003-04-lazio-jaapstam | Jaap Stam | lazio | CB | A+ | 4 | starter
+seriea-2003-04-roma-cristianchivu | Cristian Chivu | roma | CB | A | 5 | starter
+seriea-2003-04-inter-ivancordoba | Iván Córdoba | inter | CB | A | 6 | starter
+seriea-2003-04-inter-fabiocannavaro | Fabio Cannavaro | inter | CB | A- | 7 | starter
+seriea-2003-04-parma-matteoferrari | Matteo Ferrari | parma | CB | A- | 8 | starter
+seriea-2003-04-juventus-gianlucazambrotta | Gianluca Zambrotta | juventus | LB | A+ | 1 | starter
+seriea-2003-04-udinese-marekjankulovski | Marek Jankulovski | udinese | LB | A | 2 | starter
+seriea-2003-04-milan-giuseppepancaro | Giuseppe Pancaro | milan | LB | A- | 3 | starter
+seriea-2003-04-lazio-giuseppefavalli | Giuseppe Favalli | lazio | LB | A- | 4 | starter
+seriea-2003-04-inter-javierzanetti | Javier Zanetti | inter | RB | A+ | 1 | starter
+seriea-2003-04-milan-cafu | Cafú | milan | RB | A+ | 2 | starter
+seriea-2003-04-juventus-lilianthuram | Lilian Thuram | juventus | RB | A | 3 | starter
+seriea-2003-04-roma-christianpanucci | Christian Panucci | roma | RB | A | 4 | starter
+seriea-2003-04-lazio-massimooddo | Massimo Oddo | lazio | RB | A- | 5 | starter
+seriea-2003-04-parma-danielebonera | Daniele Bonera | parma | RB | A- | 6 | starter
+seriea-2003-04-milan-andreapirlo | Andrea Pirlo | milan | DM | S | 1 | starter
+seriea-2003-04-roma-emerson | Emerson | roma | DM | A+ | 2 | starter
+seriea-2003-04-juventus-alessiotacchinardi | Alessio Tacchinardi | juventus | DM | A- | 3 | starter
+seriea-2003-04-udinese-davidpizarro | David Pizarro | udinese | DM | A- | 4 | starter
+seriea-2003-04-parma-simonebarone | Simone Barone | parma | DM | A- | 5 | starter
+seriea-2003-04-milan-clarenceseedorf | Clarence Seedorf | milan | CM | A | 1 | starter
+seriea-2003-04-milan-gennarogattuso | Gennaro Gattuso | milan | CM | A | 2 | starter
+seriea-2003-04-lazio-dejanstankovic | Dejan Stanković | lazio | CM | A | 3 | backup
+seriea-2003-04-roma-olivierdacourt | Olivier Dacourt | roma | CM | A- | 4 | starter
+seriea-2003-04-roma-francescototti | Francesco Totti | roma | CAM | S | 1 | starter
+seriea-2003-04-milan-kaka | Kaká | milan | CAM | A+ | 2 | starter
+seriea-2003-04-milan-ruicosta | Rui Costa | milan | CAM | A- | 3 | backup
+seriea-2003-04-inter-alvarorecoba | Álvaro Recoba | inter | CAM | A- | 4 | backup
+seriea-2003-04-juventus-pavelnedved | Pavel Nedvěd | juventus | LW | A+ | 1 | starter
+seriea-2003-04-parma-markbresciano | Mark Bresciano | parma | LW | A- | 2 | starter
+seriea-2003-04-roma-mancini | Mancini | roma | RW | A+ | 1 | starter
+seriea-2003-04-lazio-stefanofiore | Stefano Fiore | lazio | RW | A | 2 | starter
+seriea-2003-04-udinese-martinjrgensen | Martin Jørgensen | udinese | RW | A | 3 | starter
+seriea-2003-04-juventus-maurocamoranesi | Mauro Camoranesi | juventus | RW | A- | 4 | starter
+seriea-2003-04-parma-marcomarchionni | Marco Marchionni | parma | RW | A- | 5 | starter
+seriea-2003-04-milan-andriyshevchenko | Andriy Shevchenko | milan | ST | S | 1 | starter
+seriea-2003-04-inter-adriano | Adriano | inter | ST | A+ | 2 | starter
+seriea-2003-04-inter-christianvieri | Christian Vieri | inter | ST | A+ | 3 | starter
+seriea-2003-04-juventus-davidtrezeguet | David Trezeguet | juventus | ST | A+ | 4 | starter
+seriea-2003-04-parma-albertogilardino | Alberto Gilardino | parma | ST | A+ | 5 | starter
+seriea-2003-04-roma-antoniocassano | Antonio Cassano | roma | ST | A+ | 6 | starter
+seriea-2003-04-juventus-alessandrodelpiero | Alessandro Del Piero | juventus | ST | A | 7 | starter
+seriea-2003-04-milan-jondahltomasson | Jon Dahl Tomasson | milan | ST | A- | 8 | starter
+seriea-2003-04-juventus-marcodivaio | Marco Di Vaio | juventus | ST | A- | 9 | backup
+seriea-2003-04-lazio-bernardocorradi | Bernardo Corradi | lazio | ST | A- | 10 | starter
+World Collection 기존 후보 및 이전 시즌 신원 연결 규칙에 따라 해당 competition source의 자격·티어·순위만 동기화. 다른 대회에서 자격 유지되는 동일인은 월드 후보에서 삭제하지 말 것. 신규 월드 후보 연결에 필요한 생년/ID는 원본 선수 및 위 추가 데이터 참조. 기존 World Class, World Best XI, Hall of Fame 및 World Manager의 확정 평가값은 수정하지 않는다. 기존 world-index의 A0 표기는 역사적 정책 정보이며 이번 대회 새 티어로 사용하지 않는다.
+
+[주요 평가 근거 및 포지션/역할 변경 상세]
+1. 평가 기간 2003-04 60%, 2002-03 30%, 2001-02 10%. 선수 개인의 현재 시즌 기여·포지션 기능·가용성·이전 시즌 지속성과 당대 평가를 정성 결합. 임의 평점/점수 미생성. 이전 시즌 자료는 저장소 내 부분 검증 기록을 활용하되 확인되지 않은 수치를 0으로 처리하지 않음. 당시 AIC 상 및 UEFA 결산을 우선 반영. 이후 시즌 커리어/명성 및 팀 순위 자체는 선수 티어에 직접 가산하지 않음. 모든 121명에 개별 최종 티어 및 포지션 내 순위를 부여; 자료가 희박한 후보는 근거 있는 역할/출전 안정성 및 상대 비교로 판단. 일부 선수의 과거 해외 리그 세부 기록과 정확한 시즌 주포지션 빈도는 확보하지 못했으므로 정량 확정 사실과 정성 평가를 구분함.
+
+2. 자격: 2004-05 실제 UCL 밀란·로마·유벤투스·인테르, UEFA Cup 파르마·라치오·우디네세. 라치오 컵 우승 및 우디네세 승계. 2004 Intertoto 이탈리아 참가 없음, UECL 미존재. 해당 시즌 7개 팀만. 중복 등록 없이 Adriano 인테르, Stanković 라치오, Júnior 파르마로 귀속. 당해 리그 이적 전후 활약은 통합 평가하되 기존 소속별 raw stats는 덮어쓰지 않음.
+
+3. GK: Buffon은 당해 AIC GK상 및 2002-03 GK상, 3년 꾸준한 월드급 반사신경/공중볼/일대일 기여로 S1. Dida 32선발 20실점·높은 세이브와 02-03의 질은 A+2; Pelizzoli 19클린시트는 팀 방어 구조의 영향도 있어 Frey·Toldo의 독립 선방/지속성과 비교해 A. Abbiati는 01-02 주전 경험을 인정하되 당해 2경기, Zotti·Fontana·Chimenti는 제한적 후보. CB: Maldini와 Nesta는 3년간 읽기·커버·일대일·수비라인 통제 및 당해 Maldini AIC 수비상으로 S; Samuel의 안정성과 Stam의 피지컬/커버는 A+. Chivu는 Ajax에서의 이전 두 시즌 수비·빌드업 기여, 당해 22경기와 왼쪽 CB 역할로 A. Cannavaro는 부상과 Inter 기복 때문에 당해 A-; 이후 커리어는 제외. Legrottaglie는 Chievo에서의 전년 활약을 인정하되 Juve 적응 실패와 개별 기복으로 B. 고령 수비수는 이름값이 아닌 출전과 수행 능력 반영.
+
+4. 풀백: Zambrotta 좌측 전환 및 왕복/전개, Zanetti 34경기와 3년 안정성, Cafu의 측면 전진·크로스와 26선발 모두 A+. Jankulovski는 왼쪽 윙백 6골5도움과 이전 시즌 기여로 A. Pancaro·Favalli·Oddo·Bonera는 역할 안정성으로 A-. Panucci는 다기능 수비수, 좌우 풀백/3백 역할에서 A. Junior는 소속별 출전과 앞선 두 시즌 주전 기여를 인정해 B+.
+
+5. 중원: Pirlo는 깊은 위치에서 패스 방향·템포 및 세트피스 조율, 6골7도움/02-03 연속성으로 S. Emerson은 로마의 압박 해소와 수비 보호·전환 중심 A+. Gattuso와 Seedorf는 메짤라의 상호 보완, 볼 회수/전개 및 꾸준함 A. Stanković는 라치오 15경기 2골·인테르 14경기 4골의 통합과 이전 시즌 기여로 A; Pizarro는 13선발 3골3도움, 전년 32경기 7골5도움, 계약 분쟁으로 인한 비출전은 개인 부진과 구분하되 가용성 제한으로 A-. Barone의 33선발과 수비/박스 기여 A-. Dacourt 27선발로 로마 중원 주전; B+ 경계의 Appiah/Pinzi/Maresca/Ambrosini는 안정성 및 역할 비교로 B+. Tommasi/Almeyda는 당해 교체·제한된 선발과 앞선 경험으로 B. De Rossi와 Muntari는 성장 잠재력이 아니라 당해 제한된 성과로 각각 C+, B-.
+
+6. 공격형 미드필더/측면: Totti의 31경기 20골7도움·이전 2년 지속적 생산성은 S. Kaká는 당해 AIC 최고 선수/외국인 선수 평가 및 10골5도움과 상파울루 시절 활약으로 A+; 3년 유럽 정상급 지속성 부족과 Totti의 전술 중심성에 근거해 2위. Rui Costa의 7도움·창조성과 Recoba의 제한된 시간당 생산성은 A-. Nedved는 02-03 AIC/발롱도르 및 당해 6골8도움, 높은 활동량으로 A+ (당해 하락은 반영). Mancini는 33선발 8골10도움과 우측 폭 창출, Fiore와 Jørgensen의 실제 전개/득점 생산성을 높게 평가. Bresciano/Marchionni의 활동량과 폭, 각각 8골5도움/5골8도움은 A-. César는 당해 14경기 6골과 과거 기여로 B+이나 가용성 제한. Van der Meyde는 11선발과 Ajax 과거 성과를 반영하되 적응/기여 제한으로 C+.
+
+7. ST: Shevchenko 24골 득점왕, 연결·침투와 결정력으로 S. Adriano는 Parma 9경기8골 + Inter 16경기9골, 02-03 Parma 28경기15골(저장소 16골과 외부 자료 차이 있음)과 01-02 이탈리아 23경기7골을 고려해 A+2. Vieri는 당해 13골/22경기이나 전년 24골/23경기 및 01-02 22골/25경기의 지속성과 결정력으로 A+3. Trezeguet 16골/25경기 및 01-02 24골, Gilardino 23골/34경기와 AIC 신인상(이전 2년은 낮은 득점), Cassano 14골8도움 및 창조성은 A+. Del Piero는 당해 8골/22경기와 앞선 2년 우수성 A. Tomasson 12골26경기와 Di Vaio 11골29경기의 효율 A-, Corradi는 타깃·연계 A-. Fava/Iaquinta는 생산성은 높지만 이전 두 시즌의 지속성/기여로 B+. Inzaghi는 직전 16골 및 당해 부상으로 B+; Claudio López는 전년 15골13도움과 현재 감소로 B+. Martins 7골6도움은 B; 24/25경기 출처 차이 유지. Carew와 Montella는 각 전방 슬롯 교체로 B. Jancker는 두 시즌 저조한 생산성과 당해 2선발로 C. Miccoli 및 Cruz는 경쟁력 있으나 이미 두 실제 전방 슬롯의 주전/후보로 더 높은 기여 선수들이 등록되어 있으며 정원 채우기 금지에 따라 신규 등록하지 않음.
+
+8. Best XI 대표 포메이션 4-3-1-2는 당대 밀란의 대표적 다이아몬드, 대회 전체의 통계적 최빈 포메이션이라고 단정하지 않음. GK Buffon, CB Maldini/Nesta는 세 시즌의 질, Cafu는 다이아몬드에서 필요한 오른쪽 공격 폭 때문에 RB 순위 2위라도 선정(Zanetti 근소 경쟁). Zambrotta 왼쪽 균형. Pirlo 조율, Gattuso 우측 압박/커버, Nedved 좌측 인사이드 메짤라(등록 LW 유지; 활동량·중앙 침투, 풀백 폭과 결합), Totti 자유 10번. Shevchenko 침투와 Adriano의 왼발·피지컬/전방 고정 역할을 조합. Nedved를 전술 슬롯에 배치해 Seedorf를 제외, Kaka/Totti 중 Totti, Gilardino/Vieri/Trezeguet 대신 Adriano 선택은 상위 티어 내 역할과 기간 가중 평가에 기반. 11명 중복 없음.
+
+9. 포지션 및 역할 수정: Chivu LB→CB(왼쪽 CB, 보조 LB), Panucci CB→RB(양 풀백 및 CB 겸임), Mancini RB→RW(오른쪽 윙/윙백, 4-4-2 RM), Lima CM→LW(왼쪽 미드필더/윙백, 공격 윙어가 아니라 수비적 폭 담당), Stanković RW→CM(중앙 및 왼쪽 미드필더), Jørgensen CM→RW(우측 넓은 미드필드/윙, 좌측도 수행). 로마는 4-4-2/3-5-2 변형을 인정하며 대표 XI 슬롯은 GK Pelizzoli, RB Zebina, RCB Samuel, LCB Chivu, LB Panucci, RM Mancini, CM Emerson/Dacourt, LM Lima, SS Totti, ST Cassano. Dacourt backup→starter; Carew starter→backup(Cassano 전방 슬롯), Montella backup(Totti의 전방 슬롯 교체), Tommasi CM backup, Candela LB backup, Dellas CB backup, De Rossi DM/CM backup. 전술 슬롯과 등록 포지션은 구분. Lazio Stanković는 CM 등록이되 왼쪽/중앙 역할 후보로 Fiore의 우측과 구분. 기존 적격 후보 제외 없음. 각 팀 후보 22명 이하, 대표 슬롯별 후보를 기계적으로 채우지 않음.
+
+10. 감독 평가는 당해 Serie A 지휘 성과 100%, 전력 대비 30/결과25/전술20/발전15/운영10 정성 종합. 컵/유럽 경기 성과 직접 가산 금지. 감독 기록 실제 8명 중 Cúper 6경기 제외, 7명 모두 평가. 전력 대비 Parma가 Roma보다 근소 우위; Udinese 기대 대비 성과로 Lazio보다 상위. 감독 matches 데이터는 유지, 해당 시즌 evaluations와 manager-assessments.editions의 랭킹만 반영. 월드 감독 값 불변.
+
+[확인 자료 URL]
+https://www.rsssf.org/tablesi/ital04.html
+https://www.rsssf.org/tablesu/uic04.html
+https://www.rsssf.org/tablesi/ital-ec.html
+https://www.uefa.com/news-media/news/019d-0f845735a73a-14ae5d7aa085-1000--record-breaking-milan-top-pile/
+https://www.legaseriea.it/serie-a/news/milan-davanti-a-tutte-i-paralleli-con-il-passato
+https://fbref.com/en/comps/11/2003-2004/2003-2004-Serie-A-Stats
+https://fbref.com/en/comps/11/2003-2004/stats/2003-2004-Serie-A-Stats
+https://www.tgcom24.mediaset.it/sport/articoli/239940/kaka-vince-l-oscar-del-calcio-2004.shtml
+https://www.abc.net.au/news/2004-01-13/totti-nedved-named-italys-best-players/119422
+https://www.gazzetta.it/Foto-Gallery/calcio/fantanews/14-04-2015/i-migliori-anno-anno-2000-oggi-110451368958.shtml
+https://www.theguardian.com/football/2004/sep/09/europeanfootball.sport
+https://www.gazzetta.it/Calcio/Squadra/Roma/Primo%20piano/2004/02-febbraio/tab0802.shtml
+https://www.asrtalenti.altervista.org/index.php?a=0304%2Fromaparma0304.htm
+https://www.asromaultras.org/0304romachievo.html
+https://fbref.com/en/squads/cf74a709/2003-2004/Roma-Stats
+https://www.udinese.it/Apps/WebObjects/Udinese.woa/wa/viewSection?id=39756&lang=eng
+https://fbref.com/en/squads/04eea015/2003-2004/Udinese-Stats
+https://numeridelcalcio.org/partite.aspx?idp=22459
+https://www.acmilan.com/en/hall-of-fame/inductees/ricardo-kaka
+https://fbref.com/en/players/3bf30a4f/Cristian-Chivu
+https://en.wikipedia.org/wiki/Adriano_(footballer,_born_February_1982)
+https://fbref.com/en/squads/d609edc0/2003-2004/roster/Internazionale-Roster-Details
+https://www.inter.it/en/archivio_giocatore/G0764/dejan-stankovic
+https://www.bdfutbol.com/en/j/j96149.html
+https://fbref.com/en/players/0f4a92dc/Junior
+https://parma1913.com/Serie_A_2003-2004
+https://fbref.com/en/squads/cf74a709/2002-2003/Roma-Stats
+https://fbref.com/en/squads/cf74a709/2001-2002/Roma-Stats
+https://fbref.com/en/players/cea39bc0/Matias-Almeyda
+https://www.bdfutbol.com/en/t/t2003-043008.html
+https://fbref.com/en/squads/e0652b02/2003-2004/c11/Juventus-Stats-Serie-A
+https://github.com/datasets/football-datasets/blob/main/datasets/serie-a/season-0304.csv
+https://it.wikipedia.org/wiki/Serie_A_2003-2004
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/seriea-2003-04.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/seriea-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/seriea-2001-02.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/managers/seriea-2003-04.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/world-index.json
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다.
+2. 확정된 평가값만 반영한다. 선수 개별 ID, position, tier, rank, role을 위 목록대로 반영하고 신규 후보 3명을 추가한다. 불확실한 통계는 추정하지 않는다. 원본의 Adriano/Stanković 소속별 수치는 보존하고 이적 전후 통합 평가는 별도 근거로 기록한다.
+3. 관련 데이터를 동기화한다. 해당 시즌 bestXi는 지정 슬롯과 ID로 재구축, 감독 evaluations 및 manager-assessments 해당 edition을 일치시키고 Top Class 및 World 후보 자격을 기존 규칙으로 연결한다. 로마 역할과 후보 슬롯, meta 후보 수/검토 상태/formation 및 기존 중복·잠정 설명을 확정값과 정합시킨다. 원본 스키마 및 실제 UI 허용 상태값을 사용한다.
+4. 기존 정상 데이터와 다른 대회/시즌 평가 및 World 통합 평가를 보호한다.
+5. 데이터 정합성, 티어, 포지션별 연속 순위, Best XI 11명 중복 없음, 감독 7명 및 단기 지휘 제외를 검증한다.
+6. 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식을 통해 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다. 평가 자체를 다시 수행하지 않는다.
