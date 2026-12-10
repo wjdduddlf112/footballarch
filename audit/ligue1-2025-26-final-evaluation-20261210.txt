@@ -1,0 +1,417 @@
+STATUS: COMPLETE
+COMPETITION: ligue1 | SEASON: 2025-26 | QUALIFYING SEASON: 2026-27
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE COMMIT SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+PRIMARY: data/ligue1-2025-26.json; data/managers/ligue1-2025-26.json (evaluations only; retain all match records); data/manager-assessments.json (editions.ligue1-2025-26)
+READ/PRESERVE: data/manager-master.json; data/player-master.json; data/ligue1-2024-25.json; data/ligue1-2023-24.json
+SYNC: data/player-master.json identity for additions, derived player directory under data/players/ via existing scripts; data/world-index.json and data/world-candidate-ratings.json.gz only competition source refs/eligibility (pendingCompetitionCandidateSync where required). Preserve independent World awards/rankings and other editions.
+ELIGIBLE CLUBS: psg, lens, lille (UCL league phase); lyon (actual UCL qualifying, then UEL); marseille, rennes (UEL); monaco (UECL play-off then league phase). Lens cup win passed berth to next league place. Retain 7 clubs and existing qualifier codes (Lyon UCL records entry, not league phase).
+PLAYER COVERAGE: original 133/133; final 135/135; retained unchanged 38, changed existing 95, additions 2, exclusions 0, unevaluated 0. Team counts {"lens":17,"marseille":19,"rennes":19,"psg":20,"lille":19,"lyon":20,"monaco":21}. Tier counts {"A+":16,"A":18,"A-":35,"B+":34,"B":24,"C+":6,"S":2}.
+MANAGER COVERAGE: eligible 10/10 club-season stints (9 distinct people); existing edition ranks unchanged 4, changed 6, new edition ranks 0, exclusions 3, unevaluated 0; season evaluations array currently empty, populate 10 entries; all approved. Beye separate club stints.
+METHOD: 2025-26/2024-25/2023-24 60/30/10 qualitative weighting; individual performance/position stats/tactical impact/contemporary recognition/availability (30/25/20/15/10). No invented numeric rating, no team result bonus, no 2026-27 performance. Underlying current-season minutes, goals, assists and club role reviewed for all 133 existing plus 2 additions, common FotMob/UNFP/LFP and previous seasons checked with available records and football knowledge; foreign-league histories, low-minute player match ratings and exact fixture role counts remain incomplete; not counted as zero. Rankings are final qualitative judgments, not a complete independent statistical audit. Prior incomplete numbers retained unless specified. No artificial tier quota.
+ALL FINAL PLAYER RECORDS (full ID | position | tier | positional rank; set tier/displayTier/rank, approve review/candidate/evaluation status; preserve other facts):
+ligue1-2025-26-lens-robinrisser | GK | A+ | 1
+ligue1-2025-26-marseille-geronimorulli | GK | A | 2
+ligue1-2025-26-rennes-bricesamba | GK | A | 3
+ligue1-2025-26-psg-lucaschevalier | GK | A- | 4
+ligue1-2025-26-lille-berkeozer | GK | A- | 5
+ligue1-2025-26-lyon-dominikgreif | GK | A- | 6
+ligue1-2025-26-psg-matveysafonov | GK | B+ | 7
+ligue1-2025-26-monaco-lukashradecky | GK | B+ | 8
+ligue1-2025-26-monaco-philippkohn | GK | B | 9
+ligue1-2025-26-lyon-remydescamps | GK | C+ | 10
+ligue1-2025-26-marseille-jeffreydelange | GK | C+ | 11
+ligue1-2025-26-psg-willianpacho | CB | A+ | 1
+ligue1-2025-26-lens-malangsarr | CB | A+ | 2
+ligue1-2025-26-lyon-moussaniakhate | CB | A | 3
+ligue1-2025-26-lille-aissamandi | CB | A | 4
+ligue1-2025-26-marseille-benjaminpavard | CB | A- | 5
+ligue1-2025-26-lens-samsonbaidoo | CB | A- | 6
+ligue1-2025-26-psg-illyazabarnyi | CB | A- | 7
+ligue1-2025-26-lens-ismaeloganiou | CB | A- | 8
+ligue1-2025-26-lille-nathanngoy | CB | A- | 9
+ligue1-2025-26-psg-marquinhos | CB | A- | 10
+ligue1-2025-26-psg-lucasberaldo | CB | A- | 11
+ligue1-2025-26-marseille-facundomedina | CB | A- | 12
+ligue1-2025-26-marseille-leonardobalerdi | CB | A- | 13
+ligue1-2025-26-lyon-clintonmata | CB | B+ | 14
+ligue1-2025-26-monaco-thilokehrer | CB | B+ | 15
+ligue1-2025-26-marseille-nayefaguerd | CB | B+ | 16
+ligue1-2025-26-rennes-jeremyjacquet | CB | B+ | 17
+ligue1-2025-26-rennes-lilianbrassier | CB | B+ | 18
+ligue1-2025-26-rennes-anthonyrouault | CB | B+ | 19
+ligue1-2025-26-lens-jonathangradit | CB | B+ | 20
+ligue1-2025-26-monaco-woutfaes | CB | B | 21
+ligue1-2025-26-monaco-christianmawissa | CB | B | 22
+ligue1-2025-26-rennes-abdelhamidaitboudlal | CB | B | 23
+ligue1-2025-26-lille-chancelmbemba | CB | B | 24
+ligue1-2025-26-lyon-rubenkluivert | CB | C+ | 25
+ligue1-2025-26-psg-nunomendes | LB | A+ | 1
+ligue1-2025-26-lens-matthieuudol | LB | A | 2
+ligue1-2025-26-rennes-quentinmerlin | LB | A- | 3
+ligue1-2025-26-lille-romainperraud | LB | A- | 4
+ligue1-2025-26-marseille-emersonpalmieri | LB | A- | 5
+ligue1-2025-26-psg-lucashernandez | LB | A- | 6
+ligue1-2025-26-lyon-abner | LB | A- | 7
+ligue1-2025-26-lyon-nicolastagliafico | LB | A- | 8
+ligue1-2025-26-monaco-caiohenrique | LB | B+ | 9
+ligue1-2025-26-monaco-kassoumouattara | LB | B | 10
+ligue1-2025-26-rennes-mahamadounagida | LB | C+ | 11
+ligue1-2025-26-lille-calvinverdonk | LB | C+ | 12
+ligue1-2025-26-psg-achrafhakimi | RB | A+ | 1
+ligue1-2025-26-monaco-jordanteze | RB | A- | 2
+ligue1-2025-26-lyon-ainsleymaitlandniles | RB | A- | 3
+ligue1-2025-26-marseille-timothyweah | RB | A- | 4
+ligue1-2025-26-lille-thomasmeunier | RB | A- | 5
+ligue1-2025-26-lens-rubenaguilar | RB | B+ | 6
+ligue1-2025-26-rennes-przemysawfrankowski | RB | B+ | 7
+ligue1-2025-26-lens-saudabdulhamid | RB | B+ | 8
+ligue1-2025-26-marseille-amirmurillo | RB | B+ | 9
+ligue1-2025-26-monaco-vanderson | RB | B+ | 10
+ligue1-2025-26-rennes-aliduseidu | RB | B | 11
+ligue1-2025-26-lyon-hanshateboer | RB | B | 12
+ligue1-2025-26-lille-tiagosantos | RB | B | 13
+ligue1-2025-26-psg-vitinha | DM | S | 1
+ligue1-2025-26-lens-mamadousangare | DM | A+ | 2
+ligue1-2025-26-marseille-pierreemilehjbjerg | DM | A+ | 3
+ligue1-2025-26-rennes-valentinrongier | DM | A+ | 4
+ligue1-2025-26-lille-benjaminandre | DM | A | 5
+ligue1-2025-26-lyon-tylermorton | DM | A | 6
+ligue1-2025-26-monaco-deniszakaria | DM | A | 7
+ligue1-2025-26-lyon-tannertessmann | DM | B+ | 8
+ligue1-2025-26-lille-nabilbentaleb | DM | B+ | 9
+ligue1-2025-26-lens-andrijabulatovic | DM | B | 10
+ligue1-2025-26-marseille-arthurvermeeren | DM | B | 11
+ligue1-2025-26-rennes-djaouicisse | DM | B | 12
+ligue1-2025-26-monaco-aladjibamba | DM | B | 13
+ligue1-2025-26-lyon-corentintolisso | CM | A+ | 1
+ligue1-2025-26-lens-adrienthomasson | CM | A+ | 2
+ligue1-2025-26-psg-warrenzaireemery | CM | A | 3
+ligue1-2025-26-psg-joaoneves | CM | A | 4
+ligue1-2025-26-monaco-laminecamara | CM | A | 5
+ligue1-2025-26-psg-fabianruiz | CM | A | 6
+ligue1-2025-26-rennes-mahdicamara | CM | A- | 7
+ligue1-2025-26-lille-ayyoubbouaddi | CM | A- | 8
+ligue1-2025-26-psg-sennymayulu | CM | B+ | 9
+ligue1-2025-26-marseille-quintentimber | CM | B+ | 10
+ligue1-2025-26-lille-ngalayelmukau | CM | B+ | 11
+ligue1-2025-26-monaco-mamadoucoulibaly | CM | B+ | 12
+ligue1-2025-26-marseille-angelgomes | CM | B+ | 13
+ligue1-2025-26-lyon-khalismerah | CM | B | 14
+ligue1-2025-26-rennes-sekofofana | CM | B | 15
+ligue1-2025-26-lyon-pavelsulc | CAM | A | 1
+ligue1-2025-26-lille-hakonarnarharaldsson | CAM | A | 2
+ligue1-2025-26-monaco-aleksandrgolovin | CAM | A- | 3
+ligue1-2025-26-rennes-ludovicblas | CAM | B+ | 4
+ligue1-2025-26-monaco-takumiminamino | CAM | B+ | 5
+ligue1-2025-26-rennes-sebastianszymanski | CAM | B | 6
+ligue1-2025-26-lille-ethanmbappe | CAM | B | 7
+ligue1-2025-26-lyon-noahnartey | CAM | B | 8
+ligue1-2025-26-psg-bradleybarcola | LW | A+ | 1
+ligue1-2025-26-psg-khvichakvaratskhelia | LW | A+ | 2
+ligue1-2025-26-lens-wesleysaid | LW | A | 3
+ligue1-2025-26-marseille-igorpaixao | LW | A- | 4
+ligue1-2025-26-lyon-afonsomoreira | LW | A- | 5
+ligue1-2025-26-monaco-ansufati | LW | A- | 6
+ligue1-2025-26-lille-felixcorreia | LW | A- | 7
+ligue1-2025-26-lyon-malickfofana | LW | B+ | 8
+ligue1-2025-26-monaco-simonadingra | LW | B+ | 9
+ligue1-2025-26-marseille-hamedjuniortraore | LW | B+ | 10
+ligue1-2025-26-lens-abdallahsima | LW | B | 11
+ligue1-2025-26-lille-osamesahraoui | LW | B | 12
+ligue1-2025-26-marseille-masongreenwood | RW | A+ | 1
+ligue1-2025-26-lens-florianthauvin | RW | A+ | 2
+ligue1-2025-26-psg-desiredoue | RW | A+ | 3
+ligue1-2025-26-monaco-maghnesakliouche | RW | A | 4
+ligue1-2025-26-lille-matiasfernandezpardo | RW | A- | 5
+ligue1-2025-26-psg-leekangin | RW | A- | 6
+ligue1-2025-26-rennes-mousaaltamari | RW | B+ | 7
+ligue1-2025-26-lens-floriansotoca | RW | B | 8
+ligue1-2025-26-monaco-krepindiatta | RW | B | 9
+ligue1-2025-26-rennes-arnaudnordin | RW | B | 10
+ligue1-2025-26-lyon-adamkarabec | RW | B | 11
+ligue1-2025-26-marseille-ethannwaneri | RW | C+ | 12
+ligue1-2025-26-psg-ousmanedembele | ST | S | 1
+ligue1-2025-26-rennes-estebanlepaul | ST | A+ | 2
+ligue1-2025-26-monaco-folarinbalogun | ST | A | 3
+ligue1-2025-26-marseille-pierreemerickaubameyang | ST | A | 4
+ligue1-2025-26-marseille-aminegouiri | ST | A- | 5
+ligue1-2025-26-lens-odsonneedouard | ST | A- | 6
+ligue1-2025-26-lyon-endrick | ST | A- | 7
+ligue1-2025-26-lille-oliviergiroud | ST | A- | 8
+ligue1-2025-26-rennes-breelembolo | ST | B+ | 9
+ligue1-2025-26-psg-goncaloramos | ST | B+ | 10
+ligue1-2025-26-lille-hamzaigamane | ST | B+ | 11
+ligue1-2025-26-lens-rayanfofana | ST | B+ | 12
+ligue1-2025-26-lyon-romanyaremchuk | ST | B+ | 13
+ligue1-2025-26-monaco-mikabiereth | ST | B+ | 14
+CHANGED EXISTING PLAYER RECORDS (name | full ID | old position tier rank -> final position tier rank):
+Gerónimo Rulli | ligue1-2025-26-marseille-geronimorulli | GK A 4 -> GK A 2
+Brice Samba | ligue1-2025-26-rennes-bricesamba | GK A 2 -> GK A 3
+Lucas Chevalier | ligue1-2025-26-psg-lucaschevalier | GK A- 5 -> GK A- 4
+Berke Özer | ligue1-2025-26-lille-berkeozer | GK A 3 -> GK A- 5
+Matvey Safonov | ligue1-2025-26-psg-matveysafonov | GK B+ 9 -> GK B+ 7
+Philipp Köhn | ligue1-2025-26-monaco-philippkohn | GK B+ 7 -> GK B 9
+Rémy Descamps | ligue1-2025-26-lyon-remydescamps | GK B 10 -> GK C+ 10
+Jeffrey de Lange | ligue1-2025-26-marseille-jeffreydelange | GK B 11 -> GK C+ 11
+Malang Sarr | ligue1-2025-26-lens-malangsarr | CB A 3 -> CB A+ 2
+Moussa Niakhaté | ligue1-2025-26-lyon-moussaniakhate | CB A 4 -> CB A 3
+Aïssa Mandi | ligue1-2025-26-lille-aissamandi | CB A 2 -> CB A 4
+Benjamin Pavard | ligue1-2025-26-marseille-benjaminpavard | CB A 5 -> CB A- 5
+Samson Baidoo | ligue1-2025-26-lens-samsonbaidoo | CB A- 11 -> CB A- 6
+Illia Zabarnyi | ligue1-2025-26-psg-illyazabarnyi | CB B+ 16 -> CB A- 7
+Ismaëlo Ganiou | ligue1-2025-26-lens-ismaeloganiou | CB A- 9 -> CB A- 8
+Nathan Ngoy | ligue1-2025-26-lille-nathanngoy | CB A- 7 -> CB A- 9
+Marquinhos | ligue1-2025-26-psg-marquinhos | CB A- 15 -> CB A- 10
+Facundo Medina | ligue1-2025-26-marseille-facundomedina | CB A- 14 -> CB A- 12
+Leonardo Balerdi | ligue1-2025-26-marseille-leonardobalerdi | CB A- 10 -> CB A- 13
+Clinton Mata | ligue1-2025-26-lyon-clintonmata | CB A- 6 -> CB B+ 14
+Thilo Kehrer | ligue1-2025-26-monaco-thilokehrer | CB A- 8 -> CB B+ 15
+Nayef Aguerd | ligue1-2025-26-marseille-nayefaguerd | CB A- 13 -> CB B+ 16
+Jérémy Jacquet | ligue1-2025-26-rennes-jeremyjacquet | CB A- 12 -> CB B+ 17
+Lilian Brassier | ligue1-2025-26-rennes-lilianbrassier | CB B+ 17 -> CB B+ 18
+Anthony Rouault | ligue1-2025-26-rennes-anthonyrouault | CB B+ 18 -> CB B+ 19
+Jonathan Gradit | ligue1-2025-26-lens-jonathangradit | CB B 23 -> CB B+ 20
+Wout Faes | ligue1-2025-26-monaco-woutfaes | CB B+ 21 -> CB B 21
+Christian Mawissa | ligue1-2025-26-monaco-christianmawissa | CB B+ 20 -> CB B 22
+Abdelhamid Aït Boudlal | ligue1-2025-26-rennes-abdelhamidaitboudlal | CB B+ 19 -> CB B 23
+Chancel Mbemba | ligue1-2025-26-lille-chancelmbemba | CB B+ 22 -> CB B 24
+Ruben Kluivert | ligue1-2025-26-lyon-rubenkluivert | CB B 24 -> CB C+ 25
+Romain Perraud | ligue1-2025-26-lille-romainperraud | LB B+ 8 -> LB A- 4
+Lucas Hernández | ligue1-2025-26-psg-lucashernandez | LB B+ 9 -> LB A- 6
+Abner | ligue1-2025-26-lyon-abner | LB A- 4 -> LB A- 7
+Nicolás Tagliafico | ligue1-2025-26-lyon-nicolastagliafico | LB A- 7 -> LB A- 8
+Caio Henrique | ligue1-2025-26-monaco-caiohenrique | LB A- 6 -> LB B+ 9
+Mahamadou Nagida | ligue1-2025-26-rennes-mahamadounagida | LB B 11 -> LB C+ 11
+Calvin Verdonk | ligue1-2025-26-lille-calvinverdonk | LB B 12 -> LB C+ 12
+Jordan Teze | ligue1-2025-26-monaco-jordanteze | RB A 2 -> RB A- 2
+Ainsley Maitland-Niles | ligue1-2025-26-lyon-ainsleymaitlandniles | RB B+ 4 -> RB A- 3
+Timothy Weah | ligue1-2025-26-marseille-timothyweah | RB A- 3 -> RB A- 4
+Thomas Meunier | ligue1-2025-26-lille-thomasmeunier | RB B+ 5 -> RB A- 5
+Przemysław Frankowski | ligue1-2025-26-rennes-przemysawfrankowski | RB B+ 8 -> RB B+ 7
+Saud Abdulhamid | ligue1-2025-26-lens-saudabdulhamid | RB B+ 7 -> RB B+ 8
+Amir Murillo | ligue1-2025-26-marseille-amirmurillo | RB B 10 -> RB B+ 9
+Vanderson | ligue1-2025-26-monaco-vanderson | RB B 13 -> RB B+ 10
+Alidu Seidu | ligue1-2025-26-rennes-aliduseidu | RB B+ 9 -> RB B 11
+Hans Hateboer | ligue1-2025-26-lyon-hanshateboer | RB B 11 -> RB B 12
+Tiago Santos | ligue1-2025-26-lille-tiagosantos | RB B 12 -> RB B 13
+Valentin Rongier | ligue1-2025-26-rennes-valentinrongier | DM A 4 -> DM A+ 4
+Benjamin André | ligue1-2025-26-lille-benjaminandre | DM A 6 -> DM A 5
+Tyler Morton | ligue1-2025-26-lyon-tylermorton | DM A 5 -> DM A 6
+Andrija Bulatović | ligue1-2025-26-lens-andrijabulatovic | DM B+ 11 -> DM B 10
+Arthur Vermeeren | ligue1-2025-26-marseille-arthurvermeeren | DM B+ 10 -> DM B 11
+Adrien Thomasson | ligue1-2025-26-lens-adrienthomasson | CM A 3 -> CM A+ 2
+Warren Zaïre-Emery | ligue1-2025-26-psg-warrenzaireemery | CM A 4 -> CM A 3
+João Neves | ligue1-2025-26-psg-joaoneves | CM A 2 -> CM A 4
+Lamine Camara | ligue1-2025-26-monaco-laminecamara | CM A- 7 -> CM A 5
+Mahdi Camara | ligue1-2025-26-rennes-mahdicamara | CM A- 6 -> CM A- 7
+Ayyoub Bouaddi | ligue1-2025-26-lille-ayyoubbouaddi | CM A 5 -> CM A- 8
+Senny Mayulu | ligue1-2025-26-psg-sennymayulu | CM B+ 8 -> CM B+ 9
+Quinten Timber | ligue1-2025-26-marseille-quintentimber | CM B+ 12 -> CM B+ 10
+Ngal'ayel Mukau | ligue1-2025-26-lille-ngalayelmukau | CM B+ 9 -> CM B+ 11
+Mamadou Coulibaly | ligue1-2025-26-monaco-mamadoucoulibaly | CM B+ 10 -> CM B+ 12
+Khalis Merah | ligue1-2025-26-lyon-khalismerah | CM B+ 11 -> CM B 14
+Seko Fofana | ligue1-2025-26-rennes-sekofofana | CM B 14 -> CM B 15
+Aleksandr Golovin | ligue1-2025-26-monaco-aleksandrgolovin | CAM A 3 -> CAM A- 3
+Sebastian Szymański | ligue1-2025-26-rennes-sebastianszymanski | CAM B+ 6 -> CAM B 6
+Igor Paixão | ligue1-2025-26-marseille-igorpaixao | LW A- 5 -> LW A- 4
+Afonso Moreira | ligue1-2025-26-lyon-afonsomoreira | LW A- 6 -> LW A- 5
+Ansu Fati | ligue1-2025-26-monaco-ansufati | LW A- 7 -> LW A- 6
+Félix Correia | ligue1-2025-26-lille-felixcorreia | LW A- 4 -> LW A- 7
+Malick Fofana | ligue1-2025-26-lyon-malickfofana | LW B+ 9 -> LW B+ 8
+Simon Adingra | ligue1-2025-26-monaco-simonadingra | LW B+ 8 -> LW B+ 9
+Hamed Junior Traoré | ligue1-2025-26-marseille-hamedjuniortraore | LW B 11 -> LW B+ 10
+Abdallah Sima | ligue1-2025-26-lens-abdallahsima | LW B 10 -> LW B 11
+Mason Greenwood | ligue1-2025-26-marseille-masongreenwood | RW A+ 3 -> RW A+ 1
+Florian Thauvin | ligue1-2025-26-lens-florianthauvin | RW A+ 1 -> RW A+ 2
+Désiré Doué | ligue1-2025-26-psg-desiredoue | RW A+ 2 -> RW A+ 3
+Matias Fernandez-Pardo | ligue1-2025-26-lille-matiasfernandezpardo | RW A 5 -> RW A- 5
+Lee Kang-in | ligue1-2025-26-psg-leekangin | RW B+ 7 -> RW A- 6
+Mousa Al-Tamari | ligue1-2025-26-rennes-mousaaltamari | RW B+ 6 -> RW B+ 7
+Florian Sotoca | ligue1-2025-26-lens-floriansotoca | RW B 11 -> RW B 8
+Krépin Diatta | ligue1-2025-26-monaco-krepindiatta | RW B+ 8 -> RW B 9
+Adam Karabec | ligue1-2025-26-lyon-adamkarabec | RW B+ 9 -> RW B 11
+Ethan Nwaneri | ligue1-2025-26-marseille-ethannwaneri | RW B 12 -> RW C+ 12
+Amine Gouiri | ligue1-2025-26-marseille-aminegouiri | ST A- 8 -> ST A- 5
+Odsonne Édouard | ligue1-2025-26-lens-odsonneedouard | ST A 5 -> ST A- 6
+Endrick | ligue1-2025-26-lyon-endrick | ST A- 9 -> ST A- 7
+Olivier Giroud | ligue1-2025-26-lille-oliviergiroud | ST A- 7 -> ST A- 8
+Breel Embolo | ligue1-2025-26-rennes-breelembolo | ST A- 6 -> ST B+ 9
+Hamza Igamane | ligue1-2025-26-lille-hamzaigamane | ST B+ 13 -> ST B+ 11
+Rayan Fofana | ligue1-2025-26-lens-rayanfofana | ST B+ 11 -> ST B+ 12
+Roman Yaremchuk | ligue1-2025-26-lyon-romanyaremchuk | ST B+ 12 -> ST B+ 13
+Mika Biereth | ligue1-2025-26-monaco-mikabiereth | ST B 14 -> ST B+ 14
+POSITION CHANGES: none for existing primary positions. Wingbacks retain LB/RB website position and original tactical role; Tolisso and Sangaré Best XI slot differs from primary; Beraldo CB/late DM role documented. No existing player removed. PSG CB fourth slot and CM fourth slot filled without exceeding team 22 limit.
+ADDED PLAYERS (complete source facts; set review/candidate/evaluation approved, tier/displayTier/rank from final list; use existing identity by name and DOB; preserve unknown facts as null, use existing role vocabulary):
+{"id":"ligue1-2025-26-psg-lucasberaldo","name":"Lucas Beraldo","nameOriginal":"Lucas Beraldo","nameKo":"루카스 베랄두","born":"2003-11-24","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","position":"CB","originalTacticalRole":"CB; late-season DM","role":"rotation","leagueAppearances":20,"leagueStarts":18,"starts":18,"leagueMinutes":1570,"leagueGoals":2,"leagueAssists":1,"season":"2025-26","appearanceScope":"domestic_league_only","sources":["https://www.bdfutbol.com/en/t/t2025-264002.html","https://theanalyst.com/players/3532/beraldo/career","https://www.transfermarkt.com/lucas-beraldo/profil/spieler/872171","https://ligue1.com/en/articles/l1_article_4959-"],"reason":"20경기 18선발, CB와 후반기 DM 활용; 2024-25 PSG 25경기 22선발 2011분. 7.31 FotMob, 4번째 CB 후보로 추가. 시즌 주 포지션 CB는 전반 및 기존 역할 중심의 판단; 후반기 DM 전환 명시.","tier":"A-","displayTier":"A-","rank":11}
+{"id":"ligue1-2025-26-psg-fabianruiz","name":"Fabián Ruiz","nameOriginal":"Fabián Ruiz","nameKo":"파비안 루이스","born":"1996-04-03","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","position":"CM","originalTacticalRole":"LCM","role":"rotation","leagueAppearances":20,"leagueStarts":13,"starts":13,"leagueMinutes":1131,"leagueGoals":1,"leagueAssists":4,"season":"2025-26","appearanceScope":"domestic_league_only","sources":["https://fbref.com/en/squads/e2d8892c/2025-2026/c13/Paris-Saint-Germain-Stats-Ligue-1","https://margus.app/sports/soccer/players/fabian-ruiz-22951?season=2025-2026","https://github.com/wjdduddlf112/footballarch/blob/main/data/ligue1-2024-25.json"],"reason":"2025-26 20경기 13선발 1골 4도움, 2024-25 30경기 1923분 4골, 2023-24 21경기 1193분 1골; 왼쪽 8번 전개 및 압박 회피. PSG 두 CM 슬롯의 4인 후보에 추가.","tier":"A","displayTier":"A","rank":6}
+EXCLUDED PLAYERS: none. All existing candidates evaluated. Low-minute rotation not automatically removed or graded D. Ibrahim Mbaye not added: established RW slots occupied by Doué/Lee; no blanket roster expansion.
+FACT NOTE: Lepaul 21 season league goals includes 1 Angers goal and 20 Rennes goals. Existing club-scope 20 retained (32 appearances/2530 minutes at Rennes); use total 21 for league-wide individual performance. Do not replace club-scope value with overall value. Source official Ligue1 and BDFutbol final scorer.
+FORMATION: 4-2-3-1 (base match modal 191/610 valid team-match formations vs 4-3-3 118; retain representative scheme).
+BEST XI (slot | full ID | primary position | tier | rank):
+GK | ligue1-2025-26-lens-robinrisser | GK | A+ | 1
+CB | ligue1-2025-26-psg-willianpacho | CB | A+ | 1
+CB | ligue1-2025-26-lens-malangsarr | CB | A+ | 2
+LB | ligue1-2025-26-psg-nunomendes | LB | A+ | 1
+RB | ligue1-2025-26-psg-achrafhakimi | RB | A+ | 1
+DM | ligue1-2025-26-psg-vitinha | DM | S | 1
+CM | ligue1-2025-26-lens-mamadousangare | DM | A+ | 2
+CAM | ligue1-2025-26-lyon-corentintolisso | CM | A+ | 1
+LW | ligue1-2025-26-psg-bradleybarcola | LW | A+ | 1
+RW | ligue1-2025-26-marseille-masongreenwood | RW | A+ | 1
+ST | ligue1-2025-26-psg-ousmanedembele | ST | S | 1
+XI REASON: Risser contemporary goalkeeper award and full season over Rulli's statistical XI. Pacho + Sarr cover left-footed CB pairing (Pacho comfortable across central line; use Sarr LCB, Pacho RCB), with Hakimi/Mendes width; Vitinha deep distributor and Sangaré ball-winning/progressive double pivot; Tolisso advanced central arriving runner (CM primary, CAM slot), Greenwood right inverted creator, Barcola left width/runs and Dembélé false nine. 11 distinct players. Barcola's 11 goals/1750 min and 14 previous season goals beat Kvaratskhelia narrowly for domestic weighted selection despite latter's strong Napoli and current contributions. Thauvin excellent but Greenwood's 16+7, prior 21 and FotMob top-tier attack take RW. Sangaré over Šulc in XI by moving Tolisso up, not changing primary positions.
+MANAGERS (ID | team | tier | rank | matches | name | old tier/rank | reason; set approved):
+m-club-0ba926730cddd816 | lens | S | 1 | 34 | Pierre Sage | S/1 | 34경기 70점, 3-4-2-1 일관성, 전력 대비 크게 초과한 우승 경쟁, 중원·윙백의 조직과 전방 압박. UNFP 감독상. 리그 기준.
+m-fjelstul-116 | psg | A+ | 2 | 34 | Luis Enrique | A+/2 | 34경기 76점, 74득점 29실점, 4-3-3 유기적 포지셔닝·로테이션. 강한 선수층과 6패 감안해 2위.
+m-club-be303a4225e04ca6 | lille | A | 3 | 34 | Bruno Génésio | A/3 | 34경기 61점, 4-2-3-1 중원 균형 및 젊은 선수 성장, 전력 대비 3위의 안정성.
+m-club-4006d6e13eb781a3 | rennes | A | 4 | 12 | Franck Haise | A/4 | 12경기 25점 25득점 15실점, 중도 부임 이후 수비 안정 및 공격 생산성 개선. 짧은 표본으로 4위.
+m-club-8257d4707ee30e16 | lyon | A | 5 | 20 | Paulo Fonseca | A-/6 | 20경기 36점, 복귀 후 상위권 유지 및 공격형 중원 재구성, 경제적·선수단 제약 속 4위 경쟁. 마시엘 기간 성적 중복 합산하지 않음.
+m-club-1ab006276474203e | marseille | A- | 6 | 21 | Roberto De Zerbi | A-/7 | 21경기 39점 46득점, 빌드업과 공격 생산성 우수하나 실점 및 결과의 변동성과 기대 대비 한계.
+m-club-ce1e6d676ae4d004 | lyon | A- | 7 | 14 | Jorge Maciel | A-/5 | 14경기 24점, 실제 벤치 지휘 성과 평가; 폰세카의 훈련·설계와 구별. 징계 대리라는 점 때문에 감독의 전권 행사 가정하지 않음.
+m-club-9021d99b5bf10bdc | monaco | B | 8 | 27 | Sébastien Pocognoli | B/9 | 27경기 41점, 44득점 42실점, 전술 유연성에도 불안정한 실점과 상위권 기대 미달.
+m-club-76de1d5a109ba411 | rennes | B | 9 | 21 | Habib Beye | B/8 | 21경기 31점, 31득점 34실점, 3-5-2 체계가 성과의 일관성으로 이어지지 못함.
+m-club-76de1d5a109ba411 | marseille | B- | 10 | 12 | Habib Beye | C+/10 | 12경기 19점 15득점 16실점, 전임 대비 생산성 저하 및 상위권 기대 미달. 6승의 성과를 감안해 C급까지 낮추지 않음.
+MANAGER EXCLUSIONS (retain matches; no ranked assessment):
+m-club-04bbfb8af3106c7e | monaco | Adi Hütter | 7 matches | under 11
+m-club-6aa863110a89c3a9 | rennes | Sébastien Tambouret | 1 matches | under 11
+m-club-c5a7e2335ea7a3ab | marseille | Jacques Abardonado | 1 matches | under 11
+BEST MANAGER: m-club-0ba926730cddd816 | lens | Pierre Sage | S | 1.
+COMPETITION TOP CLASS: 69 -> 71. All S/A+/A/A- qualify. New eligibility:
+ligue1-2025-26-psg-illyazabarnyi | CB | A- | 7
+ligue1-2025-26-psg-lucasberaldo | CB | A- | 11
+ligue1-2025-26-lille-romainperraud | LB | A- | 4
+ligue1-2025-26-psg-lucashernandez | LB | A- | 6
+ligue1-2025-26-lyon-ainsleymaitlandniles | RB | A- | 3
+ligue1-2025-26-lille-thomasmeunier | RB | A- | 5
+ligue1-2025-26-psg-fabianruiz | CM | A | 6
+ligue1-2025-26-psg-leekangin | RW | A- | 6
+Lost eligibility:
+ligue1-2025-26-lyon-clintonmata | CB | B+ | 14
+ligue1-2025-26-monaco-thilokehrer | CB | B+ | 15
+ligue1-2025-26-marseille-nayefaguerd | CB | B+ | 16
+ligue1-2025-26-rennes-jeremyjacquet | CB | B+ | 17
+ligue1-2025-26-monaco-caiohenrique | LB | B+ | 9
+ligue1-2025-26-rennes-breelembolo | ST | B+ | 9
+Full final eligible list:
+ligue1-2025-26-lens-robinrisser | GK | A+ | 1
+ligue1-2025-26-marseille-geronimorulli | GK | A | 2
+ligue1-2025-26-rennes-bricesamba | GK | A | 3
+ligue1-2025-26-psg-lucaschevalier | GK | A- | 4
+ligue1-2025-26-lille-berkeozer | GK | A- | 5
+ligue1-2025-26-lyon-dominikgreif | GK | A- | 6
+ligue1-2025-26-psg-willianpacho | CB | A+ | 1
+ligue1-2025-26-lens-malangsarr | CB | A+ | 2
+ligue1-2025-26-lyon-moussaniakhate | CB | A | 3
+ligue1-2025-26-lille-aissamandi | CB | A | 4
+ligue1-2025-26-marseille-benjaminpavard | CB | A- | 5
+ligue1-2025-26-lens-samsonbaidoo | CB | A- | 6
+ligue1-2025-26-psg-illyazabarnyi | CB | A- | 7
+ligue1-2025-26-lens-ismaeloganiou | CB | A- | 8
+ligue1-2025-26-lille-nathanngoy | CB | A- | 9
+ligue1-2025-26-psg-marquinhos | CB | A- | 10
+ligue1-2025-26-psg-lucasberaldo | CB | A- | 11
+ligue1-2025-26-marseille-facundomedina | CB | A- | 12
+ligue1-2025-26-marseille-leonardobalerdi | CB | A- | 13
+ligue1-2025-26-psg-nunomendes | LB | A+ | 1
+ligue1-2025-26-lens-matthieuudol | LB | A | 2
+ligue1-2025-26-rennes-quentinmerlin | LB | A- | 3
+ligue1-2025-26-lille-romainperraud | LB | A- | 4
+ligue1-2025-26-marseille-emersonpalmieri | LB | A- | 5
+ligue1-2025-26-psg-lucashernandez | LB | A- | 6
+ligue1-2025-26-lyon-abner | LB | A- | 7
+ligue1-2025-26-lyon-nicolastagliafico | LB | A- | 8
+ligue1-2025-26-psg-achrafhakimi | RB | A+ | 1
+ligue1-2025-26-monaco-jordanteze | RB | A- | 2
+ligue1-2025-26-lyon-ainsleymaitlandniles | RB | A- | 3
+ligue1-2025-26-marseille-timothyweah | RB | A- | 4
+ligue1-2025-26-lille-thomasmeunier | RB | A- | 5
+ligue1-2025-26-psg-vitinha | DM | S | 1
+ligue1-2025-26-lens-mamadousangare | DM | A+ | 2
+ligue1-2025-26-marseille-pierreemilehjbjerg | DM | A+ | 3
+ligue1-2025-26-rennes-valentinrongier | DM | A+ | 4
+ligue1-2025-26-lille-benjaminandre | DM | A | 5
+ligue1-2025-26-lyon-tylermorton | DM | A | 6
+ligue1-2025-26-monaco-deniszakaria | DM | A | 7
+ligue1-2025-26-lyon-corentintolisso | CM | A+ | 1
+ligue1-2025-26-lens-adrienthomasson | CM | A+ | 2
+ligue1-2025-26-psg-warrenzaireemery | CM | A | 3
+ligue1-2025-26-psg-joaoneves | CM | A | 4
+ligue1-2025-26-monaco-laminecamara | CM | A | 5
+ligue1-2025-26-psg-fabianruiz | CM | A | 6
+ligue1-2025-26-rennes-mahdicamara | CM | A- | 7
+ligue1-2025-26-lille-ayyoubbouaddi | CM | A- | 8
+ligue1-2025-26-lyon-pavelsulc | CAM | A | 1
+ligue1-2025-26-lille-hakonarnarharaldsson | CAM | A | 2
+ligue1-2025-26-monaco-aleksandrgolovin | CAM | A- | 3
+ligue1-2025-26-psg-bradleybarcola | LW | A+ | 1
+ligue1-2025-26-psg-khvichakvaratskhelia | LW | A+ | 2
+ligue1-2025-26-lens-wesleysaid | LW | A | 3
+ligue1-2025-26-marseille-igorpaixao | LW | A- | 4
+ligue1-2025-26-lyon-afonsomoreira | LW | A- | 5
+ligue1-2025-26-monaco-ansufati | LW | A- | 6
+ligue1-2025-26-lille-felixcorreia | LW | A- | 7
+ligue1-2025-26-marseille-masongreenwood | RW | A+ | 1
+ligue1-2025-26-lens-florianthauvin | RW | A+ | 2
+ligue1-2025-26-psg-desiredoue | RW | A+ | 3
+ligue1-2025-26-monaco-maghnesakliouche | RW | A | 4
+ligue1-2025-26-lille-matiasfernandezpardo | RW | A- | 5
+ligue1-2025-26-psg-leekangin | RW | A- | 6
+ligue1-2025-26-psg-ousmanedembele | ST | S | 1
+ligue1-2025-26-rennes-estebanlepaul | ST | A+ | 2
+ligue1-2025-26-monaco-folarinbalogun | ST | A | 3
+ligue1-2025-26-marseille-pierreemerickaubameyang | ST | A | 4
+ligue1-2025-26-marseille-aminegouiri | ST | A- | 5
+ligue1-2025-26-lens-odsonneedouard | ST | A- | 6
+ligue1-2025-26-lyon-endrick | ST | A- | 7
+ligue1-2025-26-lille-oliviergiroud | ST | A- | 8
+WORLD COLLECTION: same source eligibility delta; resolve existing identities by verified name/DOB; preserve unrelated qualifying competition sources even when this source loses eligibility. Update competition source position/tier/rank/qualifying flag for all final candidates, no World tier/rank, World Best XI, Hall of Fame, World Manager changes. New candidates not automatically World Class. Recompute competition aggregates only.
+KEY REASONS: Vitinha's prior two Ligue 1 seasons and 2025-26 possession control, Dembélé's consecutive player awards and exceptional per-minute attack (10+7 current in 1063 minutes, 21 goals previous) clear S despite availability limits. No S assigned to Sangaré despite league-leading 7.72 rating: outstanding current year and Rapid prior, but global irreplaceable standard not met. Rongier's 2745 minutes and 7.58 rating with prior Marseille continuity raise A+; Højbjerg's 2715 minutes, 4+5 and established two-way play remain elite. Tolisso 11+4, 2024-25 7 goals, UNFP XI; Thomasson 10 assists, 2690 minutes and 7.52, promoted A+. Lamine Camara 7.54, 3+4 and prior consistent minutes raised A; Fabián weighted prior top-level midfield offsets 1131 current minutes. Sarr 2925 min, 7.41, UNFP XI promoted A+; Pacho's previous PSG and Frankfurt role plus UNFP XI remain first CB; Niakhaté/Mandi sustained plus data XI, Beraldo added after 18 starts, 7.31 and late role change. Mata's current high minutes offset weaker 6.83 and prior continuity; no automatic team bonus. Mendes 4+5 in 1252 min, Hakimi prior 7.91 FotMob in 2024-25 and both UNFP XI; Udol's 3003 min 7 assists and data XI close but Mendes higher individual level. Perraud 3+5 and 7.27 promoted; Hernández strong 7.22 in 1747 min. Risser current award, Rulli official statistical XI, Chevalier prior 33/34 starts, mixed first PSG season. Šulc 11 goals in 1568 min plus prior Plzeň 15 goals 9 assists; Haraldsson 8+3 in 2475 min and prior stable output. Greenwood first RW, Thauvin outstanding current 11+6 with Udinese earlier, Doué high current 7.47 but fewer minutes. Lee 7.25 current plus six prior goals and tactical creation earns A-. Kvaratskhelia prior Napoli 11 in 2023-24 and five in 2024-25 before PSG plus data XI. Lepaul overall 21 goals top scorer with prior Angers 9, but Dembélé higher weighted influence. Balogun 13+5 full season, Aubameyang 10+6 with prior Marseille 17 and Saudi role. Endrick 5+7 in half season but limited previous Real minutes caps A-. Biereth current 2 goals despite 2024-25 13 in half season merits B+ on weighted continuity, not A-. Reserve grades consider playing time/role and documented previous contribution, not missing evidence. No claim of individual exact match ratings for all.
+SOURCES ACTUALLY CONSULTED (external sources and pinned repository records):
+https://www.unfp.org/2026/05/dembele-voit-double-au-coeur-dun-palmares-bigarre/
+https://www.lequipe.fr/Football/Actualites/Une-domination-du-psg-et-de-lens-l-ol-et-l-om-egalement-representes-l-equipe-type-de-ligue-1-des-trophees-unfp/1675094
+https://ligue1.com/en/articles/l1_article_5275-team-of-the-season-according-to-genius-iq-data
+https://ligue1.com/en/articles/l1_article_5085-
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/ligue-1
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/9847/paris-saint-germain
+https://www.fotmob.com/leagues/53/stats/season/27212/players/rating/team/8588/lens
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/9748/lyon
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/9851/rennes
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/8639/lille
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/8592/marseille
+https://www.fotmob.com/en-GB/leagues/53/stats/season/27212/players/rating/team/9829/monaco
+https://www.fotmob.com/en-GB/leagues/53/stats/ligue-1/players?season=2024-2025
+https://www.fotmob.com/pt-BR/leagues/53/stats/season/23724/players/rating/ligue-1-trophies
+https://www.fotmob.com/en-GB/leagues/53/stats/ligue-1?season=2023-2024
+https://www.bdfutbol.com/en/t/t2025-264002.html
+https://www.bdfutbol.com/en/t/t2025-264004.html
+https://www.bdfutbol.com/en/t/t2025-264009.html
+https://www.bdfutbol.com/en/t/t2025-264018.html
+https://www.bdfutbol.com/en/t/t2025-264020.html
+https://www.bdfutbol.com/t/t2025-264017.html
+https://www.bdfutbol.com/en/t/tfra2025-26.html?tab=top
+https://ligue1.com/fr/articles/l1_article_5124-esteban-lepaul-le-top-scoreur-a-double-titre
+https://www.lequipe.fr/Football/Actualites/Esteban-lepaul-meilleur-buteur-de-ligue-1-adrien-thomasson-meilleur-passeur/1676703
+https://www.fotmob.com/leagues/53/stats/season/27212/players/goals/ligue-1
+https://ligue1.com/en/articles/l1_article_5609-2026-27-everything-you-need-to-know-about-european-competitions
+https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-results-how-it-worked/
+https://clubranker.net/associations/france/matches?season=2026%2F27
+https://ligue1.com/en/articles/l1_article_4834-
+https://www.reuters.com/sports/soccer/lyon-coach-fonseca-handed-nine-month-suspension-2025-03-05/
+https://ligue1.com/en/articles/l1_article_4959-
+https://fbref.com/en/squads/e2d8892c/2025-2026/c13/Paris-Saint-Germain-Stats-Ligue-1
+https://theanalyst.com/players/3532/beraldo/career
+https://www.transfermarkt.com/lucas-beraldo/profil/spieler/872171
+https://margus.app/sports/soccer/players/fabian-ruiz-22951?season=2025-2026
+https://theanalyst.com/players/6734/mamadou-sangare/career
+https://theanalyst.com/players/6632/pavel-sulc/career
+https://fbref.com/en/players/dea88efd/Khvicha-Kvaratskhelia
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2025-26.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2024-25.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ligue1-2025-26.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/docs/FOOTBALL_ARCHIVE_2.md
+IMPLEMENTATION (수정 전담 GPT only): 1 최신 main과 이 확정값 대조. 2 확정 평가만 반영, 재평가 금지. 3 관련 데이터 동기화 및 기존 schema 상태 승인, 원본 통계 보존. 4 다른 대회 및 World 독립 평가 보호. 5 ID, 정원, 티어, 연속 포지션 순위, XI, 감독 club-season key, source eligibility 정합성 검증. 6 기존 테스트 수행. 7 커밋 및 PR. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 서비스 반영·배포 확인. 평가 GPT는 이 inbox JSON만 커밋하며 main/서비스 수정·PR·배포 안 함.

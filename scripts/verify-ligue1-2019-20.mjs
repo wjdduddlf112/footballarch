@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {verifyFinalLigue1Season} from './verify-ligue1-final.mjs';
+if(verifyFinalLigue1Season('2019-20'))process.exit(0);
 import{readFileSync}from"node:fs";
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";

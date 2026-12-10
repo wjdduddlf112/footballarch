@@ -1,0 +1,428 @@
+STATUS: COMPLETE
+대회: ligue1 / Ligue 1
+시즌: 2020-21
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+수정 대상: data/ligue1-2020-21.json (players, bestXi, meta 평가/포메이션 관련 필드); data/managers/ligue1-2020-21.json (evaluations만); data/manager-assessments.json (editions.ligue1-2020-21만); data/world-index.json (seasons.2020-21.sourceEligibilityByCompetition.ligue1만); scripts/build-player-directory.mjs에 따라 data/players/ 파생 색인 동기화. manager-master는 조회·신원 대조 전용, 수정 불필요. World 최종 평가/Best XI/Hall of Fame 및 다른 대회·시즌 보호.
+대상 기존 113명 전원 평가 완료; 누락 3명 추가; 최종 116/116; 기존 유지(포지션/티어/순위 동일) 30; 변경 83; 추가 3; 제외 0; 미평가 0. 구단별 {"lille":19,"psg":22,"marseille":19,"lyon":17,"monaco":19,"rennes":20}. 적격 감독 9/9 완료; 시즌 배열 신규 9건; 통합 기존 변경 2명(Sampaoli, Génésio), 유지 7명; 단기 제외 2명; 미평가 0.
+적격 6팀: Lille, PSG, Monaco(UCL 예선 후 UEL), Lyon, Marseille(UEL 후 UECL), Rennes(UECL); PSG 컵 우승에 따른 승계, 리그컵 폐지. Lens의 Clauss는 UNFP XI라도 범위 외.
+평가 방법: 60/30/10 시계열, 실제 경기력·개인 기록·전술·동시대 평가·출전 안정성. 원본의 3개 시즌 기록(빈 칸은 결측)과 외부 공통 통계, 전문 전술 자료를 이용한 정성적 상대평가. 임의 점수 없음. 타 리그 이전 기록은 확인 가능한 범위에서 보완, 모든 개별 과거 기록이나 경기별 위치를 독립 재수집하지는 않음. 주 포지션은 실제 전술 역할 기준, 복수 역할은 대표 분류. 아래 전체 목록이 확정값이며 rank는 포지션 내 연속 순위.
+
+[전체 선수 최종 평가: position | rank | tier | ID | name]
+GK | 1 | A+ | ligue1-2020-21-lille-mikemaignan | Mike Maignan
+GK | 2 | A+ | ligue1-2020-21-psg-keylornavas | Keylor Navas
+GK | 3 | A- | ligue1-2020-21-marseille-stevemandanda | Steve Mandanda
+GK | 4 | A- | ligue1-2020-21-lyon-anthonylopes | Anthony Lopes
+GK | 5 | B+ | ligue1-2020-21-monaco-benjaminlecomte | Benjamin Lecomte
+GK | 6 | B | ligue1-2020-21-rennes-alfredgomis | Alfred Gomis
+GK | 7 | B | ligue1-2020-21-rennes-romainsalin | Romain Salin
+GK | 8 | C+ | ligue1-2020-21-psg-sergiorico | Sergio Rico
+GK | 9 | C+ | ligue1-2020-21-monaco-vitomannone | Vito Mannone
+GK | 10 | C | ligue1-2020-21-marseille-yohannpele | Yohann Pelé
+CB | 1 | A+ | ligue1-2020-21-psg-marquinhos | Marquinhos
+CB | 2 | A | ligue1-2020-21-lille-josefonte | José Fonte
+CB | 3 | A | ligue1-2020-21-lille-svenbotman | Sven Botman
+CB | 4 | A | ligue1-2020-21-psg-presnelkimpembe | Presnel Kimpembe
+CB | 5 | A- | ligue1-2020-21-lyon-jasondenayer | Jason Denayer
+CB | 6 | A- | ligue1-2020-21-monaco-guillermomaripan | Guillermo Maripán
+CB | 7 | A- | ligue1-2020-21-rennes-nayefaguerd | Nayef Aguerd
+CB | 8 | B+ | ligue1-2020-21-monaco-benoitbadiashile | Benoît Badiashile
+CB | 9 | B+ | ligue1-2020-21-marseille-dujecaletacar | Duje Ćaleta-Car
+CB | 10 | B+ | ligue1-2020-21-rennes-damiendasilva | Damien Da Silva
+CB | 11 | B+ | ligue1-2020-21-lyon-marcelo | Marcelo
+CB | 12 | B+ | ligue1-2020-21-marseille-alvarogonzalez | Álvaro González
+CB | 13 | B+ | ligue1-2020-21-monaco-axeldisasi | Axel Disasi
+CB | 14 | B | ligue1-2020-21-psg-abdoudiallo | Abdou Diallo
+CB | 15 | B | ligue1-2020-21-marseille-leonardobalerdi | Leonardo Balerdi
+CB | 16 | C+ | ligue1-2020-21-lyon-sinalydiomande | Sinaly Diomandé
+CB | 17 | C+ | ligue1-2020-21-lille-tiagodjalo | Tiago Djaló
+CB | 18 | C+ | ligue1-2020-21-rennes-gerzinonyamsi | Gerzino Nyamsi
+LB | 1 | A- | ligue1-2020-21-lille-reinildomandava | Reinildo Mandava
+LB | 2 | A- | ligue1-2020-21-monaco-caiohenrique | Caio Henrique
+LB | 3 | A- | ligue1-2020-21-lyon-maxwelcornet | Maxwel Cornet
+LB | 4 | B+ | ligue1-2020-21-marseille-jordanamavi | Jordan Amavi
+LB | 5 | B+ | ligue1-2020-21-rennes-faitoutmaouassa | Faitout Maouassa
+LB | 6 | B+ | ligue1-2020-21-rennes-adrientruffert | Adrien Truffert
+LB | 7 | B | ligue1-2020-21-psg-mitchelbakker | Mitchel Bakker
+LB | 8 | B | ligue1-2020-21-lyon-mattiadesciglio | Mattia De Sciglio
+LB | 9 | B | ligue1-2020-21-psg-layvinkurzawa | Layvin Kurzawa
+LB | 10 | B | ligue1-2020-21-lille-domagojbradaric | Domagoj Bradarić
+LB | 11 | B- | ligue1-2020-21-monaco-fodeballotoure | Fodé Ballo-Touré
+LB | 12 | B- | ligue1-2020-21-marseille-yutonagatomo | Yuto Nagatomo
+RB | 1 | A | ligue1-2020-21-lille-zekicelik | Zeki Çelik
+RB | 2 | A | ligue1-2020-21-rennes-hamaritraore | Hamari Traoré
+RB | 3 | A- | ligue1-2020-21-lyon-leodubois | Léo Dubois
+RB | 4 | B+ | ligue1-2020-21-monaco-rubenaguilar | Ruben Aguilar
+RB | 5 | B+ | ligue1-2020-21-monaco-djibrilsidibe | Djibril Sidibé
+RB | 6 | B+ | ligue1-2020-21-marseille-hirokisakai | Hiroki Sakai
+RB | 7 | B+ | ligue1-2020-21-psg-alessandroflorenzi | Alessandro Florenzi
+RB | 8 | B+ | ligue1-2020-21-marseille-pollirola | Pol Lirola
+RB | 9 | B | ligue1-2020-21-psg-colindagba | Colin Dagba
+RB | 10 | C+ | ligue1-2020-21-rennes-brandonsoppy | Brandon Soppy
+RB | 11 | C | ligue1-2020-21-lille-jeremypied | Jérémy Pied
+DM | 1 | A+ | ligue1-2020-21-monaco-aurelientchouameni | Aurélien Tchouaméni
+DM | 2 | A | ligue1-2020-21-marseille-boubacarkamara | Boubacar Kamara
+DM | 3 | A- | ligue1-2020-21-psg-idrissagueye | Idrissa Gueye
+DM | 4 | A- | ligue1-2020-21-rennes-stevennzonzi | Steven Nzonzi
+DM | 5 | B+ | ligue1-2020-21-lyon-thiagomendes | Thiago Mendes
+DM | 6 | B+ | ligue1-2020-21-psg-leandroparedes | Leandro Paredes
+DM | 7 | B+ | ligue1-2020-21-lyon-brunoguimaraes | Bruno Guimarães
+DM | 8 | B+ | ligue1-2020-21-psg-danilopereira | Danilo Pereira
+DM | 9 | C+ | ligue1-2020-21-rennes-jonasmartin | Jonas Martin
+CM | 1 | A+ | ligue1-2020-21-lille-benjaminandre | Benjamin André
+CM | 2 | A | ligue1-2020-21-psg-marcoverratti | Marco Verratti
+CM | 3 | A | ligue1-2020-21-lyon-lucaspaqueta | Lucas Paquetá
+CM | 4 | A- | ligue1-2020-21-monaco-youssouffofana | Youssouf Fofana
+CM | 5 | A- | ligue1-2020-21-rennes-benjaminbourigeaud | Benjamin Bourigeaud
+CM | 6 | A- | ligue1-2020-21-lyon-houssemaouar | Houssem Aouar
+CM | 7 | A- | ligue1-2020-21-rennes-eduardocamavinga | Eduardo Camavinga
+CM | 8 | B+ | ligue1-2020-21-lille-renatosanches | Renato Sanches
+CM | 9 | B+ | ligue1-2020-21-marseille-valentinrongier | Valentin Rongier
+CM | 10 | B+ | ligue1-2020-21-lille-boubakarysoumare | Boubakary Soumaré
+CM | 11 | B+ | ligue1-2020-21-lyon-maxencecaqueret | Maxence Caqueret
+CM | 12 | B+ | ligue1-2020-21-marseille-papegueye | Pape Gueye
+CM | 13 | B+ | ligue1-2020-21-psg-anderherrera | Ander Herrera
+CM | 14 | B | ligue1-2020-21-psg-rafinhaalcantara | Rafinha Alcântara
+CM | 15 | B | ligue1-2020-21-lille-xeka | Xeka
+CM | 16 | B | ligue1-2020-21-rennes-clementgrenier | Clément Grenier
+CM | 17 | B | ligue1-2020-21-monaco-cescfabregas | Cesc Fàbregas
+CM | 18 | C+ | ligue1-2020-21-marseille-michaelcuisance | Michaël Cuisance
+CAM | 1 | B+ | ligue1-2020-21-lille-yusufyazici | Yusuf Yazıcı
+CAM | 2 | C+ | ligue1-2020-21-lyon-rayancherki | Rayan Cherki
+LW | 1 | A+ | ligue1-2020-21-psg-neymar | Neymar
+LW | 2 | A | ligue1-2020-21-marseille-dimitripayet | Dimitri Payet
+LW | 3 | A | ligue1-2020-21-lille-jonathanbamba | Jonathan Bamba
+LW | 4 | A | ligue1-2020-21-lyon-karltokoekambi | Karl Toko Ekambi
+LW | 5 | A- | ligue1-2020-21-monaco-aleksandrgolovin | Aleksandr Golovin
+LW | 6 | B+ | ligue1-2020-21-rennes-martinterrier | Martin Terrier
+LW | 7 | B+ | ligue1-2020-21-monaco-sofianediop | Sofiane Diop
+LW | 8 | B | ligue1-2020-21-rennes-flavientait | Flavien Tait
+LW | 9 | B | ligue1-2020-21-psg-juliandraxler | Julian Draxler
+LW | 10 | C+ | ligue1-2020-21-marseille-luishenrique | Luis Henrique
+RW | 1 | A+ | ligue1-2020-21-psg-angeldimaria | Ángel Di María
+RW | 2 | A- | ligue1-2020-21-marseille-florianthauvin | Florian Thauvin
+RW | 3 | B+ | ligue1-2020-21-lyon-tinokadewere | Tino Kadewere
+RW | 4 | B+ | ligue1-2020-21-lille-jonathanikone | Jonathan Ikoné
+RW | 5 | B+ | ligue1-2020-21-psg-pablosarabia | Pablo Sarabia
+RW | 6 | B+ | ligue1-2020-21-rennes-jeremydoku | Jérémy Doku
+RW | 7 | B | ligue1-2020-21-monaco-gelsonmartins | Gelson Martins
+RW | 8 | B | ligue1-2020-21-lille-luizaraujo | Luiz Araújo
+RW | 9 | C+ | ligue1-2020-21-rennes-romaindelcastillo | Romain Del Castillo
+RW | 10 | C+ | ligue1-2020-21-marseille-saifeddinekhaoui | Saîf-Eddine Khaoui
+RW | 11 | C+ | ligue1-2020-21-monaco-krepindiatta | Krépin Diatta
+ST | 1 | S | ligue1-2020-21-psg-kylianmbappe | Kylian Mbappé
+ST | 2 | A+ | ligue1-2020-21-lyon-memphisdepay | Memphis Depay
+ST | 3 | A+ | ligue1-2020-21-monaco-wissambenyedder | Wissam Ben Yedder
+ST | 4 | A+ | ligue1-2020-21-monaco-kevinvolland | Kevin Volland
+ST | 5 | A+ | ligue1-2020-21-lille-burakylmaz | Burak Yılmaz
+ST | 6 | A | ligue1-2020-21-lille-jonathandavid | Jonathan David
+ST | 7 | A- | ligue1-2020-21-marseille-arkadiuszmilik | Arkadiusz Milik
+ST | 8 | A- | ligue1-2020-21-psg-mauroicardi | Mauro Icardi
+ST | 9 | A- | ligue1-2020-21-psg-moisekean | Moise Kean
+ST | 10 | B+ | ligue1-2020-21-rennes-sehrouguirassy | Sehrou Guirassy
+ST | 11 | B | ligue1-2020-21-marseille-dariobenedetto | Darío Benedetto
+ST | 12 | B | ligue1-2020-21-monaco-stevanjovetic | Stevan Jovetić
+ST | 13 | B | ligue1-2020-21-lyon-islamslimani | Islam Slimani
+ST | 14 | B | ligue1-2020-21-rennes-adrienhunou | Adrien Hunou
+ST | 15 | C+ | ligue1-2020-21-lille-timothyweah | Timothy Weah
+
+[변경 선수: ID | 이름 | 기존 position/tier/rank → 확정]
+ligue1-2020-21-lille-mikemaignan | Mike Maignan | GK/A+/2 → GK/A+/1
+ligue1-2020-21-psg-keylornavas | Keylor Navas | GK/A+/1 → GK/A+/2
+ligue1-2020-21-marseille-stevemandanda | Steve Mandanda | GK/A/3 → GK/A-/3
+ligue1-2020-21-rennes-alfredgomis | Alfred Gomis | GK/B+/6 → GK/B/6
+ligue1-2020-21-psg-sergiorico | Sergio Rico | GK/B/9 → GK/C+/8
+ligue1-2020-21-monaco-vitomannone | Vito Mannone | GK/B/8 → GK/C+/9
+ligue1-2020-21-lille-josefonte | José Fonte | CB/A+/2 → CB/A/2
+ligue1-2020-21-psg-presnelkimpembe | Presnel Kimpembe | CB/A-/7 → CB/A/4
+ligue1-2020-21-lyon-jasondenayer | Jason Denayer | CB/A-/6 → CB/A-/5
+ligue1-2020-21-monaco-guillermomaripan | Guillermo Maripán | CB/A-/8 → CB/A-/6
+ligue1-2020-21-rennes-nayefaguerd | Nayef Aguerd | CB/A-/4 → CB/A-/7
+ligue1-2020-21-monaco-benoitbadiashile | Benoît Badiashile | CB/A-/5 → CB/B+/8
+ligue1-2020-21-marseille-dujecaletacar | Duje Ćaleta-Car | CB/B+/11 → CB/B+/9
+ligue1-2020-21-rennes-damiendasilva | Damien Da Silva | CB/B+/12 → CB/B+/10
+ligue1-2020-21-lyon-marcelo | Marcelo | CB/B+/9 → CB/B+/11
+ligue1-2020-21-marseille-alvarogonzalez | Álvaro González | CB/B+/10 → CB/B+/12
+ligue1-2020-21-psg-abdoudiallo | Abdou Diallo | CB/B+/15 → CB/B/14
+ligue1-2020-21-marseille-leonardobalerdi | Leonardo Balerdi | CB/B+/14 → CB/B/15
+ligue1-2020-21-lyon-sinalydiomande | Sinaly Diomandé | CB/B/16 → CB/C+/16
+ligue1-2020-21-lille-tiagodjalo | Tiago Djaló | CB/B/18 → CB/C+/17
+ligue1-2020-21-rennes-gerzinonyamsi | Gerzino Nyamsi | CB/B/17 → CB/C+/18
+ligue1-2020-21-monaco-caiohenrique | Caio Henrique | LB/A-/3 → LB/A-/2
+ligue1-2020-21-lyon-maxwelcornet | Maxwel Cornet | LB/A-/2 → LB/A-/3
+ligue1-2020-21-marseille-jordanamavi | Jordan Amavi | LB/B/11 → LB/B+/4
+ligue1-2020-21-rennes-faitoutmaouassa | Faitout Maouassa | LB/B/10 → LB/B+/5
+ligue1-2020-21-rennes-adrientruffert | Adrien Truffert | LB/B+/4 → LB/B+/6
+ligue1-2020-21-psg-mitchelbakker | Mitchel Bakker | LB/B+/5 → LB/B/7
+ligue1-2020-21-lyon-mattiadesciglio | Mattia De Sciglio | LB/B+/6 → LB/B/8
+ligue1-2020-21-psg-layvinkurzawa | Layvin Kurzawa | LB/B/8 → LB/B/9
+ligue1-2020-21-lille-domagojbradaric | Domagoj Bradarić | LB/B/9 → LB/B/10
+ligue1-2020-21-monaco-fodeballotoure | Fodé Ballo-Touré | LB/B/12 → LB/B-/11
+ligue1-2020-21-marseille-yutonagatomo | Yuto Nagatomo | LB/B/7 → LB/B-/12
+ligue1-2020-21-rennes-hamaritraore | Hamari Traoré | RB/A-/2 → RB/A/2
+ligue1-2020-21-monaco-djibrilsidibe | Djibril Sidibé | RB/B+/6 → RB/B+/5
+ligue1-2020-21-marseille-hirokisakai | Hiroki Sakai | RB/B+/5 → RB/B+/6
+ligue1-2020-21-lille-jeremypied | Jérémy Pied | RB/C+/11 → RB/C/11
+ligue1-2020-21-marseille-boubacarkamara | Boubacar Kamara | DM/A-/2 → DM/A/2
+ligue1-2020-21-psg-idrissagueye | Idrissa Gueye | DM/A-/4 → DM/A-/3
+ligue1-2020-21-rennes-stevennzonzi | Steven Nzonzi | DM/A-/3 → DM/A-/4
+ligue1-2020-21-psg-leandroparedes | Leandro Paredes | CAM/B+/2 → DM/B+/6
+ligue1-2020-21-lyon-brunoguimaraes | Bruno Guimarães | DM/B+/6 → DM/B+/7
+ligue1-2020-21-psg-danilopereira | Danilo Pereira | DM/B+/7 → DM/B+/8
+ligue1-2020-21-rennes-jonasmartin | Jonas Martin | DM/B/8 → DM/C+/9
+ligue1-2020-21-lille-benjaminandre | Benjamin André | CM/A/2 → CM/A+/1
+ligue1-2020-21-psg-marcoverratti | Marco Verratti | CM/A+/1 → CM/A/2
+ligue1-2020-21-lyon-lucaspaqueta | Lucas Paquetá | CAM/A+/1 → CM/A/3
+ligue1-2020-21-monaco-youssouffofana | Youssouf Fofana | CM/A/3 → CM/A-/4
+ligue1-2020-21-rennes-benjaminbourigeaud | Benjamin Bourigeaud | CM/A-/4 → CM/A-/5
+ligue1-2020-21-rennes-eduardocamavinga | Eduardo Camavinga | CM/A-/5 → CM/A-/7
+ligue1-2020-21-lille-boubakarysoumare | Boubakary Soumaré | CM/B+/8 → CM/B+/10
+ligue1-2020-21-lyon-maxencecaqueret | Maxence Caqueret | CM/B+/10 → CM/B+/11
+ligue1-2020-21-marseille-papegueye | Pape Gueye | CM/B+/7 → CM/B+/12
+ligue1-2020-21-psg-anderherrera | Ander Herrera | CM/B+/11 → CM/B+/13
+ligue1-2020-21-psg-rafinhaalcantara | Rafinha Alcântara | CAM/B+/3 → CM/B/14
+ligue1-2020-21-lille-xeka | Xeka | CM/B+/12 → CM/B/15
+ligue1-2020-21-rennes-clementgrenier | Clément Grenier | CM/B/13 → CM/B/16
+ligue1-2020-21-monaco-cescfabregas | Cesc Fàbregas | CM/B/15 → CM/B/17
+ligue1-2020-21-marseille-michaelcuisance | Michaël Cuisance | CM/B/14 → CM/C+/18
+ligue1-2020-21-lyon-rayancherki | Rayan Cherki | CAM/B/4 → CAM/C+/2
+ligue1-2020-21-marseille-dimitripayet | Dimitri Payet | LW/A-/4 → LW/A/2
+ligue1-2020-21-lille-jonathanbamba | Jonathan Bamba | LW/A/2 → LW/A/3
+ligue1-2020-21-lyon-karltokoekambi | Karl Toko Ekambi | LW/A/3 → LW/A/4
+ligue1-2020-21-rennes-flavientait | Flavien Tait | LW/B/9 → LW/B/8
+ligue1-2020-21-psg-juliandraxler | Julian Draxler | LW/B+/8 → LW/B/9
+ligue1-2020-21-marseille-luishenrique | Luis Henrique | LW/B/10 → LW/C+/10
+ligue1-2020-21-lyon-tinokadewere | Tino Kadewere | RW/B+/5 → RW/B+/3
+ligue1-2020-21-psg-pablosarabia | Pablo Sarabia | RW/B+/8 → RW/B+/5
+ligue1-2020-21-rennes-jeremydoku | Jérémy Doku | RW/B+/3 → RW/B+/6
+ligue1-2020-21-monaco-gelsonmartins | Gelson Martins | RW/B+/6 → RW/B/7
+ligue1-2020-21-lille-luizaraujo | Luiz Araújo | RW/B+/7 → RW/B/8
+ligue1-2020-21-rennes-romaindelcastillo | Romain Del Castillo | RW/B/9 → RW/C+/9
+ligue1-2020-21-marseille-saifeddinekhaoui | Saîf-Eddine Khaoui | RW/B/10 → RW/C+/10
+ligue1-2020-21-monaco-krepindiatta | Krépin Diatta | RW/B/11 → RW/C+/11
+ligue1-2020-21-monaco-wissambenyedder | Wissam Ben Yedder | ST/A+/4 → ST/A+/3
+ligue1-2020-21-monaco-kevinvolland | Kevin Volland | ST/A+/5 → ST/A+/4
+ligue1-2020-21-lille-burakylmaz | Burak Yılmaz | ST/A+/3 → ST/A+/5
+ligue1-2020-21-marseille-arkadiuszmilik | Arkadiusz Milik | ST/A-/8 → ST/A-/7
+ligue1-2020-21-psg-moisekean | Moise Kean | ST/A/7 → ST/A-/9
+ligue1-2020-21-rennes-sehrouguirassy | Sehrou Guirassy | ST/B+/9 → ST/B+/10
+ligue1-2020-21-monaco-stevanjovetic | Stevan Jovetić | ST/B+/10 → ST/B/12
+ligue1-2020-21-lyon-islamslimani | Islam Slimani | ST/B/14 → ST/B/13
+ligue1-2020-21-rennes-adrienhunou | Adrien Hunou | ST/B/13 → ST/B/14
+ligue1-2020-21-lille-timothyweah | Timothy Weah | ST/B/12 → ST/C+/15
+
+[포지션 수정]
+ligue1-2020-21-psg-leandroparedes: CAM → DM
+ligue1-2020-21-lyon-lucaspaqueta: CAM → CM
+ligue1-2020-21-psg-rafinhaalcantara: CAM → CM
+Paquetá: Lyon 4-3-3 오른쪽 8번. Paredes: 후방 플레이메이커/더블 피벗, CAM 아님. Rafinha: 8번/연결형 중앙 미드필더, 10번 겸임. 기존 원전 포지션 기록은 보존하되 position과 표시용 파생 필드는 동기화. Payet은 AVB의 왼쪽 및 Sampaoli의 왼쪽 하프스페이스를 고려 LW 유지; Mbappé는 좌측도 뛰었으나 중앙 공격수 대표 분류 유지. 다중 역할은 전 경기 좌표 검증이 아닌 정성 판단.
+
+[신규 후보: 적용 데이터]
+[
+  {
+    "id": "ligue1-2020-21-lille-renatosanches",
+    "name": "Renato Sanches",
+    "nameOriginal": "Renato Sanches",
+    "nameKo": "헤나투 산체스",
+    "born": "1997-08-18",
+    "club": "lille",
+    "clubNameOriginal": "Lille OSC",
+    "position": "CM",
+    "originalTacticalRole": "CM / wide midfielder",
+    "role": "backup",
+    "leagueAppearances": 23,
+    "leagueStarts": 14,
+    "starts": 14,
+    "leagueMinutes": 1270,
+    "leagueGoals": 1,
+    "leagueAssists": 3,
+    "season": "2020-21",
+    "appearanceScope": "domestic_league_only",
+    "sources": [
+      "https://fbref.com/en/squads/cb188c0c/2020-2021/Lille-Stats",
+      "https://fbref.com/en/players/032f894e/Renato-Sanches",
+      "https://totalfootballanalysis.com/player-analysis/renato-sanches-201920-his-revival-at-lille-scout-report-tactical-analysis-tactics"
+    ],
+    "assessmentRationale": "2019-20 Lille에서 반등, 2020-21 압박 탈출과 전진 운반에 기여. 부상 및 14선발로 A- 미달. 2018-19 Bayern 제한적 출전.",
+    "tier": "B+",
+    "displayTier": "B+",
+    "rank": 8
+  },
+  {
+    "id": "ligue1-2020-21-lille-yusufyazici",
+    "name": "Yusuf Yazıcı",
+    "nameOriginal": "Yusuf Yazıcı",
+    "nameKo": "유수프 야즈즈",
+    "born": "1997-01-29",
+    "club": "lille",
+    "clubNameOriginal": "Lille OSC",
+    "position": "CAM",
+    "originalTacticalRole": "SS / central attacking midfielder",
+    "role": "backup",
+    "leagueAppearances": 32,
+    "leagueStarts": 10,
+    "starts": 10,
+    "leagueMinutes": 1086,
+    "leagueGoals": 7,
+    "leagueAssists": 4,
+    "season": "2020-21",
+    "appearanceScope": "domestic_league_only",
+    "sources": [
+      "https://fbref.com/en/squads/cb188c0c/2020-2021/Lille-Stats",
+      "https://fbref.com/en/players/f5c8b425/matchlogs/passing/Yusuf-Yazici-Match-Logs",
+      "https://totalfootballanalysis.com/player-analysis/yusuf-yazici-2020-21-scout-report-tactical-analysis-tactics"
+    ],
+    "assessmentRationale": "두 번째 공격수/10번 역할로 7골 4도움, 제한된 선발에도 결정적 공격 옵션. 2019-20 부상 및 2018-19 Trabzonspor 창조성 반영. 유럽대항전 득점은 직접 가산하지 않음.",
+    "tier": "B+",
+    "displayTier": "B+",
+    "rank": 1
+  },
+  {
+    "id": "ligue1-2020-21-psg-mauroicardi",
+    "name": "Mauro Icardi",
+    "nameOriginal": "Mauro Icardi",
+    "nameKo": "마우로 이카르디",
+    "born": "1993-02-19",
+    "club": "psg",
+    "clubNameOriginal": "Paris Saint-Germain FC",
+    "position": "ST",
+    "originalTacticalRole": "CF",
+    "role": "backup",
+    "leagueAppearances": 20,
+    "leagueStarts": 11,
+    "starts": 11,
+    "leagueMinutes": 1079,
+    "leagueGoals": 7,
+    "leagueAssists": 3,
+    "season": "2020-21",
+    "appearanceScope": "domestic_league_only",
+    "sources": [
+      "https://fbref.com/en/players/43b78598/Mauro-Icardi",
+      "https://fbref.com/en/squads/e2d8892c/2019-2020/roster/Paris-Saint-Germain-Roster-Details",
+      "https://theanalyst.com/players/9993/mauro-icardi/career"
+    ],
+    "assessmentRationale": "2020-21 7골, 2019-20 PSG 12골, 2018-19 Inter 11골. 박스 안 움직임과 마무리 우수, 부상·연계 한계로 A- 경계.",
+    "tier": "A-",
+    "displayTier": "A-",
+    "rank": 8
+  }
+]
+기존 선수 제외 없음. Lille 4-4-2의 2개 중앙 슬롯 및 두 번째 공격수 로테이션(야즈즈는 CAM/SS), PSG 복수 공격수 슬롯/중앙 및 측면 겸임(Kean) 고려. 팀당 22명 상한 준수. Icardi의 1079분은 FBref, 3도움은 Opta 기준; 신규 기록 제공자 차이는 원자료 보존.
+
+[감독 최종: rank | tier | id | name | club | games | W-D-L | reason]
+1 | S | m-club-13ebf893702cf361 | Christophe Galtier | lille | 38 | 24-11-3 | 83점·23실점; 4-4-2 압박·블록·공격 조합 및 경기 운영, 기대치 크게 초과.
+2 | A+ | m-fjelstul-206 | Niko Kovač | monaco | 38 | 24-6-8 | 78점·76득점, 전방 조합과 유연한 3/4백, 젊은 중원 발전.
+3 | A | m-club-09ed24bf1978051d | Rudi Garcia | lyon | 38 | 22-10-6 | 76점·81득점, 4-3-3 유기적인 전방 움직임과 파케타 활용; 4위로 마무리.
+4 | A- | m-fjelstul-370 | Jorge Sampaoli | marseille | 11 | 6-3-2 | 21점, 스리백과 중앙 창조성 회복; 15실점·짧은 표본 제한.
+5 | A- | m-club-be303a4225e04ca6 | Bruno Génésio | rennes | 11 | 6-2-3 | 20점, 19득점 9실점으로 침체 반전; 짧은 표본.
+6 | B+ | m-club-8f6fa5cf54f4eea7 | Mauricio Pochettino | psg | 21 | 15-2-4 | 47점, 공격 생산성·승점 개선에도 리그 우승 기대 미달.
+7 | B | m-club-f6caba19defa53ee | Thomas Tuchel | psg | 17 | 11-2-4 | 35점·10실점, 부상과 빡빡한 일정 고려해도 전력 대비 4패.
+8 | B- | m-club-11fe1de95efd296c | André Villas-Boas | marseille | 20 | 9-5-6 | 32점·27득점, 공격 정체 및 후반기 하락.
+9 | B- | m-club-28df19c668cb78ca | Julien Stéphan | rennes | 26 | 10-8-8 | 38점·득실 +3, 초반 성과 뒤 하락과 교체.
+기존 통합: Sampaoli B+ 5위→A- 4위, Génésio A- 4위→A- 5위, 나머지 7명 동일. 시즌 evaluations 빈 배열에 9건 최초 생성; 통합 rankings 9건 교체, Best Manager 표시 오직 Galtier. 제외 Nasser Larguet m-club-3285fd6d850f2bb9 7경기, Philippe Bizeul m-club-367eaeee1c5d6416 1경기; 경기 기록 보존. World Manager 불변.
+
+[대표 포메이션/Best XI]
+4-4-2 (double pivot / 비대칭: Depay 내려와 연결, Mbappé 뒷공간; Neymar 왼쪽 자유 역할, Di María 오른쪽; André 수비 균형, Tchouaméni 회수 및 전진). Lille의 4-4-2 및 대회 내 실제 빈번한 4백 기반 선택. Best XI 11명, CB/ST 각각 2명. 슬롯별:
+GK | ligue1-2020-21-lille-mikemaignan | Mike Maignan | primary=GK
+CB | ligue1-2020-21-psg-marquinhos | Marquinhos | primary=CB
+CB | ligue1-2020-21-lille-josefonte | José Fonte | primary=CB
+LB | ligue1-2020-21-lille-reinildomandava | Reinildo Mandava | primary=LB
+RB | ligue1-2020-21-lille-zekicelik | Zeki Çelik | primary=RB
+DM | ligue1-2020-21-monaco-aurelientchouameni | Aurélien Tchouaméni | primary=DM
+CM | ligue1-2020-21-lille-benjaminandre | Benjamin André | primary=CM
+LW | ligue1-2020-21-psg-neymar | Neymar | primary=LW
+RW | ligue1-2020-21-psg-angeldimaria | Ángel Di María | primary=RW
+ST | ligue1-2020-21-lyon-memphisdepay | Memphis Depay | primary=ST
+ST | ligue1-2020-21-psg-kylianmbappe | Kylian Mbappé | primary=ST
+Best Manager: m-club-13ebf893702cf361 Christophe Galtier, Lille, S, rank 1.
+
+[Competition Top Class / World Collection source eligibility]
+최종 44명, 기존 44명, 신규 자격 1, 자격 해제 1.
+ligue1-2020-21-lille-mikemaignan | lille | GK | A+ | 1 | qualified=true
+ligue1-2020-21-psg-keylornavas | psg | GK | A+ | 2 | qualified=true
+ligue1-2020-21-marseille-stevemandanda | marseille | GK | A- | 3 | qualified=true
+ligue1-2020-21-lyon-anthonylopes | lyon | GK | A- | 4 | qualified=true
+ligue1-2020-21-psg-marquinhos | psg | CB | A+ | 1 | qualified=true
+ligue1-2020-21-lille-josefonte | lille | CB | A | 2 | qualified=true
+ligue1-2020-21-lille-svenbotman | lille | CB | A | 3 | qualified=true
+ligue1-2020-21-psg-presnelkimpembe | psg | CB | A | 4 | qualified=true
+ligue1-2020-21-lyon-jasondenayer | lyon | CB | A- | 5 | qualified=true
+ligue1-2020-21-monaco-guillermomaripan | monaco | CB | A- | 6 | qualified=true
+ligue1-2020-21-rennes-nayefaguerd | rennes | CB | A- | 7 | qualified=true
+ligue1-2020-21-lille-reinildomandava | lille | LB | A- | 1 | qualified=true
+ligue1-2020-21-monaco-caiohenrique | monaco | LB | A- | 2 | qualified=true
+ligue1-2020-21-lyon-maxwelcornet | lyon | LB | A- | 3 | qualified=true
+ligue1-2020-21-lille-zekicelik | lille | RB | A | 1 | qualified=true
+ligue1-2020-21-rennes-hamaritraore | rennes | RB | A | 2 | qualified=true
+ligue1-2020-21-lyon-leodubois | lyon | RB | A- | 3 | qualified=true
+ligue1-2020-21-monaco-aurelientchouameni | monaco | DM | A+ | 1 | qualified=true
+ligue1-2020-21-marseille-boubacarkamara | marseille | DM | A | 2 | qualified=true
+ligue1-2020-21-psg-idrissagueye | psg | DM | A- | 3 | qualified=true
+ligue1-2020-21-rennes-stevennzonzi | rennes | DM | A- | 4 | qualified=true
+ligue1-2020-21-lille-benjaminandre | lille | CM | A+ | 1 | qualified=true
+ligue1-2020-21-psg-marcoverratti | psg | CM | A | 2 | qualified=true
+ligue1-2020-21-lyon-lucaspaqueta | lyon | CM | A | 3 | qualified=true
+ligue1-2020-21-monaco-youssouffofana | monaco | CM | A- | 4 | qualified=true
+ligue1-2020-21-rennes-benjaminbourigeaud | rennes | CM | A- | 5 | qualified=true
+ligue1-2020-21-lyon-houssemaouar | lyon | CM | A- | 6 | qualified=true
+ligue1-2020-21-rennes-eduardocamavinga | rennes | CM | A- | 7 | qualified=true
+ligue1-2020-21-psg-neymar | psg | LW | A+ | 1 | qualified=true
+ligue1-2020-21-marseille-dimitripayet | marseille | LW | A | 2 | qualified=true
+ligue1-2020-21-lille-jonathanbamba | lille | LW | A | 3 | qualified=true
+ligue1-2020-21-lyon-karltokoekambi | lyon | LW | A | 4 | qualified=true
+ligue1-2020-21-monaco-aleksandrgolovin | monaco | LW | A- | 5 | qualified=true
+ligue1-2020-21-psg-angeldimaria | psg | RW | A+ | 1 | qualified=true
+ligue1-2020-21-marseille-florianthauvin | marseille | RW | A- | 2 | qualified=true
+ligue1-2020-21-psg-kylianmbappe | psg | ST | S | 1 | qualified=true
+ligue1-2020-21-lyon-memphisdepay | lyon | ST | A+ | 2 | qualified=true
+ligue1-2020-21-monaco-wissambenyedder | monaco | ST | A+ | 3 | qualified=true
+ligue1-2020-21-monaco-kevinvolland | monaco | ST | A+ | 4 | qualified=true
+ligue1-2020-21-lille-burakylmaz | lille | ST | A+ | 5 | qualified=true
+ligue1-2020-21-lille-jonathandavid | lille | ST | A | 6 | qualified=true
+ligue1-2020-21-marseille-arkadiuszmilik | marseille | ST | A- | 7 | qualified=true
+ligue1-2020-21-psg-mauroicardi | psg | ST | A- | 8 | qualified=true
+ligue1-2020-21-psg-moisekean | psg | ST | A- | 9 | qualified=true
+신규 자격:
+ligue1-2020-21-psg-mauroicardi Mauro Icardi
+자격 해제:
+ligue1-2020-21-monaco-benoitbadiashile Benoît Badiashile
+기존 sourceEligibilityByCompetition 구조에 맞춰 모든 최종 Top Class 행을 정확한 canonical profileId와 연결하고 sourceId, clubId, position, tier, rank, qualified=true를 반영; 기존 신원 인덱스와 생년월일 우선. 해제는 해당 리그 source eligibility만 제거, 타 대회 자격과 World 최종 tier/rank/선정 및 압축 후보 평가 파일은 절대 수정하지 않음.
+
+[핵심 판단]
+Mbappé 27골 7도움과 이전 시즌 득점 생산성, UNFP MVP로 유일 S. Depay 20골 12도움과 이전 2시즌 실적, Ben Yedder 20골 및 2019-20 18골, Volland 16골 8도움과 Leverkusen 실적, Yılmaz 16골과 Beşiktaş 실적은 A+. Neymar·Di María는 창조성 및 이전 실적이 뛰어나나 가용성 등을 고려해 A+. Maignan은 38경기 3420분 23실점과 이전 2시즌 연속 주전, Navas는 UNFP GK 및 우수한 선방으로 모두 A+; 가용성에서 Maignan 근소 우위. Marquinhos는 수비 조율·전진 기여 A+, Fonte/Botman/Kimpembe는 A. Reinildo는 UNFP XI와 수비 기여, 이전 출전량 고려 A-. André의 수비 균형과 35선발, 동시대 UNFP XI 및 이전 Rennes/Lille 기여로 A+. Tchouaméni의 36선발·최우수 신인·중원 회수 A+; Paquetá는 9골 5도움·UNFP XI지만 이전 Milan의 제한적 기여 때문에 A. Verratti는 탁월한 탈압박과 전진, 제한된 출전으로 A. Kamara는 수비 커버와 35선발 및 이전 2시즌 안정성 A. Payet은 7골 10도움 및 이전 창조성으로 A. Bamba 6골 11도움 및 Toko Ekambi 14골 7도움으로 A. Milik은 반시즌 9골과 Napoli 이전 실적 A-, Icardi도 앞선 2시즌 득점으로 A-. Kean은 13골이나 이전 Everton 제한 기여로 A-. Badiashile은 발전에도 이전 불안정과 수비 실수로 B+, Terrier는 9골 7도움이나 Lyon에서의 제한된 이전 출전으로 B+. 후보 표본은 기여를 판단하되 자료 부족 자체를 하향 근거로 삼지 않았음. Galtier의 한정된 선수단과 조직력, Kovač의 공격·젊은 선수 발전, Garcia의 공격 체계, 단기 두 감독의 실제 반등을 고려. 선수에게 팀 순위 자체는 가산하지 않음.
+
+[확인한 출처 URL]
+https://www.lequipe.fr/Football/Actualites/Le-tableau-d-honneur-de-la-saison-2020-2021-de-ligue-1/1255414
+https://www.francefootball.fr/news/Trophees-unfp-le-palmares-complet/1254702
+https://www.francefootball.fr/news/Trophees-unfp-voici-tous-les-nommes-pour-la-saison-2020-21/1251116
+https://www.footmercato.net/a8699946001683762148-trophees-unfp-lequipe-type-de-la-saison-est-connue
+https://fbref.com/en/comps/13/2020-2021/stats/2020-2021-Ligue-1-Stats
+https://fbref.com/en/comps/13/2020-2021/2020-2021-Ligue-1-Stats
+https://fbref.com/en/comps/13/2020-2021/playingtime/2020-2021-Ligue-1-Stats
+https://www.fotmob.com/leagues/53/stats/season/15293/players/rating/ligue-1
+https://www.rsssf.org/tablesf/fran2021.html
+https://fbref.com/en/squads/cb188c0c/2020-2021/Lille-Stats
+https://fbref.com/en/squads/e2d8892c/2020-2021/Paris-Saint-Germain-Stats
+https://totalfootballanalysis.com/player-analysis/yusuf-yazici-2020-21-scout-report-tactical-analysis-tactics
+https://totalfootballanalysis.com/team-analysis/lyon-2020-21-their-attack-scout-report-tactical-analysis-tactics
+https://breakingthelines.com/%40btl/player-analysis-lucas-paqueta
+https://totalfootballanalysis.com/match-analysis/ligue-1-2020-21-lyon-vs-psg-tactical-analysis-tactics
+https://totalfootballanalysis.com/match-analysis/ligue-1-202021-olympique-lyon-vs-lille-tactical-analysis-tactics
+https://totalfootballanalysis.com/competitions/ligue-1/jorge-sampaoli-at-marseille-2020-21-tactical-analysis-tactics
+https://www.eurosport.fr/football/ligue-1/2020-2021/om-brest-libere-delivre-comment-jorge-sampaoli-peut-relancer-dimitri-payet_sto8172598/story.shtml
+https://www.monaco-tribune.com/en/2021/02/analysis-glorious-golovin-guns-down-nimes/
+https://fbref.com/en/players/64f69877/Kevin-Volland
+https://fbref.com/en/players/165a2e40/Burak-Yilmaz
+https://fbref.com/en/players/ce50fd99/Jonathan-David
+https://fbref.com/en/players/43b78598/Mauro-Icardi
+https://fbref.com/en/players/032f894e/Renato-Sanches
+https://fbref.com/en/players/f5c8b425/matchlogs/passing/Yusuf-Yazici-Match-Logs
+https://fbref.com/en/stathead/player_comparison.cgi?comp_type=spec&p1yrfrom=2020-2021&p2yrfrom=2020-2021&p3yrfrom=2020-2021&p4yrfrom=2020-2021&p5yrfrom=2020-2021&p6yrfrom=2020-2021&player_id1=fcb38f57&player_id2=ecada4fc&player_id3=ae7d0ecd&player_id4=667b65da&player_id5=f00de885&player_id6=cecbce23&request=1&show_form=1&spec_comps=13&sum=0
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2020-21.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ligue1-2020-21.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/world-index.json
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항 대조. 2. 확정값만 반영. 3. 관련 데이터 및 표시용 티어·순위·포지션, player directory, source eligibility 동기화. 4. 다른 대회·시즌과 기존 정상 데이터 및 World 독립평가 보호. 5. 데이터 정합성·티어·순위·Best XI·감독 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 확인. 평가 전담 GPT는 본 JSON 외 쓰기·테스트·PR·병합·배포하지 않음.

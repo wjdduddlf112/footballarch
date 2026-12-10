@@ -1,0 +1,316 @@
+STATUS: COMPLETE
+대회: Ligue 1 / ligue1 | 시즌: 2021-22
+Repository: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+원본: data/ligue1-2021-22.json; data/managers/ligue1-2021-22.json; data/manager-assessments.json (editions.ligue1-2021-22); data/manager-master.json (신원 조회만, 변경 없음). 연계: data/world-index.json (경쟁대회 source qualification/pendingCompetitionCandidateSync만), data/players/ 파생 검색·프로필 색인 (scripts/build-player-directory.mjs).
+적격 구단: psg, marseille, monaco, rennes, nice, nantes. 2022-23 UCL PSG/OM/Monaco(예선 탈락 후 UEL), UEL Rennes/Nantes(쿠프 드 프랑스 우승), UECL Nice. Strasbourg 제외. 다음 시즌 개인 성과 미사용.
+선수 기존 110명 전수 평가; 신규 1명 포함 최종 111명/111명 완료; 기존 유지 30 / 변경 80(티어·순위·포지션 중 하나 이상) / 추가 1 / 제외 0 / 미평가 0.
+감독 7/7 완료; 시즌 감독 파일 evaluations 0→7 최초 생성; 통합 기존 rankings 7 중 티어/순위 동일 3, 변경 4(최종 원문 기준 적용); 제외 0, 미평가 0.
+티어 집계: {"A+":14,"A":16,"B+":31,"B":18,"C+":8,"C":1,"A-":15,"B-":7,"S":1}; Competition Top Class 46명.
+평가 기준: 2021-22 60%, 2020-21 30%, 2019-20 10%, 실제 역할별 경기력·기록·전술·동시대 평가·출전 안정성 정성 종합. 팀 성적 자체 선수 가점 없음. 과거 다른 리그 활약 반영. 임의 수치 점수 없음. 자료 한계: 전체 선수별 개별 평점 및 3시즌 경기 로그 완전 검증은 하지 않았고 원본 기록과 공동 자료 및 당시 선수 역할 지식을 종합. 일부 이적자의 당해 리그 통산 성적(Delort/Laborde) 고려하되 원본 구단별 출전 통계는 유지.
+
+[전체 선수 최종값] ID | 이름 | 포지션 | 티어 | 포지션 순위
+ligue1-2021-22-psg-gianluigidonnarumma | Gianluigi Donnarumma | GK | A+ | 1
+ligue1-2021-22-nantes-albanlafont | Alban Lafont | GK | A+ | 2
+ligue1-2021-22-nice-walterbenitez | Walter Benítez | GK | A | 3
+ligue1-2021-22-psg-keylornavas | Keylor Navas | GK | A | 4
+ligue1-2021-22-monaco-alexandernubel | Alexander Nübel | GK | B+ | 5
+ligue1-2021-22-marseille-paulopez | Pau López | GK | B+ | 6
+ligue1-2021-22-marseille-stevemandanda | Steve Mandanda | GK | B+ | 7
+ligue1-2021-22-rennes-alfredgomis | Alfred Gomis | GK | B | 8
+ligue1-2021-22-rennes-doganalemdar | Doğan Alemdar | GK | C+ | 9
+ligue1-2021-22-nice-marcinbuka | Marcin Bułka | GK | C | 10
+ligue1-2021-22-psg-marquinhos | Marquinhos | CB | A+ | 1
+ligue1-2021-22-marseille-williamsaliba | William Saliba | CB | A+ | 2
+ligue1-2021-22-rennes-nayefaguerd | Nayef Aguerd | CB | A | 3
+ligue1-2021-22-nice-jeanclairtodibo | Jean-Clair Todibo | CB | A | 4
+ligue1-2021-22-nice-dante | Dante | CB | A- | 5
+ligue1-2021-22-psg-presnelkimpembe | Presnel Kimpembe | CB | A- | 6
+ligue1-2021-22-nantes-andreigirotto | Andrei Girotto | CB | A- | 7
+ligue1-2021-22-monaco-axeldisasi | Axel Disasi | CB | A- | 8
+ligue1-2021-22-nantes-nicolaspallois | Nicolas Pallois | CB | A- | 9
+ligue1-2021-22-monaco-benoitbadiashile | Benoît Badiashile | CB | B+ | 10
+ligue1-2021-22-monaco-guillermomaripan | Guillermo Maripán | CB | B+ | 11
+ligue1-2021-22-marseille-dujecaletacar | Duje Ćaleta-Car | CB | B+ | 12
+ligue1-2021-22-rennes-warmedomari | Warmed Omari | CB | B+ | 13
+ligue1-2021-22-nantes-jeancharlescastelletto | Jean-Charles Castelletto | CB | B+ | 14
+ligue1-2021-22-psg-thilokehrer | Thilo Kehrer | CB | B | 15
+ligue1-2021-22-rennes-loicbade | Loïc Badé | CB | B | 16
+ligue1-2021-22-nice-flaviusdaniliuc | Flavius Daniliuc | CB | B | 17
+ligue1-2021-22-marseille-leonardobalerdi | Leonardo Balerdi | CB | B- | 18
+ligue1-2021-22-monaco-caiohenrique | Caio Henrique | LB | A | 1
+ligue1-2021-22-psg-nunomendes | Nuno Mendes | LB | A | 2
+ligue1-2021-22-rennes-birgermeling | Birger Meling | LB | A- | 3
+ligue1-2021-22-marseille-luanperes | Luan Peres | LB | A- | 4
+ligue1-2021-22-rennes-adrientruffert | Adrien Truffert | LB | B+ | 5
+ligue1-2021-22-nice-melvinbard | Melvin Bard | LB | B+ | 6
+ligue1-2021-22-nantes-quentinmerlin | Quentin Merlin | LB | B+ | 7
+ligue1-2021-22-nice-hassanekamara | Hassane Kamara | LB | B+ | 8
+ligue1-2021-22-psg-juanbernat | Juan Bernat | LB | B | 9
+ligue1-2021-22-monaco-ismailjakobs | Ismail Jakobs | LB | B | 10
+ligue1-2021-22-nantes-charlestraore | Charles Traoré | LB | B- | 11
+ligue1-2021-22-marseille-seadkolasinac | Sead Kolašinac | LB | C+ | 12
+ligue1-2021-22-psg-achrafhakimi | Achraf Hakimi | RB | A+ | 1
+ligue1-2021-22-rennes-hamaritraore | Hamari Traoré | RB | A+ | 2
+ligue1-2021-22-marseille-valentinrongier | Valentin Rongier | RB | A- | 3
+ligue1-2021-22-monaco-rubenaguilar | Ruben Aguilar | RB | B+ | 4
+ligue1-2021-22-nice-youcefatal | Youcef Atal | RB | B+ | 5
+ligue1-2021-22-monaco-vanderson | Vanderson | RB | B+ | 6
+ligue1-2021-22-nice-jordanlotomba | Jordan Lotomba | RB | B | 7
+ligue1-2021-22-marseille-pollirola | Pol Lirola | RB | B | 8
+ligue1-2021-22-nantes-fabio | Fábio | RB | B | 9
+ligue1-2021-22-nantes-dennisappiah | Dennis Appiah | RB | B | 10
+ligue1-2021-22-rennes-lorenzassignon | Lorenz Assignon | RB | C+ | 11
+ligue1-2021-22-monaco-aurelientchouameni | Aurélien Tchouaméni | DM | A+ | 1
+ligue1-2021-22-marseille-boubacarkamara | Boubacar Kamara | DM | A | 2
+ligue1-2021-22-rennes-baptistesantamaria | Baptiste Santamaría | DM | A- | 3
+ligue1-2021-22-nantes-pedrochirivella | Pedro Chirivella | DM | A- | 4
+ligue1-2021-22-nice-pablorosario | Pablo Rosario | DM | B+ | 5
+ligue1-2021-22-psg-danilopereira | Danilo Pereira | DM | B+ | 6
+ligue1-2021-22-rennes-jonasmartin | Jonas Martin | DM | B+ | 7
+ligue1-2021-22-psg-leandroparedes | Leandro Paredes | DM | B+ | 8
+ligue1-2021-22-marseille-papegueye | Pape Gueye | DM | B | 9
+ligue1-2021-22-nice-morganschneiderlin | Morgan Schneiderlin | DM | B- | 10
+ligue1-2021-22-psg-marcoverratti | Marco Verratti | CM | A+ | 1
+ligue1-2021-22-marseille-matteoguendouzi | Mattéo Guendouzi | CM | A | 2
+ligue1-2021-22-monaco-youssouffofana | Youssouf Fofana | CM | A | 3
+ligue1-2021-22-rennes-lovromajer | Lovro Majer | CM | A | 4
+ligue1-2021-22-rennes-flavientait | Flavien Tait | CM | A- | 5
+ligue1-2021-22-nice-khephrenthuram | Khéphren Thuram | CM | B+ | 6
+ligue1-2021-22-psg-idrissagueye | Idrissa Gueye | CM | B+ | 7
+ligue1-2021-22-nice-mariolemina | Mario Lemina | CM | B+ | 8
+ligue1-2021-22-psg-georginiowijnaldum | Georginio Wijnaldum | CM | B | 9
+ligue1-2021-22-psg-anderherrera | Ander Herrera | CM | B | 10
+ligue1-2021-22-monaco-jeanlucas | Jean Lucas | CM | B | 11
+ligue1-2021-22-nantes-samuelmoutoussamy | Samuel Moutoussamy | CM | B | 12
+ligue1-2021-22-nantes-wylancyprien | Wylan Cyprien | CM | B- | 13
+ligue1-2021-22-marseille-dimitripayet | Dimitri Payet | CAM | A+ | 1
+ligue1-2021-22-nantes-ludovicblas | Ludovic Blas | CAM | A | 2
+ligue1-2021-22-marseille-amineharit | Amine Harit | CAM | B+ | 3
+ligue1-2021-22-rennes-martinterrier | Martin Terrier | LW | A+ | 1
+ligue1-2021-22-psg-neymar | Neymar | LW | A+ | 2
+ligue1-2021-22-nantes-mosessimon | Moses Simon | LW | A- | 3
+ligue1-2021-22-marseille-gerson | Gerson | LW | A- | 4
+ligue1-2021-22-monaco-sofianediop | Sofiane Diop | LW | B+ | 5
+ligue1-2021-22-monaco-aleksandrgolovin | Aleksandr Golovin | LW | B+ | 6
+ligue1-2021-22-nice-justinkluivert | Justin Kluivert | LW | B+ | 7
+ligue1-2021-22-rennes-kamaldeensulemana | Kamaldeen Sulemana | LW | B | 8
+ligue1-2021-22-psg-juliandraxler | Julian Draxler | LW | C+ | 9
+ligue1-2021-22-marseille-konraddelafuente | Konrad de la Fuente | LW | C+ | 10
+ligue1-2021-22-psg-lionelmessi | Lionel Messi | RW | A+ | 1
+ligue1-2021-22-rennes-benjaminbourigeaud | Benjamin Bourigeaud | RW | A+ | 2
+ligue1-2021-22-psg-angeldimaria | Ángel Di María | RW | A | 3
+ligue1-2021-22-marseille-cengizunder | Cengiz Ünder | RW | A- | 4
+ligue1-2021-22-monaco-gelsonmartins | Gelson Martins | RW | B+ | 5
+ligue1-2021-22-nice-hichamboudaoui | Hicham Boudaoui | RW | B+ | 6
+ligue1-2021-22-nice-calvinstengs | Calvin Stengs | RW | B- | 7
+ligue1-2021-22-nantes-osmanbukari | Osman Bukari | RW | B- | 8
+ligue1-2021-22-rennes-jeremydoku | Jérémy Doku | RW | B- | 9
+ligue1-2021-22-nantes-marcuscoco | Marcus Coco | RW | C+ | 10
+ligue1-2021-22-psg-kylianmbappe | Kylian Mbappé | ST | S | 1
+ligue1-2021-22-monaco-wissambenyedder | Wissam Ben Yedder | ST | A+ | 2
+ligue1-2021-22-nice-andydelort | Andy Delort | ST | A | 3
+ligue1-2021-22-rennes-gaetanlaborde | Gaëtan Laborde | ST | A | 4
+ligue1-2021-22-monaco-kevinvolland | Kevin Volland | ST | A | 5
+ligue1-2021-22-nice-aminegouiri | Amine Gouiri | ST | A | 6
+ligue1-2021-22-nantes-randalkolomuani | Randal Kolo Muani | ST | A- | 7
+ligue1-2021-22-marseille-arkadiuszmilik | Arkadiusz Milik | ST | B+ | 8
+ligue1-2021-22-nice-kasperdolberg | Kasper Dolberg | ST | B+ | 9
+ligue1-2021-22-rennes-sehrouguirassy | Sehrou Guirassy | ST | B+ | 10
+ligue1-2021-22-marseille-bambadieng | Bamba Dieng | ST | B | 11
+ligue1-2021-22-psg-mauroicardi | Mauro Icardi | ST | B | 12
+ligue1-2021-22-monaco-myronboadu | Myron Boadu | ST | C+ | 13
+ligue1-2021-22-nantes-kalifacoulibaly | Kalifa Coulibaly | ST | C+ | 14
+
+[기존값 변경 상세] ID | 이름 | 기존 포지션/티어/순위 -> 확정 포지션/티어/순위
+ligue1-2021-22-psg-gianluigidonnarumma | Gianluigi Donnarumma | GK/A+/2 -> GK/A+/1
+ligue1-2021-22-nantes-albanlafont | Alban Lafont | GK/A+/1 -> GK/A+/2
+ligue1-2021-22-marseille-stevemandanda | Steve Mandanda | GK/B+/8 -> GK/B+/7
+ligue1-2021-22-rennes-alfredgomis | Alfred Gomis | GK/B+/7 -> GK/B/8
+ligue1-2021-22-rennes-doganalemdar | Doğan Alemdar | GK/B/9 -> GK/C+/9
+ligue1-2021-22-nice-marcinbuka | Marcin Bułka | GK/C+/10 -> GK/C/10
+ligue1-2021-22-psg-presnelkimpembe | Presnel Kimpembe | CB/A-/8 -> CB/A-/6
+ligue1-2021-22-nantes-andreigirotto | Andrei Girotto | CB/A-/6 -> CB/A-/7
+ligue1-2021-22-monaco-axeldisasi | Axel Disasi | CB/A-/7 -> CB/A-/8
+ligue1-2021-22-nantes-nicolaspallois | Nicolas Pallois | CB/B+/10 -> CB/A-/9
+ligue1-2021-22-monaco-benoitbadiashile | Benoît Badiashile | CB/B+/13 -> CB/B+/10
+ligue1-2021-22-monaco-guillermomaripan | Guillermo Maripán | CB/B+/14 -> CB/B+/11
+ligue1-2021-22-rennes-warmedomari | Warmed Omari | CB/B+/9 -> CB/B+/13
+ligue1-2021-22-nantes-jeancharlescastelletto | Jean-Charles Castelletto | CB/B+/11 -> CB/B+/14
+ligue1-2021-22-psg-thilokehrer | Thilo Kehrer | CB/B+/15 -> CB/B/15
+ligue1-2021-22-rennes-loicbade | Loïc Badé | CB/B/17 -> CB/B/16
+ligue1-2021-22-nice-flaviusdaniliuc | Flavius Daniliuc | CB/B/16 -> CB/B/17
+ligue1-2021-22-marseille-leonardobalerdi | Leonardo Balerdi | CB/B/18 -> CB/B-/18
+ligue1-2021-22-rennes-birgermeling | Birger Meling | LB/B+/6 -> LB/A-/3
+ligue1-2021-22-marseille-luanperes | Luan Peres | LB/B+/4 -> LB/A-/4
+ligue1-2021-22-rennes-adrientruffert | Adrien Truffert | LB/B+/7 -> LB/B+/5
+ligue1-2021-22-nice-melvinbard | Melvin Bard | LB/B+/3 -> LB/B+/6
+ligue1-2021-22-nantes-quentinmerlin | Quentin Merlin | LB/B+/5 -> LB/B+/7
+ligue1-2021-22-nice-hassanekamara | Hassane Kamara | LB/B/11 -> LB/B+/8
+ligue1-2021-22-psg-juanbernat | Juan Bernat | LB/B/8 -> LB/B/9
+ligue1-2021-22-monaco-ismailjakobs | Ismail Jakobs | LB/B/9 -> LB/B/10
+ligue1-2021-22-nantes-charlestraore | Charles Traoré | LB/B/10 -> LB/B-/11
+ligue1-2021-22-marseille-seadkolasinac | Sead Kolašinac | LB/B/12 -> LB/C+/12
+ligue1-2021-22-rennes-hamaritraore | Hamari Traoré | RB/A/2 -> RB/A+/2
+ligue1-2021-22-marseille-valentinrongier | Valentin Rongier | RB/B+/3 -> RB/A-/3
+ligue1-2021-22-nice-youcefatal | Youcef Atal | RB/B+/8 -> RB/B+/5
+ligue1-2021-22-monaco-vanderson | Vanderson | RB/B+/9 -> RB/B+/6
+ligue1-2021-22-nice-jordanlotomba | Jordan Lotomba | RB/B+/6 -> RB/B/7
+ligue1-2021-22-marseille-pollirola | Pol Lirola | RB/B+/7 -> RB/B/8
+ligue1-2021-22-nantes-fabio | Fábio | RB/B+/5 -> RB/B/9
+ligue1-2021-22-rennes-lorenzassignon | Lorenz Assignon | RB/B/11 -> RB/C+/11
+ligue1-2021-22-marseille-boubacarkamara | Boubacar Kamara | DM/A-/2 -> DM/A/2
+ligue1-2021-22-nantes-pedrochirivella | Pedro Chirivella | DM/B+/5 -> DM/A-/4
+ligue1-2021-22-nice-pablorosario | Pablo Rosario | DM/B+/4 -> DM/B+/5
+ligue1-2021-22-psg-danilopereira | Danilo Pereira | DM/B+/7 -> DM/B+/6
+ligue1-2021-22-rennes-jonasmartin | Jonas Martin | DM/B+/6 -> DM/B+/7
+ligue1-2021-22-psg-leandroparedes | Leandro Paredes | DM/B+/9 -> DM/B+/8
+ligue1-2021-22-marseille-papegueye | Pape Gueye | DM/B+/8 -> DM/B/9
+ligue1-2021-22-nice-morganschneiderlin | Morgan Schneiderlin | DM/B/10 -> DM/B-/10
+ligue1-2021-22-monaco-youssouffofana | Youssouf Fofana | CM/A/4 -> CM/A/3
+ligue1-2021-22-rennes-lovromajer | Lovro Majer | CM/A/3 -> CM/A/4
+ligue1-2021-22-rennes-flavientait | Flavien Tait | CM/B+/6 -> CM/A-/5
+ligue1-2021-22-nice-khephrenthuram | Khéphren Thuram | CM/A-/5 -> CM/B+/6
+ligue1-2021-22-psg-idrissagueye | Idrissa Gueye | CM/B+/8 -> CM/B+/7
+ligue1-2021-22-nice-mariolemina | Mario Lemina | CM/B+/7 -> CM/B+/8
+ligue1-2021-22-psg-georginiowijnaldum | Georginio Wijnaldum | CM/B/10 -> CM/B/9
+ligue1-2021-22-monaco-jeanlucas | Jean Lucas | CM/B+/9 -> CM/B/11
+ligue1-2021-22-nantes-wylancyprien | Wylan Cyprien | CM/B/11 -> CM/B-/13
+ligue1-2021-22-nantes-ludovicblas | Ludovic Blas | CAM/A-/2 -> CAM/A/2
+ligue1-2021-22-nantes-mosessimon | Moses Simon | LW/B+/4 -> LW/A-/3
+ligue1-2021-22-marseille-gerson | Gerson | LW/A-/3 -> LW/A-/4
+ligue1-2021-22-monaco-aleksandrgolovin | Aleksandr Golovin | LW/B+/7 -> LW/B+/6
+ligue1-2021-22-nice-justinkluivert | Justin Kluivert | RW/B+/6 -> LW/B+/7
+ligue1-2021-22-rennes-kamaldeensulemana | Kamaldeen Sulemana | LW/B+/8 -> LW/B/8
+ligue1-2021-22-psg-juliandraxler | Julian Draxler | LW/B/10 -> LW/C+/9
+ligue1-2021-22-marseille-konraddelafuente | Konrad de la Fuente | LW/B/9 -> LW/C+/10
+ligue1-2021-22-psg-lionelmessi | Lionel Messi | RW/A/2 -> RW/A+/1
+ligue1-2021-22-rennes-benjaminbourigeaud | Benjamin Bourigeaud | RW/A+/1 -> RW/A+/2
+ligue1-2021-22-psg-angeldimaria | Ángel Di María | RW/A-/4 -> RW/A/3
+ligue1-2021-22-marseille-cengizunder | Cengiz Ünder | RW/A-/3 -> RW/A-/4
+ligue1-2021-22-nice-hichamboudaoui | Hicham Boudaoui | LW/B+/6 -> RW/B+/6
+ligue1-2021-22-nice-calvinstengs | Calvin Stengs | RW/B/7 -> RW/B-/7
+ligue1-2021-22-nantes-osmanbukari | Osman Bukari | RW/B/8 -> RW/B-/8
+ligue1-2021-22-rennes-jeremydoku | Jérémy Doku | RW/B/10 -> RW/B-/9
+ligue1-2021-22-nantes-marcuscoco | Marcus Coco | RW/B/9 -> RW/C+/10
+ligue1-2021-22-nice-andydelort | Andy Delort | ST/A/6 -> ST/A/3
+ligue1-2021-22-monaco-kevinvolland | Kevin Volland | ST/A-/7 -> ST/A/5
+ligue1-2021-22-nice-aminegouiri | Amine Gouiri | ST/A/5 -> ST/A/6
+ligue1-2021-22-nantes-randalkolomuani | Randal Kolo Muani | ST/A/3 -> ST/A-/7
+ligue1-2021-22-marseille-arkadiuszmilik | Arkadiusz Milik | ST/B+/9 -> ST/B+/8
+ligue1-2021-22-nice-kasperdolberg | Kasper Dolberg | ST/B+/8 -> ST/B+/9
+ligue1-2021-22-rennes-sehrouguirassy | Sehrou Guirassy | ST/B+/11 -> ST/B+/10
+ligue1-2021-22-marseille-bambadieng | Bamba Dieng | ST/B+/10 -> ST/B/11
+ligue1-2021-22-monaco-myronboadu | Myron Boadu | ST/B/14 -> ST/C+/13
+ligue1-2021-22-nantes-kalifacoulibaly | Kalifa Coulibaly | ST/B/13 -> ST/C+/14
+displayTier가 있으면 모든 선수에 대해 최종 tier와 동일하게 정규화(A0/B0/C0 금지). 유지 수는 이 표시 정규화 제외한 평가 실질 기준.
+
+[포지션 변경] nice-hichamboudaoui LW→RW (공식 구단 2021-22 오른쪽 측면), nice-justinkluivert RW→LW (갈티에 4-4-2 왼쪽 측면). originalTacticalRole 및 관련 슬롯도 일치시킬 것. Gerson은 왼쪽 피스톤/내측 미드필드 혼용이라 대표 왼쪽 슬롯 LW 유지; Rongier RB/CM 혼용은 수비 시 RB 역할로 유지.
+[추가] {"id":"ligue1-2021-22-psg-anderherrera","name":"Ander Herrera","nameOriginal":"Ander Herrera","nameKo":"안데르 에레라","born":"1989-08-14","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","position":"CM","originalTacticalRole":"CM","role":"backup","season":"2021-22","appearanceScope":"domestic_league_only","leagueAppearances":19,"leagueStarts":12,"starts":12,"leagueMinutes":1092,"leagueGoals":3,"leagueAssists":2,"sources":["https://www.bdfutbol.com/en/t/t2021-224002.html","https://fbref.com/en/players/436a9dd0/Ander-Herrera","https://thefootdata.com/joueurs/ander-herrera-99343"],"assessmentRationale":"2020-21 31경기 18선발, 2021-22 19경기 12선발 3골 2도움. 두 중앙 미드필드 슬롯의 두 번째 후보로 적격; 전진 연결 및 압박 기여, 출전 감소를 반영 B.","tier":"B","displayTier":"B","rank":10}
+후보 제외 없음. 6개 팀 모두 22명 이내. Herrera는 PSG 2개의 중앙 미드필드 슬롯의 2번째 백업으로 추가; 다른 후보는 명백한 부적격 없음. 팀 내 빈 슬롯을 기계적으로 채우지 않음.
+
+[감독 최종값] id | name | team | games | tier | rank | reason
+m-club-be303a4225e04ca6 | Bruno Génésio | rennes | 38 | A+ | 1 | 82득점·66점, 공격 조합과 여러 젊은 선수의 발전, 공식 UNFP 감독상. 4위에도 기대 대비 가장 설득력 있는 성과.
+m-fjelstul-370 | Jorge Sampaoli | marseille | 38 | A+ | 2 | 71점 2위·38실점. 비대칭 풀백과 점유 구조, 살리바·귀앵두지 등 선수 활용 및 지속성.
+m-club-0e1194cd39818446 | Philippe Clement | monaco | 19 | A | 3 | 19경기 40점, 후반기 공격 균형과 연승으로 3위 반등. 짧은 표본 제한.
+m-club-44b7853e80ac699e | Antoine Kombouaré | nantes | 38 | A | 4 | 잔류권 전력에서 55점 9위, 라퐁·블라·시몽·콜로 무아니 중심 역습 구조. 컵 우승 직접 가산 없음.
+m-club-13ebf893702cf361 | Christophe Galtier | nice | 38 | A- | 5 | 공식 66점, 리그 최소 공동 36실점. 4-4-2 수비 조직 우수, 공격 생산성 52골 및 후반기 변동.
+m-club-8f6fa5cf54f4eea7 | Mauricio Pochettino | psg | 38 | A- | 6 | 86점 90골 우승은 긍정적이나 압도적 선수층 대비 공수 균형과 전술 완성도 제한; UNFP 후보에도 불포함.
+m-fjelstul-206 | Niko Kovač | monaco | 19 | B | 7 | 19경기 29점, 전력 대비 저조하지만 경쟁 가능한 경기 구조와 중위권 이상 성과.
+Best Manager: m-club-be303a4225e04ca6 Bruno Génésio; manager-assessments editions 기존 bestManager flags 정리 후 1명만 true. 7명의 경기수는 시즌 matches에서 직접 집계. 감독 평가 기간 해당 시즌 100%; 11경기 기준 전원 충족. 기존 manager master ID 사용. 기존 전술 및 사실 기록을 보존하고 최종 tier/rank/reason으로 갱신.
+
+[대표 포메이션] 4-2-3-1 (원본 메타의 리그 전체 760팀경기 중 150회, 최빈값).
+[Best XI] tacticalSlot | playerId | seasonPrimaryPosition
+GK | ligue1-2021-22-psg-gianluigidonnarumma | GK
+CB | ligue1-2021-22-psg-marquinhos | CB
+CB | ligue1-2021-22-marseille-williamsaliba | CB
+LB | ligue1-2021-22-monaco-caiohenrique | LB
+RB | ligue1-2021-22-psg-achrafhakimi | RB
+DM | ligue1-2021-22-monaco-aurelientchouameni | DM
+CM | ligue1-2021-22-psg-marcoverratti | CM
+CAM | ligue1-2021-22-marseille-dimitripayet | CAM
+LW | ligue1-2021-22-rennes-martinterrier | LW
+RW | ligue1-2021-22-psg-lionelmessi | RW
+ST | ligue1-2021-22-psg-kylianmbappe | ST
+선정 이유: 돈나룸마는 17경기라는 약점에도 UNFP 수상 및 밀란 이전 시즌 우수성을 반영, 라퐁과 근소 우위. 카이오 엔히키의 폭과 패스 공급, 하키미의 오른쪽 전진, 마르키뉴스/살리바의 빌드업과 수비, 추아메니의 차단 및 베라티의 전진 연결, 파예트의 창조, 테리에의 박스 침투, 메시의 우측 하프스페이스 창조와 음바페의 마무리. 부리고·벤 예데르 역시 동급 최상위이나 4-2-3-1 구조 및 3시즌 가중치로 제외. 동일 선수 중복 없음.
+
+[Competition Top Class 및 World Collection 소스 자격]
+ligue1-2021-22-psg-gianluigidonnarumma | A+ | GK | 1 | qualified=true
+ligue1-2021-22-nantes-albanlafont | A+ | GK | 2 | qualified=true
+ligue1-2021-22-nice-walterbenitez | A | GK | 3 | qualified=true
+ligue1-2021-22-psg-keylornavas | A | GK | 4 | qualified=true
+ligue1-2021-22-psg-marquinhos | A+ | CB | 1 | qualified=true
+ligue1-2021-22-marseille-williamsaliba | A+ | CB | 2 | qualified=true
+ligue1-2021-22-rennes-nayefaguerd | A | CB | 3 | qualified=true
+ligue1-2021-22-nice-jeanclairtodibo | A | CB | 4 | qualified=true
+ligue1-2021-22-nice-dante | A- | CB | 5 | qualified=true
+ligue1-2021-22-psg-presnelkimpembe | A- | CB | 6 | qualified=true
+ligue1-2021-22-nantes-andreigirotto | A- | CB | 7 | qualified=true
+ligue1-2021-22-monaco-axeldisasi | A- | CB | 8 | qualified=true
+ligue1-2021-22-nantes-nicolaspallois | A- | CB | 9 | qualified=true
+ligue1-2021-22-monaco-caiohenrique | A | LB | 1 | qualified=true
+ligue1-2021-22-psg-nunomendes | A | LB | 2 | qualified=true
+ligue1-2021-22-rennes-birgermeling | A- | LB | 3 | qualified=true
+ligue1-2021-22-marseille-luanperes | A- | LB | 4 | qualified=true
+ligue1-2021-22-psg-achrafhakimi | A+ | RB | 1 | qualified=true
+ligue1-2021-22-rennes-hamaritraore | A+ | RB | 2 | qualified=true
+ligue1-2021-22-marseille-valentinrongier | A- | RB | 3 | qualified=true
+ligue1-2021-22-monaco-aurelientchouameni | A+ | DM | 1 | qualified=true
+ligue1-2021-22-marseille-boubacarkamara | A | DM | 2 | qualified=true
+ligue1-2021-22-rennes-baptistesantamaria | A- | DM | 3 | qualified=true
+ligue1-2021-22-nantes-pedrochirivella | A- | DM | 4 | qualified=true
+ligue1-2021-22-psg-marcoverratti | A+ | CM | 1 | qualified=true
+ligue1-2021-22-marseille-matteoguendouzi | A | CM | 2 | qualified=true
+ligue1-2021-22-monaco-youssouffofana | A | CM | 3 | qualified=true
+ligue1-2021-22-rennes-lovromajer | A | CM | 4 | qualified=true
+ligue1-2021-22-rennes-flavientait | A- | CM | 5 | qualified=true
+ligue1-2021-22-marseille-dimitripayet | A+ | CAM | 1 | qualified=true
+ligue1-2021-22-nantes-ludovicblas | A | CAM | 2 | qualified=true
+ligue1-2021-22-rennes-martinterrier | A+ | LW | 1 | qualified=true
+ligue1-2021-22-psg-neymar | A+ | LW | 2 | qualified=true
+ligue1-2021-22-nantes-mosessimon | A- | LW | 3 | qualified=true
+ligue1-2021-22-marseille-gerson | A- | LW | 4 | qualified=true
+ligue1-2021-22-psg-lionelmessi | A+ | RW | 1 | qualified=true
+ligue1-2021-22-rennes-benjaminbourigeaud | A+ | RW | 2 | qualified=true
+ligue1-2021-22-psg-angeldimaria | A | RW | 3 | qualified=true
+ligue1-2021-22-marseille-cengizunder | A- | RW | 4 | qualified=true
+ligue1-2021-22-psg-kylianmbappe | S | ST | 1 | qualified=true
+ligue1-2021-22-monaco-wissambenyedder | A+ | ST | 2 | qualified=true
+ligue1-2021-22-nice-andydelort | A | ST | 3 | qualified=true
+ligue1-2021-22-rennes-gaetanlaborde | A | ST | 4 | qualified=true
+ligue1-2021-22-monaco-kevinvolland | A | ST | 5 | qualified=true
+ligue1-2021-22-nice-aminegouiri | A | ST | 6 | qualified=true
+ligue1-2021-22-nantes-randalkolomuani | A- | ST | 7 | qualified=true
+신규 자격 7: ligue1-2021-22-nantes-nicolaspallois B+→A-; ligue1-2021-22-rennes-birgermeling B+→A-; ligue1-2021-22-marseille-luanperes B+→A-; ligue1-2021-22-marseille-valentinrongier B+→A-; ligue1-2021-22-nantes-pedrochirivella B+→A-; ligue1-2021-22-rennes-flavientait B+→A-; ligue1-2021-22-nantes-mosessimon B+→A-
+자격 상실 1: ligue1-2021-22-nice-khephrenthuram A-→B+
+World source eligibility: 위 전체 qualified=true 목록과 false(그 외)를 기준으로 해당 ligue1/2021-22 소스 기록만 동기화. 기존 World 후보 신원 매칭 시 source ID, 원어명+DOB 대조; 일치하지 않으면 pendingCompetitionCandidateSync에 기록, 신규 World 등급/순위 임의 생성 금지. 다른 대회 자격 및 독립 World 평가, Best XI, Hall of Fame, World Manager는 변경 금지.
+
+[공동 판단 근거]
+음바페 S: 당해 28골 17도움 득점·도움 동시 선두, 이전 두 시즌 득점 생산성과 지속성. 벤 예데르 25골 및 두 전 시즌 18/20골로 A+. 테리에 21골과 L’Équipe 최상위 평가, 네이마르 당해 13골과 출전당 생산력 및 전 2시즌 활약을 A+로 평가하되 테리에 우선. 메시 6골·높은 도움/찬스 생산 및 2020-21 라리가 30골 등 반영 A+ (S는 당해 득점·적응 변동 때문에 제외). 부리고 38경기 11골·13도움(원본 기준)과 L’Équipe 베스트팀, A+. 파예트 12골·다수 도움, 공격 조율과 세트피스 A+. 추아메니는 전년 UNFP 영플레이어, 당해 양대 베스트팀 및 평점 최상위 A+. 베라티는 출전수 제한에도 볼 진행·압박 탈출 A+; 귀앵두지 38경기 및 공수 활동량 A. 마예르, 포파나의 창조/볼 회수 및 L’Équipe 평가를 A로 유지. 카마라 수비형 역할 A; 치리베야 리그 31선발 및 볼 진행 A-. 타이트 28경기 5골 4도움·L’Équipe 후보 및 연결 역할 A-. 케프렌 튀람 B+는 20선발 및 이전 두 시즌 제한된 주전 비중 반영. 하마리 트라오레 33선발 3골 10도움 및 L’Équipe XI A+. 멜링 A- (L’Équipe XI, 전 시즌 님 주전), 카이오 34경기 2골 9도움과 전 시즌 모나코 주전, 멘데스는 UNFP XI에도 제한적 선발 비중을 고려 A. 팔루아 A- 동시대 후보 및 수비 안정성, 루안 페레스 A- 34경기 전술 기여. 디사시/지로토/킴펨베/단테 A-와 아게르/토디보 A를 구분. 라퐁 38경기·세이브 기여 A+; 베니테스 37경기 및 과거 주전 안정성 A. 안디 델로르와 라보르드는 2021-22 이적 전 몽펠리에 리그 득점도 반영(통산 18/15골). 볼란트 9골 11도움과 이전 16골로 A. 콜로 무아니 12골과 전년 9골·전방 운반 능력 A-; 이후 커리어는 반영하지 않음. 시몽 6골 8도움 및 전 시즌 지속적 돌파 A-. 블라 10골, 전 시즌 10골 및 팀의 공격 조율 A. 디 마리아는 출전 감소에도 창조와 지난 시즌 기여 A. 나머지 주전·로테이션은 상대 포지션에서 출전량, 실제 기여 및 지난 시즌 증거에 따라 서열화. 자료 부족만으로 D 부여하지 않음.
+
+[실제 확인한 출처 URL]
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2021-22.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ligue1-2021-22.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/world-index.json
+https://www.unfp.org/2022/05/mbappe-historique-katoto-feerique-le-tfc-plebiscite-et-benzema-forcement/
+https://www.asmonaco.com/en/news/aurelien-tchouameni-lequipe-tots
+https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general
+https://fbref.com/en/comps/13/2021-2022/2021-2022-Ligue-1-Stats
+https://fbref.com/en/comps/13/2021-2022/stats/2021-2022-Ligue-1-Stats
+https://www.xgtables.io/history/ligue-1/2021/index.html
+https://www.bdfutbol.com/en/t/t2021-224002.html
+https://fbref.com/en/squads/132ebc33/2021-2022/Nice-Stats
+https://www.ogcnice.com/en/fiche/2198/hicham-boudaoui.html
+https://totalfootballanalysis.com/head-coach-analysis/christophe-galtier-at-nice-202122-tactical-analysis-tactics
+https://www.20minutes.fr/sport/3256139-20220321-om-ogc-nice-gerson-homme-tout-bien-faire-marseillais
+https://fbref.com/en/comps/Big5/2020-2021/2020-2021-Big-5-European-Leagues-Stats
+https://fbref.com/en/squads/206d90db/2020-2021/all_comps/Barcelona-Stats-All-Competitions
+https://fbref.com/en/players/436a9dd0/Ander-Herrera
+https://thefootdata.com/joueurs/ander-herrera-99343
+https://www.getfootballnewsfrance.com/2021/ligue-1-team-of-the-week-matchday-14-2021-22/
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다(재평가 금지). 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회의 평가를 보호한다. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다. 6. 테스트를 수행한다. 7. 커밋 및 PR을 생성한다. 8. main에 병합한다. 9. 기존 GitHub Pages 배포 방식을 통해 배포한다. 10. 실제 반영 및 배포 결과를 확인한다. 본 평가 GPT는 보관용 JSON 이외 쓰기·테스트·PR·배포 금지.
