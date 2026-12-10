@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // 2011-12 PL draft structure validator; historical performance/majority position are separate gates.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2011-12")){verifyFinalSource("2011-12");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2011-12.json","utf8"));
 const pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];

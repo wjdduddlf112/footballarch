@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2012-13 structural DRAFT check, not independent validation of individual historical performances.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2012-13")){verifyFinalSource("2012-13");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2012-13.json","utf8"));
 const selected=["manutd","mancity","chelsea","arsenal","tottenham","swansea","wigan"];
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

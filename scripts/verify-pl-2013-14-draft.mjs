@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Premier League 2013-14 DRAFT structural validator — does not independently audit personal 3-year stats.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2013-14")){verifyFinalSource("2013-14");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2013-14.json","utf8"));
 const eligible=["mancity","liverpool","chelsea","arsenal","everton","tottenham","hull"];
 const order=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

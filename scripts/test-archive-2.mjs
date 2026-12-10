@@ -1,3 +1,4 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
@@ -421,6 +422,17 @@ test("PL 2006-07 independent review preserves active candidate and archived iden
   const context = "premierleague-2006-07";
   const d = read("data/" + context + ".json");
   const active = d.players.filter(eligible);
+  if (hasFinalSource("2006-07")) {
+    verifyFinalSource("2006-07");
+    const id = "p-82c6fa3a0392d6603614";
+    const profile = read("data/players/profiles/" + playerBucket(id) + ".json")[id];
+    assert.equal(profile.records.length,0);assert.equal(profile.archivedRecords.length,1);assert.equal(profile.archivedRecords[0].sourceId,"pl-2006-07-fresh-everton-18");
+    assert(read("data/portraits.json")[id]);assert(read("data/player-master.json")[id].archivedRecords.length);
+    const manager=read("data/manager-assessments.json").editions[context];
+    assert.equal(manager.tenureVerification20261208["m-club-e185d4710d0d18d2"].matches,36);
+    assert.equal(manager.tenureVerification20261208["m-club-492b38e66836ead5"].matches,2);
+    return;
+  }
   assert.equal(active.length,151);
   assert.equal(d.meta.candidateCount,active.length);
   assert.equal(new Set(active.map(p => p.id)).size,151);

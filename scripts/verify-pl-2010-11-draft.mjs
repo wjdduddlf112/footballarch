@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Premier League 2010-11 DRAFT structural verification; not live/browser or history audit
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
+if(hasFinalSource("2010-11")){verifyFinalSource("2010-11");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2010-11.json","utf8"));
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
