@@ -1,0 +1,422 @@
+STATUS: COMPLETE
+Competition: bundesliga | Season: 2007-08
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: 9544e5e4462e5b24864c506c5e4011b8fecec14f
+실제 파일: data/bundesliga-2007-08.json; data/managers/bundesliga-2007-08.json; data/manager-assessments.json; data/world-index.json (대회 후보 자격만). data/player-master.json은 신원 참조 및 기존 동기화 과정에서 필요할 때만. data/manager-master.json은 조회만. 기존 파생 선수 검색/프로필 데이터는 저장소의 현재 생성 규칙으로 동기화.
+선수 기존 149명 전수 평가, 추가 2 스틴트(동일 인물 1명), 최종 적격 151 스틴트 평가 완료 151. 유지 28, 변경 121, 추가 2, 제외 0, 미평가 0. 변경은 포지션·티어·순위 중 하나 이상 기준. 구단별 {"hsv":17,"bayern":19,"schalke":18,"bremen":19,"hertha":18,"wolfsburg":19,"dortmund":22,"stuttgart":19}. 티어 {"A+":14,"A":14,"A-":28,"B+":38,"B":28,"B-":15,"C+":9,"C":2,"S":3}.
+감독 신원 10명, 적격 8명 전수 평가 완료, 기존 통합 잠정값 유지 4, 변경 4, 새 적격 신원 0, 제외 2, 미평가 0. 시즌 파일 evaluations는 빈 배열이므로 8개 최초 입력. 통합 기존값과 비교. 이 수치는 티어/순위 기준.
+구단 적격: Bayern/Bremen UCL 본선, Schalke UCL 3차 예선 탈락 후 UEFA Cup(기존 qualifiers route의 'later played group stage'를 UEFA Cup group stage로 수정), HSV/Wolfsburg UEFA Cup, Stuttgart Intertoto→UEFA Cup, Dortmund 컵 준우승 승계, Hertha fair play. Leverkusen 제외. 다음 시즌 개인 활약 미반영.
+평가 방법: 2007-08/2006-07/2005-06 60/30/10 정성적 비교. 대상 시즌 출전·득점·선발·분량과 세 시즌 자료, 동시대 베스트팀 및 전문가 평가를 결합. 모든 선수에 독립 평점이 있는 것은 아니며, 정량 점수 창작 없음. 기존 JSON의 clubRecords는 이전 감사 기록으로 활용, 미검증 기록을 독립 확인이라 주장하지 않음. 정성 판단에 축구 지식 활용. 팀 결과 직접 가산 없음. 해당 대회 전용 rolePolicy(복수 주전급 가능, 구단·포지션당 후보 1명) 적용. 이전 시즌의 타 리그 기록도 아는 범위에서 반영. Kicker 원문 평점 페이지 접근 실패로 동시대 조사 보도와 종합 기록 사용. 포지션은 확인 가능한 명백한 오류만 수정, 매 경기 위치 빈도 전수 검증은 하지 않음.
+전체 최종 선수 ID|position|tier|rank (rank는 포지션 내 연속 순위, 동일 티어 내 정성 서열):
+bundesliga-2007-hsv-frank-rost|GK|A+|1
+bundesliga-2007-bayern-oliver-kahn|GK|A+|2
+bundesliga-2007-schalke-manuel-neuer|GK|A|3
+bundesliga-2007-bremen-tim-wiese|GK|A|4
+bundesliga-2007-hertha-jaroslav-drobny|GK|A-|5
+bundesliga-2007-wolfsburg-diego-benaglio|GK|B+|6
+bundesliga-2007-dortmund-roman-weidenfeller|GK|B+|7
+bundesliga-2007-stuttgart-raphael-schafer|GK|B|8
+bundesliga-2007-wolfsburg-simon-jentzsch|GK|B|9
+bundesliga-2007-dortmund-marc-ziegler|GK|B-|10
+bundesliga-2007-stuttgart-sven-ulreich|GK|B-|11
+bundesliga-2007-bayern-michael-rensing|GK|C+|12
+bundesliga-2007-dortmund-marcel-hottecke|GK|C|13
+bundesliga-2007-bremen-christian-vander|GK|C|14
+bundesliga-2007-bayern-martin-demichelis|CB|A+|1
+bundesliga-2007-schalke-marcelo-bordon|CB|A+|2
+bundesliga-2007-bremen-per-mertesacker|CB|A+|3
+bundesliga-2007-bayern-lucio|CB|A+|4
+bundesliga-2007-bremen-naldo|CB|A+|5
+bundesliga-2007-hsv-joris-mathijsen|CB|A|6
+bundesliga-2007-hertha-josip-simunic|CB|A-|7
+bundesliga-2007-hertha-arne-friedrich|CB|A-|8
+bundesliga-2007-schalke-mladen-krstajic|CB|A-|9
+bundesliga-2007-bayern-daniel-van-buyten|CB|A-|10
+bundesliga-2007-stuttgart-fernando-meira|CB|A-|11
+bundesliga-2007-stuttgart-matthieu-delpierre|CB|A-|12
+bundesliga-2007-hsv-bastian-reinhardt|CB|B+|13
+bundesliga-2007-wolfsburg-alexander-madlung|CB|B+|14
+bundesliga-2007-wolfsburg-ricardo-costa|CB|B+|15
+bundesliga-2007-stuttgart-serdar-tasc|CB|B+|16
+bundesliga-2007-wolfsburg-jan-simunek|CB|B+|17
+bundesliga-2007-hsv-vincent-kompany|CB|B+|18
+bundesliga-2007-hertha-steve-von-bergen|CB|B|19
+bundesliga-2007-wolfsburg-facundo-quiroga|CB|B|20
+bundesliga-2007-dortmund-robert-kovac|CB|B|21
+bundesliga-2007-dortmund-christian-worns|CB|B|22
+bundesliga-2007-dortmund-mats-hummels|CB|B|23
+bundesliga-2007-dortmund-martin-amedick|CB|B-|24
+bundesliga-2007-dortmund-markus-brzenska|CB|B-|25
+bundesliga-2007-schalke-benedikt-howedes|CB|C+|26
+bundesliga-2007-bayern-philipp-lahm|LB|A+|1
+bundesliga-2007-dortmund-dede|LB|A-|2
+bundesliga-2007-schalke-heiko-westermann|LB|A-|3
+bundesliga-2007-wolfsburg-marcel-schafer|LB|A-|4
+bundesliga-2007-schalke-christian-pander|LB|B+|5
+bundesliga-2007-bayern-marcell-jansen|LB|B+|6
+bundesliga-2007-bremen-petri-pasanen|LB|B+|7
+bundesliga-2007-hsv-thimothee-atouba|LB|B+|8
+bundesliga-2007-hertha-gilberto|LB|B+|9
+bundesliga-2007-stuttgart-ludovic-magnin|LB|B|10
+bundesliga-2007-hertha-malik-fathi|LB|B|11
+bundesliga-2007-stuttgart-arthur-boka|LB|B-|12
+bundesliga-2007-bremen-dusko-tosic|LB|B-|13
+bundesliga-2007-schalke-rafinha|RB|A|1
+bundesliga-2007-bremen-clemens-fritz|RB|A-|2
+bundesliga-2007-bayern-willy-sagnol|RB|B+|3
+bundesliga-2007-hsv-guy-demel|RB|B+|4
+bundesliga-2007-bayern-christian-lell|RB|B+|5
+bundesliga-2007-wolfsburg-sascha-riether|RB|B+|6
+bundesliga-2007-stuttgart-ricardo-osorio|RB|B+|7
+bundesliga-2007-hertha-sofian-chahed|RB|B+|8
+bundesliga-2007-hsv-jerome-boateng|RB|B|9
+bundesliga-2007-hsv-collin-benjamin|RB|B|10
+bundesliga-2007-dortmund-antonio-rukavina|RB|B|11
+bundesliga-2007-dortmund-philipp-degen|RB|B|12
+bundesliga-2007-stuttgart-andreas-beck|RB|B|13
+bundesliga-2007-hsv-miso-brecko|RB|C+|14
+bundesliga-2007-bremen-torsten-frings|DM|A|1
+bundesliga-2007-bayern-mark-van-bommel|DM|A|2
+bundesliga-2007-stuttgart-pavel-pardo|DM|A|3
+bundesliga-2007-hsv-nigel-de-jong|DM|A|4
+bundesliga-2007-schalke-jermaine-jones|DM|A-|5
+bundesliga-2007-wolfsburg-josue|DM|A-|6
+bundesliga-2007-bremen-frank-baumann|DM|B+|7
+bundesliga-2007-dortmund-tinga|DM|B+|8
+bundesliga-2007-dortmund-sebastian-kehl|DM|B+|9
+bundesliga-2007-hertha-mineiro|DM|B|10
+bundesliga-2007-hertha-pal-dardai|DM|B|11
+bundesliga-2007-bayern-andreas-ottl|DM|B|12
+bundesliga-2007-schalke-zlatan-bajramovic|DM|B|13
+bundesliga-2007-dortmund-marc-andre-kruska|DM|B-|14
+bundesliga-2007-wolfsburg-jonathan-santana|DM|B-|15
+bundesliga-2007-bayern-ze-roberto|CM|A+|1
+bundesliga-2007-stuttgart-thomas-hitzlsperger|CM|A|2
+bundesliga-2007-schalke-fabian-ernst|CM|A|3
+bundesliga-2007-hsv-david-jarolim|CM|A-|4
+bundesliga-2007-bremen-daniel-jensen|CM|A-|5
+bundesliga-2007-bremen-tim-borowski|CM|A-|6
+bundesliga-2007-stuttgart-sami-khedira|CM|B+|7
+bundesliga-2007-wolfsburg-christian-gentner|CM|B+|8
+bundesliga-2007-dortmund-florian-kringe|CM|B+|9
+bundesliga-2007-schalke-levan-kobiashvili|CM|B+|10
+bundesliga-2007-hertha-gojko-kacar|CM|B|11
+bundesliga-2007-hertha-fabian-lustenberger|CM|B|12
+bundesliga-2007-wolfsburg-makoto-hasebe|CM|B|13
+bundesliga-2007-bremen-jurica-vranjes|CM|B|14
+bundesliga-2007-wolfsburg-daniel-baier|CM|B-|15
+bundesliga-2007-bremen-diego|CAM|S|1
+bundesliga-2007-hsv-rafael-van-der-vaart|CAM|A+|2
+bundesliga-2007-wolfsburg-marcelinho|CAM|A|3
+bundesliga-2007-stuttgart-y-ld-ray-basturk|CAM|A-|4
+bundesliga-2007-schalke-ivan-rakitic|CAM|A-|5
+bundesliga-2007-dortmund-giovanni-federico|CAM|B+|6
+bundesliga-2007-hertha-raffael|CAM|B+|7
+bundesliga-2007-stuttgart-antonio-da-silva|CAM|B|8
+bundesliga-2007-bremen-mesut-ozil|CAM|C+|9
+bundesliga-2007-schalke-mesut-ozil|CAM|C+|10
+bundesliga-2007-bayern-jose-sosa|CAM|C+|11
+bundesliga-2007-bayern-franck-ribery|LW|S|1
+bundesliga-2007-hsv-piotr-trochowski|LW|A-|2
+bundesliga-2007-wolfsburg-jacek-krzynowek|LW|B+|3
+bundesliga-2007-hertha-rudolf-skacel|LW|B|4
+bundesliga-2007-bremen-aaron-hunt|LW|B|5
+bundesliga-2007-schalke-peter-l-venkrands|LW|B-|6
+bundesliga-2007-dortmund-delron-buckley|LW|B-|7
+bundesliga-2007-stuttgart-roberto-hilbert|RW|A-|1
+bundesliga-2007-bayern-hamit-alt-ntop|RW|A-|2
+bundesliga-2007-bayern-bastian-schweinsteiger|RW|A-|3
+bundesliga-2007-wolfsburg-ashkan-dejagah|RW|A-|4
+bundesliga-2007-schalke-gerald-asamoah|RW|B+|5
+bundesliga-2007-dortmund-jakub-b-aszczykowski|RW|B+|6
+bundesliga-2007-hertha-patrick-ebert|RW|B+|7
+bundesliga-2007-hertha-ukasz-piszczek|RW|B-|8
+bundesliga-2007-hsv-romeo-castelen|RW|C+|9
+bundesliga-2007-schalke-vicente-sanchez|RW|C+|10
+bundesliga-2007-bayern-luca-toni|ST|S|1
+bundesliga-2007-stuttgart-mario-gomez|ST|A+|2
+bundesliga-2007-bayern-miroslav-klose|ST|A+|3
+bundesliga-2007-schalke-kevin-kuranyi|ST|A+|4
+bundesliga-2007-hsv-ivica-olic|ST|A+|5
+bundesliga-2007-hertha-marko-pantelic|ST|A|6
+bundesliga-2007-bremen-markus-rosenberg|ST|A|7
+bundesliga-2007-dortmund-mladen-petric|ST|A|8
+bundesliga-2007-stuttgart-cacau|ST|A-|9
+bundesliga-2007-wolfsburg-grafite|ST|A-|10
+bundesliga-2007-dortmund-alexander-frei|ST|A-|11
+bundesliga-2007-bremen-hugo-almeida|ST|A-|12
+bundesliga-2007-hsv-paolo-guerrero|ST|A-|13
+bundesliga-2007-bremen-ivan-klasnic|ST|B+|14
+bundesliga-2007-wolfsburg-edin-dzeko|ST|B+|15
+bundesliga-2007-bremen-boubacar-sanogo|ST|B+|16
+bundesliga-2007-schalke-halil-alt-ntop|ST|B+|17
+bundesliga-2007-bayern-lukas-podolski|ST|B+|18
+bundesliga-2007-hsv-mohamed-zidan|ST|B+|19
+bundesliga-2007-dortmund-diego-klimowicz|ST|B|20
+bundesliga-2007-wolfsburg-sergiu-radu|ST|B|21
+bundesliga-2007-dortmund-nelson-valdez|ST|B|22
+bundesliga-2007-stuttgart-ciprian-marica|ST|B-|23
+bundesliga-2007-hertha-solomon-okoronkwo|ST|B-|24
+bundesliga-2007-hertha-andre-lima|ST|B-|25
+bundesliga-2007-stuttgart-ewerthon|ST|C+|26
+변경 선수 name|ID|기존 position/tier/rank → 확정 position/tier/rank:
+Frank Rost|bundesliga-2007-hsv-frank-rost|GK/A+/2 -> GK/A+/1
+Oliver Kahn|bundesliga-2007-bayern-oliver-kahn|GK/A+/3 -> GK/A+/2
+Manuel Neuer|bundesliga-2007-schalke-manuel-neuer|GK/A+/1 -> GK/A/3
+Tim Wiese|bundesliga-2007-bremen-tim-wiese|GK/A-/4 -> GK/A/4
+Jaroslav Drobný|bundesliga-2007-hertha-jaroslav-drobny|GK/B+/6 -> GK/A-/5
+Diego Benaglio|bundesliga-2007-wolfsburg-diego-benaglio|GK/A-/5 -> GK/B+/6
+Roman Weidenfeller|bundesliga-2007-dortmund-roman-weidenfeller|GK/B-/10 -> GK/B+/7
+Raphael Schäfer|bundesliga-2007-stuttgart-raphael-schafer|GK/B/7 -> GK/B/8
+Simon Jentzsch|bundesliga-2007-wolfsburg-simon-jentzsch|GK/B/8 -> GK/B/9
+Marc Ziegler|bundesliga-2007-dortmund-marc-ziegler|GK/B-/9 -> GK/B-/10
+Michael Rensing|bundesliga-2007-bayern-michael-rensing|GK/B-/12 -> GK/C+/12
+Marcel Höttecke|bundesliga-2007-dortmund-marcel-hottecke|GK/C+/13 -> GK/C/13
+Christian Vander|bundesliga-2007-bremen-christian-vander|GK/C+/14 -> GK/C/14
+Martín Demichelis|bundesliga-2007-bayern-martin-demichelis|CB/A+/4 -> CB/A+/1
+Marcelo Bordon|bundesliga-2007-schalke-marcelo-bordon|CB/A+/1 -> CB/A+/2
+Lúcio|bundesliga-2007-bayern-lucio|CB/A+/5 -> CB/A+/4
+Naldo|bundesliga-2007-bremen-naldo|CB/A+/2 -> CB/A+/5
+Josip Šimunić|bundesliga-2007-hertha-josip-simunic|CB/A-/9 -> CB/A-/7
+Mladen Krstajić|bundesliga-2007-schalke-mladen-krstajic|CB/A-/10 -> CB/A-/9
+Daniel van Buyten|bundesliga-2007-bayern-daniel-van-buyten|CB/B+/18 -> CB/A-/10
+Fernando Meira|bundesliga-2007-stuttgart-fernando-meira|CB/A-/7 -> CB/A-/11
+Matthieu Delpierre|bundesliga-2007-stuttgart-matthieu-delpierre|CB/B+/15 -> CB/A-/12
+Bastian Reinhardt|bundesliga-2007-hsv-bastian-reinhardt|CB/B+/11 -> CB/B+/13
+Alexander Madlung|bundesliga-2007-wolfsburg-alexander-madlung|CB/B+/13 -> CB/B+/14
+Ricardo Costa|bundesliga-2007-wolfsburg-ricardo-costa|CB/B+/14 -> CB/B+/15
+Serdar Taşçı|bundesliga-2007-stuttgart-serdar-tasc|CB/B+/17 -> CB/B+/16
+Jan Šimůnek|bundesliga-2007-wolfsburg-jan-simunek|CB/B+/12 -> CB/B+/17
+Vincent Kompany|bundesliga-2007-hsv-vincent-kompany|CB/B+/19 -> CB/B+/18
+Steve von Bergen|bundesliga-2007-hertha-steve-von-bergen|CB/B+/16 -> CB/B/19
+Facundo Quiroga|bundesliga-2007-wolfsburg-facundo-quiroga|RB/B-/12 -> CB/B/20
+Christian Wörns|bundesliga-2007-dortmund-christian-worns|CB/B/20 -> CB/B/22
+Mats Hummels|bundesliga-2007-dortmund-mats-hummels|CB/B/22 -> CB/B/23
+Martin Amedick|bundesliga-2007-dortmund-martin-amedick|CB/B-/23 -> CB/B-/24
+Markus Brzenska|bundesliga-2007-dortmund-markus-brzenska|CB/B-/24 -> CB/B-/25
+Benedikt Höwedes|bundesliga-2007-schalke-benedikt-howedes|CB/C+/25 -> CB/C+/26
+Dedê|bundesliga-2007-dortmund-dede|LB/B+/4 -> LB/A-/2
+Heiko Westermann|bundesliga-2007-schalke-heiko-westermann|LB/A/3 -> LB/A-/3
+Marcel Schäfer|bundesliga-2007-wolfsburg-marcel-schafer|LB/A/2 -> LB/A-/4
+Christian Pander|bundesliga-2007-schalke-christian-pander|LB/B+/6 -> LB/B+/5
+Marcell Jansen|bundesliga-2007-bayern-marcell-jansen|LB/B+/8 -> LB/B+/6
+Petri Pasanen|bundesliga-2007-bremen-petri-pasanen|LB/B+/5 -> LB/B+/7
+Thimothée Atouba|bundesliga-2007-hsv-thimothee-atouba|LB/B+/7 -> LB/B+/8
+Gilberto|bundesliga-2007-hertha-gilberto|LB/B/11 -> LB/B+/9
+Malik Fathi|bundesliga-2007-hertha-malik-fathi|LB/B/9 -> LB/B/11
+Arthur Boka|bundesliga-2007-stuttgart-arthur-boka|LB/B-/13 -> LB/B-/12
+Duško Tošić|bundesliga-2007-bremen-dusko-tosic|LB/B-/12 -> LB/B-/13
+Clemens Fritz|bundesliga-2007-bremen-clemens-fritz|RB/B+/7 -> RB/A-/2
+Willy Sagnol|bundesliga-2007-bayern-willy-sagnol|RB/B-/13 -> RB/B+/3
+Guy Demel|bundesliga-2007-hsv-guy-demel|RB/B+/6 -> RB/B+/4
+Christian Lell|bundesliga-2007-bayern-christian-lell|RB/B+/3 -> RB/B+/5
+Sascha Riether|bundesliga-2007-wolfsburg-sascha-riether|RB/B+/4 -> RB/B+/6
+Ricardo Osorio|bundesliga-2007-stuttgart-ricardo-osorio|RB/B+/8 -> RB/B+/7
+Sofian Chahed|bundesliga-2007-hertha-sofian-chahed|RB/B+/2 -> RB/B+/8
+Jérôme Boateng|bundesliga-2007-hsv-jerome-boateng|RB/B+/5 -> RB/B/9
+Collin Benjamin|bundesliga-2007-hsv-collin-benjamin|RW/B/9 -> RB/B/10
+Antonio Rukavina|bundesliga-2007-dortmund-antonio-rukavina|RB/B/10 -> RB/B/11
+Philipp Degen|bundesliga-2007-dortmund-philipp-degen|RB/B-/11 -> RB/B/12
+Andreas Beck|bundesliga-2007-stuttgart-andreas-beck|RB/B/9 -> RB/B/13
+Torsten Frings|bundesliga-2007-bremen-torsten-frings|DM/A-/6 -> DM/A/1
+Mark van Bommel|bundesliga-2007-bayern-mark-van-bommel|DM/A/3 -> DM/A/2
+Pável Pardo|bundesliga-2007-stuttgart-pavel-pardo|DM/A/1 -> DM/A/3
+Nigel de Jong|bundesliga-2007-hsv-nigel-de-jong|DM/A/2 -> DM/A/4
+Josué|bundesliga-2007-wolfsburg-josue|DM/A/4 -> DM/A-/6
+Frank Baumann|bundesliga-2007-bremen-frank-baumann|DM/B+/8 -> DM/B+/7
+Tinga|bundesliga-2007-dortmund-tinga|DM/B+/7 -> DM/B+/8
+Sebastian Kehl|bundesliga-2007-dortmund-sebastian-kehl|DM/B/10 -> DM/B+/9
+Mineiro|bundesliga-2007-hertha-mineiro|DM/B+/9 -> DM/B/10
+Andreas Ottl|bundesliga-2007-bayern-andreas-ottl|CM/B-/14 -> DM/B/12
+Zlatan Bajramović|bundesliga-2007-schalke-zlatan-bajramovic|DM/B-/13 -> DM/B/13
+Marc-André Kruska|bundesliga-2007-dortmund-marc-andre-kruska|DM/B-/12 -> DM/B-/14
+Jonathan Santana|bundesliga-2007-wolfsburg-jonathan-santana|DM/B-/14 -> DM/B-/15
+Thomas Hitzlsperger|bundesliga-2007-stuttgart-thomas-hitzlsperger|CM/A-/2 -> CM/A/2
+Fabian Ernst|bundesliga-2007-schalke-fabian-ernst|CM/A-/3 -> CM/A/3
+David Jarolím|bundesliga-2007-hsv-david-jarolim|CM/B+/7 -> CM/A-/4
+Tim Borowski|bundesliga-2007-bremen-tim-borowski|CM/B+/8 -> CM/A-/6
+Sami Khedira|bundesliga-2007-stuttgart-sami-khedira|CM/B+/9 -> CM/B+/7
+Christian Gentner|bundesliga-2007-wolfsburg-christian-gentner|CM/A-/4 -> CM/B+/8
+Florian Kringe|bundesliga-2007-dortmund-florian-kringe|CM/B+/6 -> CM/B+/9
+Levan Kobiashvili|bundesliga-2007-schalke-levan-kobiashvili|CM/B-/15 -> CM/B+/10
+Gojko Kačar|bundesliga-2007-hertha-gojko-kacar|CM/B+/11 -> CM/B/11
+Fabian Lustenberger|bundesliga-2007-hertha-fabian-lustenberger|CM/B+/10 -> CM/B/12
+Makoto Hasebe|bundesliga-2007-wolfsburg-makoto-hasebe|CM/B/12 -> CM/B/13
+Jurica Vranješ|bundesliga-2007-bremen-jurica-vranjes|CM/B/13 -> CM/B/14
+Daniel Baier|bundesliga-2007-wolfsburg-daniel-baier|CM/B-/16 -> CM/B-/15
+Giovanni Federico|bundesliga-2007-dortmund-giovanni-federico|CAM/B+/7 -> CAM/B+/6
+Raffael|bundesliga-2007-hertha-raffael|CAM/A-/6 -> CAM/B+/7
+José Sosa|bundesliga-2007-bayern-jose-sosa|CAM/C+/9 -> CAM/C+/11
+Franck Ribéry|bundesliga-2007-bayern-franck-ribery|LW/A+/1 -> LW/S/1
+Aaron Hunt|bundesliga-2007-bremen-aaron-hunt|LW/B-/6 -> LW/B/5
+Peter Løvenkrands|bundesliga-2007-schalke-peter-l-venkrands|LW/B-/7 -> LW/B-/6
+Delron Buckley|bundesliga-2007-dortmund-delron-buckley|LW/B-/5 -> LW/B-/7
+Roberto Hilbert|bundesliga-2007-stuttgart-roberto-hilbert|RW/A-/2 -> RW/A-/1
+Hamit Altıntop|bundesliga-2007-bayern-hamit-alt-ntop|RW/A-/3 -> RW/A-/2
+Bastian Schweinsteiger|bundesliga-2007-bayern-bastian-schweinsteiger|RW/A-/4 -> RW/A-/3
+Ashkan Dejagah|bundesliga-2007-wolfsburg-ashkan-dejagah|RW/A-/1 -> RW/A-/4
+Jakub Błaszczykowski|bundesliga-2007-dortmund-jakub-b-aszczykowski|RW/B+/7 -> RW/B+/6
+Patrick Ebert|bundesliga-2007-hertha-patrick-ebert|RW/B+/6 -> RW/B+/7
+Łukasz Piszczek|bundesliga-2007-hertha-ukasz-piszczek|RW/B/8 -> RW/B-/8
+Romeo Castelen|bundesliga-2007-hsv-romeo-castelen|RW/C+/11 -> RW/C+/9
+Miroslav Klose|bundesliga-2007-bayern-miroslav-klose|ST/A+/5 -> ST/A+/3
+Kevin Kurányi|bundesliga-2007-schalke-kevin-kuranyi|ST/A+/3 -> ST/A+/4
+Ivica Olić|bundesliga-2007-hsv-ivica-olic|ST/A+/4 -> ST/A+/5
+Marko Pantelić|bundesliga-2007-hertha-marko-pantelic|ST/A-/8 -> ST/A/6
+Markus Rosenberg|bundesliga-2007-bremen-markus-rosenberg|ST/A-/6 -> ST/A/7
+Mladen Petrić|bundesliga-2007-dortmund-mladen-petric|ST/A-/7 -> ST/A/8
+Cacau|bundesliga-2007-stuttgart-cacau|ST/A-/11 -> ST/A-/9
+Grafite|bundesliga-2007-wolfsburg-grafite|ST/A-/9 -> ST/A-/10
+Alexander Frei|bundesliga-2007-dortmund-alexander-frei|ST/B+/17 -> ST/A-/11
+Hugo Almeida|bundesliga-2007-bremen-hugo-almeida|ST/A-/10 -> ST/A-/12
+Paolo Guerrero|bundesliga-2007-hsv-paolo-guerrero|ST/A-/12 -> ST/A-/13
+Ivan Klasnić|bundesliga-2007-bremen-ivan-klasnic|ST/B+/15 -> ST/B+/14
+Edin Džeko|bundesliga-2007-wolfsburg-edin-dzeko|ST/B+/14 -> ST/B+/15
+Boubacar Sanogo|bundesliga-2007-bremen-boubacar-sanogo|ST/B+/13 -> ST/B+/16
+Halil Altıntop|bundesliga-2007-schalke-halil-alt-ntop|ST/B+/16 -> ST/B+/17
+Mohamed Zidan|bundesliga-2007-hsv-mohamed-zidan|ST/B-/24 -> ST/B+/19
+Diego Klimowicz|bundesliga-2007-dortmund-diego-klimowicz|ST/B/19 -> ST/B/20
+Sergiu Radu|bundesliga-2007-wolfsburg-sergiu-radu|ST/C+/25 -> ST/B/21
+Nelson Valdez|bundesliga-2007-dortmund-nelson-valdez|ST/B/20 -> ST/B/22
+Ciprian Marica|bundesliga-2007-stuttgart-ciprian-marica|ST/B/21 -> ST/B-/23
+Solomon Okoronkwo|bundesliga-2007-hertha-solomon-okoronkwo|ST/B-/23 -> ST/B-/24
+André Lima|bundesliga-2007-hertha-andre-lima|ST/B/22 -> ST/B-/25
+포지션 수정:
+bundesliga-2007-wolfsburg-facundo-quiroga: RB -> CB
+bundesliga-2007-hsv-collin-benjamin: RW -> RB
+bundesliga-2007-bayern-andreas-ottl: CM -> DM
+포지션 근거: Benjamin은 우측 수비수 및 수비형 미드필더로 분류되고 RW는 부적절; Quiroga CB(해당 시즌 roster, 국가대표통계 사이트). Ottl은 중원 수비 스크린 역할 DM. Frings는 다이아몬드 측면 CM 역할도 있으나 당대 UEFA No.6 평가 및 수비형 중원 역할에 따라 DM 유지. Westermann은 Pander 부재 시 좌측 풀백 기용 확인, LB 유지. Piszczek은 당시 공격적 측면/전방 기용이어서 훗날 RB로 소급 변경 금지.
+추가 후보 데이터(기존 ID 없음; 동일 인물 다른 구단 stint; 선수 통합 신원은 기존 name+born으로 연결; 각 구단 후보 1명):
+{"id":"bundesliga-2007-bremen-mesut-ozil","name":"Mesut Özil","nameKo":"메수트 외질","nameOriginal":"Mesut Özil","originalName":"Mesut Özil","born":"1988-10-15","club":"bremen","clubId":"bremen","clubNameOriginal":"Werder Bremen","season":"2007-08","position":"CAM","originalTacticalRole":"CAM","role":"backup","leagueAppearances":12,"leagueStarts":6,"leagueMinutes":616,"goals2007":0,"assists2007":null,"statsScope":"Bundesliga 2007-08 club stint only","sources":["https://www.bdfutbol.com/en/j/j8572.html?manager=1","https://datencenter.dfb.de/personen/mesut-oezil/spieler"],"reason":"실제 해당 구단 6선발, 공격형 미드필더 로테이션. 두 구단 스틴트 분리, 이후 명성 배제.","tier":"C+","rank":9}
+{"id":"bundesliga-2007-schalke-mesut-ozil","name":"Mesut Özil","nameKo":"메수트 외질","nameOriginal":"Mesut Özil","originalName":"Mesut Özil","born":"1988-10-15","club":"schalke","clubId":"schalke","clubNameOriginal":"FC Schalke 04","season":"2007-08","position":"CAM","originalTacticalRole":"CAM","role":"backup","leagueAppearances":11,"leagueStarts":6,"leagueMinutes":560,"goals2007":0,"assists2007":null,"statsScope":"Bundesliga 2007-08 club stint only","sources":["https://www.bdfutbol.com/en/j/j8572.html?manager=1","https://datencenter.dfb.de/personen/mesut-oezil/spieler"],"reason":"실제 해당 구단 6선발, 공격형 미드필더 로테이션. 두 구단 스틴트 분리, 이후 명성 배제.","tier":"C+","rank":10}
+제외 후보: 없음. Özil 이외에 저출전 신예 및 잉여 후보 전체 선수단 확장 금지. 기존 후보는 대회 전용 복수 starter-equivalent 규칙 및 22명 한도 안에서 유지.
+대표 포메이션: 4-2-3-1. HSV/Wolfsburg/Hertha 등의 구조와 시대적 4백·두 중앙 미드필더 구조에 부합하는 대표 XI. 리그 전체 최빈 전형이라고 주장하지 않음. 4-4-2/다이아몬드도 실제 사용. Toni 단독 9, Diego 10, Ribery/Hilbert 양 측면, Zé Roberto/van Bommel 상호 보완. Gomez/Klose를 비정상 슬롯에 억지로 넣지 않음.
+최종 Best XI (전술 슬롯 / 주포지션 / ID):
+GK|GK|bundesliga-2007-hsv-frank-rost
+RB|RB|bundesliga-2007-schalke-rafinha
+RCB|CB|bundesliga-2007-schalke-marcelo-bordon
+LCB|CB|bundesliga-2007-bayern-martin-demichelis
+LB|LB|bundesliga-2007-bayern-philipp-lahm
+DM|DM|bundesliga-2007-bayern-mark-van-bommel
+CM|CM|bundesliga-2007-bayern-ze-roberto
+RW|RW|bundesliga-2007-stuttgart-roberto-hilbert
+CAM|CAM|bundesliga-2007-bremen-diego
+LW|LW|bundesliga-2007-bayern-franck-ribery
+ST|ST|bundesliga-2007-bayern-luca-toni
+최종 감독 (id|name|team|tier|rank|matches|reason|bestManager):
+m-bundesliga-history-felixmagath|Felix Magath|wolfsburg|A+|1|34|기존 중하위권 팀을 대규모 개편으로 5위·54점, 58득점. Marcelinho-Josué 중심 연결과 젊은 공격진 활용, 후반기 발전. 전력 대비 최고.|true
+m-fjelstul-170|Ottmar Hitzfeld|bayern|A+|2|34|76점·2패·21실점, 4-4-2 기반 Toni/Klose와 Ribéry의 결합 및 중원 안정. 강화된 자원과 기대치 반영하여 근소 2위. 동시대 감독상과도 양립하는 별도 기대치 기준.|false
+m-dfb-thomas-schaaf-1961-04-30|Thomas Schaaf|bremen|A|3|34|Klose 이탈 및 Frings 부상에도 66점·75득점. 다이아몬드 중심 Diego와 복수 공격수 활용. 45실점과 전환 수비 약점.|false
+m-club-4f5382b871649a97|Huub Stevens|hsv|A|4|34|4위·54점·26실점, 견고한 블록과 de Jong/van der Vaart의 역할 분담. 12무와 공격 결정력 제한.|false
+m-dfb-mirko-slomka-1967-09-12|Mirko Slomka|schalke|B+|5|28|28경기 48점·31실점. Jones/Ernst와 풀백, Kuranyi 중심 경쟁력은 있었으나 우승 경쟁 기대 미달, 경기 운영 기복과 중도 경질.|false
+m-club-636df809fcb52448|Armin Veh|stuttgart|B|6|34|전년도 우승팀이라는 기대 대비 52점·6위, 57득점 57실점. Gomez/Cacau의 공격력과 반등은 인정하되 수비 및 기복 감점.|false
+m-club-91e2357a52b07bf3|Lucien Favre|hertha|B-|7|34|재정비 과정의 44점·10위·39득점, Raffael 등 전술적 전환은 긍정적이나 공격 조직의 일관성이 부족.|false
+m-dfb-thomas-doll-1966-04-09|Thomas Doll|dortmund|C-|8|34|40점·13위·62실점, 수비 조합과 경기 운영 불안. DFB컵 결승 성적은 가산하지 않음.|false
+감독 기존값→확정:
+m-bundesliga-history-felixmagath: A+/2 -> A+/1
+m-fjelstul-170: S/1 -> A+/2
+m-dfb-thomas-schaaf-1961-04-30: A/3 -> A/3
+m-club-4f5382b871649a97: A-/4 -> A/4
+m-dfb-mirko-slomka-1967-09-12: B+/5 -> B+/5
+m-club-636df809fcb52448: B/6 -> B/6
+m-club-91e2357a52b07bf3: B/7 -> B-/7
+m-dfb-thomas-doll-1966-04-09: C-/8 -> C-/8
+감독 제외: m-dfb-mike-buskens-1968-03-19 및 m-dfb-youri-mulder-1969-03-23, Schalke 각각 6경기 공동 지휘(11경기 미만). 경기 attribution 유지, tier/rank 부여하지 않음.
+Best Manager: m-bundesliga-history-felixmagath (Felix Magath). 우승 자동 가산 금지 및 전력 대비 성과 30% 기준; Hitzfeld의 우수한 절대 성과와 근소 차.
+Competition Top Class 59명 (S/A+/A/A-). 기존 54명. 진입 8, 이탈 3. 전체 자격 ID:
+bundesliga-2007-hsv-frank-rost|GK|A+|1
+bundesliga-2007-bayern-oliver-kahn|GK|A+|2
+bundesliga-2007-schalke-manuel-neuer|GK|A|3
+bundesliga-2007-bremen-tim-wiese|GK|A|4
+bundesliga-2007-hertha-jaroslav-drobny|GK|A-|5
+bundesliga-2007-bayern-martin-demichelis|CB|A+|1
+bundesliga-2007-schalke-marcelo-bordon|CB|A+|2
+bundesliga-2007-bremen-per-mertesacker|CB|A+|3
+bundesliga-2007-bayern-lucio|CB|A+|4
+bundesliga-2007-bremen-naldo|CB|A+|5
+bundesliga-2007-hsv-joris-mathijsen|CB|A|6
+bundesliga-2007-hertha-josip-simunic|CB|A-|7
+bundesliga-2007-hertha-arne-friedrich|CB|A-|8
+bundesliga-2007-schalke-mladen-krstajic|CB|A-|9
+bundesliga-2007-bayern-daniel-van-buyten|CB|A-|10
+bundesliga-2007-stuttgart-fernando-meira|CB|A-|11
+bundesliga-2007-stuttgart-matthieu-delpierre|CB|A-|12
+bundesliga-2007-bayern-philipp-lahm|LB|A+|1
+bundesliga-2007-dortmund-dede|LB|A-|2
+bundesliga-2007-schalke-heiko-westermann|LB|A-|3
+bundesliga-2007-wolfsburg-marcel-schafer|LB|A-|4
+bundesliga-2007-schalke-rafinha|RB|A|1
+bundesliga-2007-bremen-clemens-fritz|RB|A-|2
+bundesliga-2007-bremen-torsten-frings|DM|A|1
+bundesliga-2007-bayern-mark-van-bommel|DM|A|2
+bundesliga-2007-stuttgart-pavel-pardo|DM|A|3
+bundesliga-2007-hsv-nigel-de-jong|DM|A|4
+bundesliga-2007-schalke-jermaine-jones|DM|A-|5
+bundesliga-2007-wolfsburg-josue|DM|A-|6
+bundesliga-2007-bayern-ze-roberto|CM|A+|1
+bundesliga-2007-stuttgart-thomas-hitzlsperger|CM|A|2
+bundesliga-2007-schalke-fabian-ernst|CM|A|3
+bundesliga-2007-hsv-david-jarolim|CM|A-|4
+bundesliga-2007-bremen-daniel-jensen|CM|A-|5
+bundesliga-2007-bremen-tim-borowski|CM|A-|6
+bundesliga-2007-bremen-diego|CAM|S|1
+bundesliga-2007-hsv-rafael-van-der-vaart|CAM|A+|2
+bundesliga-2007-wolfsburg-marcelinho|CAM|A|3
+bundesliga-2007-stuttgart-y-ld-ray-basturk|CAM|A-|4
+bundesliga-2007-schalke-ivan-rakitic|CAM|A-|5
+bundesliga-2007-bayern-franck-ribery|LW|S|1
+bundesliga-2007-hsv-piotr-trochowski|LW|A-|2
+bundesliga-2007-stuttgart-roberto-hilbert|RW|A-|1
+bundesliga-2007-bayern-hamit-alt-ntop|RW|A-|2
+bundesliga-2007-bayern-bastian-schweinsteiger|RW|A-|3
+bundesliga-2007-wolfsburg-ashkan-dejagah|RW|A-|4
+bundesliga-2007-bayern-luca-toni|ST|S|1
+bundesliga-2007-stuttgart-mario-gomez|ST|A+|2
+bundesliga-2007-bayern-miroslav-klose|ST|A+|3
+bundesliga-2007-schalke-kevin-kuranyi|ST|A+|4
+bundesliga-2007-hsv-ivica-olic|ST|A+|5
+bundesliga-2007-hertha-marko-pantelic|ST|A|6
+bundesliga-2007-bremen-markus-rosenberg|ST|A|7
+bundesliga-2007-dortmund-mladen-petric|ST|A|8
+bundesliga-2007-stuttgart-cacau|ST|A-|9
+bundesliga-2007-wolfsburg-grafite|ST|A-|10
+bundesliga-2007-dortmund-alexander-frei|ST|A-|11
+bundesliga-2007-bremen-hugo-almeida|ST|A-|12
+bundesliga-2007-hsv-paolo-guerrero|ST|A-|13
+새 진입: bundesliga-2007-hertha-jaroslav-drobny, bundesliga-2007-bayern-daniel-van-buyten, bundesliga-2007-stuttgart-matthieu-delpierre, bundesliga-2007-dortmund-dede, bundesliga-2007-bremen-clemens-fritz, bundesliga-2007-hsv-david-jarolim, bundesliga-2007-bremen-tim-borowski, bundesliga-2007-dortmund-alexander-frei
+이탈: bundesliga-2007-wolfsburg-diego-benaglio, bundesliga-2007-wolfsburg-christian-gentner, bundesliga-2007-hertha-raffael
+World Collection: 동일 대회 sourceEligibilityByCompetition.bundesliga 항목에 위 확정 Top Class만 qualified=true로 동기화, 진입/이탈은 위 ID 그대로. 동일인의 다른 대회 자격은 건드리지 말 것. 기존 world-index의 후보 신원 연결은 name+born 및 player-master 활용, 독립 worldTier, World Class rankings, Best XI, World Manager, Hall of Fame 변경 금지. 다른 대회 근거로 자격 유지할 수 있음.
+주요 판단: Ribéry 동료/기자 투표 및 공격 영향, Marseille 두 시즌 활약으로 S 승격; Diego 두 시즌 각 13골, 2007-08 11도움과 창조적 중심 S; Toni 24골 7도움, Fiorentina 이전 16·31골 S. Gómez 19골/23선발과 전년 14골 A+; Klose 10골 8도움, 이전 13·25골에 창출력 반영 A+; Kuranyi 15골 두 시즌 연속, Olic 14골과 압박 A+. van der Vaart 12골과 지속적 플레이메이킹 A+. Demichelis/Bordon/Mertesacker/Naldo는 당시 시즌 베스트팀 재인용 자료와 실제 수비 핵심, Lúcio는 전진 및 3년 일관성 A+. Rost의 34선발과 이전 시즌 HSV 안정, Kahn 26선발과 실점 억제, Neuer의 전년 강한 데뷔와 해당 시즌 기복 고려. Adler와 Rolfes는 동시대 베스트팀이지만 Leverkusen 부적격. Frings 11선발의 제약에도 이전 시즌 최상급 6번, A; Van Bommel의 압박/공수 균형과 Zé Roberto의 전개 역할 XI 선정. Hilbert는 30선발·4골 및 전년 7골로 RW 대표; Hamit 부상 및 기용량, Dejagah의 8골과 19선발을 감안. Dede의 다년간 안정성과 Lahm의 양측면 기술, Marcel Schäfer의 공격적 기여와 짧은 상위리그 이력 구별. 중하위권 선수는 포지션별 역할, 출전 안정 및 이전 시즌 기록을 종합하고 낮은 가용성을 곧바로 개인 부진으로 간주하지 않음. 외질은 2007-08의 제한적 역할만 반영 C+.
+실제 확인 출처 URL(검색 결과/열람 내용 및 고정 기준 저장소 자료; Kicker 원문 평점 직접 확인 불가):
+https://en.wikipedia.org/wiki/2007%E2%80%9308_Bundesliga
+https://www.bdfutbol.com/en/t/tger2007-08.html
+https://datencenter.dfb.de/en/competitions/bundesliga/seasons/2007-2008
+https://fbref.com/en/comps/20/2007-2008/2007-2008-Bundesliga-Stats
+https://www.weltfussball.de/wettbewerb/co12/deutschland-bundesliga/se579/2007-2008/statistik-scorer/
+https://www.weltfussball.de/wettbewerb/co12/se580/2006-2007/statistik-scorer/
+https://www.weltfussball.de/wettbewerb/co12/se4034/statistik-scorer/
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2006-2007/top_scorer
+https://fcbayern.com/en/club/honours/german-championship/season-2007-2008
+https://www.footballcritic.com/season-reviews/brilliant-bayern-win-with-best-ever-defensive-record-bundesliga-in-2007-08/125
+https://ge.globo.com/Esportes/Noticias/Futebol/alemao/0%2C%2CMUL535851-9843%2C00.html
+https://www.oe24.at/sport/fussball/ribery-deutschlands-spieler-des-jahres/357767
+https://fbref.com/en/players/f61c7c4e/
+https://www.rsssf.org/players/tonidata.html
+https://www.uefa.com/news-media/news/01bd-0f848eb1298a-a1086084cbc4-1000--frings-is-king-in-germany/
+https://www.uefa.com/news-media/news/01c7-0e6ebc755dd9-346c606efda5-1000--magath-steeled-to-test-bayern-mettle/
+https://www.uefa.com/uefaeuropaleague/news/01d2-0e700f23a7f6-b25556c0e36c-1000--tough-groups-for-former-champions/
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/europapokal/champions-league-20082009/
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20072008/
+https://www.bdfutbol.com/en/j/j8572.html?manager=1
+https://datencenter.dfb.de/personen/mesut-oezil/spieler
+https://fbref.com/en/players/9889b832/matchlogs/2007-2008/Collin-Benjamin-Match-Logs
+https://fbref.com/en/squads/4eaa11d7/2007-2008/roster/Wolfsburg-Roster-Details
+https://www.national-football-teams.com/club/961/2007/Vfl_Wolfsburg.html
+https://www.uefa.com/news/0235-0e74f8dae8d9-96547a2948bb-1000--club-facts-schalke/
+https://classic.comunio.de/external/phpBB2/viewtopic.php?p=2648748
+https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/bundesliga-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/world-index.json
+수정 전담 GPT 실행 지시: 1 최신 main과 확정 수정사항 대조(기준 SHA 이후 무관한 변경 보존). 2 확정 평가값만 반영. 3 관련 데이터 동기화, 선수 시즌 메타/후보/Top Class/Best XI 및 감독 시즌 evaluations+통합 edition 일치, A0/B0/C0 제거; 근거 및 기타 데이터 보존. 4 다른 대회 및 정상 데이터 보호. 5 데이터 정합성, 티어, 연속 순위, Best XI, 감독 데이터 검증. 6 테스트 수행. 7 커밋 및 PR 생성. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 반영·배포 확인. 평가 전담 GPT는 실행하지 않음.

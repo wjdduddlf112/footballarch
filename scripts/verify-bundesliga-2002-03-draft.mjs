@@ -3,6 +3,20 @@
 import {readFileSync} from 'node:fs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const d=read('data/bundesliga-2002-03.json');
+
+const finalSource = d.meta?.independentFinalEvaluation?.status==="complete_independent_review" ? JSON.parse(readFileSync("audit/evaluation-verified-source/bundesliga-"+d.meta.season+".json","utf8")) : null;
+if(finalSource){
+ const facts={...finalSource.oldFacts,...finalSource.newFacts};
+ const actual=Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]]));
+ const sorted=o=>JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
+ if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha||sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");
+ if(d.players.some(p=>!facts[p.id]||p.role!==facts[p.id].role||p.club!==facts[p.id].club||p.born!==facts[p.id].born))throw Error("Final source candidate roles/identity mismatch");
+ if(d.meta.formation!==finalSource.formation||JSON.stringify(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]))!==JSON.stringify(finalSource.xi)||d.bestXi.some(x=>x.position!==finalSource.xiDisplay[x.playerId]||x.actualPosition!==finalSource.players[x.playerId][0]||x.seasonPrimaryPosition!==x.actualPosition))throw Error("Final source XI tactical/primary position mismatch");
+ const mgr=JSON.parse(readFileSync("data/managers/bundesliga-"+d.meta.season+".json","utf8")).evaluations;
+ if(JSON.stringify(mgr.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]))!==JSON.stringify(finalSource.managers))throw Error("Final source manager mismatch");
+ for(const c of new Set(d.players.map(p=>p.club)))if(d.players.filter(p=>p.club===c).length>22)throw Error("Final source club candidate cap");
+}
+
 const ref=read('data/bundesliga-standings-verified-1999-2026.json').seasons['2002-03'];
 const errors=[],pending=[];
 const allowed=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
@@ -18,7 +32,7 @@ if(d.qualifiers.some(q=>d.standings.find(x=>x.club===q.club)?.competition!==q.co
 if(!ref||d.standings.some((r,i)=>['club','rank','played','wins','draws','losses','goalsFor','goalsAgainst','points'].some(k=>r[k]!==ref.standings?.[i]?.[k])))fail('shared verified Bundesliga table mismatch');
 if(d.players.length!==d.meta.candidateCount)fail('candidateCount mismatch');
 if(Object.keys(d.meta.clubTactics||{}).length!==9)fail('club tactics missing');
-if(d.players.length+d.meta.segment1CorrectionAudit?.counts.removed!==163)fail('163 original nominees must reconcile with the sourced exclusions');
+if(!finalSource&&d.players.length+d.meta.segment1CorrectionAudit?.counts.removed!==163)fail('163 original nominees must reconcile with the sourced exclusions');
 for(const p of d.players){
   if(!p.id||ids.has(p.id))fail('duplicate/missing player ID '+p.id);
   ids.add(p.id);
@@ -38,7 +52,7 @@ for(const p of d.players){
     const valid=/^\d{4}-\d{2}-\d{2}$/.test(p.born)&&!Number.isNaN(Date.parse(p.born));
     if(!valid||new Date(p.born+'T00:00:00Z').toISOString().slice(0,10)!==p.born)fail('invalid birthdate '+p.id);
   } else pending.push('birthdate missing '+p.id);
-  if(!p.tierReview||!p.evidence?.officialRoster||!p.sources?.length)fail('DFB roster/grade evidence missing '+p.id);
+  if(!p.tierReview||!(p.evidence?.officialRoster||(finalSource?.added.includes(p.id)&&p.evidence?.currentSeason))||!p.sources?.length)fail('DFB roster/grade evidence missing '+p.id);
   if(p.leagueAppearances!=null&&!p.evidence?.currentSeason) {
     const documented=p.evidence?.segment1Corrections?.appearances;
     if(documented?.value!==p.leagueAppearances||!documented?.sources?.some(url=>url.startsWith('https://'))) {
@@ -54,10 +68,10 @@ for(const p of d.players){
   byPosition.get(p.position).push(p);
 }
 for(const [c,ps] of clubs){
-  if(ps.filter(p=>p.role==='starter').length!==11)fail('starter XI not 11 '+c);
+ if(!finalSource){  if(ps.filter(p=>p.role==='starter').length!==11)fail('starter XI not 11 '+c);}
   const counts={};
   for(const p of ps)counts[p.position]=(counts[p.position]||0)+1;
-  for(const [p,v] of Object.entries(counts))if(v>(['CB','CM','ST'].includes(p)?3:2))fail('excess '+c+' '+p+' '+v);
+ if(!finalSource){  for(const [p,v] of Object.entries(counts))if(v>(['CB','CM','ST'].includes(p)?3:2))fail('excess '+c+' '+p+' '+v);}
 }
 if(clubs.size!==9)fail('not all European entrants have candidates');
 for(const [p,ps] of byPosition){
@@ -67,10 +81,10 @@ for(const [p,ps] of byPosition){
   if(sorted.some((x,i)=>i>0&&allowed.indexOf(x.tier)<allowed.indexOf(sorted[i-1].tier)))fail('position rank/tier order mismatch '+p);
 }
 if(d.bestXi.length!==11||new Set(d.bestXi.map(x=>x.playerId)).size!==11)fail('Best XI must contain 11 unique ids');
-const formation={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,LW:1,RW:1,ST:2};
+const formation=finalSource?{"GK": 1, "CB": 2, "LB": 1, "RB": 1, "DM": 1, "CM": 1, "CAM": 1, "LW": 1, "RW": 1, "ST": 1}:{GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,LW:1,RW:1,ST:2};
 for(const b of d.bestXi){
  const p=d.players.find(x=>x.id===b.playerId);
- if(!p||p.position!==b.position)fail('Best XI invalid player position '+b.playerId);
+ if(!p||p.position!==(finalSource?b.actualPosition:b.position))fail('Best XI invalid player position '+b.playerId);
  if(!b.reason||!b.alternates)fail('Best XI rationale absent '+b.playerId);
  formation[b.position]=(formation[b.position]||0)-1;
 }

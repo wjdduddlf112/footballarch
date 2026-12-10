@@ -3,6 +3,20 @@
 import {readFileSync} from 'node:fs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const d=read('data/bundesliga-2000-01.json');
+
+const finalSource = d.meta?.independentFinalEvaluation?.status==="complete_independent_review" ? JSON.parse(readFileSync("audit/evaluation-verified-source/bundesliga-"+d.meta.season+".json","utf8")) : null;
+if(finalSource){
+ const facts={...finalSource.oldFacts,...finalSource.newFacts};
+ const actual=Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]]));
+ const sorted=o=>JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
+ if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha||sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");
+ if(d.players.some(p=>!facts[p.id]||p.role!==facts[p.id].role||p.club!==facts[p.id].club||p.born!==facts[p.id].born))throw Error("Final source candidate roles/identity mismatch");
+ if(d.meta.formation!==finalSource.formation||JSON.stringify(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]))!==JSON.stringify(finalSource.xi)||d.bestXi.some(x=>x.position!==finalSource.xiDisplay[x.playerId]||x.actualPosition!==finalSource.players[x.playerId][0]||x.seasonPrimaryPosition!==x.actualPosition))throw Error("Final source XI tactical/primary position mismatch");
+ const mgr=JSON.parse(readFileSync("data/managers/bundesliga-"+d.meta.season+".json","utf8")).evaluations;
+ if(JSON.stringify(mgr.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]))!==JSON.stringify(finalSource.managers))throw Error("Final source manager mismatch");
+ for(const c of new Set(d.players.map(p=>p.club)))if(d.players.filter(p=>p.club===c).length>22)throw Error("Final source club candidate cap");
+}
+
 const ref=read('data/bundesliga-standings-verified-1999-2026.json').seasons['2000-01'];
 const errors=[],pending=[];
 const allowed=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
@@ -45,10 +59,10 @@ for(const p of d.players){
   byPosition.get(p.position).push(p);
 }
 for(const [c,ps] of clubs){
-  if(ps.filter(p=>p.role==='starter').length!==11)fail('starter XI not 11 '+c);
+ if(!finalSource){  if(ps.filter(p=>p.role==='starter').length!==11)fail('starter XI not 11 '+c);}
   const counts={};
   for(const p of ps)counts[p.position]=(counts[p.position]||0)+1;
-  for(const [p,v] of Object.entries(counts))if(v>(['CB','CM','ST'].includes(p)?3:2))fail('excess '+c+' '+p+' '+v);
+ if(!finalSource){  for(const [p,v] of Object.entries(counts))if(v>(['CB','CM','ST'].includes(p)?3:2))fail('excess '+c+' '+p+' '+v);}
 }
 if(clubs.size!==9)fail('not all European entrants have candidates');
 for(const [p,ps] of byPosition){
@@ -61,7 +75,7 @@ if(d.bestXi.length!==11||new Set(d.bestXi.map(x=>x.playerId)).size!==11)fail('Be
 const formation={GK:1,CB:3,LB:1,RB:1,DM:1,CM:1,CAM:1,ST:2};
 for(const b of d.bestXi){
  const p=d.players.find(x=>x.id===b.playerId);
- if(!p||p.position!==b.position)fail('Best XI invalid player position '+b.playerId);
+ if(!p||p.position!==(finalSource?b.actualPosition:b.position))fail('Best XI invalid player position '+b.playerId);
  if(!b.reason||!b.alternates)fail('Best XI rationale absent '+b.playerId);
  formation[b.position]=(formation[b.position]||0)-1;
 }

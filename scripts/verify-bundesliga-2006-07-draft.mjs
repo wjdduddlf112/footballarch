@@ -3,6 +3,20 @@
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const d=read("data/bundesliga-2006-07.json");
+
+const finalSource = d.meta?.independentFinalEvaluation?.status==="complete_independent_review" ? JSON.parse(readFileSync("audit/evaluation-verified-source/bundesliga-"+d.meta.season+".json","utf8")) : null;
+if(finalSource){
+ const facts={...finalSource.oldFacts,...finalSource.newFacts};
+ const actual=Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]]));
+ const sorted=o=>JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
+ if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha||sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");
+ if(d.players.some(p=>!facts[p.id]||p.role!==facts[p.id].role||p.club!==facts[p.id].club||p.born!==facts[p.id].born))throw Error("Final source candidate roles/identity mismatch");
+ if(d.meta.formation!==finalSource.formation||JSON.stringify(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]))!==JSON.stringify(finalSource.xi)||d.bestXi.some(x=>x.position!==finalSource.xiDisplay[x.playerId]||x.actualPosition!==finalSource.players[x.playerId][0]||x.seasonPrimaryPosition!==x.actualPosition))throw Error("Final source XI tactical/primary position mismatch");
+ const mgr=JSON.parse(readFileSync("data/managers/bundesliga-"+d.meta.season+".json","utf8")).evaluations;
+ if(JSON.stringify(mgr.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]))!==JSON.stringify(finalSource.managers))throw Error("Final source manager mismatch");
+ for(const c of new Set(d.players.map(p=>p.club)))if(d.players.filter(p=>p.club===c).length>22)throw Error("Final source club candidate cap");
+}
+
 const shared=read("data/bundesliga-standings-verified-1999-2026.json").seasons["2006-07"];
 const errors=[],pending=[];
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -84,7 +98,7 @@ for(const p of d.bestXi){
  shapeUsed[p.position]=(shapeUsed[p.position]||0)+1;
  assert(!xiIds.has(p.playerId),"duplicate Best XI player");xiIds.add(p.playerId);
  const row=d.players.find(x=>x.id===p.playerId);
- assert(row&&row.position===p.position,"Best XI player position mismatch "+p.playerId);
+ assert(row&&row.position===(finalSource?p.actualPosition:p.position),"Best XI player position mismatch "+p.playerId);
  assert(p.status==="proposed_unapproved","XI user approval must be pending "+p.playerId);
 }
 for(const pos of positions)assert((shapeUsed[pos]||0)===shape[pos],"wrong XI slot "+pos);

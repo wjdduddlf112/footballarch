@@ -1,0 +1,390 @@
+STATUS: COMPLETE
+Bundesliga 1999-00 | football-archive-evaluation-v1
+repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: 9544e5e4462e5b24864c506c5e4011b8fecec14f
+실제 반영 대상: data/bundesliga-1999-00.json (blob b215a55354c44ce3ac514a55c8894ca9f0d86b4a), data/managers/bundesliga-1999-00.json (blob 4beb086971cff3dea5ba006bf72a7e00a57f89ef), data/manager-assessments.json (blob 32f71cfd21e29f9d32a918badd3cdf91aa021594), data/world-index.json (blob a6a9c58d80c8595fc2952c06dff654a37ab9ade8, 후보 연결만). 신규 신원은 data/player-master.json 및 data/players 실제 구조와 중복 대조 후 연결. data/manager-master.json 신원 확인용, 수정 불필요. world-candidate-ratings.json.gz의 확정 World 평가 불변.
+기존 후보 125명, 신규 5명, 전체 130명 평가 130명. 유지 25, 변경 100(순위 포함), 추가 5, 제외 0, 미평가 0. 감독 적격 9/평가 9, 단기 대행 제외 1. 감독 시즌 파일 평가 배열 기존 0 -> 9 신규; 통합 draft 대비 변경 7명, 유지 2명.
+적격 9팀: Bayern, Leverkusen, HSV, 1860 München(UCL 예선 탈락 후 UEFA Cup), Kaiserslautern, Hertha, Bremen(컵 승계), Stuttgart(Intertoto 및 UEFA Cup), Wolfsburg(Intertoto). UECL 미존재. 다음 시즌 경기력은 미가산.
+기존 후보 슬롯을 전수 검토하고 명백한 누락만 보완. 기존 3CB 표기는 실제 3백에서 리베로 별도 역할을 인정하며 기존 후보를 기계적으로 삭제하지 않음. Santa Cruz/Brdarić는 기존 ST 슬롯 경쟁에서 제외 유지. Reich는 26경기 중 7선발, 추가 우선순위 낮음. Ramzy는 기존 CB 후보 슬롯 경쟁상 제외 유지(개인 부진 의미 아님).
+평가 방법: 1999-00/98-99/97-98 60/30/10 정성 가중, 시즌 파일의 개인별 출전/선발/분/득점/직전 시즌 기록과 동시대 kicker 분류, 공통 자료 및 전문 지식 활용. 해외 이전 시즌은 확보한 자료와 알려진 실제 역할을 반영; 미확인 수치 생성하지 않음. kicker 반기 평가는 국가대표 등 다른 경기 포함 가능하여 리그 평가의 보조 근거로만 사용. 모든 후보에 일률적 개별 평점 및 모든 경기 위치 검증을 실시하지 않았으며, 아래 포지션은 실제 주 역할에 대한 최선의 판단. 팀 순위 직접 가산 없음.
+[전체 최종 선수 평가: position | rank | tier | id | name]
+GK | 1 | S | bundesliga-1999-bayern-oliver-kahn | Oliver Kahn
+GK | 2 | A+ | bundesliga-1999-hsv-hans-jorg-butt | Hans-Jörg Butt
+GK | 3 | A | bundesliga-1999-bremen-frank-rost | Frank Rost
+GK | 4 | A | bundesliga-1999-hertha-gabor-kiraly | Gábor Király
+GK | 5 | A- | bundesliga-1999-wolfsburg-claus-reitmaier | Claus Reitmaier
+GK | 6 | A- | bundesliga-1999-munich1860-daniel-hoffmann | Daniel Hoffmann
+GK | 7 | B+ | bundesliga-1999-leverkusen-adam-matysek | Adam Matysek
+GK | 8 | B+ | bundesliga-1999-stuttgart-franz-wohlfahrt | Franz Wohlfahrt
+GK | 9 | B+ | bundesliga-1999-kaiserslautern-andreas-reinke | Andreas Reinke
+GK | 10 | B | bundesliga-1999-kaiserslautern-georg-koch | Georg Koch
+GK | 11 | C+ | bundesliga-1999-hertha-christian-fiedler | Christian Fiedler
+GK | 12 | C+ | bundesliga-1999-bayern-bernd-dreher | Bernd Dreher
+GK | 13 | C+ | bundesliga-1999-stuttgart-timo-hildebrand | Timo Hildebrand
+GK | 14 | C | bundesliga-1999-munich1860-michael-hofmann | Michael Hofmann
+GK | 15 | C | bundesliga-1999-leverkusen-frank-juric | Frank Juric
+CB | 1 | A+ | bundesliga-1999-leverkusen-jens-nowotny | Jens Nowotny
+CB | 2 | A | bundesliga-1999-hsv-nico-jan-hoogma | Nico-Jan Hoogma
+CB | 3 | A | bundesliga-1999-bayern-lothar-matthaus | Lothar Matthäus
+CB | 4 | A | bundesliga-1999-bayern-thomas-linke | Thomas Linke
+CB | 5 | A | bundesliga-1999-leverkusen-robert-kovac | Robert Kovač
+CB | 6 | A | bundesliga-1999-bayern-samuel-kuffour | Samuel Kuffour
+CB | 7 | A- | bundesliga-1999-bremen-frank-baumann | Frank Baumann
+CB | 8 | A- | bundesliga-1999-munich1860-ned-zelic | Ned Zelić
+CB | 9 | A- | bundesliga-1999-kaiserslautern-harry-koch | Harry Koch
+CB | 10 | A- | bundesliga-1999-stuttgart-marcelo-bordon | Marcelo Bordon
+CB | 11 | A- | bundesliga-1999-hsv-andrej-panadic | Andrej Panadić
+CB | 12 | B+ | bundesliga-1999-hsv-ingo-hertzsch | Ingo Hertzsch
+CB | 13 | B+ | bundesliga-1999-kaiserslautern-michael-schj-nberg | Michael Schjønberg
+CB | 14 | B+ | bundesliga-1999-leverkusen-boris-zivkovic | Boris Živković
+CB | 15 | B+ | bundesliga-1999-munich1860-marco-kurz | Marco Kurz
+CB | 16 | B+ | bundesliga-1999-wolfsburg-waldemar-kryger | Waldemar Kryger
+CB | 17 | B+ | bundesliga-1999-kaiserslautern-jeff-strasser | Jeff Strasser
+CB | 18 | B+ | bundesliga-1999-bayern-patrik-andersson | Patrik Andersson
+CB | 19 | B+ | bundesliga-1999-hertha-dick-van-burik | Dick van Burik
+CB | 20 | B+ | bundesliga-1999-munich1860-martin-stranzl | Martin Stranzl
+CB | 21 | B | bundesliga-1999-wolfsburg-claus-thomsen | Claus Thomsen
+CB | 22 | B | bundesliga-1999-stuttgart-thomas-berthold | Thomas Berthold
+CB | 23 | B | bundesliga-1999-bremen-bernhard-trares | Bernhard Trares
+CB | 24 | B | bundesliga-1999-wolfsburg-marino-biliskov | Marino Biliškov
+CB | 25 | B | bundesliga-1999-munich1860-holger-greilich | Holger Greilich
+CB | 26 | B | bundesliga-1999-wolfsburg-marcel-maltritz | Marcel Maltritz
+LB | 1 | A+ | bundesliga-1999-bayern-bixente-lizarazu | Bixente Lizarazu
+LB | 2 | A- | bundesliga-1999-bayern-michael-tarnat | Michael Tarnat
+LB | 3 | B+ | bundesliga-1999-stuttgart-heiko-gerber | Heiko Gerber
+LB | 4 | B+ | bundesliga-1999-wolfsburg-patrick-weiser | Patrick Weiser
+LB | 5 | B+ | bundesliga-1999-bremen-andree-wiedener | Andree Wiedener
+LB | 6 | B+ | bundesliga-1999-hsv-bernd-hollerbach | Bernd Hollerbach
+LB | 7 | B | bundesliga-1999-stuttgart-bradley-carnell | Bradley Carnell
+RB | 1 | A | bundesliga-1999-bayern-markus-babbel | Markus Babbel
+RB | 2 | A- | bundesliga-1999-hsv-mehdi-mahdavikia | Mehdi Mahdavikia
+RB | 3 | B+ | bundesliga-1999-hertha-marko-rehmer | Marko Rehmer
+RB | 4 | B+ | bundesliga-1999-wolfsburg-zoltan-sebescen | Zoltan Sebescen
+RB | 5 | B+ | bundesliga-1999-bremen-razundara-tjikuzu | Razundara Tjikuzu
+RB | 6 | B+ | bundesliga-1999-munich1860-stephan-pa-lack | Stephan Paßlack
+RB | 7 | B | bundesliga-1999-hertha-hendrik-herzog | Hendrik Herzog
+RB | 8 | B | bundesliga-1999-stuttgart-jens-keller | Jens Keller
+DM | 1 | S | bundesliga-1999-leverkusen-emerson | Emerson
+DM | 2 | A | bundesliga-1999-bayern-jens-jeremies | Jens Jeremies
+DM | 3 | A | bundesliga-1999-hsv-niko-kovac | Niko Kovač
+DM | 4 | A | bundesliga-1999-kaiserslautern-ciriaco-sforza | Ciriaco Sforza
+DM | 5 | A | bundesliga-1999-stuttgart-zvonimir-soldo | Zvonimir Soldo
+DM | 6 | A- | bundesliga-1999-leverkusen-carsten-ramelow | Carsten Ramelow
+DM | 7 | A- | bundesliga-1999-stuttgart-pablo-thiam | Pablo Thiam
+DM | 8 | B+ | bundesliga-1999-bremen-dieter-eilts | Dieter Eilts
+DM | 9 | B+ | bundesliga-1999-hsv-thomas-gravesen | Thomas Gravesen
+DM | 10 | B+ | bundesliga-1999-hertha-eyjolfur-sverrisson | Eyjólfur Sverrisson
+DM | 11 | B | bundesliga-1999-bayern-thorsten-fink | Thorsten Fink
+DM | 12 | B | bundesliga-1999-munich1860-roman-tyce | Roman Týce
+DM | 13 | B | bundesliga-1999-bremen-raphael-wicky | Raphaël Wicky
+DM | 14 | B | bundesliga-1999-wolfsburg-charles-akonnor | Charles Akonnor
+CM | 1 | S | bundesliga-1999-bayern-stefan-effenberg | Stefan Effenberg
+CM | 2 | A+ | bundesliga-1999-leverkusen-stefan-beinlich | Stefan Beinlich
+CM | 3 | A- | bundesliga-1999-leverkusen-michael-ballack | Michael Ballack
+CM | 4 | B+ | bundesliga-1999-wolfsburg-krzysztof-nowak | Krzysztof Nowak
+CM | 5 | B+ | bundesliga-1999-hertha-andreas-schmidt | Andreas Schmidt
+CM | 6 | B+ | bundesliga-1999-stuttgart-krisztian-lisztes | Krisztián Lisztes
+CM | 7 | B | bundesliga-1999-kaiserslautern-marian-hristov | Marian Hristov
+CM | 8 | B | bundesliga-1999-kaiserslautern-andreas-buck | Andreas Buck
+CM | 9 | B | bundesliga-1999-bremen-jurij-maximow | Jurij Maximow
+CM | 10 | B | bundesliga-1999-munich1860-filip-tapalovic | Filip Tapalović
+CM | 11 | B | bundesliga-1999-wolfsburg-brian-o-neil | Brian O'Neil
+CM | 12 | B- | bundesliga-1999-munich1860-daniel-borimirow | Daniel Borimirow
+CM | 13 | B- | bundesliga-1999-bremen-christoph-dabrowski | Christoph Dabrowski
+CM | 14 | C+ | bundesliga-1999-hsv-fabian-ernst | Fabian Ernst
+CAM | 1 | A+ | bundesliga-1999-kaiserslautern-youri-djorkaeff | Youri Djorkaeff
+CAM | 2 | A | bundesliga-1999-stuttgart-krassimir-balakow | Krassimir Balakow
+CAM | 3 | A | bundesliga-1999-munich1860-thomas-ha-ler | Thomas Häßler
+CAM | 4 | A | bundesliga-1999-hsv-rodolfo-cardoso | Rodolfo Cardoso
+CAM | 5 | A | bundesliga-1999-bayern-mehmet-scholl | Mehmet Scholl
+CAM | 6 | A- | bundesliga-1999-bremen-andreas-herzog | Andreas Herzog
+CAM | 7 | A- | bundesliga-1999-hertha-dariusz-wosz | Dariusz Wosz
+CAM | 8 | B+ | bundesliga-1999-kaiserslautern-ratinho | Ratinho
+LW | 1 | A+ | bundesliga-1999-leverkusen-ze-roberto | Zé Roberto
+LW | 2 | A | bundesliga-1999-bremen-marco-bode | Marco Bode
+LW | 3 | A- | bundesliga-1999-wolfsburg-dorinel-munteanu | Dorinel Munteanu
+LW | 4 | B | bundesliga-1999-hertha-michael-hartmann | Michael Hartmann
+RW | 1 | A | bundesliga-1999-bayern-hasan-salihamidzic | Hasan Salihamidžić
+RW | 2 | A- | bundesliga-1999-leverkusen-bernd-schneider | Bernd Schneider
+RW | 3 | A- | bundesliga-1999-hertha-sebastian-deisler | Sebastian Deisler
+RW | 4 | B+ | bundesliga-1999-munich1860-harald-cerny | Harald Cerny
+RW | 5 | B+ | bundesliga-1999-bremen-torsten-frings | Torsten Frings
+RW | 6 | B+ | bundesliga-1999-kaiserslautern-mario-basler | Mario Basler
+RW | 7 | B | bundesliga-1999-wolfsburg-frank-greiner | Frank Greiner
+RW | 8 | B | bundesliga-1999-stuttgart-roberto-pinto | Roberto Pinto
+RW | 9 | C+ | bundesliga-1999-leverkusen-robson-ponte | Robson Ponte
+ST | 1 | A+ | bundesliga-1999-leverkusen-ulf-kirsten | Ulf Kirsten
+ST | 2 | A+ | bundesliga-1999-bayern-giovane-elber | Giovane Élber
+ST | 3 | A+ | bundesliga-1999-bayern-paulo-sergio | Paulo Sérgio
+ST | 4 | A | bundesliga-1999-munich1860-martin-max | Martin Max
+ST | 5 | A | bundesliga-1999-hertha-michael-preetz | Michael Preetz
+ST | 6 | A- | bundesliga-1999-wolfsburg-jonathan-akpoborie | Jonathan Akpoborie
+ST | 7 | A- | bundesliga-1999-bayern-carsten-jancker | Carsten Jancker
+ST | 8 | A- | bundesliga-1999-bremen-ailton | Aílton
+ST | 9 | B+ | bundesliga-1999-bremen-claudio-pizarro | Claudio Pizarro
+ST | 10 | B+ | bundesliga-1999-hsv-roy-prager | Roy Präger
+ST | 11 | B+ | bundesliga-1999-wolfsburg-andrzej-juskowiak | Andrzej Juskowiak
+ST | 12 | B+ | bundesliga-1999-hsv-anthony-yeboah | Anthony Yeboah
+ST | 13 | B+ | bundesliga-1999-leverkusen-oliver-neuville | Oliver Neuville
+ST | 14 | B+ | bundesliga-1999-leverkusen-paulo-rink | Paulo Rink
+ST | 15 | B+ | bundesliga-1999-kaiserslautern-jorgen-pettersson | Jörgen Pettersson
+ST | 16 | B+ | bundesliga-1999-kaiserslautern-olaf-marschall | Olaf Marschall
+ST | 17 | B | bundesliga-1999-stuttgart-ioan-viorel-ganea | Ioan Viorel Ganea
+ST | 18 | B | bundesliga-1999-stuttgart-sean-dundee | Sean Dundee
+ST | 19 | B- | bundesliga-1999-munich1860-bernhard-winkler | Bernhard Winkler
+ST | 20 | B- | bundesliga-1999-hertha-ali-daei | Ali Daei
+ST | 21 | B- | bundesliga-1999-hertha-alex-alves | Alex Alves
+ST | 22 | C+ | bundesliga-1999-bremen-rade-bogdanovic | Rade Bogdanović
+ST | 23 | C+ | bundesliga-1999-kaiserslautern-igli-tare | Igli Tare
+ST | 24 | C+ | bundesliga-1999-stuttgart-pavel-kuka | Pavel Kuka
+ST | 25 | C+ | bundesliga-1999-wolfsburg-jurgen-rische | Jürgen Rische
+[기존값 변경: name | id | old position/tier/rank -> new]
+Frank Rost | bundesliga-1999-bremen-frank-rost | GK/B+/5 -> GK/A/3
+Gábor Király | bundesliga-1999-hertha-gabor-kiraly | GK/A/3 -> GK/A/4
+Claus Reitmaier | bundesliga-1999-wolfsburg-claus-reitmaier | GK/B+/4 -> GK/A-/5
+Daniel Hoffmann | bundesliga-1999-munich1860-daniel-hoffmann | GK/B+/7 -> GK/A-/6
+Adam Matysek | bundesliga-1999-leverkusen-adam-matysek | GK/B+/6 -> GK/B+/7
+Franz Wohlfahrt | bundesliga-1999-stuttgart-franz-wohlfahrt | GK/B/8 -> GK/B+/8
+Andreas Reinke | bundesliga-1999-kaiserslautern-andreas-reinke | GK/B/9 -> GK/B+/9
+Georg Koch | bundesliga-1999-kaiserslautern-georg-koch | GK/C+/10 -> GK/B/10
+Michael Hofmann | bundesliga-1999-munich1860-michael-hofmann | GK/C/15 -> GK/C/14
+Frank Juric | bundesliga-1999-leverkusen-frank-juric | GK/C/14 -> GK/C/15
+Robert Kovač | bundesliga-1999-leverkusen-robert-kovac | CB/A/3 -> CB/A/5
+Samuel Kuffour | bundesliga-1999-bayern-samuel-kuffour | CB/A-/6 -> CB/A/6
+Frank Baumann | bundesliga-1999-bremen-frank-baumann | CB/A-/5 -> CB/A-/7
+Harry Koch | bundesliga-1999-kaiserslautern-harry-koch | CB/B+/7 -> CB/A-/9
+Marcelo Bordon | bundesliga-1999-stuttgart-marcelo-bordon | CB/B+/16 -> CB/A-/10
+Andrej Panadić | bundesliga-1999-hsv-andrej-panadic | CB/B+/13 -> CB/A-/11
+Ingo Hertzsch | bundesliga-1999-hsv-ingo-hertzsch | CB/B+/10 -> CB/B+/12
+Michael Schjønberg | bundesliga-1999-kaiserslautern-michael-schj-nberg | CB/B+/9 -> CB/B+/13
+Boris Živković | bundesliga-1999-leverkusen-boris-zivkovic | CB/B+/12 -> CB/B+/14
+Marco Kurz | bundesliga-1999-munich1860-marco-kurz | CB/B+/14 -> CB/B+/15
+Waldemar Kryger | bundesliga-1999-wolfsburg-waldemar-kryger | LB/B/4 -> CB/B+/16
+Jeff Strasser | bundesliga-1999-kaiserslautern-jeff-strasser | CB/B+/8 -> CB/B+/17
+Patrik Andersson | bundesliga-1999-bayern-patrik-andersson | CB/B+/17 -> CB/B+/18
+Dick van Burik | bundesliga-1999-hertha-dick-van-burik | CB/B+/15 -> CB/B+/19
+Martin Stranzl | bundesliga-1999-munich1860-martin-stranzl | CB/B/22 -> CB/B+/20
+Claus Thomsen | bundesliga-1999-wolfsburg-claus-thomsen | CB/B/18 -> CB/B/21
+Thomas Berthold | bundesliga-1999-stuttgart-thomas-berthold | CB/B/21 -> CB/B/22
+Marino Biliškov | bundesliga-1999-wolfsburg-marino-biliskov | CB/B/19 -> CB/B/24
+Holger Greilich | bundesliga-1999-munich1860-holger-greilich | CB/B/24 -> CB/B/25
+Marcel Maltritz | bundesliga-1999-wolfsburg-marcel-maltritz | CB/B/20 -> CB/B/26
+Michael Tarnat | bundesliga-1999-bayern-michael-tarnat | LB/B+/2 -> LB/A-/2
+Patrick Weiser | bundesliga-1999-wolfsburg-patrick-weiser | RB/B+/4 -> LB/B+/4
+Andree Wiedener | bundesliga-1999-bremen-andree-wiedener | RB/B/7 -> LB/B+/5
+Bernd Hollerbach | bundesliga-1999-hsv-bernd-hollerbach | LB/B/6 -> LB/B+/6
+Bradley Carnell | bundesliga-1999-stuttgart-bradley-carnell | LB/B/5 -> LB/B/7
+Marko Rehmer | bundesliga-1999-hertha-marko-rehmer | CB/B+/11 -> RB/B+/3
+Zoltan Sebescen | bundesliga-1999-wolfsburg-zoltan-sebescen | RB/B+/3 -> RB/B+/4
+Stephan Paßlack | bundesliga-1999-munich1860-stephan-pa-lack | RB/B+/5 -> RB/B+/6
+Hendrik Herzog | bundesliga-1999-hertha-hendrik-herzog | RB/B/6 -> RB/B/7
+Emerson | bundesliga-1999-leverkusen-emerson | DM/A+/2 -> DM/S/1
+Jens Jeremies | bundesliga-1999-bayern-jens-jeremies | DM/A+/1 -> DM/A/2
+Niko Kovač | bundesliga-1999-hsv-niko-kovac | DM/A-/5 -> DM/A/3
+Ciriaco Sforza | bundesliga-1999-kaiserslautern-ciriaco-sforza | DM/A/3 -> DM/A/4
+Zvonimir Soldo | bundesliga-1999-stuttgart-zvonimir-soldo | DM/A-/7 -> DM/A/5
+Carsten Ramelow | bundesliga-1999-leverkusen-carsten-ramelow | DM/A/4 -> DM/A-/6
+Pablo Thiam | bundesliga-1999-stuttgart-pablo-thiam | DM/B+/9 -> DM/A-/7
+Dieter Eilts | bundesliga-1999-bremen-dieter-eilts | DM/A-/6 -> DM/B+/8
+Thomas Gravesen | bundesliga-1999-hsv-thomas-gravesen | DM/B+/10 -> DM/B+/9
+Eyjólfur Sverrisson | bundesliga-1999-hertha-eyjolfur-sverrisson | DM/B+/8 -> DM/B+/10
+Thorsten Fink | bundesliga-1999-bayern-thorsten-fink | DM/B/12 -> DM/B/11
+Roman Týce | bundesliga-1999-munich1860-roman-tyce | DM/B+/11 -> DM/B/12
+Charles Akonnor | bundesliga-1999-wolfsburg-charles-akonnor | DM/B/13 -> DM/B/14
+Stefan Beinlich | bundesliga-1999-leverkusen-stefan-beinlich | CM/A/2 -> CM/A+/2
+Michael Ballack | bundesliga-1999-leverkusen-michael-ballack | CM/B+/3 -> CM/A-/3
+Andreas Schmidt | bundesliga-1999-hertha-andreas-schmidt | CM/B+/6 -> CM/B+/5
+Krisztián Lisztes | bundesliga-1999-stuttgart-krisztian-lisztes | CM/B+/7 -> CM/B+/6
+Marian Hristov | bundesliga-1999-kaiserslautern-marian-hristov | CM/B/13 -> CM/B/7
+Andreas Buck | bundesliga-1999-kaiserslautern-andreas-buck | CM/B/11 -> CM/B/8
+Jurij Maximow | bundesliga-1999-bremen-jurij-maximow | CM/B/8 -> CM/B/9
+Filip Tapalović | bundesliga-1999-munich1860-filip-tapalovic | CM/B/12 -> CM/B/10
+Brian O'Neil | bundesliga-1999-wolfsburg-brian-o-neil | CM/B/9 -> CM/B/11
+Daniel Borimirow | bundesliga-1999-munich1860-daniel-borimirow | LW/B/5 -> CM/B-/12
+Christoph Dabrowski | bundesliga-1999-bremen-christoph-dabrowski | CM/B/10 -> CM/B-/13
+Fabian Ernst | bundesliga-1999-hsv-fabian-ernst | CM/B/14 -> CM/C+/14
+Youri Djorkaeff | bundesliga-1999-kaiserslautern-youri-djorkaeff | CAM/A/1 -> CAM/A+/1
+Krassimir Balakow | bundesliga-1999-stuttgart-krassimir-balakow | CAM/A/4 -> CAM/A/2
+Rodolfo Cardoso | bundesliga-1999-hsv-rodolfo-cardoso | CAM/B+/7 -> CAM/A/4
+Mehmet Scholl | bundesliga-1999-bayern-mehmet-scholl | CAM/A/2 -> CAM/A/5
+Andreas Herzog | bundesliga-1999-bremen-andreas-herzog | CAM/A/5 -> CAM/A-/6
+Dariusz Wosz | bundesliga-1999-hertha-dariusz-wosz | CAM/A-/6 -> CAM/A-/7
+Zé Roberto | bundesliga-1999-leverkusen-ze-roberto | LW/A/2 -> LW/A+/1
+Marco Bode | bundesliga-1999-bremen-marco-bode | LW/A/1 -> LW/A/2
+Hasan Salihamidžić | bundesliga-1999-bayern-hasan-salihamidzic | RW/A-/1 -> RW/A/1
+Sebastian Deisler | bundesliga-1999-hertha-sebastian-deisler | RW/B+/4 -> RW/A-/3
+Harald Cerny | bundesliga-1999-munich1860-harald-cerny | RW/A-/3 -> RW/B+/4
+Frank Greiner | bundesliga-1999-wolfsburg-frank-greiner | CM/B+/5 -> RW/B/7
+Robson Ponte | bundesliga-1999-leverkusen-robson-ponte | RW/B/7 -> RW/C+/9
+Ulf Kirsten | bundesliga-1999-leverkusen-ulf-kirsten | ST/A+/2 -> ST/A+/1
+Giovane Élber | bundesliga-1999-bayern-giovane-elber | ST/A+/3 -> ST/A+/2
+Paulo Sérgio | bundesliga-1999-bayern-paulo-sergio | ST/A/4 -> ST/A+/3
+Martin Max | bundesliga-1999-munich1860-martin-max | ST/A+/1 -> ST/A/4
+Jonathan Akpoborie | bundesliga-1999-wolfsburg-jonathan-akpoborie | ST/A/6 -> ST/A-/6
+Carsten Jancker | bundesliga-1999-bayern-carsten-jancker | ST/B+/12 -> ST/A-/7
+Aílton | bundesliga-1999-bremen-ailton | ST/A/7 -> ST/A-/8
+Claudio Pizarro | bundesliga-1999-bremen-claudio-pizarro | ST/B+/15 -> ST/B+/9
+Roy Präger | bundesliga-1999-hsv-roy-prager | ST/A/9 -> ST/B+/10
+Andrzej Juskowiak | bundesliga-1999-wolfsburg-andrzej-juskowiak | ST/A/8 -> ST/B+/11
+Anthony Yeboah | bundesliga-1999-hsv-anthony-yeboah | ST/B+/16 -> ST/B+/12
+Oliver Neuville | bundesliga-1999-leverkusen-oliver-neuville | ST/A/10 -> ST/B+/13
+Paulo Rink | bundesliga-1999-leverkusen-paulo-rink | ST/A-/11 -> ST/B+/14
+Jörgen Pettersson | bundesliga-1999-kaiserslautern-jorgen-pettersson | ST/B/20 -> ST/B+/15
+Olaf Marschall | bundesliga-1999-kaiserslautern-olaf-marschall | ST/B/21 -> ST/B+/16
+Ioan Viorel Ganea | bundesliga-1999-stuttgart-ioan-viorel-ganea | ST/B+/13 -> ST/B/17
+Sean Dundee | bundesliga-1999-stuttgart-sean-dundee | ST/B+/14 -> ST/B/18
+Bernhard Winkler | bundesliga-1999-munich1860-bernhard-winkler | ST/B/22 -> ST/B-/19
+Ali Daei | bundesliga-1999-hertha-ali-daei | ST/B/19 -> ST/B-/20
+Alex Alves | bundesliga-1999-hertha-alex-alves | ST/B/17 -> ST/B-/21
+Rade Bogdanović | bundesliga-1999-bremen-rade-bogdanovic | ST/B/18 -> ST/C+/22
+Igli Tare | bundesliga-1999-kaiserslautern-igli-tare | ST/B/23 -> ST/C+/23
+Pavel Kuka | bundesliga-1999-stuttgart-pavel-kuka | ST/B/24 -> ST/C+/24
+[포지션 변경]
+Waldemar Kryger | bundesliga-1999-wolfsburg-waldemar-kryger | LB -> CB
+Patrick Weiser | bundesliga-1999-wolfsburg-patrick-weiser | RB -> LB
+Andree Wiedener | bundesliga-1999-bremen-andree-wiedener | RB -> LB
+Marko Rehmer | bundesliga-1999-hertha-marko-rehmer | CB -> RB
+Daniel Borimirow | bundesliga-1999-munich1860-daniel-borimirow | LW -> CM
+Frank Greiner | bundesliga-1999-wolfsburg-frank-greiner | CM -> RW
+Rehmer 우측 수비, Weiser/Wiedener 좌측 수비, Greiner 우측 미드필더, Borimirov 중앙 미드필더, Kryger 중앙 수비. 클럽별 경기 위치의 미확인 부분은 정성 판단이며 주 포지션을 Best XI 전술 슬롯과 혼동하지 않음.
+[신규 후보: 데이터 및 평가]
+{"club":"bayern","name":"Lothar Matthäus","nameKo":"로타어 마테우스","born":"1961-03-21","position":"CB","role":"starter","leagueAppearances":15,"leagueStarts":15,"leagueMinutes":1160,"goals1999":1,"originalTacticalRole":"libero","sources":["https://fbref.com/en/players/94260e89/Lothar-Matthaus","https://datencenter.dfb.de/personen/lothar-matthaeus/spieler/spiele-in-saison/bundesliga/1999-2000/bayern-muenchen"],"reason":"전반기 전 경기 선발에 가까운 리베로, kicker 국제급; 1998-99의 정상급 리베로 활약도 반영. 겨울 이적 이후 기여 미가산.","id":"bundesliga-1999-bayern-lothar-matthaus","clubId":"bayern","clubNameOriginal":"FC Bayern München","nameOriginal":"Lothar Matthäus","originalName":"Lothar Matthäus","season":"1999-00","statsScope":"Bundesliga domestic league only","review":"confirmed","evaluationStatus":"confirmed","tier":"A","rank":3}
+{"club":"munich1860","name":"Ned Zelić","nameKo":"네드 젤리치","born":"1971-07-04","position":"CB","role":"starter","leagueAppearances":23,"leagueStarts":23,"leagueMinutes":2027,"goals1999":2,"originalTacticalRole":"libero_defensive_midfield","sources":["https://fbref.com/en/players/4240b370/Ned-Zelic","https://datencenter.dfb.de/en/data-center/people/ned-zelic/player"],"reason":"23선발·2골, 동시대 후반기 리베로 평가 및 직전 시즌 33선발. 리베로의 별도 전술 슬롯.","id":"bundesliga-1999-munich1860-ned-zelic","clubId":"munich1860","clubNameOriginal":"TSV 1860 München","nameOriginal":"Ned Zelić","originalName":"Ned Zelić","season":"1999-00","statsScope":"Bundesliga domestic league only","review":"confirmed","evaluationStatus":"confirmed","tier":"A-","rank":8}
+{"club":"bremen","name":"Raphaël Wicky","nameKo":"라파엘 비키","born":"1977-04-26","position":"DM","role":"backup","leagueAppearances":15,"leagueStarts":15,"leagueMinutes":1267,"goals1999":0,"originalTacticalRole":"defensive_midfield_defensive_cover","sources":["https://fbref.com/en/squads/62add3bf/1999-2000/Werder-Bremen-Stats","https://datencenter.dfb.de/en/data-center/people/raphael-wicky/player"],"reason":"전반기 kicker 수비형 중원 후보, 출전 시 모두 선발; 중원 커버 슬롯.","id":"bundesliga-1999-bremen-raphael-wicky","clubId":"bremen","clubNameOriginal":"SV Werder Bremen","nameOriginal":"Raphaël Wicky","originalName":"Raphaël Wicky","season":"1999-00","statsScope":"Bundesliga domestic league only","review":"confirmed","evaluationStatus":"confirmed","tier":"B","rank":13}
+{"club":"bremen","name":"Razundara Tjikuzu","nameKo":"라준다라 치쿠주","born":"1979-12-12","position":"RB","role":"starter","leagueAppearances":25,"leagueStarts":24,"leagueMinutes":2084,"goals1999":0,"originalTacticalRole":"right_back_right_midfield","sources":["https://www.bdfutbol.com/en/j/j90127.html","https://fbref.com/en/players/d2d2d5bc/","https://datencenter.dfb.de/en/data-center/people/razundara-tjikuzu/player"],"reason":"24선발 우측 수비 슬롯 누락; 첫 시즌의 안정적인 출전.","id":"bundesliga-1999-bremen-razundara-tjikuzu","clubId":"bremen","clubNameOriginal":"SV Werder Bremen","nameOriginal":"Razundara Tjikuzu","originalName":"Razundara Tjikuzu","season":"1999-00","statsScope":"Bundesliga domestic league only","review":"confirmed","evaluationStatus":"confirmed","tier":"B+","rank":5}
+{"club":"kaiserslautern","name":"Ratinho","nameKo":"하치뉴","born":"1971-06-08","position":"CAM","role":"backup","leagueAppearances":27,"leagueMinutes":1895,"goals1999":0,"originalTacticalRole":"creative_midfield","sources":["https://datencenter.dfb.de/en/data-center/people/ratinho/player","https://fbref.com/en/players/86431278/Ratinho","https://www.bdfutbol.com/en/j/j90469.html"],"reason":"27경기 1895분 공격형 중원/연결 역할, 직전 시즌 21경기 3골. 득점만으로 평가하지 않음.","id":"bundesliga-1999-kaiserslautern-ratinho","clubId":"kaiserslautern","clubNameOriginal":"1.FC Kaiserslautern","nameOriginal":"Ratinho","originalName":"Ratinho","season":"1999-00","statsScope":"Bundesliga domestic league only","review":"confirmed","evaluationStatus":"confirmed","tier":"B+","rank":8}
+[제외 후보] 없음(기존 125명 모두 평가 유지 대상).
+[감독 최종: 평가 배열 신규 생성 및 통합 draft 교체]
+{"team":"leverkusen","id":"m-dfb-christoph-daum-1953-10-24","name":"Christoph Daum","tier":"A+","rank":1,"bestManager":true,"reason":"34경기 73점, 리그 최다 74골. 에메르송 중심의 중원 전개와 다수 득점원 활용, 바이에른과 승점 동률. 전력 대비 성과와 일관성 우세.","old":{"rank":1,"tier":"S"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"bayern","id":"m-fjelstul-170","name":"Ottmar Hitzfeld","tier":"A+","rank":2,"bestManager":false,"reason":"34경기 73점, 28실점으로 우승. 3백/윙백 및 중원 로테이션, 부상과 일정 속 균형. 강한 전력 기대치 감안.","old":{"rank":2,"tier":"A+"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"munich1860","id":"m-dfb-werner-lorant-1948-11-21","name":"Werner Lorant","tier":"A+","rank":3,"bestManager":false,"reason":"32경기 직접 지휘(13승11무8패); 하슬러-막스 결합과 제한된 자원으로 4위. 2경기 대행 기록은 별도 보존.","old":{"rank":4,"tier":"A"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"hsv","id":"m-dfb-frank-pagelsdorf-1958-02-05","name":"Frank Pagelsdorf","tier":"A+","rank":4,"bestManager":false,"reason":"34경기 59점 63득점 39실점, 3위. 코바치·카르도소 중원과 전방 조합을 통해 장기 중위권 기대를 크게 상회.","old":{"rank":3,"tier":"A+"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"bremen","id":"m-dfb-thomas-schaaf-1961-04-30","name":"Thomas Schaaf","tier":"B+","rank":5,"bestManager":false,"reason":"34경기 47점, 65득점 52실점. 보데·아일톤·피사로 활용 및 공격 전개 우수하나 수비 균형과 일관성 부족.","old":{"rank":5,"tier":"B+"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"hertha","id":"m-dfb-jurgen-rober-1953-12-25","name":"Jürgen Röber","tier":"B+","rank":6,"bestManager":false,"reason":"34경기 50점, 39득점 46실점. 제한적인 득점력에도 6위, 결과 관리와 조직력 인정.","old":{"rank":7,"tier":"B+"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"wolfsburg","id":"m-dfb-wolfgang-wolf-1957-09-24","name":"Wolfgang Wolf","tier":"B+","rank":7,"bestManager":false,"reason":"34경기 49점, 9패에 그쳤으나 13무와 58실점. 중위권 자원 대비 경쟁력과 공격 전환 인정.","old":{"rank":9,"tier":"B"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"stuttgart","id":"m-club-5cc8ebb751fe7021","name":"Ralf Rangnick","tier":"B","rank":8,"bestManager":false,"reason":"34경기 48점, 44득점 47실점. 중원 기술 활용과 젊은 자원 기용, 공격 생산성 및 결과 변동 한계.","old":{"rank":6,"tier":"B+"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+{"team":"kaiserslautern","id":"m-fjelstul-351","name":"Otto Rehhagel","tier":"B","rank":9,"bestManager":false,"reason":"34경기 50점, 54득점 59실점. 조르카에프 중심 공격에도 기대 대비 14패와 수비 불안.","old":{"rank":8,"tier":"B"},"status":"confirmed","sources":["https://www.bdfutbol.com/en/t/tger1999-00.html","https://www.rsssf.org/tablesd/duit00.html","https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-1999-00.json"]}
+Peter Pacult m-bundesliga-history-peterpacult 2경기 징계 대행, 평가 제외; 매치 데이터 유지. Best Manager: Christoph Daum m-dfb-christoph-daum-1953-10-24. 국내 리그만 평가; 감독 이전 시즌 성과 가산 없음.
+[대표 포메이션 및 Best XI] 3-4-1-2, 당시 3백/윙백 변형의 대표적 형태(전수 포메이션 빈도 확인 아님).
+GK | bundesliga-1999-bayern-oliver-kahn | Oliver Kahn | primary=GK
+LCB | bundesliga-1999-bayern-thomas-linke | Thomas Linke | primary=CB
+CB | bundesliga-1999-leverkusen-jens-nowotny | Jens Nowotny | primary=CB
+RCB | bundesliga-1999-hsv-nico-jan-hoogma | Nico-Jan Hoogma | primary=CB
+LWB | bundesliga-1999-bayern-bixente-lizarazu | Bixente Lizarazu | primary=LB
+RWB | bundesliga-1999-bayern-hasan-salihamidzic | Hasan Salihamidžić | primary=RW
+DM | bundesliga-1999-leverkusen-emerson | Emerson | primary=DM
+CM | bundesliga-1999-bayern-stefan-effenberg | Stefan Effenberg | primary=CM
+CAM | bundesliga-1999-kaiserslautern-youri-djorkaeff | Youri Djorkaeff | primary=CAM
+ST | bundesliga-1999-leverkusen-ulf-kirsten | Ulf Kirsten | primary=ST
+ST | bundesliga-1999-bayern-giovane-elber | Giovane Élber | primary=ST
+Kahn의 동시대 세계급 평가, Nowotny/Hoogma/Linke의 수비 지속성, Lizarazu와 Salihamidžić의 윙백 적합성, Emerson의 중원 장악과 Effenberg의 전개, Djorkaeff의 득점/연계, Kirsten과 Élber의 3시즌 득점 지속성. Max 득점왕이지만 직전 두 시즌 생산성 차이와 Élber의 분당 득점으로 근소하게 제외. Matthäus는 전반기 우수하나 15경기 제한으로 XI 제외.
+[Competition Top Class 전체]
+bundesliga-1999-bayern-oliver-kahn | GK | S | 1
+bundesliga-1999-hsv-hans-jorg-butt | GK | A+ | 2
+bundesliga-1999-bremen-frank-rost | GK | A | 3
+bundesliga-1999-hertha-gabor-kiraly | GK | A | 4
+bundesliga-1999-wolfsburg-claus-reitmaier | GK | A- | 5
+bundesliga-1999-munich1860-daniel-hoffmann | GK | A- | 6
+bundesliga-1999-leverkusen-jens-nowotny | CB | A+ | 1
+bundesliga-1999-hsv-nico-jan-hoogma | CB | A | 2
+bundesliga-1999-bayern-lothar-matthaus | CB | A | 3
+bundesliga-1999-bayern-thomas-linke | CB | A | 4
+bundesliga-1999-leverkusen-robert-kovac | CB | A | 5
+bundesliga-1999-bayern-samuel-kuffour | CB | A | 6
+bundesliga-1999-bremen-frank-baumann | CB | A- | 7
+bundesliga-1999-munich1860-ned-zelic | CB | A- | 8
+bundesliga-1999-kaiserslautern-harry-koch | CB | A- | 9
+bundesliga-1999-stuttgart-marcelo-bordon | CB | A- | 10
+bundesliga-1999-hsv-andrej-panadic | CB | A- | 11
+bundesliga-1999-bayern-bixente-lizarazu | LB | A+ | 1
+bundesliga-1999-bayern-michael-tarnat | LB | A- | 2
+bundesliga-1999-bayern-markus-babbel | RB | A | 1
+bundesliga-1999-hsv-mehdi-mahdavikia | RB | A- | 2
+bundesliga-1999-leverkusen-emerson | DM | S | 1
+bundesliga-1999-bayern-jens-jeremies | DM | A | 2
+bundesliga-1999-hsv-niko-kovac | DM | A | 3
+bundesliga-1999-kaiserslautern-ciriaco-sforza | DM | A | 4
+bundesliga-1999-stuttgart-zvonimir-soldo | DM | A | 5
+bundesliga-1999-leverkusen-carsten-ramelow | DM | A- | 6
+bundesliga-1999-stuttgart-pablo-thiam | DM | A- | 7
+bundesliga-1999-bayern-stefan-effenberg | CM | S | 1
+bundesliga-1999-leverkusen-stefan-beinlich | CM | A+ | 2
+bundesliga-1999-leverkusen-michael-ballack | CM | A- | 3
+bundesliga-1999-kaiserslautern-youri-djorkaeff | CAM | A+ | 1
+bundesliga-1999-stuttgart-krassimir-balakow | CAM | A | 2
+bundesliga-1999-munich1860-thomas-ha-ler | CAM | A | 3
+bundesliga-1999-hsv-rodolfo-cardoso | CAM | A | 4
+bundesliga-1999-bayern-mehmet-scholl | CAM | A | 5
+bundesliga-1999-bremen-andreas-herzog | CAM | A- | 6
+bundesliga-1999-hertha-dariusz-wosz | CAM | A- | 7
+bundesliga-1999-leverkusen-ze-roberto | LW | A+ | 1
+bundesliga-1999-bremen-marco-bode | LW | A | 2
+bundesliga-1999-wolfsburg-dorinel-munteanu | LW | A- | 3
+bundesliga-1999-bayern-hasan-salihamidzic | RW | A | 1
+bundesliga-1999-leverkusen-bernd-schneider | RW | A- | 2
+bundesliga-1999-hertha-sebastian-deisler | RW | A- | 3
+bundesliga-1999-leverkusen-ulf-kirsten | ST | A+ | 1
+bundesliga-1999-bayern-giovane-elber | ST | A+ | 2
+bundesliga-1999-bayern-paulo-sergio | ST | A+ | 3
+bundesliga-1999-munich1860-martin-max | ST | A | 4
+bundesliga-1999-hertha-michael-preetz | ST | A | 5
+bundesliga-1999-wolfsburg-jonathan-akpoborie | ST | A- | 6
+bundesliga-1999-bayern-carsten-jancker | ST | A- | 7
+bundesliga-1999-bremen-ailton | ST | A- | 8
+[Competition Top Class / World Collection 후보 자격 신규]
+bundesliga-1999-bremen-frank-rost | Frank Rost | B+ -> A
+bundesliga-1999-wolfsburg-claus-reitmaier | Claus Reitmaier | B+ -> A-
+bundesliga-1999-munich1860-daniel-hoffmann | Daniel Hoffmann | B+ -> A-
+bundesliga-1999-bayern-lothar-matthaus | Lothar Matthäus | NEW -> A
+bundesliga-1999-munich1860-ned-zelic | Ned Zelić | NEW -> A-
+bundesliga-1999-kaiserslautern-harry-koch | Harry Koch | B+ -> A-
+bundesliga-1999-stuttgart-marcelo-bordon | Marcelo Bordon | B+ -> A-
+bundesliga-1999-hsv-andrej-panadic | Andrej Panadić | B+ -> A-
+bundesliga-1999-bayern-michael-tarnat | Michael Tarnat | B+ -> A-
+bundesliga-1999-stuttgart-pablo-thiam | Pablo Thiam | B+ -> A-
+bundesliga-1999-leverkusen-michael-ballack | Michael Ballack | B+ -> A-
+bundesliga-1999-hsv-rodolfo-cardoso | Rodolfo Cardoso | B+ -> A
+bundesliga-1999-hertha-sebastian-deisler | Sebastian Deisler | B+ -> A-
+bundesliga-1999-bayern-carsten-jancker | Carsten Jancker | B+ -> A-
+[후보 자격 해제]
+bundesliga-1999-bremen-dieter-eilts | Dieter Eilts | A- -> B+
+bundesliga-1999-munich1860-harald-cerny | Harald Cerny | A- -> B+
+bundesliga-1999-hsv-roy-prager | Roy Präger | A -> B+
+bundesliga-1999-wolfsburg-andrzej-juskowiak | Andrzej Juskowiak | A -> B+
+bundesliga-1999-leverkusen-oliver-neuville | Oliver Neuville | A -> B+
+bundesliga-1999-leverkusen-paulo-rink | Paulo Rink | A- -> B+
+World 후보는 시즌/선수 신원(이름+생년월일) 매칭 후 기존 world-index의 candidate sync 규칙으로 링크/자격만 갱신. 다른 대회에서도 자격이 있으면 전체 후보에서 제거하지 않음. World Class/Best XI/Hall of Fame 및 World Manager 통합 등급/순위/확정값 불변.
+[주요 근거] Kahn 2000 독일 올해의 선수, Effenberg 차점, Emerson/Butt 상위권. kicker 두 반기 Emerson 세계급, Effenberg 후반기 세계급; Jeremies는 국제급에서 후반기 추가 후보로 하락하여 A. Butt 34경기와 9골은 PK 중심이라 GK 티어 직접 가산 제한. Rost 후반기 국제급·34경기로 상승. Kuffour 후반기 국제급이나 16선발로 A. Cardoso 전반기 국제급과 28선발 8골, Beinlich 11골과 중원 전개, Ballack 22선발과 당시 추가 후보, Niko Kovač 30선발 8골 및 두 반기 국제급. Preetz 직전 23골, Kirsten 22/19/17골, Paulo Sérgio 로마 직전 시즌 12골과 현재 13골, Élber 14골/1483분. Max 현재 19골이나 직전 6/4골. Pizarro 25경기 10골과 전반기 동시대 후보, 후대 커리어 미가산. 후보 다수는 출전량·직전 두 시즌 역할 및 경쟁자 비교로 결정; 임의 정량점수 없음.
+[실제 확인 출처 URL]
+https://www.rsssf.org/tablesd/duit00.html
+https://www.rsssf.org/tablesu/uic00.html
+https://kassiesa.net/uefa/history/seeduc2000.html
+https://www.bdfutbol.com/en/t/tger1999-00.html
+https://www.bdfutbol.com/en/t/t1999-001016.html
+https://www.bdfutbol.com/en/t/t1999-001014.html
+https://de.wikipedia.org/wiki/Kader_der_deutschen_Fu%C3%9Fball-Bundesliga_1999/2000
+https://de.wikipedia.org/wiki/Rangliste_des_deutschen_Fu%C3%9Fballs/1990er#Winter_1999/2000
+https://de.wikipedia.org/wiki/Rangliste_des_deutschen_Fu%C3%9Fballs/2000er#Sommer_2000
+https://www.tagesspiegel.de/sport/oliver-kahn-bayerns-torwart-ist-fussballer-des-jahres-701572.html
+https://fbref.com/en/comps/20/1999-2000/stats/1999-2000-Bundesliga-Stats
+https://fbref.com/en/squads/d609edc0/1998-1999/Internazionale-Stats
+https://www.statscrew.com/worldfootball/stats/p-sergipau002
+https://www.national-football-teams.com/club/956/1999_1/Hertha_Bsc_Berlin.html
+https://www.transfermarkt.com/andree-wiedener/profil/spieler/539
+https://www.transfermarkt.com/patrick-weiser/profil/spieler/679
+https://www.transfermarkt.com/frank-greiner/profil/spieler/655
+https://www.transfermarkt.de/daniel-borimirov/profil/spieler/547
+https://www.transfermarkt.com/lech-poznan/jugendarbeit/verein/238
+https://fbref.com/en/players/94260e89/Lothar-Matthaus
+https://datencenter.dfb.de/personen/lothar-matthaeus/spieler/spiele-in-saison/bundesliga/1999-2000/bayern-muenchen
+https://fbref.com/en/players/4240b370/Ned-Zelic
+https://datencenter.dfb.de/en/data-center/people/ned-zelic/player
+https://fbref.com/en/squads/62add3bf/1999-2000/Werder-Bremen-Stats
+https://datencenter.dfb.de/en/data-center/people/raphael-wicky/player
+https://www.bdfutbol.com/en/j/j90127.html
+https://fbref.com/en/players/d2d2d5bc/
+https://datencenter.dfb.de/en/data-center/people/razundara-tjikuzu/player
+https://datencenter.dfb.de/en/data-center/people/ratinho/player
+https://fbref.com/en/players/86431278/Ratinho
+https://www.bdfutbol.com/en/j/j90469.html
+[수정 전담 GPT 지시] 1. 최신 main과 기준 SHA 및 확정 수정사항 대조. 2. 확정값만 반영(재평가 금지). 3. 관련 데이터 동기화. 4. 정상 데이터와 타 대회 보호. 5. 데이터 정합성/티어/포지션별 연속 순위/Best XI/감독 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영·배포 확인. 기존 후보의 평가 관련 필드 및 meta count/status, Best XI slot, manager file evaluations/manager-assessments edition만 일치시키고 다른 사실/기록은 보존. 신규 선수 신원 중복 검사 및 기존 master ID 재사용. World Collection은 후보 자격만 동기화하며 확정 통합 평가 불변.
