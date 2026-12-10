@@ -1,0 +1,395 @@
+STATUS: COMPLETE
+COMPETITION: Bundesliga (bundesliga)
+SEASON: 2013-14
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+대상 파일: data/bundesliga-2013-14.json (기준 blob 49e7880c2d8855404cba044da7196339f83bb183), data/managers/bundesliga-2013-14.json, data/manager-assessments.json (editions.bundesliga-2013-14); data/world-index.json (후보 자격 pendingCompetitionCandidateSync만). 파생 선수 디렉터리 data/players/ 및 data/player-master.json은 실제 의존성에 따른 동기화만, 선수 신원 자체 변경 없음. data/manager-master.json은 신원 조회 전용. World 최종 등급, World Best XI, Hall of Fame, World Manager 및 다른 시즌은 그대로 보존.
+적격 7구단: Bayern, Dortmund, Schalke, Leverkusen (UCL), Wolfsburg, Gladbach, Mainz (UEL). Pokal 결승 양팀 UCL 자격에 따라 7위 Mainz의 UEL 예선 참가 확인. Mainz의 예선 탈락은 참가 자격에 영향 없음.
+선수 기존 139명 모두 판정, 최종 적격 138명 전원 평가 완료, 추가 0, 제외 1(평가 완료 후 중복 슬롯 정리), 유지 38, 변경 100 (포지션/티어/순위 중 하나 이상), 미평가 0. 포지션별 {"GK":12,"CB":24,"LB":13,"RB":12,"DM":15,"CM":16,"CAM":8,"LW":11,"RW":13,"ST":14}; 구단별 {"bayern":20,"dortmund":20,"schalke":22,"leverkusen":19,"wolfsburg":20,"gladbach":16,"mainz":21}; 티어별 {"S":6,"A+":11,"A":14,"A-":21,"B+":33,"B":21,"B-":14,"C+":14,"C":4,"C-":0,"D":0}.
+감독 적격 7명 전원 완료, 통합 기존 7명 중 tier/rank 유지 6, 변경 1; 시즌 파일 evaluations 0→7 신규 동기화. 제외 지휘자 3, 미평가 0.
+평가 방식: 2013-14 60%, 2012-13 30%, 2011-12 10%를 정성적 비교에 적용. 최신 시즌 출전·선발·분·골 및 저장소 이전 두 시즌 기록을 전원 비교하고 공동 자료 및 당대 전문가/동료 평가로 상위 경계를 재판단. 기존 등급은 정답으로 취급하지 않음. 출전량, 역할별 기술·전술·기여, 꾸준함, 동시대 인정 반영. 팀 순위 자체를 선수 등급에 가산하지 않음. 세부 수비/패스/평점 및 타 리그의 이전 시즌 자료가 불완전하므로 가짜 평점/점수는 생성하지 않음. 저장소의 일부 과거 기록이 빈 값임을 인정; 이전 시즌 타 리그는 알려진 당시 활약과 가용 자료의 범위에서 보완. kicker 직접 평점 페이지는 자동접속 검증으로 열리지 않아 수치 인용하지 않음. 경기별 주포지션 전수 통계는 미확보, 확실한 변경만 적용.
+ALL FINAL PLAYERS (position|rank|tier|id|name; 순위는 포지션별 연속, 완전한 확정 목록)
+GK|1|S|bundesliga-2013-bayern-manuelneuer|Manuel Neuer
+GK|2|A+|bundesliga-2013-gladbach-marcandreterstegen|Marc-André ter Stegen
+GK|3|A|bundesliga-2013-leverkusen-berndleno|Bernd Leno
+GK|4|A|bundesliga-2013-dortmund-romanweidenfeller|Roman Weidenfeller
+GK|5|A-|bundesliga-2013-schalke-ralffahrmann|Ralf Fährmann
+GK|6|B+|bundesliga-2013-wolfsburg-diegobenaglio|Diego Benaglio
+GK|7|B+|bundesliga-2013-mainz-loriskarius|Loris Karius
+GK|8|B|bundesliga-2013-schalke-timohildebrand|Timo Hildebrand
+GK|9|B-|bundesliga-2013-mainz-heinzmuller|Heinz Müller
+GK|10|C+|bundesliga-2013-wolfsburg-maxgrun|Max Grün
+GK|11|C+|bundesliga-2013-dortmund-mitchelllangerak|Mitchell Langerak
+GK|12|C+|bundesliga-2013-bayern-tomstarke|Tom Starke
+CB|1|A+|bundesliga-2013-dortmund-matshummels|Mats Hummels
+CB|2|A+|bundesliga-2013-bayern-dante|Dante
+CB|3|A+|bundesliga-2013-wolfsburg-naldo|Naldo
+CB|4|A|bundesliga-2013-bayern-jeromeboateng|Jérôme Boateng
+CB|5|A|bundesliga-2013-dortmund-sokratispapastathopoulos|Sokratis Papastathopoulos
+CB|6|A|bundesliga-2013-leverkusen-omertoprak|Ömer Toprak
+CB|7|A-|bundesliga-2013-schalke-joelmatip|Joël Matip
+CB|8|A-|bundesliga-2013-schalke-benedikthowedes|Benedikt Höwedes
+CB|9|A-|bundesliga-2013-gladbach-martinstranzl|Martin Stranzl
+CB|10|A-|bundesliga-2013-leverkusen-emirspahic|Emir Spahić
+CB|11|B+|bundesliga-2013-gladbach-tonyjantschke|Tony Jantschke
+CB|12|B+|bundesliga-2013-wolfsburg-robinknoche|Robin Knoche
+CB|13|B+|bundesliga-2013-dortmund-nevensubotic|Neven Subotić
+CB|14|B+|bundesliga-2013-gladbach-alvarodominguez|Álvaro Domínguez
+CB|15|B+|bundesliga-2013-mainz-nikolcenoveski|Nikolče Noveski
+CB|16|B+|bundesliga-2013-mainz-stefanbell|Stefan Bell
+CB|17|B|bundesliga-2013-leverkusen-philippwollscheid|Philipp Wollscheid
+CB|18|B|bundesliga-2013-schalke-felipesantana|Felipe Santana
+CB|19|B|bundesliga-2013-bayern-danielvanbuyten|Daniel van Buyten
+CB|20|B-|bundesliga-2013-dortmund-manuelfriedrich|Manuel Friedrich
+CB|21|B-|bundesliga-2013-schalke-kaanayhan|Kaan Ayhan
+CB|22|B-|bundesliga-2013-mainz-bosvensson|Bo Svensson
+CB|23|C+|bundesliga-2013-gladbach-roelbrouwers|Roel Brouwers
+CB|24|C+|bundesliga-2013-wolfsburg-timmklose|Timm Klose
+LB|1|A+|bundesliga-2013-bayern-davidalaba|David Alaba
+LB|2|A+|bundesliga-2013-wolfsburg-ricardorodriguez|Ricardo Rodríguez
+LB|3|B+|bundesliga-2013-schalke-seadkolasinac|Sead Kolašinac
+LB|4|B+|bundesliga-2013-dortmund-marcelschmelzer|Marcel Schmelzer
+LB|5|B+|bundesliga-2013-mainz-parkjooho|Park Joo-ho
+LB|6|B+|bundesliga-2013-leverkusen-sebastianboenisch|Sebastian Boenisch
+LB|7|B+|bundesliga-2013-gladbach-oscarwendt|Oscar Wendt
+LB|8|B+|bundesliga-2013-dortmund-erikdurm|Erik Durm
+LB|9|B|bundesliga-2013-schalke-dennisaogo|Dennis Aogo
+LB|10|B|bundesliga-2013-mainz-juniordiaz|Júnior Díaz
+LB|11|B|bundesliga-2013-gladbach-filipdaems|Filip Daems
+LB|12|B-|bundesliga-2013-wolfsburg-marcelschafer|Marcel Schäfer
+LB|13|C+|bundesliga-2013-bayern-diegocontento|Diego Contento
+RB|1|A-|bundesliga-2013-dortmund-lukaszpiszczek|Łukasz Piszczek
+RB|2|A-|bundesliga-2013-dortmund-kevingrosskreutz|Kevin Großkreutz
+RB|3|B+|bundesliga-2013-mainz-zdenekpospech|Zdeněk Pospěch
+RB|4|B+|bundesliga-2013-bayern-rafinha|Rafinha
+RB|5|B+|bundesliga-2013-schalke-atsutouchida|Atsuto Uchida
+RB|6|B|bundesliga-2013-wolfsburg-christiantrasch|Christian Träsch
+RB|7|B|bundesliga-2013-gladbach-juliankorb|Julian Korb
+RB|8|B|bundesliga-2013-leverkusen-giuliodonati|Giulio Donati
+RB|9|B|bundesliga-2013-leverkusen-robertohilbert|Roberto Hilbert
+RB|10|B|bundesliga-2013-schalke-timhoogland|Tim Hoogland
+RB|11|B-|bundesliga-2013-wolfsburg-patrickochs|Patrick Ochs
+RB|12|C|bundesliga-2013-mainz-benediktsaller|Benedikt Saller
+DM|1|S|bundesliga-2013-bayern-philipplahm|Philipp Lahm
+DM|2|A|bundesliga-2013-wolfsburg-luizgustavo|Luiz Gustavo
+DM|3|A-|bundesliga-2013-bayern-javimartinez|Javi Martínez
+DM|4|A-|bundesliga-2013-gladbach-christophkramer|Christoph Kramer
+DM|5|B+|bundesliga-2013-schalke-romanneustadter|Roman Neustädter
+DM|6|B+|bundesliga-2013-dortmund-svenbender|Sven Bender
+DM|7|B+|bundesliga-2013-mainz-johannesgeis|Johannes Geis
+DM|8|B+|bundesliga-2013-leverkusen-simonrolfes|Simon Rolfes
+DM|9|B|bundesliga-2013-dortmund-sebastiankehl|Sebastian Kehl
+DM|10|B|bundesliga-2013-gladbach-havardnordtveit|Håvard Nordtveit
+DM|11|B|bundesliga-2013-leverkusen-stefanreinartz|Stefan Reinartz
+DM|12|B-|bundesliga-2013-mainz-julianbaumgartlinger|Julian Baumgartlinger
+DM|13|B-|bundesliga-2013-wolfsburg-slobodanmedojevic|Slobodan Medojević
+DM|14|B-|bundesliga-2013-mainz-nikizimling|Niki Zimling
+DM|15|B-|bundesliga-2013-schalke-marcohoger|Marco Höger
+CM|1|A+|bundesliga-2013-bayern-tonikroos|Toni Kroos
+CM|2|A+|bundesliga-2013-bayern-bastianschweinsteiger|Bastian Schweinsteiger
+CM|3|A|bundesliga-2013-leverkusen-larsbender|Lars Bender
+CM|4|A-|bundesliga-2013-dortmund-nurisahin|Nuri Şahin
+CM|5|A-|bundesliga-2013-bayern-thiagoalcantara|Thiago Alcântara
+CM|6|A-|bundesliga-2013-leverkusen-gonzalocastro|Gonzalo Castro
+CM|7|B+|bundesliga-2013-schalke-kevinprinceboateng|Kevin-Prince Boateng
+CM|8|B+|bundesliga-2013-wolfsburg-maximilianarnold|Maximilian Arnold
+CM|9|B+|bundesliga-2013-leverkusen-emrecan|Emre Can
+CM|10|B+|bundesliga-2013-gladbach-granitxhaka|Granit Xhaka
+CM|11|B|bundesliga-2013-schalke-leongoretzka|Leon Goretzka
+CM|12|B|bundesliga-2013-mainz-elkinsoto|Elkin Soto
+CM|13|B|bundesliga-2013-mainz-christophmoritz|Christoph Moritz
+CM|14|B-|bundesliga-2013-schalke-jermainejones|Jermaine Jones
+CM|15|B-|bundesliga-2013-wolfsburg-janpolak|Jan Polák
+CM|16|C+|bundesliga-2013-leverkusen-jenshegeler|Jens Hegeler
+CAM|1|A|bundesliga-2013-bayern-mariogotze|Mario Götze
+CAM|2|A|bundesliga-2013-dortmund-henrikhmkhitaryan|Henrikh Mkhitaryan
+CAM|3|A-|bundesliga-2013-wolfsburg-kevindebruyne|Kevin De Bruyne
+CAM|4|B+|bundesliga-2013-wolfsburg-diegoribas|Diego Ribas
+CAM|5|B+|bundesliga-2013-schalke-maxmeyer|Max Meyer
+CAM|6|B|bundesliga-2013-mainz-yunusmall|Yunus Mallı
+CAM|7|B-|bundesliga-2013-mainz-koojacheol|Koo Ja-cheol
+CAM|8|C+|bundesliga-2013-dortmund-milosjojic|Miloš Jojić
+LW|1|S|bundesliga-2013-dortmund-marcoreus|Marco Reus
+LW|2|S|bundesliga-2013-bayern-franckribery|Franck Ribéry
+LW|3|A-|bundesliga-2013-gladbach-juanarango|Juan Arango
+LW|4|A-|bundesliga-2013-leverkusen-sonheungmin|Son Heung-min
+LW|5|A-|bundesliga-2013-wolfsburg-ivanperisic|Ivan Perišić
+LW|6|A-|bundesliga-2013-schalke-juliandraxler|Julian Draxler
+LW|7|A-|bundesliga-2013-mainz-ericmaximchoupomoting|Eric Maxim Choupo-Moting
+LW|8|B+|bundesliga-2013-bayern-xherdanshaqiri|Xherdan Shaqiri
+LW|9|B|bundesliga-2013-wolfsburg-danielcaligiuri|Daniel Caligiuri
+LW|10|C+|bundesliga-2013-leverkusen-julianbrandt|Julian Brandt
+LW|11|C+|bundesliga-2013-schalke-christianclemens|Christian Clemens
+RW|1|S|bundesliga-2013-bayern-arjenrobben|Arjen Robben
+RW|2|A+|bundesliga-2013-bayern-thomasmuller|Thomas Müller
+RW|3|A|bundesliga-2013-dortmund-pierreemerickaubameyang|Pierre-Emerick Aubameyang
+RW|4|A|bundesliga-2013-schalke-jeffersonfarfan|Jefferson Farfán
+RW|5|A-|bundesliga-2013-leverkusen-sidneysam|Sidney Sam
+RW|6|B+|bundesliga-2013-gladbach-patrickherrmann|Patrick Herrmann
+RW|7|B+|bundesliga-2013-mainz-nicolaimuller|Nicolai Müller
+RW|8|B+|bundesliga-2013-dortmund-jakubblaszczykowski|Jakub Błaszczykowski
+RW|9|B-|bundesliga-2013-wolfsburg-vieirinha|Vieirinha
+RW|10|C+|bundesliga-2013-schalke-chineduobasi|Chinedu Obasi
+RW|11|C+|bundesliga-2013-dortmund-jonashofmann|Jonas Hofmann
+RW|12|C|bundesliga-2013-leverkusen-robbiekruse|Robbie Kruse
+RW|13|C|bundesliga-2013-mainz-shawnparker|Shawn Parker
+ST|1|S|bundesliga-2013-dortmund-robertlewandowski|Robert Lewandowski
+ST|2|A+|bundesliga-2013-bayern-mariomandzukic|Mario Mandžukić
+ST|3|A+|bundesliga-2013-leverkusen-stefankiessling|Stefan Kießling
+ST|4|A|bundesliga-2013-schalke-klaasjanhuntelaar|Klaas-Jan Huntelaar
+ST|5|A|bundesliga-2013-gladbach-raffael|Raffael
+ST|6|A|bundesliga-2013-gladbach-maxkruse|Max Kruse
+ST|7|A-|bundesliga-2013-wolfsburg-ivicaolic|Ivica Olić
+ST|8|A-|bundesliga-2013-mainz-shinjiokazaki|Shinji Okazaki
+ST|9|B+|bundesliga-2013-bayern-claudiopizarro|Claudio Pizarro
+ST|10|B+|bundesliga-2013-schalke-adamszalai|Ádám Szalai
+ST|11|B|bundesliga-2013-wolfsburg-basdost|Bas Dost
+ST|12|C+|bundesliga-2013-leverkusen-erenderdiyok|Eren Derdiyok
+ST|13|C+|bundesliga-2013-gladbach-branimirhrgota|Branimir Hrgota
+ST|14|C|bundesliga-2013-mainz-sebastianpolter|Sebastian Polter
+
+CHANGES (id|name|old position/tier/rank|new position/tier/rank)
+bundesliga-2013-leverkusen-berndleno|Bernd Leno|GK/A-/4|GK/A/3
+bundesliga-2013-dortmund-romanweidenfeller|Roman Weidenfeller|GK/A/3|GK/A/4
+bundesliga-2013-schalke-ralffahrmann|Ralf Fährmann|GK/B+/7|GK/A-/5
+bundesliga-2013-wolfsburg-diegobenaglio|Diego Benaglio|GK/B+/5|GK/B+/6
+bundesliga-2013-mainz-loriskarius|Loris Karius|GK/B+/6|GK/B+/7
+bundesliga-2013-mainz-heinzmuller|Heinz Müller|GK/B/9|GK/B-/9
+bundesliga-2013-wolfsburg-maxgrun|Max Grün|GK/B-/10|GK/C+/10
+bundesliga-2013-dortmund-mitchelllangerak|Mitchell Langerak|GK/B-/11|GK/C+/11
+bundesliga-2013-dortmund-matshummels|Mats Hummels|CB/A+/2|CB/A+/1
+bundesliga-2013-bayern-dante|Dante|CB/A+/1|CB/A+/2
+bundesliga-2013-wolfsburg-naldo|Naldo|CB/A/3|CB/A+/3
+bundesliga-2013-leverkusen-omertoprak|Ömer Toprak|CB/B+/11|CB/A/6
+bundesliga-2013-schalke-joelmatip|Joël Matip|CB/A-/6|CB/A-/7
+bundesliga-2013-gladbach-martinstranzl|Martin Stranzl|CB/A-/7|CB/A-/9
+bundesliga-2013-leverkusen-emirspahic|Emir Spahić|CB/B+/12|CB/A-/10
+bundesliga-2013-gladbach-tonyjantschke|Tony Jantschke|RB/B+/4|CB/B+/11
+bundesliga-2013-wolfsburg-robinknoche|Robin Knoche|CB/B+/10|CB/B+/12
+bundesliga-2013-dortmund-nevensubotic|Neven Subotić|CB/B+/15|CB/B+/13
+bundesliga-2013-mainz-nikolcenoveski|Nikolče Noveski|CB/B+/9|CB/B+/15
+bundesliga-2013-mainz-stefanbell|Stefan Bell|CB/B+/13|CB/B+/16
+bundesliga-2013-schalke-felipesantana|Felipe Santana|CB/B/16|CB/B/18
+bundesliga-2013-bayern-danielvanbuyten|Daniel van Buyten|CB/B/18|CB/B/19
+bundesliga-2013-schalke-kaanayhan|Kaan Ayhan|RB/B-/13|CB/B-/21
+bundesliga-2013-mainz-bosvensson|Bo Svensson|CB/B-/19|CB/B-/22
+bundesliga-2013-gladbach-roelbrouwers|Roel Brouwers|CB/B-/21|CB/C+/23
+bundesliga-2013-wolfsburg-timmklose|Timm Klose|CB/B-/22|CB/C+/24
+bundesliga-2013-bayern-davidalaba|David Alaba|LB/A+/2|LB/A+/1
+bundesliga-2013-wolfsburg-ricardorodriguez|Ricardo Rodríguez|LB/A+/1|LB/A+/2
+bundesliga-2013-schalke-seadkolasinac|Sead Kolašinac|LB/B+/5|LB/B+/3
+bundesliga-2013-dortmund-marcelschmelzer|Marcel Schmelzer|LB/B+/6|LB/B+/4
+bundesliga-2013-mainz-parkjooho|Park Joo-ho|LB/B+/3|LB/B+/5
+bundesliga-2013-leverkusen-sebastianboenisch|Sebastian Boenisch|LB/B+/4|LB/B+/6
+bundesliga-2013-schalke-dennisaogo|Dennis Aogo|LB/B/11|LB/B/9
+bundesliga-2013-mainz-juniordiaz|Júnior Díaz|LB/B/9|LB/B/10
+bundesliga-2013-gladbach-filipdaems|Filip Daems|LB/B/10|LB/B/11
+bundesliga-2013-wolfsburg-marcelschafer|Marcel Schäfer|LB/B-/14|LB/B-/12
+bundesliga-2013-bayern-diegocontento|Diego Contento|LB/B-/13|LB/C+/13
+bundesliga-2013-dortmund-kevingrosskreutz|Kevin Großkreutz|RB/B+/3|RB/A-/2
+bundesliga-2013-mainz-zdenekpospech|Zdeněk Pospěch|RB/B+/2|RB/B+/3
+bundesliga-2013-bayern-rafinha|Rafinha|RB/B+/5|RB/B+/4
+bundesliga-2013-schalke-atsutouchida|Atsuto Uchida|RB/B+/8|RB/B+/5
+bundesliga-2013-wolfsburg-christiantrasch|Christian Träsch|RB/B+/7|RB/B/6
+bundesliga-2013-gladbach-juliankorb|Julian Korb|RB/B+/6|RB/B/7
+bundesliga-2013-leverkusen-giuliodonati|Giulio Donati|RB/B/9|RB/B/8
+bundesliga-2013-leverkusen-robertohilbert|Roberto Hilbert|RB/B/11|RB/B/9
+bundesliga-2013-wolfsburg-patrickochs|Patrick Ochs|RB/B/12|RB/B-/11
+bundesliga-2013-mainz-benediktsaller|Benedikt Saller|RB/C+/14|RB/C/12
+bundesliga-2013-bayern-javimartinez|Javi Martínez|DM/B+/8|DM/A-/3
+bundesliga-2013-gladbach-christophkramer|Christoph Kramer|DM/A-/3|DM/A-/4
+bundesliga-2013-dortmund-svenbender|Sven Bender|DM/B+/7|DM/B+/6
+bundesliga-2013-mainz-johannesgeis|Johannes Geis|DM/B+/4|DM/B+/7
+bundesliga-2013-leverkusen-simonrolfes|Simon Rolfes|DM/B+/6|DM/B+/8
+bundesliga-2013-dortmund-sebastiankehl|Sebastian Kehl|DM/B+/9|DM/B/9
+bundesliga-2013-gladbach-havardnordtveit|Håvard Nordtveit|DM/B/11|DM/B/10
+bundesliga-2013-leverkusen-stefanreinartz|Stefan Reinartz|DM/B/12|DM/B/11
+bundesliga-2013-mainz-julianbaumgartlinger|Julian Baumgartlinger|DM/B-/15|DM/B-/12
+bundesliga-2013-wolfsburg-slobodanmedojevic|Slobodan Medojević|DM/B/10|DM/B-/13
+bundesliga-2013-mainz-nikizimling|Niki Zimling|DM/B/13|DM/B-/14
+bundesliga-2013-schalke-marcohoger|Marco Höger|DM/B-/14|DM/B-/15
+bundesliga-2013-leverkusen-larsbender|Lars Bender|CM/A-/4|CM/A/3
+bundesliga-2013-dortmund-nurisahin|Nuri Şahin|CM/A-/3|CM/A-/4
+bundesliga-2013-leverkusen-gonzalocastro|Gonzalo Castro|CM/B+/6|CM/A-/6
+bundesliga-2013-schalke-kevinprinceboateng|Kevin-Prince Boateng|CAM/A-/3|CM/B+/7
+bundesliga-2013-wolfsburg-maximilianarnold|Maximilian Arnold|CM/B+/7|CM/B+/8
+bundesliga-2013-leverkusen-emrecan|Emre Can|CM/B+/8|CM/B+/9
+bundesliga-2013-gladbach-granitxhaka|Granit Xhaka|CM/B+/9|CM/B+/10
+bundesliga-2013-schalke-leongoretzka|Leon Goretzka|CM/B+/10|CM/B/11
+bundesliga-2013-mainz-christophmoritz|Christoph Moritz|CM/B/11|CM/B/13
+bundesliga-2013-schalke-jermainejones|Jermaine Jones|CM/B/13|CM/B-/14
+bundesliga-2013-wolfsburg-janpolak|Jan Polák|CM/B/14|CM/B-/15
+bundesliga-2013-leverkusen-jenshegeler|Jens Hegeler|CM/B-/15|CM/C+/16
+bundesliga-2013-dortmund-henrikhmkhitaryan|Henrikh Mkhitaryan|CAM/A-/2|CAM/A/2
+bundesliga-2013-wolfsburg-kevindebruyne|Kevin De Bruyne|CAM/B+/5|CAM/A-/3
+bundesliga-2013-wolfsburg-diegoribas|Diego Ribas|CAM/B+/6|CAM/B+/4
+bundesliga-2013-schalke-maxmeyer|Max Meyer|CAM/B+/4|CAM/B+/5
+bundesliga-2013-mainz-yunusmall|Yunus Mallı|CAM/B+/7|CAM/B/6
+bundesliga-2013-mainz-koojacheol|Koo Ja-cheol|CAM/B/8|CAM/B-/7
+bundesliga-2013-dortmund-milosjojic|Miloš Jojić|CAM/B-/9|CAM/C+/8
+bundesliga-2013-bayern-franckribery|Franck Ribéry|LW/A+/2|LW/S/2
+bundesliga-2013-wolfsburg-ivanperisic|Ivan Perišić|LW/A-/6|LW/A-/5
+bundesliga-2013-schalke-juliandraxler|Julian Draxler|LW/A-/5|LW/A-/6
+bundesliga-2013-leverkusen-julianbrandt|Julian Brandt|LW/B-/10|LW/C+/10
+bundesliga-2013-schalke-christianclemens|Christian Clemens|LW/B-/11|LW/C+/11
+bundesliga-2013-schalke-jeffersonfarfan|Jefferson Farfán|RW/A-/4|RW/A/4
+bundesliga-2013-wolfsburg-vieirinha|Vieirinha|RW/B/9|RW/B-/9
+bundesliga-2013-schalke-chineduobasi|Chinedu Obasi|RW/B-/10|RW/C+/10
+bundesliga-2013-dortmund-jonashofmann|Jonas Hofmann|RW/B-/11|RW/C+/11
+bundesliga-2013-leverkusen-robbiekruse|Robbie Kruse|RW/B-/12|RW/C/12
+bundesliga-2013-mainz-shawnparker|Shawn Parker|RW/B-/13|RW/C/13
+bundesliga-2013-bayern-mariomandzukic|Mario Mandžukić|ST/A+/3|ST/A+/2
+bundesliga-2013-leverkusen-stefankiessling|Stefan Kießling|ST/A-/6|ST/A+/3
+bundesliga-2013-schalke-klaasjanhuntelaar|Klaas-Jan Huntelaar|ST/A-/8|ST/A/4
+bundesliga-2013-gladbach-raffael|Raffael|ST/A+/2|ST/A/5
+bundesliga-2013-gladbach-maxkruse|Max Kruse|ST/A/4|ST/A/6
+bundesliga-2013-mainz-shinjiokazaki|Shinji Okazaki|ST/A-/5|ST/A-/8
+bundesliga-2013-bayern-claudiopizarro|Claudio Pizarro|ST/B+/10|ST/B+/9
+bundesliga-2013-schalke-adamszalai|Ádám Szalai|ST/B+/9|ST/B+/10
+bundesliga-2013-leverkusen-erenderdiyok|Eren Derdiyok|ST/B-/13|ST/C+/12
+bundesliga-2013-gladbach-branimirhrgota|Branimir Hrgota|ST/B-/14|ST/C+/13
+bundesliga-2013-mainz-sebastianpolter|Sebastian Polter|ST/B-/12|ST/C/14
+
+POSITION CHANGES
+bundesliga-2013-gladbach-tonyjantschke|Tony Jantschke|RB→CB
+bundesliga-2013-schalke-kaanayhan|Kaan Ayhan|RB→CB
+bundesliga-2013-schalke-kevinprinceboateng|Kevin-Prince Boateng|CAM→CM
+Jantschke: 초반 RB 이후 Korb가 우측을 맡고 중앙 수비 출전이 주역할로 전환. Ayhan: Schalke 공식 경기별 명단에서 중앙 수비 역할이 우선, RB/DM 보조. Boateng: Meyer의 10번과 Neustädter의 수비 중심에 맞추어 중앙의 전진형 더블 피벗/8번으로 주 역할 분류, 10번 및 임시 최전방도 수행. Lahm은 시즌 실제 DM 주 역할을 유지하나 Best XI에서는 RB. Reus는 LW 유지, XI 중앙 공격 슬롯. Raffael은 Favre의 4-4-2 세컨드 스트라이커(ST) 유지. Sahin은 깊은 더블 피벗의 배급형 CM, Can은 LB 겸업 CM 유지. 좌우 구분 유지.
+ADD: none; 기존 후보 밖의 전체 선수단 재구축 없음.
+EXCLUDE: bundesliga-2013-schalke-christianfuchs|Christian Fuchs|기존 LB/B/12|독립 판단 B(순위 미부여), 9선발 837분, 콜라시나츠 주전 및 Aogo의 직접 좌측 수비 대체 역할과 비교해 3번째 LB 후보로 제외. 과거 기여와 현재 역할을 평가했으나 23→22명 상한 및 1슬롯 2후보 원칙. 신원/타 시즌 기록 삭제 금지.
+MANAGERS (rank|tier|id|team|name|actual league matches|old tier/rank|reason)
+1|S|m-club-3870b7abfbd3d914|bayern|Pep Guardiola|34|S/1|4-1-4-1/4-2-3-1; Lahm 내측 이동, 점유와 압박 구조 재편, 90점 94득점 23실점. 강력한 기존 전력을 고려해도 리그 운영과 압도적 일관성 우위.
+2|A+|m-club-f6caba19defa53ee|mainz|Thomas Tuchel|34|A+/2|4-2-3-1 및 다이아몬드 변형; 가용 자원에 맞춰 상대별 전술 변경, Okazaki의 중앙 활용과 Geis 육성, 제한된 전력으로 53점 7위.
+3|A+|m-club-a2e5ad4310bd6613|dortmund|Jürgen Klopp|34|A/3|4-2-3-1 압박과 전환, 수비 및 중원 장기 부상 속 71점 80득점; Durm과 Grosskreutz 역할 조정, 다만 선두 추격 한계.
+4|A|m-club-91e2357a52b07bf3|gladbach|Lucien Favre|34|A/4|4-4-2 더블 피벗, Raffael–Kruse 연계, Kramer/Xhaka 균형, 55점 6위; 겨울 이후 부진은 감점.
+5|A|m-club-44dffe94e134bb51|wolfsburg|Dieter Hecking|34|A/5|4-2-3-1, Gustavo 중심 안정화, Arnold/De Bruyne 활용, 60점 5위; 수비 50실점 및 높은 투자 전력 고려.
+6|A|m-club-864773268b4356a8|schalke|Jens Keller|33|A/6|4-2-3-1, 전반 불안 후 후반 반등, Meyer/Goretzka/Matip 활용, 실지휘 63점; 높은 자원과 경기 기복 고려.
+7|B|m-club-88b22e7ba7c24238|leverkusen|Sami Hyypiä|29|B/7|4-3-2-1/4-3-3 전환과 초반 효율, 후반 반복적 패배 및 대응 실패로 29경기 48점에서 경질. 후임 5경기 성과 제외.
+EXCLUDED MANAGERS: m-club-8b4ddf4d00e08cb7 Sascha Lewandowski (Leverkusen 5); m-club-0af20365172b4836 Peter Hermann (Schalke 1), m-dfb-svenhubscher-1979-01-26 Sven Hübscher (Schalke 1). 11경기 하한 미달, match records 보존. Keller 33경기 실지휘, 1경기 대행 공동 기록 그대로 유지. 감독 시즌 100% 기준, 실제 리그 지휘만 평가. VDV 수상 Weinzierl은 Augsburg가 적격 구단이 아니므로 제외.
+FORMATION: 4-2-3-1
+BEST XI (slot|id|name|primary position)
+GK|bundesliga-2013-bayern-manuelneuer|Manuel Neuer|GK
+CB|bundesliga-2013-dortmund-matshummels|Mats Hummels|CB
+CB|bundesliga-2013-bayern-dante|Dante|CB
+LB|bundesliga-2013-bayern-davidalaba|David Alaba|LB
+RB|bundesliga-2013-bayern-philipplahm|Philipp Lahm|DM
+DM|bundesliga-2013-wolfsburg-luizgustavo|Luiz Gustavo|DM
+CM|bundesliga-2013-bayern-tonikroos|Toni Kroos|CM
+CAM|bundesliga-2013-dortmund-marcoreus|Marco Reus|LW
+LW|bundesliga-2013-bayern-franckribery|Franck Ribéry|LW
+RW|bundesliga-2013-bayern-arjenrobben|Arjen Robben|RW
+ST|bundesliga-2013-dortmund-robertlewandowski|Robert Lewandowski|ST
+BEST MANAGER: m-club-3870b7abfbd3d914|Pep Guardiola|S|1
+XI 근거: Lahm의 RB 역량은 해당 시즌에도 활용되었고 VDV 동료 투표 RB 선정. Gustavo가 수비 안정, Kroos가 배급, Reus의 중앙 전진과 Ribéry/Robben의 측면 위협, Lewandowski의 마무리를 결합. Alaba는 3년 가중 및 VDV 연속 선정, Rodriguez의 34선발 5골 9도움과 비교하여 근소 우위. Hummels/Dante는 당해 및 이전 시즌 동료 평가와 전술적 기여, Naldo는 33선발의 지속성으로 A+. Neuer와 ter Stegen/Leno의 경쟁에서는 Neuer의 선방뿐 아니라 수비 뒤 공간 커버·배급과 3년 일관성 우위. Reus 당해 16골 13도움과 VDV 올해의 선수, Lewandowski 20골 득점왕 및 전년 동료 MVP, Ribéry 당해 10골/10도움(통계 제공처별 골 기록 차이 있음)과 앞선 두 시즌 영향력, Robben의 11골과 직접적 돌파, Lahm의 역할 적응을 S 근거로 판단. Mandzukic 18골, Kießling 15골 및 이전 25/16골 반영. Raffael 15골과 연계, Kruse 12골 및 연속성으로 A. Huntelaar 17선발 12골과 2011-12 29골을 반영하되 시즌 부상 감점. Fährmann의 후반 주전 성과, Toprak의 수비 평가, Castro의 안정적 중앙 기여, De Bruyne의 전년 Bremen 10골과 겨울 이후 창의성을 상향 근거로 사용. Thiago의 제한된 11선발 및 이전 시즌 Barca 로테이션을 감안하여 A-로, 높은 기술적 영향과 VDV 인정은 반영. 139명에 대한 최종 상대평가이며 모든 선수의 개별 평점이 독립 출처에서 완벽히 확보된 것은 아님.
+COMPETITION TOP CLASS: 46→52; S/A+/A/A- 전원.
+NEW ELIGIBLE (id|name|position|tier|rank)
+bundesliga-2013-schalke-ralffahrmann|Ralf Fährmann|GK|A-|5
+bundesliga-2013-leverkusen-omertoprak|Ömer Toprak|CB|A|6
+bundesliga-2013-leverkusen-emirspahic|Emir Spahić|CB|A-|10
+bundesliga-2013-dortmund-kevingrosskreutz|Kevin Großkreutz|RB|A-|2
+bundesliga-2013-bayern-javimartinez|Javi Martínez|DM|A-|3
+bundesliga-2013-leverkusen-gonzalocastro|Gonzalo Castro|CM|A-|6
+bundesliga-2013-wolfsburg-kevindebruyne|Kevin De Bruyne|CAM|A-|3
+NO LONGER ELIGIBLE (id|name|position|tier|rank)
+bundesliga-2013-schalke-kevinprinceboateng|Kevin-Prince Boateng|CM|B+|7
+WORLD COLLECTION: 위 신규/제외는 이 대회 source eligibility만 변경. 다른 대회 자격 및 기존 World ID/등급·순위는 보존하고, 기존 신원 매칭 규칙으로 pendingCompetitionCandidateSync.bundesliga-2013-14에 기록. 이전 A0는 정상 A로 처리, 최종 top class 전체 링크를 최신 평가로 동기화. 다른 대회에서도 적격인 선수는 세계 후보에서 제거하지 않음.
+TOP CLASS FULL ID LIST
+bundesliga-2013-bayern-manuelneuer|GK|S|1
+bundesliga-2013-gladbach-marcandreterstegen|GK|A+|2
+bundesliga-2013-leverkusen-berndleno|GK|A|3
+bundesliga-2013-dortmund-romanweidenfeller|GK|A|4
+bundesliga-2013-schalke-ralffahrmann|GK|A-|5
+bundesliga-2013-dortmund-matshummels|CB|A+|1
+bundesliga-2013-bayern-dante|CB|A+|2
+bundesliga-2013-wolfsburg-naldo|CB|A+|3
+bundesliga-2013-bayern-jeromeboateng|CB|A|4
+bundesliga-2013-dortmund-sokratispapastathopoulos|CB|A|5
+bundesliga-2013-leverkusen-omertoprak|CB|A|6
+bundesliga-2013-schalke-joelmatip|CB|A-|7
+bundesliga-2013-schalke-benedikthowedes|CB|A-|8
+bundesliga-2013-gladbach-martinstranzl|CB|A-|9
+bundesliga-2013-leverkusen-emirspahic|CB|A-|10
+bundesliga-2013-bayern-davidalaba|LB|A+|1
+bundesliga-2013-wolfsburg-ricardorodriguez|LB|A+|2
+bundesliga-2013-dortmund-lukaszpiszczek|RB|A-|1
+bundesliga-2013-dortmund-kevingrosskreutz|RB|A-|2
+bundesliga-2013-bayern-philipplahm|DM|S|1
+bundesliga-2013-wolfsburg-luizgustavo|DM|A|2
+bundesliga-2013-bayern-javimartinez|DM|A-|3
+bundesliga-2013-gladbach-christophkramer|DM|A-|4
+bundesliga-2013-bayern-tonikroos|CM|A+|1
+bundesliga-2013-bayern-bastianschweinsteiger|CM|A+|2
+bundesliga-2013-leverkusen-larsbender|CM|A|3
+bundesliga-2013-dortmund-nurisahin|CM|A-|4
+bundesliga-2013-bayern-thiagoalcantara|CM|A-|5
+bundesliga-2013-leverkusen-gonzalocastro|CM|A-|6
+bundesliga-2013-bayern-mariogotze|CAM|A|1
+bundesliga-2013-dortmund-henrikhmkhitaryan|CAM|A|2
+bundesliga-2013-wolfsburg-kevindebruyne|CAM|A-|3
+bundesliga-2013-dortmund-marcoreus|LW|S|1
+bundesliga-2013-bayern-franckribery|LW|S|2
+bundesliga-2013-gladbach-juanarango|LW|A-|3
+bundesliga-2013-leverkusen-sonheungmin|LW|A-|4
+bundesliga-2013-wolfsburg-ivanperisic|LW|A-|5
+bundesliga-2013-schalke-juliandraxler|LW|A-|6
+bundesliga-2013-mainz-ericmaximchoupomoting|LW|A-|7
+bundesliga-2013-bayern-arjenrobben|RW|S|1
+bundesliga-2013-bayern-thomasmuller|RW|A+|2
+bundesliga-2013-dortmund-pierreemerickaubameyang|RW|A|3
+bundesliga-2013-schalke-jeffersonfarfan|RW|A|4
+bundesliga-2013-leverkusen-sidneysam|RW|A-|5
+bundesliga-2013-dortmund-robertlewandowski|ST|S|1
+bundesliga-2013-bayern-mariomandzukic|ST|A+|2
+bundesliga-2013-leverkusen-stefankiessling|ST|A+|3
+bundesliga-2013-schalke-klaasjanhuntelaar|ST|A|4
+bundesliga-2013-gladbach-raffael|ST|A|5
+bundesliga-2013-gladbach-maxkruse|ST|A|6
+bundesliga-2013-wolfsburg-ivicaolic|ST|A-|7
+bundesliga-2013-mainz-shinjiokazaki|ST|A-|8
+SOURCES (실제 조회 웹 자료; 개인별 기록은 pinned repository의 3개 시즌 source-linked record에 의존한 부분 있음)
+https://www.spielergewerkschaft.de/de/vdv11/archiv/121/VDV%2011%2020132014%20Trophen%20gehen%20an%20Reus%20Weinzierl%20und%20Hahn.htm
+https://www.bvb.de/de/de/aktuelles/news/news.html/News/Uebersicht/Robert-Lewandowski-zum-VDV-Spieler-der-Saison-gewaehlt.html
+https://www.theguardian.com/football/blog/2014/jun/02/raphael-honigstein-bundesliga-2013-2014
+https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-budesliga-season
+https://www.theguardian.com/football/blog/2014/feb/19/thomas-tuchel-mainz-bundesliga-competitive-streak
+https://www.theguardian.com/football/blog/2014/mar/03/schalke-leverkusen-bundesliga-moose-jens-keller-sami-hyypia
+https://fbref.com/en/comps/20/2013-2014/stats/2013-2014-Bundesliga-Stats
+https://fbref.com/en/comps/20/2013-2014/2013-2014-Bundesliga-Stats
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2013-2014/top_scorer?datacenter_name=datencenter
+https://www.weltfussball.de/wettbewerb/co12/deutschland-bundesliga/se11976/2013-2014/statistik-scorer/
+https://fbref.com/en/squads/4eaa11d7/2013-2014/Wolfsburg-Stats
+https://www.uefa.com/uefaeuropaleague/match/2014979--asteras-vs-mainz/
+https://fcbayern.com/de/club/erfolge/deutscher-meister/saison-2013-2014
+https://welsch-kb.de/saisonuebersicht/2013-14
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20132014/
+https://www.gladbachfan.de/2020/01/saison-20132014-saisonjahresdaten.html
+https://www.sportal.de/fussball/1bundesliga/hamburger-sv/moenchengladbach/2013-11-02.html
+https://fcbayern.com/en/matches/profis/bundesliga/2013-2014/vfl-wolfsburg-fc-bayern-muenchen-08-03-2014/lineup
+https://fcbayern.com/en/matches/profis/bundesliga/2013-2014/fc-bayern-muenchen-vfl-wolfsburg-28-09-2013/lineup
+https://www.joerglipinski.de/blog/saisonbilanz-20132014-einzelbewertungen-teil-3/
+https://www.mainz05.de/News/linksverteidiger-gefunden
+https://www.mainz05.de/News/selbstlos-aufopferungsvoll
+https://www.taipeitimes.com/News/sport/archives/2014/03/22/2003586268
+https://fbref.com/en/squads/c7a9f859/2013-2014/c20/Bayer-Leverkusen-Stats-Bundesliga
+https://www.thisisanfield.com/2014/06/emre-can-great-signing-for-liverpool/
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2013-2014/teams/fc-schalke-04?datacenter_name=datencenter
+https://www.bvb.de/de/de/aktuelles/news/news.html/News/Uebersicht/Kehl-fuehrt-die-Mannschaft-aufs-Feld.html
+https://www.footballcritic.com/season-reviews/guardiola-gets-off-to-perfect-start-at-bayern-munich-bundesliga-in-2013-14/119
+PINNED REPOSITORY:
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/bundesliga-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/README.md
+수정 전담 GPT 실행 지시:
+1. 최신 main과 확정 수정사항을 대조한다.
+2. 위 확정 평가값만 반영한다. 포지션/티어/순위 전체 최종 목록을 기준으로 변경 및 제외 적용, 메타 티어 집계 재산출, A0/B0/C0 금지.
+3. 관련 데이터(시즌 선수, Best XI, 감독 양쪽 평가 배열, 파생 데이터, World 후보 자격만) 동기화한다. 선수·감독 신원·기존 경기 기록 보존.
+4. 기존 정상 데이터와 다른 대회 평가, 통합 World/HOF 평가를 보호한다.
+5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다.
+6. 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식을 통해 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다.
