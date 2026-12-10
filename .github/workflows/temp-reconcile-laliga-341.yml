@@ -67,14 +67,20 @@ jobs:
               if k in ref:clean(x[k],ref[k])
               elif isinstance(x[k],dict) and not x[k]:del x[k]
            clean(stripped,b)
-           assert stripped==b, "unscoped branch change "+path
+           if stripped!=b:
+              def delta(x,y,p=()):
+               if x==y:return []
+               if isinstance(x,dict) and isinstance(y,dict):
+                return [z for k in set(x)|set(y) for z in delta(x.get(k,sentinel),y.get(k,sentinel),p+(k,))]
+               return [p]
+              raise AssertionError("unscoped branch change "+path+" "+str(delta(stripped,b)[:40]))
            for ks in keys:
             assert get(m,ks)==get(b,ks), "concurrent edit to "+str(ks)
             v=get(o,ks)
             if v is not sentinel:put(m,ks,v)
            write(path,m)
            run("git","add",path)
-          reconcile("data/manager-assessments.json",[["editions",eid] for eid in ids])
+          reconcile("data/manager-assessments.json",[["editions",eid] for eid in ids]+[["world","2021-22","held"]])
           reconcile("data/world-index.json",[["meta","pendingCompetitionCandidateSync",eid] for eid in ids]+[["seasons",s,"sourceEligibilityByCompetition","laliga"] for s in ss])
           for p in conflicts:
            if derived(p):
