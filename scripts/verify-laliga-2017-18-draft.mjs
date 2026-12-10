@@ -1,5 +1,16 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+if(hasFinalSource("2017-18")) {
+ verifyFinalSource("2017-18");
+ const final=JSON.parse(readFileSync("data/laliga-2017-18.json","utf8"));
+ const canonical=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
+ assert.deepEqual(final.clubs,canonical.clubs);
+ assert.deepEqual(final.standings,canonical.seasons["2017-18"].standings);
+ assert.deepEqual(Object.fromEntries(final.qualifiers.map(q=>[q.club,q.competition])),canonical.seasons["2017-18"].europeanParticipation);
+ assert.equal(final.meta.status,"draft");assert.equal(final.meta.userApproved,false);assert.equal(final.meta.historicalFactVerification,false);assert.equal(final.meta.bestXiStatus,"proposed_unapproved");
+ console.log("PASS exact final source, canonical club eligibility, standings and historical approval limits; obsolete draft-specific totals apply only to the draft.");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2017-18.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players,positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"],caps={GK:2,CB:3,LB:2,RB:2,DM:2,CM:3,CAM:2,LW:2,RW:2,ST:3};
@@ -18,3 +29,5 @@ check("Proposed XI unique 11 and matches 4-3-3 positional slots",()=>{assert.equ
 check("World 16 and top 48 are provisional only",()=>{assert.equal(P.filter(p=>["S","A+"].includes(p.tier)).length,16);assert.equal(P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,48)});
 check("No false all-player DOB or modal 380-game formation certification",()=>{assert.match(d.meta.candidateAudit.formationStatus,/not done/);assert.match(d.meta.candidateAudit.primaryPositionAudit,/not independently verified/);assert.equal(d.meta.userApproved,false)});
 console.log(JSON.stringify({result:"PASS",checks:count,players:P.length,warning:"STRUCTURAL ONLY - independent 3-year individual, DOB and matchwise position verification not completed"},null,2));
+
+}

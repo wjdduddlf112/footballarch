@@ -1,5 +1,16 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+if(hasFinalSource("2019-20")) {
+ verifyFinalSource("2019-20");
+ const final=JSON.parse(readFileSync("data/laliga-2019-20.json","utf8"));
+ const canonical=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
+ assert.deepEqual(final.clubs,canonical.clubs);
+ assert.deepEqual(final.standings,canonical.seasons["2019-20"].standings);
+ assert.deepEqual(Object.fromEntries(final.qualifiers.map(q=>[q.club,q.competition])),canonical.seasons["2019-20"].europeanParticipation);
+ assert.equal(final.meta.status,"draft");assert.equal(final.meta.userApproved,false);assert.equal(final.meta.historicalFactVerification,false);assert.equal(final.meta.bestXiStatus,"proposed_unapproved");
+ console.log("PASS exact final source, canonical club eligibility, standings and historical approval limits; obsolete draft-specific totals apply only to the draft.");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2019-20.json","utf8"));
 const src=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const p=d.players,po=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tier=["S","A+","A","A-","B+","B","B-","C+","C","C-"],caps={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3};
@@ -15,3 +26,5 @@ check("continuous positional ranks & tier priority",()=>{for(const pos of po){le
 check("4-4-2 XI unique and positions aligned",()=>{assert.equal(d.meta.formation,"4-4-2");assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);const need={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:0,LW:1,RW:1,ST:2};for(const k of po)assert.equal(d.bestXi.filter(x=>x.position===k).length,need[k]);for(const x of d.bestXi)assert.equal(p.find(y=>y.id===x.playerId)?.position,x.position)});
 check("counts and limitations explicitly logged",()=>{assert.equal(d.meta.candidateCount,132);assert.equal(p.filter(x=>["S","A+"].includes(x.tier)).length,13);assert.equal(p.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,39);assert.equal(p.filter(x=>x.born===null).length,0);assert.equal(d.meta.historicalFactVerification,false)});
 console.log(JSON.stringify({status:"PASS",tests,season:"2019-20",nominees:p.length,starters:77,backups:55,scope:"STRUCTURE ONLY, NOT HISTORICAL VALIDATION"},null,2));
+
+}

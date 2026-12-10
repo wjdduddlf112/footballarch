@@ -1,3 +1,7 @@
+import {existsSync,readFileSync} from "node:fs";
+const finalPath="audit/evaluation-verified-source/laliga-2019-20.json";
+const finalSource=existsSync(finalPath)?JSON.parse(readFileSync(finalPath,"utf8")):null;
+const expectedCount=finalSource?Object.keys(finalSource.players).length:132;
 import {chromium} from "playwright";
 import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
@@ -17,16 +21,17 @@ try{
      observed=await page.evaluate(async()=>{
        try{const r=await fetch("./data/laliga-2019-20.json?live-check="+Date.now(),{cache:"no-store"});
          if(!r.ok)return {http:r.status};
-         const j=await r.json();return{http:r.status,players:j.players?.length,season:j.meta?.season,status:j.meta?.status};
+         const j=await r.json();return{http:r.status,players:j.players?.length,season:j.meta?.season,status:j.meta?.status,sourceBlobSha:j.meta?.independentFinalEvaluation?.sourceBlobSha??null};
        }catch(e){return{error:String(e)}}
      });
      console.log("Live GitHub Pages probe "+(n+1)+": "+JSON.stringify(observed));
-     if(observed?.players===132&&observed?.season==="2019-20"&&observed?.status==="draft")break;
+     if(observed?.players===expectedCount&&observed?.season==="2019-20"&&observed?.status==="draft"&&(!finalSource||observed?.sourceBlobSha===finalSource.sourceBlobSha))break;
    }catch(e){console.log("Site attempt "+n+" error: "+String(e));}
    await sleep(10000);
  }
- assert.equal(observed?.players,132,"GitHub Pages JSON not deployed for 2019-20");
+ assert.equal(observed?.players,expectedCount,"GitHub Pages JSON not deployed for 2019-20");
  assert.equal(observed?.status,"draft");
+ if(finalSource)assert.equal(observed?.sourceBlobSha,finalSource.sourceBlobSha);
  const tabs=["overview","formation","top","table","stats"],tabAudit=[];
  for(const t of tabs){
    await page.locator('button[data-tab="'+t+'"]').click();

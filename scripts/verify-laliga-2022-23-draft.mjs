@@ -1,5 +1,16 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+if(hasFinalSource("2022-23")) {
+ verifyFinalSource("2022-23");
+ const final=JSON.parse(readFileSync("data/laliga-2022-23.json","utf8"));
+ const canonical=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
+ assert.deepEqual(final.clubs,canonical.clubs);
+ assert.deepEqual(final.standings,canonical.seasons["2022-23"].standings);
+ assert.deepEqual(Object.fromEntries(final.qualifiers.map(q=>[q.club,q.competition])),canonical.seasons["2022-23"].europeanParticipation);
+ assert.equal(final.meta.status,"draft");assert.equal(final.meta.userApproved,false);assert.equal(final.meta.historicalFactVerification,false);assert.equal(final.meta.bestXiStatus,"proposed_unapproved");
+ console.log("PASS exact final source, canonical club eligibility, standings and historical approval limits; obsolete draft-specific totals apply only to the draft.");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2022-23.json","utf8"));
 const a=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const p=d.players,pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"],caps={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3};
@@ -15,3 +26,5 @@ check("Rank 1 to N continuous for each position, tier priority",()=>{for(const k
 check("4-4-2 XI 11 unique and matching real candidate roles",()=>{assert.equal(d.meta.formation,"4-4-2");const n={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:0,LW:1,RW:1,ST:2};assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);for(const k of pos)assert.equal(d.bestXi.filter(x=>x.position===k).length,n[k]);for(const x of d.bestXi)assert.equal(p.find(y=>y.id===x.playerId)?.position,x.position)});
 check("Tentative 12 WC, 55 league-top and 5 nullable births",()=>{assert.equal(p.filter(x=>["S","A+"].includes(x.tier)).length,12);assert.equal(p.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,55);assert.equal(p.filter(x=>x.born===null).length,0)});
 console.log(JSON.stringify({result:"PASS",checks:n,players:p.length,starters:88,backups:63,note:"STRUCTURAL TEST ONLY; historic 3-year output/positions/DOB independent sources still unverified"},null,2));
+
+}
