@@ -3,6 +3,14 @@ import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
 import {strict as assert} from "node:assert";
 import {setTimeout as sleep} from "node:timers/promises";
+import {readFileSync} from "node:fs";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+let expectedCount=132;
+if(hasFinalSource("2010-11")) {
+ verifyFinalSource("2010-11");
+ const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/laliga-2010-11.json",import.meta.url)));
+ expectedCount=Object.keys(manifest.players).length;
+}
 const server=spawn("python3",["-m","http.server","8765","--bind","127.0.0.1"],{stdio:"ignore"});
 await sleep(900);
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -13,7 +21,7 @@ page.on("response",r=>{if(r.url().startsWith("http://127.0.0.1:8765/")&&r.status
 try{
  await page.goto("http://127.0.0.1:8765/?league=laliga&season=2010-11&view=overview",{waitUntil:"networkidle",timeout:60000});
  const source=await page.evaluate(async()=>{const r=await fetch("./data/laliga-2010-11.json",{cache:"no-store"});const j=await r.json();return{http:r.status,count:j.players?.length,status:j.meta?.status}});
- assert.deepEqual(source,{http:200,count:132,status:"draft"});
+ assert.deepEqual(source,{http:200,count:expectedCount,status:"draft"});
  const tabs=["overview","formation","top","table","stats"];let checks=[];
  for(const tab of tabs){
   await page.locator('button[data-tab="'+tab+'"]').click();
