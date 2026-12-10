@@ -128,7 +128,7 @@ for(const name of expectedFiles){
             if(!exact&&!(a[0]==='이적 레코드: '+id))continue;
             if(competition==='worldcup'&&[2002,2006,2014,2018].includes(Number(season))){
               if(a[0]!==id)continue;
-              const t=Number(season)===2002?a[2]?.split('→').at(-1)?.trim():a[3];
+              const t=Number(season)===2002?a[2]?.split('→').at(-1)?.trim():Number(season)===2014?a[2]:a[3];
               if(t){const [q,tier,rank]=t.split(/[:/]/);if(compare(q,tier,rank,expected)){ok=true;break;}}
             }else if(a[0]==='이적 레코드: '+id){
               if(a[1]===(p.nameOriginal||p.name)&&a[2]===p.club&&compare(a[3],a[4],a[5],expected)&&a[6]?.startsWith('evaluationReference=')){ok=true;break;}
