@@ -12,6 +12,9 @@ export function verifyFinalSource(s){
  const raw=readFileSync(m.sourceAudit);assert.equal(createHash("sha256").update(raw).digest("hex"),m.auditSha256);
  assert(raw.toString().startsWith("STATUS: COMPLETE"));
  assert.deepEqual(d.standings,m.standings);assert.deepEqual(d.qualifiers,m.qualifiers);
+ if("leagueTopClassCount" in d.meta)assert.equal(d.meta.leagueTopClassCount,d.players.filter(p=>tiers.slice(0,4).includes(p.tier)).length);
+ if("worldClassCount" in d.meta)assert.equal(d.meta.worldClassCount,d.players.filter(p=>tiers.slice(0,2).includes(p.tier)).length);
+ if("birthdatesPopulatedCount" in d.meta)assert.equal(d.meta.birthdatesPopulatedCount,d.players.filter(p=>p.born).length);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
  assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
