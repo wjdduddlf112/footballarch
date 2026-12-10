@@ -1,0 +1,586 @@
+STATUS: COMPLETE
+UEFA Champions League | ucl | 2003-04
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+Source blobs: players 585911570d9acadcb03cc19cf8de301220ac3384; managers 25da38f1f1a9d1c7d85901c48f8babd488814ddd; manager-assessments c9077a146eb6ac1bd6ffd6c456c0e40328ed88a9; manager-master 40246ae65d1dcf17069cb86ca899c8e9638780ed
+수정 대상: data/ucl-2003-04.json (players, bestXi, meta 및 해당 audit); data/managers/ucl-2003-04.json (evaluations만); data/manager-assessments.json (editions.ucl-2003-04만); data/world-index.json (2003-04의 대회 source eligibility 및 후보 연결 메타데이터만). data/manager-master.json과 data/player-master.json은 신원 대조용으로 읽었으며 기존 신원 변경 금지. 신규 후보의 파생 선수 디렉터리는 기존 저장소 생성 절차로 동기화. World 독립 평가, World XI, HOF, World Manager는 보존.
+범위: 기존 본선 16강 진출 16구단, 239명 전수 평가 + 명백한 누락 10명. 총 249명 평가 완료, 미평가 0. 유지 35, 변경 204 (tier/rank/position 중 하나라도 변경), 추가 10, 제외 0. 기존 후보의 실제 출전 기록은 인정하고 기계적인 정원 채우기 금지; 신규 후보는 실제 주전 또는 유의미한 교대 출전 확인. 팀별 최대 22명. 감독 17명 중 평가 완료 17, 미평가 0, 제외 0. 감독 시즌 파일 신규 평가 17, 통합 평가 17건 확정(기존 초안과 tier/rank 비교).
+티어 분포: {"A+":30,"A":26,"A-":40,"B+":78,"B":49,"C+":20,"S":4,"C":2}
+평가 방식: 현 시즌 60%, 전 시즌 30%, 전전 시즌 10%를 정성적 우선순위로 적용. 가용 출전·득점·도움·경기 역할·당시 평가를 활용했으며 개인 경기별 평점과 이전 시즌 전원 세부 기록은 전수 확보되지 않았음. 임의 점수는 부여하지 않음. 기존 초안은 비교용이며 최종 순위는 포지션마다 독립 연속 순위. 팀 진출 자체는 선수 티어에 가산하지 않음. 이전 시즌 활약은 실제 알려진 기량 및 대회 성적에 기초한 정성 비교이며 이후 커리어는 미반영.
+전체 평가 확정값 (position | rank | tier | playerId | name; 모든 행 적용):
+GK | 1 | A+ | ucl-2003-04-porto-vitor-baia | Vítor Baía
+GK | 2 | A+ | ucl-2003-04-juventus-gianluigi-buffon | Gianluigi Buffon
+GK | 3 | A+ | ucl-2003-04-realmadrid-iker-casillas | Iker Casillas
+GK | 4 | A | ucl-2003-04-deportivo-jose-molina | José Molina
+GK | 5 | A | ucl-2003-04-milan-dida | Dida
+GK | 6 | A | ucl-2003-04-bayern-oliver-kahn | Oliver Kahn
+GK | 7 | A- | ucl-2003-04-monaco-flavio-roma | Flavio Roma
+GK | 8 | A- | ucl-2003-04-lyon-gregory-coupet | Grégory Coupet
+GK | 9 | A- | ucl-2003-04-arsenal-jens-lehmann | Jens Lehmann
+GK | 10 | A- | ucl-2003-04-stuttgart-timo-hildebrand | Timo Hildebrand
+GK | 11 | A- | ucl-2003-04-chelsea-carlo-cudicini | Carlo Cudicini
+GK | 12 | B+ | ucl-2003-04-sparta-jaromir-blazek | Jaromír Blažek
+GK | 13 | B+ | ucl-2003-04-lokomotiv-sergei-ovchinnikov | Sergei Ovchinnikov
+GK | 14 | B+ | ucl-2003-04-manutd-tim-howard | Tim Howard
+GK | 15 | B+ | ucl-2003-04-sociedad-sander-westerveld | Sander Westerveld
+GK | 16 | B+ | ucl-2003-04-celta-pablo-cavallero | Pablo Cavallero
+GK | 17 | B | ucl-2003-04-celta-jose-manuel-pinto | José Manuel Pinto
+GK | 18 | C+ | ucl-2003-04-chelsea-marco-ambrosio | Marco Ambrosio
+GK | 19 | C+ | ucl-2003-04-manutd-roy-carroll | Roy Carroll
+CB | 1 | S | ucl-2003-04-porto-ricardo-carvalho | Ricardo Carvalho
+CB | 2 | A+ | ucl-2003-04-milan-alessandro-nesta | Alessandro Nesta
+CB | 3 | A+ | ucl-2003-04-milan-paolo-maldini | Paolo Maldini
+CB | 4 | A+ | ucl-2003-04-arsenal-sol-campbell | Sol Campbell
+CB | 5 | A+ | ucl-2003-04-chelsea-john-terry | John Terry
+CB | 6 | A+ | ucl-2003-04-deportivo-jorge-andrade | Jorge Andrade
+CB | 7 | A | ucl-2003-04-porto-jorge-costa | Jorge Costa
+CB | 8 | A | ucl-2003-04-manutd-rio-ferdinand | Rio Ferdinand
+CB | 9 | A | ucl-2003-04-chelsea-william-gallas | William Gallas
+CB | 10 | A | ucl-2003-04-arsenal-kolo-toure | Kolo Touré
+CB | 11 | A- | ucl-2003-04-lyon-edmilson | Edmílson
+CB | 12 | A- | ucl-2003-04-deportivo-noureddine-naybet | Noureddine Naybet
+CB | 13 | A- | ucl-2003-04-stuttgart-marcelo-bordon | Marcelo Bordon
+CB | 14 | A- | ucl-2003-04-realmadrid-ivan-helguera | Iván Helguera
+CB | 15 | A- | ucl-2003-04-monaco-gael-givet | Gaël Givet
+CB | 16 | B+ | ucl-2003-04-monaco-julien-rodriguez | Julien Rodriguez
+CB | 17 | B+ | ucl-2003-04-monaco-sebastien-squillaci | Sébastien Squillaci
+CB | 18 | B+ | ucl-2003-04-manutd-mikael-silvestre | Mikaël Silvestre
+CB | 19 | B+ | ucl-2003-04-bayern-robert-kovac | Robert Kovač
+CB | 20 | B+ | ucl-2003-04-lokomotiv-sergei-ignashevich | Sergei Ignashevich
+CB | 21 | B+ | ucl-2003-04-stuttgart-fernando-meira | Fernando Meira
+CB | 22 | B+ | ucl-2003-04-sparta-tomas-hubschman | Tomáš Hübschman
+CB | 23 | B+ | ucl-2003-04-lyon-patrick-muller | Patrick Müller
+CB | 24 | B+ | ucl-2003-04-juventus-paolo-montero | Paolo Montero
+CB | 25 | B+ | ucl-2003-04-juventus-ciro-ferrara | Ciro Ferrara
+CB | 26 | B+ | ucl-2003-04-sociedad-gabriel-schurrer | Gabriel Schürrer
+CB | 27 | B+ | ucl-2003-04-lokomotiv-dmitri-sennikov | Dmitri Sennikov
+CB | 28 | B+ | ucl-2003-04-bayern-thomas-linke | Thomas Linke
+CB | 29 | B+ | ucl-2003-04-chelsea-marcel-desailly | Marcel Desailly
+CB | 30 | B+ | ucl-2003-04-porto-pedro-emanuel | Pedro Emanuel
+CB | 31 | B | ucl-2003-04-lokomotiv-oleg-pashinin | Oleg Pashinin
+CB | 32 | B | ucl-2003-04-lokomotiv-gennadi-nizhegorodov | Gennadi Nizhegorodov
+CB | 33 | B | ucl-2003-04-sparta-petr-johana | Petr Johana
+CB | 34 | B | ucl-2003-04-sociedad-igor-jauregi | Igor Jauregi
+CB | 35 | B | ucl-2003-04-celta-sergio-fernandez | Sergio Fernández
+CB | 36 | B | ucl-2003-04-celta-eduardo-berizzo | Eduardo Berizzo
+CB | 37 | B | ucl-2003-04-juventus-igor-tudor | Igor Tudor
+CB | 38 | B | ucl-2003-04-realmadrid-francisco-pavon | Francisco Pavón
+CB | 39 | B | ucl-2003-04-realmadrid-raul-bravo | Raúl Bravo
+CB | 40 | B | ucl-2003-04-celta-pablo-contreras | Pablo Contreras
+CB | 41 | C+ | ucl-2003-04-porto-ricardo-costa | Ricardo Costa
+CB | 42 | C+ | ucl-2003-04-sparta-jan-flachbart | Jan Flachbart
+LB | 1 | A+ | ucl-2003-04-realmadrid-roberto-carlos | Roberto Carlos
+LB | 2 | A+ | ucl-2003-04-monaco-patrice-evra | Patrice Evra
+LB | 3 | A+ | ucl-2003-04-arsenal-ashley-cole | Ashley Cole
+LB | 4 | A | ucl-2003-04-juventus-gianluca-zambrotta | Gianluca Zambrotta
+LB | 5 | A | ucl-2003-04-porto-nuno-valente | Nuno Valente
+LB | 6 | A- | ucl-2003-04-bayern-bixente-lizarazu | Bixente Lizarazu
+LB | 7 | A- | ucl-2003-04-stuttgart-philipp-lahm | Philipp Lahm
+LB | 8 | A- | ucl-2003-04-chelsea-wayne-bridge | Wayne Bridge
+LB | 9 | B+ | ucl-2003-04-deportivo-enrique-romero | Enrique Romero
+LB | 10 | B+ | ucl-2003-04-sociedad-agustin-aranzabal | Agustín Aranzábal
+LB | 11 | B+ | ucl-2003-04-lokomotiv-jacob-lekgetho | Jacob Lekgetho
+LB | 12 | B+ | ucl-2003-04-manutd-john-o-shea | John O'Shea
+LB | 13 | B+ | ucl-2003-04-deportivo-joan-capdevila | Joan Capdevila
+LB | 14 | B+ | ucl-2003-04-milan-alessandro-costacurta | Alessandro Costacurta
+LB | 15 | B+ | ucl-2003-04-celta-juanfran | Juanfran
+LB | 16 | B+ | ucl-2003-04-celta-sylvinho | Sylvinho
+LB | 17 | B | ucl-2003-04-sparta-vladimir-labant | Vladimír Labant
+LB | 18 | B | ucl-2003-04-milan-serginho | Serginho
+LB | 19 | B | ucl-2003-04-lyon-jeremy-berthod | Jérémy Berthod
+LB | 20 | C+ | ucl-2003-04-sociedad-lionel-potillon | Lionel Potillon
+LB | 21 | C+ | ucl-2003-04-stuttgart-heiko-gerber | Heiko Gerber
+RB | 1 | A+ | ucl-2003-04-milan-cafu | Cafu
+RB | 2 | A+ | ucl-2003-04-porto-paulo-ferreira | Paulo Ferreira
+RB | 3 | A | ucl-2003-04-juventus-lilian-thuram | Lilian Thuram
+RB | 4 | A | ucl-2003-04-realmadrid-michel-salgado | Míchel Salgado
+RB | 5 | A- | ucl-2003-04-manutd-gary-neville | Gary Neville
+RB | 6 | A- | ucl-2003-04-bayern-willy-sagnol | Willy Sagnol
+RB | 7 | A- | ucl-2003-04-arsenal-lauren | Lauren
+RB | 8 | A- | ucl-2003-04-monaco-hugo-ibarra | Hugo Ibarra
+RB | 9 | B+ | ucl-2003-04-stuttgart-andreas-hinkel | Andreas Hinkel
+RB | 10 | B+ | ucl-2003-04-lyon-anthony-reveillere | Anthony Réveillère
+RB | 11 | B+ | ucl-2003-04-lokomotiv-vadim-evseev | Vadim Evseev
+RB | 12 | B+ | ucl-2003-04-sociedad-aitor-lopez-rekarte | Aitor López Rekarte
+RB | 13 | B+ | ucl-2003-04-deportivo-lionel-scaloni | Lionel Scaloni
+RB | 14 | B+ | ucl-2003-04-celta-angel-lopez | Ángel López
+RB | 15 | B | ucl-2003-04-lyon-eric-deflandre | Éric Deflandre
+RB | 16 | B | ucl-2003-04-chelsea-glen-johnson | Glen Johnson
+RB | 17 | B | ucl-2003-04-chelsea-mario-melchiot | Mario Melchiot
+RB | 18 | B | ucl-2003-04-sparta-pavel-pergl | Pavel Pergl
+RB | 19 | B | ucl-2003-04-deportivo-hector-berenguel | Héctor Berenguel
+RB | 20 | C+ | ucl-2003-04-porto-jose-bosingwa | José Bosingwa
+RB | 21 | C+ | ucl-2003-04-sparta-martin-petras | Martin Petráš
+DM | 1 | A+ | ucl-2003-04-chelsea-claude-makelele | Claude Makélélé
+DM | 2 | A+ | ucl-2003-04-porto-costinha | Costinha
+DM | 3 | A | ucl-2003-04-milan-andrea-pirlo | Andrea Pirlo
+DM | 4 | A | ucl-2003-04-deportivo-mauro-silva | Mauro Silva
+DM | 5 | A | ucl-2003-04-sociedad-xabi-alonso | Xabi Alonso
+DM | 6 | A | ucl-2003-04-manutd-roy-keane | Roy Keane
+DM | 7 | A- | ucl-2003-04-milan-gennaro-gattuso | Gennaro Gattuso
+DM | 8 | A- | ucl-2003-04-monaco-akis-zikos | Akis Zikos
+DM | 9 | A- | ucl-2003-04-lyon-mahamadou-diarra | Mahamadou Diarra
+DM | 10 | A- | ucl-2003-04-arsenal-gilberto-silva | Gilberto Silva
+DM | 11 | B+ | ucl-2003-04-stuttgart-zvonimir-soldo | Zvonimir Soldo
+DM | 12 | B+ | ucl-2003-04-lokomotiv-vladimir-maminov | Vladimir Maminov
+DM | 13 | B+ | ucl-2003-04-monaco-lucas-bernardi | Lucas Bernardi
+DM | 14 | B+ | ucl-2003-04-juventus-alessio-tacchinardi | Alessio Tacchinardi
+DM | 15 | B+ | ucl-2003-04-manutd-phil-neville | Phil Neville
+DM | 16 | B+ | ucl-2003-04-manutd-nicky-butt | Nicky Butt
+DM | 17 | B+ | ucl-2003-04-sparta-radoslav-kovac | Radoslav Kováč
+DM | 18 | B+ | ucl-2003-04-juventus-edgar-davids | Edgar Davids
+DM | 19 | B+ | ucl-2003-04-realmadrid-esteban-cambiasso | Esteban Cambiasso
+DM | 20 | B+ | ucl-2003-04-deportivo-aldo-duscher | Aldo Duscher
+DM | 21 | B | ucl-2003-04-bayern-martin-demichelis | Martin Demichelis
+DM | 22 | B | ucl-2003-04-bayern-jens-jeremies | Jens Jeremies
+DM | 23 | B | ucl-2003-04-sparta-jiri-nemec | Jiří Němec
+DM | 24 | B | ucl-2003-04-celta-peter-luccin | Peter Luccin
+CM | 1 | A+ | ucl-2003-04-chelsea-frank-lampard | Frank Lampard
+CM | 2 | A+ | ucl-2003-04-arsenal-patrick-vieira | Patrick Vieira
+CM | 3 | A+ | ucl-2003-04-porto-maniche | Maniche
+CM | 4 | A | ucl-2003-04-bayern-michael-ballack | Michael Ballack
+CM | 5 | A | ucl-2003-04-lyon-juninho-pernambucano | Juninho Pernambucano
+CM | 6 | A | ucl-2003-04-milan-clarence-seedorf | Clarence Seedorf
+CM | 7 | A | ucl-2003-04-realmadrid-david-beckham | David Beckham
+CM | 8 | A- | ucl-2003-04-manutd-paul-scholes | Paul Scholes
+CM | 9 | A- | ucl-2003-04-lyon-michael-essien | Michael Essien
+CM | 10 | A- | ucl-2003-04-lyon-vikash-dhorasoo | Vikash Dhorasoo
+CM | 11 | A- | ucl-2003-04-porto-pedro-mendes | Pedro Mendes
+CM | 12 | A- | ucl-2003-04-deportivo-sergio-gonzalez | Sergio González
+CM | 13 | B+ | ucl-2003-04-arsenal-edu | Edu
+CM | 14 | B+ | ucl-2003-04-monaco-edouard-cisse | Édouard Cissé
+CM | 15 | B+ | ucl-2003-04-juventus-stephen-appiah | Stephen Appiah
+CM | 16 | B+ | ucl-2003-04-bayern-owen-hargreaves | Owen Hargreaves
+CM | 17 | B+ | ucl-2003-04-lokomotiv-dmitri-khokhlov | Dmitri Khokhlov
+CM | 18 | B+ | ucl-2003-04-sociedad-mikel-aranburu | Mikel Aranburu
+CM | 19 | B+ | ucl-2003-04-milan-massimo-ambrosini | Massimo Ambrosini
+CM | 20 | B+ | ucl-2003-04-sparta-lukas-zelenka | Lukáš Zelenka
+CM | 21 | B+ | ucl-2003-04-realmadrid-guti | Guti
+CM | 22 | B+ | ucl-2003-04-arsenal-ray-parlour | Ray Parlour
+CM | 23 | B | ucl-2003-04-stuttgart-horst-heldt | Horst Heldt
+CM | 24 | B | ucl-2003-04-sociedad-bittor-alkiza | Bittor Alkiza
+CM | 25 | B | ucl-2003-04-celta-jose-ignacio | José Ignacio
+CM | 26 | B | ucl-2003-04-celta-vagner | Vágner
+CM | 27 | B | ucl-2003-04-monaco-jaroslav-plasil | Jaroslav Plašil
+CM | 28 | B | ucl-2003-04-chelsea-juan-sebastian-veron | Juan Sebastián Verón
+CM | 29 | B | ucl-2003-04-manutd-darren-fletcher | Darren Fletcher
+CM | 30 | B | ucl-2003-04-stuttgart-silvio-mei-ner | Silvio Meißner
+CM | 31 | C+ | ucl-2003-04-stuttgart-jurica-vranjes | Jurica Vranješ
+CM | 32 | C+ | ucl-2003-04-chelsea-emmanuel-petit | Emmanuel Petit
+CAM | 1 | S | ucl-2003-04-porto-deco | Deco
+CAM | 2 | A+ | ucl-2003-04-realmadrid-zinedine-zidane | Zinédine Zidane
+CAM | 3 | A+ | ucl-2003-04-deportivo-juan-carlos-valeron | Juan Carlos Valerón
+CAM | 4 | A+ | ucl-2003-04-milan-kaka | Kaká
+CAM | 5 | A | ucl-2003-04-stuttgart-aleksandr-hleb | Aleksandr Hleb
+CAM | 6 | A | ucl-2003-04-arsenal-dennis-bergkamp | Dennis Bergkamp
+CAM | 7 | A- | ucl-2003-04-lokomotiv-dmitri-loskov | Dmitri Loskov
+CAM | 8 | A- | ucl-2003-04-celta-aleksandr-mostovoi | Aleksandr Mostovoi
+CAM | 9 | B+ | ucl-2003-04-milan-rui-costa | Rui Costa
+CAM | 10 | B+ | ucl-2003-04-porto-dmitri-alenichev | Dmitri Alenichev
+CAM | 11 | B+ | ucl-2003-04-sparta-rastislav-michalik | Rastislav Michalík
+CAM | 12 | B | ucl-2003-04-chelsea-joe-cole | Joe Cole
+LW | 1 | A+ | ucl-2003-04-monaco-jerome-rothen | Jérôme Rothen
+LW | 2 | A+ | ucl-2003-04-arsenal-robert-pires | Robert Pirès
+LW | 3 | A+ | ucl-2003-04-juventus-pavel-nedved | Pavel Nedvěd
+LW | 4 | A | ucl-2003-04-manutd-ryan-giggs | Ryan Giggs
+LW | 5 | A- | ucl-2003-04-deportivo-albert-luque | Albert Luque
+LW | 6 | A- | ucl-2003-04-lyon-florent-malouda | Florent Malouda
+LW | 7 | A- | ucl-2003-04-chelsea-damien-duff | Damien Duff
+LW | 8 | A- | ucl-2003-04-bayern-ze-roberto | Zé Roberto
+LW | 9 | B+ | ucl-2003-04-celta-gustavo-lopez | Gustavo López
+LW | 10 | B+ | ucl-2003-04-deportivo-fran | Fran
+LW | 11 | B+ | ucl-2003-04-realmadrid-santiago-solari | Santiago Solari
+LW | 12 | B | ucl-2003-04-manutd-quinton-fortune | Quinton Fortune
+LW | 13 | B | ucl-2003-04-sociedad-igor-gabilondo | Igor Gabilondo
+LW | 14 | C+ | ucl-2003-04-sociedad-jose-barkero | José Barkero
+RW | 1 | A+ | ucl-2003-04-monaco-ludovic-giuly | Ludovic Giuly
+RW | 2 | A+ | ucl-2003-04-realmadrid-luis-figo | Luís Figo
+RW | 3 | A- | ucl-2003-04-sparta-karel-poborsky | Karel Poborský
+RW | 4 | A- | ucl-2003-04-arsenal-fredrik-ljungberg | Fredrik Ljungberg
+RW | 5 | B+ | ucl-2003-04-lyon-sidney-govou | Sidney Govou
+RW | 6 | B+ | ucl-2003-04-sociedad-valery-karpin | Valery Karpin
+RW | 7 | B+ | ucl-2003-04-deportivo-victor-sanchez | Víctor Sánchez
+RW | 8 | B+ | ucl-2003-04-juventus-mauro-camoranesi | Mauro Camoranesi
+RW | 9 | B+ | ucl-2003-04-bayern-hasan-salihamidzic | Hasan Salihamidžić
+RW | 10 | B+ | ucl-2003-04-chelsea-jesper-gronkjaer | Jesper Grønkjær
+RW | 11 | B+ | ucl-2003-04-lokomotiv-marat-izmailov | Marat Izmailov
+RW | 12 | B | ucl-2003-04-chelsea-geremi | Geremi
+RW | 13 | B | ucl-2003-04-sparta-libor-sionko | Libor Sionko
+RW | 14 | B | ucl-2003-04-manutd-cristiano-ronaldo | Cristiano Ronaldo
+RW | 15 | B | ucl-2003-04-arsenal-sylvain-wiltord | Sylvain Wiltord
+RW | 16 | B | ucl-2003-04-stuttgart-christian-tiffert | Christian Tiffert
+RW | 17 | B | ucl-2003-04-celta-jesuli | Jesuli
+RW | 18 | C+ | ucl-2003-04-manutd-ole-gunnar-solskj-r | Ole Gunnar Solskjær
+RW | 19 | C+ | ucl-2003-04-bayern-bastian-schweinsteiger | Bastian Schweinsteiger
+ST | 1 | S | ucl-2003-04-arsenal-thierry-henry | Thierry Henry
+ST | 2 | S | ucl-2003-04-monaco-fernando-morientes | Fernando Morientes
+ST | 3 | A+ | ucl-2003-04-manutd-ruud-van-nistelrooy | Ruud van Nistelrooy
+ST | 4 | A+ | ucl-2003-04-bayern-roy-makaay | Roy Makaay
+ST | 5 | A+ | ucl-2003-04-milan-andriy-shevchenko | Andriy Shevchenko
+ST | 6 | A+ | ucl-2003-04-realmadrid-ronaldo-nazario | Ronaldo Nazário
+ST | 7 | A | ucl-2003-04-deportivo-walter-pandiani | Walter Pandiani
+ST | 8 | A | ucl-2003-04-monaco-dado-prso | Dado Pršo
+ST | 9 | A | ucl-2003-04-juventus-david-trezeguet | David Trezeguet
+ST | 10 | A | ucl-2003-04-realmadrid-raul-gonzalez-blanco | Raúl González Blanco
+ST | 11 | A- | ucl-2003-04-porto-benni-mccarthy | Benni McCarthy
+ST | 12 | A- | ucl-2003-04-porto-derlei | Derlei
+ST | 13 | A- | ucl-2003-04-juventus-alessandro-del-piero | Alessandro Del Piero
+ST | 14 | A- | ucl-2003-04-chelsea-hernan-crespo | Hernán Crespo
+ST | 15 | A- | ucl-2003-04-chelsea-ei-ur-gu-johnsen | Eiður Guðjohnsen
+ST | 16 | A- | ucl-2003-04-deportivo-diego-tristan | Diego Tristán
+ST | 17 | B+ | ucl-2003-04-lyon-giovane-elber | Giovane Élber
+ST | 18 | B+ | ucl-2003-04-stuttgart-kevin-kuranyi | Kevin Kurányi
+ST | 19 | B+ | ucl-2003-04-sociedad-darko-kovacevic | Darko Kovačević
+ST | 20 | B+ | ucl-2003-04-sociedad-nihat-kahveci | Nihat Kahveci
+ST | 21 | B+ | ucl-2003-04-bayern-claudio-pizarro | Claudio Pizarro
+ST | 22 | B+ | ucl-2003-04-chelsea-jimmy-floyd-hasselbaink | Jimmy Floyd Hasselbaink
+ST | 23 | B+ | ucl-2003-04-juventus-marco-di-vaio | Marco Di Vaio
+ST | 24 | B+ | ucl-2003-04-porto-carlos-alberto | Carlos Alberto
+ST | 25 | B+ | ucl-2003-04-milan-filippo-inzaghi | Filippo Inzaghi
+ST | 26 | B+ | ucl-2003-04-celta-savo-milosevic | Savo Milošević
+ST | 27 | B+ | ucl-2003-04-stuttgart-imre-szabics | Imre Szabics
+ST | 28 | B | ucl-2003-04-lyon-peguy-luyindula | Peguy Luyindula
+ST | 29 | B | ucl-2003-04-lokomotiv-mikheil-ashvetia | Mikheil Ashvetia
+ST | 30 | B | ucl-2003-04-manutd-diego-forlan | Diego Forlán
+ST | 31 | B | ucl-2003-04-chelsea-adrian-mutu | Adrian Mutu
+ST | 32 | B | ucl-2003-04-milan-jon-dahl-tomasson | Jon Dahl Tomasson
+ST | 33 | B | ucl-2003-04-arsenal-jose-antonio-reyes | José Antonio Reyes
+ST | 34 | B | ucl-2003-04-sparta-tomas-jun | Tomáš Jun
+ST | 35 | B | ucl-2003-04-sparta-marek-kincl | Marek Kincl
+ST | 36 | B | ucl-2003-04-stuttgart-cacau | Cacau
+ST | 37 | C+ | ucl-2003-04-monaco-emmanuel-adebayor | Emmanuel Adebayor
+ST | 38 | C+ | ucl-2003-04-porto-edgaras-jankauskas | Edgaras Jankauskas
+ST | 39 | C+ | ucl-2003-04-sparta-igor-gluscevic | Igor Gluščević
+ST | 40 | C+ | ucl-2003-04-sociedad-oscar-de-paula | Óscar de Paula
+ST | 41 | C+ | ucl-2003-04-monaco-shabani-nonda | Shabani Nonda
+ST | 42 | C+ | ucl-2003-04-lokomotiv-winston-parks | Winston Parks
+ST | 43 | C+ | ucl-2003-04-lokomotiv-ruslan-pimenov | Ruslan Pimenov
+ST | 44 | C | ucl-2003-04-monaco-souleymane-camara | Souleymane Camara
+ST | 45 | C | ucl-2003-04-celta-catanha | Catanha
+
+변경 대상 (ID | 이름 | 기존 position/tier/rank → 확정 position/tier/rank):
+ucl-2003-04-juventus-gianluigi-buffon | Gianluigi Buffon | GK/A+/3 → GK/A+/2
+ucl-2003-04-realmadrid-iker-casillas | Iker Casillas | GK/A+/2 → GK/A+/3
+ucl-2003-04-deportivo-jose-molina | José Molina | GK/A-/9 → GK/A/4
+ucl-2003-04-milan-dida | Dida | GK/A/4 → GK/A/5
+ucl-2003-04-bayern-oliver-kahn | Oliver Kahn | GK/A/5 → GK/A/6
+ucl-2003-04-monaco-flavio-roma | Flavio Roma | GK/A/6 → GK/A-/7
+ucl-2003-04-lyon-gregory-coupet | Grégory Coupet | GK/A-/10 → GK/A-/8
+ucl-2003-04-arsenal-jens-lehmann | Jens Lehmann | GK/A/7 → GK/A-/9
+ucl-2003-04-stuttgart-timo-hildebrand | Timo Hildebrand | GK/A/8 → GK/A-/10
+ucl-2003-04-sparta-jaromir-blazek | Jaromír Blažek | GK/B+/15 → GK/B+/12
+ucl-2003-04-lokomotiv-sergei-ovchinnikov | Sergei Ovchinnikov | GK/B+/12 → GK/B+/13
+ucl-2003-04-sociedad-sander-westerveld | Sander Westerveld | GK/B+/13 → GK/B+/15
+ucl-2003-04-celta-jose-manuel-pinto | José Manuel Pinto | GK/B/16 → GK/B/17
+ucl-2003-04-manutd-roy-carroll | Roy Carroll | GK/B/17 → GK/C+/19
+ucl-2003-04-arsenal-sol-campbell | Sol Campbell | CB/A/6 → CB/A+/4
+ucl-2003-04-chelsea-john-terry | John Terry | CB/A/5 → CB/A+/5
+ucl-2003-04-deportivo-jorge-andrade | Jorge Andrade | CB/A+/4 → CB/A+/6
+ucl-2003-04-manutd-rio-ferdinand | Rio Ferdinand | CB/A-/10 → CB/A/8
+ucl-2003-04-chelsea-william-gallas | William Gallas | CB/A-/14 → CB/A/9
+ucl-2003-04-arsenal-kolo-toure | Kolo Touré | CB/A-/9 → CB/A/10
+ucl-2003-04-lyon-edmilson | Edmílson | CB/A-/12 → CB/A-/11
+ucl-2003-04-deportivo-noureddine-naybet | Noureddine Naybet | CB/A-/11 → CB/A-/12
+ucl-2003-04-realmadrid-ivan-helguera | Iván Helguera | CB/B+/31 → CB/A-/14
+ucl-2003-04-monaco-gael-givet | Gaël Givet | CB/B+/20 → CB/A-/15
+ucl-2003-04-monaco-julien-rodriguez | Julien Rodriguez | CB/B+/21 → CB/B+/16
+ucl-2003-04-monaco-sebastien-squillaci | Sébastien Squillaci | CB/A-/8 → CB/B+/17
+ucl-2003-04-manutd-mikael-silvestre | Mikaël Silvestre | CB/B+/26 → CB/B+/18
+ucl-2003-04-bayern-robert-kovac | Robert Kovač | CB/B+/16 → CB/B+/19
+ucl-2003-04-lokomotiv-sergei-ignashevich | Sergei Ignashevich | CB/B+/19 → CB/B+/20
+ucl-2003-04-stuttgart-fernando-meira | Fernando Meira | CB/B+/27 → CB/B+/21
+ucl-2003-04-sparta-tomas-hubschman | Tomáš Hübschman | CB/B+/29 → CB/B+/22
+ucl-2003-04-lyon-patrick-muller | Patrick Müller | CB/B+/15 → CB/B+/23
+ucl-2003-04-juventus-paolo-montero | Paolo Montero | CB/B+/23 → CB/B+/24
+ucl-2003-04-juventus-ciro-ferrara | Ciro Ferrara | CB/B+/22 → CB/B+/25
+ucl-2003-04-sociedad-gabriel-schurrer | Gabriel Schürrer | CB/B+/24 → CB/B+/26
+ucl-2003-04-lokomotiv-dmitri-sennikov | Dmitri Sennikov | CB/B+/18 → CB/B+/27
+ucl-2003-04-bayern-thomas-linke | Thomas Linke | CB/B+/17 → CB/B+/28
+ucl-2003-04-chelsea-marcel-desailly | Marcel Desailly | CB/B+/28 → CB/B+/29
+ucl-2003-04-porto-pedro-emanuel | Pedro Emanuel | CB/B+/32 → CB/B+/30
+ucl-2003-04-lokomotiv-oleg-pashinin | Oleg Pashinin | CB/B/33 → CB/B/31
+ucl-2003-04-lokomotiv-gennadi-nizhegorodov | Gennadi Nizhegorodov | RB/B/13 → CB/B/32
+ucl-2003-04-sparta-petr-johana | Petr Johana | CB/B/34 → CB/B/33
+ucl-2003-04-sociedad-igor-jauregi | Igor Jauregi | CB/B+/25 → CB/B/34
+ucl-2003-04-celta-sergio-fernandez | Sergio Fernández | CB/B+/30 → CB/B/35
+ucl-2003-04-celta-eduardo-berizzo | Eduardo Berizzo | CB/B/35 → CB/B/36
+ucl-2003-04-juventus-igor-tudor | Igor Tudor | CB/B/38 → CB/B/37
+ucl-2003-04-realmadrid-francisco-pavon | Francisco Pavón | CB/B-/42 → CB/B/38
+ucl-2003-04-realmadrid-raul-bravo | Raúl Bravo | CB/B-/41 → CB/B/39
+ucl-2003-04-celta-pablo-contreras | Pablo Contreras | CB/B/36 → CB/B/40
+ucl-2003-04-porto-ricardo-costa | Ricardo Costa | CB/B/39 → CB/C+/41
+ucl-2003-04-sparta-jan-flachbart | Jan Flachbart | CB/B/40 → CB/C+/42
+ucl-2003-04-realmadrid-roberto-carlos | Roberto Carlos | LB/A+/3 → LB/A+/1
+ucl-2003-04-monaco-patrice-evra | Patrice Evra | LB/A+/1 → LB/A+/2
+ucl-2003-04-arsenal-ashley-cole | Ashley Cole | LB/A+/2 → LB/A+/3
+ucl-2003-04-juventus-gianluca-zambrotta | Gianluca Zambrotta | LB/A/5 → LB/A/4
+ucl-2003-04-porto-nuno-valente | Nuno Valente | LB/A/4 → LB/A/5
+ucl-2003-04-stuttgart-philipp-lahm | Philipp Lahm | LB/B+/9 → LB/A-/7
+ucl-2003-04-chelsea-wayne-bridge | Wayne Bridge | LB/A-/7 → LB/A-/8
+ucl-2003-04-deportivo-enrique-romero | Enrique Romero | LB/B+/8 → LB/B+/9
+ucl-2003-04-sociedad-agustin-aranzabal | Agustín Aranzábal | LB/B+/11 → LB/B+/10
+ucl-2003-04-lokomotiv-jacob-lekgetho | Jacob Lekgetho | LB/B/17 → LB/B+/11
+ucl-2003-04-deportivo-joan-capdevila | Joan Capdevila | LB/B+/15 → LB/B+/13
+ucl-2003-04-milan-alessandro-costacurta | Alessandro Costacurta | LB/B+/13 → LB/B+/14
+ucl-2003-04-celta-juanfran | Juanfran | LB/B+/14 → LB/B+/15
+ucl-2003-04-celta-sylvinho | Sylvinho | LB/B/20 → LB/B+/16
+ucl-2003-04-sparta-vladimir-labant | Vladimír Labant | LB/B/19 → LB/B/17
+ucl-2003-04-milan-serginho | Serginho | LB/B+/16 → LB/B/18
+ucl-2003-04-lyon-jeremy-berthod | Jérémy Berthod | LB/B-/21 → LB/B/19
+ucl-2003-04-sociedad-lionel-potillon | Lionel Potillon | LB/B-/22 → LB/C+/20
+ucl-2003-04-stuttgart-heiko-gerber | Heiko Gerber | LB/B/18 → LB/C+/21
+ucl-2003-04-milan-cafu | Cafu | RB/A+/2 → RB/A+/1
+ucl-2003-04-porto-paulo-ferreira | Paulo Ferreira | RB/A+/1 → RB/A+/2
+ucl-2003-04-juventus-lilian-thuram | Lilian Thuram | RB/A+/3 → RB/A/3
+ucl-2003-04-realmadrid-michel-salgado | Míchel Salgado | RB/A-/4 → RB/A/4
+ucl-2003-04-manutd-gary-neville | Gary Neville | RB/A-/6 → RB/A-/5
+ucl-2003-04-bayern-willy-sagnol | Willy Sagnol | RB/A-/5 → RB/A-/6
+ucl-2003-04-lyon-anthony-reveillere | Anthony Réveillère | LB/B+/10 → RB/B+/10
+ucl-2003-04-lokomotiv-vadim-evseev | Vadim Evseev | CB/B/37 → RB/B+/11
+ucl-2003-04-sociedad-aitor-lopez-rekarte | Aitor López Rekarte | RB/B+/8 → RB/B+/12
+ucl-2003-04-deportivo-lionel-scaloni | Lionel Scaloni | RB/B+/11 → RB/B+/13
+ucl-2003-04-celta-angel-lopez | Ángel López | RB/B+/10 → RB/B+/14
+ucl-2003-04-lyon-eric-deflandre | Éric Deflandre | RB/B/12 → RB/B/15
+ucl-2003-04-chelsea-glen-johnson | Glen Johnson | RB/B/14 → RB/B/16
+ucl-2003-04-deportivo-hector-berenguel | Héctor Berenguel | RB/B-/16 → RB/B/19
+ucl-2003-04-porto-jose-bosingwa | José Bosingwa | RB/B-/17 → RB/C+/20
+ucl-2003-04-sparta-martin-petras | Martin Petráš | RB/B/15 → RB/C+/21
+ucl-2003-04-chelsea-claude-makelele | Claude Makélélé | DM/A+/2 → DM/A+/1
+ucl-2003-04-porto-costinha | Costinha | DM/A+/1 → DM/A+/2
+ucl-2003-04-milan-andrea-pirlo | Andrea Pirlo | DM/A/5 → DM/A/3
+ucl-2003-04-sociedad-xabi-alonso | Xabi Alonso | CM/A/5 → DM/A/5
+ucl-2003-04-monaco-akis-zikos | Akis Zikos | DM/A/3 → DM/A-/8
+ucl-2003-04-lyon-mahamadou-diarra | Mahamadou Diarra | DM/B+/8 → DM/A-/9
+ucl-2003-04-arsenal-gilberto-silva | Gilberto Silva | DM/A-/6 → DM/A-/10
+ucl-2003-04-stuttgart-zvonimir-soldo | Zvonimir Soldo | DM/B+/14 → DM/B+/11
+ucl-2003-04-lokomotiv-vladimir-maminov | Vladimir Maminov | DM/B+/9 → DM/B+/12
+ucl-2003-04-monaco-lucas-bernardi | Lucas Bernardi | DM/B+/10 → DM/B+/13
+ucl-2003-04-juventus-alessio-tacchinardi | Alessio Tacchinardi | DM/B+/11 → DM/B+/14
+ucl-2003-04-manutd-phil-neville | Phil Neville | DM/B+/13 → DM/B+/15
+ucl-2003-04-manutd-nicky-butt | Nicky Butt | DM/B+/12 → DM/B+/16
+ucl-2003-04-sparta-radoslav-kovac | Radoslav Kováč | DM/B+/15 → DM/B+/17
+ucl-2003-04-juventus-edgar-davids | Edgar Davids | DM/B+/17 → DM/B+/18
+ucl-2003-04-realmadrid-esteban-cambiasso | Esteban Cambiasso | CM/B+/17 → DM/B+/19
+ucl-2003-04-deportivo-aldo-duscher | Aldo Duscher | DM/B+/16 → DM/B+/20
+ucl-2003-04-bayern-martin-demichelis | Martin Demichelis | DM/B/18 → DM/B/21
+ucl-2003-04-bayern-jens-jeremies | Jens Jeremies | CM/B+/19 → DM/B/22
+ucl-2003-04-sparta-jiri-nemec | Jiří Němec | CM/B+/18 → DM/B/23
+ucl-2003-04-celta-peter-luccin | Peter Luccin | CM/B+/25 → DM/B/24
+ucl-2003-04-chelsea-frank-lampard | Frank Lampard | CM/A+/2 → CM/A+/1
+ucl-2003-04-arsenal-patrick-vieira | Patrick Vieira | CM/A+/3 → CM/A+/2
+ucl-2003-04-porto-maniche | Maniche | CM/A+/1 → CM/A+/3
+ucl-2003-04-bayern-michael-ballack | Michael Ballack | CM/A+/4 → CM/A/4
+ucl-2003-04-lyon-juninho-pernambucano | Juninho Pernambucano | CAM/A+/2 → CM/A/5
+ucl-2003-04-milan-clarence-seedorf | Clarence Seedorf | CM/A-/7 → CM/A/6
+ucl-2003-04-realmadrid-david-beckham | David Beckham | CM/A/6 → CM/A/7
+ucl-2003-04-manutd-paul-scholes | Paul Scholes | CM/A-/10 → CM/A-/8
+ucl-2003-04-lyon-michael-essien | Michael Essien | CM/A-/8 → CM/A-/9
+ucl-2003-04-lyon-vikash-dhorasoo | Vikash Dhorasoo | CM/B+/11 → CM/A-/10
+ucl-2003-04-porto-pedro-mendes | Pedro Mendes | CM/A-/9 → CM/A-/11
+ucl-2003-04-deportivo-sergio-gonzalez | Sergio González | CM/B+/14 → CM/A-/12
+ucl-2003-04-arsenal-edu | Edu | CM/B+/21 → CM/B+/13
+ucl-2003-04-monaco-edouard-cisse | Édouard Cissé | CM/B+/13 → CM/B+/14
+ucl-2003-04-bayern-owen-hargreaves | Owen Hargreaves | CM/B+/12 → CM/B+/16
+ucl-2003-04-lokomotiv-dmitri-khokhlov | Dmitri Khokhlov | CM/B/26 → CM/B+/17
+ucl-2003-04-sociedad-mikel-aranburu | Mikel Aranburu | CM/B+/16 → CM/B+/18
+ucl-2003-04-milan-massimo-ambrosini | Massimo Ambrosini | CM/B+/24 → CM/B+/19
+ucl-2003-04-sparta-lukas-zelenka | Lukáš Zelenka | CM/B+/23 → CM/B+/20
+ucl-2003-04-realmadrid-guti | Guti | CM/B+/22 → CM/B+/21
+ucl-2003-04-arsenal-ray-parlour | Ray Parlour | CM/B+/20 → CM/B+/22
+ucl-2003-04-stuttgart-horst-heldt | Horst Heldt | CM/B/27 → CM/B/23
+ucl-2003-04-sociedad-bittor-alkiza | Bittor Alkiza | CM/B/31 → CM/B/24
+ucl-2003-04-celta-jose-ignacio | José Ignacio | CM/B/29 → CM/B/25
+ucl-2003-04-celta-vagner | Vágner | CM/B/28 → CM/B/26
+ucl-2003-04-monaco-jaroslav-plasil | Jaroslav Plašil | CM/B/30 → CM/B/27
+ucl-2003-04-chelsea-juan-sebastian-veron | Juan Sebastián Verón | CM/B-/36 → CM/B/28
+ucl-2003-04-manutd-darren-fletcher | Darren Fletcher | CM/B/32 → CM/B/29
+ucl-2003-04-stuttgart-silvio-mei-ner | Silvio Meißner | CM/B/34 → CM/B/30
+ucl-2003-04-stuttgart-jurica-vranjes | Jurica Vranješ | CM/B/33 → CM/C+/31
+ucl-2003-04-chelsea-emmanuel-petit | Emmanuel Petit | CM/B-/35 → CM/C+/32
+ucl-2003-04-realmadrid-zinedine-zidane | Zinédine Zidane | CAM/A+/4 → CAM/A+/2
+ucl-2003-04-milan-kaka | Kaká | CAM/A+/5 → CAM/A+/4
+ucl-2003-04-stuttgart-aleksandr-hleb | Aleksandr Hleb | CAM/A/6 → CAM/A/5
+ucl-2003-04-arsenal-dennis-bergkamp | Dennis Bergkamp | CAM/A-/7 → CAM/A/6
+ucl-2003-04-lokomotiv-dmitri-loskov | Dmitri Loskov | CAM/B+/8 → CAM/A-/7
+ucl-2003-04-celta-aleksandr-mostovoi | Aleksandr Mostovoi | CAM/B+/9 → CAM/A-/8
+ucl-2003-04-milan-rui-costa | Rui Costa | CAM/B+/12 → CAM/B+/9
+ucl-2003-04-porto-dmitri-alenichev | Dmitri Alenichev | RW/B+/12 → CAM/B+/10
+ucl-2003-04-sparta-rastislav-michalik | Rastislav Michalík | CAM/B+/10 → CAM/B+/11
+ucl-2003-04-chelsea-joe-cole | Joe Cole | CAM/B+/11 → CAM/B/12
+ucl-2003-04-manutd-ryan-giggs | Ryan Giggs | LW/A-/6 → LW/A/4
+ucl-2003-04-deportivo-albert-luque | Albert Luque | LW/A-/4 → LW/A-/5
+ucl-2003-04-lyon-florent-malouda | Florent Malouda | LW/B+/10 → LW/A-/6
+ucl-2003-04-chelsea-damien-duff | Damien Duff | LW/A-/5 → LW/A-/7
+ucl-2003-04-bayern-ze-roberto | Zé Roberto | LW/A-/7 → LW/A-/8
+ucl-2003-04-realmadrid-santiago-solari | Santiago Solari | LW/B+/8 → LW/B+/11
+ucl-2003-04-sociedad-jose-barkero | José Barkero | LW/B/11 → LW/C+/14
+ucl-2003-04-arsenal-fredrik-ljungberg | Fredrik Ljungberg | RW/B+/8 → RW/A-/4
+ucl-2003-04-sociedad-valery-karpin | Valery Karpin | RW/B+/10 → RW/B+/6
+ucl-2003-04-deportivo-victor-sanchez | Víctor Sánchez | RW/B+/6 → RW/B+/7
+ucl-2003-04-juventus-mauro-camoranesi | Mauro Camoranesi | RW/B+/4 → RW/B+/8
+ucl-2003-04-bayern-hasan-salihamidzic | Hasan Salihamidžić | RW/B+/7 → RW/B+/9
+ucl-2003-04-lokomotiv-marat-izmailov | Marat Izmailov | RW/B+/9 → RW/B+/11
+ucl-2003-04-chelsea-geremi | Geremi | RW/B+/11 → RW/B/12
+ucl-2003-04-sparta-libor-sionko | Libor Sionko | RW/B+/14 → RW/B/13
+ucl-2003-04-arsenal-sylvain-wiltord | Sylvain Wiltord | ST/B/29 → RW/B/15
+ucl-2003-04-manutd-ole-gunnar-solskj-r | Ole Gunnar Solskjær | RW/B/15 → RW/C+/18
+ucl-2003-04-bayern-bastian-schweinsteiger | Bastian Schweinsteiger | RW/B/18 → RW/C+/19
+ucl-2003-04-arsenal-thierry-henry | Thierry Henry | ST/S/2 → ST/S/1
+ucl-2003-04-monaco-fernando-morientes | Fernando Morientes | ST/S/1 → ST/S/2
+ucl-2003-04-manutd-ruud-van-nistelrooy | Ruud van Nistelrooy | ST/A+/6 → ST/A+/3
+ucl-2003-04-milan-andriy-shevchenko | Andriy Shevchenko | ST/S/3 → ST/A+/5
+ucl-2003-04-realmadrid-ronaldo-nazario | Ronaldo Nazário | ST/A+/5 → ST/A+/6
+ucl-2003-04-juventus-david-trezeguet | David Trezeguet | ST/A-/10 → ST/A/9
+ucl-2003-04-realmadrid-raul-gonzalez-blanco | Raúl González Blanco | ST/A/9 → ST/A/10
+ucl-2003-04-porto-derlei | Derlei | ST/A-/13 → ST/A-/12
+ucl-2003-04-juventus-alessandro-del-piero | Alessandro Del Piero | ST/A-/12 → ST/A-/13
+ucl-2003-04-deportivo-diego-tristan | Diego Tristán | ST/B+/23 → ST/A-/16
+ucl-2003-04-lyon-giovane-elber | Giovane Élber | ST/B+/16 → ST/B+/17
+ucl-2003-04-stuttgart-kevin-kuranyi | Kevin Kurányi | ST/B+/20 → ST/B+/18
+ucl-2003-04-sociedad-darko-kovacevic | Darko Kovačević | ST/B+/18 → ST/B+/19
+ucl-2003-04-sociedad-nihat-kahveci | Nihat Kahveci | ST/B+/25 → ST/B+/20
+ucl-2003-04-bayern-claudio-pizarro | Claudio Pizarro | ST/B+/17 → ST/B+/21
+ucl-2003-04-chelsea-jimmy-floyd-hasselbaink | Jimmy Floyd Hasselbaink | ST/B+/27 → ST/B+/22
+ucl-2003-04-juventus-marco-di-vaio | Marco Di Vaio | ST/B+/24 → ST/B+/23
+ucl-2003-04-porto-carlos-alberto | Carlos Alberto | RW/B+/13 → ST/B+/24
+ucl-2003-04-milan-filippo-inzaghi | Filippo Inzaghi | ST/B/34 → ST/B+/25
+ucl-2003-04-celta-savo-milosevic | Savo Milošević | ST/B+/22 → ST/B+/26
+ucl-2003-04-stuttgart-imre-szabics | Imre Szabics | ST/B+/26 → ST/B+/27
+ucl-2003-04-lyon-peguy-luyindula | Peguy Luyindula | ST/B/35 → ST/B/28
+ucl-2003-04-lokomotiv-mikheil-ashvetia | Mikheil Ashvetia | ST/B/30 → ST/B/29
+ucl-2003-04-manutd-diego-forlan | Diego Forlán | ST/C+/44 → ST/B/30
+ucl-2003-04-chelsea-adrian-mutu | Adrian Mutu | ST/B/32 → ST/B/31
+ucl-2003-04-milan-jon-dahl-tomasson | Jon Dahl Tomasson | ST/B+/28 → ST/B/32
+ucl-2003-04-sparta-tomas-jun | Tomáš Jun | ST/B+/21 → ST/B/34
+ucl-2003-04-sparta-marek-kincl | Marek Kincl | ST/B/40 → ST/B/35
+ucl-2003-04-stuttgart-cacau | Cacau | ST/B+/19 → ST/B/36
+ucl-2003-04-monaco-emmanuel-adebayor | Emmanuel Adebayor | ST/B/38 → ST/C+/37
+ucl-2003-04-porto-edgaras-jankauskas | Edgaras Jankauskas | ST/B/39 → ST/C+/38
+ucl-2003-04-sparta-igor-gluscevic | Igor Gluščević | ST/B/33 → ST/C+/39
+ucl-2003-04-sociedad-oscar-de-paula | Óscar de Paula | ST/B/31 → ST/C+/40
+ucl-2003-04-monaco-shabani-nonda | Shabani Nonda | ST/B/37 → ST/C+/41
+ucl-2003-04-lokomotiv-winston-parks | Winston Parks | ST/B-/42 → ST/C+/42
+ucl-2003-04-lokomotiv-ruslan-pimenov | Ruslan Pimenov | ST/B/36 → ST/C+/43
+ucl-2003-04-monaco-souleymane-camara | Souleymane Camara | ST/B-/43 → ST/C/44
+ucl-2003-04-celta-catanha | Catanha | ST/B/41 → ST/C/45
+
+포지션 변경 (명시적 확정):
+ucl-2003-04-lokomotiv-gennadi-nizhegorodov | RB → CB
+ucl-2003-04-lyon-anthony-reveillere | LB → RB
+ucl-2003-04-lokomotiv-vadim-evseev | CB → RB
+ucl-2003-04-sociedad-xabi-alonso | CM → DM
+ucl-2003-04-realmadrid-esteban-cambiasso | CM → DM
+ucl-2003-04-bayern-jens-jeremies | CM → DM
+ucl-2003-04-sparta-jiri-nemec | CM → DM
+ucl-2003-04-celta-peter-luccin | CM → DM
+ucl-2003-04-lyon-juninho-pernambucano | CAM → CM
+ucl-2003-04-porto-dmitri-alenichev | RW → CAM
+ucl-2003-04-arsenal-sylvain-wiltord | ST → RW
+ucl-2003-04-porto-carlos-alberto | RW → ST
+
+신규 선수 레코드 (최종 tier/rank 포함; assists 미확인 null, 출전시간 제공자별 작은 차이는 출처 명시; ID 고정):
+{"id":"ucl-2003-04-celta-pablo-cavallero","name":"Pablo Cavallero","nameOriginal":"Pablo Cavallero","nameKo":"파블로 카바예로","born":"1974-04-13","club":"celta","clubNameOriginal":"RC Celta de Vigo","position":"GK","appearances":4,"starts":4,"minutes":333,"goals":0,"assists":null,"sources":["https://fbref.com/en/squads/f25da7fb/2003-2004/c8/Celta-Vigo-Stats-Champions-League","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B+","displayTier":"B+","rank":16,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-chelsea-marco-ambrosio","name":"Marco Ambrosio","nameOriginal":"Marco Ambrosio","nameKo":"마르코 암브로시오","born":"1973-05-30","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"GK","appearances":3,"starts":3,"minutes":270,"goals":0,"assists":null,"sources":["https://fbref.com/en/squads/cff3d9bb/2003-2004/c8/Chelsea-Stats-Champions-League","https://www.rsssf.org/ec/ec200304det.html"],"tier":"C+","displayTier":"C+","rank":18,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-monaco-hugo-ibarra","name":"Hugo Ibarra","nameOriginal":"Hugo Ibarra","nameKo":"우고 이바라","born":"1974-04-01","club":"monaco","clubNameOriginal":"AS Monaco FC","position":"RB","appearances":10,"starts":7,"minutes":642,"goals":1,"assists":null,"sources":["https://fbref.com/en/squads/fd6114db/2003-2004/s128/Monaco-Stats","https://www.rsssf.org/ec/ec200304det.html"],"tier":"A-","displayTier":"A-","rank":8,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-chelsea-mario-melchiot","name":"Mario Melchiot","nameOriginal":"Mario Melchiot","nameKo":"마리오 멜히오트","born":"1976-11-04","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"RB","appearances":5,"starts":4,"minutes":310,"goals":0,"assists":null,"sources":["https://fbref.com/en/squads/cff3d9bb/2003-2004/c8/Chelsea-Stats-Champions-League","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B","displayTier":"B","rank":17,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-sparta-pavel-pergl","name":"Pavel Pergl","nameOriginal":"Pavel Pergl","nameKo":"파벨 페르글","born":"1977-11-14","club":"sparta","clubNameOriginal":"AC Sparta Praha","position":"RB","appearances":7,"starts":7,"minutes":630,"goals":0,"assists":null,"sources":["https://www.statmuse.com/fc/player/pavel-pergl-53261/career-stats?seasonYear=2004","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B","displayTier":"B","rank":18,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-manutd-roy-keane","name":"Roy Keane","nameOriginal":"Roy Keane","nameKo":"로이 킨","born":"1971-08-10","club":"manutd","clubNameOriginal":"Manchester United FC","position":"DM","appearances":4,"starts":4,"minutes":357,"goals":0,"assists":null,"sources":["https://fbref.com/en/squads/19538871/2003-2004/c8/Manchester-United-Stats-Champions-League","https://www.rsssf.org/ec/ec200304det.html"],"tier":"A","displayTier":"A","rank":6,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-deportivo-fran","name":"Fran","nameOriginal":"Fran","nameKo":"프란","born":"1969-07-14","club":"deportivo","clubNameOriginal":"RC Deportivo de La Coruña","position":"LW","appearances":10,"starts":2,"minutes":397,"goals":1,"assists":null,"sources":["https://fbref.com/en/squads/2a60ed82/2003-2004/s128/Deportivo-La-Coruna-Stats","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B+","displayTier":"B+","rank":10,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-chelsea-jesper-gronkjaer","name":"Jesper Grønkjær","nameOriginal":"Jesper Grønkjær","nameKo":"예스페르 그룅키에르","born":"1977-08-12","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"RW","appearances":8,"starts":5,"minutes":467,"goals":2,"assists":null,"sources":["https://fbref.com/en/squads/cff3d9bb/2003-2004/all_comps/Chelsea-Stats-All-Competitions","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B+","displayTier":"B+","rank":10,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-manutd-cristiano-ronaldo","name":"Cristiano Ronaldo","nameOriginal":"Cristiano Ronaldo","nameKo":"크리스티아누 호날두","born":"1985-02-05","club":"manutd","clubNameOriginal":"Manchester United FC","position":"RW","appearances":5,"starts":3,"minutes":293,"goals":0,"assists":null,"sources":["https://www.statbunker.com/players/GetHistoryStats?comps_type=-1&dates=2003&player_id=17983","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B","displayTier":"B","rank":14,"review":"approved","role":"verified_starter_or_rotation"}
+{"id":"ucl-2003-04-arsenal-jose-antonio-reyes","name":"José Antonio Reyes","nameOriginal":"José Antonio Reyes","nameKo":"호세 안토니오 레예스","born":"1983-09-01","club":"arsenal","clubNameOriginal":"Arsenal FC","position":"ST","appearances":4,"starts":2,"minutes":201,"goals":1,"assists":null,"sources":["https://www.statmuse.com/fc/ask/jose-reyes-career-games-played?l=ucl","https://www.rsssf.org/ec/ec200304det.html"],"tier":"B","displayTier":"B","rank":33,"review":"approved","role":"verified_starter_or_rotation"}
+제외: 없음. 기존 후보는 실제 본선 출전이 있는 범위에서 평가 유지; 후보급을 C계열로 구별. 신규 후보는 각 포지션의 실질 역할을 보완하며 전 구단 선수단을 새로 구성하지 않음.
+
+감독 확정값: data/managers/ucl-2003-04.json evaluations 및 data/manager-assessments.json editions.ucl-2003-04.rankings 동기화. 기존 경기별 귀속 유지. 아래 old는 비교 메타데이터로 실제 rankings에 저장할 필요 없음. 감독 전술 표기는 대표적 패턴이지 전 경기 검증된 포메이션이 아님.
+{"id":"m-club-b66b6977e5e3ad7d","team":"porto","name":"José Mourinho","rank":1,"tier":"S","status":"approved","bestManager":true,"tactic":"4-3-1-2 다이아몬드, 중원 압축, 역습 전환","reason":"13경기 7승 5무 1패 20득점 12실점. 전력 대비 최대 성취. 맨유·리옹·데포르티보를 거쳐 결승에서 상대의 전진에 대응, 알레니체프 투입과 역습으로 승부 확정.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"S/1"}
+{"id":"m-fjelstul-097","team":"monaco","name":"Didier Deschamps","rank":2,"tier":"S","status":"approved","bestManager":false,"tactic":"4-4-2/4-2-3-1 변형, 측면 전진과 투톱 연계","reason":"13경기 6승 3무 4패 27득점 19실점. 레알·첼시를 넘은 창의적 공격 및 불리한 상황 대응. 제한된 전력에서 결승 진출; 결승 부상 및 전환 대응 한계로 2위.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"A+/2"}
+{"id":"m-laliga-javier-irureta","team":"deportivo","name":"Javier Irureta","rank":3,"tier":"A+","status":"approved","bestManager":false,"tactic":"4-2-3-1, 발레론 중심 전개와 측면 압박","reason":"12경기 6승 2무 4패 19득점 17실점. 유벤투스전 두 경기 무실점 승리, 밀란전 4-0 역전. 수비 조직과 공격 전환 모두 강점, 포르투전 공격 한계.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"A+/3"}
+{"id":"m-club-c5c7e10942082e2b","team":"chelsea","name":"Claudio Ranieri","rank":4,"tier":"A","status":"approved","bestManager":false,"tactic":"4-4-2 및 중원 변형","reason":"12경기 6승 4무 2패 16득점 10실점. 새로운 선수단 조직, 아스널전 원정 승리. 모나코 1차전 수적 우위에도 공격적 교체로 균형 상실.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"A/4"}
+{"id":"m-fjelstul-218","team":"lyon","name":"Paul Le Guen","rank":5,"tier":"A","status":"approved","bestManager":false,"tactic":"중앙 미드필드 조합과 주니뉴 세트피스","reason":"10경기 5승 2무 3패 11득점 11실점. 바이에른 원정 승리 및 조 1위, 소시에다드 제압, 포르투 상대 전력 차. 중원 조직과 역할 활용 우수.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"A/5"}
+{"id":"m-ucl-historical-yurisemin","team":"lokomotiv","name":"Yuri Semin","rank":6,"tier":"A-","status":"approved","bestManager":false,"tactic":"윙백과 밀집 수비, 로스코프 전개","reason":"8경기 3승 2무 3패 9득점 9실점. 아스널·인테르가 포함된 조 통과, 모나코와 합계 동률. 전력 대비 경쟁력.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/8"}
+{"id":"m-bundesliga-history-felixmagath","team":"stuttgart","name":"Felix Magath","rank":7,"tier":"A-","status":"approved","bestManager":false,"tactic":"수비 조직과 빠른 전환","reason":"8경기 4승 1무 3패 9득점 7실점. 젊은 핵심 선수 활용, 맨유 상대 승리와 조별 4승, 첼시와 두 경기 1실점 접전.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/6"}
+{"id":"m-ucl-historical-jirikotrba","team":"sparta","name":"Jiří Kotrba","rank":8,"tier":"A-","status":"approved","bestManager":false,"tactic":"수비 안정과 포보르스키 측면 활용","reason":"8경기 2승 3무 3패 6득점 9실점. 상대적 약체로 16강 진출, 밀란 홈 0-0, 원정 수비 한계.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/9"}
+{"id":"m-bdfutbol-5598","team":"sociedad","name":"Raynald Denoueix","rank":9,"tier":"B+","status":"approved","bestManager":false,"tactic":"4-4-2/4-5-1, 알론소 전개","reason":"8경기 2승 3무 3패 8득점 10실점. 첫 본선에서 조 통과, 리옹과 두 경기 모두 0-1. 조직력 대비 공격 다양성 한계.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/7"}
+{"id":"m-bdfutbol-3817","team":"celta","name":"Miguel Ángel Lotina","rank":10,"tier":"B+","status":"approved","bestManager":false,"tactic":"4-2-3-1 계열, 모스토보이 중심 전개","reason":"6경기 2승 3무 1패 7득점 6실점. 조별리그 6경기에서 본선 데뷔 팀의 조 통과 달성, 후임 성과와 분리.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/11"}
+{"id":"m-club-2ef183724fd883c1","team":"arsenal","name":"Arsène Wenger","rank":11,"tier":"B+","status":"approved","bestManager":false,"tactic":"4-4-2, 앙리·피레스의 왼쪽 연계","reason":"10경기 5승 2무 3패 16득점 11실점. 조별 초반 부진 반전 및 인테르 원정 5-1. 첼시에 8강 탈락, 높은 기대 대비 한계.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B+/10"}
+{"id":"m-fjelstul-339","team":"realmadrid","name":"Carlos Queiroz","rank":12,"tier":"B","status":"approved","bestManager":false,"tactic":"4-2-3-1/4-4-2, 공격적 자원 배치","reason":"10경기 6승 3무 1패 18득점 11실점. 조별·16강 성과 양호, 모나코전 1차전 우세를 지키지 못한 중원 균형 및 수비 대응 한계.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B/12"}
+{"id":"m-club-c00fa57f15411785","team":"milan","name":"Carlo Ancelotti","rank":13,"tier":"B","status":"approved","bestManager":false,"tactic":"4-3-1-2, 피를로 후방 전개","reason":"10경기 5승 2무 3패 12득점 9실점. 8강 1차전 4-1에도 2차전 0-4, 수비 간격·경기 운영 문제. 이전 우승은 직접 가산하지 않음.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B/13"}
+{"id":"m-club-f42203d1c64eb984","team":"manutd","name":"Alex Ferguson","rank":14,"tier":"B","status":"approved","bestManager":false,"tactic":"4-4-2/4-2-3-1 변형","reason":"8경기 5승 1무 2패 15득점 5실점. 조별 5승, 포르투전 합계 2-3 패배. 상대 강점과 근소한 탈락 감안.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B/14"}
+{"id":"m-fjelstul-225","team":"juventus","name":"Marcello Lippi","rank":15,"tier":"B-","status":"approved","bestManager":false,"tactic":"4-4-2 계열","reason":"8경기 4승 1무 3패 15득점 8실점. 조별 공격력 대비 데포르티보전 두 경기 무득점, 기대 대비 부족.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B-/17"}
+{"id":"m-fjelstul-170","team":"bayern","name":"Ottmar Hitzfeld","rank":16,"tier":"B-","status":"approved","bestManager":false,"tactic":"4-4-2, 발락 중앙 활용","reason":"8경기 2승 4무 2패 7득점 7실점. 조별부터 공격 효율 저조, 레알과 근소한 차이로 탈락했으나 8경기 2승.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B-/16"}
+{"id":"m-fjelstul-016","team":"celta","name":"Radomir Antić","rank":17,"tier":"B-","status":"approved","bestManager":false,"tactic":"전임자 선수단을 활용한 토너먼트 대응","reason":"2경기 0승 0무 2패 2득점 5실점. 정식 후임 감독으로 적격. 강팀 아스널전 두 경기 패배, 짧은 지휘 기간 감안.","sources":["https://www.rsssf.org/ec/ec200304.html","https://www.rsssf.org/ec/ec200304det.html","https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/","https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/"],"old":"B/15"}
+Best Manager: m-club-b66b6977e5e3ad7d | José Mourinho | S | 1위
+대표 포메이션: 4-3-1-2 (4-4-2 다이아몬드). 해당 시즌 포르투·밀란에서 실제 사용된 중앙 집중형 배치; 전체 경기 최빈 포메이션이라는 주장은 하지 않음. 카푸·로베르투 카를로스의 폭, 마켈렐레의 보호, 비에이라와 램파드의 왕복, 데쿠의 창조, 앙리의 왼쪽 채널과 모리엔테스의 중앙 마무리. Best XI 순서는 기존 position/playerId 객체와 호환; CM 2명 및 ST 2명 중복 슬롯 허용, 선수 중복 없음. 주 포지션과 슬롯을 분리.
+1 | GK | ucl-2003-04-porto-vitor-baia | Vítor Baía
+2 | RB | ucl-2003-04-milan-cafu | Cafu
+3 | CB | ucl-2003-04-porto-ricardo-carvalho | Ricardo Carvalho
+4 | CB | ucl-2003-04-milan-alessandro-nesta | Alessandro Nesta
+5 | LB | ucl-2003-04-realmadrid-roberto-carlos | Roberto Carlos
+6 | DM | ucl-2003-04-chelsea-claude-makelele | Claude Makélélé
+7 | CM | ucl-2003-04-arsenal-patrick-vieira | Patrick Vieira
+8 | CM | ucl-2003-04-chelsea-frank-lampard | Frank Lampard
+9 | CAM | ucl-2003-04-porto-deco | Deco
+10 | ST | ucl-2003-04-arsenal-thierry-henry | Thierry Henry
+11 | ST | ucl-2003-04-monaco-fernando-morientes | Fernando Morientes
+기존 XI: GK:ucl-2003-04-porto-vitor-baia, RB:ucl-2003-04-porto-paulo-ferreira, CB:ucl-2003-04-porto-ricardo-carvalho, CB:ucl-2003-04-milan-alessandro-nesta, LB:ucl-2003-04-monaco-patrice-evra, DM:ucl-2003-04-porto-costinha, CM:ucl-2003-04-porto-maniche, CAM:ucl-2003-04-porto-deco, LW:ucl-2003-04-monaco-jerome-rothen, RW:ucl-2003-04-monaco-ludovic-giuly, ST:ucl-2003-04-monaco-fernando-morientes
+
+Competition Top Class 및 World Collection 대회 후보 자격: S/A+/A/A- 총 100명 (기존 88명). 신규 자격 13, 상실 1. World 후보의 해당 UCL source record만 동기화. 다른 대회에 적격 기록이 있으면 World 후보 자체를 삭제하지 않는다. 기존 World 신원 매칭 및 World tier/rank/awards는 변경하지 않고 미매칭은 pending으로 기록. scripts/verify-world-integration.mjs의 sourceEligibility 기준 적용. 전체 최종 자격은 위 순위표로부터 정확히 산출 가능.
+신규 자격:
+ucl-2003-04-realmadrid-ivan-helguera | Iván Helguera | CB A-/14
+ucl-2003-04-monaco-gael-givet | Gaël Givet | CB A-/15
+ucl-2003-04-stuttgart-philipp-lahm | Philipp Lahm | LB A-/7
+ucl-2003-04-monaco-hugo-ibarra | Hugo Ibarra | RB A-/8
+ucl-2003-04-manutd-roy-keane | Roy Keane | DM A/6
+ucl-2003-04-lyon-mahamadou-diarra | Mahamadou Diarra | DM A-/9
+ucl-2003-04-lyon-vikash-dhorasoo | Vikash Dhorasoo | CM A-/10
+ucl-2003-04-deportivo-sergio-gonzalez | Sergio González | CM A-/12
+ucl-2003-04-lokomotiv-dmitri-loskov | Dmitri Loskov | CAM A-/7
+ucl-2003-04-celta-aleksandr-mostovoi | Aleksandr Mostovoi | CAM A-/8
+ucl-2003-04-lyon-florent-malouda | Florent Malouda | LW A-/6
+ucl-2003-04-arsenal-fredrik-ljungberg | Fredrik Ljungberg | RW A-/4
+ucl-2003-04-deportivo-diego-tristan | Diego Tristán | ST A-/16
+상실:
+ucl-2003-04-monaco-sebastien-squillaci | Sébastien Squillaci | A- → B+
+
+핵심 판단 근거: 앙리는 UCL 5골 5도움 및 유효슈팅 21회로 득점과 창출의 동시 영향력, 모리엔테스는 9골 득점왕과 전방 연결. 데쿠는 UEFA 최우수 선수 및 6도움, 카르발류는 최우수 수비수와 안정적 커버. 이 네 명을 S로 결정; 셰브첸코·판니스텔로이·마카이·호나우두는 각기 뛰어난 득점력과 전년 실적을 인정하되 현 대회 종합 영향력에서 A+. 프르쇼 7골은 단일 경기 집중과 출전 규모를 함께 고려하여 A, 판디아니 6골은 A. 바이아는 공식 GK 수상, 카시야스는 41선방, 부폰은 이전 시즌 최상위 경기력 및 현 대회 기여. 몰리나는 UEFA 37선방 및 데포르티보의 수비 성과에서 개인 기여를 높게 봄. 카푸 4도움 및 이전 시즌 역할, 파울루 페레이라의 안정성 양쪽 인정. 로베르투 카를로스, 에브라, 애슐리 콜은 전진과 수비 기여 최상위권. 네스타·말디니의 기존 수비 기량과 테리·캠벨·안드라데의 실제 대회 활약을 함께 평가. 비에이라의 양방향 영향력, 램파드 4득점 및 중원 활동, 마니시의 압박과 전진, 코스티냐의 수비형 역할, 마켈렐레의 커버 및 이전 시즌을 비교. 로텡 6도움, 지울리 4골/4도움, 말루다 4도움을 상위권 평가에 반영. 주니뉴 5골 및 중원에서의 창출로 CM A. 카카 4골과 침투, 발레론의 창출, 지단의 전개 영향력을 A+로. 맨유 호날두는 후대 명성과 무관하게 제한된 출전 기여로 B. 이바라·킨·프란 등은 본선 실제 출전 확인 후 추가. 레예스는 겨울 이적 뒤 4경기 1골로 교대 공격수. 소규모 출전 및 이전 시즌 위상은 보조 고려했으며 데이터 부족만으로 D 부여하지 않음. 포지션 변경은 실제 주 역할 및 좌우를 반영: 레베예르·예브세예프 RB, 니제고로도프 CB, 알론소·캄비아소·예레미스·네메츠·뤼생 DM, 주니뉴 CM, 알레니체프 CAM(다기능 공격 미드필더), 윌토르 RW, 카를루스 알베르투 ST(세컨드 스트라이커). 시즌 파일에 있는 원본 경기·출전 기록은 보호.
+공통 출처 URL (실제 확인 자료):
+https://www.uefa.com/uefachampionsleague/history/seasons/2003/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2003/
+https://www.rsssf.org/ec/ec200304det.html
+https://www.rsssf.org/ec/ec200304.html
+https://www.uefa.com/uefasupercup/news/0250-0c50f1054c50-89d5267c6ba0-1000--deco-voted-europe-s-finest/
+https://www.uefa.com/uefachampionsleague/history/seasons/2002/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2001/statistics/
+https://rsssf.org/ec/ec200203det.html
+https://www.bdfutbol.com/es/t/t2003-04aCHA.html?tab=top
+https://fbref.com/en/comps/8/2003-2004/stats/2003-2004-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise/
+https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/
+https://www.uefa.com/uefachampionsleague/news/019c-0ea6bbdbca52-e11f5ac63596-1000--the-world-turned-upside-down/
+https://www.uefa.com/uefachampionsleague/news/025a-0eaacc210473-f736947f669f-1000--dual-focus-for-lokomotiv/
+https://www.uefa.com/uefachampionsleague/news/0197-0e6a76fe3cc7-4e3c7acfd5fb-1000--bayern-beaten-by-returning-elber/
+https://www.uefa.com/uefachampionsleague/match/75416/
+https://en.wikipedia.org/wiki/2003%E2%80%9304_UEFA_Champions_League
+https://fbref.com/en/squads/fd6114db/2003-2004/s128/Monaco-Stats
+https://www.rsssf.org/ec/ec200304det.html
+https://fbref.com/en/squads/19538871/2003-2004/c8/Manchester-United-Stats-Champions-League
+https://www.statbunker.com/players/GetHistoryStats?comps_type=-1&dates=2003&player_id=17983
+https://fbref.com/en/squads/2a60ed82/2003-2004/s128/Deportivo-La-Coruna-Stats
+https://fbref.com/en/squads/cff3d9bb/2003-2004/c8/Chelsea-Stats-Champions-League
+https://fbref.com/en/squads/cff3d9bb/2003-2004/all_comps/Chelsea-Stats-All-Competitions
+https://fbref.com/en/squads/f25da7fb/2003-2004/c8/Celta-Vigo-Stats-Champions-League
+https://www.statmuse.com/fc/player/pavel-pergl-53261/career-stats?seasonYear=2004
+https://www.statmuse.com/fc/ask/jose-reyes-career-games-played?l=ucl
+
+수정 전담 GPT 실행 지시:
+1. 최신 main과 이 확정 수정사항을 대조한다.
+2. 확정된 평가값만 반영한다. 모든 249명 position/tier/displayTier/rank 및 평가 상태 확정, 기존 ID 유지. 신규 10명 추가. 감독 확정값 동기화.
+3. 관련 데이터를 기존 생성 방식으로 동기화한다. 승인 상태 및 meta/audit 집계도 실제 완료 수로 갱신한다. World source qualification을 반영하되 World 독립 평가값을 그대로 보존한다.
+4. 기존 정상 데이터와 다른 대회의 평가를 보호한다.
+5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다.
+6. 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식으로 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다.
+평가 전담 GPT는 main/서비스 데이터를 변경하지 않고 이 inbox 한 파일만 저장한다.

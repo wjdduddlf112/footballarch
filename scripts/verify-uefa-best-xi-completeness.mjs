@@ -7,7 +7,7 @@ const dir="data",files=fs.readdirSync(dir).filter(f=>/^(ucl|uel|uecl)-\d{4}-\d{2
 const exactYears=new Set(["1999-00","2000-01","2001-02","2002-03","2003-04","2004-05"]);
 const expectedFormations={"4-4-2":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:1,LW:1,RW:1,ST:2},"4-3-3":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:2,LW:1,RW:1,ST:1},"4-3-1-2":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:2,CAM:1,ST:2},"4-2-3-1":{GK:1,RB:1,CB:2,LB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1}};
 const conflicts=JSON.parse(fs.readFileSync("audit/uefa-xi-selection-discrepancies-2-0-2.json","utf8"));
-const errors=[],results=[],heldComparisons=[];
+const errors=[],results=[],heldComparisons=[]; const approvedUclSeasons=new Set();
 const sameIds=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
 function chk(value,label){if(!value)errors.push(label)}
 for(const file of files){
@@ -17,6 +17,20 @@ for(const file of files){
  chk(xi.length===11,file+": Best XI must have 11; actual "+xi.length);
  chk(new Set(xi.map(p=>p.playerId)).size===xi.length,file+": duplicate best XI player IDs");
  for(const pick of xi)chk(idSet.has(pick.playerId),file+": unknown XI player ID "+pick.playerId);
+ if(competition==="ucl"&&d.meta?.status==="approved"&&d.meta?.independentFinalEvaluation?.sourceBlobSha){
+  const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+season+".json","utf8"));
+  approvedUclSeasons.add(season);
+  chk(d.meta.formation===f.formation,file+": final formation");
+  chk(JSON.stringify(xi.map(x=>[x.tacticalSlot,x.playerId]))===JSON.stringify(f.xi),file+": exact final XI");
+  chk(xi.every(x=>x.status==="approved"&&x.sources?.length&&x.position===f.xiDisplay[x.playerId]&&x.seasonPrimaryPosition===d.players.find(p=>p.id===x.playerId)?.position),file+": final slot integrity");
+  chk(d.players.length===Object.keys(f.players).length&&d.players.every(p=>JSON.stringify([p.position,p.tier,p.rank])===JSON.stringify(f.players[p.id])&&p.review==="approved"),file+": exact final candidates");
+  const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
+  for(const pos of new Set(d.players.map(p=>p.position))){const rows=d.players.filter(p=>p.position===pos).sort((a,b)=>a.rank-b.rank);chk(rows.every((p,i)=>p.rank===i+1&&tiers.includes(p.tier)&&(!i||tiers.indexOf(rows[i-1].tier)<=tiers.indexOf(p.tier))),file+": final rank and tier order "+pos);}
+  const names=new Map();for(const p of d.players){if(!p.nameKo||!p.nameOriginal)continue;if(!names.has(p.nameKo))names.set(p.nameKo,new Set());names.get(p.nameKo).add(p.nameOriginal);}for(const [name,ids] of names)chk(ids.size<4,file+": possible copied Korean name "+name);
+  chk(d.players.every(p=>d.evaluatedClubs.includes(p.club)),file+": eligible club scope");
+  for(const [k,v] of Object.entries(f.fixtures))chk(JSON.stringify(d[k])===JSON.stringify(v),file+": preserved historical "+k);
+  results.push({file,players:d.players.length,xi:xi.length,formation:d.meta.formation,approved:true});continue;
+ }
  if(competition==="ucl"&&auditedSeasons[season]&&d.audit?.uclHistoricalPatch){
   const r=validateUclAudit(d,auditedSeasons);
   errors.push(...r.errors.map(e=>file+": "+e));
@@ -120,6 +134,6 @@ for(const file of files){
  }
  results.push({file,players:d.players.length,xi:xi.length,formation:d.meta?.formation,draft:d.meta?.bestXiReview?.status||null});
 }
-chk(heldComparisons.length===conflicts.length,"Stale or unused documented draft comparisons");
+chk(heldComparisons.length===conflicts.filter(c=>!approvedUclSeasons.has(c.season)).length,"Stale or unused documented draft comparisons");
 if(errors.length){console.error(JSON.stringify({passed:false,totalFiles:files.length,errors,results},null,2));process.exit(1)}
 console.log(JSON.stringify({passed:true,heldComparisons,totalFiles:files.length,withPlayerPool:results.filter(x=>x.players>0).length,restoredSix:results.filter(x=>x.file.startsWith("ucl-")&&exactYears.has(x.file.slice(4,11))),results},null,2));

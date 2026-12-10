@@ -240,7 +240,7 @@ test("1999-2008 UCL covers all eligible fixtures, coach records, rankings and ex
       assert.deepEqual([sum("matches"),sum("w"),sum("d"),sum("l"),sum("gf"),sum("ga")],[p.played,p.wins,p.draws,p.losses,p.goalsFor,p.goalsAgainst],key+":"+team);
     }
     const a=assessments.editions[key];
-    assert.equal(a.status,"draft_unapproved",key);
+    assert.equal(a.status,original.meta?.status==="approved"?"approved":"draft_unapproved",key);
     assert.equal(a.rankings.length+(a.excluded || []).length,records.length,key);
     assert.equal(a.rankings.filter(x=>x.bestManager).length,1,key);
     assert(a.rankings[0].bestManager,key);

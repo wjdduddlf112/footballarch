@@ -8,6 +8,16 @@ const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const clubIds=new Set(d.clubs.map(x=>x.id));
 assert.equal(d.meta.season,"2006-07");
 assert.equal(d.meta.competitionId,"ucl");
+if(d.meta.status==="approved"){
+ const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+d.meta.season+".json","utf8")); // final source manifest
+ assert.equal(d.players.length,Object.keys(f.players).length);
+ assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
+ for(const p of d.players){assert.deepEqual([p.position,p.tier,p.rank],f.players[p.id]);assert.equal(p.review,"approved");assert.equal(p.displayTier,p.tier);assert(d.evaluatedClubs.includes(p.club));if(p.starts!=null&&p.appearances!=null)assert(p.starts<=p.appearances);}
+ for(const [k,v] of Object.entries(f.fixtures))assert.deepEqual(d[k],v,k);
+ assert.deepEqual(d.bestXi.map(p=>[p.tacticalSlot,p.playerId]),f.xi);assert.equal(d.meta.formation,f.formation);assert.equal(new Set(d.bestXi.map(p=>p.playerId)).size,11);
+ const m=JSON.parse(fs.readFileSync("data/managers/ucl-"+d.meta.season+".json","utf8"));assert.deepEqual(m.evaluations.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),f.managers);
+ console.log("PASS exact final source and original historical fixtures",d.meta.season);
+}else{
 assert.equal(d.meta.status,"draft_unapproved");
 assert.equal(d.clubs.length,32);
 assert.equal(clubIds.size,32);
@@ -103,3 +113,5 @@ for(const pick of d.bestXi){
 const distribution={};
 for(const t of tiers)distribution[t]=d.players.filter(p=>p.tier===t).length;
 console.log(JSON.stringify({result:"PASS",scope:"DRAFT structure only, not full historical individual verification",season:"2006-07",clubs:d.clubs.length,groups:d.groups.length,matches:d.matches.length,goals:309,candidates:d.players.length,rated,unrated,ineligible:excluded.length,slotReview,bestXi:11,tiers:distribution},null,2));
+
+}
