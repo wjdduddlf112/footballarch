@@ -91,8 +91,9 @@ for(const s of allSeasons){
    const rp='audit/evaluation-applied/world-'+s+'.json';
    if(existsSync(rp)){const receipt=read(rp);assert.equal(receipt.sourceBlobSha,source.blob);result.push({season:s,status:'ALREADY_APPLIED'});continue;}
    const x=stage(s,c,e,source);
-   world.players=x.players;world.seasons[s]=x.seasonEntry;grades.seasons[s]=x.gradeRows;for(const [id,p] of Object.entries(x.gradePlayers)){if(!grades.players[id])grades.players[id]=p;else assert.equal(grades.players[id][2],p[2],'existing compressed identity '+id);}managers.world[s]=x.managerEntry;
+   const master=read('data/player-master.json');for(const [id,p] of Object.entries(x.gradePlayers)){const old=grades.players[id];if(old&&old[2]!==p[2]){assert.equal(master[id]?.born,p[2],'unresolved existing compressed identity '+id);assert.equal(profiles[id]?.born,p[2]);console.log('Preserved legacy compressed bio; verified canonical master '+id+' '+p[2]);}}
    const snapshot='audit/evaluation-verified-source/world-'+s+'.json';mkdirSync('audit/evaluation-verified-source',{recursive:true});writeFileSync(snapshot,raw);
+   world.players=x.players;world.seasons[s]=x.seasonEntry;grades.seasons[s]=x.gradeRows;for(const [id,p] of Object.entries(x.gradePlayers))grades.players[id]??=p;managers.world[s]=x.managerEntry;
    applied.push({season:s,source,sourceStatus:e.status,sourceSchema:e.schema,baseCommitSha:e.baseCommitSha,collectionBlobSha:e.collectionBlobSha,limitations:e.limitations,counts:x.counts,snapshot});
    result.push({season:s,status:'STAGED',...x.counts});
  }catch(err){result.push({season:s,status:'HELD',reason:err.message,location:err.stack?.split('\n').slice(1,4),source});}
