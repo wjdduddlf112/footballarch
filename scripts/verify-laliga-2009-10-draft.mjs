@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2009-10")) {
+ verifyFinalLaLigaGate("2009-10");
+} else {
 const data=JSON.parse(readFileSync("data/laliga-2009-10.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const players=data.players,positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -17,3 +21,4 @@ check("contiguous position-wide ranks and tier monotonicity",()=>{for(const pos 
 check("proposed Best XI has 11 unique valid positions",()=>{assert.equal(data.bestXi.length,11);assert.equal(new Set(data.bestXi.map(x=>x.playerId)).size,11);for(const slot of data.bestXi){const p=players.find(x=>x.id===slot.playerId);assert.ok(p,slot.playerId);assert.equal(p.position,slot.position,p.name)}});
 check("all pending historical checks explicitly flagged, never mislabeled complete",()=>{assert.equal(data.meta.candidateAudit.birthdayPendingCount,0);assert.equal(data.meta.candidateAudit.priorTwoSeasonAudit,"reference_to_prior_drafts_only_not_independent");assert.equal(data.meta.candidateAudit.primaryPositionAudit,"provisional_not_matchwise_verified");assert.equal(data.meta.browserValidation,false);assert.equal(data.meta.userApproved,false)});
 console.log(JSON.stringify({passed:checks.length,players:players.length,starters:players.filter(x=>x.role==="starter").length,backups:players.filter(x=>x.role==="backup").length,born:players.filter(x=>x.born).length,worldClass:players.filter(x=>["S","A+"].includes(x.tier)).length,leagueTop:players.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,warning:"STRUCTURAL TEST ONLY. NOT PROOF OF INDEPENDENT HISTORICAL RECORD OR DOB VERIFICATION."},null,2));
+}
