@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {verifyFinalLigue1Season} from './verify-ligue1-final.mjs';
+if(verifyFinalLigue1Season('2004-05'))process.exit(0);
 import {readFileSync} from 'node:fs';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
