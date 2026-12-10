@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Football Archive Premier League 2016-17 — STRUCTURAL DRAFT ONLY. Never claim independent historical per-player audit.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2016-17")){verifyFinalSource("2016-17");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2016-17.json","utf8"));
 const clubs=["chelsea","tottenham","mancity","liverpool","arsenal","manutd","everton"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],grades=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],caps={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3},slots={"GK":1,"CB":2,"LB":1,"RB":1,"DM":1,"CM":1,"CAM":1,"LW":1,"RW":1,"ST":1};
 assert.equal(d.meta.season,"2016-17");assert.equal(d.meta.qualifyingSeason,"2017-18");assert.equal(d.meta.status,"draft");

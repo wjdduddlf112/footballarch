@@ -1,0 +1,375 @@
+STATUS: COMPLETE
+Competition: premierleague | Premier League 2016-17
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+수정 파일: data/premierleague-2016-17.json (players, bestXi, meta); data/managers/premierleague-2016-17.json (evaluations); data/manager-assessments.json (editions.premierleague-2016-17); data/world-index.json (competition candidate eligibility/linkage metadata only); 관련 data/players/profiles/ 및 data/players/aliases/의 해당 선수 프로필·기록, data/players/search.json 등 파생 색인 실제 스키마에 따른 동기화. manager-master 신원 변경 없음. world-candidate-ratings.json.gz 및 WORLD 독립 평가/순위/XI/명예의 전당/World Manager 평가값 변경 금지.
+적격 7구단: Chelsea, Tottenham, Manchester City, Liverpool, Arsenal, Manchester United, Everton. 2017-18 UCL 5팀/UEL 2팀. Everton 실제 UEL 조별리그 참가.
+선수 기존 126명 전원 + 신규 2명 평가 = 128명 완료. 최종 후보 127명; 유지 23명, 변경 102명(티어/순위/포지션), 추가 2명, 제외 1명, 미평가 0명.
+감독 7/7 평가 완료. 7명 모두 38경기 지휘 확인 및 신원 대조. 기존 통합 7명 중 티어 유지 4, 변경 3, 순위 유지 7. 감독 시즌 파일 evaluations=[]이므로 최종 7행 최초 입력. 미평가 0명.
+방법: 2016-17 60%, 2015-16 30%, 2014-15 10% 정성 상대평가. 경기력/포지션 통계/전술/동시대 평가/꾸준함 30/25/20/15/10. 팀 성적 직접 가산 금지. 기존 감사 통계, 공동 외부 자료와 전문 지식 종합; 모든 선수의 과거 3개년 개별 평점 및 포지션별 경기 로그를 별도 검증한 것은 아님. 임의 수치 생성 없음.
+최종 선수 전수 목록 (실제 ID | 이름 | 주포지션 | 티어 | 포지션 내 순위; 전수 적용값):
+pl-2016-17-manutd-01 | David de Gea | GK | S | 1
+pl-2016-17-chelsea-01 | Thibaut Courtois | GK | A+ | 2
+pl-2016-17-tottenham-01 | Hugo Lloris | GK | A+ | 3
+pl-2016-17-arsenal-01 | Petr Čech | GK | A | 4
+pl-2016-17-liverpool-01 | Simon Mignolet | GK | B | 5
+pl-2016-17-everton-01 | Joel Robles | GK | B | 6
+pl-2016-17-mancity-02 | Willy Caballero | GK | B- | 7
+pl-2016-17-mancity-01 | Claudio Bravo | GK | B- | 8
+pl-2016-17-everton-02 | Maarten Stekelenburg | GK | B- | 9
+pl-2016-17-liverpool-02 | Loris Karius | GK | B- | 10
+pl-2016-17-chelsea-02 | Asmir Begović | GK | C+ | 11
+pl-2016-17-tottenham-02 | Michel Vorm | GK | C+ | 12
+pl-2016-17-manutd-02 | Sergio Romero | GK | C+ | 13
+pl-2016-17-tottenham-03 | Toby Alderweireld | CB | A+ | 1
+pl-2016-17-chelsea-05 | César Azpilicueta | CB | A+ | 2
+pl-2016-17-tottenham-04 | Jan Vertonghen | CB | A+ | 3
+pl-2016-17-chelsea-03 | David Luiz | CB | A+ | 4
+pl-2016-17-arsenal-02 | Laurent Koscielny | CB | A+ | 5
+pl-2016-17-chelsea-04 | Gary Cahill | CB | A | 6
+pl-2016-17-mancity-04 | Nicolás Otamendi | CB | A- | 7
+pl-2016-17-liverpool-03 | Joël Matip | CB | A- | 8
+pl-2016-17-manutd-03 | Eric Bailly | CB | A- | 9
+pl-2016-17-tottenham-05 | Eric Dier | CB | A- | 10
+pl-2016-17-mancity-05 | Vincent Kompany | CB | B+ | 11
+pl-2016-17-manutd-smalling | Chris Smalling | CB | B+ | 12
+pl-2016-17-manutd-04 | Marcos Rojo | CB | B+ | 13
+pl-2016-17-arsenal-03 | Shkodran Mustafi | CB | B+ | 14
+pl-2016-17-everton-03 | Ashley Williams | CB | B+ | 15
+pl-2016-17-mancity-03 | John Stones | CB | B | 16
+pl-2016-17-liverpool-04 | Dejan Lovren | CB | B | 17
+pl-2016-17-everton-04 | Phil Jagielka | CB | B | 18
+pl-2016-17-audit-proposed-mancity-42593 | Aleksandar Kolarov | CB | B | 19
+pl-2016-17-manutd-05 | Phil Jones | CB | B | 20
+pl-2016-17-liverpool-05 | Ragnar Klavan | CB | B- | 21
+pl-2016-17-everton-05 | Ramiro Funes Mori | CB | B- | 22
+pl-2016-17-arsenal-04 | Rob Holding | CB | C+ | 23
+pl-2016-17-tottenham-06 | Danny Rose | LB | A+ | 1
+pl-2016-17-chelsea-06 | Marcos Alonso | LB | A | 2
+pl-2016-17-everton-06 | Leighton Baines | LB | A- | 3
+pl-2016-17-liverpool-06 | James Milner | LB | A- | 4
+pl-2016-17-arsenal-05 | Nacho Monreal | LB | A- | 5
+pl-2016-17-manutd-06 | Daley Blind | LB | B+ | 6
+pl-2016-17-tottenham-07 | Ben Davies | LB | B | 7
+pl-2016-17-mancity-06 | Gaël Clichy | LB | B- | 8
+pl-2016-17-manutd-07 | Matteo Darmian | LB | B- | 9
+pl-2016-17-arsenal-06 | Kieran Gibbs | LB | C+ | 10
+pl-2016-17-liverpool-07 | Alberto Moreno | LB | C+ | 11
+pl-2016-17-tottenham-08 | Kyle Walker | RB | A+ | 1
+pl-2016-17-manutd-08 | Antonio Valencia | RB | A | 2
+pl-2016-17-everton-07 | Séamus Coleman | RB | A | 3
+pl-2016-17-arsenal-07 | Héctor Bellerín | RB | A- | 4
+pl-2016-17-liverpool-08 | Nathaniel Clyne | RB | A- | 5
+pl-2016-17-chelsea-07 | Victor Moses | RB | A- | 6
+pl-2016-17-tottenham-09 | Kieran Trippier | RB | B | 7
+pl-2016-17-mancity-07 | Bacary Sagna | RB | B | 8
+pl-2016-17-mancity-08 | Pablo Zabaleta | RB | B- | 9
+pl-2016-17-everton-08 | Mason Holgate | RB | B- | 10
+pl-2016-17-liverpool-09 | Trent Alexander-Arnold | RB | C | 11
+pl-2016-17-chelsea-08 | N'Golo Kanté | DM | S | 1
+pl-2016-17-mancity-09 | Fernandinho | DM | A | 2
+pl-2016-17-manutd-09 | Ander Herrera | DM | A | 3
+pl-2016-17-tottenham-10 | Victor Wanyama | DM | A | 4
+pl-2016-17-everton-09 | Idrissa Gueye | DM | A | 5
+pl-2016-17-liverpool-10 | Jordan Henderson | DM | A- | 6
+pl-2016-17-manutd-10 | Michael Carrick | DM | B+ | 7
+pl-2016-17-everton-10 | Morgan Schneiderlin | DM | B+ | 8
+pl-2016-17-arsenal-08 | Francis Coquelin | DM | B | 9
+pl-2016-17-liverpool-11 | Lucas Leiva | DM | B- | 10
+pl-2016-17-arsenal-09 | Mohamed Elneny | DM | B- | 11
+pl-2016-17-mancity-10 | Fernando | DM | C+ | 12
+pl-2016-17-chelsea-09 | Nathaniel Chalobah | DM | C | 13
+pl-2016-17-mancity-11 | Kevin De Bruyne | CM | S | 1
+pl-2016-17-mancity-12 | David Silva | CM | A+ | 2
+pl-2016-17-manutd-11 | Paul Pogba | CM | A+ | 3
+pl-2016-17-tottenham-11 | Mousa Dembélé | CM | A+ | 4
+pl-2016-17-chelsea-11 | Cesc Fàbregas | CM | A | 5
+pl-2016-17-chelsea-10 | Nemanja Matić | CM | A | 6
+pl-2016-17-liverpool-12 | Georginio Wijnaldum | CM | A- | 7
+pl-2016-17-liverpool-13 | Adam Lallana | CM | A- | 8
+pl-2016-17-mancity-13 | Yaya Touré | CM | A- | 9
+pl-2016-17-liverpool-14 | Emre Can | CM | B+ | 10
+pl-2016-17-arsenal-10 | Granit Xhaka | CM | B+ | 11
+pl-2016-17-arsenal-11 | Aaron Ramsey | CM | B+ | 12
+pl-2016-17-everton-11 | Gareth Barry | CM | B | 13
+pl-2016-17-everton-12 | Tom Davies | CM | B | 14
+pl-2016-17-manutd-12 | Marouane Fellaini | CM | B | 15
+pl-2016-17-tottenham-12 | Harry Winks | CM | C+ | 16
+pl-2016-17-arsenal-12 | Mesut Özil | CAM | A+ | 1
+pl-2016-17-tottenham-13 | Dele Alli | CAM | A+ | 2
+pl-2016-17-everton-13 | Ross Barkley | CAM | A- | 3
+pl-2016-17-manutd-14 | Wayne Rooney | CAM | B- | 4
+pl-2016-17-chelsea-12 | Eden Hazard | LW | S | 1
+pl-2016-17-liverpool-15 | Philippe Coutinho | LW | A+ | 2
+pl-2016-17-tottenham-14 | Son Heung-Min | LW | A | 3
+pl-2016-17-mancity-14 | Leroy Sané | LW | B+ | 4
+pl-2016-17-manutd-15 | Anthony Martial | LW | B+ | 5
+pl-2016-17-arsenal-15 | Alex Oxlade-Chamberlain | LW | B+ | 6
+pl-2016-17-manutd-16 | Marcus Rashford | LW | B | 7
+pl-2016-17-everton-14 | Kevin Mirallas | LW | B | 8
+pl-2016-17-mancity-15 | Nolito | LW | B | 9
+pl-2016-17-arsenal-13 | Alex Iwobi | LW | B | 10
+pl-2016-17-everton-15 | Ademola Lookman | LW | C | 11
+pl-2016-17-tottenham-15 | Christian Eriksen | RW | A+ | 1
+pl-2016-17-liverpool-16 | Sadio Mané | RW | A+ | 2
+pl-2016-17-chelsea-13 | Pedro | RW | A | 3
+pl-2016-17-mancity-16 | Raheem Sterling | RW | A | 4
+pl-2016-17-chelsea-14 | Willian | RW | A- | 5
+pl-2016-17-manutd-13 | Henrikh Mkhitaryan | RW | A- | 6
+pl-2016-17-manutd-17 | Juan Mata | RW | A- | 7
+pl-2016-17-arsenal-14 | Theo Walcott | RW | B+ | 8
+pl-2016-17-everton-16 | Yannick Bolasie | RW | B | 9
+pl-2016-17-mancity-17 | Jesús Navas | RW | B- | 10
+pl-2016-17-everton-17 | Aaron Lennon | RW | B- | 11
+pl-2016-17-tottenham-16 | Moussa Sissoko | RW | C+ | 12
+pl-2016-17-tottenham-17 | Harry Kane | ST | S | 1
+pl-2016-17-arsenal-16 | Alexis Sánchez | ST | S | 2
+pl-2016-17-mancity-18 | Sergio Agüero | ST | S | 3
+pl-2016-17-everton-18 | Romelu Lukaku | ST | A+ | 4
+pl-2016-17-chelsea-15 | Diego Costa | ST | A+ | 5
+pl-2016-17-manutd-19 | Zlatan Ibrahimović | ST | A+ | 6
+pl-2016-17-liverpool-17 | Roberto Firmino | ST | A | 7
+pl-2016-17-arsenal-17 | Olivier Giroud | ST | A- | 8
+pl-2016-17-mancity-19 | Gabriel Jesus | ST | B+ | 9
+pl-2016-17-liverpool-18 | Divock Origi | ST | B | 10
+pl-2016-17-chelsea-16 | Michy Batshuayi | ST | B- | 11
+pl-2016-17-everton-19 | Enner Valencia | ST | B- | 12
+pl-2016-17-tottenham-18 | Vincent Janssen | ST | C+ | 13
+제외 평가 완료: pl-2016-17-manutd-18 | Jesse Lingard | RW | B- (최종 순위 없음). 18선발 25출전 1골 2도움, 우측/중앙 유틸리티이나 미키타리안 RW 정정 후 마타와 미키타리안이 우선인 단일 우측 슬롯 2명 정원 초과. 타 시즌 기록 삭제 금지.
+변경 목록 (실제 ID | 이름 | 기존 포지션/티어/순위 → 확정값):
+pl-2016-17-manutd-01 | David de Gea | GK/A+/1 → GK/S/1
+pl-2016-17-arsenal-01 | Petr Čech | GK/A-/4 → GK/A/4
+pl-2016-17-liverpool-01 | Simon Mignolet | GK/B+/5 → GK/B/5
+pl-2016-17-mancity-02 | Willy Caballero | GK/B/7 → GK/B-/7
+pl-2016-17-mancity-01 | Claudio Bravo | GK/B-/10 → GK/B-/8
+pl-2016-17-everton-02 | Maarten Stekelenburg | GK/B/8 → GK/B-/9
+pl-2016-17-liverpool-02 | Loris Karius | GK/B-/12 → GK/B-/10
+pl-2016-17-chelsea-02 | Asmir Begović | GK/B-/13 → GK/C+/11
+pl-2016-17-tottenham-02 | Michel Vorm | GK/B-/11 → GK/C+/12
+pl-2016-17-manutd-02 | Sergio Romero | GK/B/9 → GK/C+/13
+pl-2016-17-tottenham-03 | Toby Alderweireld | CB/A+/2 → CB/A+/1
+pl-2016-17-chelsea-05 | César Azpilicueta | CB/A+/3 → CB/A+/2
+pl-2016-17-tottenham-04 | Jan Vertonghen | CB/A+/4 → CB/A+/3
+pl-2016-17-chelsea-03 | David Luiz | CB/A+/1 → CB/A+/4
+pl-2016-17-arsenal-02 | Laurent Koscielny | CB/A/5 → CB/A+/5
+pl-2016-17-mancity-04 | Nicolás Otamendi | CB/B+/11 → CB/A-/7
+pl-2016-17-liverpool-03 | Joël Matip | CB/A-/7 → CB/A-/8
+pl-2016-17-manutd-03 | Eric Bailly | CB/A-/8 → CB/A-/9
+pl-2016-17-tottenham-05 | Eric Dier | CB/B+/14 → CB/A-/10
+pl-2016-17-manutd-04 | Marcos Rojo | CB/B+/9 → CB/B+/13
+pl-2016-17-arsenal-03 | Shkodran Mustafi | CB/B+/12 → CB/B+/14
+pl-2016-17-everton-03 | Ashley Williams | CB/B+/13 → CB/B+/15
+pl-2016-17-mancity-03 | John Stones | CB/B+/10 → CB/B/16
+pl-2016-17-liverpool-04 | Dejan Lovren | CB/B/15 → CB/B/17
+pl-2016-17-everton-04 | Phil Jagielka | CB/B/16 → CB/B/18
+pl-2016-17-audit-proposed-mancity-42593 | Aleksandar Kolarov | CB/B/18 → CB/B/19
+pl-2016-17-manutd-05 | Phil Jones | CB/B/17 → CB/B/20
+pl-2016-17-liverpool-05 | Ragnar Klavan | CB/B-/20 → CB/B-/21
+pl-2016-17-everton-05 | Ramiro Funes Mori | CB/B-/21 → CB/B-/22
+pl-2016-17-arsenal-04 | Rob Holding | CB/B/19 → CB/C+/23
+pl-2016-17-tottenham-06 | Danny Rose | LB/A/2 → LB/A+/1
+pl-2016-17-chelsea-06 | Marcos Alonso | LB/A+/1 → LB/A/2
+pl-2016-17-everton-06 | Leighton Baines | LB/B+/5 → LB/A-/3
+pl-2016-17-liverpool-06 | James Milner | LB/B+/3 → LB/A-/4
+pl-2016-17-arsenal-05 | Nacho Monreal | LB/B+/4 → LB/A-/5
+pl-2016-17-manutd-06 | Daley Blind | LB/B/8 → LB/B+/6
+pl-2016-17-tottenham-07 | Ben Davies | LB/B+/6 → LB/B/7
+pl-2016-17-mancity-06 | Gaël Clichy | LB/B/7 → LB/B-/8
+pl-2016-17-manutd-07 | Matteo Darmian | LB/B/9 → LB/B-/9
+pl-2016-17-arsenal-06 | Kieran Gibbs | LB/B-/10 → LB/C+/10
+pl-2016-17-manutd-08 | Antonio Valencia | RB/A-/2 → RB/A/2
+pl-2016-17-everton-07 | Séamus Coleman | RB/A-/4 → RB/A/3
+pl-2016-17-arsenal-07 | Héctor Bellerín | RB/B+/6 → RB/A-/4
+pl-2016-17-liverpool-08 | Nathaniel Clyne | RB/A-/3 → RB/A-/5
+pl-2016-17-chelsea-07 | Victor Moses | RB/A-/5 → RB/A-/6
+pl-2016-17-mancity-07 | Bacary Sagna | RB/B-/9 → RB/B/8
+pl-2016-17-mancity-08 | Pablo Zabaleta | RB/B-/10 → RB/B-/9
+pl-2016-17-everton-08 | Mason Holgate | RB/B/8 → RB/B-/10
+pl-2016-17-liverpool-09 | Trent Alexander-Arnold | RB/B-/11 → RB/C/11
+pl-2016-17-mancity-09 | Fernandinho | DM/A/3 → DM/A/2
+pl-2016-17-manutd-09 | Ander Herrera | DM/A/2 → DM/A/3
+pl-2016-17-everton-09 | Idrissa Gueye | DM/A-/6 → DM/A/5
+pl-2016-17-liverpool-10 | Jordan Henderson | DM/A-/5 → DM/A-/6
+pl-2016-17-mancity-10 | Fernando | DM/C+/13 → DM/C+/12
+pl-2016-17-chelsea-09 | Nathaniel Chalobah | DM/C+/12 → DM/C/13
+pl-2016-17-mancity-11 | Kevin De Bruyne | CM/A+/1 → CM/S/1
+pl-2016-17-manutd-11 | Paul Pogba | CM/A-/4 → CM/A+/3
+pl-2016-17-tottenham-11 | Mousa Dembélé | CM/A+/3 → CM/A+/4
+pl-2016-17-chelsea-11 | Cesc Fàbregas | CM/A-/8 → CM/A/5
+pl-2016-17-chelsea-10 | Nemanja Matić | CM/A-/7 → CM/A/6
+pl-2016-17-liverpool-12 | Georginio Wijnaldum | CM/A-/5 → CM/A-/7
+pl-2016-17-liverpool-13 | Adam Lallana | CM/A-/6 → CM/A-/8
+pl-2016-17-mancity-13 | Yaya Touré | CM/B+/14 → CM/A-/9
+pl-2016-17-liverpool-14 | Emre Can | CM/B+/11 → CM/B+/10
+pl-2016-17-arsenal-10 | Granit Xhaka | CM/B+/9 → CM/B+/11
+pl-2016-17-arsenal-11 | Aaron Ramsey | CM/B+/13 → CM/B+/12
+pl-2016-17-everton-11 | Gareth Barry | CM/B+/10 → CM/B/13
+pl-2016-17-everton-12 | Tom Davies | CM/B+/12 → CM/B/14
+pl-2016-17-manutd-12 | Marouane Fellaini | CM/B/16 → CM/B/15
+pl-2016-17-tottenham-12 | Harry Winks | CM/B/15 → CM/C+/16
+pl-2016-17-arsenal-12 | Mesut Özil | CAM/A-/2 → CAM/A+/1
+pl-2016-17-tottenham-13 | Dele Alli | CAM/A+/1 → CAM/A+/2
+pl-2016-17-everton-13 | Ross Barkley | CAM/B+/3 → CAM/A-/3
+pl-2016-17-manutd-14 | Wayne Rooney | CAM/B-/5 → CAM/B-/4
+pl-2016-17-tottenham-14 | Son Heung-Min | LW/A-/4 → LW/A/3
+pl-2016-17-mancity-14 | Leroy Sané | LW/A-/3 → LW/B+/4
+pl-2016-17-manutd-15 | Anthony Martial | LW/B/6 → LW/B+/5
+pl-2016-17-arsenal-15 | Alex Oxlade-Chamberlain | RW/B+/8 → LW/B+/6
+pl-2016-17-manutd-16 | Marcus Rashford | LW/B+/5 → LW/B/7
+pl-2016-17-mancity-15 | Nolito | LW/B-/9 → LW/B/9
+pl-2016-17-arsenal-13 | Alex Iwobi | LW/B/7 → LW/B/10
+pl-2016-17-everton-15 | Ademola Lookman | LW/C+/10 → LW/C/11
+pl-2016-17-tottenham-15 | Christian Eriksen | RW/A+/2 → RW/A+/1
+pl-2016-17-liverpool-16 | Sadio Mané | RW/A+/1 → RW/A+/2
+pl-2016-17-chelsea-13 | Pedro | RW/A-/4 → RW/A/3
+pl-2016-17-mancity-16 | Raheem Sterling | RW/A-/3 → RW/A/4
+pl-2016-17-chelsea-14 | Willian | RW/B+/6 → RW/A-/5
+pl-2016-17-manutd-13 | Henrikh Mkhitaryan | CAM/B+/4 → RW/A-/6
+pl-2016-17-manutd-17 | Juan Mata | RW/B+/7 → RW/A-/7
+pl-2016-17-arsenal-14 | Theo Walcott | RW/B+/5 → RW/B+/8
+pl-2016-17-everton-16 | Yannick Bolasie | RW/B/10 → RW/B/9
+pl-2016-17-mancity-17 | Jesús Navas | RW/B-/11 → RW/B-/10
+pl-2016-17-everton-17 | Aaron Lennon | RW/B-/13 → RW/B-/11
+pl-2016-17-tottenham-16 | Moussa Sissoko | RW/B-/12 → RW/C+/12
+pl-2016-17-arsenal-16 | Alexis Sánchez | ST/A+/3 → ST/S/2
+pl-2016-17-mancity-18 | Sergio Agüero | ST/A+/5 → ST/S/3
+pl-2016-17-everton-18 | Romelu Lukaku | ST/A+/2 → ST/A+/4
+pl-2016-17-chelsea-15 | Diego Costa | ST/A+/4 → ST/A+/5
+pl-2016-17-liverpool-17 | Roberto Firmino | ST/A-/7 → ST/A/7
+pl-2016-17-arsenal-17 | Olivier Giroud | ST/B+/8 → ST/A-/8
+pl-2016-17-chelsea-16 | Michy Batshuayi | ST/C+/12 → ST/B-/11
+pl-2016-17-everton-19 | Enner Valencia | ST/B/11 → ST/B-/12
+포지션 정정: manutd-13 Mkhitaryan CAM→RW (기존 감사 15선발 RW7 LW4 CAM3 ST1), arsenal-15 Oxlade-Chamberlain RW→LW (16선발 LW7 RWB4 중앙3 RW2). Arsenal LW Iwobi starter/Oxlade backup; Man Utd RW Mata starter/Mkhitaryan backup. role은 선발 규모와 전술적 역할, tier/rank와 별개. Eriksen은 우측 하프스페이스 플레이메이커/우측 공격 슬롯 RW 유지. Sánchez ST 유지(공식 5/19 기사 ST19/LW18, 전반기 최전방). Dier CB 유지, Wanyama 홀딩. Moses/Alonso는 RWB/LWB를 RB/LB로 매핑. 그 외 주포지션 유지.
+신규 후보 (최종 ID 및 값 포함, 기존 프로필 생년월일 대조 재사용):
+{"id":"pl-2016-17-mancity-05","club":"mancity","clubNameOriginal":"Manchester City","name":"Vincent Kompany","nameOriginal":"Vincent Kompany","nameKo":"뱅상 콤파니","born":"1986-04-10","position":"CB","role":"backup","season":"2016-17","leagueStarts":10,"leagueAppearances":11,"leagueGoals":3,"leagueAssists":0,"leagueMinutes":820,"starts":10,"sources":["https://fbref.com/en/players/d2bff301/Vincent-Kompany","https://fbref.com/en/squads/b8fd03ef/2016-2017/Manchester-City-Stats"],"assessmentRationale":"부상으로 출전 제한이나 복귀 이후 수비 리딩과 3득점, 직전 두 시즌 기량 반영. 2 CB 슬롯의 두 번째 백업으로 복원.","tier":"B+","rank":11,"assessmentYears":["2014-15","2015-16","2016-17"],"weightOrder":["2016-17","2015-16","2014-15"],"review":"approved","rankStatus":"approved","positionMajorityVerified":true}
+{"id":"pl-2016-17-manutd-smalling","club":"manutd","clubNameOriginal":"Manchester United","name":"Chris Smalling","nameOriginal":"Chris Smalling","nameKo":"크리스 스몰링","born":"1989-11-22","position":"CB","role":"backup","season":"2016-17","leagueStarts":13,"leagueAppearances":18,"leagueGoals":1,"leagueAssists":0,"leagueMinutes":1217,"starts":13,"sources":["https://fbref.com/en/players/b6964eb6/Chris-Smalling","https://fbref.com/en/squads/19538871/2016-2017/Manchester-United-Stats"],"assessmentRationale":"당해 13선발과 직전 시즌 주전 실적을 반영해 두 번째 CB 백업 추가. 기존 동일 신원 프로필 재사용.","tier":"B+","rank":12,"assessmentYears":["2014-15","2015-16","2016-17"],"weightOrder":["2016-17","2015-16","2014-15"],"review":"approved","rankStatus":"approved","positionMajorityVerified":true}
+Kompany: 기존 감사에서 Kolarov로 교체됐으나 2 CB 슬롯×2 후보 정원 내 네 번째 CB로 복원. Kolarov 실제 ID pl-2016-17-audit-proposed-mancity-42593 유지. Smalling도 두 CB 슬롯의 네 번째 후보로 추가. Chelsea 3백 세 주전 유지. 낮은 출전량 선수로 정원 기계적 충원하지 않음.
+감독 최종 (ID | 팀 | 이름 | 기존 티어→최종 | 순위 | 전술 | 근거; 모두 38경기):
+m-club-4770499b6bde5b87 | chelsea | Antonio Conte | S→S | 1 | 3-4-2-1 | 93점 30승. 백3 전환, 모지스·알론소 역할 혁신, 13연승. 결과와 전술 변혁 및 선수 활용 최고. | bestManager=true
+m-club-8f6fa5cf54f4eea7 | tottenham | Mauricio Pochettino | A+→A+ | 2 | 4-2-3-1 / 3-4-2-1 | 86점 86득점 26실점. 압박·백3 변형·선수 성장 및 전력 대비 뛰어난 성과. | bestManager=false
+m-club-a2e5ad4310bd6613 | liverpool | Jürgen Klopp | A→A | 3 | 4-3-3 | 76점 78득점. 전방 압박과 빠른 공격, 마네·피르미누 활용, UCL권 복귀. 약팀 저블록과 수비 한계. | bestManager=false
+m-club-dab4ccc67276bdd4 | everton | Ronald Koeman | A→A- | 4 | 4-2-3-1 | 61점 62득점. 11위에서 7위, 게예·루카쿠·데이비스 활용. 원정 기복과 상위권 격차. | bestManager=false
+m-club-3870b7abfbd3d914 | mancity | Pep Guardiola | A→B+ | 5 | 4-1-4-1 / 4-2-3-1 | 78점 80득점. 포지셔널 플레이·중앙 창조 개선, GK·수비 전환 문제와 투자 대비 기대 미달. | bestManager=false
+m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | B+→B | 6 | 4-2-3-1 / 3-4-2-1 | 75점 5위. 산체스 최전방 전환 및 후반 백3 성과에도 중반 기복·UCL권 실패. FA컵 미가산. | bestManager=false
+m-club-b66b6977e5e3ad7d | manutd | José Mourinho | B→B | 7 | 4-2-3-1 / 4-3-3 | 69점 54득점 29실점 15무. 수비 조직·에레라/발렌시아 활용과 달리 공격 운영 및 투자 대비 성과 미달. UEL·리그컵 미가산. | bestManager=false
+감독 위 행으로 두 감독 평가 구조 동기화, status approved. sources: https://www.premierleague.com/es/news/693686 ; https://www.premierleague.com/en/news/406186 ; https://www.nbcsports.com/soccer/news/grades-for-every-premier-league-team-in-2016-17 ; https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2016-17.json
+대표 포메이션 4-2-3-1 (공식 PL 최빈, 기존 데이터 753/760 중 246회). Best XI (전술 슬롯 | 실제 ID | 이름 | 주포지션):
+GK | pl-2016-17-manutd-01 | David de Gea | GK
+RCB | pl-2016-17-tottenham-03 | Toby Alderweireld | CB
+LCB | pl-2016-17-chelsea-05 | César Azpilicueta | CB
+LB | pl-2016-17-tottenham-06 | Danny Rose | LB
+RB | pl-2016-17-tottenham-08 | Kyle Walker | RB
+DM | pl-2016-17-chelsea-08 | N'Golo Kanté | DM
+CM | pl-2016-17-mancity-11 | Kevin De Bruyne | CM
+CAM | pl-2016-17-tottenham-13 | Dele Alli | CAM
+LW | pl-2016-17-chelsea-12 | Eden Hazard | LW
+RW | pl-2016-17-tottenham-15 | Christian Eriksen | RW
+ST | pl-2016-17-tottenham-17 | Harry Kane | ST
+Best XI 적용: 기존 bestXi position/displayPosition 규약에서 RCB/LCB 행 position=CB, actualPosition=CB 유지. 좌우는 위 순서 및 스키마에서 지원하는 슬롯 메타 사용. 알더베이럴트 RCB/아스필리쿠에타 LCB(양쪽 수비 경험), 워커 오버랩·에릭센 안쪽 창조, 로즈와 아자르 왼쪽, 캉테 커버·더브라위너 전진, 알리 박스 침투. CAM 외질은 3시즌 지속성에서 1위, XI는 당해 알리의 침투·득점 및 균형. ST 산체스·아구에로 S이나 단일 ST는 케인. Best Manager Antonio Conte m-club-4770499b6bde5b87.
+Competition Top Class: 50 → 61, 신규 자격 12, 상실 1. S/A+/A/A- 전원.
+신규 자격 (ID | 이름 | 포지션/티어/순위):
+pl-2016-17-mancity-04 | Nicolás Otamendi | CB | A- | 7
+pl-2016-17-tottenham-05 | Eric Dier | CB | A- | 10
+pl-2016-17-everton-06 | Leighton Baines | LB | A- | 3
+pl-2016-17-liverpool-06 | James Milner | LB | A- | 4
+pl-2016-17-arsenal-05 | Nacho Monreal | LB | A- | 5
+pl-2016-17-arsenal-07 | Héctor Bellerín | RB | A- | 4
+pl-2016-17-mancity-13 | Yaya Touré | CM | A- | 9
+pl-2016-17-everton-13 | Ross Barkley | CAM | A- | 3
+pl-2016-17-chelsea-14 | Willian | RW | A- | 5
+pl-2016-17-manutd-13 | Henrikh Mkhitaryan | RW | A- | 6
+pl-2016-17-manutd-17 | Juan Mata | RW | A- | 7
+pl-2016-17-arsenal-17 | Olivier Giroud | ST | A- | 8
+자격 상실 (PL 출처만 제외, 타 대회 및 독립 World 등급 유지):
+pl-2016-17-mancity-14 | Leroy Sané | LW | B+ | 4
+World Collection 전체 최종 적격 source row (ID | 이름 | 생년월일 | 포지션 | tier | rank | World identity | world-index season candidate 존재). gzip의 독립 World 등급 전수 확인은 하지 않았으므로 표시된 인덱스에서 미확인인 경우 기존 rating 존재 여부 확인 후 링크 또는 pending 처리. 새로운 World 등급 임의 생성 금지. 독립 World Class/XI/Hall/Manager 불변. 다른 대회 자격이 있으면 World 후보 자체 삭제 금지.
+pl-2016-17-manutd-01 | David de Gea | 1990-11-07 | GK | S | 1 | world-daviddegea-1990-11-07 | existing_world_index_candidate
+pl-2016-17-chelsea-01 | Thibaut Courtois | 1992-05-11 | GK | A+ | 2 | world-thibautcourtois-1992-05-11 | check_existing_rating_or_pending
+pl-2016-17-tottenham-01 | Hugo Lloris | 1986-12-26 | GK | A+ | 3 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-arsenal-01 | Petr Čech | 1982-05-20 | GK | A | 4 | world-petrcech-1982-05-20 | check_existing_rating_or_pending
+pl-2016-17-tottenham-03 | Toby Alderweireld | 1989-03-02 | CB | A+ | 1 | world-tobyalderweireld-1989-03-02 | check_existing_rating_or_pending
+pl-2016-17-chelsea-05 | César Azpilicueta | 1989-08-28 | CB | A+ | 2 | world-cesarazpilicueta-1989-08-28 | existing_world_index_candidate
+pl-2016-17-tottenham-04 | Jan Vertonghen | 1987-04-24 | CB | A+ | 3 | world-janvertonghen-1987-04-24 | check_existing_rating_or_pending
+pl-2016-17-chelsea-03 | David Luiz | 1987-04-22 | CB | A+ | 4 | world-davidluiz-1987-04-22 | existing_world_index_candidate
+pl-2016-17-arsenal-02 | Laurent Koscielny | 1985-09-10 | CB | A+ | 5 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-04 | Gary Cahill | 1985-12-19 | CB | A | 6 | world-garycahill-1985-12-19 | check_existing_rating_or_pending
+pl-2016-17-mancity-04 | Nicolás Otamendi | 1988-02-12 | CB | A- | 7 | world-nicolasotamendi-1988-02-12 | check_existing_rating_or_pending
+pl-2016-17-liverpool-03 | Joël Matip | 1991-08-08 | CB | A- | 8 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-manutd-03 | Eric Bailly | 1994-04-12 | CB | A- | 9 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-tottenham-05 | Eric Dier | 1994-01-15 | CB | A- | 10 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-tottenham-06 | Danny Rose | 1990-07-02 | LB | A+ | 1 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-06 | Marcos Alonso | 1990-12-28 | LB | A | 2 | world-marcosalonso-1990-12-28 | check_existing_rating_or_pending
+pl-2016-17-everton-06 | Leighton Baines | 1984-12-11 | LB | A- | 3 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-liverpool-06 | James Milner | 1986-01-04 | LB | A- | 4 | world-jamesmilner-1986-01-04 | check_existing_rating_or_pending
+pl-2016-17-arsenal-05 | Nacho Monreal | 1986-02-26 | LB | A- | 5 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-tottenham-08 | Kyle Walker | 1990-05-28 | RB | A+ | 1 | world-kylewalker-1990-05-28 | check_existing_rating_or_pending
+pl-2016-17-manutd-08 | Antonio Valencia | 1985-08-04 | RB | A | 2 | world-antoniovalencia-1985-08-04 | check_existing_rating_or_pending
+pl-2016-17-everton-07 | Séamus Coleman | 1988-10-11 | RB | A | 3 | world-seamuscoleman-1988-10-11 | check_existing_rating_or_pending
+pl-2016-17-arsenal-07 | Héctor Bellerín | 1995-03-19 | RB | A- | 4 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-liverpool-08 | Nathaniel Clyne | 1991-04-05 | RB | A- | 5 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-07 | Victor Moses | 1990-12-12 | RB | A- | 6 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-08 | N'Golo Kanté | 1991-03-29 | DM | S | 1 | world-ngolokante-1991-03-29 | existing_world_index_candidate
+pl-2016-17-mancity-09 | Fernandinho | 1985-05-04 | DM | A | 2 | world-fernandinho-1985-05-04 | check_existing_rating_or_pending
+pl-2016-17-manutd-09 | Ander Herrera | 1989-08-14 | DM | A | 3 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-tottenham-10 | Victor Wanyama | 1991-06-25 | DM | A | 4 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-everton-09 | Idrissa Gueye | 1989-09-26 | DM | A | 5 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-liverpool-10 | Jordan Henderson | 1990-06-17 | DM | A- | 6 | world-jordanhenderson-1990-06-17 | check_existing_rating_or_pending
+pl-2016-17-mancity-11 | Kevin De Bruyne | 1991-06-28 | CM | S | 1 | world-kevindebruyne-1991-06-28 | existing_world_index_candidate
+pl-2016-17-mancity-12 | David Silva | 1986-01-08 | CM | A+ | 2 | world-davidsilva-1986-01-08 | check_existing_rating_or_pending
+pl-2016-17-manutd-11 | Paul Pogba | 1993-03-15 | CM | A+ | 3 | world-paulpogba-1993-03-15 | existing_world_index_candidate
+pl-2016-17-tottenham-11 | Mousa Dembélé | 1987-07-16 | CM | A+ | 4 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-11 | Cesc Fàbregas | 1987-05-04 | CM | A | 5 | world-cescfabregas-1987-05-04 | check_existing_rating_or_pending
+pl-2016-17-chelsea-10 | Nemanja Matić | 1988-08-01 | CM | A | 6 | world-nemanjamatic-1988-08-01 | check_existing_rating_or_pending
+pl-2016-17-liverpool-12 | Georginio Wijnaldum | 1990-11-11 | CM | A- | 7 | world-georginiowijnaldum-1990-11-11 | check_existing_rating_or_pending
+pl-2016-17-liverpool-13 | Adam Lallana | 1988-05-10 | CM | A- | 8 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-mancity-13 | Yaya Touré | 1983-05-13 | CM | A- | 9 | world-yayatoure-1983-05-13 | check_existing_rating_or_pending
+pl-2016-17-arsenal-12 | Mesut Özil | 1988-10-15 | CAM | A+ | 1 | world-mesutozil-1988-10-15 | check_existing_rating_or_pending
+pl-2016-17-tottenham-13 | Dele Alli | 1996-04-11 | CAM | A+ | 2 | world-delealli-1996-04-11 | existing_world_index_candidate
+pl-2016-17-everton-13 | Ross Barkley | 1993-12-05 | CAM | A- | 3 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-chelsea-12 | Eden Hazard | 1991-01-07 | LW | S | 1 | world-edenhazard-1991-01-07 | existing_world_index_candidate
+pl-2016-17-liverpool-15 | Philippe Coutinho | 1992-06-12 | LW | A+ | 2 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-tottenham-14 | Son Heung-Min | 1992-07-08 | LW | A | 3 | world-sonheungmin-1992-07-08 | check_existing_rating_or_pending
+pl-2016-17-tottenham-15 | Christian Eriksen | 1992-02-14 | RW | A+ | 1 | world-christianeriksen-1992-02-14 | check_existing_rating_or_pending
+pl-2016-17-liverpool-16 | Sadio Mané | 1992-04-10 | RW | A+ | 2 | world-sadiomane-1992-04-10 | existing_world_index_candidate
+pl-2016-17-chelsea-13 | Pedro | 1987-07-28 | RW | A | 3 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-mancity-16 | Raheem Sterling | 1994-12-08 | RW | A | 4 | world-raheemsterling-1994-12-08 | check_existing_rating_or_pending
+pl-2016-17-chelsea-14 | Willian | 1988-08-09 | RW | A- | 5 | identity_match_pending | check_existing_rating_or_pending
+pl-2016-17-manutd-13 | Henrikh Mkhitaryan | 1989-01-21 | RW | A- | 6 | world-henrikhmkhitaryan-1989-01-21 | check_existing_rating_or_pending
+pl-2016-17-manutd-17 | Juan Mata | 1988-04-28 | RW | A- | 7 | world-juanmata-1988-04-28 | check_existing_rating_or_pending
+pl-2016-17-tottenham-17 | Harry Kane | 1993-07-28 | ST | S | 1 | world-harrykane-1993-07-28 | existing_world_index_candidate
+pl-2016-17-arsenal-16 | Alexis Sánchez | 1988-12-19 | ST | S | 2 | world-alexissanchez-1988-12-19 | existing_world_index_candidate
+pl-2016-17-mancity-18 | Sergio Agüero | 1988-06-02 | ST | S | 3 | world-sergioaguero-1988-06-02 | check_existing_rating_or_pending
+pl-2016-17-everton-18 | Romelu Lukaku | 1993-05-13 | ST | A+ | 4 | world-romelulukaku-1993-05-13 | existing_world_index_candidate
+pl-2016-17-chelsea-15 | Diego Costa | 1988-10-07 | ST | A+ | 5 | world-diegocosta-1988-10-07 | check_existing_rating_or_pending
+pl-2016-17-manutd-19 | Zlatan Ibrahimović | 1981-10-03 | ST | A+ | 6 | world-zlatanibrahimovic-1981-10-03 | existing_world_index_candidate
+pl-2016-17-liverpool-17 | Roberto Firmino | 1991-10-02 | ST | A | 7 | world-robertofirmino-1991-10-02 | check_existing_rating_or_pending
+pl-2016-17-arsenal-17 | Olivier Giroud | 1986-09-30 | ST | A- | 8 | identity_match_pending | check_existing_rating_or_pending
+공동 판단 근거: GK 데헤아 3시즌 지속성·PFA, 쿠르투아 16클린시트·요리스 안정성; 백업 GK 당해 출전량 감점. CB 알더베이럴트 전진 패스·수비 조직, 아스필리쿠에타 38선발·커버, 베르통언/루이스 빌드업과 코시엘니 지속성. 케이힐 6골과 안정성에도 최상위 대비 수비 범위/전개 열세. 오타멘디 발렌시아 14-15 및 당해, 마티프/바이 수비와 부상, 다이어 기용 반영. 스톤스 전환기 기복, 홀딩 표본 제한. LB 로즈 2년 연속 PFA급 및 부상 감점, 알론소 윙백 생산성과 30선발, 베인스·밀너·몬레알 공수 지속성. RB 워커 폭·복귀, 발렌시아 재정착, 콜먼 4골 및 부상, 벨레린 15-16 PFA. DM 캉테 2시즌 연속 회수·전환 및 개인상, 페르난지뉴·에레라·완야마·게예의 차단/압박/전진, 헨더슨 제한된 가동률. CM 더브라위너 16-17 최다 도움과 14-15 독일 올해의 선수, 실바 연결·창조, 포그바 유벤투스 시절 및 당해 볼 전진, 뎀벨레 압박 회피. 파브레가스 13선발 12도움 및 이전 창조, 마티치 밸런스, 야야 이전 2시즌과 당해 반등, 바이날둠/랄라나 압박 및 박스 기여. CAM 외질 15-16 19도움 및 당해 8골 9도움, 알리 18골 7도움, 바클리 5골 8도움. LW 아자르 14-15 개인상과 16-17 16골, 중간 시즌 부진 반영; 쿠티뉴 13골·창조; 손흥민 14골 6도움과 14-15 레버쿠젠 및 15-16 적응기. 사네 20선발·당해 반 시즌 확립, 마르시알 15-16, 옥슬레이드 다기능. RW 에릭센 창조 vs 마네 직접 위협, 페드로/스털링 생산성과 이전 활약; 윌리안 15-16 Chelsea 시즌 우수, 미키타리안 15-16 Dortmund 11골 15도움과 당해 15선발 제한, 마타 지속성. ST 케인 29골과 전년 득점왕, 산체스 24골 10도움 및 이전 공격 영향, 아구에로 3시즌 20골 이상. 루카쿠 25골과 전년 18골, 코스타 20골 및 14-15, 이브라 17골과 전년 프랑스 38골. 피르미누 압박·연계·11골, 지루 12골/11선발과 이전 실적, 제수스 7골/10출전 및 브라질 경험(표본 제한). 하위 티어는 실제 출전량·역할 완성도·기복·이전 실제 활약으로 비교. 도움 수치 정의 차이 때문에 기존 감사 통계 무조건 변경 금지.
+실제 확인한 출처 URL:
+https://www.premierleague.com/en/news/402785
+https://www.uefa.com/uefaeuropaleague/history/clubs/52281/
+https://www.premierleague.com/es/news/693686
+https://www.premierleague.com/en/news/406186
+https://www.premierleague.com/ar/news/396441/golden-boot-forward-thinking-aids-sanchez
+https://www.theguardian.com/football/blog/2017/may/22/premier-league-2016-17-season-review-our-writers-best-and-worst
+https://www.theguardian.com/football/2017/apr/20/chelsea-tottenham-pfa-premier-league-team-of-the-year
+https://www.theguardian.com/football/2017/may/22/premier-league-2016-17-review-player-of-the-season
+https://www.theguardian.com/football/2016/apr/21/leicester-tottenham-pfa-team-of-year
+https://www.liverpoolfc.com/news/first-team/260797-sadio-mane-named-in-pfa-team-of-the-year
+https://fbref.com/en/comps/9/2016-2017/stats/2016-2017-Premier-League-Stats
+https://fbref.com/en/comps/9/2015-2016/2015-2016-Premier-League-Stats
+https://fbref.com/en/comps/9/2014-2015/stats/2014-2015-Premier-League-Stats
+https://fbref.com/en/squads/b8fd03ef/2016-2017/Manchester-City-Stats
+https://fbref.com/en/squads/19538871/2016-2017/Manchester-United-Stats
+https://www.uefa.com/uefachampionsleague/news/0253-0d80616df4a0-be8f91b10740-1000--de-bruyne-named-player-of-the-year-in-germany/
+https://fbref.com/en/squads/add600ae/2015-2016/Dortmund-Stats
+https://fbref.com/en/comps/11/2015-2016/2015-2016-Serie-A-Stats
+https://fbref.com/en/players/4cde5509/
+https://www.nbcsports.com/soccer/news/grades-for-every-premier-league-team-in-2016-17
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/premierleague-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/docs/WORLD_ARCHIVE_SCHEMA.md
+수정 전담 GPT 실행 지시: 1 최신 main과 확정값 대조. 2 확정값만 반영. 3 관련 데이터 동기화. 4 기존 정상 데이터 및 다른 대회 보호. 5 데이터 정합성·티어·연속 순위·Best XI 11명·감독 7명 검증. 6 테스트 수행. 7 커밋/PR 생성. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 반영/배포 결과 확인. 재평가 금지.

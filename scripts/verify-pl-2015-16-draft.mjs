@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // 2015-16 Premier League DRAFT structural checks; DOES NOT independently verify historical personal performances.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2015-16")){verifyFinalSource("2015-16");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2015-16.json","utf8"));
 const clubs=["leicester","arsenal","tottenham","mancity","manutd","southampton","westham"];
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

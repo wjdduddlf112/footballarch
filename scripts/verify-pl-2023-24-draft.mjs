@@ -1,8 +1,10 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Only validates structure of Premier League 2023-24 DRAFT; does not prove player records.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
 const get=path=>JSON.parse(readFileSync(path,"utf8"));
+if(hasFinalSource("2023-24")){verifyFinalSource("2023-24");process.exit(0);}
 const d=get("data/premierleague-2023-24.json");
 const clubs=["mancity","arsenal","liverpool","astonvilla","tottenham","chelsea","manutd"];
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

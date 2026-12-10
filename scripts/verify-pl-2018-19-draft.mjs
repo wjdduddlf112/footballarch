@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2018-19 structural DRAFT only. Does not certify historical individual player starts or subjective grades.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2018-19")){verifyFinalSource("2018-19");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2018-19.json","utf8"));
 const clubs=["mancity","liverpool","chelsea","tottenham","arsenal","manutd","wolves"];
 const roles=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

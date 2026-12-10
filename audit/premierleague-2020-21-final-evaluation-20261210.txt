@@ -1,0 +1,232 @@
+STATUS: COMPLETE
+Competition: premierleague | Season: 2020-21 | qualifying season: 2021-22
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+대상 파일: data/premierleague-2020-21.json; data/managers/premierleague-2020-21.json; data/manager-assessments.json (editions.premierleague-2020-21); data/player-master.json 및 data/players/ 연계 신원 확인; data/world-index.json 및 data/world-candidate-ratings.json.gz의 대회 후보 자격/참조 동기화만 검토. manager-master.json은 신원 변경 없음. 통합 World 평가 및 다른 시즌 값 불변.
+기존 후보 126명 전원 검토, 추가 1명 검토, 총 127명 검토 완료; 최종 등록 126명 전원 확정, 미평가 0. 유지(티어/순위/포지션 동일) 81, 변경 44, 추가 1, 제외 1. 감독 적격 8명/완료 8명, 기존 평가 유지 7, 변경 1, 감독 시즌 파일 신규 평가 8, 6경기 단기 지휘 1 제외, 미평가 0.
+적격팀: mancity, manutd, liverpool, chelsea (UCL); leicester, westham (UEL); tottenham (UECL 실제 참가). Arsenal 제외. 2020-21 리그만 주 평가, 이전 두 시즌 활약은 60:30:10 정성 가중. 선수 팀 성적 직접 가산 없음. 자료 부족 시 수치 생성 없이 정성 비교. 개별 이전 시즌 평점 전수 확보 또는 경기별 좌우 최빈 위치 집계까지 완료한 것은 아님; 불명확한 멀티 포지션은 기존 시즌 역할 유지.
+FINAL PLAYER VALUES (ID | name | actual position | tier | position rank; 전체 활성 후보, 순위는 포지션 내 연속):
+pl-2020-21-mancity-01 | Ederson | GK | A+ | 1
+pl-2020-21-liverpool-01 | Alisson Becker | GK | A+ | 2
+pl-2020-21-tottenham-01 | Hugo Lloris | GK | A | 3
+pl-2020-21-chelsea-01 | Édouard Mendy | GK | A | 4
+pl-2020-21-leicester-01 | Kasper Schmeichel | GK | A- | 5
+pl-2020-21-manutd-01 | David de Gea | GK | B+ | 6
+pl-2020-21-westham-01 | Łukasz Fabiański | GK | B+ | 7
+pl-2020-21-manutd-02 | Dean Henderson | GK | B+ | 8
+pl-2020-21-chelsea-02 | Kepa Arrizabalaga | GK | C+ | 9
+pl-2020-21-mancity-03 | Rúben Dias | CB | S | 1
+pl-2020-21-mancity-04 | John Stones | CB | A+ | 2
+pl-2020-21-manutd-03 | Harry Maguire | CB | A | 3
+pl-2020-21-chelsea-04 | Thiago Silva | CB | A | 4
+pl-2020-21-liverpool-03 | Fabinho | CB | A | 5
+pl-2020-21-chelsea-05 | Antonio Rüdiger | CB | A | 6
+pl-2020-21-leicester-03 | Jonny Evans | CB | A- | 7
+pl-2020-21-leicester-02 | Wesley Fofana | CB | A- | 8
+pl-2020-21-chelsea-03 | César Azpilicueta | CB | A- | 9
+pl-2020-21-mancity-05 | Aymeric Laporte | CB | A- | 10
+pl-2020-21-chelsea-17 | Kurt Zouma | CB | B+ | 11
+pl-2020-21-leicester-04 | Çağlar Söyüncü | CB | B+ | 12
+pl-2020-21-manutd-04 | Victor Lindelöf | CB | B+ | 13
+pl-2020-21-westham-03 | Angelo Ogbonna | CB | B+ | 14
+pl-2020-21-liverpool-18 | Joël Matip | CB | B+ | 15
+pl-2020-21-liverpool-04 | Nathaniel Phillips | CB | B+ | 16
+pl-2020-21-westham-02 | Craig Dawson | CB | B+ | 17
+pl-2020-21-tottenham-02 | Toby Alderweireld | CB | B+ | 18
+pl-2020-21-chelsea-18 | Andreas Christensen | CB | B+ | 19
+pl-2020-21-tottenham-03 | Eric Dier | CB | B | 20
+pl-2020-21-manutd-05 | Eric Bailly | CB | B | 21
+pl-2020-21-tottenham-04 | Davinson Sánchez | CB | B | 22
+pl-2020-21-westham-04 | Issa Diop | CB | B | 23
+pl-2020-21-westham-19 | Fabián Balbuena | CB | B | 24
+pl-2020-21-liverpool-05 | Ozan Kabak | CB | B- | 25
+pl-2020-21-liverpool-06 | Andrew Robertson | LB | A+ | 1
+pl-2020-21-manutd-06 | Luke Shaw | LB | A+ | 2
+pl-2020-21-chelsea-06 | Ben Chilwell | LB | A | 3
+pl-2020-21-westham-05 | Aaron Cresswell | LB | A | 4
+pl-2020-21-leicester-05 | James Justin | LB | A- | 5
+pl-2020-21-tottenham-05 | Sergio Reguilón | LB | B+ | 6
+pl-2020-21-mancity-06 | Oleksandr Zinchenko | LB | B+ | 7
+pl-2020-21-chelsea-07 | Marcos Alonso | LB | B | 8
+pl-2020-21-tottenham-06 | Ben Davies | LB | B | 9
+pl-2020-21-leicester-06 | Luke Thomas | LB | B | 10
+pl-2020-21-westham-06 | Arthur Masuaku | LB | B- | 11
+pl-2020-21-mancity-07 | Benjamin Mendy | LB | B- | 12
+pl-2020-21-manutd-07 | Alex Telles | LB | B- | 13
+pl-2020-21-liverpool-07 | Trent Alexander-Arnold | RB | A+ | 1
+pl-2020-21-mancity-08 | João Cancelo | RB | A+ | 2
+pl-2020-21-mancity-09 | Kyle Walker | RB | A | 3
+pl-2020-21-manutd-08 | Aaron Wan-Bissaka | RB | A | 4
+pl-2020-21-westham-07 | Vladimír Coufal | RB | A- | 5
+pl-2020-21-chelsea-08 | Reece James | RB | A- | 6
+pl-2020-21-leicester-07 | Timothy Castagne | RB | B+ | 7
+pl-2020-21-leicester-08 | Ricardo Pereira | RB | B+ | 8
+pl-2020-21-tottenham-07 | Serge Aurier | RB | B | 9
+pl-2020-21-tottenham-08 | Matt Doherty | RB | B- | 10
+pl-2020-21-westham-08 | Ryan Fredericks | RB | B- | 11
+pl-2020-21-westham-09 | Declan Rice | DM | A+ | 1
+pl-2020-21-leicester-09 | Wilfred Ndidi | DM | A+ | 2
+pl-2020-21-mancity-10 | Rodri | DM | A | 3
+pl-2020-21-tottenham-09 | Pierre-Emile Højbjerg | DM | A- | 4
+pl-2020-21-chelsea-09 | Jorginho | DM | A- | 5
+pl-2020-21-manutd-09 | Fred | DM | B+ | 6
+pl-2020-21-mancity-11 | Fernandinho | DM | B+ | 7
+pl-2020-21-manutd-10 | Nemanja Matić | DM | B | 8
+pl-2020-21-leicester-19 | Nampalys Mendy | DM | B | 9
+pl-2020-21-westham-10 | Mark Noble | DM | B- | 10
+pl-2020-21-tottenham-10 | Harry Winks | DM | B- | 11
+pl-2020-21-mancity-12 | Kevin De Bruyne | CM | S | 1
+pl-2020-21-chelsea-10 | N'Golo Kanté | CM | A+ | 2
+pl-2020-21-mancity-13 | İlkay Gündoğan | CM | A+ | 3
+pl-2020-21-leicester-11 | Youri Tielemans | CM | A+ | 4
+pl-2020-21-westham-11 | Tomáš Souček | CM | A | 5
+pl-2020-21-mancity-14 | Bernardo Silva | CM | A | 6
+pl-2020-21-liverpool-08 | Georginio Wijnaldum | CM | A- | 7
+pl-2020-21-liverpool-09 | Jordan Henderson | CM | A- | 8
+pl-2020-21-liverpool-10 | Thiago Alcântara | CM | A- | 9
+pl-2020-21-manutd-11 | Paul Pogba | CM | A- | 10
+pl-2020-21-chelsea-11 | Mateo Kovačić | CM | A- | 11
+pl-2020-21-manutd-12 | Scott McTominay | CM | B+ | 12
+pl-2020-21-tottenham-11 | Tanguy Ndombele | CM | B+ | 13
+pl-2020-21-liverpool-16 | James Milner | CM | B | 14
+pl-2020-21-liverpool-17 | Curtis Jones | CM | B | 15
+pl-2020-21-tottenham-12 | Moussa Sissoko | CM | B- | 16
+pl-2020-21-leicester-12 | Dennis Praet | CM | B- | 17
+pl-2020-21-manutd-13 | Bruno Fernandes | CAM | S | 1
+pl-2020-21-chelsea-12 | Mason Mount | CAM | A | 2
+pl-2020-21-leicester-13 | James Maddison | CAM | A- | 3
+pl-2020-21-westham-12 | Jesse Lingard | CAM | A- | 4
+pl-2020-21-chelsea-13 | Kai Havertz | CAM | B+ | 5
+pl-2020-21-tottenham-13 | Giovani Lo Celso | CAM | B | 6
+pl-2020-21-leicester-14 | Ayoze Pérez | CAM | B | 7
+pl-2020-21-westham-13 | Manuel Lanzini | CAM | B- | 8
+pl-2020-21-tottenham-15 | Son Heung-min | LW | S | 1
+pl-2020-21-liverpool-11 | Sadio Mané | LW | A+ | 2
+pl-2020-21-mancity-15 | Raheem Sterling | LW | A | 3
+pl-2020-21-manutd-15 | Marcus Rashford | LW | A | 4
+pl-2020-21-mancity-16 | Phil Foden | LW | A | 5
+pl-2020-21-leicester-15 | Harvey Barnes | LW | A- | 6
+pl-2020-21-chelsea-14 | Timo Werner | LW | A- | 7
+pl-2020-21-westham-14 | Pablo Fornals | LW | B+ | 8
+pl-2020-21-chelsea-15 | Christian Pulisic | LW | B | 9
+pl-2020-21-westham-15 | Saïd Benrahma | LW | B | 10
+pl-2020-21-tottenham-16 | Steven Bergwijn | LW | B- | 11
+pl-2020-21-manutd-16 | Daniel James | LW | B- | 12
+pl-2020-21-liverpool-12 | Mohamed Salah | RW | S | 1
+pl-2020-21-mancity-17 | Riyad Mahrez | RW | A | 2
+pl-2020-21-westham-16 | Jarrod Bowen | RW | A- | 3
+pl-2020-21-manutd-17 | Mason Greenwood | RW | B+ | 4
+pl-2020-21-tottenham-18 | Gareth Bale | RW | B+ | 5
+pl-2020-21-tottenham-17 | Lucas Moura | RW | B+ | 6
+pl-2020-21-mancity-18 | Ferran Torres | RW | B+ | 7
+pl-2020-21-leicester-16 | Marc Albrighton | RW | B | 8
+pl-2020-21-tottenham-19 | Harry Kane | ST | S | 1
+pl-2020-21-leicester-17 | Jamie Vardy | ST | A+ | 2
+pl-2020-21-liverpool-13 | Roberto Firmino | ST | A | 3
+pl-2020-21-manutd-19 | Edinson Cavani | ST | A- | 4
+pl-2020-21-liverpool-14 | Diogo Jota | ST | A- | 5
+pl-2020-21-westham-17 | Michail Antonio | ST | A- | 6
+pl-2020-21-leicester-18 | Kelechi Iheanacho | ST | B+ | 7
+pl-2020-21-mancity-19 | Gabriel Jesus | ST | B+ | 8
+pl-2020-21-mancity-20 | Sergio Agüero | ST | B+ | 9
+pl-2020-21-manutd-20 | Anthony Martial | ST | B | 10
+pl-2020-21-chelsea-16 | Tammy Abraham | ST | B | 11
+pl-2020-21-westham-18 | Sébastien Haller | ST | B- | 12
+CHANGES (ID | name | old position/tier/rank -> new position/tier/rank):
+pl-2020-21-chelsea-02 | Kepa Arrizabalaga | GK/B-/9 -> GK/C+/9
+pl-2020-21-chelsea-04 | Thiago Silva | CB/A/5 -> CB/A/4
+pl-2020-21-liverpool-03 | Fabinho | CB/A-/9 -> CB/A/5
+pl-2020-21-chelsea-05 | Antonio Rüdiger | CB/A/4 -> CB/A/6
+pl-2020-21-leicester-02 | Wesley Fofana | CB/A-/6 -> CB/A-/8
+pl-2020-21-chelsea-03 | César Azpilicueta | CB/A-/8 -> CB/A-/9
+pl-2020-21-chelsea-17 | Kurt Zouma | CB/B+/13 -> CB/B+/11
+pl-2020-21-leicester-04 | Çağlar Söyüncü | CB/B+/11 -> CB/B+/12
+pl-2020-21-manutd-04 | Victor Lindelöf | CB/B+/12 -> CB/B+/13
+pl-2020-21-westham-03 | Angelo Ogbonna | CB/B+/17 -> CB/B+/14
+pl-2020-21-liverpool-04 | Nathaniel Phillips | CB/B+/15 -> CB/B+/16
+pl-2020-21-westham-02 | Craig Dawson | CB/B+/16 -> CB/B+/17
+pl-2020-21-tottenham-02 | Toby Alderweireld | CB/B+/14 -> CB/B+/18
+pl-2020-21-chelsea-18 | Andreas Christensen | CB/B+/18 -> CB/B+/19
+pl-2020-21-tottenham-03 | Eric Dier | CB/B/19 -> CB/B/20
+pl-2020-21-manutd-05 | Eric Bailly | CB/B/23 -> CB/B/21
+pl-2020-21-tottenham-04 | Davinson Sánchez | CB/B/20 -> CB/B/22
+pl-2020-21-westham-04 | Issa Diop | CB/B/21 -> CB/B/23
+pl-2020-21-westham-19 | Fabián Balbuena | CB/B/22 -> CB/B/24
+pl-2020-21-liverpool-05 | Ozan Kabak | CB/B-/24 -> CB/B-/25
+pl-2020-21-liverpool-06 | Andrew Robertson | LB/A+/2 -> LB/A+/1
+pl-2020-21-manutd-06 | Luke Shaw | LB/A+/1 -> LB/A+/2
+pl-2020-21-tottenham-06 | Ben Davies | LB/B/10 -> LB/B/9
+pl-2020-21-leicester-06 | Luke Thomas | LB/B/9 -> LB/B/10
+pl-2020-21-westham-06 | Arthur Masuaku | LB/B-/12 -> LB/B-/11
+pl-2020-21-mancity-07 | Benjamin Mendy | LB/B-/11 -> LB/B-/12
+pl-2020-21-mancity-09 | Kyle Walker | RB/A/4 -> RB/A/3
+pl-2020-21-manutd-08 | Aaron Wan-Bissaka | RB/A/3 -> RB/A/4
+pl-2020-21-leicester-08 | Ricardo Pereira | RB/B/9 -> RB/B+/8
+pl-2020-21-tottenham-07 | Serge Aurier | RB/B/8 -> RB/B/9
+pl-2020-21-leicester-19 | Nampalys Mendy | DM/B/10 -> DM/B/9
+pl-2020-21-westham-10 | Mark Noble | DM/B/9 -> DM/B-/10
+pl-2020-21-chelsea-10 | N'Golo Kanté | CM/A+/4 -> CM/A+/2
+pl-2020-21-mancity-13 | İlkay Gündoğan | CM/A+/2 -> CM/A+/3
+pl-2020-21-leicester-11 | Youri Tielemans | CM/A+/3 -> CM/A+/4
+pl-2020-21-westham-11 | Tomáš Souček | CM/A+/5 -> CM/A/5
+pl-2020-21-manutd-12 | Scott McTominay | CM/B+/13 -> CM/B+/12
+pl-2020-21-tottenham-11 | Tanguy Ndombele | CM/B+/12 -> CM/B+/13
+pl-2020-21-chelsea-12 | Mason Mount | CAM/A+/2 -> CAM/A/2
+pl-2020-21-chelsea-13 | Kai Havertz | CAM/A-/5 -> CAM/B+/5
+pl-2020-21-westham-16 | Jarrod Bowen | RW/B+/3 -> RW/A-/3
+pl-2020-21-liverpool-13 | Roberto Firmino | ST/A-/3 -> ST/A/3
+pl-2020-21-liverpool-14 | Diogo Jota | ST/A-/6 -> ST/A-/5
+pl-2020-21-westham-17 | Michail Antonio | ST/A-/5 -> ST/A-/6
+POSITION CHANGES: 확정 변경 없음. Fabinho CB 유지(전반 및 중반 수비 대체, 후반 DM 복귀); Cancelo RB/LB 양쪽 수행, RB 등록 유지; Daniel James 좌우 로테이션, 대상 시즌 우측 최빈 선발을 충분히 입증하지 못해 LW 유지; Kanté CM(이동형 8번/더블피벗), Jota ST(좌측도 가능), James Justin LB(우측도 가능). 전술 슬롯과 실제 등록 포지션 구분.
+ADD: {"id":"pl-2020-21-liverpool-18","club":"liverpool","clubNameOriginal":"Liverpool","position":"CB","role":"backup","name":"Joël Matip","nameOriginal":"Joël Matip","nameKo":"조엘 마티프","born":"1991-08-08","season":"2020-21","leagueAppearances":10,"leagueStarts":9,"leagueGoals":1,"leagueAssists":2,"sources":["https://www.lfchistory.net/players/1304","https://www.statmuse.com/fc/ask/joel-matip-appearances-for-liverpool-in-the-premier-league","https://fbref.com/en/players/b217ef29/Joel-Matip"],"assessmentRationale":"시즌 전반 실제 9선발, 10경기. 부상 이전 공중볼 및 전진 패스 기여와 2018-19 후반 주전 활약, 2019-20 부상 공백을 종합. 장기 결장으로 B+.","tier":"B+","rank":15}; 기존 2019-20 동일인 pl-2019-20-liverpool-05의 마스터/프로필 신원 연결 재사용, 새 인물 중복 생성 금지.
+EXCLUDE: pl-2020-21-liverpool-15 Rhys Williams, old CB B- #25. 실제 7선발 9경기와 후반 기여를 평가했으나 CB 2주전+2후보 범위에서 Matip(9선발 10경기, 이전 두 시즌 기여)에게 밀림. 비교 판단 C+ 수준, 제외자는 활성 tier/rank 없음. 선수 개인 부진으로 간주하지 않음. Gomez/Van Dijk 장기 부상으로 당해 선발량 제한; 별도 신규 후보 추가하지 않음. Agüero 7선발 12경기, 기존 후보 유지(이전 두 시즌 득점과 실제 ST 백업 경쟁력), 부상으로 상위티어 제외.
+대표 포메이션 4-2-3-1 (공식 202/760 팀 선발, 26.6%). Best XI (실제 포지션과 전술 슬롯 구분):
+{"playerId":"pl-2020-21-mancity-01","position":"GK","actualPosition":"GK","displayPosition":"GK","tacticalSlot":"GK","name":"Ederson"}
+{"playerId":"pl-2020-21-mancity-03","position":"CB","actualPosition":"CB","displayPosition":"CB","tacticalSlot":"RCB","name":"Rúben Dias"}
+{"playerId":"pl-2020-21-mancity-04","position":"CB","actualPosition":"CB","displayPosition":"CB","tacticalSlot":"LCB","name":"John Stones"}
+{"playerId":"pl-2020-21-liverpool-06","position":"LB","actualPosition":"LB","displayPosition":"LB","tacticalSlot":"LB","name":"Andrew Robertson"}
+{"playerId":"pl-2020-21-liverpool-07","position":"RB","actualPosition":"RB","displayPosition":"RB","tacticalSlot":"RB","name":"Trent Alexander-Arnold"}
+{"playerId":"pl-2020-21-westham-09","position":"DM","actualPosition":"DM","displayPosition":"DM","tacticalSlot":"DM","name":"Declan Rice"}
+{"playerId":"pl-2020-21-mancity-12","position":"CM","actualPosition":"CM","displayPosition":"CM","tacticalSlot":"CM","name":"Kevin De Bruyne"}
+{"playerId":"pl-2020-21-manutd-13","position":"CAM","actualPosition":"CAM","displayPosition":"CAM","tacticalSlot":"CAM","name":"Bruno Fernandes"}
+{"playerId":"pl-2020-21-tottenham-15","position":"LW","actualPosition":"LW","displayPosition":"LW","tacticalSlot":"LW","name":"Son Heung-min"}
+{"playerId":"pl-2020-21-liverpool-12","position":"RW","actualPosition":"RW","displayPosition":"RW","tacticalSlot":"RW","name":"Mohamed Salah"}
+{"playerId":"pl-2020-21-tottenham-19","position":"ST","actualPosition":"ST","displayPosition":"ST","tacticalSlot":"ST","name":"Harry Kane"}
+XI rationale: Ederson 19클린시트와 빌드업 및 전년 지속성; Dias와 Stones 당해 센터백 최상위, Maguire는 출전 안정성 우위이나 당해 스톤스의 질적 경기력 및 파트너십; Robertson은 38경기 7도움과 이전 두 시즌 지속적 창조성으로 당해 PFA Shaw와 동급 중 우위; Alexander-Arnold는 당해 하락에도 2시즌 창조성으로 Cancelo와 근소한 차; Rice 전환 차단으로 De Bruyne와 Fernandes의 공격성 보완. Salah, Son, Kane 최상위 득점/창조성. PFA XI와 차이는 3시즌 가중 및 수비형 미드필더 균형. 기존 XI에서 Shaw -> Robertson.
+MANAGERS: season-only 100%, club stints >=11. 아래 8명 data/managers/... evaluations 신규 작성 및 manager-assessments edition rankings 갱신. 정성 등급/순위이며 가공 점수 없음.
+{"id":"m-club-3870b7abfbd3d914","team":"mancity","name":"Pep Guardiola","tier":"S","rank":1,"matches":38,"W":27,"D":5,"L":6,"GF":83,"GA":32,"points":86,"formation":[["4-3-3 Attacking",19],["4-1-4-1",11]],"reason":"가짜 9번, 인버티드 풀백, 수비 전환 안정화와 연승; 86점 및 32실점, 전술 개선 폭.","bestManager":true,"oldTier":"S","oldRank":1,"status":"final","tactic":"4-3-3 Attacking 19경기, 4-1-4-1 11경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-94fa6a65d88ceda0","team":"westham","name":"David Moyes","tier":"A+","rank":2,"matches":38,"W":19,"D":8,"L":11,"GF":62,"GA":47,"points":65,"formation":[["4-2-3-1",19],["5-4-1",9]],"reason":"잔류 예상 전력으로 65점 6위; 라이스-수첵, 측면 전환·세트피스, 선수 역할 극대화.","bestManager":false,"oldTier":"A+","oldRank":2,"status":"final","tactic":"4-2-3-1 19경기, 5-4-1 9경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-f6caba19defa53ee","team":"chelsea","name":"Thomas Tuchel","tier":"A+","rank":3,"matches":19,"W":11,"D":5,"L":3,"GF":25,"GA":13,"points":38,"formation":[["3-4-2-1",13],["3-4-1-2",2]],"reason":"19경기 동안 백3 및 윙백으로 압박·수비 구조 개선, 4위 회복. 리그 외 성적 미반영.","bestManager":false,"oldTier":"A+","oldRank":3,"status":"final","tactic":"3-4-2-1 13경기, 3-4-1-2 2경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-285c04315bab2933","team":"leicester","name":"Brendan Rodgers","tier":"A","rank":4,"matches":38,"W":20,"D":6,"L":12,"GF":68,"GA":50,"points":66,"formation":[["4-2-3-1",12],["3-4-2-1",9]],"reason":"부상 속 백3와 4-2-3-1 병용, 66점 5위. 시즌 마지막 상위권 유지에는 실패.","bestManager":false,"oldTier":"A","oldRank":4,"status":"final","tactic":"4-2-3-1 12경기, 3-4-2-1 9경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-162412c160c8bc71","team":"manutd","name":"Ole Gunnar Solskjær","tier":"A","rank":5,"matches":38,"W":21,"D":11,"L":6,"GF":73,"GA":44,"points":74,"formation":[["4-2-3-1",34],["4-3-1-2",4]],"reason":"74점 2위, 원정 무패와 전환 공격, 브루누 활용; 낮은 블록 상대와 수비 일관성 한계.","bestManager":false,"oldTier":"A","oldRank":5,"status":"final","tactic":"4-2-3-1 34경기, 4-3-1-2 4경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-a2e5ad4310bd6613","team":"liverpool","name":"Jürgen Klopp","tier":"A-","rank":6,"matches":38,"W":20,"D":9,"L":9,"GF":68,"GA":42,"points":69,"formation":[["4-3-3 Attacking",34],["4-2-3-1",2]],"reason":"센터백 부상 및 중원 재배치, 중반 부진과 후반 무패 회복으로 69점 3위. 기대치 대비 하락 고려.","bestManager":false,"oldTier":"A","oldRank":6,"status":"final","tactic":"4-3-3 Attacking 34경기, 4-2-3-1 2경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-b66b6977e5e3ad7d","team":"tottenham","name":"José Mourinho","tier":"B-","rank":7,"matches":32,"W":14,"D":8,"L":10,"GF":54,"GA":37,"points":50,"formation":[["4-2-3-1",20],["4-3-3 Attacking",3]],"reason":"케인-손흥민 역습 구조 효과에도 리드 관리와 수비 불안, 하락세 끝 경질.","bestManager":false,"oldTier":"B-","oldRank":7,"status":"final","tactic":"4-2-3-1 20경기, 4-3-3 Attacking 3경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+{"id":"m-club-f97db653ca48e53e","team":"chelsea","name":"Frank Lampard","tier":"B-","rank":8,"matches":19,"W":8,"D":5,"L":6,"GF":33,"GA":23,"points":29,"formation":[["4-3-3 Attacking",12],["4-2-3-1",3]],"reason":"영입자 활용 및 조직화 부족, 전반기 성과 기복과 19경기 29점.","bestManager":false,"oldTier":"B-","oldRank":8,"status":"final","tactic":"4-3-3 Attacking 12경기, 4-2-3-1 3경기","sources":["https://www.premierleague.com/en/news/2168612","https://www.premierleague.com/en/news/2164972","https://www.premierleague.com/en/news/2160559","https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season"]}
+EXCLUDED MANAGER: m-club-4c9ed0aea514aa6f Ryan Mason Tottenham, 6 matches, short_tenure; match history preserved; no rank/tier. Best Manager m-club-3870b7abfbd3d914 Pep Guardiola S rank 1.
+COMPETITION TOP CLASS: 62 (S/A+/A/A-). Final IDs: pl-2020-21-mancity-01, pl-2020-21-liverpool-01, pl-2020-21-tottenham-01, pl-2020-21-chelsea-01, pl-2020-21-leicester-01, pl-2020-21-mancity-03, pl-2020-21-mancity-04, pl-2020-21-manutd-03, pl-2020-21-chelsea-04, pl-2020-21-liverpool-03, pl-2020-21-chelsea-05, pl-2020-21-leicester-03, pl-2020-21-leicester-02, pl-2020-21-chelsea-03, pl-2020-21-mancity-05, pl-2020-21-liverpool-06, pl-2020-21-manutd-06, pl-2020-21-chelsea-06, pl-2020-21-westham-05, pl-2020-21-leicester-05, pl-2020-21-liverpool-07, pl-2020-21-mancity-08, pl-2020-21-mancity-09, pl-2020-21-manutd-08, pl-2020-21-westham-07, pl-2020-21-chelsea-08, pl-2020-21-westham-09, pl-2020-21-leicester-09, pl-2020-21-mancity-10, pl-2020-21-tottenham-09, pl-2020-21-chelsea-09, pl-2020-21-mancity-12, pl-2020-21-chelsea-10, pl-2020-21-mancity-13, pl-2020-21-leicester-11, pl-2020-21-westham-11, pl-2020-21-mancity-14, pl-2020-21-liverpool-08, pl-2020-21-liverpool-09, pl-2020-21-liverpool-10, pl-2020-21-manutd-11, pl-2020-21-chelsea-11, pl-2020-21-manutd-13, pl-2020-21-chelsea-12, pl-2020-21-leicester-13, pl-2020-21-westham-12, pl-2020-21-tottenham-15, pl-2020-21-liverpool-11, pl-2020-21-mancity-15, pl-2020-21-manutd-15, pl-2020-21-mancity-16, pl-2020-21-leicester-15, pl-2020-21-chelsea-14, pl-2020-21-liverpool-12, pl-2020-21-mancity-17, pl-2020-21-westham-16, pl-2020-21-tottenham-19, pl-2020-21-leicester-17, pl-2020-21-liverpool-13, pl-2020-21-manutd-19, pl-2020-21-liverpool-14, pl-2020-21-westham-17
+Top Class / World Collection PL source eligibility ADD: pl-2020-21-westham-16 B+->A-
+Top Class / World Collection PL source eligibility REMOVE: pl-2020-21-chelsea-13 A-->B+
+World 연계는 해당 PL 2020-21 출처 자격과 tier/position 참조만 변경. 다른 적격 대회 참조가 남는 선수는 전역 후보 제거 금지; 신규 출처는 기존 세계 신원에 연결하거나 pendingCompetitionCandidateSync 기록. World Class, World Best XI, Hall of Fame, World Manager, 기존 worldTier/순위는 변경하지 않음.
+주요 비교 근거: Dias는 FWA 및 공식 시즌 최고 선수, Benfica 시절 활약까지 고려해 S. Kane 23골 14도움, Salah 22골 및 직전 22/19골, Son 17골 10도움 및 이전 2시즌 효율, Fernandes 18골 12도움과 Sporting/2019-20 후반기 영향력, De Bruyne 6골 12도움(전년 13골 20도움)으로 S. Gundogan 13골과 침투, Kanté의 압박·볼회수 및 이전 시즌 기여는 A+. Tielemans 38경기 조율 A+; Soucek 38경기 10골이나 전년 리그 반시즌 및 조율 차이로 A. Mount 당해 32선발 6골 5도움 및 압박, 전년 성장 단계 고려 A. Havertz 레버쿠젠 두 시즌을 고려해 B+ 유지 수준이나 당해 18선발 4골 3도움과 역할 불안으로 A- 미달. Lingard 16경기 9골 4도움 및 전년 부진을 함께 반영 A-. Bowen 38경기 8골 5도움과 이전 Hull 활약, 전술적 전환 기여로 A-. Pereira 전년 및 2018-19 양질의 측면 기여로 당해 부상에도 B+. Kepa 6선발과 전년 실점방어 기복으로 C+; Mendy 당해 16클린시트 및 Rennes/Reims 기여 A. Jota는 부상 제한에도 19경기 9골, Wolves 기간 고려 A-. Firmino 9골 7도움 및 압박·연계와 이전 두 시즌 기여 A. Werner 6골 8도움 및 Leipzig 이전 두 시즌 득점, 당해 마무리 부진으로 A-. Vardy 15골 9도움 및 전년 득점왕 A+. 다른 선수는 시즌 선발·출전/공격 기록과 실제 역할, 이전 시즌의 상대적 경기력을 바탕으로 위 순위 확정. 구단별 참고: City 점유·유동적 9번, United 전환, Liverpool 부상과 4-3-3, Chelsea 백3 전환, Leicester 백3/4-2-3-1, West Ham 전환·세트피스, Tottenham 역습. 미래 커리어는 반영하지 않음.
+실제 확인 출처:
+https://www.premierleague.com/en/news/2168612
+https://www.thepfa.com/news/2021/6/4/pfa-premier-league-team-of-the-year
+https://www.premierleague.com/en/news/2164972
+https://www.premierleague.com/en/news/2160559
+https://www.premierleague.com/en/news/2165778
+https://www.premierleague.com/ar/news/2172214
+https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-players-of-the-season
+https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-managers-of-the-season
+https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-signings-of-the-season
+https://www.theguardian.com/football/2021/may/24/premier-league-2020-21-review-young-players-of-the-season
+https://www.skysports.com/football/news/12276223/the-race-for-europe-who-needs-what-to-qualify
+https://fbref.com/en/comps/9/2020-2021/stats/2020-2021-Premier-League-Stats
+https://fbref.com/en/comps/9/2019-2020/stats/2019-2020-Premier-League-Stats
+https://fbref.com/en/comps/9/2018-2019/stats/2018-2019-Premier-League-Stats
+https://www.liverpoolfc.com/news/first-team/427629-jurgen-klopp-fabinho-s-return-gives-us-options
+https://www.liverpoolfc.com/news/first-team/428501-fabinho-missed-playing-midfield-leipzig-reaction
+https://www.lfchistory.net/players/1304
+https://www.statmuse.com/fc/ask/joel-matip-appearances-for-liverpool-in-the-premier-league
+https://fbref.com/en/players/b217ef29/Joel-Matip
+https://www.skysports.com/football/west-ham-united-vs-leicester-city/report/429146
+수정 전담 GPT: 1 최신 main과 확정값 대조; 2 확정값만 반영; 3 관련 데이터 동기화; 4 기존 정상 데이터 및 다른 대회 보호; 5 티어/연속 순위/Best XI/감독 정합성 검증; 6 테스트; 7 커밋 및 PR; 8 main 병합; 9 기존 GitHub Pages 배포; 10 실제 반영 및 배포 검증. 선수/감독 경기력 재평가 금지. draft 메타는 final 승인에 맞춰 정리하되 확인하지 않은 경기별 사실을 verified로 승격하지 말 것.
