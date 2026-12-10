@@ -12,6 +12,7 @@ const selector = document.getElementById("world-season");
 const seasonButtons = [...document.querySelectorAll("[data-world-season-step]")];
 let availableSeasons = [];
 let db, teams, season, view, position = "ALL";
+let worldClassReview;
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
 const team = label => teamMarkup(club(label), season,{link:true});
 const person = id => db.players[id] || {};
@@ -91,21 +92,29 @@ function draw() {
     loadManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
+  const review = worldClassReview?.seasons?.[season];
+  const classRankings = review?.rankings ?? worldClass.rankings;
+  const className = row => review
+    ? (db.players[row.playerId] ? name(row.playerId) : escape(originalLabel(row.nameOriginal)))
+    : name(row.playerId);
+  const classBorn = row => review ? row.born : person(row.playerId).born;
+  const reviewNotice = review ? '<p class="small muted">독립 평가 1차 반영 · World Class만 갱신 · Best XI 및 명예의 전당은 기존 자료 유지</p>' : '';
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>
     `<button type="button" class="pill ${pos === position ? "active" : ""}" data-world-pos="${pos}" aria-pressed="${pos === position}">${pos === "ALL" ? "전체" : pos}</button>`).join("")}</div>`;
   const groups = (position === "ALL" ? positions : [position]).map(pos => {
-    const rows = worldClass.rankings.filter(v => v.position === pos).sort((a,b) => a.rank - b.rank);
+    const rows = classRankings.filter(v => v.position === pos).sort((a,b) => a.rank - b.rank);
     return !rows.length ? "" : `<section class="panel"><h2>${pos}</h2>${gridTable(["순위","선수","세계 티어","구단","생년월일"],
-      rows.map(row => [escape(row.rank),name(row.playerId),tierBadge(row.tier),team(row.club),escape(person(row.playerId).born)]),{fixed:true})}</section>`;
+      rows.map(row => [escape(row.rank),className(row),tierBadge(row.tier),team(row.club),escape(classBorn(row) ?? "—")]),{fixed:true})}</section>`;
   }).join("");
-  showContent(controls + (groups || '<p class="empty">선정 기록 없음</p>'));
+  showContent(reviewNotice + controls + (groups || '<p class="empty">선정 기록 없음</p>'));
 }
 
 try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
   // A manager deep link can fetch its data alongside the season selector.
   if (managerView) import("./manager-world.mjs?v=20261209-tier").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
-  [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
+  [db, worldClassReview] = await Promise.all([readJson("./data/world-index.json"),readJson("./data/world-class-review.json").catch(() => null),managerView || loadTeams(),loadEmblems()]);
+  if (worldClassReview?.schema !== "football-archive-world-class-review-v1") worldClassReview = null;
   availableSeasons = Object.keys(db.seasons).sort();
   selector.innerHTML = availableSeasons.slice().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
