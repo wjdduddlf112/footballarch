@@ -13,10 +13,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Generate and validate against fixed main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/rebuild-world-collection.mjs
           node scripts/rebuild-world-collection.mjs --verify
