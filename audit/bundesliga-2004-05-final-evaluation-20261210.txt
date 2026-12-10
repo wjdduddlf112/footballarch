@@ -1,0 +1,547 @@
+STATUS: COMPLETE
+competition: bundesliga | season: 2004-05
+repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: 9544e5e4462e5b24864c506c5e4011b8fecec14f
+실제 변경 대상: data/bundesliga-2004-05.json (players, meta, bestXi, candidateAudit); data/manager-assessments.json (editions.bundesliga-2004-05); data/world-index.json (해당 대회 시즌 sourceEligibilityByCompetition 및 pendingCompetitionCandidateSync만). data/managers/bundesliga-2004-05.json, data/manager-master.json 및 data/player-master.json은 참조; 경기·감독 신원 변경 없음. 선수 디렉터리 파생 데이터는 기존 scripts/build-player-directory.mjs 규칙으로 동기화. World 통합 등급/선발/HOF 및 world-candidate-ratings.json.gz 변경 금지.
+대상 구단: Bayern, Schalke, Bremen (UCL), Hertha, Stuttgart, Leverkusen (UEFA Cup), Dortmund, HSV, Wolfsburg (Intertoto; HSV 후속 UEFA Cup), Mainz (UEFA Fair Play). 컵 우승·준우승 양쪽 이미 UCL 자격, 리그 6위까지 UEFA 배분. 10개 구단 유지.
+선수: 기존 195명 전수 판정(제외 판정 3 포함), 신규 4명, 최종 196명 중 평가 완료 196명. 유지 30, 변경 162, 추가 4, 제외 3, 미평가 0. 감독 10명 중 평가 완료 10명, 기존 유지 4, 변경 6, 신규 0, 미평가 0; 하한 미달 3스틴트 별도 제외.
+평가 방법: 2004-05 60%, 2003-04 30%, 2002-03 10% 정성 판단; 출전/선발/득점과 main 내 BDFutbol 3개년 기록, 당시 kicker 반기 평가의 재록 및 시즌 XI, UEFA/DFB/구단 자료를 비교. 개별 경기별 평점 전수는 확보하지 않았으며 숫자 평점 생성 없음. 2005-06 성과 및 팀 타이틀 자체의 선수 가산 없음. A- 이상을 Competition Top Class로 판정. 순위는 각 주 포지션별 1부터 연속이며 동률 없음.
+[FINAL PLAYER VALUES: id | name | position | tier | rank]
+bundesliga-2004-bayern-oliverkahn | Oliver Kahn | GK | A+ | 1
+bundesliga-2004-schalke-frankrost | Frank Rost | GK | A+ | 2
+bundesliga-2004-stuttgart-timohildebrand | Timo Hildebrand | GK | A | 3
+bundesliga-2004-dortmund-romanweidenfeller | Roman Weidenfeller | GK | A | 4
+bundesliga-2004-wolfsburg-simonjentzsch | Simon Jentzsch | GK | A | 5
+bundesliga-2004-bremen-andreasreinke | Andreas Reinke | GK | A- | 6
+bundesliga-2004-hertha-christianfiedler | Christian Fiedler | GK | A- | 7
+bundesliga-2004-leverkusen-hansjorgbutt | Hans-Jörg Butt | GK | A- | 8
+bundesliga-2004-mainz-dimowache | Dimo Wache | GK | A- | 9
+bundesliga-2004-hsv-martinpieckenhagen | Martin Pieckenhagen | GK | B | 10
+bundesliga-2004-hsv-stefanwachter | Stefan Wächter | GK | B | 11
+bundesliga-2004-dortmund-guillaumewarmuz | Guillaume Warmuz | GK | B | 12
+bundesliga-2004-mainz-christianwetklo | Christian Wetklo | GK | C+ | 13
+bundesliga-2004-schalke-christoferheimeroth | Christofer Heimeroth | GK | C+ | 14
+bundesliga-2004-bayern-michaelrensing | Michael Rensing | GK | C+ | 15
+bundesliga-2004-wolfsburg-andrelenz | André Lenz | GK | C | 16
+bundesliga-2004-bayern-lucio | Lúcio | CB | A+ | 1
+bundesliga-2004-schalke-marcelobordon | Marcelo Bordon | CB | A+ | 2
+bundesliga-2004-bremen-valerienismael | Valérien Ismaël | CB | A+ | 3
+bundesliga-2004-hsv-danielvanbuyten | Daniel van Buyten | CB | A+ | 4
+bundesliga-2004-leverkusen-juan | Juan | CB | A | 5
+bundesliga-2004-schalke-mladenkrstajic | Mladen Krstajić | CB | A | 6
+bundesliga-2004-hertha-josipsimunic | Josip Šimunić | CB | A | 7
+bundesliga-2004-dortmund-christianworns | Christian Wörns | CB | A | 8
+bundesliga-2004-bayern-robertkovac | Robert Kovač | CB | A- | 9
+bundesliga-2004-stuttgart-fernandomeira | Fernando Meira | CB | A- | 10
+bundesliga-2004-stuttgart-markusbabbel | Markus Babbel | CB | A- | 11
+bundesliga-2004-stuttgart-martinstranzl | Martin Stranzl | CB | A- | 12
+bundesliga-2004-hsv-khalidboulahrouz | Khalid Boulahrouz | CB | A- | 13
+bundesliga-2004-leverkusen-roquejunior | Roque Júnior | CB | A- | 14
+bundesliga-2004-mainz-manuelfriedrich | Manuel Friedrich | CB | B+ | 15
+bundesliga-2004-wolfsburg-kevinhofland | Kevin Hofland | CB | B+ | 16
+bundesliga-2004-hertha-dickvanburik | Dick van Burik | CB | B+ | 17
+bundesliga-2004-mainz-nikolcenoveski | Nikolče Noveski | CB | B+ | 18
+bundesliga-2004-leverkusen-jensnowotny | Jens Nowotny | CB | B+ | 19
+bundesliga-2004-bremen-petripasanen | Petri Pasanen | CB | B+ | 20
+bundesliga-2004-dortmund-christophmetzelder | Christoph Metzelder | CB | B+ | 21
+bundesliga-2004-hertha-alexandermadlung | Alexander Madlung | CB | B+ | 22
+bundesliga-2004-bremen-frankfahrenhorst | Frank Fahrenhorst | CB | B+ | 23
+bundesliga-2004-dortmund-markusbrzenska | Markus Brzenska | CB | B | 24
+bundesliga-2004-hsv-bjornschlicke | Björn Schlicke | CB | B | 25
+bundesliga-2004-hsv-bastianreinhardt | Bastian Reinhardt | CB | B | 26
+bundesliga-2004-wolfsburg-facundoquiroga | Facundo Quiroga | CB | B | 27
+bundesliga-2004-bayern-thomaslinke | Thomas Linke | CB | B | 28
+bundesliga-2004-schalke-tomaszwadoch | Tomasz Wałdoch | CB | B | 29
+bundesliga-2004-bayern-samuelkuffour | Samuel Kuffour | CB | B | 30
+bundesliga-2004-wolfsburg-maikfranz | Maik Franz | CB | B | 31
+bundesliga-2004-stuttgart-matthieudelpierre | Matthieu Delpierre | CB | B | 32
+bundesliga-2004-mainz-tamasbodog | Tamás Bódog | CB | B | 33
+bundesliga-2004-dortmund-ahmedmadouni | Ahmed Madouni | CB | B | 34
+bundesliga-2004-wolfsburg-marinobiliskov | Marino Biliškov | CB | C+ | 35
+bundesliga-2004-leverkusen-janingwercallsenbracker | Jan-Ingwer Callsen-Bracker | CB | C+ | 36
+bundesliga-2004-schalke-thomasklasener | Thomas Kläsener | CB | C+ | 37
+bundesliga-2004-stuttgart-philipplahm | Philipp Lahm | LB | A+ | 1
+bundesliga-2004-dortmund-dede | Dedê | LB | A | 2
+bundesliga-2004-bayern-bixentelizarazu | Bixente Lizarazu | LB | A- | 3
+bundesliga-2004-schalke-christianpander | Christian Pander | LB | A- | 4
+bundesliga-2004-leverkusen-diegoplacente | Diego Placente | LB | A- | 5
+bundesliga-2004-hertha-malikfathi | Malik Fathi | LB | B+ | 6
+bundesliga-2004-schalke-dariorodriguez | Darío Rodríguez | LB | B+ | 7
+bundesliga-2004-bremen-christianschulz | Christian Schulz | LB | B+ | 8
+bundesliga-2004-bremen-ludovicmagnin | Ludovic Magnin | LB | B+ | 9
+bundesliga-2004-hsv-christianziege | Christian Ziege | LB | B+ | 10
+bundesliga-2004-hsv-reneklingbeil | René Klingbeil | LB | B | 11
+bundesliga-2004-dortmund-niclasjensen | Niclas Jensen | LB | B | 12
+bundesliga-2004-wolfsburg-hanssarpei | Hans Sarpei | LB | B | 13
+bundesliga-2004-mainz-benjaminweigelt | Benjamin Weigelt | LB | B | 14
+bundesliga-2004-mainz-marcorose | Marco Rose | LB | B | 15
+bundesliga-2004-stuttgart-heikogerber | Heiko Gerber | LB | B | 16
+bundesliga-2004-wolfsburg-mirkohrgovic | Mirko Hrgović | LB | C+ | 17
+bundesliga-2004-bayern-tobiasrau | Tobias Rau | LB | C+ | 18
+bundesliga-2004-bayern-willysagnol | Willy Sagnol | RB | A+ | 1
+bundesliga-2004-leverkusen-berndschneider | Bernd Schneider | RB | A | 2
+bundesliga-2004-hertha-arnefriedrich | Arne Friedrich | RB | A | 3
+bundesliga-2004-stuttgart-andreashinkel | Andreas Hinkel | RB | A | 4
+bundesliga-2004-bremen-paulstalteri | Paul Stalteri | RB | A- | 5
+bundesliga-2004-schalke-nielsoudekamphuis | Niels Oude Kamphuis | RB | B+ | 6
+bundesliga-2004-hsv-collinbenjamin | Collin Benjamin | RB | B+ | 7
+bundesliga-2004-dortmund-guydemel | Guy Demel | RB | B+ | 8
+bundesliga-2004-wolfsburg-thomasrytter | Thomas Rytter | RB | B+ | 9
+bundesliga-2004-mainz-mathiasabel | Mathias Abel | RB | B+ | 10
+bundesliga-2004-wolfsburg-patrickweiser | Patrick Weiser | RB | B | 11
+bundesliga-2004-hertha-oliverschroder | Oliver Schröder | RB | B | 12
+bundesliga-2004-bremen-umitdavala | Ümit Davala | RB | B | 13
+bundesliga-2004-dortmund-evanilson | Evanílson | RB | B | 14
+bundesliga-2004-bayern-andreasgorlitz | Andreas Görlitz | RB | C+ | 15
+bundesliga-2004-stuttgart-boriszivkovic | Boris Živković | RB | C+ | 16
+bundesliga-2004-hsv-misobrecko | Mišo Brečko | RB | C+ | 17
+bundesliga-2004-schalke-fabianlamotte | Fabian Lamotte | RB | C+ | 18
+bundesliga-2004-stuttgart-zvonimirsoldo | Zvonimir Soldo | DM | A | 1
+bundesliga-2004-dortmund-sebastiankehl | Sebastian Kehl | DM | A | 2
+bundesliga-2004-bayern-torstenfrings | Torsten Frings | DM | A | 3
+bundesliga-2004-schalke-christianpoulsen | Christian Poulsen | DM | A | 4
+bundesliga-2004-bremen-frankbaumann | Frank Baumann | DM | A- | 5
+bundesliga-2004-hertha-nikokovac | Niko Kovač | DM | A- | 6
+bundesliga-2004-leverkusen-carstenramelow | Carsten Ramelow | DM | A- | 7
+bundesliga-2004-bayern-martindemichelis | Martín Demichelis | DM | A- | 8
+bundesliga-2004-wolfsburg-pablothiam | Pablo Thiam | DM | B+ | 9
+bundesliga-2004-hsv-raphaelwicky | Raphaël Wicky | DM | B+ | 10
+bundesliga-2004-hsv-stefanbeinlich | Stefan Beinlich | DM | B+ | 11
+bundesliga-2004-mainz-christofbabatz | Christof Babatz | DM | B+ | 12
+bundesliga-2004-mainz-hannobalitsch | Hanno Balitsch | DM | B | 13
+bundesliga-2004-leverkusen-gonzalocastro | Gonzalo Castro | DM | B | 14
+bundesliga-2004-stuttgart-juricavranjes | Jurica Vranješ | DM | B | 15
+bundesliga-2004-dortmund-sundayoliseh | Sunday Oliseh | DM | B | 16
+bundesliga-2004-bayern-michaelballack | Michael Ballack | CM | S | 1
+bundesliga-2004-bremen-fabianernst | Fabian Ernst | CM | A+ | 2
+bundesliga-2004-bremen-timborowski | Tim Borowski | CM | A | 3
+bundesliga-2004-schalke-levankobiashvili | Levan Kobiashvili | CM | A | 4
+bundesliga-2004-stuttgart-silviomeiner | Silvio Meißner | CM | A- | 5
+bundesliga-2004-hsv-davidjarolim | David Jarolím | CM | A- | 6
+bundesliga-2004-bayern-owenhargreaves | Owen Hargreaves | CM | A- | 7
+bundesliga-2004-mainz-antoniodasilva | Antônio da Silva | CM | B+ | 8
+bundesliga-2004-wolfsburg-miroslavkarhan | Miroslav Karhan | CM | B+ | 9
+bundesliga-2004-dortmund-floriankringe | Florian Kringe | CM | B+ | 10
+bundesliga-2004-stuttgart-christiantiffert | Christian Tiffert | CM | B+ | 11
+bundesliga-2004-schalke-svenvermant | Sven Vermant | CM | B+ | 12
+bundesliga-2004-bremen-danieljensen | Daniel Jensen | CM | B+ | 13
+bundesliga-2004-hertha-paldardai | Pál Dárdai | CM | B+ | 14
+bundesliga-2004-hertha-thorbenmarx | Thorben Marx | CM | B | 15
+bundesliga-2004-dortmund-larsricken | Lars Ricken | CM | B | 16
+bundesliga-2004-stuttgart-horstheldt | Horst Heldt | CM | B | 17
+bundesliga-2004-leverkusen-robsonponte | Robson Ponte | CM | B | 18
+bundesliga-2004-dortmund-marcandrekruska | Marc-André Kruska | CM | C+ | 19
+bundesliga-2004-mainz-jurgenkramny | Jürgen Kramny | CM | C+ | 20
+bundesliga-2004-wolfsburg-marianhristov | Marian Hristov | CM | C+ | 21
+bundesliga-2004-leverkusen-jermainejones | Jermaine Jones | CM | C+ | 22
+bundesliga-2004-bremen-krisztianlisztes | Krisztián Lisztes | CM | C | 23
+bundesliga-2004-hertha-marcelinho | Marcelinho | CAM | A+ | 1
+bundesliga-2004-bremen-johanmicoud | Johan Micoud | CAM | A+ | 2
+bundesliga-2004-schalke-lincoln | Lincoln | CAM | A+ | 3
+bundesliga-2004-stuttgart-alexanderhleb | Alexander Hleb | CAM | A+ | 4
+bundesliga-2004-dortmund-tomasrosicky | Tomáš Rosický | CAM | A | 5
+bundesliga-2004-hertha-yldraybasturk | Yıldıray Baştürk | CAM | A | 6
+bundesliga-2004-wolfsburg-andresdalessandro | Andrés D'Alessandro | CAM | A- | 7
+bundesliga-2004-bayern-mehmetscholl | Mehmet Scholl | CAM | B+ | 8
+bundesliga-2004-hsv-almamimoreira | Almami Moreira | CAM | B | 9
+bundesliga-2004-wolfsburg-cedricmakiadi | Cédric Makiadi | CAM | C+ | 10
+bundesliga-2004-hsv-piotrtrochowski | Piotr Trochowski | CAM | C+ | 11
+bundesliga-2004-stuttgart-elson | Élson | CAM | C | 12
+bundesliga-2004-wolfsburg-martinpetrov | Martin Petrov | LW | A | 1
+bundesliga-2004-bayern-zeroberto | Zé Roberto | LW | A | 2
+bundesliga-2004-leverkusen-jacekkrzynowek | Jacek Krzynówek | LW | A | 3
+bundesliga-2004-hertha-gilberto | Gilberto | LW | A- | 4
+bundesliga-2004-bayern-bastianschweinsteiger | Bastian Schweinsteiger | LW | A- | 5
+bundesliga-2004-mainz-fabiangerber | Fabian Gerber | LW | B+ | 6
+bundesliga-2004-leverkusen-markobabic | Marko Babić | LW | B+ | 7
+bundesliga-2004-hertha-andreasneuendorf | Andreas Neuendorf | LW | B | 8
+bundesliga-2004-hsv-christianrahn | Christian Rahn | LW | B | 9
+bundesliga-2004-mainz-dennisweiland | Dennis Weiland | LW | C+ | 10
+bundesliga-2004-schalke-geraldasamoah | Gerald Asamoah | RW | A- | 1
+bundesliga-2004-bayern-sebastiandeisler | Sebastian Deisler | RW | A- | 2
+bundesliga-2004-bayern-hasansalihamidzic | Hasan Salihamidžić | RW | B+ | 3
+bundesliga-2004-leverkusen-paulfreier | Paul Freier | RW | B+ | 4
+bundesliga-2004-schalke-hamitaltntop | Hamit Altıntop | RW | B+ | 5
+bundesliga-2004-hsv-mehdimahdavikia | Mehdi Mahdavikia | RW | B+ | 6
+bundesliga-2004-mainz-niclasweiland | Niclas Weiland | RW | B | 7
+bundesliga-2004-leverkusen-danielbierofka | Daniel Bierofka | RW | B | 8
+bundesliga-2004-wolfsburg-juanmenseguez | Juan Menseguez | RW | B | 9
+bundesliga-2004-dortmund-salvatoregambino | Salvatore Gambino | RW | C+ | 10
+bundesliga-2004-dortmund-davidodonkor | David Odonkor | RW | C+ | 11
+bundesliga-2004-mainz-christophteinert | Christoph Teinert | RW | C+ | 12
+bundesliga-2004-bayern-roymakaay | Roy Makaay | ST | S | 1
+bundesliga-2004-leverkusen-dimitarberbatov | Dimitar Berbatov | ST | A+ | 2
+bundesliga-2004-bremen-miroslavklose | Miroslav Klose | ST | A+ | 3
+bundesliga-2004-schalke-ailton | Aílton | ST | A+ | 4
+bundesliga-2004-dortmund-jankoller | Jan Koller | ST | A+ | 5
+bundesliga-2004-stuttgart-kevinkuranyi | Kevin Kurányi | ST | A | 6
+bundesliga-2004-leverkusen-andriyvoronin | Andriy Voronin | ST | A | 7
+bundesliga-2004-bayern-claudiopizarro | Claudio Pizarro | ST | A | 8
+bundesliga-2004-bremen-ivanklasnic | Ivan Klasnić | ST | A | 9
+bundesliga-2004-hsv-sergejbarbarez | Sergej Barbarez | ST | A | 10
+bundesliga-2004-stuttgart-cacau | Cacau | ST | A- | 11
+bundesliga-2004-dortmund-ewerthon | Ewerthon | ST | A- | 12
+bundesliga-2004-wolfsburg-thomasbrdaric | Thomas Brdarić | ST | A- | 13
+bundesliga-2004-wolfsburg-diegoklimowicz | Diego Klimowicz | ST | A- | 14
+bundesliga-2004-schalke-ebbesand | Ebbe Sand | ST | A- | 15
+bundesliga-2004-leverkusen-franca | França | ST | B+ | 16
+bundesliga-2004-bremen-nelsonvaldez | Nelson Valdez | ST | B+ | 17
+bundesliga-2004-bayern-paologuerrero | Paolo Guerrero | ST | B+ | 18
+bundesliga-2004-hsv-naohirotakahara | Naohiro Takahara | ST | B+ | 19
+bundesliga-2004-mainz-benjaminauer | Benjamin Auer | ST | B+ | 20
+bundesliga-2004-hertha-nandorafael | Nando Rafael | ST | B+ | 21
+bundesliga-2004-mainz-michaelthurk | Michael Thurk | ST | B+ | 22
+bundesliga-2004-hsv-emilempenza | Émile Mpenza | ST | B+ | 23
+bundesliga-2004-dortmund-ebismolarek | Ebi Smolarek | ST | B+ | 24
+bundesliga-2004-schalke-mikehanke | Mike Hanke | ST | B | 25
+bundesliga-2004-stuttgart-imreszabics | Imre Szabics | ST | B | 26
+bundesliga-2004-hertha-fredibobic | Fredi Bobic | ST | B | 27
+bundesliga-2004-mainz-conorcasey | Conor Casey | ST | B | 28
+bundesliga-2004-hsv-benjaminlauth | Benjamin Lauth | ST | B | 29
+bundesliga-2004-stuttgart-marcostreller | Marco Streller | ST | C+ | 30
+bundesliga-2004-bremen-aaronhunt | Aaron Hunt | ST | C+ | 31
+bundesliga-2004-mainz-ranisavjovanovic | Ranisav Jovanović | ST | C+ | 32
+bundesliga-2004-schalke-michaeldelura | Michael Delura | ST | C+ | 33
+bundesliga-2004-leverkusen-kenansahin | Kenan Şahin | ST | C | 34
+[CHANGES: id | name | old position/tier/rank -> final position/tier/rank]
+bundesliga-2004-bayern-oliverkahn | Oliver Kahn | GK/A+/2 -> GK/A+/1
+bundesliga-2004-schalke-frankrost | Frank Rost | GK/A/5 -> GK/A+/2
+bundesliga-2004-stuttgart-timohildebrand | Timo Hildebrand | GK/A+/1 -> GK/A/3
+bundesliga-2004-dortmund-romanweidenfeller | Roman Weidenfeller | GK/A-/6 -> GK/A/4
+bundesliga-2004-wolfsburg-simonjentzsch | Simon Jentzsch | GK/B+/8 -> GK/A/5
+bundesliga-2004-bremen-andreasreinke | Andreas Reinke | GK/B+/7 -> GK/A-/6
+bundesliga-2004-hertha-christianfiedler | Christian Fiedler | GK/A/4 -> GK/A-/7
+bundesliga-2004-leverkusen-hansjorgbutt | Hans-Jörg Butt | GK/A/3 -> GK/A-/8
+bundesliga-2004-mainz-dimowache | Dimo Wache | GK/B+/9 -> GK/A-/9
+bundesliga-2004-schalke-christoferheimeroth | Christofer Heimeroth | GK/C+/15 -> GK/C+/14
+bundesliga-2004-bayern-michaelrensing | Michael Rensing | GK/C+/16 -> GK/C+/15
+bundesliga-2004-wolfsburg-andrelenz | André Lenz | GK/C+/14 -> GK/C/16
+bundesliga-2004-bayern-lucio | Lúcio | CB/A+/2 -> CB/A+/1
+bundesliga-2004-schalke-marcelobordon | Marcelo Bordon | CB/A+/3 -> CB/A+/2
+bundesliga-2004-bremen-valerienismael | Valérien Ismaël | CB/A+/1 -> CB/A+/3
+bundesliga-2004-hsv-danielvanbuyten | Daniel van Buyten | CB/A/7 -> CB/A+/4
+bundesliga-2004-leverkusen-juan | Juan | CB/A/9 -> CB/A/5
+bundesliga-2004-hertha-josipsimunic | Josip Šimunić | CB/A/4 -> CB/A/7
+bundesliga-2004-dortmund-christianworns | Christian Wörns | CB/A/5 -> CB/A/8
+bundesliga-2004-bayern-robertkovac | Robert Kovač | CB/B+/23 -> CB/A-/9
+bundesliga-2004-stuttgart-fernandomeira | Fernando Meira | CB/A/8 -> CB/A-/10
+bundesliga-2004-stuttgart-markusbabbel | Markus Babbel | CB/A-/10 -> CB/A-/11
+bundesliga-2004-stuttgart-martinstranzl | Martin Stranzl | CB/B+/15 -> CB/A-/12
+bundesliga-2004-hsv-khalidboulahrouz | Khalid Boulahrouz | CB/A-/11 -> CB/A-/13
+bundesliga-2004-leverkusen-roquejunior | Roque Júnior | CB/A-/13 -> CB/A-/14
+bundesliga-2004-mainz-manuelfriedrich | Manuel Friedrich | CB/B+/14 -> CB/B+/15
+bundesliga-2004-wolfsburg-kevinhofland | Kevin Hofland | CB/B+/21 -> CB/B+/16
+bundesliga-2004-hertha-dickvanburik | Dick van Burik | CB/B+/19 -> CB/B+/17
+bundesliga-2004-mainz-nikolcenoveski | Nikolče Noveski | CB/B+/16 -> CB/B+/18
+bundesliga-2004-leverkusen-jensnowotny | Jens Nowotny | CB/B/30 -> CB/B+/19
+bundesliga-2004-bremen-petripasanen | Petri Pasanen | CB/B+/22 -> CB/B+/20
+bundesliga-2004-dortmund-christophmetzelder | Christoph Metzelder | CB/B+/18 -> CB/B+/21
+bundesliga-2004-hertha-alexandermadlung | Alexander Madlung | CB/B/27 -> CB/B+/22
+bundesliga-2004-bremen-frankfahrenhorst | Frank Fahrenhorst | CB/B+/20 -> CB/B+/23
+bundesliga-2004-dortmund-markusbrzenska | Markus Brzenska | CB/B+/17 -> CB/B/24
+bundesliga-2004-hsv-bjornschlicke | Björn Schlicke | CB/B/28 -> CB/B/25
+bundesliga-2004-hsv-bastianreinhardt | Bastian Reinhardt | CB/B/24 -> CB/B/26
+bundesliga-2004-wolfsburg-facundoquiroga | Facundo Quiroga | CB/B/29 -> CB/B/27
+bundesliga-2004-schalke-tomaszwadoch | Tomasz Wałdoch | CB/B/35 -> CB/B/29
+bundesliga-2004-bayern-samuelkuffour | Samuel Kuffour | CB/B/34 -> CB/B/30
+bundesliga-2004-stuttgart-matthieudelpierre | Matthieu Delpierre | CB/B/33 -> CB/B/32
+bundesliga-2004-mainz-tamasbodog | Tamás Bódog | CB/B/25 -> CB/B/33
+bundesliga-2004-dortmund-ahmedmadouni | Ahmed Madouni | CB/B/26 -> CB/B/34
+bundesliga-2004-wolfsburg-marinobiliskov | Marino Biliškov | CB/B/32 -> CB/C+/35
+bundesliga-2004-dortmund-dede | Dedê | LB/A-/2 -> LB/A/2
+bundesliga-2004-bayern-bixentelizarazu | Bixente Lizarazu | LB/B+/3 -> LB/A-/3
+bundesliga-2004-schalke-christianpander | Christian Pander | LB/B+/4 -> LB/A-/4
+bundesliga-2004-leverkusen-diegoplacente | Diego Placente | LB/B+/7 -> LB/A-/5
+bundesliga-2004-hertha-malikfathi | Malik Fathi | LB/B+/8 -> LB/B+/6
+bundesliga-2004-schalke-dariorodriguez | Darío Rodríguez | LB/B+/6 -> LB/B+/7
+bundesliga-2004-bremen-christianschulz | Christian Schulz | LB/B+/5 -> LB/B+/8
+bundesliga-2004-bremen-ludovicmagnin | Ludovic Magnin | LB/B/15 -> LB/B+/9
+bundesliga-2004-hsv-reneklingbeil | René Klingbeil | LB/B+/9 -> LB/B/11
+bundesliga-2004-dortmund-niclasjensen | Niclas Jensen | LB/B/11 -> LB/B/12
+bundesliga-2004-mainz-benjaminweigelt | Benjamin Weigelt | LB/B/12 -> LB/B/14
+bundesliga-2004-mainz-marcorose | Marco Rose | LB/B/10 -> LB/B/15
+bundesliga-2004-stuttgart-heikogerber | Heiko Gerber | LB/B/14 -> LB/B/16
+bundesliga-2004-wolfsburg-mirkohrgovic | Mirko Hrgović | LB/B-/16 -> LB/C+/17
+bundesliga-2004-bayern-willysagnol | Willy Sagnol | RB/A+/2 -> RB/A+/1
+bundesliga-2004-leverkusen-berndschneider | Bernd Schneider | RB/A/3 -> RB/A/2
+bundesliga-2004-hertha-arnefriedrich | Arne Friedrich | RB/A+/1 -> RB/A/3
+bundesliga-2004-schalke-nielsoudekamphuis | Niels Oude Kamphuis | RB/B+/8 -> RB/B+/6
+bundesliga-2004-hsv-collinbenjamin | Collin Benjamin | RB/B+/6 -> RB/B+/7
+bundesliga-2004-dortmund-guydemel | Guy Demel | RB/B+/7 -> RB/B+/8
+bundesliga-2004-wolfsburg-thomasrytter | Thomas Rytter | RB/B/13 -> RB/B+/9
+bundesliga-2004-mainz-mathiasabel | Mathias Abel | RB/B/9 -> RB/B+/10
+bundesliga-2004-wolfsburg-patrickweiser | Patrick Weiser | RB/B/12 -> RB/B/11
+bundesliga-2004-hertha-oliverschroder | Oliver Schröder | RB/B/11 -> RB/B/12
+bundesliga-2004-bremen-umitdavala | Ümit Davala | RB/B/14 -> RB/B/13
+bundesliga-2004-dortmund-evanilson | Evanílson | RB/B-/15 -> RB/B/14
+bundesliga-2004-bayern-andreasgorlitz | Andreas Görlitz | RB/C+/17 -> RB/C+/15
+bundesliga-2004-stuttgart-boriszivkovic | Boris Živković | RB/C+/18 -> RB/C+/16
+bundesliga-2004-hsv-misobrecko | Mišo Brečko | RB/C+/16 -> RB/C+/17
+bundesliga-2004-schalke-fabianlamotte | Fabian Lamotte | RB/C+/19 -> RB/C+/18
+bundesliga-2004-bayern-torstenfrings | Torsten Frings | DM/A/4 -> DM/A/3
+bundesliga-2004-schalke-christianpoulsen | Christian Poulsen | DM/A/3 -> DM/A/4
+bundesliga-2004-bremen-frankbaumann | Frank Baumann | DM/A-/6 -> DM/A-/5
+bundesliga-2004-hertha-nikokovac | Niko Kovač | DM/A-/5 -> DM/A-/6
+bundesliga-2004-leverkusen-carstenramelow | Carsten Ramelow | DM/B+/9 -> DM/A-/7
+bundesliga-2004-bayern-martindemichelis | Martín Demichelis | CB/A-/12 -> DM/A-/8
+bundesliga-2004-wolfsburg-pablothiam | Pablo Thiam | DM/B+/7 -> DM/B+/9
+bundesliga-2004-hsv-raphaelwicky | Raphaël Wicky | DM/B+/11 -> DM/B+/10
+bundesliga-2004-hsv-stefanbeinlich | Stefan Beinlich | DM/B/14 -> DM/B+/11
+bundesliga-2004-mainz-christofbabatz | Christof Babatz | DM/B+/8 -> DM/B+/12
+bundesliga-2004-mainz-hannobalitsch | Hanno Balitsch | DM/B/12 -> DM/B/13
+bundesliga-2004-leverkusen-gonzalocastro | Gonzalo Castro | RB/B/10 -> DM/B/14
+bundesliga-2004-stuttgart-juricavranjes | Jurica Vranješ | DM/B/13 -> DM/B/15
+bundesliga-2004-dortmund-sundayoliseh | Sunday Oliseh | DM/C+/15 -> DM/B/16
+bundesliga-2004-bremen-fabianernst | Fabian Ernst | CM/A/2 -> CM/A+/2
+bundesliga-2004-schalke-levankobiashvili | Levan Kobiashvili | CM/A-/4 -> CM/A/4
+bundesliga-2004-stuttgart-silviomeiner | Silvio Meißner | CM/B+/7 -> CM/A-/5
+bundesliga-2004-hsv-davidjarolim | David Jarolím | CM/B+/11 -> CM/A-/6
+bundesliga-2004-bayern-owenhargreaves | Owen Hargreaves | CM/B+/13 -> CM/A-/7
+bundesliga-2004-mainz-antoniodasilva | Antônio da Silva | CM/A-/5 -> CM/B+/8
+bundesliga-2004-wolfsburg-miroslavkarhan | Miroslav Karhan | CM/B+/6 -> CM/B+/9
+bundesliga-2004-dortmund-floriankringe | Florian Kringe | CM/B+/8 -> CM/B+/10
+bundesliga-2004-stuttgart-christiantiffert | Christian Tiffert | CM/B+/9 -> CM/B+/11
+bundesliga-2004-schalke-svenvermant | Sven Vermant | CM/B+/16 -> CM/B+/12
+bundesliga-2004-bremen-danieljensen | Daniel Jensen | CM/B+/10 -> CM/B+/13
+bundesliga-2004-hertha-thorbenmarx | Thorben Marx | CM/B/18 -> CM/B/15
+bundesliga-2004-dortmund-larsricken | Lars Ricken | CM/B+/12 -> CM/B/16
+bundesliga-2004-leverkusen-robsonponte | Robson Ponte | CM/B+/15 -> CM/B/18
+bundesliga-2004-dortmund-marcandrekruska | Marc-André Kruska | CM/C+/22 -> CM/C+/19
+bundesliga-2004-wolfsburg-marianhristov | Marian Hristov | CM/C+/23 -> CM/C+/21
+bundesliga-2004-leverkusen-jermainejones | Jermaine Jones | CM/C+/21 -> CM/C+/22
+bundesliga-2004-bremen-krisztianlisztes | Krisztián Lisztes | CM/B-/19 -> CM/C/23
+bundesliga-2004-hertha-marcelinho | Marcelinho | CAM/S/1 -> CAM/A+/1
+bundesliga-2004-bremen-johanmicoud | Johan Micoud | CAM/A+/3 -> CAM/A+/2
+bundesliga-2004-schalke-lincoln | Lincoln | CAM/A+/4 -> CAM/A+/3
+bundesliga-2004-stuttgart-alexanderhleb | Alexander Hleb | CAM/A+/2 -> CAM/A+/4
+bundesliga-2004-hertha-yldraybasturk | Yıldıray Baştürk | RW/A-/3 -> CAM/A/6
+bundesliga-2004-wolfsburg-andresdalessandro | Andrés D'Alessandro | CAM/A-/6 -> CAM/A-/7
+bundesliga-2004-hsv-almamimoreira | Almami Moreira | LW/B/8 -> CAM/B/9
+bundesliga-2004-wolfsburg-cedricmakiadi | Cédric Makiadi | CAM/C+/7 -> CAM/C+/10
+bundesliga-2004-hsv-piotrtrochowski | Piotr Trochowski | RW/B/11 -> CAM/C+/11
+bundesliga-2004-stuttgart-elson | Élson | CAM/C+/8 -> CAM/C/12
+bundesliga-2004-wolfsburg-martinpetrov | Martin Petrov | LW/A+/1 -> LW/A/1
+bundesliga-2004-bayern-zeroberto | Zé Roberto | LW/A/3 -> LW/A/2
+bundesliga-2004-leverkusen-jacekkrzynowek | Jacek Krzynówek | LW/A-/4 -> LW/A/3
+bundesliga-2004-hertha-gilberto | Gilberto | LW/A/2 -> LW/A-/4
+bundesliga-2004-bayern-bastianschweinsteiger | Bastian Schweinsteiger | LW/B+/6 -> LW/A-/5
+bundesliga-2004-mainz-fabiangerber | Fabian Gerber | LW/B+/5 -> LW/B+/6
+bundesliga-2004-hertha-andreasneuendorf | Andreas Neuendorf | LW/B-/10 -> LW/B/8
+bundesliga-2004-hsv-christianrahn | Christian Rahn | LW/B-/9 -> LW/B/9
+bundesliga-2004-mainz-dennisweiland | Dennis Weiland | LW/C+/11 -> LW/C+/10
+bundesliga-2004-bayern-hasansalihamidzic | Hasan Salihamidžić | RW/B+/5 -> RW/B+/3
+bundesliga-2004-leverkusen-paulfreier | Paul Freier | RW/B+/6 -> RW/B+/4
+bundesliga-2004-schalke-hamitaltntop | Hamit Altıntop | RW/B+/4 -> RW/B+/5
+bundesliga-2004-hsv-mehdimahdavikia | Mehdi Mahdavikia | RW/B/8 -> RW/B+/6
+bundesliga-2004-leverkusen-danielbierofka | Daniel Bierofka | RW/B/9 -> RW/B/8
+bundesliga-2004-wolfsburg-juanmenseguez | Juan Menseguez | RW/B/10 -> RW/B/9
+bundesliga-2004-dortmund-davidodonkor | David Odonkor | ST/B/24 -> RW/C+/11
+bundesliga-2004-bremen-miroslavklose | Miroslav Klose | ST/A+/4 -> ST/A+/3
+bundesliga-2004-schalke-ailton | Aílton | ST/A+/5 -> ST/A+/4
+bundesliga-2004-dortmund-jankoller | Jan Koller | ST/A+/3 -> ST/A+/5
+bundesliga-2004-stuttgart-kevinkuranyi | Kevin Kurányi | ST/A/7 -> ST/A/6
+bundesliga-2004-leverkusen-andriyvoronin | Andriy Voronin | ST/A/6 -> ST/A/7
+bundesliga-2004-bremen-ivanklasnic | Ivan Klasnić | ST/A-/13 -> ST/A/9
+bundesliga-2004-hsv-sergejbarbarez | Sergej Barbarez | ST/A-/12 -> ST/A/10
+bundesliga-2004-stuttgart-cacau | Cacau | ST/A-/9 -> ST/A-/11
+bundesliga-2004-dortmund-ewerthon | Ewerthon | ST/A-/11 -> ST/A-/12
+bundesliga-2004-wolfsburg-thomasbrdaric | Thomas Brdarić | ST/A-/10 -> ST/A-/13
+bundesliga-2004-wolfsburg-diegoklimowicz | Diego Klimowicz | ST/B+/18 -> ST/A-/14
+bundesliga-2004-schalke-ebbesand | Ebbe Sand | ST/B+/17 -> ST/A-/15
+bundesliga-2004-leverkusen-franca | França | ST/B/25 -> ST/B+/16
+bundesliga-2004-bremen-nelsonvaldez | Nelson Valdez | ST/B+/21 -> ST/B+/17
+bundesliga-2004-bayern-paologuerrero | Paolo Guerrero | ST/B+/22 -> ST/B+/18
+bundesliga-2004-hsv-naohirotakahara | Naohiro Takahara | ST/B/29 -> ST/B+/19
+bundesliga-2004-mainz-benjaminauer | Benjamin Auer | ST/B+/14 -> ST/B+/20
+bundesliga-2004-hertha-nandorafael | Nando Rafael | ST/B+/20 -> ST/B+/21
+bundesliga-2004-mainz-michaelthurk | Michael Thurk | ST/B+/16 -> ST/B+/22
+bundesliga-2004-hsv-emilempenza | Émile Mpenza | ST/B+/15 -> ST/B+/23
+bundesliga-2004-dortmund-ebismolarek | Ebi Smolarek | ST/B+/19 -> ST/B+/24
+bundesliga-2004-schalke-mikehanke | Mike Hanke | ST/B/28 -> ST/B/25
+bundesliga-2004-hertha-fredibobic | Fredi Bobic | ST/B-/31 -> ST/B/27
+bundesliga-2004-mainz-conorcasey | Conor Casey | ST/B/23 -> ST/B/28
+bundesliga-2004-hsv-benjaminlauth | Benjamin Lauth | ST/C+/32 -> ST/B/29
+bundesliga-2004-stuttgart-marcostreller | Marco Streller | ST/B/27 -> ST/C+/30
+bundesliga-2004-bremen-aaronhunt | Aaron Hunt | ST/C+/34 -> ST/C+/31
+bundesliga-2004-mainz-ranisavjovanovic | Ranisav Jovanović | ST/C+/33 -> ST/C+/32
+bundesliga-2004-schalke-michaeldelura | Michael Delura | ST/C+/36 -> ST/C+/33
+bundesliga-2004-leverkusen-kenansahin | Kenan Şahin | ST/C+/35 -> ST/C/34
+[POSITION CORRECTIONS]
+bundesliga-2004-bayern-martindemichelis: CB -> DM
+bundesliga-2004-leverkusen-gonzalocastro: RB -> DM
+bundesliga-2004-hertha-yldraybasturk: RW -> CAM
+bundesliga-2004-hsv-almamimoreira: LW -> CAM
+bundesliga-2004-hsv-piotrtrochowski: RW -> CAM
+bundesliga-2004-dortmund-davidodonkor: ST -> RW
+데미첼리스: 2005-03 UEFA 동시대 기사가 홀딩 미드필더 전환 확인. 카스트로: kicker 2005 여름 수비형 중원 평가, RB 겸임. 바슈튀르크: 측면에서 중앙으로 이동하는 공격형 미드필더, kicker 중앙 공격형 분류. 모레이라: 중앙 창조형 역할, 트로호프스키: 중앙/좌측 공격형, 오돈코어: 우측 폭과 돌파. 포지션 변경 시 originalTacticalRole 등 파생 포지션 필드의 일관성도 확인하되 역사적 원본 증거는 보존.
+[ADDITIONS: full minimum record]
+{"club":"bayern","nameOriginal":"Mehmet Scholl","nameKo":"메흐메트 숄","born":"1970-10-16","position":"CAM","leagueAppearances":20,"leagueStarts":6,"leagueMinutes":943,"goals2004":3,"assists2004":7,"role":"alternate","sources":["https://fbref.com/en/squads/054efa67/2004-2005/Bayern-Munich-Stats","https://datencenter.dfb.de/en/bundesliga/2004-2005/team/bayern-munich"],"id":"bundesliga-2004-bayern-mehmetscholl","clubId":"bayern","season":"2004-05","name":"Mehmet Scholl","originalName":"Mehmet Scholl","clubNameOriginal":"FC Bayern München","minutes":943,"originalTacticalRole":"CAM","tier":"B+","rank":8}
+{"club":"bayern","nameOriginal":"Thomas Linke","nameKo":"토마스 링케","born":"1969-12-26","position":"CB","leagueAppearances":11,"leagueStarts":9,"leagueMinutes":845,"goals2004":0,"role":"alternate","sources":["https://www.bdfutbol.com/en/t/t2004-051016.html","https://datencenter.dfb.de/en/bundesliga/2004-2005/team/bayern-munich"],"id":"bundesliga-2004-bayern-thomaslinke","clubId":"bayern","season":"2004-05","name":"Thomas Linke","originalName":"Thomas Linke","clubNameOriginal":"FC Bayern München","minutes":845,"originalTacticalRole":"CB","tier":"B","rank":28}
+{"club":"hsv","nameOriginal":"Christian Ziege","nameKo":"크리스티안 치게","born":"1972-02-01","position":"LB","leagueAppearances":13,"leagueStarts":8,"role":"alternate","sources":["https://datencenter.dfb.de/datencenter/personen/christian-ziege/spieler","https://datencenter.dfb.de/en/data-center/bundesliga/2004-2005/15-matchday/borussia-monchengladbach-hamburger-sv-175679"],"id":"bundesliga-2004-hsv-christianziege","clubId":"hsv","season":"2004-05","name":"Christian Ziege","originalName":"Christian Ziege","clubNameOriginal":"Hamburger SV","originalTacticalRole":"LB","tier":"B+","rank":10}
+{"club":"dortmund","nameOriginal":"Salvatore Gambino","nameKo":"살바토레 감비노","born":"1983-11-27","position":"RW","leagueAppearances":10,"leagueStarts":2,"leagueMinutes":258,"goals2004":0,"role":"alternate","sources":["https://www.bdfutbol.com/en/t/t2004-051003.html","https://datencenter.dfb.de/en/bundesliga/2004-2005/team/borussia-dortmund","https://fbref.com/en/squads/add600ae/2003-2004/roster/Dortmund-Roster-Details"],"id":"bundesliga-2004-dortmund-salvatoregambino","clubId":"dortmund","season":"2004-05","name":"Salvatore Gambino","originalName":"Salvatore Gambino","clubNameOriginal":"BV 09 Borussia Dortmund","minutes":258,"originalTacticalRole":"RW","tier":"C+","rank":10}
+[EXCLUSIONS]
+bundesliga-2004-bayern-roquesantacruz | Roque Santa Cruz | 4경기 2선발 0골; 마카이·피사로·게레로 대비 전방 대표 후보 제외, CAM 숄에 자리 배정
+bundesliga-2004-bayern-jensjeremies | Jens Jeremies | 7경기 2선발; 실제 주 DM 데미첼리스와 프링스 뒤 대표 후보 제외
+bundesliga-2004-hsv-stephankling | Stephan Kling | 5경기 4선발, 치게의 13경기 실제 좌측 수비 기여와 비교해 제외
+[MANAGER FINAL: ID | name | club | old -> final | actual stint]
+m-bundesliga-history-felixmagath | Felix Magath | bayern | S/1 -> S/1 | 34경기 24승 5무 5패 | 마가트: 77점, 14점 차 우승, 수비형 데미첼리스 투입과 발라크 전진으로 중원 균형을 개선; 높은 전력 기대치도 고려.
+m-club-a2e5ad4310bd6613 | Jürgen Klopp | mainz | A+/3 -> A+/2 | 34경기 12승 7무 15패 | 클롭: 승격팀 43점 11위, 압박과 조직적 전환으로 잔류; 페어플레이 유럽 진출은 점수 가산 아님.
+m-club-5cc8ebb751fe7021 | Ralf Rangnick | schalke | A+/2 -> A+/3 | 28경기 18승 3무 7패 | 랑니크: 28경기 실질 지휘, 초반 부진 회복과 2위, 공격형 링콘과 투톱·유동적 측면 활용.
+m-bundesliga-history-falkogotz | Falko Götz | hertha | A/5 -> A+/4 | 34경기 15승 13무 6패 | 괴츠: 전년 12위에서 4위, 마르셀리뉴·바슈튀르크 창조성과 안정된 수비 조직.
+m-dfb-thomas-doll-1966-04-09 | Thomas Doll | hsv | A/4 -> A/5 | 26경기 14승 3무 9패 | 돌: 26경기 지휘, 강등권 부진에서 8위로 회복; 전환과 후방 조직 개선.
+m-fjelstul-446 | Bert van Marwijk | dortmund | A-/6 -> A-/6 | 34경기 15승 10무 9패 | 판 마르베이크: 재정 위기와 선수 이탈 상황에서 7위, 젊은 선수 기용과 후반기 회복.
+m-dfb-thomas-schaaf-1961-04-30 | Thomas Schaaf | bremen | B+/8 -> B+/7 | 34경기 18승 5무 11패 | 샤프: 전년 우승 전력에서 아일통 등 이탈 후 클로제 통합, 득점력 유지와 3위; 수비·일관성 저하.
+m-bundesliga-history-klausaugenthaler | Klaus Augenthaler | leverkusen | B+/7 -> B+/8 | 34경기 16승 9무 9패 | 아우겐탈러: 공격 자원 결합, 65골과 6위; 수비 및 원정 안정성 제한.
+m-dfb-matthias-sammer-1967-09-05 | Matthias Sammer | stuttgart | B/9 -> B/9 | 34경기 17승 7무 10패 | 잠머: 58점, 5위; 전력과 전년 성과 대비 후반 마무리 아쉬움, 중원 구조 유지.
+m-bundesliga-history-ericgerets | Eric Gerets | wolfsburg | B/10 -> B/10 | 34경기 15승 3무 16패 | 게레츠: 상반기 상승세 이후 수비 균형·일관성 약화, 9위.
+감독 제외 (경기 기록은 유지): schalke|m-club-4ed5b9af43f601d9 Jupp Heynckes 4경기; hsv|m-bundesliga-history-klaustoppmoller Klaus Toppmöller 8경기; schalke|m-dfb-eddy-achterberg-1947-02-21 Eddy Achterberg 2경기.
+BEST MANAGER: m-bundesliga-history-felixmagath | Felix Magath | S | rank 1
+[FORMATION & BEST XI]
+formation: 4-4-2 diamond (4-3-1-2 / 4-1-2-1-2, 실제 시즌 브레멘·슈투트가르트 등의 중앙 다이아몬드 구조, 전체 306경기 빈도 확정 주장 아님)
+GK | bundesliga-2004-bayern-oliverkahn | GK | A+ | 1
+RB | bundesliga-2004-bayern-willysagnol | RB | A+ | 1
+RCB | bundesliga-2004-bayern-lucio | CB | A+ | 1
+LCB | bundesliga-2004-schalke-marcelobordon | CB | A+ | 2
+LB | bundesliga-2004-stuttgart-philipplahm | LB | A+ | 1
+DM | bundesliga-2004-stuttgart-zvonimirsoldo | DM | A | 1
+RCM | bundesliga-2004-bremen-fabianernst | CM | A+ | 2
+LCM | bundesliga-2004-bayern-michaelballack | CM | S | 1
+CAM | bundesliga-2004-hertha-marcelinho | CAM | A+ | 1
+RST | bundesliga-2004-bayern-roymakaay | ST | S | 1
+LST | bundesliga-2004-leverkusen-dimitarberbatov | ST | A+ | 2
+Best XI 이유: 칸은 3개년 기량과 후반기 국제급 평가, 로스트의 시즌 일관성 및 Jentzsch 시즌 XI도 고려. 루시우의 전진·대인 방어와 보르돈의 제공권·수비 안정성. 람과 사뇰은 측면 폭과 오버래핑, 솔도는 앵커, 에른스트는 왕복·연결, 발라크는 침투와 중원 지배, 마르셀리뉴는 자유로운 창조 역할. 마카이의 침투·결정력과 베르바토프의 연계 및 20골을 함께 활용. 미쿠·링콘·흘레프는 10번 경쟁, 클로제·콜레르·아일통은 투톱 경쟁. 동일 선수 중복 없음.
+[COMPETITION TOP CLASS AND WORLD SOURCE ELIGIBILITY]
+전체 77명, 신규 적격 15, 자격 해제 1; 다른 대회 기록의 자격은 유지. 모든 적격 source row를 해당 시즌 대회 메타에 반영하고 기존 검증된 World identity는 연결만 하며 불일치/신규 identity는 pending으로 표시; 최종 World Class/Best XI/HOF/World Manager 값 및 독립 세계 티어/순위는 변경 금지. 기존 세계 통합 등급이 없으면 만들지 말 것.
+FINAL QUALIFIED:
+bundesliga-2004-bayern-oliverkahn | Oliver Kahn | GK | A+ | 1
+bundesliga-2004-schalke-frankrost | Frank Rost | GK | A+ | 2
+bundesliga-2004-stuttgart-timohildebrand | Timo Hildebrand | GK | A | 3
+bundesliga-2004-dortmund-romanweidenfeller | Roman Weidenfeller | GK | A | 4
+bundesliga-2004-wolfsburg-simonjentzsch | Simon Jentzsch | GK | A | 5
+bundesliga-2004-bremen-andreasreinke | Andreas Reinke | GK | A- | 6
+bundesliga-2004-hertha-christianfiedler | Christian Fiedler | GK | A- | 7
+bundesliga-2004-leverkusen-hansjorgbutt | Hans-Jörg Butt | GK | A- | 8
+bundesliga-2004-mainz-dimowache | Dimo Wache | GK | A- | 9
+bundesliga-2004-bayern-lucio | Lúcio | CB | A+ | 1
+bundesliga-2004-schalke-marcelobordon | Marcelo Bordon | CB | A+ | 2
+bundesliga-2004-bremen-valerienismael | Valérien Ismaël | CB | A+ | 3
+bundesliga-2004-hsv-danielvanbuyten | Daniel van Buyten | CB | A+ | 4
+bundesliga-2004-leverkusen-juan | Juan | CB | A | 5
+bundesliga-2004-schalke-mladenkrstajic | Mladen Krstajić | CB | A | 6
+bundesliga-2004-hertha-josipsimunic | Josip Šimunić | CB | A | 7
+bundesliga-2004-dortmund-christianworns | Christian Wörns | CB | A | 8
+bundesliga-2004-bayern-robertkovac | Robert Kovač | CB | A- | 9
+bundesliga-2004-stuttgart-fernandomeira | Fernando Meira | CB | A- | 10
+bundesliga-2004-stuttgart-markusbabbel | Markus Babbel | CB | A- | 11
+bundesliga-2004-stuttgart-martinstranzl | Martin Stranzl | CB | A- | 12
+bundesliga-2004-hsv-khalidboulahrouz | Khalid Boulahrouz | CB | A- | 13
+bundesliga-2004-leverkusen-roquejunior | Roque Júnior | CB | A- | 14
+bundesliga-2004-stuttgart-philipplahm | Philipp Lahm | LB | A+ | 1
+bundesliga-2004-dortmund-dede | Dedê | LB | A | 2
+bundesliga-2004-bayern-bixentelizarazu | Bixente Lizarazu | LB | A- | 3
+bundesliga-2004-schalke-christianpander | Christian Pander | LB | A- | 4
+bundesliga-2004-leverkusen-diegoplacente | Diego Placente | LB | A- | 5
+bundesliga-2004-bayern-willysagnol | Willy Sagnol | RB | A+ | 1
+bundesliga-2004-leverkusen-berndschneider | Bernd Schneider | RB | A | 2
+bundesliga-2004-hertha-arnefriedrich | Arne Friedrich | RB | A | 3
+bundesliga-2004-stuttgart-andreashinkel | Andreas Hinkel | RB | A | 4
+bundesliga-2004-bremen-paulstalteri | Paul Stalteri | RB | A- | 5
+bundesliga-2004-stuttgart-zvonimirsoldo | Zvonimir Soldo | DM | A | 1
+bundesliga-2004-dortmund-sebastiankehl | Sebastian Kehl | DM | A | 2
+bundesliga-2004-bayern-torstenfrings | Torsten Frings | DM | A | 3
+bundesliga-2004-schalke-christianpoulsen | Christian Poulsen | DM | A | 4
+bundesliga-2004-bremen-frankbaumann | Frank Baumann | DM | A- | 5
+bundesliga-2004-hertha-nikokovac | Niko Kovač | DM | A- | 6
+bundesliga-2004-leverkusen-carstenramelow | Carsten Ramelow | DM | A- | 7
+bundesliga-2004-bayern-martindemichelis | Martín Demichelis | DM | A- | 8
+bundesliga-2004-bayern-michaelballack | Michael Ballack | CM | S | 1
+bundesliga-2004-bremen-fabianernst | Fabian Ernst | CM | A+ | 2
+bundesliga-2004-bremen-timborowski | Tim Borowski | CM | A | 3
+bundesliga-2004-schalke-levankobiashvili | Levan Kobiashvili | CM | A | 4
+bundesliga-2004-stuttgart-silviomeiner | Silvio Meißner | CM | A- | 5
+bundesliga-2004-hsv-davidjarolim | David Jarolím | CM | A- | 6
+bundesliga-2004-bayern-owenhargreaves | Owen Hargreaves | CM | A- | 7
+bundesliga-2004-hertha-marcelinho | Marcelinho | CAM | A+ | 1
+bundesliga-2004-bremen-johanmicoud | Johan Micoud | CAM | A+ | 2
+bundesliga-2004-schalke-lincoln | Lincoln | CAM | A+ | 3
+bundesliga-2004-stuttgart-alexanderhleb | Alexander Hleb | CAM | A+ | 4
+bundesliga-2004-dortmund-tomasrosicky | Tomáš Rosický | CAM | A | 5
+bundesliga-2004-hertha-yldraybasturk | Yıldıray Baştürk | CAM | A | 6
+bundesliga-2004-wolfsburg-andresdalessandro | Andrés D'Alessandro | CAM | A- | 7
+bundesliga-2004-wolfsburg-martinpetrov | Martin Petrov | LW | A | 1
+bundesliga-2004-bayern-zeroberto | Zé Roberto | LW | A | 2
+bundesliga-2004-leverkusen-jacekkrzynowek | Jacek Krzynówek | LW | A | 3
+bundesliga-2004-hertha-gilberto | Gilberto | LW | A- | 4
+bundesliga-2004-bayern-bastianschweinsteiger | Bastian Schweinsteiger | LW | A- | 5
+bundesliga-2004-schalke-geraldasamoah | Gerald Asamoah | RW | A- | 1
+bundesliga-2004-bayern-sebastiandeisler | Sebastian Deisler | RW | A- | 2
+bundesliga-2004-bayern-roymakaay | Roy Makaay | ST | S | 1
+bundesliga-2004-leverkusen-dimitarberbatov | Dimitar Berbatov | ST | A+ | 2
+bundesliga-2004-bremen-miroslavklose | Miroslav Klose | ST | A+ | 3
+bundesliga-2004-schalke-ailton | Aílton | ST | A+ | 4
+bundesliga-2004-dortmund-jankoller | Jan Koller | ST | A+ | 5
+bundesliga-2004-stuttgart-kevinkuranyi | Kevin Kurányi | ST | A | 6
+bundesliga-2004-leverkusen-andriyvoronin | Andriy Voronin | ST | A | 7
+bundesliga-2004-bayern-claudiopizarro | Claudio Pizarro | ST | A | 8
+bundesliga-2004-bremen-ivanklasnic | Ivan Klasnić | ST | A | 9
+bundesliga-2004-hsv-sergejbarbarez | Sergej Barbarez | ST | A | 10
+bundesliga-2004-stuttgart-cacau | Cacau | ST | A- | 11
+bundesliga-2004-dortmund-ewerthon | Ewerthon | ST | A- | 12
+bundesliga-2004-wolfsburg-thomasbrdaric | Thomas Brdarić | ST | A- | 13
+bundesliga-2004-wolfsburg-diegoklimowicz | Diego Klimowicz | ST | A- | 14
+bundesliga-2004-schalke-ebbesand | Ebbe Sand | ST | A- | 15
+NEWLY QUALIFIED:
+bundesliga-2004-wolfsburg-simonjentzsch | Simon Jentzsch | GK | A | 5
+bundesliga-2004-bremen-andreasreinke | Andreas Reinke | GK | A- | 6
+bundesliga-2004-mainz-dimowache | Dimo Wache | GK | A- | 9
+bundesliga-2004-bayern-robertkovac | Robert Kovač | CB | A- | 9
+bundesliga-2004-stuttgart-martinstranzl | Martin Stranzl | CB | A- | 12
+bundesliga-2004-bayern-bixentelizarazu | Bixente Lizarazu | LB | A- | 3
+bundesliga-2004-schalke-christianpander | Christian Pander | LB | A- | 4
+bundesliga-2004-leverkusen-diegoplacente | Diego Placente | LB | A- | 5
+bundesliga-2004-leverkusen-carstenramelow | Carsten Ramelow | DM | A- | 7
+bundesliga-2004-stuttgart-silviomeiner | Silvio Meißner | CM | A- | 5
+bundesliga-2004-hsv-davidjarolim | David Jarolím | CM | A- | 6
+bundesliga-2004-bayern-owenhargreaves | Owen Hargreaves | CM | A- | 7
+bundesliga-2004-bayern-bastianschweinsteiger | Bastian Schweinsteiger | LW | A- | 5
+bundesliga-2004-wolfsburg-diegoklimowicz | Diego Klimowicz | ST | A- | 14
+bundesliga-2004-schalke-ebbesand | Ebbe Sand | ST | A- | 15
+NO LONGER QUALIFIED:
+bundesliga-2004-mainz-antoniodasilva | Antônio da Silva | CM | B+ | 8
+[KEY REASONS]
+S: 발라크는 27경기 13골과 중앙의 수비/창조/침투를 결합한 당대 독일 올해의 선수; 마카이는 33경기 22골과 전년 23골, 그 전 데포르티보 29골로 최상위 결정력. 마르셀리뉴는 32경기 18골과 창조 영향력으로 대회 최상위지만 3개년 세계 최정상 기준에서는 A+. 베르바토프 20골, 전년 16골; 클로제 15골, 아일통은 14골 및 전년 28골, 콜레르 15골 및 전년 16골; 상위 공격수 모두 A+. 키커 시즌 XI와 반기 순위를 감안해 판바위턴·에른스트·보르돈 상향/유지, Juan과 Simunic은 수비 안정성 기반. 골키퍼 힐데브란트는 2003-04 성과를 반영하되 당해 양 반기 평가에서 로스트보다 뒤. 베테랑 리자라쥐는 겨울 합류 13경기와 과거 경기력의 제한적 가중. 람은 22경기와 전년 뛰어난 개인 경기력, 무릎 부상으로 후반 결장 고려. 페트로프는 12골 및 공격 전환, 크시누베크는 31경기 6골 및 두 반기 긍정 평가, 제 호베르투는 좌측 연결 기여. 바슈튀르크는 25경기 7골과 동시대 평가로 A. 신인·후보는 출전 안정성 및 확인된 기여 중심; 저출전 자체를 D로 간주하지 않음. 후보 누락은 Scholl(20경기 3골 7도움), Linke(11경기 9선발), Ziege(13경기), Gambino(당해 BDFutbol 10경기 및 전년 주요 로테이션) 보정. 분데스리가 승격 전 Mainz 선수의 2부 활약도 보조 자료로 반영. 불확실한 일부 선수 세부 역할 및 외부 리그 과거 평점은 전문가 정성 평가이며 경기별 포지션 빈도 전체 확정 아님. 선수 수 팀당 22명 이하; 동일한 넓은 포지션 분류의 다수 CB/ST는 실제 복수 전술 슬롯에 대응.
+[SOURCES: actual consulted URLs]
+https://www.rsssf.org/tablesd/duit05.html
+https://www.rsssf.org/tablesu/uic05.html
+https://www.uefa.com/uefaeuropaleague/news/01aa-0ea7de058e01-0213526488bf-1000--mainz-set-for-european-debut/
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2004-2005/top_scorer?datacenter_name=datencenter
+https://fbref.com/en/comps/20/2004-2005/stats/2004-2005-Bundesliga-Stats
+https://fbref.com/en/comps/20/2004-2005/keepers/2004-2005-Bundesliga-Stats
+https://de.wikipedia.org/wiki/Rangliste_des_deutschen_Fu%C3%9Fballs/2000er
+https://en.wikipedia.org/wiki/2004%E2%80%9305_Bundesliga
+https://fcbayern.com/en/club/honours/german-championship/season-2004-2005
+https://www.uefa.com/uefachampionsleague/news/01a7-0e6cb4041188-d0b9c72e0424-1000--bayern-s-heart-of-gold/
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20042005/
+https://www.bdfutbol.com/en/t/t2004-051011.html
+https://fbref.com/en/squads/a224b06a/2004-2005/c20/Mainz-05-Stats-Bundesliga
+https://www.weltfussball.de/wettbewerb/co12/se3785/statistik-scorer/
+https://fbref.com/en/squads/054efa67/2004-2005/Bayern-Munich-Stats
+https://datencenter.dfb.de/en/bundesliga/2004-2005/team/bayern-munich
+https://www.bdfutbol.com/en/t/t2004-051016.html
+https://datencenter.dfb.de/datencenter/personen/christian-ziege/spieler
+https://datencenter.dfb.de/en/data-center/bundesliga/2004-2005/15-matchday/borussia-monchengladbach-hamburger-sv-175679
+https://www.bdfutbol.com/en/t/t2004-051003.html
+https://datencenter.dfb.de/en/bundesliga/2004-2005/team/borussia-dortmund
+https://fbref.com/en/squads/add600ae/2003-2004/roster/Dortmund-Roster-Details
+기준 main 자체의 보완 자료: https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/bundesliga-2004-05.json (현재·이전 시즌 clubRecords 및 출처); https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/managers/bundesliga-2004-05.json (경기별 감독 기록); https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/manager-assessments.json (정책); https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/manager-master.json (신원); https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/data/world-index.json (통합 연계); https://github.com/wjdduddlf112/footballarch/blob/9544e5e4462e5b24864c506c5e4011b8fecec14f/scripts/verify-world-integration.mjs (연계 규칙).
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다.
+2. 확정된 평가값만 반영한다. 전체 FINAL PLAYER VALUES, ADDITIONS, EXCLUSIONS, MANAGER FINAL, BEST XI 및 BEST MANAGER를 확정값으로 적용하며 경기력 재평가 금지.
+3. 관련 데이터를 동기화한다. World source eligibility만 갱신하고 기존 World 통합 평가는 그대로 유지한다.
+4. 기존 정상 데이터와 다른 대회의 평가를 보호한다.
+5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다.
+6. 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식을 통해 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다.
