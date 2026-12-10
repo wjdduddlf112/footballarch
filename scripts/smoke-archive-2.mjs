@@ -150,7 +150,8 @@ async function parkRegression(page) {
   assert.match(await header.getByText("비교에 추가").getAttribute("href"),new RegExp(canonical));
   const photo = header.locator("img.player-photo");
   assert(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth >= 80; }));
-  assert.equal(await page.locator("#profile-career tbody tr").count(),15);
+  assert.equal(await page.locator("#profile-career tbody tr").count(),16);
+  assert.equal(await page.locator("#profile-career tbody tr").filter({hasText:"2011–12 · Premier League"}).count(),1);
   const ucl = page.locator("#profile-career tbody tr").filter({hasText:"2006–07 · UEFA Champions League"});
   assert.equal(await ucl.locator("td").nth(3).innerText(),"26");
   assert.match(await page.locator("#profile-career tbody").innerText(),/PSV/);
