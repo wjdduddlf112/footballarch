@@ -3,6 +3,14 @@ import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {strict as assert} from "node:assert";
+import {readFileSync} from "node:fs";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+let expectedCount=129;
+if(hasFinalSource("2009-10")) {
+ verifyFinalSource("2009-10");
+ const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/laliga-2009-10.json",import.meta.url)));
+ expectedCount=Object.keys(manifest.players).length;
+}
 const url="https://wjdduddlf112.github.io/footballarch/?league=laliga&season=2009-10&view=overview";
 await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","laliga-2009-10");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -21,11 +29,11 @@ try{
        }catch(e){return{error:String(e)}}
      });
      console.log("Live GitHub Pages probe "+(n+1)+": "+JSON.stringify(observed));
-     if(observed?.players===129&&observed?.season==="2009-10"&&observed?.status==="draft")break;
+     if(observed?.players===expectedCount&&observed?.season==="2009-10"&&observed?.status==="draft")break;
    }catch(e){console.log("Site attempt "+n+" error: "+String(e));}
    await sleep(10000);
  }
- assert.equal(observed?.players,129,"GitHub Pages JSON not deployed for 2009-10");
+ assert.equal(observed?.players,expectedCount,"GitHub Pages JSON not deployed for 2009-10");
  assert.equal(observed?.status,"draft");
  const tabs=["overview","formation","top","table","stats"],tabAudit=[];
  for(const t of tabs){
