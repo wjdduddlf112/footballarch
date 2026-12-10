@@ -1,0 +1,39 @@
+name: Stage independent World evaluations (2026-12-11)
+on:
+  push:
+    branches: [stage/world-evaluations-20261211]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read pinned evaluation inputs and stage only validated seasons
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp stage-world-evaluations.mjs "$RUNNER_TEMP/stage-world-evaluations.mjs"
+          git fetch --no-tags --depth=1 origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/apply/world-evaluations-20261211:refs/remotes/origin/apply/world-evaluations-20261211' '+refs/heads/archive-eval/world-*:refs/remotes/origin/archive-eval/world-*'
+          test "$(git rev-parse origin/main)" = "30ee33b2dc9e95e1ff36692a33065b184bae6f29"
+          git switch --detach origin/apply/world-evaluations-20261211
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          cp "$RUNNER_TEMP/stage-world-evaluations.mjs" stage-world-evaluations.mjs
+          echo '/stage-world-evaluations.mjs' >> .git/info/exclude
+          node stage-world-evaluations.mjs
+          rm stage-world-evaluations.mjs
+          git diff --exit-code -- data/world-collection data/portraits.json data/portraits-external.json
+          git fetch --no-tags --depth=1 origin '+refs/heads/main:refs/remotes/origin/main'
+          test "$(git rev-parse origin/main)" = "30ee33b2dc9e95e1ff36692a33065b184bae6f29"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Apply independently evaluated World seasons with verified source receipts'
+          git push origin HEAD:refs/heads/apply/world-evaluations-20261211
