@@ -1,0 +1,367 @@
+STATUS: COMPLETE
+Competition: bundesliga | Season: 2020-21
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+실제 수정 대상: data/bundesliga-2020-21.json (players, bestXi, meta 평가 상태 및 후보 감사); data/managers/bundesliga-2020-21.json (evaluations); data/manager-assessments.json (editions.bundesliga-2020-21만); data/world-index.json (기존 pendingCompetitionCandidateSync/후보 연계 규칙에 한정, World 등급·순위·Best XI·Hall of Fame 및 World Manager 불변). data/manager-master.json은 신원 대조 읽기 전용, 신규 신원 없음.
+대상: 2021-22 UCL Bayern Leipzig Dortmund Wolfsburg, UEL Frankfurt Leverkusen, UECL Union. Dortmund 컵 우승 후 리그 7위 Union 승계. 당시 Intertoto 없음. 기존 7구단 144명 전체를 실제 출전·전술 및 상대적 기여 기준으로 정성 평가; 추가 0, 제외 0, 미평가 0, 유지 29, 변경 115 (티어/포지션/순위 하나라도 변경). 감독 대상 8명 평가 8명, 미평가 0; 시즌 파일 최초 8건 생성, 기존 통합 draft 비교 8건 확정. 8경기 Hannes Wolf 제외(별도 1명).
+평가: 2020-21 60%, 2019-20 30%, 2018-19 10%를 정성 적용. 경기력30/개인기록25/전술20/동시대15/꾸준함10. 기존 선수별 원자료 연결의 출전·선발·분·득점과 과거 기록을 참조하고 독립 공개 결산/공식 순위와 비교; 기존 등급을 답으로 사용하지 않음. 전체 후보의 과거 리그별 모든 평점과 경기별 위치 빈도는 개별 검증하지 못했으며 누락 자료를 0으로 치환하지 않음. 이후 활약 및 팀 우승 가산 금지. 당시 자료와 축구 지식 기반 정성판정이며 가상 평점 없음.
+후보 규칙: 실제 복수 CB/2선/투톱 슬롯과 부상·교체 기간 선발 대체자, 팀별 최대 22명. 명확히 자격 상실한 기존 후보 또는 추가할 명백한 주전은 확인되지 않아 모두 유지; 복수 역할의 경우 후보 데이터의 슬롯별 주전·후보 규칙 존중. Piszczek은 막판 부상 대체 주전 기간, Bas Dost/Jovic은 전후반기 다른 실제 투톱/교대 자원, Union Kruse/Teuchert는 세컨드 스트라이커 계열 및 Awoniyi/Pohjanpalo 타깃 계열로 판단.
+
+[전체 선수 확정 ID | 이름 | 포지션 | 티어 | 포지션 내 순위]
+bundesliga-2020-bayern-manuelneuer | Manuel Neuer | GK | A+ | 1
+bundesliga-2020-wolfsburg-koencasteels | Koen Casteels | GK | A | 2
+bundesliga-2020-leipzig-petergulacsi | Péter Gulácsi | GK | A | 3
+bundesliga-2020-frankfurt-kevintrapp | Kevin Trapp | GK | A- | 4
+bundesliga-2020-leverkusen-lukashradecky | Lukáš Hrádecký | GK | B+ | 5
+bundesliga-2020-union-andreasluthe | Andreas Luthe | GK | B+ | 6
+bundesliga-2020-dortmund-romanburki | Roman Bürki | GK | B | 7
+bundesliga-2020-dortmund-marwinhitz | Marwin Hitz | GK | B | 8
+bundesliga-2020-bayern-alexandernubel | Alexander Nübel | GK | C+ | 9
+bundesliga-2020-leverkusen-lennartgrill | Lennart Grill | GK | C+ | 10
+bundesliga-2020-union-loriskarius | Loris Karius | GK | C | 11
+bundesliga-2020-wolfsburg-pavaopervan | Pavao Pervan | GK | C | 12
+bundesliga-2020-leipzig-josepmartinez | Josep Martínez | GK | C | 13
+bundesliga-2020-frankfurt-eliasbordner | Elias Bördner | GK | C | 14
+bundesliga-2020-dortmund-matshummels | Mats Hummels | CB | A+ | 1
+bundesliga-2020-leipzig-dayotupamecano | Dayot Upamecano | CB | A+ | 2
+bundesliga-2020-bayern-davidalaba | David Alaba | CB | A | 3
+bundesliga-2020-leipzig-williorban | Willi Orbán | CB | A | 4
+bundesliga-2020-wolfsburg-johnanthonybrooks | John Anthony Brooks | CB | A- | 5
+bundesliga-2020-wolfsburg-maxencelacroix | Maxence Lacroix | CB | A- | 6
+bundesliga-2020-frankfurt-martinhinteregger | Martin Hinteregger | CB | A- | 7
+bundesliga-2020-leverkusen-edmondtapsoba | Edmond Tapsoba | CB | A- | 8
+bundesliga-2020-union-marvinfriedrich | Marvin Friedrich | CB | A- | 9
+bundesliga-2020-bayern-jeromeboateng | Jérôme Boateng | CB | B+ | 10
+bundesliga-2020-dortmund-manuelakanji | Manuel Akanji | CB | B+ | 11
+bundesliga-2020-union-robinknoche | Robin Knoche | CB | B+ | 12
+bundesliga-2020-frankfurt-evanndicka | Evan Ndicka | CB | B+ | 13
+bundesliga-2020-frankfurt-makotohasebe | Makoto Hasebe | CB | B+ | 14
+bundesliga-2020-dortmund-emrecan | Emre Can | CB | B+ | 15
+bundesliga-2020-leverkusen-jonathantah | Jonathan Tah | CB | B+ | 16
+bundesliga-2020-leipzig-lukasklostermann | Lukas Klostermann | CB | B+ | 17
+bundesliga-2020-bayern-niklassule | Niklas Süle | CB | B | 18
+bundesliga-2020-leverkusen-svenbender | Sven Bender | CB | B | 19
+bundesliga-2020-frankfurt-davidabraham | David Abraham | CB | B | 20
+bundesliga-2020-frankfurt-tuta | Tuta | CB | B | 21
+bundesliga-2020-union-nicoschlotterbeck | Nico Schlotterbeck | CB | B | 22
+bundesliga-2020-leipzig-ibrahimakonate | Ibrahima Konaté | CB | B | 23
+bundesliga-2020-leverkusen-aleksandardragovic | Aleksandar Dragović | CB | B | 24
+bundesliga-2020-wolfsburg-marinpongracic | Marin Pongračić | CB | C+ | 25
+bundesliga-2020-dortmund-danaxelzagadou | Dan-Axel Zagadou | CB | C+ | 26
+bundesliga-2020-union-florianhubner | Florian Hübner | CB | C | 27
+bundesliga-2020-frankfurt-filipkostic | Filip Kostić | LB | A+ | 1
+bundesliga-2020-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB | A+ | 2
+bundesliga-2020-bayern-alphonsodavies | Alphonso Davies | LB | A | 3
+bundesliga-2020-leipzig-angelino | Angeliño | LB | A | 4
+bundesliga-2020-bayern-lucashernandez | Lucas Hernández | LB | B+ | 5
+bundesliga-2020-leipzig-marcelhalstenberg | Marcel Halstenberg | LB | B+ | 6
+bundesliga-2020-union-christopherlenz | Christopher Lenz | LB | B+ | 7
+bundesliga-2020-wolfsburg-paulootavio | Paulo Otávio | LB | B+ | 8
+bundesliga-2020-wolfsburg-jeromeroussillon | Jérôme Roussillon | LB | B | 9
+bundesliga-2020-leverkusen-wendell | Wendell | LB | B | 10
+bundesliga-2020-leverkusen-daleysinkgraven | Daley Sinkgraven | LB | B | 11
+bundesliga-2020-dortmund-nicoschulz | Nico Schulz | LB | C+ | 12
+bundesliga-2020-union-nikogieelmann | Niko Gießelmann | LB | C+ | 13
+bundesliga-2020-union-christophertrimmel | Christopher Trimmel | RB | A- | 1
+bundesliga-2020-bayern-benjaminpavard | Benjamin Pavard | RB | B+ | 2
+bundesliga-2020-wolfsburg-kevinmbabu | Kevin Mbabu | RB | B+ | 3
+bundesliga-2020-leipzig-nordimukiele | Nordi Mukiele | RB | B+ | 4
+bundesliga-2020-frankfurt-erikdurm | Erik Durm | RB | B | 5
+bundesliga-2020-leverkusen-larsbender | Lars Bender | RB | B | 6
+bundesliga-2020-dortmund-thomasmeunier | Thomas Meunier | RB | B | 7
+bundesliga-2020-union-julianryerson | Julian Ryerson | RB | B | 8
+bundesliga-2020-dortmund-mateumorey | Mateu Morey | RB | B- | 9
+bundesliga-2020-frankfurt-almamytoure | Almamy Touré | RB | B- | 10
+bundesliga-2020-dortmund-ukaszpiszczek | Łukasz Piszczek | RB | B- | 11
+bundesliga-2020-leipzig-benjaminhenrichs | Benjamin Henrichs | RB | C+ | 12
+bundesliga-2020-leverkusen-jeremiefrimpong | Jeremie Frimpong | RB | C+ | 13
+bundesliga-2020-bayern-bounasarr | Bouna Sarr | RB | C | 14
+bundesliga-2020-bayern-joshuakimmich | Joshua Kimmich | DM | S | 1
+bundesliga-2020-wolfsburg-xaverschlager | Xaver Schlager | DM | A- | 2
+bundesliga-2020-union-robertandrich | Robert Andrich | DM | B+ | 3
+bundesliga-2020-dortmund-axelwitsel | Axel Witsel | DM | B+ | 4
+bundesliga-2020-leipzig-tyleradams | Tyler Adams | DM | B+ | 5
+bundesliga-2020-leverkusen-julianbaumgartlinger | Julian Baumgartlinger | DM | B+ | 6
+bundesliga-2020-dortmund-thomasdelaney | Thomas Delaney | DM | B | 7
+bundesliga-2020-wolfsburg-josuhaguilavogui | Josuha Guilavogui | DM | B- | 8
+bundesliga-2020-frankfurt-stefanilsanker | Stefan Ilsanker | DM | B- | 9
+bundesliga-2020-bayern-javimartinez | Javi Martínez | DM | C+ | 10
+bundesliga-2020-bayern-leongoretzka | Leon Goretzka | CM | A+ | 1
+bundesliga-2020-wolfsburg-maximilianarnold | Maximilian Arnold | CM | A | 2
+bundesliga-2020-leipzig-marcelsabitzer | Marcel Sabitzer | CM | A | 3
+bundesliga-2020-dortmund-judebellingham | Jude Bellingham | CM | B+ | 4
+bundesliga-2020-leverkusen-charlesaranguiz | Charles Aránguiz | CM | B+ | 5
+bundesliga-2020-leipzig-kevinkampl | Kevin Kampl | CM | B+ | 6
+bundesliga-2020-frankfurt-djibrilsow | Djibril Sow | CM | B+ | 7
+bundesliga-2020-leverkusen-nadiemamiri | Nadiem Amiri | CM | B+ | 8
+bundesliga-2020-leverkusen-keremdemirbay | Kerem Demirbay | CM | B+ | 9
+bundesliga-2020-leipzig-amadouhaidara | Amadou Haidara | CM | B+ | 10
+bundesliga-2020-union-grischapromel | Grischa Prömel | CM | B+ | 11
+bundesliga-2020-wolfsburg-yannickgerhardt | Yannick Gerhardt | CM | B | 12
+bundesliga-2020-frankfurt-sebastianrode | Sebastian Rode | CM | B | 13
+bundesliga-2020-dortmund-mahmouddahoud | Mahmoud Dahoud | CM | B | 14
+bundesliga-2020-union-christiangentner | Christian Gentner | CM | B- | 15
+bundesliga-2020-bayern-corentintolisso | Corentin Tolisso | CM | B- | 16
+bundesliga-2020-union-sebastiangriesbeck | Sebastian Griesbeck | CM | C+ | 17
+bundesliga-2020-leverkusen-exequielpalacios | Exequiel Palacios | CM | C+ | 18
+bundesliga-2020-bayern-thomasmuller | Thomas Müller | CAM | S | 1
+bundesliga-2020-dortmund-marcoreus | Marco Reus | CAM | A | 2
+bundesliga-2020-leipzig-daniolmo | Dani Olmo | CAM | A- | 3
+bundesliga-2020-frankfurt-daichikamada | Daichi Kamada | CAM | A- | 4
+bundesliga-2020-leverkusen-florianwirtz | Florian Wirtz | CAM | A- | 5
+bundesliga-2020-leipzig-christophernkunku | Christopher Nkunku | CAM | A- | 6
+bundesliga-2020-leipzig-emilforsberg | Emil Forsberg | CAM | B+ | 7
+bundesliga-2020-dortmund-julianbrandt | Julian Brandt | CAM | B | 8
+bundesliga-2020-frankfurt-aminyounes | Amin Younes | CAM | B | 9
+bundesliga-2020-wolfsburg-maximilianphilipp | Maximilian Philipp | CAM | B | 10
+bundesliga-2020-bayern-jamalmusiala | Jamal Musiala | CAM | B | 11
+bundesliga-2020-frankfurt-aymenbarkok | Aymen Barkok | CAM | C+ | 12
+bundesliga-2020-wolfsburg-admirmehmedi | Admir Mehmedi | CAM | C+ | 13
+bundesliga-2020-bayern-kingsleycoman | Kingsley Coman | LW | A- | 1
+bundesliga-2020-leverkusen-moussadiaby | Moussa Diaby | LW | A- | 2
+bundesliga-2020-wolfsburg-josipbrekalo | Josip Brekalo | LW | B+ | 3
+bundesliga-2020-dortmund-giovannireyna | Giovanni Reyna | LW | B+ | 4
+bundesliga-2020-dortmund-thorganhazard | Thorgan Hazard | LW | B | 5
+bundesliga-2020-leipzig-justinkluivert | Justin Kluivert | LW | C+ | 6
+bundesliga-2020-union-mariusbulter | Marius Bülter | LW | C+ | 7
+bundesliga-2020-bayern-douglascosta | Douglas Costa | LW | C | 8
+bundesliga-2020-dortmund-jadonsancho | Jadon Sancho | RW | A+ | 1
+bundesliga-2020-bayern-sergegnabry | Serge Gnabry | RW | A | 2
+bundesliga-2020-leverkusen-leonbailey | Leon Bailey | RW | A- | 3
+bundesliga-2020-wolfsburg-ridlebaku | Ridle Baku | RW | A- | 4
+bundesliga-2020-bayern-leroysane | Leroy Sané | RW | B+ | 5
+bundesliga-2020-wolfsburg-renatosteffen | Renato Steffen | RW | B+ | 6
+bundesliga-2020-union-marcusingvartsen | Marcus Ingvartsen | RW | B | 7
+bundesliga-2020-union-sheraldobecker | Sheraldo Becker | RW | B | 8
+bundesliga-2020-leverkusen-karimbellarabi | Karim Bellarabi | RW | B- | 9
+bundesliga-2020-wolfsburg-joaovictor | João Victor | RW | C+ | 10
+bundesliga-2020-bayern-robertlewandowski | Robert Lewandowski | ST | S | 1
+bundesliga-2020-dortmund-erlinghaaland | Erling Haaland | ST | A+ | 2
+bundesliga-2020-wolfsburg-woutweghorst | Wout Weghorst | ST | A | 3
+bundesliga-2020-frankfurt-andresilva | André Silva | ST | A | 4
+bundesliga-2020-union-maxkruse | Max Kruse | ST | A- | 5
+bundesliga-2020-leverkusen-patrikschick | Patrik Schick | ST | B+ | 6
+bundesliga-2020-leverkusen-lucasalario | Lucas Alario | ST | B+ | 7
+bundesliga-2020-leipzig-yussufpoulsen | Yussuf Poulsen | ST | B+ | 8
+bundesliga-2020-leipzig-alexandersrloth | Alexander Sørloth | ST | B | 9
+bundesliga-2020-union-taiwoawoniyi | Taiwo Awoniyi | ST | B | 10
+bundesliga-2020-union-joelpohjanpalo | Joel Pohjanpalo | ST | B | 11
+bundesliga-2020-frankfurt-lukajovic | Luka Jović | ST | B | 12
+bundesliga-2020-frankfurt-basdost | Bas Dost | ST | B | 13
+bundesliga-2020-bayern-ericmaximchoupomoting | Eric Maxim Choupo-Moting | ST | B | 14
+bundesliga-2020-union-cedricteuchert | Cedric Teuchert | ST | C+ | 15
+bundesliga-2020-leipzig-hwangheechan | Hwang Hee-chan | ST | C | 16
+bundesliga-2020-wolfsburg-bartoszbiaek | Bartosz Białek | ST | C | 17
+
+[변경 내역: 이름 ID | 기존 포지션/티어/순위 -> 확정 포지션/티어/순위]
+Koen Casteels | bundesliga-2020-wolfsburg-koencasteels | GK/A/3 -> GK/A/2
+Péter Gulácsi | bundesliga-2020-leipzig-petergulacsi | GK/A/2 -> GK/A/3
+Kevin Trapp | bundesliga-2020-frankfurt-kevintrapp | GK/A/4 -> GK/A-/4
+Alexander Nübel | bundesliga-2020-bayern-alexandernubel | GK/C+/12 -> GK/C+/9
+Lennart Grill | bundesliga-2020-leverkusen-lennartgrill | GK/C+/9 -> GK/C+/10
+Loris Karius | bundesliga-2020-union-loriskarius | GK/C+/10 -> GK/C/11
+Pavao Pervan | bundesliga-2020-wolfsburg-pavaopervan | GK/C+/11 -> GK/C/12
+Josep Martínez | bundesliga-2020-leipzig-josepmartinez | GK/C+/14 -> GK/C/13
+Elias Bördner | bundesliga-2020-frankfurt-eliasbordner | GK/C+/13 -> GK/C/14
+Mats Hummels | bundesliga-2020-dortmund-matshummels | CB/A+/2 -> CB/A+/1
+Dayot Upamecano | bundesliga-2020-leipzig-dayotupamecano | CB/A+/1 -> CB/A+/2
+David Alaba | bundesliga-2020-bayern-davidalaba | CB/A+/3 -> CB/A/3
+Willi Orbán | bundesliga-2020-leipzig-williorban | CB/A/5 -> CB/A/4
+John Anthony Brooks | bundesliga-2020-wolfsburg-johnanthonybrooks | CB/A-/6 -> CB/A-/5
+Maxence Lacroix | bundesliga-2020-wolfsburg-maxencelacroix | CB/A/4 -> CB/A-/6
+Martin Hinteregger | bundesliga-2020-frankfurt-martinhinteregger | CB/B+/10 -> CB/A-/7
+Marvin Friedrich | bundesliga-2020-union-marvinfriedrich | CB/A-/7 -> CB/A-/9
+Jérôme Boateng | bundesliga-2020-bayern-jeromeboateng | CB/B+/11 -> CB/B+/10
+Manuel Akanji | bundesliga-2020-dortmund-manuelakanji | CB/B+/12 -> CB/B+/11
+Robin Knoche | bundesliga-2020-union-robinknoche | CB/B+/9 -> CB/B+/12
+Evan Ndicka | bundesliga-2020-frankfurt-evanndicka | CB/B+/16 -> CB/B+/13
+Makoto Hasebe | bundesliga-2020-frankfurt-makotohasebe | CB/B+/13 -> CB/B+/14
+Jonathan Tah | bundesliga-2020-leverkusen-jonathantah | CB/B+/14 -> CB/B+/16
+Lukas Klostermann | bundesliga-2020-leipzig-lukasklostermann | CB/B+/18 -> CB/B+/17
+Niklas Süle | bundesliga-2020-bayern-niklassule | CB/B+/17 -> CB/B/18
+Sven Bender | bundesliga-2020-leverkusen-svenbender | CB/B+/19 -> CB/B/19
+David Abraham | bundesliga-2020-frankfurt-davidabraham | CB/B/22 -> CB/B/20
+Tuta | bundesliga-2020-frankfurt-tuta | CB/B/20 -> CB/B/21
+Nico Schlotterbeck | bundesliga-2020-union-nicoschlotterbeck | CB/B/21 -> CB/B/22
+Ibrahima Konaté | bundesliga-2020-leipzig-ibrahimakonate | CB/B/24 -> CB/B/23
+Aleksandar Dragović | bundesliga-2020-leverkusen-aleksandardragovic | CB/B/23 -> CB/B/24
+Marin Pongračić | bundesliga-2020-wolfsburg-marinpongracic | CB/B-/25 -> CB/C+/25
+Dan-Axel Zagadou | bundesliga-2020-dortmund-danaxelzagadou | CB/B-/26 -> CB/C+/26
+Florian Hübner | bundesliga-2020-union-florianhubner | CB/C+/27 -> CB/C/27
+Raphaël Guerreiro | bundesliga-2020-dortmund-raphaelguerreiro | LB/A/4 -> LB/A+/2
+Alphonso Davies | bundesliga-2020-bayern-alphonsodavies | LB/A/2 -> LB/A/3
+Angeliño | bundesliga-2020-leipzig-angelino | LB/A/3 -> LB/A/4
+Lucas Hernández | bundesliga-2020-bayern-lucashernandez | LB/B+/8 -> LB/B+/5
+Marcel Halstenberg | bundesliga-2020-leipzig-marcelhalstenberg | LB/B+/7 -> LB/B+/6
+Christopher Lenz | bundesliga-2020-union-christopherlenz | LB/B+/5 -> LB/B+/7
+Paulo Otávio | bundesliga-2020-wolfsburg-paulootavio | LB/B+/6 -> LB/B+/8
+Jérôme Roussillon | bundesliga-2020-wolfsburg-jeromeroussillon | LB/B/11 -> LB/B/9
+Daley Sinkgraven | bundesliga-2020-leverkusen-daleysinkgraven | LB/B/9 -> LB/B/11
+Nico Schulz | bundesliga-2020-dortmund-nicoschulz | LB/B-/12 -> LB/C+/12
+Niko Gießelmann | bundesliga-2020-union-nikogieelmann | LB/B-/13 -> LB/C+/13
+Christopher Trimmel | bundesliga-2020-union-christophertrimmel | RB/B+/4 -> RB/A-/1
+Benjamin Pavard | bundesliga-2020-bayern-benjaminpavard | RB/B+/3 -> RB/B+/2
+Kevin Mbabu | bundesliga-2020-wolfsburg-kevinmbabu | RB/B+/2 -> RB/B+/3
+Nordi Mukiele | bundesliga-2020-leipzig-nordimukiele | RB/B+/5 -> RB/B+/4
+Erik Durm | bundesliga-2020-frankfurt-erikdurm | RB/B+/6 -> RB/B/5
+Lars Bender | bundesliga-2020-leverkusen-larsbender | RB/B+/7 -> RB/B/6
+Thomas Meunier | bundesliga-2020-dortmund-thomasmeunier | RB/B/8 -> RB/B/7
+Julian Ryerson | bundesliga-2020-union-julianryerson | RB/B/9 -> RB/B/8
+Mateu Morey | bundesliga-2020-dortmund-mateumorey | RB/B/10 -> RB/B-/9
+Almamy Touré | bundesliga-2020-frankfurt-almamytoure | RB/B/11 -> RB/B-/10
+Łukasz Piszczek | bundesliga-2020-dortmund-ukaszpiszczek | RB/B-/14 -> RB/B-/11
+Benjamin Henrichs | bundesliga-2020-leipzig-benjaminhenrichs | RB/B/12 -> RB/C+/12
+Jeremie Frimpong | bundesliga-2020-leverkusen-jeremiefrimpong | RB/B/13 -> RB/C+/13
+Bouna Sarr | bundesliga-2020-bayern-bounasarr | RB/B-/15 -> RB/C/14
+Joshua Kimmich | bundesliga-2020-bayern-joshuakimmich | DM/A+/1 -> DM/S/1
+Axel Witsel | bundesliga-2020-dortmund-axelwitsel | DM/B+/5 -> DM/B+/4
+Tyler Adams | bundesliga-2020-leipzig-tyleradams | DM/B+/4 -> DM/B+/5
+Thomas Delaney | bundesliga-2020-dortmund-thomasdelaney | DM/B/8 -> DM/B/7
+Josuha Guilavogui | bundesliga-2020-wolfsburg-josuhaguilavogui | DM/B/9 -> DM/B-/8
+Stefan Ilsanker | bundesliga-2020-frankfurt-stefanilsanker | DM/B/7 -> DM/B-/9
+Javi Martínez | bundesliga-2020-bayern-javimartinez | DM/B-/10 -> DM/C+/10
+Maximilian Arnold | bundesliga-2020-wolfsburg-maximilianarnold | CM/A-/3 -> CM/A/2
+Marcel Sabitzer | bundesliga-2020-leipzig-marcelsabitzer | CM/A-/2 -> CM/A/3
+Jude Bellingham | bundesliga-2020-dortmund-judebellingham | CM/A-/4 -> CM/B+/4
+Charles Aránguiz | bundesliga-2020-leverkusen-charlesaranguiz | CM/B+/12 -> CM/B+/5
+Djibril Sow | bundesliga-2020-frankfurt-djibrilsow | CM/B+/5 -> CM/B+/7
+Nadiem Amiri | bundesliga-2020-leverkusen-nadiemamiri | CM/B+/9 -> CM/B+/8
+Kerem Demirbay | bundesliga-2020-leverkusen-keremdemirbay | CM/B+/11 -> CM/B+/9
+Amadou Haidara | bundesliga-2020-leipzig-amadouhaidara | CM/B+/8 -> CM/B+/10
+Grischa Prömel | bundesliga-2020-union-grischapromel | CM/B+/10 -> CM/B+/11
+Yannick Gerhardt | bundesliga-2020-wolfsburg-yannickgerhardt | CM/B+/7 -> CM/B/12
+Sebastian Rode | bundesliga-2020-frankfurt-sebastianrode | CM/B+/13 -> CM/B/13
+Mahmoud Dahoud | bundesliga-2020-dortmund-mahmouddahoud | CM/B+/14 -> CM/B/14
+Christian Gentner | bundesliga-2020-union-christiangentner | CM/B/15 -> CM/B-/15
+Corentin Tolisso | bundesliga-2020-bayern-corentintolisso | CM/B/17 -> CM/B-/16
+Sebastian Griesbeck | bundesliga-2020-union-sebastiangriesbeck | CM/B/16 -> CM/C+/17
+Exequiel Palacios | bundesliga-2020-leverkusen-exequielpalacios | CM/B/18 -> CM/C+/18
+Thomas Müller | bundesliga-2020-bayern-thomasmuller | CAM/A+/1 -> CAM/S/1
+Dani Olmo | bundesliga-2020-leipzig-daniolmo | CAM/A/3 -> CAM/A-/3
+Christopher Nkunku | bundesliga-2020-leipzig-christophernkunku | CAM/B+/6 -> CAM/A-/6
+Julian Brandt | bundesliga-2020-dortmund-julianbrandt | CAM/B/10 -> CAM/B/8
+Amin Younes | bundesliga-2020-frankfurt-aminyounes | CAM/B+/8 -> CAM/B/9
+Maximilian Philipp | bundesliga-2020-wolfsburg-maximilianphilipp | CAM/B+/9 -> CAM/B/10
+Jamal Musiala | bundesliga-2020-bayern-jamalmusiala | CAM/B/12 -> CAM/B/11
+Aymen Barkok | bundesliga-2020-frankfurt-aymenbarkok | CAM/B/11 -> CAM/C+/12
+Admir Mehmedi | bundesliga-2020-wolfsburg-admirmehmedi | CAM/B/13 -> CAM/C+/13
+Moussa Diaby | bundesliga-2020-leverkusen-moussadiaby | LW/B+/4 -> LW/A-/2
+Giovanni Reyna | bundesliga-2020-dortmund-giovannireyna | LW/B+/2 -> LW/B+/4
+Thorgan Hazard | bundesliga-2020-dortmund-thorganhazard | LW/B/7 -> LW/B/5
+Justin Kluivert | bundesliga-2020-leipzig-justinkluivert | LW/B/6 -> LW/C+/6
+Marius Bülter | bundesliga-2020-union-mariusbulter | LW/B/5 -> LW/C+/7
+Douglas Costa | bundesliga-2020-bayern-douglascosta | LW/B-/8 -> LW/C/8
+Jadon Sancho | bundesliga-2020-dortmund-jadonsancho | RW/A/1 -> RW/A+/1
+Serge Gnabry | bundesliga-2020-bayern-sergegnabry | RW/A-/3 -> RW/A/2
+Leon Bailey | bundesliga-2020-leverkusen-leonbailey | RW/A-/2 -> RW/A-/3
+Ridle Baku | bundesliga-2020-wolfsburg-ridlebaku | RB/A/1 -> RW/A-/4
+Leroy Sané | bundesliga-2020-bayern-leroysane | RW/B+/4 -> RW/B+/5
+Marcus Ingvartsen | bundesliga-2020-union-marcusingvartsen | RW/B+/5 -> RW/B/7
+Sheraldo Becker | bundesliga-2020-union-sheraldobecker | RW/B/7 -> RW/B/8
+Karim Bellarabi | bundesliga-2020-leverkusen-karimbellarabi | RW/B-/8 -> RW/B-/9
+João Victor | bundesliga-2020-wolfsburg-joaovictor | RW/B-/9 -> RW/C+/10
+Wout Weghorst | bundesliga-2020-wolfsburg-woutweghorst | ST/A/4 -> ST/A/3
+André Silva | bundesliga-2020-frankfurt-andresilva | ST/A+/3 -> ST/A/4
+Lucas Alario | bundesliga-2020-leverkusen-lucasalario | ST/B+/9 -> ST/B+/7
+Alexander Sørloth | bundesliga-2020-leipzig-alexandersrloth | ST/B/11 -> ST/B/9
+Taiwo Awoniyi | bundesliga-2020-union-taiwoawoniyi | ST/B+/7 -> ST/B/10
+Joel Pohjanpalo | bundesliga-2020-union-joelpohjanpalo | ST/B+/10 -> ST/B/11
+Cedric Teuchert | bundesliga-2020-union-cedricteuchert | ST/B/15 -> ST/C+/15
+Hwang Hee-chan | bundesliga-2020-leipzig-hwangheechan | ST/C+/16 -> ST/C/16
+Bartosz Białek | bundesliga-2020-wolfsburg-bartoszbiaek | ST/C+/17 -> ST/C/17
+[포지션 변경 및 실제 역할] Baku RB -> RW: 초반 Mbabu/William 부상으로 RB를 대행했으나 Mbabu 복귀 이후 우측 미드필더/윙으로 전진한 역할을 주로 평가, 실제 RB도 수행하여 Best XI RB 기용 가능. 정확한 전 경기 슬롯 횟수는 미확인, 당시 공식 11R 프리뷰 및 역할 분담에 근거한 정성 분류. Kostić/Angeliño/Guerreiro LB는 LWB 포함, Trimmel/Mukiele RB는 RWB 포함; Alaba/Hummels CB, Kruse ST는 실제 세컨드 스트라이커/false nine, CAM 기용 가능. 나머지 현행 포지션 유지. 후보 신규/제외 없음.
+[대표 포메이션] 4-2-3-1; Flick, Glasner, Terzic 등 다수 실제 사용, 전 경기 빈도 우위 단정하지 않음.
+[Best XI: 슬롯 | 실제 선수 ID | 이름]
+GK | bundesliga-2020-bayern-manuelneuer | Manuel Neuer
+RB | bundesliga-2020-wolfsburg-ridlebaku | Ridle Baku
+CB | bundesliga-2020-dortmund-matshummels | Mats Hummels
+CB | bundesliga-2020-leipzig-dayotupamecano | Dayot Upamecano
+LB | bundesliga-2020-dortmund-raphaelguerreiro | Raphaël Guerreiro
+DM | bundesliga-2020-bayern-joshuakimmich | Joshua Kimmich
+CM | bundesliga-2020-bayern-leongoretzka | Leon Goretzka
+CAM | bundesliga-2020-bayern-thomasmuller | Thomas Müller
+LW | bundesliga-2020-bayern-kingsleycoman | Kingsley Coman
+RW | bundesliga-2020-dortmund-jadonsancho | Jadon Sancho
+ST | bundesliga-2020-bayern-robertlewandowski | Robert Lewandowski
+Best XI 판단: Neuer 스위핑·빌드업·2019-20 지속성, Hummels 패스/수비와 Upamecano 전진·커버, Guerreiro 5골과 찬스 생성으로 Davies보다 우위(오소독스 LB로 Kostić의 LWB 전문성과 구분). Baku는 우측 양역할 실적과 전진력으로 RB 슬롯, Kimmich/Goretzka 밸런스, Müller 18 공식 도움·11골, Coman 폭 확보와 돌파, Sancho 우측 창조성 및 최근 3년, Lewandowski 41골. Haaland는 우수하나 단일 9번 슬롯의 Lewandowski 우위.
+[감독 최종 전체: ID | 팀 | 이름 | tier | rank | bestManager | 근거]
+m-club-1e1ea74c74297664 | union | Urs Fischer | A+ | 1 | true | 34경기 50점, 12승14무8패. 승격 두 번째 해 제한 자원으로 유럽 진출, 3-4-1-2/5백의 공간 통제와 Kruse 중심 전환, 기대 대비 최상.
+m-club-38f06f4436f8e325 | wolfsburg | Oliver Glasner | A+ | 2 | false | 34경기 61점, 37실점. 압박과 4-2-3-1 균형, Weghorst와 Arnold/Schlager 중심의 안정적 운영, Lacroix/Baku 정착.
+m-club-04bbfb8af3106c7e | frankfurt | Adi Hütter | A+ | 3 | false | 34경기 60점, 69골, 6패. 3백 윙백 전진과 Kamada/Silva 연계, 동료 선수 투표 올해의 감독. 막판 4위 상실 감안.
+m-fjelstul-127 | bayern | Hansi Flick | A+ | 4 | false | 34경기 78점 99골, 공격 압박과 전환 우수. 최고 전력 대비 기대치와 44실점·높은 수비라인 취약점 감안.
+m-club-a76a38e8110aec5a | leipzig | Julian Nagelsmann | A+ | 5 | false | 34경기 65점 32실점 리그 최소, Werner 이탈 후 유연한 3백/압박·공간 점유. 공격 마무리 한계.
+m-club-5e569be97bd3caa3 | dortmund | Edin Terzic | A | 6 | false | 23경기 45점, 14승3무6패. 4-2-3-1 전환, Sancho/Reus/Haaland 조합 및 막판 연승으로 3위 회복. 초기 기복 고려.
+m-club-f6efe36b0d827a62 | leverkusen | Peter Bosz | B- | 7 | false | 26경기 40점, 11승7무8패. 4-3-3 점유 및 전방 압박, 초반 선두권 이후 부상·압박 대응 및 후반기 하락.
+m-club-91e2357a52b07bf3 | dortmund | Lucien Favre | B- | 8 | false | 11경기 19점, 6승1무4패. 3-4-2-1 및 4-2-3-1, 선수 자원 대비 기복 및 경질; 제한된 표본에서 C급으로 과도하게 내리지 않음.
+기존 통합 감독 draft -> 최종: Fischer S1>A+1; Flick S2>A+4; Glasner A+3>A+2; Hütter A+4>A+3; Nagelsmann A5>A+5; Terzic A6>A6; Bosz B-7>B-7; Favre C+8>B-8. 시즌 파일 evaluations는 비어 있어 8개 최초 생성. 감독 제외: m-club-e04a93ce3f6eb43c Hannes Wolf (leverkusen, 8경기, 11경기 미달). 원본 경기 기록 유지. Best Manager: m-club-1e1ea74c74297664 Urs Fischer. World Manager 변경 금지.
+[Competition Top Class / World Collection 후보 연계]
+최종 40명. 신규 자격 4명, 상실 1명. 현재/이전 후보 등급과 실제 identity 연결을 구분하고 기존 World 최종 평가를 건드리지 않는다. 신규 자격 목록: bundesliga-2020-frankfurt-martinhinteregger | Martin Hinteregger | CB | A- | 7; bundesliga-2020-union-christophertrimmel | Christopher Trimmel | RB | A- | 1; bundesliga-2020-leipzig-christophernkunku | Christopher Nkunku | CAM | A- | 6; bundesliga-2020-leverkusen-moussadiaby | Moussa Diaby | LW | A- | 2
+상실 목록: bundesliga-2020-dortmund-judebellingham | Jude Bellingham | CM | B+ | 4
+최종 전체 자격 ID/포지션/티어/순위:
+bundesliga-2020-bayern-manuelneuer | Manuel Neuer | GK | A+ | 1
+bundesliga-2020-wolfsburg-koencasteels | Koen Casteels | GK | A | 2
+bundesliga-2020-leipzig-petergulacsi | Péter Gulácsi | GK | A | 3
+bundesliga-2020-frankfurt-kevintrapp | Kevin Trapp | GK | A- | 4
+bundesliga-2020-dortmund-matshummels | Mats Hummels | CB | A+ | 1
+bundesliga-2020-leipzig-dayotupamecano | Dayot Upamecano | CB | A+ | 2
+bundesliga-2020-bayern-davidalaba | David Alaba | CB | A | 3
+bundesliga-2020-leipzig-williorban | Willi Orbán | CB | A | 4
+bundesliga-2020-wolfsburg-johnanthonybrooks | John Anthony Brooks | CB | A- | 5
+bundesliga-2020-wolfsburg-maxencelacroix | Maxence Lacroix | CB | A- | 6
+bundesliga-2020-frankfurt-martinhinteregger | Martin Hinteregger | CB | A- | 7
+bundesliga-2020-leverkusen-edmondtapsoba | Edmond Tapsoba | CB | A- | 8
+bundesliga-2020-union-marvinfriedrich | Marvin Friedrich | CB | A- | 9
+bundesliga-2020-frankfurt-filipkostic | Filip Kostić | LB | A+ | 1
+bundesliga-2020-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB | A+ | 2
+bundesliga-2020-bayern-alphonsodavies | Alphonso Davies | LB | A | 3
+bundesliga-2020-leipzig-angelino | Angeliño | LB | A | 4
+bundesliga-2020-union-christophertrimmel | Christopher Trimmel | RB | A- | 1
+bundesliga-2020-bayern-joshuakimmich | Joshua Kimmich | DM | S | 1
+bundesliga-2020-wolfsburg-xaverschlager | Xaver Schlager | DM | A- | 2
+bundesliga-2020-bayern-leongoretzka | Leon Goretzka | CM | A+ | 1
+bundesliga-2020-wolfsburg-maximilianarnold | Maximilian Arnold | CM | A | 2
+bundesliga-2020-leipzig-marcelsabitzer | Marcel Sabitzer | CM | A | 3
+bundesliga-2020-bayern-thomasmuller | Thomas Müller | CAM | S | 1
+bundesliga-2020-dortmund-marcoreus | Marco Reus | CAM | A | 2
+bundesliga-2020-leipzig-daniolmo | Dani Olmo | CAM | A- | 3
+bundesliga-2020-frankfurt-daichikamada | Daichi Kamada | CAM | A- | 4
+bundesliga-2020-leverkusen-florianwirtz | Florian Wirtz | CAM | A- | 5
+bundesliga-2020-leipzig-christophernkunku | Christopher Nkunku | CAM | A- | 6
+bundesliga-2020-bayern-kingsleycoman | Kingsley Coman | LW | A- | 1
+bundesliga-2020-leverkusen-moussadiaby | Moussa Diaby | LW | A- | 2
+bundesliga-2020-dortmund-jadonsancho | Jadon Sancho | RW | A+ | 1
+bundesliga-2020-bayern-sergegnabry | Serge Gnabry | RW | A | 2
+bundesliga-2020-leverkusen-leonbailey | Leon Bailey | RW | A- | 3
+bundesliga-2020-wolfsburg-ridlebaku | Ridle Baku | RW | A- | 4
+bundesliga-2020-bayern-robertlewandowski | Robert Lewandowski | ST | S | 1
+bundesliga-2020-dortmund-erlinghaaland | Erling Haaland | ST | A+ | 2
+bundesliga-2020-wolfsburg-woutweghorst | Wout Weghorst | ST | A | 3
+bundesliga-2020-frankfurt-andresilva | André Silva | ST | A | 4
+bundesliga-2020-union-maxkruse | Max Kruse | ST | A- | 5
+World 후보 자격은 위 Competition 자격으로 동기화하되 다른 대회 적격 여부와 World identity를 기존 매칭 규칙(name/born/id)에 따라 확인하여 독립 World 평가 등급은 보존. 통합 평가 신규 부여 금지.
+[주요 판단 근거] Lewandowski 41골 및 VDV 선수상 압도적, Kimmich 전진배급/압박/10도움 및 3년 지속성, Müller 18도움과 11골 및 전년 창조성으로 S. Haaland 27골·VDV 2위이나 과거 두 시즌 표본이 상대적으로 적어 A+. Sancho 최근 두 시즌 창조성·득점과 2020-21 반등으로 A+. Weghorst 20골 및 이전 16/17골 지속성이 Silva의 28골 단년 폭발과 비교해 순위 우세; Silva A 유지급의 최상위이나 3년 기복. Kostić 14 공식 도움 및 LWB 폭/크로스 A+, Guerreiro 5골 및 DFB 11도움과 안정적 전진 A+, Angeliño A. Hummels의 32선발 및 전진배급, Upamecano의 커버와 VDV 선택, Alaba의 30선발 및 빌드업을 구분. Casteels 32경기와 세이브/안정성, Gulácsi의 꾸준한 기여. Orban/Brooks/Lacroix/Hinteregger는 공중볼/커버/꾸준함을 상대평가. Bellingham/Wirtz/Musiala의 VDV 신인 평가를 고려하지만 후속 커리어는 배제; Bellingham 19선발, 과거 하부리그 기록의 비교 한계로 B+, Wirtz 25선발과 5골·창조성으로 A-, Musiala 7선발 6골 B. Arnold의 전개 및 세트피스, Sabitzer 8골과 다년 지속성 A. Diaby A- 및 Nkunku A-는 운반·찬스 창출의 실제 기여. 낮은 출전수는 기여 범위를 제한할 뿐 부진 자체로 간주하지 않으며 D 남발 금지. GK 백업 등 자료 제한 대상은 역할 수준 정성 판단. 시즌 개별 기록의 과거 참조는 repository 원자료의 선발 수 등이며 완전한 독립 평점 수집이 아님. 감독 100% 해당 리그, 팀 기대치 대비 Fischer/Glasner 우선, Hütter VDV 수상은 참고, 컵 성과 직접 반영 금지.
+[실제 확인한 출처 URL]
+https://www.bundesliga.com/en/bundesliga/stats/overview/2020-2021
+https://www.bundesliga.com/en/bundesliga/stats/overview/2019-2020
+https://datencenter.dfb.de/en/data-center/rankings/bundesliga/2020-21
+https://datencenter.dfb.de/datencenter/ranglisten/bundesliga/2019-20
+https://datencenter.dfb.de/en/rankings/bundesliga/2018-19
+https://www.spielergewerkschaft.de/de/vdv11/archiv/54/VDV%2011%2020202021%20Robert%20Lewandowski%20zum%20VDV-Spieler%20der%20Saison%20gewhlt.htm
+https://www.ligainsider.de/bundesliga/noten/spieltag/saison-2020-2021/60269/
+https://www.fotmob.com/leagues/54/overview?season=2020-2021
+https://fbref.com/en/comps/20/2020-2021/2020-2021-Bundesliga-Stats
+https://fbref.com/en/comps/20/2019-2020/2019-2020-Bundesliga-Stats
+https://fbref.com/en/comps/20/2018-2019/2018-2019-Bundesliga-Stats
+https://www.bdfl.de/news/aktuelles/712-bdfl-saisonrueckblick-aus-trainersicht-1-bundesliga.html
+https://www.bundesliga.com/en/bundesliga/matchday/2020-2021/11/vfl-wolfsburg-vs-eintracht-frankfurt/styles-L5SEKO5U.css
+https://www.fc-union-berlin.de/en/news/max-kruse-winner-sends-union-to-europe-YBEtq
+https://totalfootballanalysis.com/player-analysis/max-kruse-union-berlin-2020-21-scout-report-tactical-analysis-tactics
+https://en.wikipedia.org/wiki/2020%E2%80%9321_Bundesliga
+https://coeff.app/ranking/germany/2021-22/
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2020-21.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2020-21.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영하고 기존 정상 원본 증거 보존. 3. 관련 데이터 동기화. 4. 다른 대회 및 정상 데이터 보호. 5. 정합성/티어/포지션별 연속 순위/Best XI/감독 확인. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영과 배포 확인. 재평가하지 말 것.

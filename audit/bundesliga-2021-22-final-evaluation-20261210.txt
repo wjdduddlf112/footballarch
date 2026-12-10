@@ -1,0 +1,411 @@
+STATUS: COMPLETE
+대회: bundesliga / Bundesliga | 시즌: 2021-22
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+실제 수정 대상: data/bundesliga-2021-22.json; data/managers/bundesliga-2021-22.json; data/manager-assessments.json (editions.bundesliga-2021-22만); data/world-index.json (seasons.2021-22.sourceEligibilityByCompetition.bundesliga만; 통합 평가값 보호). data/manager-master.json은 신원 대조용 읽기 전용. 기존 통합 후보 파생 데이터 data/world-candidate-ratings.json.gz는 소스 자격 참조에만 필요한 부분 동기화; World 독립 등급/랭킹 보존. data/player-master.json 등 신원/통합색인에는 신규 신원 수정 없음.
+자격: 2022-23 UCL bayern/dortmund/leverkusen/leipzig/frankfurt(2021-22 UEL 우승 자격); UEL union/freiburg; UECL koln. 다음 시즌 경기력 미반영.
+선수 전체 162명 / 평가 완료 162명 / 유지 43 / 변경 119 / 추가 0 / 제외 0 / 미평가 0. 변경은 티어·순위·포지션·role 중 하나 이상.
+감독 전체 적격 9명 / 평가 완료 9명 / 유지 5 / 변경 4 / 신규 적격 ID 0 / 평가 파일 최초 등록 9 / 제외 단기 대행 4 / 미평가 0.
+최종 티어 분포: {"S":3,"A+":8,"A":17,"A-":19,"B+":57,"B":27,"B-":16,"C+":10,"C":5,"C-":0,"D":0}; Competition Top Class 47명.
+평가 방식: 해당 리그 2021-22 60%, 2020-21 30%, 2019-20 10%; 실제 경기력/기록/전술/동시대 평가/출전 안정성을 정성 종합. 기존 후보별 출전·기록과 이전 시즌 자료는 검토용 원천으로 활용하되 기존 티어를 정답으로 사용하지 않음. 모든 경기 평점 및 모든 이전 리그의 개별 자료를 별도 재검증한 것은 아니며 세부 기록 제공처 차이와 저출전 표본을 감안. 팀 성적 직접 가산 없음. 등급은 독립 정성 판단이며 허구 평점 없음. 162 기존 후보의 개별 출전기록과 역할 및 포지션 내 경쟁을 비교했으며 명백한 신규 적격 누락 없음. 동계 이적자는 해당 구단 지휘/활약 기간과 전체 이전 시즌을 구분.
+## 전체 확정 선수 (position | rank | tier | playerId | role)
+GK | 1 | A+ | bundesliga-2021-bayern-manuelneuer | starter
+GK | 2 | A | bundesliga-2021-frankfurt-kevintrapp | starter
+GK | 3 | A | bundesliga-2021-leipzig-petergulacsi | starter
+GK | 4 | A- | bundesliga-2021-dortmund-gregorkobel | starter
+GK | 5 | A- | bundesliga-2021-freiburg-markflekken | starter
+GK | 6 | A- | bundesliga-2021-leverkusen-lukashradecky | starter
+GK | 7 | B+ | bundesliga-2021-koln-marvinschwabe | starter
+GK | 8 | B+ | bundesliga-2021-union-andreasluthe | starter
+GK | 9 | B | bundesliga-2021-koln-timohorn | backup
+GK | 10 | B | bundesliga-2021-union-frederikrnnow | backup
+GK | 11 | B | bundesliga-2021-bayern-svenulreich | backup
+GK | 12 | B- | bundesliga-2021-dortmund-marwinhitz | backup
+GK | 13 | C | bundesliga-2021-freiburg-benjaminuphoff | backup
+GK | 14 | C | bundesliga-2021-leverkusen-andreylunev | backup
+GK | 15 | C | bundesliga-2021-leipzig-josepmartinez | backup
+GK | 16 | C | bundesliga-2021-frankfurt-jensgrahl | backup
+CB | 1 | A+ | bundesliga-2021-freiburg-nicoschlotterbeck | starter
+CB | 2 | A | bundesliga-2021-bayern-lucashernandez | starter
+CB | 3 | A | bundesliga-2021-leipzig-williorban | starter
+CB | 4 | A | bundesliga-2021-bayern-dayotupamecano | starter
+CB | 5 | A | bundesliga-2021-leipzig-joskogvardiol | starter
+CB | 6 | A- | bundesliga-2021-freiburg-philipplienhart | starter
+CB | 7 | A- | bundesliga-2021-frankfurt-evanndicka | starter
+CB | 8 | A- | bundesliga-2021-leverkusen-jonathantah | starter
+CB | 9 | A- | bundesliga-2021-bayern-niklassule | starter
+CB | 10 | A- | bundesliga-2021-dortmund-manuelakanji | starter
+CB | 11 | A- | bundesliga-2021-dortmund-matshummels | starter
+CB | 12 | A- | bundesliga-2021-leverkusen-edmondtapsoba | starter
+CB | 13 | B+ | bundesliga-2021-union-robinknoche | starter
+CB | 14 | B+ | bundesliga-2021-frankfurt-martinhinteregger | starter
+CB | 15 | B+ | bundesliga-2021-leipzig-mohamedsimakan | starter
+CB | 16 | B+ | bundesliga-2021-leipzig-lukasklostermann | starter
+CB | 17 | B+ | bundesliga-2021-frankfurt-tuta | starter
+CB | 18 | B+ | bundesliga-2021-union-timobaumgartl | starter
+CB | 19 | B+ | bundesliga-2021-union-marvinfriedrich | starter
+CB | 20 | B+ | bundesliga-2021-union-pauljaeckel | starter
+CB | 21 | B+ | bundesliga-2021-leverkusen-odilonkossounou | starter
+CB | 22 | B+ | bundesliga-2021-koln-timohubers | starter
+CB | 23 | B+ | bundesliga-2021-koln-lucakilian | starter
+CB | 24 | B+ | bundesliga-2021-frankfurt-makotohasebe | starter
+CB | 25 | B | bundesliga-2021-freiburg-manuelgulde | starter
+CB | 26 | B | bundesliga-2021-koln-rafaelczichos | starter
+CB | 27 | B- | bundesliga-2021-dortmund-danaxelzagadou | starter
+CB | 28 | C+ | bundesliga-2021-dortmund-marinpongracic | backup
+CB | 29 | C+ | bundesliga-2021-bayern-tanguynianzou | backup
+LB | 1 | A+ | bundesliga-2021-frankfurt-filipkostic | starter
+LB | 2 | A | bundesliga-2021-bayern-alphonsodavies | starter
+LB | 3 | A | bundesliga-2021-freiburg-christiangunter | starter
+LB | 4 | A | bundesliga-2021-dortmund-raphaelguerreiro | starter
+LB | 5 | A- | bundesliga-2021-leipzig-angelino | starter
+LB | 6 | A- | bundesliga-2021-koln-jonashector | starter
+LB | 7 | B+ | bundesliga-2021-union-nikogieelmann | starter
+LB | 8 | B+ | bundesliga-2021-leverkusen-pierohincapie | starter
+LB | 9 | B+ | bundesliga-2021-leverkusen-mitchelbakker | starter
+LB | 10 | B- | bundesliga-2021-leipzig-marcelhalstenberg | backup
+LB | 11 | B- | bundesliga-2021-frankfurt-christopherlenz | backup
+LB | 12 | B- | bundesliga-2021-union-bastianoczipka | backup
+LB | 13 | B- | bundesliga-2021-dortmund-nicoschulz | backup
+LB | 14 | B- | bundesliga-2021-koln-janneshorn | backup
+LB | 15 | C+ | bundesliga-2021-bayern-omarrichards | backup
+RB | 1 | A | bundesliga-2021-bayern-benjaminpavard | starter
+RB | 2 | A- | bundesliga-2021-leverkusen-jeremiefrimpong | starter
+RB | 3 | B+ | bundesliga-2021-leipzig-nordimukiele | starter
+RB | 4 | B+ | bundesliga-2021-union-christophertrimmel | starter
+RB | 5 | B+ | bundesliga-2021-koln-bennoschmitz | starter
+RB | 6 | B+ | bundesliga-2021-freiburg-lukaskubler | starter
+RB | 7 | B+ | bundesliga-2021-dortmund-thomasmeunier | starter
+RB | 8 | B+ | bundesliga-2021-union-julianryerson | starter
+RB | 9 | B | bundesliga-2021-leipzig-benjaminhenrichs | starter
+RB | 10 | B | bundesliga-2021-frankfurt-ansgarknauff | starter
+RB | 11 | B | bundesliga-2021-frankfurt-timothychandler | starter
+RB | 12 | B- | bundesliga-2021-freiburg-jonathanschmid | backup
+RB | 13 | B- | bundesliga-2021-frankfurt-dannydacosta | backup
+RB | 14 | B- | bundesliga-2021-koln-kingsleyehizibue | backup
+RB | 15 | C+ | bundesliga-2021-bayern-josipstanisic | backup
+RB | 16 | C+ | bundesliga-2021-dortmund-felixpasslack | backup
+RB | 17 | C | bundesliga-2021-leverkusen-timothyfosumensah | backup
+DM | 1 | S | bundesliga-2021-bayern-joshuakimmich | starter
+DM | 2 | A- | bundesliga-2021-koln-ellyesskhiri | starter
+DM | 3 | B+ | bundesliga-2021-leverkusen-robertandrich | starter
+DM | 4 | B+ | bundesliga-2021-freiburg-nicolashofler | starter
+DM | 5 | B+ | bundesliga-2021-leipzig-kevinkampl | starter
+DM | 6 | B+ | bundesliga-2021-union-ranikhedira | starter
+DM | 7 | B+ | bundesliga-2021-dortmund-emrecan | starter
+DM | 8 | B+ | bundesliga-2021-koln-salihozcan | starter
+DM | 9 | B+ | bundesliga-2021-leverkusen-charlesaranguiz | starter
+DM | 10 | B+ | bundesliga-2021-dortmund-axelwitsel | starter
+DM | 11 | B+ | bundesliga-2021-frankfurt-kristijanjakic | starter
+DM | 12 | B | bundesliga-2021-leipzig-tyleradams | starter
+DM | 13 | B | bundesliga-2021-frankfurt-sebastianrode | starter
+DM | 14 | C+ | bundesliga-2021-freiburg-yannikkeitel | backup
+DM | 15 | C+ | bundesliga-2021-bayern-marcroca | backup
+CM | 1 | A | bundesliga-2021-bayern-leongoretzka | starter
+CM | 2 | A | bundesliga-2021-dortmund-judebellingham | starter
+CM | 3 | A- | bundesliga-2021-leipzig-konradlaimer | starter
+CM | 4 | B+ | bundesliga-2021-frankfurt-djibrilsow | starter
+CM | 5 | B+ | bundesliga-2021-union-grischapromel | starter
+CM | 6 | B+ | bundesliga-2021-leverkusen-keremdemirbay | starter
+CM | 7 | B+ | bundesliga-2021-bayern-marcelsabitzer | starter
+CM | 8 | B+ | bundesliga-2021-dortmund-mahmouddahoud | starter
+CM | 9 | B+ | bundesliga-2021-freiburg-maximilianeggestein | starter
+CM | 10 | B+ | bundesliga-2021-leipzig-amadouhaidara | starter
+CM | 11 | B+ | bundesliga-2021-union-genkiharaguchi | starter
+CM | 12 | B+ | bundesliga-2021-koln-dejanljubicic | starter
+CM | 13 | B | bundesliga-2021-leverkusen-exequielpalacios | starter
+CM | 14 | B | bundesliga-2021-freiburg-janikhaberer | backup
+CM | 15 | B | bundesliga-2021-frankfurt-ajdinhrustic | backup
+CM | 16 | B- | bundesliga-2021-bayern-corentintolisso | backup
+CM | 17 | C+ | bundesliga-2021-union-kevinmohwald | backup
+CAM | 1 | S | bundesliga-2021-bayern-thomasmuller | starter
+CAM | 2 | A+ | bundesliga-2021-leipzig-christophernkunku | starter
+CAM | 3 | A | bundesliga-2021-dortmund-marcoreus | starter
+CAM | 4 | A | bundesliga-2021-leverkusen-florianwirtz | starter
+CAM | 5 | B+ | bundesliga-2021-dortmund-julianbrandt | starter
+CAM | 6 | B+ | bundesliga-2021-leipzig-emilforsberg | starter
+CAM | 7 | B+ | bundesliga-2021-leipzig-daniolmo | backup
+CAM | 8 | B+ | bundesliga-2021-bayern-jamalmusiala | starter
+CAM | 9 | B+ | bundesliga-2021-koln-markuth | starter
+CAM | 10 | B+ | bundesliga-2021-frankfurt-daichikamada | starter
+CAM | 11 | B+ | bundesliga-2021-frankfurt-jesperlindstrm | starter
+CAM | 12 | B+ | bundesliga-2021-freiburg-jeongwooyeong | starter
+CAM | 13 | B | bundesliga-2021-koln-ondrejduda | starter
+CAM | 14 | B- | bundesliga-2021-leverkusen-nadiemamiri | backup
+LW | 1 | A | bundesliga-2021-freiburg-vincenzogrifo | starter
+LW | 2 | A | bundesliga-2021-bayern-leroysane | starter
+LW | 3 | A- | bundesliga-2021-bayern-kingsleycoman | starter
+LW | 4 | A- | bundesliga-2021-leipzig-dominikszoboszlai | starter
+LW | 5 | B+ | bundesliga-2021-koln-floriankainz | starter
+LW | 6 | B | bundesliga-2021-dortmund-thorganhazard | starter
+LW | 7 | B | bundesliga-2021-dortmund-giovannireyna | backup
+LW | 8 | B | bundesliga-2021-leverkusen-amineadli | starter
+LW | 9 | B | bundesliga-2021-leverkusen-paulinho | starter
+LW | 10 | B | bundesliga-2021-freiburg-kevinschade | backup
+LW | 11 | B- | bundesliga-2021-koln-louisschaub | backup
+LW | 12 | B- | bundesliga-2021-frankfurt-jenspetterhauge | backup
+RW | 1 | A+ | bundesliga-2021-bayern-sergegnabry | starter
+RW | 2 | A+ | bundesliga-2021-leverkusen-moussadiaby | starter
+RW | 3 | B+ | bundesliga-2021-freiburg-rolandsallai | starter
+RW | 4 | B | bundesliga-2021-dortmund-mariuswolf | starter
+RW | 5 | B | bundesliga-2021-koln-janthielmann | starter
+RW | 6 | B- | bundesliga-2021-leverkusen-karimbellarabi | backup
+RW | 7 | C+ | bundesliga-2021-koln-kingsleyschindler | backup
+ST | 1 | S | bundesliga-2021-bayern-robertlewandowski | starter
+ST | 2 | A+ | bundesliga-2021-dortmund-erlinghaaland | starter
+ST | 3 | A+ | bundesliga-2021-leverkusen-patrikschick | starter
+ST | 4 | A | bundesliga-2021-leipzig-andresilva | starter
+ST | 5 | A- | bundesliga-2021-koln-anthonymodeste | starter
+ST | 6 | A- | bundesliga-2021-union-taiwoawoniyi | starter
+ST | 7 | B+ | bundesliga-2021-union-maxkruse | starter
+ST | 8 | B+ | bundesliga-2021-dortmund-donyellmalen | starter
+ST | 9 | B+ | bundesliga-2021-freiburg-lucasholer | starter
+ST | 10 | B+ | bundesliga-2021-leverkusen-lucasalario | backup
+ST | 11 | B+ | bundesliga-2021-frankfurt-rafaelborre | starter
+ST | 12 | B+ | bundesliga-2021-union-sheraldobecker | starter
+ST | 13 | B | bundesliga-2021-leipzig-yussufpoulsen | starter
+ST | 14 | B | bundesliga-2021-freiburg-nilspetersen | backup
+ST | 15 | B | bundesliga-2021-freiburg-ermedindemirovic | starter
+ST | 16 | B | bundesliga-2021-union-andreasvoglsammer | backup
+ST | 17 | B | bundesliga-2021-koln-sebastianandersson | starter
+ST | 18 | B | bundesliga-2021-bayern-ericmaximchoupomoting | backup
+ST | 19 | B- | bundesliga-2021-frankfurt-goncalopaciencia | backup
+ST | 20 | C+ | bundesliga-2021-dortmund-steffentigges | backup
+## 변경 선수 (name | ID | 기존 position/tier/rank/role -> 확정값)
+Kevin Trapp | bundesliga-2021-frankfurt-kevintrapp | GK/A/3/starter -> GK/A/2/starter
+Péter Gulácsi | bundesliga-2021-leipzig-petergulacsi | GK/A-/4/starter -> GK/A/3/starter
+Gregor Kobel | bundesliga-2021-dortmund-gregorkobel | GK/A-/6/starter -> GK/A-/4/starter
+Mark Flekken | bundesliga-2021-freiburg-markflekken | GK/A/2/starter -> GK/A-/5/starter
+Lukáš Hrádecký | bundesliga-2021-leverkusen-lukashradecky | GK/A-/5/starter -> GK/A-/6/starter
+Marvin Schwäbe | bundesliga-2021-koln-marvinschwabe | GK/B+/8/starter -> GK/B+/7/starter
+Andreas Luthe | bundesliga-2021-union-andreasluthe | GK/B+/7/starter -> GK/B+/8/starter
+Timo Horn | bundesliga-2021-koln-timohorn | GK/B/9/starter -> GK/B/9/backup
+Lucas Hernández | bundesliga-2021-bayern-lucashernandez | CB/A/7/starter -> CB/A/2/starter
+Willi Orbán | bundesliga-2021-leipzig-williorban | CB/A/5/starter -> CB/A/3/starter
+Dayot Upamecano | bundesliga-2021-bayern-dayotupamecano | CB/A-/11/starter -> CB/A/4/starter
+Joško Gvardiol | bundesliga-2021-leipzig-joskogvardiol | CB/A/6/starter -> CB/A/5/starter
+Philipp Lienhart | bundesliga-2021-freiburg-philipplienhart | CB/A/3/starter -> CB/A-/6/starter
+Evan N'Dicka | bundesliga-2021-frankfurt-evanndicka | CB/A/4/starter -> CB/A-/7/starter
+Jonathan Tah | bundesliga-2021-leverkusen-jonathantah | CB/A/2/starter -> CB/A-/8/starter
+Niklas Süle | bundesliga-2021-bayern-niklassule | CB/A/8/starter -> CB/A-/9/starter
+Mats Hummels | bundesliga-2021-dortmund-matshummels | CB/B+/20/starter -> CB/A-/11/starter
+Robin Knoche | bundesliga-2021-union-robinknoche | CB/A-/9/starter -> CB/B+/13/starter
+Martin Hinteregger | bundesliga-2021-frankfurt-martinhinteregger | CB/B+/15/starter -> CB/B+/14/starter
+Mohamed Simakan | bundesliga-2021-leipzig-mohamedsimakan | CB/B+/17/starter -> CB/B+/15/starter
+Lukas Klostermann | bundesliga-2021-leipzig-lukasklostermann | CB/B+/22/starter -> CB/B+/16/starter
+Tuta | bundesliga-2021-frankfurt-tuta | CB/B+/13/starter -> CB/B+/17/starter
+Timo Baumgartl | bundesliga-2021-union-timobaumgartl | CB/B+/16/starter -> CB/B+/18/starter
+Marvin Friedrich | bundesliga-2021-union-marvinfriedrich | CB/B+/23/starter -> CB/B+/19/starter
+Paul Jaeckel | bundesliga-2021-union-pauljaeckel | CB/B+/18/starter -> CB/B+/20/starter
+Odilon Kossounou | bundesliga-2021-leverkusen-odilonkossounou | CB/B+/19/starter -> CB/B+/21/starter
+Timo Hübers | bundesliga-2021-koln-timohubers | CB/B+/21/starter -> CB/B+/22/starter
+Luca Kilian | bundesliga-2021-koln-lucakilian | CB/B+/14/starter -> CB/B+/23/starter
+Manuel Gulde | bundesliga-2021-freiburg-manuelgulde | CB/B/26/starter -> CB/B/25/starter
+Rafael Czichos | bundesliga-2021-koln-rafaelczichos | CB/B/25/starter -> CB/B/26/starter
+Alphonso Davies | bundesliga-2021-bayern-alphonsodavies | LB/A/3/starter -> LB/A/2/starter
+Christian Günter | bundesliga-2021-freiburg-christiangunter | LB/A/2/starter -> LB/A/3/starter
+Raphaël Guerreiro | bundesliga-2021-dortmund-raphaelguerreiro | LB/A-/6/starter -> LB/A/4/starter
+Jonas Hector | bundesliga-2021-koln-jonashector | LB/A-/4/starter -> LB/A-/6/starter
+Marcel Halstenberg | bundesliga-2021-leipzig-marcelhalstenberg | LB/B-/13/backup -> LB/B-/10/backup
+Christopher Lenz | bundesliga-2021-frankfurt-christopherlenz | LB/B-/12/backup -> LB/B-/11/backup
+Bastian Oczipka | bundesliga-2021-union-bastianoczipka | LB/B-/10/backup -> LB/B-/12/backup
+Nico Schulz | bundesliga-2021-dortmund-nicoschulz | LB/B-/11/backup -> LB/B-/13/backup
+Benjamin Pavard | bundesliga-2021-bayern-benjaminpavard | RB/A-/2/starter -> RB/A/1/starter
+Jeremie Frimpong | bundesliga-2021-leverkusen-jeremiefrimpong | RB/A/1/starter -> RB/A-/2/starter
+Nordi Mukiele | bundesliga-2021-leipzig-nordimukiele | RB/B+/6/starter -> RB/B+/3/starter
+Christopher Trimmel | bundesliga-2021-union-christophertrimmel | RB/B+/5/starter -> RB/B+/4/starter
+Benno Schmitz | bundesliga-2021-koln-bennoschmitz | RB/B+/3/starter -> RB/B+/5/starter
+Lukas Kübler | bundesliga-2021-freiburg-lukaskubler | RB/B+/4/starter -> RB/B+/6/starter
+Benjamin Henrichs | bundesliga-2021-leipzig-benjaminhenrichs | RB/B/11/starter -> RB/B/9/starter
+Ansgar Knauff | bundesliga-2021-frankfurt-ansgarknauff | RB/B+/9/starter -> RB/B/10/starter
+Timothy Chandler | bundesliga-2021-frankfurt-timothychandler | RB/B/10/starter -> RB/B/11/starter
+Jonathan Schmid | bundesliga-2021-freiburg-jonathanschmid | RB/B-/15/backup -> RB/B-/12/backup
+Danny da Costa | bundesliga-2021-frankfurt-dannydacosta | RB/B-/12/backup -> RB/B-/13/backup
+Kingsley Ehizibue | bundesliga-2021-koln-kingsleyehizibue | RB/B-/13/backup -> RB/B-/14/backup
+Josip Stanišić | bundesliga-2021-bayern-josipstanisic | RB/B-/14/backup -> RB/C+/15/backup
+Timothy Fosu-Mensah | bundesliga-2021-leverkusen-timothyfosumensah | RB/null/null/backup -> RB/C/17/backup
+Joshua Kimmich | bundesliga-2021-bayern-joshuakimmich | DM/A+/1/starter -> DM/S/1/starter
+Robert Andrich | bundesliga-2021-leverkusen-robertandrich | DM/B+/9/starter -> DM/B+/3/starter
+Kevin Kampl | bundesliga-2021-leipzig-kevinkampl | DM/B+/6/starter -> DM/B+/5/starter
+Rani Khedira | bundesliga-2021-union-ranikhedira | DM/B+/3/starter -> DM/B+/6/starter
+Emre Can | bundesliga-2021-dortmund-emrecan | DM/B+/10/starter -> DM/B+/7/starter
+Salih Özcan | bundesliga-2021-koln-salihozcan | DM/B+/5/starter -> DM/B+/8/starter
+Charles Aránguiz | bundesliga-2021-leverkusen-charlesaranguiz | DM/B+/11/starter -> DM/B+/9/starter
+Axel Witsel | bundesliga-2021-dortmund-axelwitsel | DM/B+/7/starter -> DM/B+/10/starter
+Kristijan Jakić | bundesliga-2021-frankfurt-kristijanjakic | DM/B+/8/starter -> DM/B+/11/starter
+Leon Goretzka | bundesliga-2021-bayern-leongoretzka | CM/A-/2/starter -> CM/A/1/starter
+Jude Bellingham | bundesliga-2021-dortmund-judebellingham | CM/A/1/starter -> CM/A/2/starter
+Konrad Laimer | bundesliga-2021-leipzig-konradlaimer | CM/B+/11/starter -> CM/A-/3/starter
+Grischa Prömel | bundesliga-2021-union-grischapromel | CM/B+/3/starter -> CM/B+/5/starter
+Marcel Sabitzer | bundesliga-2021-bayern-marcelsabitzer | CM/B-/15/starter -> CM/B+/7/starter
+Mahmoud Dahoud | bundesliga-2021-dortmund-mahmouddahoud | CM/B+/9/starter -> CM/B+/8/starter
+Maximilian Eggestein | bundesliga-2021-freiburg-maximilianeggestein | CM/B+/5/starter -> CM/B+/9/starter
+Genki Haraguchi | bundesliga-2021-union-genkiharaguchi | CM/B+/7/starter -> CM/B+/11/starter
+Dejan Ljubičić | bundesliga-2021-koln-dejanljubicic | CM/B+/8/starter -> CM/B+/12/starter
+Exequiel Palacios | bundesliga-2021-leverkusen-exequielpalacios | CM/B/12/starter -> CM/B/13/starter
+Ajdin Hrustić | bundesliga-2021-frankfurt-ajdinhrustic | CM/B/13/backup -> CM/B/15/backup
+Thomas Müller | bundesliga-2021-bayern-thomasmuller | CAM/A+/2/starter -> CAM/S/1/starter
+Christopher Nkunku | bundesliga-2021-leipzig-christophernkunku | CAM/A+/1/starter -> CAM/A+/2/starter
+Julian Brandt | bundesliga-2021-dortmund-julianbrandt | CAM/B+/9/starter -> CAM/B+/5/starter
+Emil Forsberg | bundesliga-2021-leipzig-emilforsberg | CAM/B+/10/starter -> CAM/B+/6/starter
+Dani Olmo | bundesliga-2021-leipzig-daniolmo | CAM/B/13/backup -> CAM/B+/7/backup
+Jamal Musiala | bundesliga-2021-bayern-jamalmusiala | CAM/B+/11/starter -> CAM/B+/8/starter
+Mark Uth | bundesliga-2021-koln-markuth | CAM/B+/6/starter -> CAM/B+/9/starter
+Daichi Kamada | bundesliga-2021-frankfurt-daichikamada | CAM/B+/7/starter -> CAM/B+/10/starter
+Jesper Lindstrøm | bundesliga-2021-frankfurt-jesperlindstrm | CAM/B+/5/starter -> CAM/B+/11/starter
+Jeong Woo-yeong | bundesliga-2021-freiburg-jeongwooyeong | CAM/B+/8/starter -> CAM/B+/12/starter
+Ondrej Duda | bundesliga-2021-koln-ondrejduda | CAM/B/12/starter -> CAM/B/13/starter
+Leroy Sané | bundesliga-2021-bayern-leroysane | LW/A-/2/starter -> LW/A/2/starter
+Kingsley Coman | bundesliga-2021-bayern-kingsleycoman | LW/B+/4/starter -> LW/A-/3/starter
+Dominik Szoboszlai | bundesliga-2021-leipzig-dominikszoboszlai | LW/B+/5/starter -> LW/A-/4/starter
+Florian Kainz | bundesliga-2021-koln-floriankainz | LW/B+/3/starter -> LW/B+/5/starter
+Thorgan Hazard | bundesliga-2021-dortmund-thorganhazard | LW/B-/9/starter -> LW/B/6/starter
+Giovanni Reyna | bundesliga-2021-dortmund-giovannireyna | LW/B-/12/backup -> LW/B/7/backup
+Amine Adli | bundesliga-2021-leverkusen-amineadli | LW/B/7/starter -> LW/B/8/starter
+Paulinho | bundesliga-2021-leverkusen-paulinho | LW/B/6/starter -> LW/B/9/starter
+Kevin Schade | bundesliga-2021-freiburg-kevinschade | LW/B/8/backup -> LW/B/10/backup
+Jens Petter Hauge | bundesliga-2021-frankfurt-jenspetterhauge | LW/B-/10/backup -> LW/B-/12/backup
+Serge Gnabry | bundesliga-2021-bayern-sergegnabry | RW/A/2/starter -> RW/A+/1/starter
+Moussa Diaby | bundesliga-2021-leverkusen-moussadiaby | RW/A/1/starter -> RW/A+/2/starter
+Roland Sallai | bundesliga-2021-freiburg-rolandsallai | RW/B+/4/starter -> RW/B+/3/starter
+Marius Wolf | bundesliga-2021-dortmund-mariuswolf | RW/B/5/starter -> RW/B/4/starter
+Jan Thielmann | bundesliga-2021-koln-janthielmann | RW/B/6/starter -> RW/B/5/starter
+Karim Bellarabi | bundesliga-2021-leverkusen-karimbellarabi | RW/B-/7/backup -> RW/B-/6/backup
+Kingsley Schindler | bundesliga-2021-koln-kingsleyschindler | RW/C+/8/backup -> RW/C+/7/backup
+Erling Haaland | bundesliga-2021-dortmund-erlinghaaland | ST/A+/3/starter -> ST/A+/2/starter
+Patrik Schick | bundesliga-2021-leverkusen-patrikschick | ST/A+/2/starter -> ST/A+/3/starter
+André Silva | bundesliga-2021-leipzig-andresilva | ST/A-/6/starter -> ST/A/4/starter
+Anthony Modeste | bundesliga-2021-koln-anthonymodeste | ST/A/4/starter -> ST/A-/5/starter
+Taiwo Awoniyi | bundesliga-2021-union-taiwoawoniyi | ST/A-/5/starter -> ST/A-/6/starter
+Max Kruse | bundesliga-2021-union-maxkruse | ST/B+/10/starter -> ST/B+/7/starter
+Donyell Malen | bundesliga-2021-dortmund-donyellmalen | ST/B+/9/starter -> ST/B+/8/starter
+Lucas Höler | bundesliga-2021-freiburg-lucasholer | ST/B+/7/starter -> ST/B+/9/starter
+Lucas Alario | bundesliga-2021-leverkusen-lucasalario | ST/B/14/backup -> ST/B+/10/backup
+Rafael Borré | bundesliga-2021-frankfurt-rafaelborre | ST/B+/8/starter -> ST/B+/11/starter
+Sheraldo Becker | bundesliga-2021-union-sheraldobecker | RW/B+/3/starter -> ST/B+/12/starter
+Yussuf Poulsen | bundesliga-2021-leipzig-yussufpoulsen | ST/B/11/starter -> ST/B/13/starter
+Nils Petersen | bundesliga-2021-freiburg-nilspetersen | ST/B/15/backup -> ST/B/14/backup
+Ermedin Demirović | bundesliga-2021-freiburg-ermedindemirovic | ST/B/12/starter -> ST/B/15/starter
+Andreas Voglsammer | bundesliga-2021-union-andreasvoglsammer | ST/B/13/backup -> ST/B/16/backup
+Sebastian Andersson | bundesliga-2021-koln-sebastianandersson | ST/B-/16/starter -> ST/B/17/starter
+Eric Maxim Choupo-Moting | bundesliga-2021-bayern-ericmaximchoupomoting | ST/B-/18/backup -> ST/B/18/backup
+Gonçalo Paciência | bundesliga-2021-frankfurt-goncalopaciencia | ST/B-/17/backup -> ST/B-/19/backup
+Steffen Tigges | bundesliga-2021-dortmund-steffentigges | ST/C+/19/backup -> ST/C+/20/backup
+## 포지션/후보 조정
+bundesliga-2021-union-sheraldobecker: RW -> ST (우니온의 3-5-2/3-1-4-2 투톱 중 측면 채널을 공략하는 세컨드 포워드, 윙어 역할과 분리).
+bundesliga-2021-koln-timohorn: starter -> backup (전반기 주전이었으나 슈베베가 시즌 내 주전 자리를 차지). 신규·제외 선수 없음. 기존 실제 복수 주전 슬롯 및 시즌 중 교체 선수는 보존, 팀별 22명 상한 및 후보 규칙 유지.
+포지션 경계: Kostić은 좌측 윙백이므로 LB 유지, Knauff는 우측 윙백 RB 유지, Nkunku는 높은 중앙 10번/세컨드 스트라이커 하이브리드로 CAM 유지(정확한 시즌 전체 슬롯 비율 미확보). Szoboszlai는 2021-22 좌측과 중앙 혼용, LW 유지; Hincapié LB/CB 중 LB 활용 인정; Malen은 중앙/좌측 혼용, ST 유지. 실제 경기별 모든 포지션 빈도는 미확인.
+## 감독 확정 (rank | tier | managerId | club | name | matches | Best Manager | 기존 rank/tier | 근거)
+1 | A+ | m-club-77aaf000443d09a6 | koln | Steffen Baumgart | 33 | true | 3/A+ | 강등 플레이오프 직후의 전력으로 7위, 33경기 49점; 높은 압박과 빠른 크로스·모데스트 활용, 기대치 대비 가장 큰 개선. | tactic: 기록된 선발 포메이션 33/33경기: 4-1-3-2 13회, 4-2-3-1 13회, 4-4-2 Diamond 6회, 4-3-3 Defending 1회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+2 | A+ | m-club-e3c370dfaccc0993 | freiburg | Christian Streich | 34 | false | 2/A+ | 34경기 55점 6위; 4-2-3-1/3-4-3 전환, 세트피스와 수비 조직, 슐로터베크 등 성장. 11Freunde 감독단상 1위. | tactic: 기록된 선발 포메이션 34/34경기: 4-2-3-1 14회, 3-4-3 11회, 4-4-2 double 6 6회, 3-5-2 1회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+3 | A+ | m-club-1e1ea74c74297664 | union | Urs Fischer | 34 | false | 1/S | 34경기 57점 5위; 제한된 자원과 겨울 이탈에도 3백·빠른 전환·세트피스 체계 유지. | tactic: 기록된 선발 포메이션 34/34경기: 3-1-4-2 18회, 3-4-1-2 8회, 3-5-2 flat 4회, 5-3-2 3회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+4 | A+ | m-club-8c65ae6da8243559 | leipzig | Domenico Tedesco | 20 | false | 5/A | 20경기 40점, 3-4-1-2 및 중앙 공격 연결로 반등. 짧은 기간과 강한 선수층 감안. | tactic: 기록된 선발 포메이션 20/20경기: 3-4-1-2 12회, 3-1-4-2 3회, 3-4-2-1 2회, 3-4-3 2회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+5 | A | m-club-a76a38e8110aec5a | bayern | Julian Nagelsmann | 32 | false | 4/A | 32경기 71점, 높은 공격 생산성과 4-2-3-1/3백 변형; 기존 압도적 전력 대비 수비 전환 및 후반 일관성은 제한. | tactic: 기록된 선발 포메이션 32/32경기: 4-2-3-1 21회, 3-4-2-1 8회, 3-4-3 1회, 4-1-4-1 1회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+6 | A | m-club-1ea3747672cd52f0 | leverkusen | Gerardo Seoane | 34 | false | 6/A | 34경기 64점 3위, 80득점; 비르츠·디아비·시크의 빠른 전환과 공격적 풀백 활용, 수비 불안 감안. | tactic: 기록된 선발 포메이션 34/34경기: 4-2-3-1 26회, 4-4-2 double 6 4회, 5-3-2 2회, 3-4-2-1 1회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+7 | B+ | m-club-624347429d2cb61e | dortmund | Marco Rose | 34 | false | 7/B+ | 34경기 69점 2위, 85득점이나 52실점, 압박과 수비 전환의 불일치 및 부상 대응 한계. | tactic: 기록된 선발 포메이션 34/34경기: 4-2-3-1 12회, 4-3-3 Attacking 7회, 3-4-2-1 6회, 4-4-2 Diamond 3회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+8 | B- | m-club-38f06f4436f8e325 | frankfurt | Oliver Glasner | 34 | false | 8/B- | 34경기 42점 11위; 3-4-2-1과 전환 구조 정착에도 리그 공격·결과 일관성 미흡. 유럽 성과 미가산. | tactic: 기록된 선발 포메이션 34/34경기: 3-4-2-1 19회, 3-4-1-2 4회, 4-2-3-1 4회, 3-5-2 flat 3회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+9 | C+ | m-club-e13730b871768f35 | leipzig | Jesse Marsch | 12 | false | 9/C+ | 12경기 18점, 전력 기대치 미달 및 압박 체계와 선수 역할 부조화, 중도 교체. | tactic: 기록된 선발 포메이션 12/12경기: 4-2-3-1 6회, 3-4-2-1 3회, 3-4-1-2 2회, 5-4-1 1회. 선발 배치이며 경기 중 실제 전술·대응과 구분.
+감독 제외(순위/티어 없음, 경기 기록 보존): m-club-caf75e03aca9e462 / bayern / 2경기; m-dfb-andrepawlak / koln / 1경기; m-dfb-achimbeierlorzer-1967-11-20 / leipzig / 1경기; m-dfb-marcokurth-1978-08-18 / leipzig / 1경기
+Best Manager: m-club-77aaf000443d09a6 | Steffen Baumgart | A+ rank 1. 전력 대비 개선을 우선; Streich와 Fischer의 근소한 차이, 동시대 감독단상은 Streich 우위였으나 독립 리그 상대평가에서 Köln의 상승폭을 더 높게 평가. World Manager 통합 등급/순위 변경 없음.
+## 대표 포메이션 및 Best XI
+4-2-3-1 (GK, RB, CB×2, LB, DM, CM, CAM, LW, RW, ST). Kostić는 주 포지션 LB(윙백)에서 LW 전술 슬롯으로 배치; Pavard의 안정적 우측 수비와 Günter의 오버래핑, Kimmich/Bellingham의 균형, Müller의 하프스페이스와 Diaby의 우측 침투, Lewandowski 마무리. Nkunku는 당해 시즌 최고 수준이나 3시즌 가중 및 중앙 경쟁에서 Müller에 근소 열세; Kostić의 좌측 폭과 전달 능력 때문에 Grifo 대신 선택. 동일 선수 중복 없음. primaryPosition과 tactical slot을 별도로 저장하고 슬롯 동일성 강제 검증이 있으면 정상적인 슬롯 허용 규칙과 대조; 다른 시즌 규칙 변경 금지.
+GK | bundesliga-2021-bayern-manuelneuer | Manuel Neuer | primaryPosition=GK | tier=A+ | rank=1
+CB | bundesliga-2021-freiburg-nicoschlotterbeck | Nico Schlotterbeck | primaryPosition=CB | tier=A+ | rank=1
+CB | bundesliga-2021-leipzig-williorban | Willi Orbán | primaryPosition=CB | tier=A | rank=3
+LB | bundesliga-2021-freiburg-christiangunter | Christian Günter | primaryPosition=LB | tier=A | rank=3
+RB | bundesliga-2021-bayern-benjaminpavard | Benjamin Pavard | primaryPosition=RB | tier=A | rank=1
+DM | bundesliga-2021-bayern-joshuakimmich | Joshua Kimmich | primaryPosition=DM | tier=S | rank=1
+CM | bundesliga-2021-dortmund-judebellingham | Jude Bellingham | primaryPosition=CM | tier=A | rank=2
+CAM | bundesliga-2021-bayern-thomasmuller | Thomas Müller | primaryPosition=CAM | tier=S | rank=1
+LW | bundesliga-2021-frankfurt-filipkostic | Filip Kostić | primaryPosition=LB | tier=A+ | rank=1
+RW | bundesliga-2021-leverkusen-moussadiaby | Moussa Diaby | primaryPosition=RW | tier=A+ | rank=2
+ST | bundesliga-2021-bayern-robertlewandowski | Robert Lewandowski | primaryPosition=ST | tier=S | rank=1
+## Competition Top Class 및 World Collection 소스 자격
+최종 자격 전체(S/A+/A/A-):
+bundesliga-2021-bayern-manuelneuer | GK | A+ | 1
+bundesliga-2021-frankfurt-kevintrapp | GK | A | 2
+bundesliga-2021-leipzig-petergulacsi | GK | A | 3
+bundesliga-2021-dortmund-gregorkobel | GK | A- | 4
+bundesliga-2021-freiburg-markflekken | GK | A- | 5
+bundesliga-2021-leverkusen-lukashradecky | GK | A- | 6
+bundesliga-2021-freiburg-nicoschlotterbeck | CB | A+ | 1
+bundesliga-2021-bayern-lucashernandez | CB | A | 2
+bundesliga-2021-leipzig-williorban | CB | A | 3
+bundesliga-2021-bayern-dayotupamecano | CB | A | 4
+bundesliga-2021-leipzig-joskogvardiol | CB | A | 5
+bundesliga-2021-freiburg-philipplienhart | CB | A- | 6
+bundesliga-2021-frankfurt-evanndicka | CB | A- | 7
+bundesliga-2021-leverkusen-jonathantah | CB | A- | 8
+bundesliga-2021-bayern-niklassule | CB | A- | 9
+bundesliga-2021-dortmund-manuelakanji | CB | A- | 10
+bundesliga-2021-dortmund-matshummels | CB | A- | 11
+bundesliga-2021-leverkusen-edmondtapsoba | CB | A- | 12
+bundesliga-2021-frankfurt-filipkostic | LB | A+ | 1
+bundesliga-2021-bayern-alphonsodavies | LB | A | 2
+bundesliga-2021-freiburg-christiangunter | LB | A | 3
+bundesliga-2021-dortmund-raphaelguerreiro | LB | A | 4
+bundesliga-2021-leipzig-angelino | LB | A- | 5
+bundesliga-2021-koln-jonashector | LB | A- | 6
+bundesliga-2021-bayern-benjaminpavard | RB | A | 1
+bundesliga-2021-leverkusen-jeremiefrimpong | RB | A- | 2
+bundesliga-2021-bayern-joshuakimmich | DM | S | 1
+bundesliga-2021-koln-ellyesskhiri | DM | A- | 2
+bundesliga-2021-bayern-leongoretzka | CM | A | 1
+bundesliga-2021-dortmund-judebellingham | CM | A | 2
+bundesliga-2021-leipzig-konradlaimer | CM | A- | 3
+bundesliga-2021-bayern-thomasmuller | CAM | S | 1
+bundesliga-2021-leipzig-christophernkunku | CAM | A+ | 2
+bundesliga-2021-dortmund-marcoreus | CAM | A | 3
+bundesliga-2021-leverkusen-florianwirtz | CAM | A | 4
+bundesliga-2021-freiburg-vincenzogrifo | LW | A | 1
+bundesliga-2021-bayern-leroysane | LW | A | 2
+bundesliga-2021-bayern-kingsleycoman | LW | A- | 3
+bundesliga-2021-leipzig-dominikszoboszlai | LW | A- | 4
+bundesliga-2021-bayern-sergegnabry | RW | A+ | 1
+bundesliga-2021-leverkusen-moussadiaby | RW | A+ | 2
+bundesliga-2021-bayern-robertlewandowski | ST | S | 1
+bundesliga-2021-dortmund-erlinghaaland | ST | A+ | 2
+bundesliga-2021-leverkusen-patrikschick | ST | A+ | 3
+bundesliga-2021-leipzig-andresilva | ST | A | 4
+bundesliga-2021-koln-anthonymodeste | ST | A- | 5
+bundesliga-2021-union-taiwoawoniyi | ST | A- | 6
+신규 진입: bundesliga-2021-dortmund-matshummels B+->A-; bundesliga-2021-leipzig-konradlaimer B+->A-; bundesliga-2021-bayern-kingsleycoman B+->A-; bundesliga-2021-leipzig-dominikszoboszlai B+->A-
+이탈: bundesliga-2021-union-robinknoche A-->B+
+기존 bundesliga sourceEligibility 항목 미존재 확인: 이번 확정 전체를 소스 자격으로 등록하고 다른 대회 자격과 합집합으로 처리. 다른 대회 소스 자격이 남으면 World 후보 자체 삭제 금지. canonical World ID는 이름+생년월일 및 기존 alias로 연결. S/A+ 집계는 기존 worldClassCount 필드 의미에 맞추되 World Class 실제 선정, World Best XI, Hall of Fame 및 World Manager의 독립 평가를 수정하지 않는다.
+## 주요 판단 근거
+레반도프스키 35/41/34골의 세 시즌 생산성은 독보적 S. 킴미히는 후방 전개와 압박 저항, 2021-22 11도움으로 S; 뮐러는 3시즌 연속 리그 최고 수준의 창조성과 공간 활용 S. 은쿤쿠는 리그 20골 13도움 및 시즌 MVP, 기존 두 시즌 대비 급상승으로 A+; 당해 시즌 최고 선수와 3시즌 가중 평가는 구분. 홀란은 22골 및 앞선 두 시즌의 탁월한 득점력으로 시크보다 상위 A+. 시크 24골의 2021-22와 이전 기여를 종합 A+.
+CB: 슐로터베크의 전진 패스·대인 방어·32선발 및 득점 기여를 A+로 평가. 오르반의 지휘와 공중볼, 에르난데스의 커버링·대인 방어, 우파메카노의 앞선 라이프치히 활약 및 불안정성, 그바르디올의 급성장을 종합. 타와 리엔하르트는 좋은 시즌이나 세 시즌 가중에서 A-. 훔멜스는 현재 하락에도 이전 두 시즌 기여로 A-.
+GK: 노이어의 스위핑·빌드업·이전 시즌 지속성을 우선; 트라프 및 굴라치의 장기 안정성, 코벨과 플레컨의 당해 개선 및 이전 표본을 구분. LB: 코스티치의 찬스 창출과 장기 생산성 A+; 귄터 3060분과 9도움, 데이비스의 압박 탈출과 이전 시즌, 게헤이루의 기술/공격 기여 A. RB 파바르의 세 시즌 안정성 우선, 프림퐁의 급성장과 부상 공백 A-. DM 스키리의 볼 회수와 이전 두 시즌 지속성. CM 고레츠카의 이전 활약과 벨링엄의 32선발·양방향 기여, 라이머의 부상 복귀와 압박 가치. 자비처는 현재 제한적이지만 라이프치히 이전 두 시즌 반영.
+LW 그리포와 사네의 창출·개인 돌파 차이를 비교; 코망과 소보슬러이의 기용량 및 이전 활약을 A-로 반영. RW 그나브리의 14골과 직전 두 시즌 득점 지속성, 디아비 13골 12도움으로 둘 모두 A+; XI는 디아비의 실제 시즌 전환 창출과 균형 선택. ST 안드레 실바는 당해 11골 및 전년 28골로 A, 모데스트와 아워니이는 당해 20/15골에도 이전 시즌 차이를 감안 A-. 포수멘사 등 낮은 출전자는 자료 부족을 D로 환산하지 않음.
+## 실제 확인한 출처 URL
+https://www.bundesliga.com/en/bundesliga/stats/players/2021-2022
+https://www.bundesliga.com/en/bundesliga/stats/players/assists/2021-2022
+https://www.bundesliga.com/en/bundesliga/stats/overview/2020-2021
+https://www.bundesliga.com/en/bundesliga/stats/overview/2019-2020
+https://datencenter.dfb.de/en/rankings/bundesliga/2021-22
+https://datencenter.dfb.de/en/data-center/rankings/bundesliga/2020-21
+https://www.bdfutbol.com/en/t/tger2021-22.html
+https://www.rsssf.org/tablesd/duit-ec85.html
+https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/
+https://www.fifa.com/en/articles/nkunku-beats-haaland-lewandowski-to-bundesliga-award
+https://www.scfreiburg.com/aktuell/nachrichten/verein/20212022/11freundeauszeichnung
+https://theanalyst.com/articles/bundesliga-how-does-each-team-play
+https://theanalyst.com/articles/the-bundesliga-so-far-the-upsetters
+https://learning.coachesvoice.com/cv/christopher-nkunku-rb-leipzig/
+https://theanalyst.com/articles/how-good-is-dominik-szoboszlai
+https://www.fc-union-berlin.de/en/news/becker-awoniyi-seal-bremen-victory-iND6R
+https://www.fc-union-berlin.de/en/news/sheraldo-becker-leaves-union-eH6fV
+https://fbref.com/en/comps/20/2021-2022/2021-2022-Bundesliga-Stats
+https://www.statmuse.com/fc/ask?l=bundesliga&q=top+rated+players+21%2F22
+https://profis.eintracht.de/news/drei-mal-nationale-ein-mal-nationale-klasse-138365/
+https://totalfootballanalysis.com/head-coach-analysis/domenico-tedesco-rb-leipzig-2021-22-tactical-analysis-tactics
+https://totalfootballanalysis.com/match-analysis/bundesliga-2021-2022-union-berlin-vs-rb-leipzig-tactical-analysis-tactics
+https://www.bdfutbol.com/en/t/t2021-221016.html
+https://www.bundesliga.com/en/bundesliga/videos/watch/watch-the-2021-22-bundesliga-team-of-the-season-3vqgdqlW
+기준 데이터 URL: https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2021-22.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2021-22.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+## 수정 전담 GPT 실행 지시
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정 평가값만 반영한다. 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회 평가를 보호한다. 5. 데이터 정합성, 티어, 포지션별 연속 순위, Best XI 슬롯·주 포지션, 감독 데이터를 검증한다. 6. 테스트한다. 7. 커밋과 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영·배포 결과 확인. 재평가 금지. 이 평가 단계에서는 main 변경, PR, 테스트, 배포를 하지 않음.

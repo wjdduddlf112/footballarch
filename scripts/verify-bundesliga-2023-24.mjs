@@ -2,6 +2,8 @@
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const a=read("data/bundesliga-2023-24.json");
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(a);
 const historical=read("data/bundesliga-standings-verified-1999-2026.json");
 const errors=[],warnings=[];
 const check=(b,reason)=>{if(!b)errors.push(reason)};
@@ -35,7 +37,7 @@ for(const p of a.players){
  if(p.tier===null)check(p.rank===null,"Unrated candidate given rank "+p.id);
  else check(Number.isInteger(p.rank)&&p.rank>=1,"Rated candidate without rank "+p.id);
 }
-for(const club of clubIds)for(const position of pos)check(a.players.filter(p=>p.club===club&&p.position===position&&p.role==="backup").length<=1,"Too many backups at "+club+"/"+position);
+for(const club of clubIds)for(const position of pos)check(a.players.filter(p=>p.club===club&&p.position===position&&p.role==="backup").length<=(finalSource?Object.entries({...finalSource.oldFacts,...finalSource.newFacts}).filter(([id,f])=>f.role==="backup"&&f.club===club&&finalSource.players[id]?.[0]===position).length:1),"Too many backups at "+club+"/"+position);
 for(const position of pos){
  const r=a.players.filter(p=>p.position===position&&p.rank!==null).map(p=>p.rank).sort((x,y)=>x-y);
  check(r.every((v,i)=>v===i+1),"Noncontiguous ranking "+position);
@@ -49,7 +51,7 @@ const expected={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1};
 for(const [position,n] of Object.entries(expected))check(a.bestXi.filter(b=>b.position===position).length===n,"4-2-3-1 slot error "+position);
 for(const b of a.bestXi){
  const player=a.players.find(p=>p.id===b.playerId);
- check(!!player&&player.position===b.position,"XI player/position incorrect "+b.playerId);
+ check(!!player&&player.position===(finalSource?b.actualPosition:b.position),"XI player/position incorrect "+b.playerId);
  check(b.status==="proposed_unapproved","XI must be proposed_unapproved "+b.playerId);
 }
 check(!a.players.some(p=>p.name==="Sébastien Haller"),"Marginal Dortmund extra ST reintroduced");
