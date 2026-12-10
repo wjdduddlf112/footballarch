@@ -19,6 +19,12 @@ const yearSeason=y=>String(y-1)+'-'+String(y%100).padStart(2,'0');
 const seasons=Array.from({length:27},(_,i)=>yearSeason(2000+i));
 const competitions=['premierleague','laliga','seriea','bundesliga','ligue1','ucl','uel','uecl'];
 const cupYears=[2002,2006,2010,2014,2018,2022,2026];
+const cupSeason=y=>Number(y)===2022?'2022-23':yearSeason(Number(y));
+const collectionRedirects={'p-ed8e6136e88f9845b9d9':'world-joaocancelo-1994-05-27'};
+const identityResolutions=[
+  {kind:'verified_collection_redirect',from:'p-ed8e6136e88f9845b9d9',to:'world-joaocancelo-1994-05-27',born:'1994-05-27',evidence:['https://fcbayern.com/en/teams/first-team/former-players/joao-cancelo','https://datencenter.dfb.de/en/data-center/people/joao-cancelo/player','https://datencenter.dfb.de/competitions/champions-league/seasons/2022-23/teams/manchester-city'],scope:'collection only; original profiles and IDs preserved'},
+  {kind:'verified_source_dob_discrepancy',file:'data/ucl-2004-05.json',sourceId:'ucl-2004-05-inter-cristiano-zanetti',canonical:'p-2e21ea5f378423f569ff',sourceBorn:'1977-04-14',canonicalBorn:'1977-04-10',evidence:['https://www.inter.it/en/archivio_giocatore/G0682','https://www.uefa.com/MultimediaFiles/Download/Publications/uefaorg/Publications/01/44/79/55/1447955_DOWNLOAD.pdf'],scope:'collection only; preserve both original DOB values'}
+];
 const world=read('data/world-index.json');
 const ratings=JSON.parse(gunzipSync(readFileSync('data/world-candidate-ratings.json.gz')));
 const master=read('data/player-master.json');
@@ -38,8 +44,8 @@ for(const [id,p] of Object.entries(profiles))for(const name of [p.nameOriginal,p
 }
 function resolve(id){
   const seen=new Set();let cur=id;
-  while(cur&&(redirects[cur]||world.playerAliases?.[cur]?.playerId)){
-    assert(!seen.has(cur),'redirect cycle '+id);seen.add(cur);cur=redirects[cur]||world.playerAliases[cur].playerId;
+  while(cur&&(collectionRedirects[cur]||redirects[cur]||world.playerAliases?.[cur]?.playerId)){
+    assert(!seen.has(cur),'redirect cycle '+id);seen.add(cur);cur=collectionRedirects[cur]||redirects[cur]||world.playerAliases[cur].playerId;
   }
   return cur;
 }
@@ -105,51 +111,77 @@ for(const name of expectedFiles){
       const raw=await rawReceipt(receipt);
       rawSourceStatus='blob_sha_verified';
       checkedRaw.push(name);
-      // Text reports use heterogeneous row layouts. Count exact ID + position/tier/rank in a single line when possible.
+      // Parse final tuples, never prior tuples; the original report is SHA-verified.
       const lines=raw.split(/\r?\n/);
+      const compare=(q,t,r,p)=>q===p.position&&normalizeTier(t)===normalizeTier(p.tier)&&(r==='rank=null'||r==='null'?p.rank==null:/^\d+$/.test(String(r))&&Number(r)===p.rank);
+      const matches=[];
+      const rawMismatches=[];
       for(const [id,rs] of rowMap){
-        const candidates=lines.filter(l=>l.includes(id));
         for(const p of rs){
-          const q=String(p.position),t=String(p.tier),rank=String(p.rank);
-          const normalized=t==='A0'?'A':t;
-          const markers=[q+'|'+t+'|'+rank,q+':'+t+':'+rank,q+'/'+t+'/'+rank,q+' | '+t+' | '+rank,q+'|'+normalized+'|'+rank,q+':'+normalized+':'+rank];
-          if(candidates.some(l=>markers.some(m=>l.includes(m))))verifiedCount++;
+          let ok=false;
+          const override=receipt.verificationSummary?.userAuthorizedOverrides?.[id];
+          const expected=override?{...p,rank:override.before}:p;
+          if(override){assert.equal(p.rank,override.after);assert.equal(normalizeTier(p.tier),normalizeTier(override.tier));}
+          for(const line of lines){
+            const a=line.split('|').map(x=>x.trim());
+            const exact=a.includes(id);
+            if(!exact&&!(a[0]==='이적 레코드: '+id))continue;
+            if(competition==='worldcup'&&[2002,2006,2014,2018].includes(Number(season))){
+              if(a[0]!==id)continue;
+              const t=Number(season)===2002?a[2]?.split('→').at(-1)?.trim():a[3];
+              if(t){const [q,tier,rank]=t.split(/[:/]/);if(compare(q,tier,rank,expected)){ok=true;break;}}
+            }else if(a[0]==='이적 레코드: '+id){
+              if(a[1]===(p.nameOriginal||p.name)&&a[2]===p.club&&compare(a[3],a[4],a[5],expected)&&a[6]?.startsWith('evaluationReference=')){ok=true;break;}
+            }else if(a[0]===id){
+              // ID-first final rows: id|position|tier|rank or id|name|[club]|position|tier|rank.
+              for(const i of [1,2,3])if(compare(a[i],a[i+1],a[i+2],expected)){ok=true;break;}
+            }else if(a[3]===id&&compare(a[0],a[2],a[1],expected)){ok=true;}
+            if(ok)break;
+          }
+          if(ok){verifiedCount++;if(override)matches.push({sourceId:id,originalRank:override.before,appliedRank:override.after,reason:'userAuthorizedOverrides in receipt'});}
+          else rawMismatches.push({sourceId:id,actual:normTuple(p)});
         }
       }
+      if(rawMismatches.length)sourceIssues.push({kind:'raw_report_final_tuple_mismatch',rows:rawMismatches});
+      if(matches.length)receipt._validatedOverrides=matches;
     }catch(e){rawSourceStatus='unavailable';sourceIssues.push({kind:'raw_receipt_source_unavailable',message:String(e)});}
     if(verifiedCount<rawRows.length)sourceIssues.push({kind:'raw_report_rows_not_machine_reconciled',matched:verifiedCount,activeRows:rawRows.length});
   }
+  if(competition==='worldcup')assert.equal(doc.meta.season,cupSeason(season));
   const activeTop=rawRows.filter(p=>top(p.tier)).length;
   const reported=receipt.verificationSummary?.topClass;
   if(Number.isInteger(reported)&&reported!==activeTop)sourceIssues.push({kind:'receipt_top_class_count_mismatch',reported,activeTop});
-  sourceVerification[name]={sourcePath,sourceBlobSha:sha(sourcePath),receiptPath,receiptBlobSha:sha(receiptPath),evaluationSourceBlobSha:receipt.sourceBlobSha,evaluationSourceCommitSha:receipt.sourceCommitSha,evaluationSourcePath:receipt.sourcePath,verifiedPath:existsSync(verifiedPath)?verifiedPath:null,verifiedCount,rawSourceStatus,activeRows:rawRows.length,activeTop,issues:sourceIssues};
+  sourceVerification[name]={sourcePath,sourceBlobSha:sha(sourcePath),receiptPath,receiptBlobSha:sha(receiptPath),evaluationSourceBlobSha:receipt.sourceBlobSha,evaluationSourceCommitSha:receipt.sourceCommitSha,evaluationSourcePath:receipt.sourcePath,verifiedPath:existsSync(verifiedPath)?verifiedPath:null,verifiedCount,rawSourceStatus,validatedOverrides:receipt._validatedOverrides||[],activeRows:rawRows.length,activeTop,issues:sourceIssues};
   for(const issue of sourceIssues)addIssue(issue.kind,{file:sourcePath,...issue});
   for(const p of rawRows){
     const sourceKey=name.slice(0,-5)+':'+p.id, key=sourcePath+'\t'+p.id+'\t'+p.club;
     if(allActive.has(key)){addIssue('duplicate_source_record',{key});continue;}
     const mapped=aliases[sourceKey],canonical=resolve(mapped);
+    const originalCanonical=mapped;
     const profile=profiles[canonical];
+    const originalProfile=profiles[originalCanonical]||profile;
     const qualified=top(p.tier);
     if(p.tier==='A0')legacyTiers.push({file:sourcePath,sourceId:p.id,normalized:'A'});
     if(qualified&&competition!=='worldcup')eligibleKeys.add(key);
     if(!profile){addIssue('unresolved_source_identity',{file:sourcePath,sourceId:p.id,sourceKey,canonical:canonical??null,qualified});}
     if(bindings.has(sourceKey)&&resolve(bindings.get(sourceKey))!==canonical)addIssue('master_alias_mismatch',{file:sourcePath,sourceId:p.id,canonical,master:bindings.get(sourceKey),qualified});
-    if(profile&&validDate(p.born)&&profile.born!==p.born)addIssue('source_profile_birth_date_mismatch',{file:sourcePath,sourceId:p.id,canonical,sourceBorn:p.born,profileBorn:profile.born,qualified});
+    const dobResolution=identityResolutions.find(x=>x.kind==='verified_source_dob_discrepancy'&&x.file===sourcePath&&x.sourceId===p.id&&x.canonical===canonical&&x.sourceBorn===p.born&&x.canonicalBorn===profile?.born);
+    if(profile&&validDate(p.born)&&profile.born!==p.born&&!dobResolution)addIssue('source_profile_birth_date_mismatch',{file:sourcePath,sourceId:p.id,canonical,sourceBorn:p.born,profileBorn:profile.born,qualified});
     if(!clubMap.has(p.club))addIssue('unknown_source_club',{file:sourcePath,sourceId:p.id,club:p.club,qualified});
-    const pr=profile?.records?.filter(x=>x.competition===competition&&String(x.season)===season&&x.sourceId===p.id&&x.teamId===p.club)||[];
+    const pr=originalProfile?.records?.filter(x=>x.competition===competition&&String(x.season)===season&&x.sourceId===p.id&&x.teamId===p.club)||[];
     if(profile&&!pr.some(x=>JSON.stringify(normTuple(x))===JSON.stringify(normTuple(p))))addIssue('profile_source_record_mismatch',{file:sourcePath,sourceId:p.id,canonical,qualified});
     const stats=playerStats(p,doc,competition);
-    const record={sourceFile:sourcePath,sourceId:p.id,competition,season,teamId:p.club,team:clubMap.get(p.club)?.name??p.clubNameOriginal??null,teamKo:clubMap.get(p.club)?.nameKo??null,clubAtTournament:p.clubAtTournament??null,position:p.position??null,tier:p.tier??null,normalizedTier:normalizeTier(p.tier),rank:p.rank??null,stats:Object.fromEntries(['appearances','starts','minutes','goals','assists','goalsConceded','officialMinutesIncludingStoppage'].map(k=>[k,stats[k]??null])),qualified,canonicalPlayerId:canonical??null,sourceNameOriginal:p.nameOriginal??p.originalName??p.name??null,sourceNameKo:p.nameKo??null,sourceBorn:p.born??null,receiptPath,evaluationSourceBlobSha:receipt.sourceBlobSha,identityStatus:profile&&(!validDate(p.born)||p.born===profile.born)?'existing_canonical_binding':'unresolved',sources:p.sources??p.source??null};
+    const record={sourceFile:sourcePath,sourceId:p.id,competition,season,teamId:p.club,team:clubMap.get(p.club)?.name??p.clubNameOriginal??null,teamKo:clubMap.get(p.club)?.nameKo??null,clubAtTournament:p.clubAtTournament??null,position:p.position??null,tier:p.tier??null,normalizedTier:normalizeTier(p.tier),rank:p.rank??null,stats:Object.fromEntries(['appearances','starts','minutes','goals','assists','goalsConceded','officialMinutesIncludingStoppage'].map(k=>[k,stats[k]??null])),qualified,canonicalPlayerId:canonical??null,sourceNameOriginal:p.nameOriginal??p.originalName??p.name??null,sourceNameKo:p.nameKo??null,sourceBorn:p.born??null,receiptPath,evaluationSourceBlobSha:receipt.sourceBlobSha,originalCanonicalPlayerId:originalCanonical??null,identityStatus:dobResolution?'verified_dob_discrepancy':collectionRedirects[originalCanonical]?'verified_collection_redirect':profile&&(!validDate(p.born)||p.born===profile.born)?'existing_canonical_binding':'unresolved',identityEvidence:dobResolution?.evidence??(collectionRedirects[originalCanonical]?identityResolutions[0].evidence:null),sources:p.sources??p.source??null};
     allActive.set(key,record);
     if(!canonical||!profile)continue;
     const target=competition==='worldcup'?cupRecords:clubRecords;
-    const mapKey=(competition==='worldcup'?yearSeason(Number(season)):season)+'\t'+canonical;
+    const mapKey=(competition==='worldcup'?cupSeason(season):season)+'\t'+canonical;
     if(!target.has(mapKey))target.set(mapKey,[]);
     target.get(mapKey).push(record);
   }
 }
 const result={}, covered=new Set(), globalIDs=new Set(), summaries=[];
-const issueSeasons=(s)=>issues.filter(x=>x.file?.includes('-'+s+'.json')||cupYears.some(y=>yearSeason(y)===s&&x.file?.includes('worldcup-'+y+'.json')));
+const issueSeasons=(s)=>issues.filter(x=>x.file?.includes('-'+s+'.json')||cupYears.some(y=>cupSeason(y)===s&&x.file?.includes('worldcup-'+y+'.json')));
 for(const season of seasons){
   const oldRows=ratings.seasons[season];assert(Array.isArray(oldRows));
   assert.equal(oldRows.length,world.seasons[season].reviewCoverage.candidateCount);
@@ -182,17 +214,17 @@ for(const season of seasons){
   const removed=[...old].filter(([id])=>!candidateIDs.has(id)).map(([id,previous])=>({id,nameOriginal:profiles[id]?.nameOriginal??null,previous,existingWorldClass:world.seasons[season].worldClass.rankings.some(x=>resolveOld(x.playerId).id===id)}));
   const selectedMissing=world.seasons[season].worldClass.rankings.filter(x=>!candidateIDs.has(resolveOld(x.playerId).id)).map(x=>({...x,canonicalPlayerId:resolveOld(x.playerId).id}));
   const wcTop=[...cupRecords].filter(([key])=>key.startsWith(season+'\t')).flatMap(([key,rs])=>rs.filter(x=>x.qualified).map(x=>({...x,linkedClubCandidate:candidateIDs.has(key.split('\t')[1])})));
-  const seasonFiles=expectedFiles.filter(name=>name.endsWith('-'+season+'.json')||cupYears.some(y=>yearSeason(y)===season&&name==='worldcup-'+y+'.json'));
+  const seasonFiles=expectedFiles.filter(name=>name.endsWith('-'+season+'.json')||cupYears.some(y=>cupSeason(y)===season&&name==='worldcup-'+y+'.json'));
   const seasonVerification=Object.fromEntries(seasonFiles.map(n=>[n,sourceVerification[n]]));
   const duplicatePrevious=[...old].filter(([,rs])=>rs.length>1).map(([id,rs])=>({id,previousIds:rs.map(x=>x.id)}));
   const missingQualified=[...eligibleKeys].filter(key=>key.includes('-'+season+'.json\t')&&!covered.has(key));
   const evaluationStatus=conflicts.length||missingQualified.length||oldUnlinked.length||Object.values(seasonVerification).some(v=>v.issues.length)?'PARTIAL':'READY';
-  result[season]={schemaVersion:1,season,baseCommitSha:BASE,candidateCount:candidates.length,candidates,sourceFiles:seasonFiles.map(n=>'data/'+n),sourceVerification:seasonVerification,identityConflicts:conflicts,addedCandidates:added,removedCandidates:removed,existingWorldClassOutsideCandidatePool:selectedMissing,unlinkedExistingWorldRatings:oldUnlinked,duplicatePreviousWorldIdentities:duplicatePrevious,missingQualifiedSourceKeys:missingQualified,worldCupTopClass:wcTop,evaluationStatus};
+  result[season]={schemaVersion:1,season,baseCommitSha:BASE,candidateCount:candidates.length,candidates,sourceFiles:seasonFiles.map(n=>'data/'+n),sourceVerification:seasonVerification,identityConflicts:conflicts,identityResolutions:identityResolutions.filter(x=>x.kind==='verified_collection_redirect'?candidates.some(c=>c.records.some(r=>r.originalCanonicalPlayerId===x.from)):x.file?.includes('-'+season+'.json')),addedCandidates:added,removedCandidates:removed,existingWorldClassOutsideCandidatePool:selectedMissing,unlinkedExistingWorldRatings:oldUnlinked,duplicatePreviousWorldIdentities:duplicatePrevious,missingQualifiedSourceKeys:missingQualified,worldCupTopClass:wcTop,evaluationStatus};
   summaries.push({season,old:oldRows.length,final:candidates.length,retained:candidates.length-added.length,added:added.length,removed:removed.length,unlinkedOld:oldUnlinked.length,duplicatePrevious:duplicatePrevious.reduce((n,x)=>n+x.previousIds.length-1,0),conflicts:conflicts.length,missingQualified:missingQualified.length,existingWorldClassOutside:selectedMissing.length,worldCupTopClass:wcTop.length,status:evaluationStatus});
 }
 const missing=[...eligibleKeys].filter(key=>!covered.has(key));
 const totals=Object.fromEntries(['old','final','retained','added','removed','unlinkedOld','duplicatePrevious','conflicts','missingQualified','existingWorldClassOutside','worldCupTopClass'].map(k=>[k,summaries.reduce((n,x)=>n+x[k],0)]));
-const report={schemaVersion:1,baseCommitSha:BASE,status:summaries.every(x=>x.status==='READY')&&!issues.length?'READY':'PARTIAL',seasonCount:seasons.length,competitionSeasonCount:expectedFiles.length,clubCompetitionSeasonCount:194,worldCupCount:7,verifiedSourceSnapshotCount:expectedFiles.length-checkedRaw.length,rawReceiptVerifiedCount:checkedRaw.length,policy:{clubQualification:['S','A+','A','A-'],legacyA0:'normalize to A using assets/archive.mjs',worldCup:'separate evidence linked to ending-year season; never auto-qualifies; no World Manager changes',identity:'existing alias and master/redirect mapping; no speculative merges',previousWorld:'comparison only'},totals:{...totals,uniquePlayers:globalIDs.size,eligibleSourceRows:eligibleKeys.size,coveredSourceRows:covered.size,missingQualifiedSourceRows:missing.length},seasons:summaries,sourceIssues:issues,legacyTiers,missingQualifiedSourceKeys:missing};
+const report={schemaVersion:1,baseCommitSha:BASE,status:summaries.every(x=>x.status==='READY')&&!issues.length?'READY':'PARTIAL',seasonCount:seasons.length,competitionSeasonCount:expectedFiles.length,clubCompetitionSeasonCount:194,worldCupCount:7,verifiedSourceSnapshotCount:expectedFiles.length-checkedRaw.length,rawReceiptVerifiedCount:checkedRaw.length,policy:{clubQualification:['S','A+','A','A-'],legacyA0:'normalize to A using assets/archive.mjs',worldCup:'separate evidence linked to source meta.season (2022-23 for Qatar; ending-year otherwise); never auto-qualifies; no World Manager changes',identity:'existing alias and master/redirect mapping; no speculative merges',previousWorld:'comparison only'},totals:{...totals,uniquePlayers:globalIDs.size,eligibleSourceRows:eligibleKeys.size,coveredSourceRows:covered.size,missingQualifiedSourceRows:missing.length},seasons:summaries,sourceIssues:issues,identityResolutions,legacyTiers,missingQualifiedSourceKeys:missing};
 assert.equal(summaries.length,27);
 assert.equal(totals.old,world.meta.assessmentCounts.candidateRows);
 assert.equal(covered.size+missing.length,eligibleKeys.size);
