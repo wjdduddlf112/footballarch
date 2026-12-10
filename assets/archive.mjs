@@ -90,6 +90,7 @@ export function profileLink(id, context) {
 }
 
 const layouts = {
+  "3-4-2-1":[["ST"],["LAM","RAM"],["LWB","DM","CM","RWB"],["LCB","CB","RCB"],["GK"]],
   "3-4-3":[["LW","ST","RW"],["LB","DM","CM","RB"],["CB","CB","CB"],["GK"]],
   "3-4-1-2":[["ST","ST"],["CAM"],["LB","CM","DM","RB"],["CB","CB","CB"],["GK"]],
   "3-5-2":[["ST","ST"],["CM","DM","CM"],["LB","RB"],["CB","CB","CB"],["GK"]],
