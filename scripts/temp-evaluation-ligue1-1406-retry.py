@@ -1,7 +1,7 @@
 import json, re, subprocess, pathlib, unicodedata, collections, copy, gzip, sys
 from pathlib import Path
 
-BASE = "a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5"
+BASE = "1b807ff0dbc5505fca942d9d797b3a8b0e88bbc7"
 SOURCE_BASE = "f47b49b77d0e8bfaced8838111db5287b1b4d08a"
 BRANCH = "apply/evaluation-batch-20261210-1415-all-ligue1"
 ROOT = "https://github.com/wjdduddlf112/footballarch"

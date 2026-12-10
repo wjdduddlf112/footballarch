@@ -1,0 +1,318 @@
+STATUS: COMPLETE
+Ligue 1 | ligue1 | 2012-13 | qualifying 2013-14
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: f47b49b77d0e8bfaced8838111db5287b1b4d08a
+실제 수정 경로: data/ligue1-2012-13.json (players, bestXi, meta); data/managers/ligue1-2012-13.json (evaluations); data/manager-assessments.json (editions.ligue1-2012-13만); data/world-index.json (sourceEligibilityByCompetition 및 meta.pendingCompetitionCandidateSync의 해당 대회 시즌만, 독립 World 평가 보존); data/players/ 파생 색인은 scripts/build-player-directory.mjs로 재생성. data/manager-master.json은 신원 대조용 읽기 전용, 추가 감독 없음.
+적격 6팀 PSG, Marseille, Lyon(UCL 예선 후 UEL), Nice, Saint-Étienne(리그컵), Bordeaux(프랑스컵). Lille 제외. 다음 시즌 참가만 자격 기준.
+선수: 기존 114명 전원 평가 + 신규 1명 = 최종 대상 115/115. 유지 32, 변경 82, 추가 1, 제외 0, 미평가 0. 유지/변경은 position/tier/rank 비교. 감독 6/6; 기존 통합 배열 기준 변경 3, 유지 3; 시즌 evaluations 배열은 비어 있으므로 6명 모두 신규 입력; 제외/미평가 0.
+평가: 2012-13 60%, 2011-12 30%, 2010-11 10%, 경기력/기록/역할/동시대 평가/안정성 30/25/20/15/10 정성 적용. 팀 성적 자체 가산 없음. 114개 원본의 국내 리그 출전 및 이전 시즌 기록, 공동 결산과 당시 지식으로 판단. 경기별 평점과 전수 포지션 비율 및 일부 이적 전 시즌 통계 미확인; 결측 0 처리나 임의 점수 없음. 모든 선수에 정성 판단; 0경기 GK는 실력 부진이 아니라 해당 시즌 제한적 역할 C-.
+[전체 최종 선수: ID | position | tier | rank]
+ligue1-2012-13-psg-salvatoresirigu | GK | A+ | 1
+ligue1-2012-13-saintetienne-stephaneruffier | GK | A | 2
+ligue1-2012-13-marseille-stevemandanda | GK | A | 3
+ligue1-2012-13-bordeaux-cedriccarrasso | GK | A- | 4
+ligue1-2012-13-nice-davidospina | GK | B+ | 5
+ligue1-2012-13-lyon-remyvercoutre | GK | B | 6
+ligue1-2012-13-nice-jorisdelle | GK | C+ | 7
+ligue1-2012-13-psg-nicolasdouchez | GK | C+ | 8
+ligue1-2012-13-lyon-anthonylopes | GK | C+ | 9
+ligue1-2012-13-marseille-gennarobracigliano | GK | C- | 10
+ligue1-2012-13-bordeaux-kevinolimpa | GK | C- | 11
+ligue1-2012-13-saintetienne-jessymoulin | GK | C- | 12
+ligue1-2012-13-psg-thiagosilva | CB | S | 1
+ligue1-2012-13-marseille-nicolasnkoulou | CB | A+ | 2
+ligue1-2012-13-saintetienne-loicperrin | CB | A | 3
+ligue1-2012-13-nice-renatocivelli | CB | A- | 4
+ligue1-2012-13-psg-mamadousakho | CB | A- | 5
+ligue1-2012-13-psg-alex | CB | A- | 6
+ligue1-2012-13-lyon-milanbisevac | CB | B+ | 7
+ligue1-2012-13-bordeaux-laminesane | CB | B+ | 8
+ligue1-2012-13-nice-nemanjapejcinovic | CB | B+ | 9
+ligue1-2012-13-lyon-samuelumtiti | CB | B+ | 10
+ligue1-2012-13-bordeaux-marcplanus | CB | B+ | 11
+ligue1-2012-13-marseille-lucasmendes | CB | B+ | 12
+ligue1-2012-13-saintetienne-moustaphabayalsall | CB | B | 13
+ligue1-2012-13-saintetienne-kurtzouma | CB | B | 14
+ligue1-2012-13-bordeaux-carloshenrique | CB | B | 15
+ligue1-2012-13-lyon-dejanlovren | CB | B | 16
+ligue1-2012-13-marseille-souleymanediawara | CB | B- | 17
+ligue1-2012-13-nice-kevingomis | CB | B- | 18
+ligue1-2012-13-bordeaux-benoittremoulinas | LB | A | 1
+ligue1-2012-13-psg-maxwell | LB | A | 2
+ligue1-2012-13-nice-timotheekolodziejczak | LB | B+ | 3
+ligue1-2012-13-marseille-jeremymorel | LB | B+ | 4
+ligue1-2012-13-saintetienne-faouzighoulam | LB | B+ | 5
+ligue1-2012-13-lyon-mouhamadoudabo | LB | B | 6
+ligue1-2012-13-saintetienne-jonathanbrison | LB | B | 7
+ligue1-2012-13-psg-sylvainarmand | LB | B | 8
+ligue1-2012-13-lyon-fabianmonzon | LB | C+ | 9
+ligue1-2012-13-bordeaux-florianmarange | LB | C+ | 10
+ligue1-2012-13-psg-christophejallet | RB | A | 1
+ligue1-2012-13-marseille-rodfanni | RB | A | 2
+ligue1-2012-13-lyon-anthonyreveillere | RB | A- | 3
+ligue1-2012-13-saintetienne-francoisclerc | RB | B+ | 4
+ligue1-2012-13-bordeaux-mariano | RB | B+ | 5
+ligue1-2012-13-psg-gregoryvanderwiel | RB | B+ | 6
+ligue1-2012-13-nice-romaingenevois | RB | B | 7
+ligue1-2012-13-marseille-kassimabdallah | RB | B- | 8
+ligue1-2012-13-bordeaux-julienfaubert | RB | B- | 9
+ligue1-2012-13-nice-lloydpalun | RB | C+ | 10
+ligue1-2012-13-psg-blaisematuidi | DM | A+ | 1
+ligue1-2012-13-lyon-maximegonalons | DM | A | 2
+ligue1-2012-13-nice-didierdigard | DM | A | 3
+ligue1-2012-13-saintetienne-jeremyclement | DM | A- | 4
+ligue1-2012-13-psg-thiagomotta | DM | B+ | 5
+ligue1-2012-13-marseille-alaixysromao | DM | B+ | 6
+ligue1-2012-13-bordeaux-gregorysertic | DM | B | 7
+ligue1-2012-13-marseille-charleskabore | DM | B | 8
+ligue1-2012-13-lyon-gueidafofana | DM | B | 9
+ligue1-2012-13-bordeaux-landrynguemo | DM | B | 10
+ligue1-2012-13-nice-kevinanin | DM | C+ | 11
+ligue1-2012-13-psg-marcoverratti | CM | A | 1
+ligue1-2012-13-lyon-steedmalbranque | CM | A- | 2
+ligue1-2012-13-bordeaux-jaroslavplasil | CM | A- | 3
+ligue1-2012-13-saintetienne-josuhaguilavogui | CM | A- | 4
+ligue1-2012-13-saintetienne-fabienlemoine | CM | B+ | 5
+ligue1-2012-13-marseille-benoitcheyrou | CM | B+ | 6
+ligue1-2012-13-marseille-joeybarton | CM | B | 7
+ligue1-2012-13-nice-mahamanetraore | CM | B | 8
+ligue1-2012-13-nice-fabriceabriel | CM | B | 9
+ligue1-2012-13-psg-clementchantome | CM | B | 10
+ligue1-2012-13-lyon-arnoldmvuemba | CM | B | 11
+ligue1-2012-13-bordeaux-andrepoko | CM | C+ | 12
+ligue1-2012-13-marseille-mathieuvalbuena | CAM | A+ | 1
+ligue1-2012-13-psg-javierpastore | CAM | A | 2
+ligue1-2012-13-lyon-clementgrenier | CAM | A- | 3
+ligue1-2012-13-saintetienne-renaudcohade | CAM | A- | 4
+ligue1-2012-13-nice-valentineysseric | CAM | B+ | 5
+ligue1-2012-13-lyon-yoanngourcuff | CAM | B | 6
+ligue1-2012-13-marseille-fouedkadir | CAM | B | 7
+ligue1-2012-13-saintetienne-mathieubodmer | CAM | B | 8
+ligue1-2012-13-nice-camelmeriem | CAM | B | 9
+ligue1-2012-13-marseille-andreayew | LW | A | 1
+ligue1-2012-13-lyon-lisandrolopez | LW | A | 2
+ligue1-2012-13-nice-ericbautheac | LW | A- | 3
+ligue1-2012-13-psg-ezequiellavezzi | LW | A- | 4
+ligue1-2012-13-saintetienne-yohanmollo | LW | A- | 5
+ligue1-2012-13-psg-nene | LW | B+ | 6
+ligue1-2012-13-bordeaux-ludovicobraniak | LW | B+ | 7
+ligue1-2012-13-lyon-michelbastos | LW | B+ | 8
+ligue1-2012-13-saintetienne-maxgradel | LW | B | 9
+ligue1-2012-13-bordeaux-nicolasmauricebelay | LW | B | 10
+ligue1-2012-13-saintetienne-pierreemerickaubameyang | RW | A+ | 1
+ligue1-2012-13-psg-jeremymenez | RW | A- | 2
+ligue1-2012-13-lyon-alexandrelacazette | RW | B+ | 3
+ligue1-2012-13-saintetienne-romainhamouma | RW | B+ | 4
+ligue1-2012-13-bordeaux-henrisaivet | RW | B+ | 5
+ligue1-2012-13-marseille-jordanayew | RW | B+ | 6
+ligue1-2012-13-psg-lucasmoura | RW | B+ | 7
+ligue1-2012-13-nice-jeremypied | RW | B | 8
+ligue1-2012-13-marseille-morganamalfitano | RW | B | 9
+ligue1-2012-13-lyon-rachidghezzal | RW | C+ | 10
+ligue1-2012-13-bordeaux-fahidbenkhalfallah | RW | C+ | 11
+ligue1-2012-13-nice-kevindiaz | RW | C | 12
+ligue1-2012-13-psg-zlatanibrahimovic | ST | S | 1
+ligue1-2012-13-nice-dariocvitanich | ST | A | 2
+ligue1-2012-13-lyon-bafetimbigomis | ST | A | 3
+ligue1-2012-13-marseille-andrepierregignac | ST | A- | 4
+ligue1-2012-13-saintetienne-brandao | ST | B+ | 5
+ligue1-2012-13-bordeaux-yoangouffran | ST | B+ | 6
+ligue1-2012-13-bordeaux-cheickdiabate | ST | B+ | 7
+ligue1-2012-13-psg-kevingameiro | ST | B+ | 8
+ligue1-2012-13-marseille-loicremy | ST | B | 9
+ligue1-2012-13-nice-nealmaupay | ST | C+ | 10
+ligue1-2012-13-lyon-yassinebenzia | ST | C+ | 11
+[변경: 이름 | ID | old position/tier/rank -> final position/tier/rank]
+David Ospina | ligue1-2012-13-nice-davidospina | GK/B+/6 -> GK/B+/5
+Rémy Vercoutre | ligue1-2012-13-lyon-remyvercoutre | GK/B+/5 -> GK/B/6
+Nicolas Douchez | ligue1-2012-13-psg-nicolasdouchez | GK/C+/9 -> GK/C+/8
+Anthony Lopes | ligue1-2012-13-lyon-anthonylopes | GK/C+/8 -> GK/C+/9
+Gennaro Bracigliano | ligue1-2012-13-marseille-gennarobracigliano | GK/null/null -> GK/C-/10
+Kévin Olimpa | ligue1-2012-13-bordeaux-kevinolimpa | GK/null/null -> GK/C-/11
+Jessy Moulin | ligue1-2012-13-saintetienne-jessymoulin | GK/null/null -> GK/C-/12
+Thiago Silva | ligue1-2012-13-psg-thiagosilva | CB/A+/2 -> CB/S/1
+Nicolas N'Koulou | ligue1-2012-13-marseille-nicolasnkoulou | CB/A+/1 -> CB/A+/2
+Milan Biševac | ligue1-2012-13-lyon-milanbisevac | CB/B+/8 -> CB/B+/7
+Lamine Sané | ligue1-2012-13-bordeaux-laminesane | CB/B+/7 -> CB/B+/8
+Samuel Umtiti | ligue1-2012-13-lyon-samuelumtiti | CB/B+/11 -> CB/B+/10
+Marc Planus | ligue1-2012-13-bordeaux-marcplanus | CB/B+/10 -> CB/B+/11
+Moustapha Bayal Sall | ligue1-2012-13-saintetienne-moustaphabayalsall | CB/B+/13 -> CB/B/13
+Kurt Zouma | ligue1-2012-13-saintetienne-kurtzouma | CB/B/16 -> CB/B/14
+Carlos Henrique | ligue1-2012-13-bordeaux-carloshenrique | CB/B/14 -> CB/B/15
+Dejan Lovren | ligue1-2012-13-lyon-dejanlovren | CB/B/15 -> CB/B/16
+Souleymane Diawara | ligue1-2012-13-marseille-souleymanediawara | CB/B/18 -> CB/B-/17
+Kévin Gomis | ligue1-2012-13-nice-kevingomis | CB/B/17 -> CB/B-/18
+Benoît Trémoulinas | ligue1-2012-13-bordeaux-benoittremoulinas | LB/A-/3 -> LB/A/1
+Maxwell | ligue1-2012-13-psg-maxwell | LB/A+/1 -> LB/A/2
+Timothée Kolodziejczak | ligue1-2012-13-nice-timotheekolodziejczak | LB/A-/2 -> LB/B+/3
+Faouzi Ghoulam | ligue1-2012-13-saintetienne-faouzighoulam | LB/B+/6 -> LB/B+/5
+Mouhamadou Dabo | ligue1-2012-13-lyon-mouhamadoudabo | LB/B+/5 -> LB/B/6
+Sylvain Armand | ligue1-2012-13-psg-sylvainarmand | LB/B/9 -> LB/B/8
+Fabián Monzón | ligue1-2012-13-lyon-fabianmonzon | LB/C+/10 -> LB/C+/9
+Florian Marange | ligue1-2012-13-bordeaux-florianmarange | LB/B/8 -> LB/C+/10
+Rod Fanni | ligue1-2012-13-marseille-rodfanni | RB/B+/3 -> RB/A/2
+Anthony Réveillère | ligue1-2012-13-lyon-anthonyreveillere | RB/A-/2 -> RB/A-/3
+François Clerc | ligue1-2012-13-saintetienne-francoisclerc | RB/B+/5 -> RB/B+/4
+Mariano | ligue1-2012-13-bordeaux-mariano | RB/B+/4 -> RB/B+/5
+Gregory van der Wiel | ligue1-2012-13-psg-gregoryvanderwiel | RB/B+/7 -> RB/B+/6
+Romain Genevois | ligue1-2012-13-nice-romaingenevois | RB/B+/6 -> RB/B/7
+Kassim Abdallah | ligue1-2012-13-marseille-kassimabdallah | RB/B/8 -> RB/B-/8
+Julien Faubert | ligue1-2012-13-bordeaux-julienfaubert | RB/B/9 -> RB/B-/9
+Lloyd Palun | ligue1-2012-13-nice-lloydpalun | RB/B/10 -> RB/C+/10
+Maxime Gonalons | ligue1-2012-13-lyon-maximegonalons | DM/A/3 -> DM/A/2
+Didier Digard | ligue1-2012-13-nice-didierdigard | DM/A/2 -> DM/A/3
+Jérémy Clément | ligue1-2012-13-saintetienne-jeremyclement | DM/B+/4 -> DM/A-/4
+Thiago Motta | ligue1-2012-13-psg-thiagomotta | DM/B+/6 -> DM/B+/5
+Alaixys Romao | ligue1-2012-13-marseille-alaixysromao | DM/B+/5 -> DM/B+/6
+Charles Kaboré | ligue1-2012-13-marseille-charleskabore | DM/B/9 -> DM/B/8
+Gueïda Fofana | ligue1-2012-13-lyon-gueidafofana | DM/B/8 -> DM/B/9
+Landry N'Guémo | ligue1-2012-13-bordeaux-landrynguemo | DM/B/11 -> DM/B/10
+Kévin Anin | ligue1-2012-13-nice-kevinanin | DM/B/10 -> DM/C+/11
+Joey Barton | ligue1-2012-13-marseille-joeybarton | CM/B/8 -> CM/B/7
+Mahamane Traoré | ligue1-2012-13-nice-mahamanetraore | CM/B+/7 -> CM/B/8
+Arnold Mvuemba | ligue1-2012-13-lyon-arnoldmvuemba | CM/C+/12 -> CM/B/11
+André Poko | ligue1-2012-13-bordeaux-andrepoko | CM/C+/11 -> CM/C+/12
+Javier Pastore | ligue1-2012-13-psg-javierpastore | CAM/A-/2 -> CAM/A/2
+Renaud Cohade | ligue1-2012-13-saintetienne-renaudcohade | CAM/B+/4 -> CAM/A-/4
+Foued Kadir | ligue1-2012-13-marseille-fouedkadir | LW/C+/10 -> CAM/B/7
+Camel Meriem | ligue1-2012-13-nice-camelmeriem | CAM/B/7 -> CAM/B/9
+André Ayew | ligue1-2012-13-marseille-andreayew | LW/A-/1 -> LW/A/1
+Lisandro López | ligue1-2012-13-lyon-lisandrolopez | LW/A-/3 -> LW/A/2
+Éric Bauthéac | ligue1-2012-13-nice-ericbautheac | LW/A-/2 -> LW/A-/3
+Ezequiel Lavezzi | ligue1-2012-13-psg-ezequiellavezzi | LW/B+/5 -> LW/A-/4
+Yohan Mollo | ligue1-2012-13-saintetienne-yohanmollo | LW/B+/6 -> LW/A-/5
+Nenê | ligue1-2012-13-psg-nene | LW/B/9 -> LW/B+/6
+Ludovic Obraniak | ligue1-2012-13-bordeaux-ludovicobraniak | LW/B+/4 -> LW/B+/7
+Michel Bastos | ligue1-2012-13-lyon-michelbastos | LW/B/8 -> LW/B+/8
+Nicolas Maurice-Belay | ligue1-2012-13-bordeaux-nicolasmauricebelay | LW/B/7 -> LW/B/10
+Pierre-Emerick Aubameyang | ligue1-2012-13-saintetienne-pierreemerickaubameyang | ST/A+/2 -> RW/A+/1
+Jérémy Ménez | ligue1-2012-13-psg-jeremymenez | RW/A-/1 -> RW/A-/2
+Alexandre Lacazette | ligue1-2012-13-lyon-alexandrelacazette | RW/B+/2 -> RW/B+/3
+Henri Saivet | ligue1-2012-13-bordeaux-henrisaivet | RW/B+/3 -> RW/B+/5
+Jordan Ayew | ligue1-2012-13-marseille-jordanayew | RW/B+/5 -> RW/B+/6
+Lucas Moura | ligue1-2012-13-psg-lucasmoura | RW/B/9 -> RW/B+/7
+Jérémy Pied | ligue1-2012-13-nice-jeremypied | RW/B+/6 -> RW/B/8
+Morgan Amalfitano | ligue1-2012-13-marseille-morganamalfitano | RW/B/7 -> RW/B/9
+Rachid Ghezzal | ligue1-2012-13-lyon-rachidghezzal | RW/B/8 -> RW/C+/10
+Fahid Ben Khalfallah | ligue1-2012-13-bordeaux-fahidbenkhalfallah | RW/C+/10 -> RW/C+/11
+Kévin Diaz | ligue1-2012-13-nice-kevindiaz | RW/C+/11 -> RW/C/12
+Darío Cvitanich | ligue1-2012-13-nice-dariocvitanich | ST/A/3 -> ST/A/2
+Bafétimbi Gomis | ligue1-2012-13-lyon-bafetimbigomis | ST/A/4 -> ST/A/3
+André-Pierre Gignac | ligue1-2012-13-marseille-andrepierregignac | ST/A-/5 -> ST/A-/4
+Brandão | ligue1-2012-13-saintetienne-brandao | ST/B+/6 -> ST/B+/5
+Yoan Gouffran | ligue1-2012-13-bordeaux-yoangouffran | ST/B+/7 -> ST/B+/6
+Cheick Diabaté | ligue1-2012-13-bordeaux-cheickdiabate | ST/B+/8 -> ST/B+/7
+Kevin Gameiro | ligue1-2012-13-psg-kevingameiro | ST/B/9 -> ST/B+/8
+Loïc Rémy | ligue1-2012-13-marseille-loicremy | ST/B/10 -> ST/B/9
+Neal Maupay | ligue1-2012-13-nice-nealmaupay | ST/C+/12 -> ST/C+/10
+[포지션 변경]
+ligue1-2012-13-marseille-fouedkadir: LW -> CAM; originalTacticalRole도 CAM로 정합화
+ligue1-2012-13-saintetienne-pierreemerickaubameyang: ST -> RW; originalTacticalRole도 RW로 정합화
+오바메양: 브란당 중앙과 함께 측면 공격, 좌측 배치도 있었으나 2012년 11월 동시대 분석 및 시즌 DB 우측 분류로 RW. ST/LW 보조 가능. 카디르: 중앙/우측 공격형 미드필더, OM의 발부에나 대체 CAM; LW 고정 부적절. 생테티엔 대표 구단 포메이션 4-2-3-1로 정정(실제 지휘 경기의 포메이션 기록 우세), 브란당 ST, 오바메양 RW, 몰로 LW, 그라델 LW 후보, 하무마 RW 후보. 시즌 전체 선수별 위치 빈도는 미집계.
+[신규 후보 데이터]
+{"id":"ligue1-2012-13-saintetienne-maxgradel","name":"Max Gradel","nameOriginal":"Max Gradel","nameKo":"막스 그라델","born":"1987-11-30","club":"saintetienne","clubNameOriginal":"AS Saint-Étienne","position":"LW","originalTacticalRole":"LW","role":"backup","season":"2012-13","leagueAppearances":23,"leagueStarts":16,"starts":16,"leagueMinutes":1400,"leagueGoals":3,"leagueAssists":2,"appearanceScope":"domestic_league_only","sources":["https://fbref.com/en/squads/d298ef2c/2012-2013/Saint-Etienne-Stats","https://www.national-football-teams.com/club/861/2012_1/As_Saint_Etienne.html","https://fbref.com/en/players/c5a500ca/Max-Gradel"],"assessmentRationale":"23경기 16선발 및 양 측면 활용, 직전 생테티엔 29경기 6골과 리즈 41경기 18골(2부) 고려. 주 포지션 LW, RW도 가능.","threeSeasonReview":{"assessmentSeasons":["2010-11","2011-12","2012-13"],"weighting":"10/30/60","records":{"2010-11":{"club":"Leeds United","appearances":41,"goals":18,"source":"https://fbref.com/en/players/c5a500ca/Max-Gradel"},"2011-12":{"club":"AS Saint-Étienne","appearances":29,"goals":6,"source":"https://fbref.com/en/players/c5a500ca/Max-Gradel"},"2012-13":{"club":"AS Saint-Étienne","appearances":23,"starts":16,"minutes":1400,"goals":3,"source":"https://fbref.com/en/squads/d298ef2c/2012-2013/Saint-Etienne-Stats"}}},"tier":"B","displayTier":"B","rank":9,"review":"approved","candidateStatus":"approved","evaluationStatus":"approved","verificationStatus":"historical squad and league stats corroborated","positionVerification":"season squad primary left wing; can play right wing"}
+그라델은 해당 시즌 23경기 16선발 1400분, 주전급 로테이션 누락. 구단 총원 18명으로 22명 이하. 기존 후보 제외 없음; 전반기 이적 및 0출전 실제 GK 백업은 후보 자격 유지.
+[감독: ID | team | name | old tier/rank -> final tier/rank | matches | formation count | reason]
+m-club-71cbef14cf230c08 | nice | Claude Puel | A/3 -> A+/1 | 38 | {"4-2-3-1":34,"4-3-3":4} | 전년 13위/막판 잔류권에서 64점 4위, 제한된 자원과 젊은 선수 활용, 디가르 중심 압박·전개와 바우테악/치비타니치 활용. 기대치 대비 최우수.
+m-club-c00fa57f15411785 | psg | Carlo Ancelotti | A+/2 -> A+/2 | 38 | {"4-3-3":7,"4-2-3-1":3,"4-1-2-1-2":9,"4-4-2":1,"4-2-2-2":18} | 83점 69득점 23실점, 4-2-2-2와 다이아몬드 전환, 마투이디·베라티와 이브라히모비치 역할 조율. 최고 전력의 기대치 감안.
+m-club-13ebf893702cf361 | saintetienne | Christophe Galtier | A+/1 -> A+/3 | 38 | {"4-2-3-1":34,"4-5-1":2,"4-3-3":2} | 63점 5위, 60득점 32실점. 브란당 중심 공격과 오바메양의 측면 침투, 중원 균형과 선수 발전. UNFP 공동 수상.
+m-club-463aa256b8b2611c | marseille | Élie Baup | A/4 -> A/4 | 38 | {"4-2-3-1":34,"4-4-1-1":1,"4-3-3":3} | 71점 2위, 42득점 36실점. 선수단 제약 속 수비 조직과 근소한 승리 관리가 강점, 공격 다양성 한계.
+m-club-c56cb029553a3ece | lyon | Rémi Garde | A-/5 -> A/5 | 38 | {"4-2-3-1":29,"4-4-2":3,"4-3-3":4,"3-4-2-1":1,"4-1-4-1":1} | 67점 3위, 61득점. 재정 제약에서 그르니에·라카제트·움티티 등 활용, 후반기 기복 고려.
+m-club-ace308a9c9c5a616 | bordeaux | Francis Gillot | B/6 -> B/6 | 38 | {"4-2-3-1":22,"3-5-1-1":2,"5-3-2":5,"3-5-2":2,"4-1-2-1-2":3,"4-4-2":2,"4-3-3":1,"4-1-4-1":1} | 55점 7위, 40득점 34실점, 16무. 수비 안정성은 인정하나 리그 공격 생산성과 승점 전환 부족. 컵 우승 가산 없음.
+감독 정책: 국내 11경기 이상; 위 6명 모두 38경기, 기존 시즌 평가 배열 비어 있음. 100% 해당 리그 시즌만 평가. 경기별 포메이션은 원격 match record 기반, 인게임 세부 조정까지 전수 확인한 것은 아님. 통합 World Manager 변경 금지.
+Best Manager: m-club-71cbef14cf230c08 | Claude Puel | A+ | rank 1
+[대표 포메이션 및 Best XI]
+4-2-3-1 (적격팀 팀별 경기 228건, 156회 기록; 리그 전체 20팀 전수 빈도는 아님).
+GK | ligue1-2012-13-psg-salvatoresirigu | Salvatore Sirigu | primary GK
+CB | ligue1-2012-13-psg-thiagosilva | Thiago Silva | primary CB
+CB | ligue1-2012-13-marseille-nicolasnkoulou | Nicolas N'Koulou | primary CB
+LB | ligue1-2012-13-bordeaux-benoittremoulinas | Benoît Trémoulinas | primary LB
+RB | ligue1-2012-13-psg-christophejallet | Christophe Jallet | primary RB
+DM | ligue1-2012-13-psg-blaisematuidi | Blaise Matuidi | primary DM
+CM | ligue1-2012-13-psg-marcoverratti | Marco Verratti | primary CM
+CAM | ligue1-2012-13-marseille-mathieuvalbuena | Mathieu Valbuena | primary CAM
+LW | ligue1-2012-13-marseille-andreayew | André Ayew | primary LW
+RW | ligue1-2012-13-saintetienne-pierreemerickaubameyang | Pierre-Emerick Aubameyang | primary RW
+ST | ligue1-2012-13-psg-zlatanibrahimovic | Zlatan Ibrahimović | primary ST
+이브라히모비치의 중앙 연계, 오바메양의 우측 침투, 앙드레 아예우의 왼쪽 수비/공격 균형, 트레물리나스의 오버래핑과 발부에나의 찬스 공급. 기존 XI 대비 Maxwell, Ménez 제외; Trémoulinas, Aubameyang 선정. 포메이션/슬롯은 원본 GK CB CB LB RB DM CM CAM LW RW ST 순서.
+[Competition Top Class 및 World 후보 자격]
+전체 38명 (기존 34명).
+ligue1-2012-13-psg-salvatoresirigu | GK | A+ | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-stephaneruffier | GK | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-marseille-stevemandanda | GK | A | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-bordeaux-cedriccarrasso | GK | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-thiagosilva | CB | S | 1 | world-thiagosilva-1984-09-22 (existing season candidate; preserve independent rating)
+ligue1-2012-13-marseille-nicolasnkoulou | CB | A+ | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-loicperrin | CB | A | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-nice-renatocivelli | CB | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-mamadousakho | CB | A- | 5 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-alex | CB | A- | 6 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-bordeaux-benoittremoulinas | LB | A | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-maxwell | LB | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-christophejallet | RB | A | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-marseille-rodfanni | RB | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-anthonyreveillere | RB | A- | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-blaisematuidi | DM | A+ | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-maximegonalons | DM | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-nice-didierdigard | DM | A | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-jeremyclement | DM | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-marcoverratti | CM | A | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-steedmalbranque | CM | A- | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-bordeaux-jaroslavplasil | CM | A- | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-josuhaguilavogui | CM | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-marseille-mathieuvalbuena | CAM | A+ | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-javierpastore | CAM | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-clementgrenier | CAM | A- | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-renaudcohade | CAM | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-marseille-andreayew | LW | A | 1 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-lisandrolopez | LW | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-nice-ericbautheac | LW | A- | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-ezequiellavezzi | LW | A- | 4 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-yohanmollo | LW | A- | 5 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-saintetienne-pierreemerickaubameyang | RW | A+ | 1 | world-pierreemerickaubameyang-1989-06-18 (identity exists; pending candidate linkage)
+ligue1-2012-13-psg-jeremymenez | RW | A- | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-psg-zlatanibrahimovic | ST | S | 1 | world-zlatanibrahimovic-1981-10-03 (existing season candidate; preserve independent rating)
+ligue1-2012-13-nice-dariocvitanich | ST | A | 2 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-lyon-bafetimbigomis | ST | A | 3 | pending exact identity/independent rating; do not create World grade
+ligue1-2012-13-marseille-andrepierregignac | ST | A- | 4 | pending exact identity/independent rating; do not create World grade
+신규 자격 5: ligue1-2012-13-marseille-rodfanni, ligue1-2012-13-saintetienne-jeremyclement, ligue1-2012-13-saintetienne-renaudcohade, ligue1-2012-13-psg-ezequiellavezzi, ligue1-2012-13-saintetienne-yohanmollo
+자격 상실 1: ligue1-2012-13-nice-timotheekolodziejczak
+자격 상실은 Ligue1 출처만 비활성화; 다른 출처 및 World 독립 평가 유지. 기존 World 평가가 없는 경우 pending으로 기록하며 World 신규 티어/순위 생성 금지. World Best XI, World Class, Hall of Fame, World Manager 불변.
+[주요 판단]
+- Zlatan 30골 및 직전 Milan 28골, Thiago Silva 22경기 제한에도 Milan의 정상급 수비와 당시 위치 선정/빌드업 평가로 S. Nkoulou 38경기와 직전 시즌 안정성 A+. Sirigu UNFP GK 수상과 전년 38경기 A+, Ruffier/Mandanda의 선방 기여 A.
+- 풀백: Trémoulinas의 꾸준한 전진 및 동시대 결산 선정, Maxwell의 안정적 연계와 UNFP 선정 모두 A. Kolodziejczak 37선발은 강점이나 이전 두 시즌 짧은 출전 및 최고 수준 경쟁력은 B+. Fanni 33선발, 수비와 다포지션 활용 A.
+- Matuidi의 압박·전진·5골 A+, Gonalons/Digard의 중원 통제 A, Verratti 기술과 UNFP 선정 A(직전 Serie B와 기복 고려). Clément 수비 핵심 A-, Cohade 연계와 38경기 A-. Motta는 Inter 과거 기량에도 12경기 제한 B+. Malbranque 전반기 우수/후반기 하락 A-.
+- Valbuena 공식 시즌 최상급 창조성 A+, Pastore 34경기와 전년 13골 A, Grenier 후반기 결정적 기여 A-. Aubameyang 19골 및 전년 16골 A+. Gomis 16골 및 전년 14골, Cvitanich 19골 A. Ayew와 Lisandro 두 시즌 포함 일관된 득점·공간 기여 A. Lavezzi 직전 Napoli 공격 기여를 고려 A-, Ménez 5골·7도움 및 전년 기여 A-. Mollo Nancy 및 ASSE 양쪽 실제 시즌 창조성 A-, Bauthéac 9골 A-. Nene 전년 21골 및 그 전년 14골을 고려하나 현 PSG 9경기 B+. Lucas 10경기와 직전 São Paulo 활약 B+. Gignac 전년 부진에도 13골 A-. Gameiro 7선발 8골, 전년 11 및 Lorient 22골 B+. Garde/Puel/Baup 등 감독 순위는 전력 대비 성과와 리그 결과로 차별화. 도움 집계는 매체 정의 차이가 있어 원본 수치를 임의로 변경하지 않음.
+[실제 확인 출처]
+https://www.uefa.com/uefachampionsleague/history/seasons/2014/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2014/clubs/
+https://www.lequipe.fr/Football/ligue-1/saison-2012-2013/page-classement-equipes/general
+https://www.bdfutbol.com/en/t/tfra2012-13.html
+https://fbref.com/en/comps/13/2012-2013/stats/2012-2013-Ligue-1-Stats
+https://m.maxifoot.fr/football/article-18787.htm
+https://m.maxifoot.fr/football/article-15589.htm
+https://www.lefigaro.fr/sports/football/ligue-1/actualites/trophees-unfp-razzia-du-psg-632883
+https://www.lefigaro.fr/sports/football/ligue-1/Homes-Clubs/nice/actualites/nice-a-encore-tremble-557518
+https://fbref.com/en/squads/dc56fe14/2011-2012/c11/Milan-Stats-Serie-A
+https://fbref.com/en/squads/132ebc33/2012-2013/c13/Nice-Stats-Ligue-1
+https://fbref.com/en/squads/d298ef2c/2012-2013/Saint-Etienne-Stats
+https://fbref.com/en/squads/d53c0b06/2012-2013/c13/Lyon-Stats-Ligue-1
+https://fbref.com/en/squads/e2d8892c/2012-2013/c13/Paris-Saint-Germain-Stats-Ligue-1
+https://www.footmercato.net/a6960291910937320870-asse-galtier-a-convaincu-aubameyang
+https://peripheralvision.me/2012/11/24/the-next-cabaye-pierre-emerick-aubameyang/
+https://www.national-football-teams.com/club/861/2012_1/As_Saint_Etienne.html
+https://www.asse-stats.com/pierre-emerick-aubameyang/amp
+https://fbref.com/en/players/c5a500ca/Max-Gradel
+https://ligue1.com/en/articles/l1_article_2586-
+https://www.rsssf.org/tablesf/fran2013.html
+기준 저장소 직접 확인 파일:
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/ligue1-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/managers/ligue1-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/docs/FOOTBALL_ARCHIVE_2.md
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/scripts/build-player-directory.mjs
+https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/scripts/verify-world-integration.mjs
+[수정 전담 GPT 실행 지시]
+1. 최신 main 및 기준 SHA와 확정 수정사항 대조. 2. 위 ID별 확정 평가값만 반영, 기존 정상 통계 보존, displayTier와 tier 동기화, final 승인 상태 및 메타 카운트 갱신. 3. 관련 시즌 감독 두 배열, Competition Top Class, World 출처 자격 및 파생 색인 동기화. 4. 다른 시즌/대회 및 독립 World 평가 보호. 5. ID·포지션·티어·포지션별 연속순위·Best XI·감독·후보 자격 정합성 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실서비스 및 배포 결과 확인. 선수 감독 경기력 재평가 금지.
