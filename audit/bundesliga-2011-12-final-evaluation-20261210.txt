@@ -1,0 +1,343 @@
+STATUS: COMPLETE
+COMPETITION: bundesliga
+SEASON: 2011-12
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE COMMIT SHA: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+원본 및 동기화 경로: data/bundesliga-2011-12.json; data/managers/bundesliga-2011-12.json; data/manager-assessments.json (editions.bundesliga-2011-12만); data/world-index.json (sourceEligibilityByCompetition 및 기존 pendingCompetitionCandidateSync 방식의 출처 자격만); scripts/build-player-directory.mjs를 통한 data/players/ 파생 색인. data/player-master.json 및 data/manager-master.json은 신원 참조만. World 독립 평가, World XI, Hall of Fame 및 World Manager 동결.
+선수: 기존 126 / 최종 126 / 평가 완료 126 / 유지 24 / 변경 102 / 추가 0 / 제외 0 / 미평가 0. 유지·변경은 tier/rank/position 기준. 감독: 적격 7 / 완료 7 / 기존 통합 대비 유지 6 / 변경 1 / 신규 적격 0 / 미평가 0; 개별 시즌 evaluations 비어 있으므로 7개 모두 신규 기록. 단기 지휘 제외 4.
+적격 클럽: Dortmund, Bayern, Schalke, Gladbach (UCL 플레이오프 후 UEL), Leverkusen, Stuttgart, Hannover. 컵 결승 두 팀의 UCL 진출로 7위까지 승계. 당시 Intertoto/UECL 없음. 기존 후보 규칙(candidateAudit.rolePolicy: unlimited starters, at most one backup per team and position) 우선, 팀당 22명 이하. 명백한 추가/제외 없음. 출전이 적은 후보도 기존 규칙상 평가하되 출전량과 기여도를 티어에 반영.
+최종 티어 수: {"S":4,"A+":10,"A":13,"A-":19,"B+":37,"B":18,"B-":12,"C+":7,"C":6,"C-":0,"D":0}
+전수 평가 결과 (position | rank | tier | source ID | name; rank는 포지션 내 순위, 연속 1..N):
+GK | 1 | S | bundesliga-2011-bayern-manuel-neuer | Manuel Neuer
+GK | 2 | A+ | bundesliga-2011-gladbach-marc-andre-ter-stegen | Marc-André ter Stegen
+GK | 3 | A | bundesliga-2011-dortmund-roman-weidenfeller | Roman Weidenfeller
+GK | 4 | A- | bundesliga-2011-leverkusen-bernd-leno | Bernd Leno
+GK | 5 | A- | bundesliga-2011-hannover-ron-robert-zieler | Ron-Robert Zieler
+GK | 6 | A- | bundesliga-2011-stuttgart-sven-ulreich | Sven Ulreich
+GK | 7 | B | bundesliga-2011-schalke-lars-unnerstall | Lars Unnerstall
+GK | 8 | B- | bundesliga-2011-schalke-ralf-fahrmann | Ralf Fährmann
+GK | 9 | C | bundesliga-2011-schalke-timo-hildebrand | Timo Hildebrand
+GK | 10 | C | bundesliga-2011-dortmund-mitchell-langerak | Mitchell Langerak
+CB | 1 | A+ | bundesliga-2011-dortmund-mats-hummels | Mats Hummels
+CB | 2 | A+ | bundesliga-2011-gladbach-dante | Dante
+CB | 3 | A | bundesliga-2011-bayern-holger-badstuber | Holger Badstuber
+CB | 4 | A | bundesliga-2011-dortmund-neven-subotic | Neven Subotić
+CB | 5 | A- | bundesliga-2011-schalke-benedikt-howedes | Benedikt Höwedes
+CB | 6 | A- | bundesliga-2011-schalke-kyriakos-papadopoulos | Kyriakos Papadopoulos
+CB | 7 | A- | bundesliga-2011-schalke-joel-matip | Joel Matip
+CB | 8 | A- | bundesliga-2011-bayern-jerome-boateng | Jérôme Boateng
+CB | 9 | A- | bundesliga-2011-stuttgart-serdar-tasc | Serdar Taşçı
+CB | 10 | B+ | bundesliga-2011-gladbach-martin-stranzl | Martin Stranzl
+CB | 11 | B+ | bundesliga-2011-gladbach-roel-brouwers | Roel Brouwers
+CB | 12 | B+ | bundesliga-2011-hannover-emanuel-pogatetz | Emanuel Pogatetz
+CB | 13 | B+ | bundesliga-2011-leverkusen-omer-toprak | Ömer Toprak
+CB | 14 | B+ | bundesliga-2011-bayern-daniel-van-buyten | Daniel van Buyten
+CB | 15 | B+ | bundesliga-2011-hannover-karim-haggui | Karim Haggui
+CB | 16 | B+ | bundesliga-2011-stuttgart-georg-niedermeier | Georg Niedermeier
+CB | 17 | B | bundesliga-2011-stuttgart-francisco-javier-rodriguez | Francisco Javier Rodríguez
+CB | 18 | B | bundesliga-2011-leverkusen-manuel-friedrich | Manuel Friedrich
+CB | 19 | B | bundesliga-2011-schalke-christoph-metzelder | Christoph Metzelder
+CB | 20 | B | bundesliga-2011-dortmund-felipe-santana | Felipe Santana
+CB | 21 | B- | bundesliga-2011-hannover-mario-eggimann | Mario Eggimann
+LB | 1 | S | bundesliga-2011-bayern-philipp-lahm | Philipp Lahm
+LB | 2 | A | bundesliga-2011-schalke-christian-fuchs | Christian Fuchs
+LB | 3 | A- | bundesliga-2011-dortmund-marcel-schmelzer | Marcel Schmelzer
+LB | 4 | A- | bundesliga-2011-bayern-david-alaba | David Alaba
+LB | 5 | B+ | bundesliga-2011-gladbach-filip-daems | Filip Daems
+LB | 6 | B+ | bundesliga-2011-hannover-christian-pander | Christian Pander
+LB | 7 | B+ | bundesliga-2011-leverkusen-michal-kadlec | Michal Kadlec
+LB | 8 | B+ | bundesliga-2011-hannover-christian-schulz | Christian Schulz
+LB | 9 | B | bundesliga-2011-stuttgart-cristian-molinaro | Cristian Molinaro
+LB | 10 | B- | bundesliga-2011-stuttgart-arthur-boka | Arthur Boka
+LB | 11 | C+ | bundesliga-2011-gladbach-oscar-wendt | Oscar Wendt
+LB | 12 | C+ | bundesliga-2011-bayern-diego-contento | Diego Contento
+LB | 13 | C | bundesliga-2011-dortmund-chris-lowe | Chris Löwe
+RB | 1 | A+ | bundesliga-2011-dortmund-ukasz-piszczek | Łukasz Piszczek
+RB | 2 | A- | bundesliga-2011-hannover-steven-cherundolo | Steven Cherundolo
+RB | 3 | B+ | bundesliga-2011-gladbach-tony-jantschke | Tony Jantschke
+RB | 4 | B+ | bundesliga-2011-bayern-rafinha | Rafinha
+RB | 5 | B+ | bundesliga-2011-schalke-atsuto-uchida | Atsuto Uchida
+RB | 6 | B | bundesliga-2011-schalke-marco-hoger | Marco Höger
+RB | 7 | B | bundesliga-2011-leverkusen-daniel-schwaab | Daniel Schwaab
+RB | 8 | B | bundesliga-2011-stuttgart-khalid-boulahrouz | Khalid Boulahrouz
+RB | 9 | B | bundesliga-2011-stuttgart-gotoku-sakai | Gotoku Sakai
+RB | 10 | B | bundesliga-2011-leverkusen-vedran-corluka | Vedran Ćorluka
+RB | 11 | B- | bundesliga-2011-hannover-sofian-chahed | Sofian Chahed
+RB | 12 | C+ | bundesliga-2011-dortmund-patrick-owomoyela | Patrick Owomoyela
+DM | 1 | A | bundesliga-2011-leverkusen-lars-bender | Lars Bender
+DM | 2 | A- | bundesliga-2011-dortmund-sven-bender | Sven Bender
+DM | 3 | A- | bundesliga-2011-bayern-luiz-gustavo | Luiz Gustavo
+DM | 4 | A- | bundesliga-2011-gladbach-roman-neustadter | Roman Neustädter
+DM | 5 | A- | bundesliga-2011-dortmund-sebastian-kehl | Sebastian Kehl
+DM | 6 | B+ | bundesliga-2011-stuttgart-william-kvist | William Kvist
+DM | 7 | B+ | bundesliga-2011-leverkusen-simon-rolfes | Simon Rolfes
+DM | 8 | B+ | bundesliga-2011-leverkusen-stefan-reinartz | Stefan Reinartz
+DM | 9 | B+ | bundesliga-2011-schalke-jermaine-jones | Jermaine Jones
+DM | 10 | B+ | bundesliga-2011-bayern-anatoliy-tymoshchuk | Anatoliy Tymoshchuk
+DM | 11 | B+ | bundesliga-2011-gladbach-havard-nordtveit | Håvard Nordtveit
+DM | 12 | B+ | bundesliga-2011-hannover-manuel-schmiedebach | Manuel Schmiedebach
+DM | 13 | B- | bundesliga-2011-gladbach-thorben-marx | Thorben Marx
+DM | 14 | C | bundesliga-2011-schalke-christoph-moritz | Christoph Moritz
+CM | 1 | A+ | bundesliga-2011-bayern-bastian-schweinsteiger | Bastian Schweinsteiger
+CM | 2 | A | bundesliga-2011-bayern-toni-kroos | Toni Kroos
+CM | 3 | A- | bundesliga-2011-dortmund-ilkay-gundogan | İlkay Gündoğan
+CM | 4 | B+ | bundesliga-2011-leverkusen-gonzalo-castro | Gonzalo Castro
+CM | 5 | B+ | bundesliga-2011-hannover-sergio-pinto | Sérgio Pinto
+CM | 6 | B+ | bundesliga-2011-schalke-lewis-holtby | Lewis Holtby
+CM | 7 | B+ | bundesliga-2011-stuttgart-zdravko-kuzmanovic | Zdravko Kuzmanović
+CM | 8 | B | bundesliga-2011-stuttgart-christian-gentner | Christian Gentner
+CM | 9 | B- | bundesliga-2011-leverkusen-michael-ballack | Michael Ballack
+CM | 10 | C+ | bundesliga-2011-dortmund-moritz-leitner | Moritz Leitner
+CAM | 1 | S | bundesliga-2011-gladbach-marco-reus | Marco Reus
+CAM | 2 | A+ | bundesliga-2011-dortmund-shinji-kagawa | Shinji Kagawa
+CAM | 3 | A | bundesliga-2011-schalke-raul-gonzalez | Raúl González
+CAM | 4 | A | bundesliga-2011-bayern-thomas-muller | Thomas Müller
+CAM | 5 | A | bundesliga-2011-dortmund-mario-gotze | Mario Götze
+CAM | 6 | B+ | bundesliga-2011-hannover-jan-schlaudraff | Jan Schlaudraff
+CAM | 7 | B | bundesliga-2011-stuttgart-tamas-hajnal | Tamás Hajnal
+CAM | 8 | B- | bundesliga-2011-leverkusen-renato-augusto | Renato Augusto
+LW | 1 | S | bundesliga-2011-bayern-franck-ribery | Franck Ribéry
+LW | 2 | A | bundesliga-2011-gladbach-juan-arango | Juan Arango
+LW | 3 | A- | bundesliga-2011-leverkusen-andre-schurrle | André Schürrle
+LW | 4 | B+ | bundesliga-2011-dortmund-kevin-gro-kreutz | Kevin Großkreutz
+LW | 5 | B+ | bundesliga-2011-dortmund-ivan-perisic | Ivan Perišić
+LW | 6 | B | bundesliga-2011-schalke-julian-draxler | Julian Draxler
+LW | 7 | B | bundesliga-2011-stuttgart-shinji-okazaki | Shinji Okazaki
+LW | 8 | B | bundesliga-2011-hannover-konstantin-rausch | Konstantin Rausch
+LW | 9 | B- | bundesliga-2011-leverkusen-tranquillo-barnetta | Tranquillo Barnetta
+LW | 10 | B- | bundesliga-2011-schalke-jose-manuel-jurado | José Manuel Jurado
+LW | 11 | C | bundesliga-2011-stuttgart-ibrahima-traore | Ibrahima Traoré
+RW | 1 | A+ | bundesliga-2011-bayern-arjen-robben | Arjen Robben
+RW | 2 | A | bundesliga-2011-stuttgart-martin-harnik | Martin Harnik
+RW | 3 | A | bundesliga-2011-schalke-jefferson-farfan | Jefferson Farfán
+RW | 4 | A- | bundesliga-2011-dortmund-jakub-b-aszczykowski | Jakub Błaszczykowski
+RW | 5 | B+ | bundesliga-2011-gladbach-patrick-herrmann | Patrick Herrmann
+RW | 6 | B+ | bundesliga-2011-hannover-lars-stindl | Lars Stindl
+RW | 7 | B+ | bundesliga-2011-leverkusen-sidney-sam | Sidney Sam
+RW | 8 | C+ | bundesliga-2011-schalke-chinedu-obasi | Chinedu Obasi
+RW | 9 | C+ | bundesliga-2011-hannover-moritz-stoppelkamp | Moritz Stoppelkamp
+RW | 10 | C | bundesliga-2011-leverkusen-karim-bellarabi | Karim Bellarabi
+ST | 1 | A+ | bundesliga-2011-bayern-mario-gomez | Mario Gómez
+ST | 2 | A+ | bundesliga-2011-schalke-klaas-jan-huntelaar | Klaas-Jan Huntelaar
+ST | 3 | A+ | bundesliga-2011-dortmund-robert-lewandowski | Robert Lewandowski
+ST | 4 | A | bundesliga-2011-leverkusen-stefan-kie-ling | Stefan Kießling
+ST | 5 | A- | bundesliga-2011-stuttgart-vedad-ibisevic | Vedad Ibišević
+ST | 6 | B+ | bundesliga-2011-hannover-mohammed-abdellaoue | Mohammed Abdellaoue
+ST | 7 | B+ | bundesliga-2011-dortmund-lucas-barrios | Lucas Barrios
+ST | 8 | B+ | bundesliga-2011-hannover-didier-ya-konan | Didier Ya Konan
+ST | 9 | B+ | bundesliga-2011-gladbach-mike-hanke | Mike Hanke
+ST | 10 | B+ | bundesliga-2011-stuttgart-cacau | Cacau
+ST | 11 | B+ | bundesliga-2011-hannover-mame-biram-diouf | Mame Biram Diouf
+ST | 12 | B | bundesliga-2011-leverkusen-eren-derdiyok | Eren Derdiyok
+ST | 13 | B | bundesliga-2011-gladbach-igor-de-camargo | Igor de Camargo
+ST | 14 | B- | bundesliga-2011-stuttgart-julian-schieber | Julian Schieber
+ST | 15 | B- | bundesliga-2011-schalke-teemu-pukki | Teemu Pukki
+ST | 16 | B- | bundesliga-2011-bayern-ivica-olic | Ivica Olić
+ST | 17 | C+ | bundesliga-2011-gladbach-raul-bobadilla | Raúl Bobadilla
+변경 내역 (name | id | old position/tier/rank => final position/tier/rank):
+Manuel Neuer | bundesliga-2011-bayern-manuel-neuer | GK/A+/2 => GK/S/1
+Marc-André ter Stegen | bundesliga-2011-gladbach-marc-andre-ter-stegen | GK/A+/1 => GK/A+/2
+Bernd Leno | bundesliga-2011-leverkusen-bernd-leno | GK/A-/5 => GK/A-/4
+Ron-Robert Zieler | bundesliga-2011-hannover-ron-robert-zieler | GK/A-/4 => GK/A-/5
+Sven Ulreich | bundesliga-2011-stuttgart-sven-ulreich | GK/B+/6 => GK/A-/6
+Timo Hildebrand | bundesliga-2011-schalke-timo-hildebrand | GK/C+/9 => GK/C/9
+Mitchell Langerak | bundesliga-2011-dortmund-mitchell-langerak | GK/C+/10 => GK/C/10
+Mats Hummels | bundesliga-2011-dortmund-mats-hummels | CB/A+/2 => CB/A+/1
+Dante | bundesliga-2011-gladbach-dante | CB/A+/1 => CB/A+/2
+Holger Badstuber | bundesliga-2011-bayern-holger-badstuber | CB/A+/3 => CB/A/3
+Benedikt Höwedes | bundesliga-2011-schalke-benedikt-howedes | CB/B+/14 => CB/A-/5
+Kyriakos Papadopoulos | bundesliga-2011-schalke-kyriakos-papadopoulos | CB/A-/5 => CB/A-/6
+Joel Matip | bundesliga-2011-schalke-joel-matip | CB/B+/6 => CB/A-/7
+Jérôme Boateng | bundesliga-2011-bayern-jerome-boateng | CB/B+/12 => CB/A-/8
+Serdar Taşçı | bundesliga-2011-stuttgart-serdar-tasc | CB/B+/7 => CB/A-/9
+Martin Stranzl | bundesliga-2011-gladbach-martin-stranzl | CB/B+/15 => CB/B+/10
+Roel Brouwers | bundesliga-2011-gladbach-roel-brouwers | CB/B+/16 => CB/B+/11
+Emanuel Pogatetz | bundesliga-2011-hannover-emanuel-pogatetz | CB/B+/8 => CB/B+/12
+Ömer Toprak | bundesliga-2011-leverkusen-omer-toprak | CB/B+/11 => CB/B+/13
+Daniel van Buyten | bundesliga-2011-bayern-daniel-van-buyten | CB/B/20 => CB/B+/14
+Karim Haggui | bundesliga-2011-hannover-karim-haggui | CB/B+/10 => CB/B+/15
+Georg Niedermeier | bundesliga-2011-stuttgart-georg-niedermeier | CB/B/18 => CB/B+/16
+Francisco Javier Rodríguez | bundesliga-2011-stuttgart-francisco-javier-rodriguez | CB/B+/13 => CB/B/17
+Manuel Friedrich | bundesliga-2011-leverkusen-manuel-friedrich | CB/B/17 => CB/B/18
+Christoph Metzelder | bundesliga-2011-schalke-christoph-metzelder | CB/B/21 => CB/B/19
+Felipe Santana | bundesliga-2011-dortmund-felipe-santana | CB/B/22 => CB/B/20
+Mario Eggimann | bundesliga-2011-hannover-mario-eggimann | CB/B/19 => CB/B-/21
+Philipp Lahm | bundesliga-2011-bayern-philipp-lahm | LB/A+/1 => LB/S/1
+Marcel Schmelzer | bundesliga-2011-dortmund-marcel-schmelzer | LB/A/3 => LB/A-/3
+Christian Pander | bundesliga-2011-hannover-christian-pander | LB/B+/8 => LB/B+/6
+Michal Kadlec | bundesliga-2011-leverkusen-michal-kadlec | LB/B+/6 => LB/B+/7
+Christian Schulz | bundesliga-2011-hannover-christian-schulz | LB/B+/7 => LB/B+/8
+Arthur Boka | bundesliga-2011-stuttgart-arthur-boka | LB/B/10 => LB/B-/10
+Oscar Wendt | bundesliga-2011-gladbach-oscar-wendt | LB/B/11 => LB/C+/11
+Diego Contento | bundesliga-2011-bayern-diego-contento | LB/C+/13 => LB/C+/12
+Chris Löwe | bundesliga-2011-dortmund-chris-lowe | LB/C+/12 => LB/C/13
+Steven Cherundolo | bundesliga-2011-hannover-steven-cherundolo | RB/B+/3 => RB/A-/2
+Tony Jantschke | bundesliga-2011-gladbach-tony-jantschke | RB/B+/2 => RB/B+/3
+Atsuto Uchida | bundesliga-2011-schalke-atsuto-uchida | RB/B/9 => RB/B+/5
+Marco Höger | bundesliga-2011-schalke-marco-hoger | RB/B+/5 => RB/B/6
+Gotoku Sakai | bundesliga-2011-stuttgart-gotoku-sakai | RB/B+/6 => RB/B/9
+Vedran Ćorluka | bundesliga-2011-leverkusen-vedran-corluka | RB/B/11 => RB/B/10
+Sofian Chahed | bundesliga-2011-hannover-sofian-chahed | RB/B/10 => RB/B-/11
+Lars Bender | bundesliga-2011-leverkusen-lars-bender | DM/A+/1 => DM/A/1
+Sven Bender | bundesliga-2011-dortmund-sven-bender | DM/B+/8 => DM/A-/2
+Luiz Gustavo | bundesliga-2011-bayern-luiz-gustavo | DM/B+/9 => DM/A-/3
+Roman Neustädter | bundesliga-2011-gladbach-roman-neustadter | DM/A-/2 => DM/A-/4
+Sebastian Kehl | bundesliga-2011-dortmund-sebastian-kehl | DM/B+/7 => DM/A-/5
+William Kvist | bundesliga-2011-stuttgart-william-kvist | DM/B+/3 => DM/B+/6
+Simon Rolfes | bundesliga-2011-leverkusen-simon-rolfes | DM/B+/6 => DM/B+/7
+Stefan Reinartz | bundesliga-2011-leverkusen-stefan-reinartz | CB/B+/9 => DM/B+/8
+Jermaine Jones | bundesliga-2011-schalke-jermaine-jones | DM/B+/10 => DM/B+/9
+Anatoliy Tymoshchuk | bundesliga-2011-bayern-anatoliy-tymoshchuk | DM/B+/11 => DM/B+/10
+Håvard Nordtveit | bundesliga-2011-gladbach-havard-nordtveit | DM/B+/5 => DM/B+/11
+Manuel Schmiedebach | bundesliga-2011-hannover-manuel-schmiedebach | DM/B+/4 => DM/B+/12
+Thorben Marx | bundesliga-2011-gladbach-thorben-marx | DM/B-/12 => DM/B-/13
+Christoph Moritz | bundesliga-2011-schalke-christoph-moritz | DM/C+/13 => DM/C/14
+Bastian Schweinsteiger | bundesliga-2011-bayern-bastian-schweinsteiger | CM/A-/4 => CM/A+/1
+Toni Kroos | bundesliga-2011-bayern-toni-kroos | CM/A/1 => CM/A/2
+Gonzalo Castro | bundesliga-2011-leverkusen-gonzalo-castro | CM/A-/2 => CM/B+/4
+Lewis Holtby | bundesliga-2011-schalke-lewis-holtby | CM/B+/7 => CM/B+/6
+Zdravko Kuzmanović | bundesliga-2011-stuttgart-zdravko-kuzmanovic | CM/B+/8 => CM/B+/7
+Christian Gentner | bundesliga-2011-stuttgart-christian-gentner | CM/B+/9 => CM/B/8
+Michael Ballack | bundesliga-2011-leverkusen-michael-ballack | CM/B/10 => CM/B-/9
+Moritz Leitner | bundesliga-2011-dortmund-moritz-leitner | CM/C+/11 => CM/C+/10
+Raúl González | bundesliga-2011-schalke-raul-gonzalez | ST/A+/3 => CAM/A/3
+Thomas Müller | bundesliga-2011-bayern-thomas-muller | CAM/A/3 => CAM/A/4
+Mario Götze | bundesliga-2011-dortmund-mario-gotze | CAM/A-/4 => CAM/A/5
+Tamás Hajnal | bundesliga-2011-stuttgart-tamas-hajnal | CAM/B+/5 => CAM/B/7
+Renato Augusto | bundesliga-2011-leverkusen-renato-augusto | CAM/B/8 => CAM/B-/8
+Juan Arango | bundesliga-2011-gladbach-juan-arango | LW/A+/2 => LW/A/2
+André Schürrle | bundesliga-2011-leverkusen-andre-schurrle | LW/B+/3 => LW/A-/3
+Ivan Perišić | bundesliga-2011-dortmund-ivan-perisic | LW/B+/7 => LW/B+/5
+Julian Draxler | bundesliga-2011-schalke-julian-draxler | CAM/B+/7 => LW/B/6
+Shinji Okazaki | bundesliga-2011-stuttgart-shinji-okazaki | LW/B+/6 => LW/B/7
+Konstantin Rausch | bundesliga-2011-hannover-konstantin-rausch | LW/B+/5 => LW/B/8
+José Manuel Jurado | bundesliga-2011-schalke-jose-manuel-jurado | LW/B-/8 => LW/B-/10
+Ibrahima Traoré | bundesliga-2011-stuttgart-ibrahima-traore | LW/C+/10 => LW/C/11
+Jefferson Farfán | bundesliga-2011-schalke-jefferson-farfan | RW/A-/5 => RW/A/3
+Jakub Błaszczykowski | bundesliga-2011-dortmund-jakub-b-aszczykowski | RW/A-/3 => RW/A-/4
+Patrick Herrmann | bundesliga-2011-gladbach-patrick-herrmann | RW/A-/4 => RW/B+/5
+Lars Stindl | bundesliga-2011-hannover-lars-stindl | CM/B+/6 => RW/B+/6
+Sidney Sam | bundesliga-2011-leverkusen-sidney-sam | RW/B+/6 => RW/B+/7
+Moritz Stoppelkamp | bundesliga-2011-hannover-moritz-stoppelkamp | RW/B-/7 => RW/C+/9
+Karim Bellarabi | bundesliga-2011-leverkusen-karim-bellarabi | RW/C+/9 => RW/C/10
+Mario Gómez | bundesliga-2011-bayern-mario-gomez | ST/A+/4 => ST/A+/1
+Klaas-Jan Huntelaar | bundesliga-2011-schalke-klaas-jan-huntelaar | ST/A+/1 => ST/A+/2
+Robert Lewandowski | bundesliga-2011-dortmund-robert-lewandowski | ST/A+/2 => ST/A+/3
+Stefan Kießling | bundesliga-2011-leverkusen-stefan-kie-ling | ST/A-/5 => ST/A/4
+Vedad Ibišević | bundesliga-2011-stuttgart-vedad-ibisevic | ST/A-/6 => ST/A-/5
+Mohammed Abdellaoue | bundesliga-2011-hannover-mohammed-abdellaoue | ST/B+/8 => ST/B+/6
+Lucas Barrios | bundesliga-2011-dortmund-lucas-barrios | ST/B-/18 => ST/B+/7
+Didier Ya Konan | bundesliga-2011-hannover-didier-ya-konan | ST/B+/10 => ST/B+/8
+Mike Hanke | bundesliga-2011-gladbach-mike-hanke | ST/B+/7 => ST/B+/9
+Cacau | bundesliga-2011-stuttgart-cacau | ST/B+/9 => ST/B+/10
+Mame Biram Diouf | bundesliga-2011-hannover-mame-biram-diouf | ST/B+/13 => ST/B+/11
+Eren Derdiyok | bundesliga-2011-leverkusen-eren-derdiyok | ST/B+/12 => ST/B/12
+Igor de Camargo | bundesliga-2011-gladbach-igor-de-camargo | ST/B+/11 => ST/B/13
+Julian Schieber | bundesliga-2011-stuttgart-julian-schieber | ST/B/14 => ST/B-/14
+Teemu Pukki | bundesliga-2011-schalke-teemu-pukki | ST/B/15 => ST/B-/15
+Ivica Olić | bundesliga-2011-bayern-ivica-olic | ST/B-/17 => ST/B-/16
+Raúl Bobadilla | bundesliga-2011-gladbach-raul-bobadilla | ST/B-/16 => ST/C+/17
+포지션 변경: bundesliga-2011-leverkusen-stefan-reinartz CB=>DM; bundesliga-2011-schalke-raul-gonzalez ST=>CAM; bundesliga-2011-schalke-julian-draxler CAM=>LW; bundesliga-2011-hannover-lars-stindl CM=>RW. Draxler는 좌측 공격, Raúl은 Huntelaar 아래의 세컨드 스트라이커/10번(CAM), Stindl은 우측 미드필더(RW), Reinartz는 CB 겸 수비형 미드필더로 후반기 중앙 수비형 역할 반영(DM). Reus는 4-4-2의 자유로운 세컨드 스트라이커/CAM 분류 유지; Lahm LB/RB 겸임으로 LB 대표 유지, Alaba LB/CM 겸임 LB 유지; Kroos CM/CAM, Gündoğan CM/DM, Matip CB/DM 겸임. 전체 경기별 포지션 빈도 전수 확인을 주장하지 않음. 원본 출전·신원 및 role 유지; 새 후보 없음.
+감독 최종 (id | name | club | matches | tier | rank | old tier/rank | reason):
+m-club-91e2357a52b07bf3 | Lucien Favre | gladbach | 34 | S | 1 | S/1 | 전 시즌 강등 위기에서 4위 60점, 24실점으로 도약. 압축된 4-4-2와 역습, 로이스·아랑고·테어슈테겐의 역할 극대화. VDV 감독상.
+m-club-a2e5ad4310bd6613 | Jürgen Klopp | dortmund | 34 | S | 2 | S/2 | 81점 80득점 25실점, 강력한 경쟁자 상대 리그 우승. 4-2-3-1 압박·전환, 레반도프스키와 귄도안의 성장. 우승 외 컵 성적은 미가산.
+m-club-4ed5b9af43f601d9 | Jupp Heynckes | bayern | 34 | A | 3 | A/3 | 73점 77득점 22실점, 수비 조직 개선과 4-2-3-1. 높은 전력의 우승 기대에는 미달.
+m-club-4f5382b871649a97 | Huub Stevens | schalke | 27 | A | 4 | A/4 | 중도 부임 27경기 52점, 공격진 생산성 유지와 3위. 라울-훈텔라르 연계와 측면 활용.
+m-club-ea5fbca044ac442a | Bruno Labbadia | stuttgart | 34 | A- | 5 | A-/5 | 53점 6위, 63득점. 하르니크 득점력과 겨울 이비셰비치 활용, 공격 전환 개선.
+m-dfb-mirko-slomka-1967-09-12 | Mirko Slomka | hannover | 34 | A- | 6 | B+/6 | 제한적 전력으로 48점 7위, 4-4-2 전환 및 홈 경기 경쟁력. 원정 부진으로 상한 제한.
+m-dfb-robindutt-1965-01-24 | Robin Dutt | leverkusen | 28 | B- | 7 | B-/7 | 28경기 40점, 39득점 38실점. 전력 대비 불안정, 조직 및 경기 운영 성과 미흡으로 중도 교체.
+감독 제외(경기 기록 보존, tier/rank 없음): m-club-5cc8ebb751fe7021 Ralf Rangnick Schalke 6; m-dfb-seppoeichkorn-1956-09-16 Seppo Eichkorn Schalke 1; m-club-88b22e7ba7c24238 Sami Hyypiä Leverkusen 6; m-club-8b4ddf4d00e08cb7 Sascha Lewandowski Leverkusen 6. 모두 11경기 미만.
+대표 포메이션 4-2-3-1 (확인된 적격 팀 경기 배치 209개 중 124; 4-4-2 60, 기타 25; 전체 리그의 완전한 모달 통계는 아님).
+Best XI (slot | source ID | primaryPosition | tier | rank):
+GK | bundesliga-2011-bayern-manuel-neuer | GK | S | 1
+LCB | bundesliga-2011-gladbach-dante | CB | A+ | 2
+RCB | bundesliga-2011-dortmund-mats-hummels | CB | A+ | 1
+LB | bundesliga-2011-bayern-philipp-lahm | LB | S | 1
+RB | bundesliga-2011-dortmund-ukasz-piszczek | RB | A+ | 1
+DM | bundesliga-2011-leverkusen-lars-bender | DM | A | 1
+CM | bundesliga-2011-bayern-bastian-schweinsteiger | CM | A+ | 1
+CAM | bundesliga-2011-gladbach-marco-reus | CAM | S | 1
+LW | bundesliga-2011-bayern-franck-ribery | LW | S | 1
+RW | bundesliga-2011-bayern-arjen-robben | RW | A+ | 1
+ST | bundesliga-2011-bayern-mario-gomez | ST | A+ | 1
+Best Manager: m-club-91e2357a52b07bf3 | Lucien Favre | gladbach | S | 1.
+Competition Top Class / World Collection source eligibility: 46명; 기존 38명. A0는 과거 비교 시 A와 동일한 자격으로 처리하되 최종 표기 금지. 최종 적격 ID 및 position/tier/rank:
+bundesliga-2011-bayern-manuel-neuer | GK | S | 1 | Manuel Neuer | 1986-03-27
+bundesliga-2011-gladbach-marc-andre-ter-stegen | GK | A+ | 2 | Marc-André ter Stegen | 1992-04-30
+bundesliga-2011-dortmund-roman-weidenfeller | GK | A | 3 | Roman Weidenfeller | 1980-08-06
+bundesliga-2011-leverkusen-bernd-leno | GK | A- | 4 | Bernd Leno | 1992-03-04
+bundesliga-2011-hannover-ron-robert-zieler | GK | A- | 5 | Ron-Robert Zieler | 1989-02-12
+bundesliga-2011-stuttgart-sven-ulreich | GK | A- | 6 | Sven Ulreich | 1988-08-03
+bundesliga-2011-dortmund-mats-hummels | CB | A+ | 1 | Mats Hummels | 1988-12-16
+bundesliga-2011-gladbach-dante | CB | A+ | 2 | Dante | 1983-10-18
+bundesliga-2011-bayern-holger-badstuber | CB | A | 3 | Holger Badstuber | 1989-03-13
+bundesliga-2011-dortmund-neven-subotic | CB | A | 4 | Neven Subotić | 1988-12-10
+bundesliga-2011-schalke-benedikt-howedes | CB | A- | 5 | Benedikt Höwedes | 1988-02-29
+bundesliga-2011-schalke-kyriakos-papadopoulos | CB | A- | 6 | Kyriakos Papadopoulos | 1992-02-23
+bundesliga-2011-schalke-joel-matip | CB | A- | 7 | Joel Matip | 1991-08-08
+bundesliga-2011-bayern-jerome-boateng | CB | A- | 8 | Jérôme Boateng | 1988-09-03
+bundesliga-2011-stuttgart-serdar-tasc | CB | A- | 9 | Serdar Taşçı | 1987-04-24
+bundesliga-2011-bayern-philipp-lahm | LB | S | 1 | Philipp Lahm | 1983-11-11
+bundesliga-2011-schalke-christian-fuchs | LB | A | 2 | Christian Fuchs | 1986-04-07
+bundesliga-2011-dortmund-marcel-schmelzer | LB | A- | 3 | Marcel Schmelzer | 1988-01-22
+bundesliga-2011-bayern-david-alaba | LB | A- | 4 | David Alaba | 1992-06-24
+bundesliga-2011-dortmund-ukasz-piszczek | RB | A+ | 1 | Łukasz Piszczek | 1985-06-03
+bundesliga-2011-hannover-steven-cherundolo | RB | A- | 2 | Steven Cherundolo | 1979-02-19
+bundesliga-2011-leverkusen-lars-bender | DM | A | 1 | Lars Bender | 1989-04-27
+bundesliga-2011-dortmund-sven-bender | DM | A- | 2 | Sven Bender | 1989-04-27
+bundesliga-2011-bayern-luiz-gustavo | DM | A- | 3 | Luiz Gustavo | 1987-07-23
+bundesliga-2011-gladbach-roman-neustadter | DM | A- | 4 | Roman Neustädter | 1988-02-18
+bundesliga-2011-dortmund-sebastian-kehl | DM | A- | 5 | Sebastian Kehl | 1980-02-13
+bundesliga-2011-bayern-bastian-schweinsteiger | CM | A+ | 1 | Bastian Schweinsteiger | 1984-08-01
+bundesliga-2011-bayern-toni-kroos | CM | A | 2 | Toni Kroos | 1990-01-04
+bundesliga-2011-dortmund-ilkay-gundogan | CM | A- | 3 | İlkay Gündoğan | 1990-10-24
+bundesliga-2011-gladbach-marco-reus | CAM | S | 1 | Marco Reus | 1989-05-31
+bundesliga-2011-dortmund-shinji-kagawa | CAM | A+ | 2 | Shinji Kagawa | 1989-03-17
+bundesliga-2011-schalke-raul-gonzalez | CAM | A | 3 | Raúl González | 1977-06-27
+bundesliga-2011-bayern-thomas-muller | CAM | A | 4 | Thomas Müller | 1989-09-13
+bundesliga-2011-dortmund-mario-gotze | CAM | A | 5 | Mario Götze | 1992-06-03
+bundesliga-2011-bayern-franck-ribery | LW | S | 1 | Franck Ribéry | 1983-04-07
+bundesliga-2011-gladbach-juan-arango | LW | A | 2 | Juan Arango | 1980-05-16
+bundesliga-2011-leverkusen-andre-schurrle | LW | A- | 3 | André Schürrle | 1990-11-06
+bundesliga-2011-bayern-arjen-robben | RW | A+ | 1 | Arjen Robben | 1984-01-23
+bundesliga-2011-stuttgart-martin-harnik | RW | A | 2 | Martin Harnik | 1987-06-10
+bundesliga-2011-schalke-jefferson-farfan | RW | A | 3 | Jefferson Farfán | 1984-10-26
+bundesliga-2011-dortmund-jakub-b-aszczykowski | RW | A- | 4 | Jakub Błaszczykowski | 1985-12-14
+bundesliga-2011-bayern-mario-gomez | ST | A+ | 1 | Mario Gómez | 1985-07-10
+bundesliga-2011-schalke-klaas-jan-huntelaar | ST | A+ | 2 | Klaas-Jan Huntelaar | 1983-08-12
+bundesliga-2011-dortmund-robert-lewandowski | ST | A+ | 3 | Robert Lewandowski | 1988-08-21
+bundesliga-2011-leverkusen-stefan-kie-ling | ST | A | 4 | Stefan Kießling | 1984-01-25
+bundesliga-2011-stuttgart-vedad-ibisevic | ST | A- | 5 | Vedad Ibišević | 1984-08-06
+신규 자격: bundesliga-2011-stuttgart-sven-ulreich B+=>A-; bundesliga-2011-schalke-benedikt-howedes B+=>A-; bundesliga-2011-schalke-joel-matip B+=>A-; bundesliga-2011-bayern-jerome-boateng B+=>A-; bundesliga-2011-stuttgart-serdar-tasc B+=>A-; bundesliga-2011-hannover-steven-cherundolo B+=>A-; bundesliga-2011-dortmund-sven-bender B+=>A-; bundesliga-2011-bayern-luiz-gustavo B+=>A-; bundesliga-2011-dortmund-sebastian-kehl B+=>A-; bundesliga-2011-leverkusen-andre-schurrle B+=>A-
+상실 자격: bundesliga-2011-leverkusen-gonzalo-castro A-=>B+; bundesliga-2011-gladbach-patrick-herrmann A-=>B+
+World source eligibility만 위 확정 목록으로 갱신. 이름/생년월일/sourceId로 기존 신원 연결; 기존 worldId가 확인되지 않으면 pending identity로 기록. 다른 대회 출처 자격 및 독립 World 평가 유지. 이미 존재하는 World 후보/선정/평점은 삭제·수정하지 않는다.
+주요 판단: 2011-12 60%, 2010-11 30%, 2009-10 10%의 정성적 비교. 현시즌 출전·기록, 전술 역할, 당시 VDV 및 kicker 평가를 결합. 공식 경기별 평점이나 이전 해외 리그 데이터가 없는 경우 수치를 추정하지 않음. 당해 자료 및 원본의 이전 시즌 기록(일부 독립 미확인)과 전문 지식으로 평가했으며 126명 모두 판단. 이후 커리어와 팀 우승 보너스 미반영.
+Neuer는 이전 Schalke에서의 최상위 골키핑과 Bayern 안정성까지 반영해 S; VDV XI의 ter Stegen은 당해 최고 수준이나 이전 시즌 6경기라 A+. Hummels는 빌드업/차단과 전 시즌 지속성으로 CB 1위; Dante는 개인 수비와 전술 기여로 2위. Lahm은 양쪽 풀백의 지속적인 최고 수준으로 S; Piszczek은 오른쪽 공격과 수비 기여. Alaba는 VDV 선정과 후반기 성장에도 14선발로 A-. Schweinsteiger는 당해 결장에도 이전 두 시즌과 전반기 kicker 평가를 반영해 A+; Lars Bender의 안정적 수비와 전진 기여 A. Reus는 18골 및 VDV MVP, Ribéry는 12골과 창출력으로 S. Kagawa 13골과 후반기 전문평가 최고급이나 전 시즌 반년 부상 및 일본 2009-10 리그 수준 차이로 A+. Robben은 득점 효율과 직전 두 시즌의 높은 영향력, 당해 결장 때문에 A+. Gómez는 26골 및 직전 28골로 3년 가중 ST 1위, Huntelaar는 29골 득점왕이나 전 시즌 8골로 2위, Lewandowski 22골과 연계 기여로 3위. Kießling 16골 및 2009-10 21골로 A. Harnik 17골, Farfán 전 시즌 창출력, Schürrle 전 시즌 15골을 반영. Barrios 현 시즌 부진이나 이전 16/19골 반영해 B+. Favre는 강등권 전력의 변혁 및 동시대 VDV 감독상에 의해 Klopp과 동급 S 내 1위.
+실제 확인 출처 URL:
+https://www.uefa.com/uefachampionsleague/history/seasons/2013/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2013/clubs/
+https://www.uefa.com/news/01ff-0e7e56b7e42e-9b05f8109ed4-1000--reus-named-bundesliga-player-of-2011-12/
+https://www.zeit.de/news/2012-07/04/fussball-vdv-profis-waehlen-reus-zum-spieler-der-saison-04120408
+https://www.bdfutbol.com/en/t/tger2011-12.html
+https://www.bdfutbol.com/en/t/t2011-121003.html
+https://www.bdfutbol.com/en/t/t2011-121016.html
+https://www.bdfutbol.com/en/t/t2011-121006.html
+https://www.bdfutbol.com/en/t/t2011-121018.html
+https://www.bdfutbol.com/en/t/t2011-121014.html
+https://www.bdfutbol.com/en/t/t2011-121002.html
+https://www.bdfutbol.com/en/t/t2011-121012.html
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2011-2012/top_scorer?datacenter_name=datencenter
+https://fbref.com/en/comps/20/2011-2012/stats/2011-2012-Bundesliga-Stats
+https://fbref.com/en/comps/20/2010-2011/stats/2010-2011-Bundesliga-Stats
+https://fbref.com/en/comps/20/2009-2010/stats/2009-2010-Bundesliga-Stats
+https://dewiki.de/Lexikon/Rangliste_des_deutschen_Fu%C3%9Fballs%2F2010er
+https://www.theguardian.com/football/blog/2012/may/28/honigsteins-bundesliga-review
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20112012/
+https://www.sportschau.de/live-und-ergebnisse/fussball/deutschland-bundesliga/ma377068/hannover-96_fc-schalke-04/taktische-aufstellung
+https://www.bpb.de/themen/sport/bundesliga/168939/von-der-taktik-tafel-auf-den-rasen/
+https://datencenter.dfb.de/datencenter/bundesliga/2011-2012/16-spieltag/hannover-96-bayer-04-leverkusen-376903
+https://datencenter.dfb.de/datencenter/personen/stefan-reinartz/spieler
+https://datencenter.dfb.de/en/competitions/bundesliga/seasons/2011-2012/teams/bayern-munich
+https://datencenter.dfb.de/en/data-center/bundesliga/2011-2012/27-matchday/fc-schalke-04-bayer-04-leverkusen-377222
+https://datencenter.dfb.de/bundesliga/2011-2012/mannschaft/hannover-96
+수정 전담 실행 지시: 1. 최신 main과 본 SHA 및 확정값을 대조하고 이미 반영된 변경은 중복 적용하지 않는다. 2. 확정 평가값만 반영한다. 3. 시즌·감독 통합·World 출처자격 및 파생 선수 색인을 동기화한다. 4. 기존 정상 데이터와 다른 대회를 보호한다. 5. 티어·순위·XI 중복/포지션·감독 적격·데이터 정합성 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 결과 확인. 최종 원본과 승인 상태는 수정 전담의 규칙에 맞춰 설정한다. 평가 GPT는 서비스/main 수정 금지.
