@@ -38,7 +38,7 @@ function validateSeason(d){
   }
  }
  check(seen.size===groupsCount*gmCount&&d.matches.filter(m=>["group","group_stage"].includes(m.round)).length===seen.size,"all group fixtures once");
- check(d.meta.status==="draft_unapproved","draft season status");
+ check(d.meta.status==="draft_unapproved"||(d.meta.status==="approved"&&Boolean(d.meta.independentFinalEvaluation?.sourceBlobSha)),"season status and independent final source provenance");
  return {errors,active:people.length,excluded:d.players.length-people.length,matches:d.matches.length,groups:d.groups.length,groupMatches:seen.size,xi:xi.length};
 }
 function applySeason(d,changes,held,allSources,base){

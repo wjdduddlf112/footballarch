@@ -128,11 +128,21 @@ def apply(s,q):
     for p in players:
         if p["id"] in final:check(fields(p)==fields(final[p["id"]]),"final value mismatch")
     d["players"]=players;d["bestXi"]=xi;d["competitionTopClass"]=q["topClass"]
-    if s in ("2001-02","2007-08"):d["worldClass"]=q["topClass"]
+    if s=="2001-02":d["worldClass"]=q["topClass"]
+    if s in ("2004-05","2007-08"):d["worldClass"]=[f["id"] for f in q["players"] if f["tier"] in ("S","A+")]
+    if s=="2010-11":
+        for row in d["clubFormations"]:
+            if row["club"]=="spartak-moskva":row["starters"]=["uel-2010-11-spartak-moskva-marcosrojo" if x=="uel-2010-11-spartak-moskva-nicolaspareja" else x for x in row["starters"]]
     d["meta"].update(status="approved",formation=q["formation"],bestXiNote="Independent final representative formation and Best XI; not an exhaustive modal formation audit.",bestXiReview={"status":"approved","source":src},independentFinalEvaluation={"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"]})
     d["meta"].setdefault("verification",{}).update(finalEvaluatedCandidates=len(final),rankedFinalCandidates=len(final),playerCandidateCount=len(final),bestXiCount=11)
     d.setdefault("audit",{})["independentFinalEvaluation"]={"status":"approved","source":src,"sourceBlobSha":sha,"activeCandidates":len(final),"excludedCandidates":sorted(excludes)}
     for f in ("matches","clubs","participants","groups","leaguePhase","knockout","qualifiers","evaluatedClubs"):check(d.get(f)==old.get(f),"historical data mutation "+f)
+    comps=["premierleague","laliga","seriea","bundesliga","ligue1","ucl","uel","uecl"]
+    other={r["id"] for c in comps if c!="uel" for r in central["editions"].get(c+"-"+s,{}).get("rankings",[]) if r["tier"] in top_tiers}
+    old_m=other|{r["id"] for r in cur["rankings"] if r["tier"] in top_tiers}
+    new_m=other|{r["id"] for r in mrows if r["tier"] in top_tiers}
+    mf={"schema":"football-archive-verified-source-v1","season":s,"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"players":{pid:fields(f) for pid,f in final.items()},"added":sorted(adds),"excluded":sorted(excludes),"historicalPlayerCount":len(old["players"]),"historicalActiveCount":len([p for p in old["players"] if eligible(p)]),"formation":q["formation"],"xi":[[x["tacticalSlot"],x["playerId"]] for x in xi],"managers":[{"id":r["id"],"team":r["team"],"tier":r["tier"],"rank":r["rank"]} for r in mrows],"historicalManagerRankings":cur["rankings"],"managerSourceEligibility":{"status":"pending_independent_world_review","newlyQualified":sorted(new_m-old_m),"formerlyQualified":sorted(old_m-new_m)}}
+    save("audit/evaluation-verified-source/"+k+".json",mf)
     save(path,d)
     central["editions"][k]=dict(cur,status="approved",rankings=mrows)
     if s in ("1999-00","2000-01","2001-02","2002-03","2005-06","2006-07"):
@@ -143,10 +153,6 @@ changes={}
 for s,q in sorted(root["seasons"].items()):
     k="uel-"+s
     try:
-        if s=="2010-11":
-            # Legacy factual audit has a fixed draft-state and fixed active count.
-            # Leave this one unchanged until its historical assertions can be reconciled.
-            raise ValueError("Existing historical audit requires draft_unapproved and original fixed candidate counts; do not bypass tests")
         changes[k]=apply(s,q)
     except Exception as e:
         report["held"][k]=str(e);print("HELD",k,str(e),flush=True)
@@ -179,11 +185,11 @@ run("node","scripts/audit-world-candidate-evidence.mjs")
 save("audit/uel-batch-application-report-20261210.json",report)
 print("PRETEST REPORT",json.dumps(report,ensure_ascii=False),flush=True)
 run("node","--test","scripts/test-archive-2.mjs","scripts/test-hall-of-fame.mjs","scripts/test-manager-archive.mjs")
-for f in ["audit-global-player-structure","verify-held-same-date-groups","verify-world-integration","verify-uefa-best-xi-completeness"]:run("node","scripts/"+f+".mjs")
+for f in ["audit-global-player-structure","verify-held-same-date-groups","verify-world-integration","verify-uefa-best-xi-completeness","verify-uel-2008-09-2016-17-audit"]:run("node","scripts/"+f+".mjs")
 changed=git("diff","--name-only").splitlines()
 for k in changes:
     s=k[4:];q=root["seasons"][s]
-    relevant=[p for p in changed if p in ("data/"+k+".json","data/managers/"+k+".json","data/manager-assessments.json","data/world-index.json","data/managers/index.json") or p.startswith("data/players/") or p.startswith("audit/world-candidate-evidence")]
+    relevant=[p for p in changed if p in ("data/"+k+".json","data/managers/"+k+".json","data/manager-assessments.json","data/world-index.json","data/managers/index.json") or p.startswith("data/players/") or p.startswith("audit/world-candidate-evidence") or p in ("scripts/test-manager-archive.mjs","scripts/uel-historical-patch-core.mjs","scripts/verify-uel-2008-09-2016-17-audit.mjs")] + ["audit/evaluation-verified-source/"+k+".json"]
     rec={"schema":"football-archive-applied-v1","competition":"uel","season":s,"sourceBranch":q["sourceBranch"],"sourcePath":"audit/evaluation-inbox/"+k+".json","sourceBlobSha":q["sourceBlobSha"],"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"status":"APPLIED","changedPaths":relevant,"verificationSummary":dict(report["applied"][k],exactSourceValues=True,rankContinuity=True,eligibleWorldSource=True,existingTests="passed")}
     save("audit/evaluation-applied/"+k+".json",rec)
 print("PASS: actual source changes, existing tests and receipts",json.dumps(report,ensure_ascii=False),flush=True)
