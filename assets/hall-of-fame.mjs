@@ -1,6 +1,7 @@
 export const positions = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'CAM', 'LW', 'RW', 'ST'];
 export const worldClassTiers = ['S', 'A+', 'A0', 'A-'];
-export const worldTiers = [...worldClassTiers, 'B+', 'B0', 'B-', 'C+', 'C0', 'C-', 'D'];
+export const worldTiers = [...worldClassTiers, 'B+', 'B0', 'B-', 'C+', 'C0', 'C-', 'D', 'A', 'B', 'C'];
+export const isWorldClassTier = t => worldClassTiers.includes(t === 'A' ? 'A0' : t);
 const minimum = 5;
 const formations = {
   '4-4-2': ['LB LCB RCB RB', 'LM LCM RCM RM', 'LST RST'],
@@ -85,7 +86,7 @@ function readWorldClass(season, entry, resolve, issues, requireComplete) {
       invalid = true;
       continue;
     }
-    if (!pending && (!worldTiers.includes(row.worldTier) || row.worldClass !== worldClassTiers.includes(row.worldTier))) {
+    if (!pending && (!worldTiers.includes(row.worldTier) || row.worldClass !== isWorldClassTier(row.worldTier))) {
       issues.push({code: 'invalid_candidate_evaluation', season, playerId: row?.playerId});
       invalid = true;
     }
@@ -221,7 +222,7 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
     const tiers = Object.fromEntries(worldClassTiers.map(tier => [tier, 0]));
     const byPosition = {};
     for (const entry of entries) {
-      tiers[entry.tier]++;
+      tiers[entry.tier === 'A' ? 'A0' : entry.tier]++;
       byPosition[entry.position] = (byPosition[entry.position] ?? 0) + 1;
     }
     const position = Object.keys(byPosition).sort((a, b) => byPosition[b] - byPosition[a] || positions.indexOf(a) - positions.indexOf(b))[0] ?? null;

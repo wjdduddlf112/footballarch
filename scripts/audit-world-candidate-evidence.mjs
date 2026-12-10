@@ -52,7 +52,7 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
     });
     const qualified = current.some(record => eligibleTiers.has(normalizeTier(record.tier)));
     if (qualified) counters.eligibleSeasonEvidence++;
-    const review = reviews[season]?.[id];
+    const review = world.seasons[season].independentEvaluation ? undefined : reviews[season]?.[id];
     if (review) {
       if (!profile || !confidence || !review.sources?.length || !review.sources.every(url => /^https:\/\//.test(url))) {
         throw new Error("Invalid comparative review source evidence: " + season + " " + id);
@@ -77,7 +77,7 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
 
 const total = Object.fromEntries(Object.keys(Object.values(summary)[0]).map(key =>
   [key,Object.values(summary).reduce((n,row) => n + row[key],0)]));
-const reviewCount = Object.values(reviews).reduce((count,rows) => count + Object.keys(rows).length,0);
+const reviewCount = Object.entries(reviews).reduce((count,[season,rows]) => count + (world.seasons[season].independentEvaluation ? 0 : Object.keys(rows).length),0);
 if (total.reviewedIndependentlyInThisAudit !== reviewCount) throw new Error("Unmatched independent reviews");
 const blocks = {};
 for (const [season,counts] of Object.entries(summary)) {
@@ -95,6 +95,6 @@ const policy = {
 };
 writeFileSync(new URL("world-candidate-evidence-2-1-0.json.gz",output),gzipSync(JSON.stringify(evidence) + "\n",{level:9}));
 writeFileSync(new URL("world-candidate-evidence-summary-2-1-0.json",output),JSON.stringify({
-  policy,total,blocks,seasons:summary,worldClass:winning.summary.worldClassSelections,bestXi:winning.summary.bestXiSelections,hall:winning.inducted.length
+  policy,total,blocks,seasons:summary,worldClass:winning.summary.worldClassSelections,bestXi:winning.summary.bestXiSelections,hall:world.meta.hallOfFameSnapshot?.result.inducted.length ?? winning.inducted.length
 },null,2) + "\n");
 console.log(JSON.stringify({total,blocks,worldClass:winning.summary.worldClassSelections,bestXi:winning.summary.bestXiSelections,hall:winning.inducted.length}));
