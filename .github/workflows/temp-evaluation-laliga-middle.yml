@@ -1,0 +1,19 @@
+name: Validate pinned La Liga 2008-17 evaluation batch
+on:
+  push:
+    branches: [apply/evaluation-batch-20261210-laliga-middle]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply and validate pinned results on staging branch only
+        run: python3 scripts/temp-evaluation-laliga-middle.py
