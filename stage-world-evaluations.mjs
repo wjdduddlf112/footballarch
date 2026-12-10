@@ -20,7 +20,7 @@ const eq=(a,b,msg)=>assert.deepEqual(sorted(a),sorted(b),msg);
 const index=read('data/world-collection/index.json');
 assert.equal(index.status,'READY');
 const allSeasons=Array.from({length:27},(_,i)=>String(1999+i)+'-'+String(2000+i).slice(-2));
-const refs=Object.fromEntries(git('for-each-ref','--format=%(refname:strip=3) %(objectname)','refs/remotes/origin/archive-eval/').split('\n').filter(x=>x.startsWith('world-')).map(x=>{let [k,v]=x.split(' ');return [k.slice(6),v]}));
+const refs=Object.fromEntries(git('for-each-ref','--format=%(refname:strip=4) %(objectname)','refs/remotes/origin/archive-eval/').split('\n').filter(x=>x.startsWith('world-')).map(x=>{let [k,v]=x.split(' ');return [k.slice(6),v]}));
 const world=read('data/world-index.json'), managers=read('data/manager-assessments.json'), managerMaster=read('data/manager-master.json');
 const oldWorld=structuredClone(world),oldManagers=structuredClone(managers);
 const grades=JSON.parse(gunzipSync(readFileSync('data/world-candidate-ratings.json.gz')));
@@ -93,7 +93,7 @@ for(const s of allSeasons){
    if(existsSync(rp)){const receipt=read(rp);assert.equal(receipt.sourceBlobSha,source.blob);result.push({season:s,status:'ALREADY_APPLIED'});continue;}
    const x=stage(s,c,e,source);
    world.players=x.players;world.seasons[s]=x.seasonEntry;grades.seasons[s]=x.gradeRows;Object.assign(grades.players,x.gradePlayers);managers.world[s]=x.managerEntry;
-   const snapshot='audit/evaluation-verified-source/world-'+s+'.json';writeFileSync(snapshot,raw);
+   const snapshot='audit/evaluation-verified-source/world-'+s+'.json';mkdirSync('audit/evaluation-verified-source',{recursive:true});writeFileSync(snapshot,raw);
    applied.push({season:s,source,sourceStatus:e.status,sourceSchema:e.schema,baseCommitSha:e.baseCommitSha,collectionBlobSha:e.collectionBlobSha,limitations:e.limitations,counts:x.counts,snapshot});
    result.push({season:s,status:'STAGED',...x.counts});
  }catch(err){result.push({season:s,status:'HELD',reason:err.message,source});}
@@ -128,7 +128,7 @@ assert.deepEqual(world.playerAliases,oldWorld.playerAliases);
 const run=(...a)=>execFileSync(a[0],a.slice(1),{stdio:'inherit'});
 run('node','scripts/build-player-directory.mjs');run('node','scripts/build-manager-directory.mjs');run('node','scripts/audit-world-candidate-evidence.mjs');
 run('node','scripts/verify-world-integration.mjs');run('node','--test','scripts/test-archive-2.mjs','scripts/test-manager-archive.mjs','scripts/test-hall-of-fame.mjs');
-const files=git('status','--porcelain').split('\n').filter(Boolean).map(l=>l.slice(3));for(const p of files)assert(/^(data\/(?:world-index\.json|world-candidate-ratings\.json\.gz|manager-assessments\.json|players\/|managers\/index\.json)|audit\/(?:world-candidate-evidence|evaluation-verified-source\/world-)|assets\/(?:hall-of-fame|manager-world)|scripts\/(?:verify-world-integration|test-manager-archive|audit-world-candidate-evidence|build-player-directory))/.test(p),'Protected path changed '+p);
+const files=git('status','--porcelain','--untracked-files=all').split('\n').filter(Boolean).map(l=>l.slice(3));for(const p of files)assert(/^(data\/(?:world-index\.json|world-candidate-ratings\.json\.gz|manager-assessments\.json|players\/|managers\/index\.json)|audit\/(?:world-candidate-evidence|evaluation-verified-source\/world-)|assets\/(?:hall-of-fame|manager-world)|scripts\/(?:verify-world-integration|test-manager-archive|audit-world-candidate-evidence|build-player-directory))/.test(p),'Protected path changed '+p);
 for(const x of applied){const p='audit/evaluation-applied/world-'+x.season+'.json';write(p,{schema:'football-archive-applied-v1',sourceSchema:x.sourceSchema,sourceStatus:x.sourceStatus,competition:'world',season:x.season,sourceBranch:'archive-eval/world-'+x.season,sourcePath:'audit/evaluation-inbox/world-'+x.season+'.json',sourceBlobSha:x.source.blob,sourceCommitSha:x.source.commit,baseCommitSha:x.baseCommitSha,collectionBlobSha:x.collectionBlobSha,status:'APPLIED',limitations:x.limitations,verificationSummary:{...x.counts,sourceValues:'exact, only tier label and XI presentation normalization',existingTests:'actual core unit tests and world verifier passed',hallOfFame:'preserved stale snapshot',deployment:'not asserted'},changedPaths:[...files,p].sort()});}
 write('audit/world-evaluation-integration-20261211.json',{baseCommitSha:base,results:result,staged:applied.map(x=>x.season),status:'STAGED_TESTED',hallOfFame:'preserved pending final re-selection'});
 console.log('STAGED_TESTED '+applied.map(x=>x.season).join(','));
