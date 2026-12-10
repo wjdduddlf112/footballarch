@@ -421,6 +421,14 @@ def main():
  cmd("git","fetch","--no-tags","origin","+refs/heads/archive-eval/*:refs/remotes/origin/archive-eval/*")
  check(cmd("git","ls-remote","origin","refs/heads/main").stdout.split()[0]==BASE,"main advanced before execution")
  core()
+ # The historical verifier predates the verified 2004 Nice Intertoto correction.
+ vp=Path("scripts/verify-ligue1.mjs")
+ oldv=vp.read_text()
+ if "entries!==185" in oldv:
+  check(cmd("git","merge-base","--is-ancestor","ecb69ea5d2bf660a61d7d8f42d90e63310a97970",BASE,check=False).returncode==0,"historical Nice correction not in main")
+  nice=[q for q in read("data/ligue1-2003-04.json")["qualifiers"] if q["club"]=="nice"]
+  check(len(nice)==1 and nice[0]["competition"]=="Intertoto Cup" and nice[0]["status"]=="verified_actual_participant","Nice verified entrant missing")
+  vp.write_text(oldv.replace("entries!==185","entries!==186").replace("185 European mappings","186 European mappings").replace("if(rows!==528","// 2004 Nice Intertoto entry restored by ecb69ea5; 185 + 1.\nif(rows!==528"))
  check(cmd("node","scripts/verify-ligue1.mjs").returncode==0,"baseline Ligue 1 validation")
  good=[]
  for season,spec in SPECS.items():
