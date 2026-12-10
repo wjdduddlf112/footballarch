@@ -490,7 +490,10 @@ def main():
   if not Path("audit/evaluation-applied/ligue1-"+season+".json").exists():continue
   verify_manifest(season)
   cmd("node","scripts/verify-ligue1-"+season+".mjs")
-  b=cmd("node","scripts/verify-ligue1-"+season+"-browser.mjs",check=False)
+  browser=Path("scripts/verify-ligue1-"+season+"-browser.mjs")
+  if not browser.exists():
+   browser.write_text("import {readFileSync} from 'node:fs';\nimport {verifyLigue1Season} from './verify-ligue1-live.mjs';\nconst data=JSON.parse(readFileSync(new URL('../data/ligue1-"+season+".json',import.meta.url)));\nawait verifyLigue1Season('"+season+"',"+str(spec[2])+",data.qualifiers.length,data.standings.length);\n")
+  b=cmd("node",str(browser),check=False)
   print("Final local Chromium",season,b.stdout[-3500:],flush=True)
   check(b.returncode==0,"final local Chromium test failed "+season+" "+b.stdout[-1500:])
  check(cmd("git","ls-remote","origin","refs/heads/main").stdout.split()[0]==BASE,"main advanced; no push")
