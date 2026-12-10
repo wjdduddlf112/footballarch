@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2013-14")) {
+ verifyFinalLaLigaGate("2013-14");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2013-14.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players,positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -95,3 +99,5 @@ test("published tactics evidence but individual and modal-formation audits remai
 });
 const result={structuralPasses:tests,candidates:P.length,starters:P.filter(p=>p.role==="starter").length,backups:P.filter(p=>p.role==="backup").length,worldClass:P.filter(p=>["S","A+"].includes(p.tier)).length,leagueTop:P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,warning:"Structural/format tests, not independent per-player 3-season historical evidence or majority position proof."};
 console.log(JSON.stringify(result,null,2));
+
+}

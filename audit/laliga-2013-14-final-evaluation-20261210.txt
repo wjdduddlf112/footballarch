@@ -1,0 +1,353 @@
+STATUS: COMPLETE
+Football Archive — La Liga 2013-14 독립 최종 평가
+repository: https://github.com/wjdduddlf112/footballarch
+competition: laliga
+season: 2013-14
+baseCommitSha: 788d42c6007acde4d3281f6fbe3a122484cc122f
+실제 수정 경로: data/laliga-2013-14.json (players, bestXi, meta); data/managers/laliga-2013-14.json (evaluations); data/manager-assessments.json (editions.laliga-2013-14); data/manager-master.json 및 data/player-master.json (신원 연계 참조); data/world-index.json (후보 출처 연계만, 독립 World 결과 고정). 기존 빌더 출력에 따라 관련 파생 인덱스를 동기화.
+선수: 기존 136/136 평가, 최종 136/136; 유지 16, 변경 120, 추가 0, 제외 0, 미평가 0. 변경=티어/순위/주포지션 중 하나라도 변경. 구단별 {"atleti":20,"barca":19,"sociedad":20,"madrid":19,"athletic":19,"villarreal":19,"sevilla":20}.
+감독: 7/7; 시즌 evaluations 신규 7, 통합 유지 3, 통합 변경 4, 제외 0, 미평가 0. 모두 38경기.
+적격 구단: UCL Atlético, Barcelona, Real Madrid, Athletic; UEL Sevilla, Villarreal, Real Sociedad. 다음 시즌 경기력은 평가에 미사용.
+방법: 60/30/10 시즌 가중치를 정성적으로 적용. 경기력 30/개인 기록 25/전술 20/동시대 평가 15/꾸준함 10. 원본의 시즌별 출전, 선발, 득점, 확보된 이전 기록과 공동 자료를 검토 후 독립적인 포지션별 순서·티어 확정. 팀 성적은 선수 가산 없음. 누락된 일부 타 리그 이전 시즌 수치와 전 경기 포지션 최빈값은 확인하지 못했으며 추정 숫자를 만들지 않음. 포지션 이동은 실제 전술 역할 및 기존 후보 규칙 기준. 다기능 선수의 분류는 정성 판단이며 경기별 완전한 위치 집계는 아님. 정원 기계 충원 금지. 기존 role 필드 보존(후보 지명 역할이며 선수의 절대 서열 아님).
+전원 확정 평가 (id | name | club | primaryPosition | tier | positionalRank | role):
+laliga-201314-atleti-01 | Thibaut Courtois | atleti | GK | A+ | 1 | starter
+laliga-201314-barca-01 | Víctor Valdés | barca | GK | A | 2 | starter
+laliga-201314-sociedad-01 | Claudio Bravo | sociedad | GK | A | 3 | starter
+laliga-201314-madrid-01 | Diego López | madrid | GK | A- | 4 | starter
+laliga-201314-athletic-01 | Gorka Iraizoz | athletic | GK | B+ | 5 | starter
+laliga-201314-villarreal-01 | Sergio Asenjo | villarreal | GK | B+ | 6 | starter
+laliga-201314-sevilla-01 | Beto | sevilla | GK | B+ | 7 | starter
+laliga-201314-madrid-02 | Iker Casillas | madrid | GK | B | 8 | backup
+laliga-201314-barca-02 | José Manuel Pinto | barca | GK | C+ | 9 | backup
+laliga-201314-atleti-02 | Daniel Aranzubia | atleti | GK | C+ | 10 | backup
+laliga-201314-sevilla-02 | Javi Varas | sevilla | GK | C | 11 | backup
+laliga-201314-athletic-02 | Iago Herrerín | athletic | GK | C | 12 | backup
+laliga-201314-villarreal-02 | Juan Carlos Sánchez | villarreal | GK | C | 13 | backup
+laliga-201314-sociedad-02 | Eñaut Zubikarai | sociedad | GK | C- | 14 | backup
+laliga-201314-atleti-03 | Diego Godín | atleti | CB | A+ | 1 | starter
+laliga-201314-madrid-03 | Sergio Ramos | madrid | CB | A+ | 2 | starter
+laliga-201314-atleti-04 | Miranda | atleti | CB | A+ | 3 | starter
+laliga-201314-madrid-04 | Pepe | madrid | CB | A | 4 | starter
+laliga-201314-barca-04 | Gerard Piqué | barca | CB | A | 5 | starter
+laliga-201314-barca-03 | Javier Mascherano | barca | CB | A- | 6 | starter
+laliga-201314-sociedad-03 | Iñigo Martínez | sociedad | CB | A- | 7 | starter
+laliga-201314-athletic-03 | Aymeric Laporte | athletic | CB | A- | 8 | starter
+laliga-201314-villarreal-03 | Mateo Musacchio | villarreal | CB | A- | 9 | starter
+laliga-201314-sevilla-03 | Federico Fazio | sevilla | CB | B+ | 10 | starter
+laliga-201314-athletic-04 | Carlos Gurpegi | athletic | CB | B+ | 11 | starter
+laliga-201314-madrid-05 | Raphaël Varane | madrid | CB | B+ | 12 | backup
+laliga-201314-athletic-05 | Mikel San José | athletic | CB | B+ | 13 | backup
+laliga-201314-barca-05 | Marc Bartra | barca | CB | B | 14 | backup
+laliga-201314-sevilla-04 | Nicolás Pareja | sevilla | CB | B | 15 | starter
+laliga-201314-sociedad-04 | Mikel González | sociedad | CB | B | 16 | starter
+laliga-201314-villarreal-04 | Gabriel Paulista | villarreal | CB | B | 17 | starter
+laliga-201314-sociedad-05 | Ion Ansotegi | sociedad | CB | B- | 18 | backup
+laliga-201314-atleti-05 | Toby Alderweireld | atleti | CB | B- | 19 | backup
+laliga-201314-villarreal-05 | José Antonio Dorado | villarreal | CB | B- | 20 | backup
+laliga-201314-sevilla-05 | Cala | sevilla | CB | C+ | 21 | backup
+laliga-201314-atleti-06 | Filipe Luís | atleti | LB | A+ | 1 | starter
+laliga-201314-barca-07 | Jordi Alba | barca | LB | A | 2 | backup
+laliga-201314-madrid-06 | Marcelo | madrid | LB | A | 3 | starter
+laliga-201314-sevilla-06 | Alberto Moreno | sevilla | LB | A- | 4 | starter
+laliga-201314-barca-06 | Adriano Correia | barca | LB | B+ | 5 | starter
+laliga-201314-athletic-06 | Mikel Balenziaga | athletic | LB | B+ | 6 | starter
+laliga-201314-sociedad-07 | Alberto de la Bella | sociedad | LB | B+ | 7 | backup
+laliga-201314-sevilla-07 | Fernando Navarro | sevilla | LB | B | 8 | backup
+laliga-201314-villarreal-06 | Jaume Costa | villarreal | LB | B | 9 | starter
+laliga-201314-madrid-07 | Fábio Coentrão | madrid | LB | B | 10 | backup
+laliga-201314-sociedad-06 | José Ángel Valdés | sociedad | LB | B | 11 | starter
+laliga-201314-villarreal-07 | Bojan Jokić | villarreal | LB | B- | 12 | backup
+laliga-201314-atleti-07 | Emiliano Insúa | atleti | LB | C+ | 13 | backup
+laliga-201314-athletic-07 | Enric Saborit | athletic | LB | C- | 14 | backup
+laliga-201314-atleti-08 | Juanfran | atleti | RB | A | 1 | starter
+laliga-201314-barca-08 | Dani Alves | barca | RB | A | 2 | starter
+laliga-201314-athletic-08 | Andoni Iraola | athletic | RB | A- | 3 | starter
+laliga-201314-madrid-08 | Dani Carvajal | madrid | RB | A- | 4 | starter
+laliga-201314-villarreal-08 | Mario Gaspar | villarreal | RB | B+ | 5 | starter
+laliga-201314-madrid-09 | Álvaro Arbeloa | madrid | RB | B+ | 6 | backup
+laliga-201314-sociedad-08 | Carlos Martínez | sociedad | RB | B | 7 | starter
+laliga-201314-sevilla-08 | Coke | sevilla | RB | B | 8 | starter
+laliga-201314-sevilla-09 | Diogo Figueiras | sevilla | RB | B | 9 | backup
+laliga-201314-barca-09 | Martín Montoya | barca | RB | B- | 10 | backup
+laliga-201314-sociedad-09 | Joseba Zaldúa | sociedad | RB | B- | 11 | backup
+laliga-201314-villarreal-09 | Aleksandar Pantić | villarreal | RB | C+ | 12 | backup
+laliga-201314-atleti-09 | Javi Manquillo | atleti | RB | C | 13 | backup
+laliga-201314-barca-10 | Sergio Busquets | barca | DM | A+ | 1 | starter
+laliga-201314-madrid-10 | Xabi Alonso | madrid | DM | A | 2 | starter
+laliga-201314-villarreal-10 | Bruno Soriano | villarreal | DM | A | 3 | starter
+laliga-201314-athletic-10 | Ander Iturraspe | athletic | DM | A | 4 | starter
+laliga-201314-atleti-10 | Tiago Mendes | atleti | DM | A- | 5 | starter
+laliga-201314-atleti-11 | Mario Suárez | atleti | DM | B+ | 6 | backup
+laliga-201314-madrid-11 | Asier Illarramendi | madrid | DM | B+ | 7 | backup
+laliga-201314-sevilla-11 | Stéphane Mbia | sevilla | DM | B+ | 8 | backup
+laliga-201314-sevilla-10 | Daniel Carriço | sevilla | DM | B+ | 9 | starter
+laliga-201314-sociedad-10 | Markel Bergara | sociedad | DM | B | 10 | starter
+laliga-201314-barca-11 | Alex Song | barca | DM | B | 11 | backup
+laliga-201314-sociedad-11 | Gorka Elustondo | sociedad | DM | C+ | 12 | backup
+laliga-201314-athletic-11 | Erik Morán | athletic | DM | C+ | 13 | backup
+laliga-201314-madrid-12 | Luka Modrić | madrid | CM | A+ | 1 | starter
+laliga-201314-barca-12 | Andrés Iniesta | barca | CM | A+ | 2 | starter
+laliga-201314-madrid-13 | Ángel Di María | madrid | CM | A+ | 3 | starter
+laliga-201314-atleti-12 | Gabi | atleti | CM | A+ | 4 | starter
+laliga-201314-barca-13 | Xavi Hernández | barca | CM | A | 5 | starter
+laliga-201314-barca-14 | Cesc Fàbregas | barca | CM | A | 6 | backup
+laliga-201314-madrid-14 | Isco | madrid | CM | A- | 7 | backup
+laliga-201314-athletic-13 | Mikel Rico | athletic | CM | A- | 8 | starter
+laliga-201314-sevilla-12 | Vicente Iborra | sevilla | CM | B+ | 9 | starter
+laliga-201314-villarreal-11 | Manu Trigueros | villarreal | CM | B+ | 10 | starter
+laliga-201314-sociedad-12 | Rubén Pardo | sociedad | CM | B+ | 11 | starter
+laliga-201314-sociedad-13 | David Zurutuza | sociedad | CM | B | 12 | backup
+laliga-201314-athletic-14 | Beñat Etxebarria | athletic | CM | B | 13 | backup
+laliga-201314-villarreal-12 | Tomás Pina | villarreal | CM | B | 14 | backup
+laliga-201314-sevilla-13 | Piotr Trochowski | sevilla | CM | C+ | 15 | backup
+laliga-201314-sevilla-14 | Ivan Rakitić | sevilla | CAM | A+ | 1 | starter
+laliga-201314-athletic-12 | Ander Herrera | athletic | CAM | A- | 2 | starter
+laliga-201314-atleti-20 | Raúl García | atleti | CAM | A- | 3 | backup
+laliga-201314-athletic-09 | Óscar de Marcos | athletic | CAM | B+ | 4 | backup
+laliga-201314-sociedad-14 | Xabi Prieto | sociedad | CAM | B+ | 5 | starter
+laliga-201314-atleti-13 | Diego Ribas | atleti | CAM | B | 6 | backup
+laliga-201314-sociedad-15 | Sergio Canales | sociedad | CAM | B- | 7 | backup
+laliga-201314-sevilla-15 | Marko Marin | sevilla | CAM | C+ | 8 | backup
+laliga-201314-madrid-15 | Cristiano Ronaldo | madrid | LW | S | 1 | starter
+laliga-201314-atleti-16 | Koke | atleti | LW | A+ | 2 | starter
+laliga-201314-sociedad-16 | Antoine Griezmann | sociedad | LW | A | 3 | starter
+laliga-201314-barca-15 | Neymar | barca | LW | A | 4 | starter
+laliga-201314-athletic-15 | Iker Muniain | athletic | LW | A- | 5 | starter
+laliga-201314-villarreal-13 | Cani | villarreal | LW | B+ | 6 | starter
+laliga-201314-sevilla-16 | Vitolo | sevilla | LW | B+ | 7 | starter
+laliga-201314-athletic-16 | Ibai Gómez | athletic | LW | B+ | 8 | backup
+laliga-201314-sociedad-17 | Chory Castro | sociedad | LW | B | 9 | backup
+laliga-201314-madrid-16 | Jesé Rodríguez | madrid | LW | B | 10 | backup
+laliga-201314-villarreal-14 | Moi Gómez | villarreal | LW | B- | 11 | backup
+laliga-201314-barca-16 | Cristian Tello | barca | LW | C+ | 12 | backup
+laliga-201314-atleti-15 | Cristian Rodríguez | atleti | LW | C+ | 13 | backup
+laliga-201314-madrid-17 | Gareth Bale | madrid | RW | A+ | 1 | starter
+laliga-201314-sociedad-18 | Carlos Vela | sociedad | RW | A+ | 2 | starter
+laliga-201314-barca-18 | Alexis Sánchez | barca | RW | A | 3 | backup
+laliga-201314-barca-17 | Pedro Rodríguez | barca | RW | A | 4 | starter
+laliga-201314-atleti-14 | Arda Turan | atleti | RW | A | 5 | starter
+laliga-201314-athletic-17 | Markel Susaeta | athletic | RW | A- | 6 | starter
+laliga-201314-sevilla-17 | José Antonio Reyes | sevilla | RW | B | 7 | backup
+laliga-201314-villarreal-15 | Javier Aquino | villarreal | RW | B | 8 | starter
+laliga-201314-sevilla-18 | Jairo Samperio | sevilla | RW | B- | 9 | starter
+laliga-201314-villarreal-16 | Hernán Pérez | villarreal | RW | C+ | 10 | backup
+laliga-201314-barca-19 | Lionel Messi | barca | ST | S | 1 | starter
+laliga-201314-atleti-18 | Diego Costa | atleti | ST | A+ | 2 | starter
+laliga-201314-madrid-18 | Karim Benzema | madrid | ST | A | 3 | starter
+laliga-201314-athletic-18 | Aritz Aduriz | athletic | ST | A | 4 | starter
+laliga-201314-sevilla-19 | Carlos Bacca | sevilla | ST | A- | 5 | starter
+laliga-201314-villarreal-17 | Giovani dos Santos | villarreal | ST | A- | 6 | starter
+laliga-201314-atleti-19 | David Villa | atleti | ST | B+ | 7 | starter
+laliga-201314-sevilla-20 | Kévin Gameiro | sevilla | ST | B+ | 8 | backup
+laliga-201314-villarreal-18 | Ikechukwu Uche | villarreal | ST | B+ | 9 | starter
+laliga-201314-sociedad-19 | Imanol Agirretxe | sociedad | ST | B | 10 | starter
+laliga-201314-villarreal-19 | Jérémy Perbet | villarreal | ST | B | 11 | backup
+laliga-201314-madrid-19 | Álvaro Morata | madrid | ST | B- | 12 | backup
+laliga-201314-atleti-17 | Adrián López | atleti | ST | B- | 13 | backup
+laliga-201314-sociedad-20 | Haris Seferović | sociedad | ST | C+ | 14 | backup
+laliga-201314-athletic-19 | Gaizka Toquero | athletic | ST | C+ | 15 | backup
+변경 선수 (id | name | old position/tier/rank → final position/tier/rank):
+laliga-201314-barca-01 | Víctor Valdés | GK/A-/5 → GK/A/2
+laliga-201314-sociedad-01 | Claudio Bravo | GK/A-/2 → GK/A/3
+laliga-201314-madrid-01 | Diego López | GK/A-/3 → GK/A-/4
+laliga-201314-athletic-01 | Gorka Iraizoz | GK/B+/6 → GK/B+/5
+laliga-201314-villarreal-01 | Sergio Asenjo | GK/A-/4 → GK/B+/6
+laliga-201314-madrid-02 | Iker Casillas | GK/B+/8 → GK/B/8
+laliga-201314-barca-02 | José Manuel Pinto | GK/B/9 → GK/C+/9
+laliga-201314-atleti-02 | Daniel Aranzubia | GK/C/13 → GK/C+/10
+laliga-201314-sevilla-02 | Javi Varas | GK/B-/11 → GK/C/11
+laliga-201314-athletic-02 | Iago Herrerín | GK/B-/10 → GK/C/12
+laliga-201314-villarreal-02 | Juan Carlos Sánchez | GK/C+/12 → GK/C/13
+laliga-201314-sociedad-02 | Eñaut Zubikarai | GK/C/14 → GK/C-/14
+laliga-201314-madrid-03 | Sergio Ramos | CB/A+/3 → CB/A+/2
+laliga-201314-atleti-04 | Miranda | CB/A+/2 → CB/A+/3
+laliga-201314-madrid-04 | Pepe | CB/A+/4 → CB/A/4
+laliga-201314-barca-04 | Gerard Piqué | CB/A-/10 → CB/A/5
+laliga-201314-barca-03 | Javier Mascherano | CB/A-/8 → CB/A-/6
+laliga-201314-sociedad-03 | Iñigo Martínez | CB/A-/5 → CB/A-/7
+laliga-201314-athletic-03 | Aymeric Laporte | CB/A-/6 → CB/A-/8
+laliga-201314-villarreal-03 | Mateo Musacchio | CB/A-/7 → CB/A-/9
+laliga-201314-sevilla-03 | Federico Fazio | CB/A-/9 → CB/B+/10
+laliga-201314-madrid-05 | Raphaël Varane | CB/B+/16 → CB/B+/12
+laliga-201314-barca-05 | Marc Bartra | CB/B+/14 → CB/B/14
+laliga-201314-sevilla-04 | Nicolás Pareja | CB/B+/12 → CB/B/15
+laliga-201314-sociedad-04 | Mikel González | CB/B/17 → CB/B/16
+laliga-201314-villarreal-04 | Gabriel Paulista | CB/B+/15 → CB/B/17
+laliga-201314-sociedad-05 | Ion Ansotegi | CB/B/18 → CB/B-/18
+laliga-201314-atleti-05 | Toby Alderweireld | CB/B/20 → CB/B-/19
+laliga-201314-villarreal-05 | José Antonio Dorado | CB/B/19 → CB/B-/20
+laliga-201314-sevilla-05 | Cala | CB/B/21 → CB/C+/21
+laliga-201314-barca-07 | Jordi Alba | LB/A-/4 → LB/A/2
+laliga-201314-madrid-06 | Marcelo | LB/A-/3 → LB/A/3
+laliga-201314-sevilla-06 | Alberto Moreno | LB/A-/2 → LB/A-/4
+laliga-201314-barca-06 | Adriano Correia | LB/B+/7 → LB/B+/5
+laliga-201314-athletic-06 | Mikel Balenziaga | LB/B+/5 → LB/B+/6
+laliga-201314-sociedad-07 | Alberto de la Bella | LB/B+/10 → LB/B+/7
+laliga-201314-sevilla-07 | Fernando Navarro | LB/B+/9 → LB/B/8
+laliga-201314-villarreal-06 | Jaume Costa | LB/B+/6 → LB/B/9
+laliga-201314-madrid-07 | Fábio Coentrão | LB/B/12 → LB/B/10
+laliga-201314-sociedad-06 | José Ángel Valdés | LB/B+/8 → LB/B/11
+laliga-201314-villarreal-07 | Bojan Jokić | LB/B/11 → LB/B-/12
+laliga-201314-atleti-07 | Emiliano Insúa | LB/B-/13 → LB/C+/13
+laliga-201314-athletic-07 | Enric Saborit | LB/C+/14 → LB/C-/14
+laliga-201314-atleti-08 | Juanfran | RB/A-/1 → RB/A/1
+laliga-201314-barca-08 | Dani Alves | RB/A-/2 → RB/A/2
+laliga-201314-athletic-08 | Andoni Iraola | RB/B+/4 → RB/A-/3
+laliga-201314-madrid-08 | Dani Carvajal | RB/B+/5 → RB/A-/4
+laliga-201314-villarreal-08 | Mario Gaspar | RB/B+/3 → RB/B+/5
+laliga-201314-madrid-09 | Álvaro Arbeloa | RB/B/10 → RB/B+/6
+laliga-201314-sociedad-08 | Carlos Martínez | RB/B+/6 → RB/B/7
+laliga-201314-sevilla-08 | Coke | RB/B+/7 → RB/B/8
+laliga-201314-sevilla-09 | Diogo Figueiras | RB/B+/9 → RB/B/9
+laliga-201314-barca-09 | Martín Montoya | RB/B/11 → RB/B-/10
+laliga-201314-sociedad-09 | Joseba Zaldúa | RB/B/12 → RB/B-/11
+laliga-201314-villarreal-09 | Aleksandar Pantić | RB/B-/13 → RB/C+/12
+laliga-201314-atleti-09 | Javi Manquillo | RB/C+/14 → RB/C/13
+laliga-201314-madrid-10 | Xabi Alonso | DM/A-/4 → DM/A/2
+laliga-201314-villarreal-10 | Bruno Soriano | DM/A-/2 → DM/A/3
+laliga-201314-athletic-10 | Ander Iturraspe | DM/A-/3 → DM/A/4
+laliga-201314-atleti-10 | Tiago Mendes | DM/B+/7 → DM/A-/5
+laliga-201314-atleti-11 | Mario Suárez | DM/B/9 → DM/B+/6
+laliga-201314-madrid-11 | Asier Illarramendi | DM/B/10 → DM/B+/7
+laliga-201314-sevilla-10 | Daniel Carriço | DM/B+/6 → DM/B+/9
+laliga-201314-sociedad-10 | Markel Bergara | DM/B+/5 → DM/B/10
+laliga-201314-sociedad-11 | Gorka Elustondo | DM/B/12 → DM/C+/12
+laliga-201314-madrid-12 | Luka Modrić | CM/A+/2 → CM/A+/1
+laliga-201314-barca-12 | Andrés Iniesta | CM/A+/3 → CM/A+/2
+laliga-201314-madrid-13 | Ángel Di María | CM/A+/4 → CM/A+/3
+laliga-201314-atleti-12 | Gabi | CM/A+/1 → CM/A+/4
+laliga-201314-barca-13 | Xavi Hernández | CM/A+/5 → CM/A/5
+laliga-201314-barca-14 | Cesc Fàbregas | CM/A-/7 → CM/A/6
+laliga-201314-madrid-14 | Isco | CM/B+/11 → CM/A-/7
+laliga-201314-athletic-13 | Mikel Rico | CM/B+/8 → CM/A-/8
+laliga-201314-sociedad-12 | Rubén Pardo | CM/B+/12 → CM/B+/11
+laliga-201314-sociedad-13 | David Zurutuza | CM/B+/14 → CM/B/12
+laliga-201314-athletic-14 | Beñat Etxebarria | CM/B/15 → CM/B/13
+laliga-201314-villarreal-12 | Tomás Pina | CM/B+/13 → CM/B/14
+laliga-201314-sevilla-13 | Piotr Trochowski | CM/B/16 → CM/C+/15
+laliga-201314-athletic-12 | Ander Herrera | CM/A-/6 → CAM/A-/2
+laliga-201314-atleti-20 | Raúl García | ST/B+/11 → CAM/A-/3
+laliga-201314-athletic-09 | Óscar de Marcos | RB/B+/8 → CAM/B+/4
+laliga-201314-sociedad-14 | Xabi Prieto | CAM/B+/2 → CAM/B+/5
+laliga-201314-atleti-13 | Diego Ribas | CAM/B/5 → CAM/B/6
+laliga-201314-sociedad-15 | Sergio Canales | CAM/B/3 → CAM/B-/7
+laliga-201314-sevilla-15 | Marko Marin | CAM/B/4 → CAM/C+/8
+laliga-201314-atleti-16 | Koke | RW/A+/2 → LW/A+/2
+laliga-201314-sociedad-16 | Antoine Griezmann | LW/A+/2 → LW/A/3
+laliga-201314-barca-15 | Neymar | LW/A-/5 → LW/A/4
+laliga-201314-athletic-15 | Iker Muniain | LW/A-/3 → LW/A-/5
+laliga-201314-villarreal-13 | Cani | LW/B+/7 → LW/B+/6
+laliga-201314-sevilla-16 | Vitolo | LW/B+/6 → LW/B+/7
+laliga-201314-sociedad-17 | Chory Castro | LW/B/11 → LW/B/9
+laliga-201314-madrid-16 | Jesé Rodríguez | LW/B/12 → LW/B/10
+laliga-201314-villarreal-14 | Moi Gómez | LW/B/10 → LW/B-/11
+laliga-201314-barca-16 | Cristian Tello | LW/B-/13 → LW/C+/12
+laliga-201314-atleti-15 | Cristian Rodríguez | LW/C+/14 → LW/C+/13
+laliga-201314-madrid-17 | Gareth Bale | RW/A+/3 → RW/A+/1
+laliga-201314-sociedad-18 | Carlos Vela | RW/A+/1 → RW/A+/2
+laliga-201314-barca-18 | Alexis Sánchez | RW/A-/5 → RW/A/3
+laliga-201314-barca-17 | Pedro Rodríguez | RW/A-/4 → RW/A/4
+laliga-201314-atleti-14 | Arda Turan | LW/A-/4 → RW/A/5
+laliga-201314-athletic-17 | Markel Susaeta | RW/B+/6 → RW/A-/6
+laliga-201314-sevilla-17 | José Antonio Reyes | LW/B/9 → RW/B/7
+laliga-201314-villarreal-15 | Javier Aquino | RW/B/7 → RW/B/8
+laliga-201314-sevilla-18 | Jairo Samperio | RW/B/8 → RW/B-/9
+laliga-201314-villarreal-16 | Hernán Pérez | RW/B-/9 → RW/C+/10
+laliga-201314-barca-19 | Lionel Messi | ST/S/2 → ST/S/1
+laliga-201314-atleti-18 | Diego Costa | ST/S/1 → ST/A+/2
+laliga-201314-madrid-18 | Karim Benzema | ST/A+/3 → ST/A/3
+laliga-201314-athletic-18 | Aritz Aduriz | ST/A-/6 → ST/A/4
+laliga-201314-villarreal-17 | Giovani dos Santos | ST/A-/7 → ST/A-/6
+laliga-201314-atleti-19 | David Villa | ST/A-/4 → ST/B+/7
+laliga-201314-sevilla-20 | Kévin Gameiro | ST/A-/8 → ST/B+/8
+laliga-201314-villarreal-18 | Ikechukwu Uche | ST/B+/10 → ST/B+/9
+laliga-201314-sociedad-19 | Imanol Agirretxe | ST/B+/9 → ST/B/10
+laliga-201314-villarreal-19 | Jérémy Perbet | ST/B+/12 → ST/B/11
+laliga-201314-madrid-19 | Álvaro Morata | ST/B/13 → ST/B-/12
+laliga-201314-atleti-17 | Adrián López | RW/B-/10 → ST/B-/13
+laliga-201314-sociedad-20 | Haris Seferović | ST/B-/14 → ST/C+/14
+laliga-201314-athletic-19 | Gaizka Toquero | ST/B-/15 → ST/C+/15
+포지션 변경:
+laliga-201314-athletic-12 | Ander Herrera | CM→CAM: advanced midfielder in Valverde 4-2-3-1 ahead of Iturraspe/Rico; CM secondary.
+laliga-201314-atleti-20 | Raúl García | ST→CAM: second striker/advanced midfielder, aerial link and late runs; ST secondary.
+laliga-201314-athletic-09 | Óscar de Marcos | RB→CAM: contemporary February report shows midfield predominance to that point and later right-back rotation; advanced midfielder/utility, RB secondary; exact full-season slot counts unavailable.
+laliga-201314-atleti-16 | Koke | RW→LW: narrow left midfielder and left half-space playmaker (Spielverlagerung May 2014); both flanks possible.
+laliga-201314-atleti-14 | Arda Turan | LW→RW: opposite-side interior to Koke, with flank swaps; not a touchline winger.
+laliga-201314-sevilla-17 | José Antonio Reyes | LW→RW: contemporary league XI vs Villarreal places Reyes on right with Vitolo left, Jairo substitute; both flanks possible.
+laliga-201314-atleti-17 | Adrián López | RW→ST: mobile forward, official squad forward; reserve striker rather than natural right winger.
+신규 후보: 없음. 제외: 없음. 명백한 누락 없이 기존 후보와 해당 팀 슬롯 범위 유지. 이적/부상 선수는 실제 시즌 기여·직전 활약을 반영하고 소표본만으로 D 부여하지 않음.
+감독 확정 평가 (id | name | team | tier | rank | matches | bestManager | reason):
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | S | 1 | 38 | true | 90 points, 28-6-4, 77:26; compact pressing, transitions, set plays, elite role optimization and resource-adjusted achievement.
+m-club-5df32d8787b852d4 | Ernesto Valverde | athletic | A+ | 2 | 38 | false | 70 points, 20-10-8, 66:39; recovered from previous lower-table performance under recruitment constraints, well-balanced pressing and midfield structure.
+m-club-78278876c43dd71c | Marcelino | villarreal | A+ | 3 | 38 | false | 59 points, 17-8-13, 60:44; newly promoted side reached sixth, cohesive two-bank structure and rapid attacking transitions.
+m-club-35634173c3db28c9 | Unai Emery | sevilla | A | 4 | 38 | false | 63 points, 18-9-11, 69:52; rebuilt attack around Rakitic after turnover, improved league position; defensive inconsistency limits tier. European trophy excluded.
+m-club-c00fa57f15411785 | Carlo Ancelotti | madrid | A | 5 | 38 | false | 87 points, 27-6-5, 104:38; effective midfield restructuring including Di Maria, outstanding attack, but league third and costly dropped points; other competitions excluded.
+m-fjelstul-244 | Gerardo Martino | barca | B+ | 6 | 38 | false | 87 points, 27-6-5, 100:33; sustained title challenge despite injuries, but squad expectations and second-half tactical coherence lower relative evaluation.
+m-club-e0655b51776f4920 | Jagoba Arrasate | sociedad | B+ | 7 | 38 | false | 59 points, 16-11-11, 62:55; managed Illarramendi departure and competitive attack, but defensive regress and lower finish.
+감독 통합 기존→확정:
+m-club-14d5e71c6ee94e04 | Diego Simeone | S/1 → S/1; 시즌 파일에는 신규 생성.
+m-club-5df32d8787b852d4 | Ernesto Valverde | A+/2 → A+/2; 시즌 파일에는 신규 생성.
+m-club-78278876c43dd71c | Marcelino | A/5 → A+/3; 시즌 파일에는 신규 생성.
+m-club-35634173c3db28c9 | Unai Emery | A-/6 → A/4; 시즌 파일에는 신규 생성.
+m-club-c00fa57f15411785 | Carlo Ancelotti | A/3 → A/5; 시즌 파일에는 신규 생성.
+m-fjelstul-244 | Gerardo Martino | A/4 → B+/6; 시즌 파일에는 신규 생성.
+m-club-e0655b51776f4920 | Jagoba Arrasate | B+/7 → B+/7; 시즌 파일에는 신규 생성.
+대표 포메이션: 4-2-3-1 (기존 메타의 다년 리그 전술 근거 및 당대 4-4-2/4-3-3과 병존; 정확한 단일 시즌 리그 최빈 포메이션이라고 단정하지 않음). Best XI (slot | id | name):
+GK | laliga-201314-atleti-01 | Thibaut Courtois
+CB | laliga-201314-atleti-03 | Diego Godín
+CB | laliga-201314-madrid-03 | Sergio Ramos
+LB | laliga-201314-atleti-06 | Filipe Luís
+RB | laliga-201314-atleti-08 | Juanfran
+DM | laliga-201314-barca-10 | Sergio Busquets
+CM | laliga-201314-madrid-12 | Luka Modrić
+CAM | laliga-201314-sevilla-14 | Ivan Rakitić
+LW | laliga-201314-madrid-15 | Cristiano Ronaldo
+RW | laliga-201314-madrid-17 | Gareth Bale
+ST | laliga-201314-barca-19 | Lionel Messi
+Best Manager: m-club-14d5e71c6ee94e04 | Diego Simeone | S | 1.
+Competition Top Class: 기존 51, 최종 54, 신규 7, 해제 4.
+신규 Top Class 진입:
+laliga-201314-athletic-08 | Andoni Iraola | B+→A-
+laliga-201314-madrid-08 | Dani Carvajal | B+→A-
+laliga-201314-atleti-10 | Tiago Mendes | B+→A-
+laliga-201314-madrid-14 | Isco | B+→A-
+laliga-201314-athletic-13 | Mikel Rico | B+→A-
+laliga-201314-atleti-20 | Raúl García | B+→A-
+laliga-201314-athletic-17 | Markel Susaeta | B+→A-
+Top Class 해제:
+laliga-201314-villarreal-01 | Sergio Asenjo | A-→B+
+laliga-201314-sevilla-03 | Federico Fazio | A-→B+
+laliga-201314-atleti-19 | David Villa | A-→B+
+laliga-201314-sevilla-20 | Kévin Gameiro | A-→B+
+World Collection: 위 신규 진입/해제 ID의 2013-14 La Liga 후보 출처만 동기화; 타 대회 자격이 있으면 후보 유지. Top Class 전체 최종 티어 및 위치를 후보 증거에 반영. 기존 독립 World Class, World Best XI, Hall of Fame, World Manager 평가·선정 값 변경 금지. pendingCompetitionCandidateSync 중복 방지, 기존 신원 ID 매핑 사용.
+주요 판단: Messi 28골/직전 46·50골 및 Ronaldo 31골/직전 34·46골은 S. Costa 27골 및 전술적 중심성, 직전 10골과 Rayo 임대 활약을 고려해 A+ (현재 시즌만으로 S 고정하지 않음). Bale 현 시즌 15골과 직전 EPL 개인상, Vela 연속 14·16골과 기회 창출로 A+. Alexis 19골, Pedro 15골로 A. Koke 36경기 6골 및 플레이메이킹 A+, Griezmann 16골 및 직전 10골 A. Benzema 17골 및 연결 역할 A; Aduriz 16골 및 직전 두 시즌 개인 기록 A. Bacca 벨기에 득점 및 현 시즌 14골 A-, Gameiro 15골이나 출전 안정성·기존 PSG 경쟁 고려 B+. Courtois 37선발과 3개 시즌 지속성 A+, Valdes 부상 전 우수한 경기력과 직전 시즌 A, Bravo A; Casillas 리그 2선발, 과거 최상급 고려 B (컵 기여 미가산). Godin/Miranda/Ramos A+; Pepe A; Laporte·Musacchio·Iñigo A-. Filipe A+; Alba·Marcelo A; Juanfran·Alves A, 전자의 현 시즌 꾸준함 우선. Bruno와 Iturraspe A, Tiago A-; Busquets A+; Modric 공식 중원상, Gabi·Di Maria 시즌 결산 상위와 Iniesta 이전 시즌 기여 모두 A+. Rakitic 12골과 팀 창조성 A+; Herrera A-; Raul Garcia 9골 18선발 및 전술적 유연성 A-. Mikel Rico와 Susaeta A-로 상향. Koke의 LW는 좁은 측면 미드필더, Arda RW도 동일 개념; 전술적 양쪽 교대 인정. Best XI는 Messi 중심, Ronaldo와 Bale의 양측 침투, Rakitic 연결, Modric/Busquets 조율과 보호, Juanfran/Filipe 측면 균형, Godin/Ramos 수비. Costa·Koke·Gabi·Miranda는 가까운 경쟁자. 감독은 리그만 평가, Simeone 우승 자체보다 자원 대비 전술·운영의 효과, Valverde·Marcelino 기대 초과를 높게 평가. 일부 동시대 공통자료는 유럽 경기를 함께 논하나 본 평가에는 직접 가산하지 않음.
+실제 확인한 공동 출처 URL:
+https://www.laliga.com/en-ES/news/the-liga-bbva-team-of-the-season
+https://www.laliga.com/en-GB/news/the-cream-of-the-first-round
+https://www.laliga.com/en-GB/news/luka-modric-best-midfielder-in-the-2013-14-liga-bbva
+https://www.theguardian.com/football/blog/2014/may/28/the-sids-2014-review-la-liga-season
+https://www.theguardian.com/football/blog/2013/jun/12/sids-2013-la-liga-season-review
+https://fbref.com/en/comps/12/2013-2014/stats/2013-2014-La-Liga-Stats
+https://fbref.com/en/comps/12/2012-2013/stats/2012-2013-La-Liga-Stats
+https://fbref.com/en/comps/12/2011-2012/stats/2011-2012-La-Liga-Stats
+https://www.bdfutbol.com/en/t/t2013-14.html
+https://www.bdfutbol.com/en/t/t2013-146.html
+https://www.bdfutbol.com/en/t/t2013-1433.html?tab=partits
+https://www.uefa.com/uefachampionsleague/history/seasons/2015/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2015/clubs/
+https://bleacherreport.com/articles/2067580-ranking-the-top-40-players-of-the-2013-14-spanish-la-liga-season
+https://spielverlagerung.de/2014/05/21/atletico-madrid-unter-diego-simeone-201314/
+https://www.mundodeportivo.com/20140214/athletic-bilbao/valverde-hace-hueco-a-de-marcos_54400259156.html
+https://elpais.com/deportes/2013/12/20/actualidad/1387562827_384281.html
+https://www.atleticodemadrid.com/jugadores-primer-equipo-2013-2014
+https://www.athletic-club.eus/en/teams/athletic-club/2013-14/squad/
+https://www.theguardian.com/football/2013/apr/28/tottenham-gareth-bale-pfa-player-of-year
+https://www.tottenhamhotspur.com/the-club/history/legends/gareth-bale
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/laliga-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/managers/laliga-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/docs/FOOTBALL_ARCHIVE_2.md
+수정 전담 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정된 평가값만 반영. 3. 관련 데이터 동기화. 4. 기존 정상 데이터와 다른 대회 평가 보호. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 결과 확인. 선수/감독 재평가 금지.
