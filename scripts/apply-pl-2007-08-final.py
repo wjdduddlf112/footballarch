@@ -30,6 +30,10 @@ for x in p["additions"]:d["players"].append(copy.deepcopy(x))
 for z in d["players"]:
     f=final[z["id"]];check(z["club"]==f["club"] and z["name"]==f["name"],"identity "+z["id"])
     z.update(position=f["position"],tier=f["tier"],rank=f["rank"],evaluationStatus="independent_final_qualitative_evaluation",rankStatus="independent_final_editorial_order",finalEvaluationSource=ap,review="draft_unapproved")
+    if z["id"] in oldids:
+        z["preFinalEditorialRationale"]={k:z[k] for k in ("assessmentRationale","rankRationale") if k in z}
+    z["assessmentRationale"]="2007-08 최종 정성 상대평가(60/30/10): "+f["position"]+" "+f["tier"]+", "+str(f["rank"])+"위. 당해 리그 "+str(z.get("leagueAppearances"))+"경기 "+str(z.get("leagueStarts"))+"선발; 과거 시즌 기여와 실제 전술 역할을 함께 고려. 개별 경기 평점 전수검증은 아님."
+    z["rankRationale"]="확정 포지션 내 상대순위 "+str(f["rank"])+"위. "+src
     if z["id"] in adds:
         z["positionMajorityVerified"]=False
         z["candidateRationale"]="Verified season-specific league participation; editorial rotation candidate."
