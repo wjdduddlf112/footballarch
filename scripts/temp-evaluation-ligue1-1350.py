@@ -410,6 +410,14 @@ def protect_world():
   if eid not in {"ligue1-"+s for s in SPECS}:check(current["editions"][eid]==before["editions"][eid],"other manager edition changed "+eid)
  check(RAT.read_bytes()==subprocess.check_output(["git","show",BASE+":"+str(RAT)]),"independent World rating blob changed")
 def main():
+ global BASE, MASTER, MM
+ cmd("git","config","user.name","football-archive evaluation")
+ cmd("git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+ cmd("git","fetch","--no-tags","origin","main")
+ BASE=cmd("git","rev-parse","FETCH_HEAD").stdout.strip()
+ cmd("git","merge","--no-edit",BASE)
+ MASTER=read("data/player-master.json"); MM=read("data/manager-master.json")
+ print("APPLICATION_BASE "+BASE,flush=True)
  cmd("git","fetch","--no-tags","origin","+refs/heads/archive-eval/*:refs/remotes/origin/archive-eval/*")
  check(cmd("git","ls-remote","origin","refs/heads/main").stdout.split()[0]==BASE,"main advanced before execution")
  core()
