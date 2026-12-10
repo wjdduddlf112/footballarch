@@ -171,7 +171,7 @@ function checkLocal(d,f){
  for(const c of d.evaluatedClubs)assert(d.players.filter(p=>p.club===c).length<=22,"club cap "+c);
 }
 if(process.argv.includes("--receipts")){
- const state=read(temp);const paths=[...git("diff","--name-only",main).split("\n"),...git("ls-files","--others","--exclude-standard").split("\n"),...state.applied.map(x=>"audit/evaluation-applied/"+x.key+".json"),"audit/ucl-batch-20261210-application-report.json"].filter(p=>p.startsWith("data/")||p.startsWith("audit/")||p.startsWith("scripts/verify-")||p==="scripts/test-archive-2.mjs");
+ const state=read(temp);const paths=[...git("diff","--name-only",main).split("\n"),...git("ls-files","--others","--exclude-standard").split("\n"),...state.applied.map(x=>"audit/evaluation-applied/"+x.key+".json"),"audit/ucl-batch-20261210-application-report.json"].filter(p=>p.startsWith("data/")||p.startsWith("audit/")||p.startsWith("scripts/verify-")||p==="scripts/test-archive-2.mjs"||p==="scripts/test-manager-archive.mjs");
  for(const x of state.applied){
   const changedPaths=[...new Set([...paths,"audit/evaluation-applied/"+x.key+".json"])].sort();
   write("audit/evaluation-applied/"+x.key+".json",{schema:"football-archive-applied-v1",competition:"ucl",season:x.season,
@@ -265,7 +265,7 @@ for(const [season,sourceCommitSha,sourceBlobSha,n0,n,adds,removes,mgrCount,forma
    players:Object.fromEntries([...rows].map(([id,v])=>[id,[v.position,v.tier,v.rank]])),xi:xi.map(x=>[x.slot,x.id]),xiDisplay,
    managers:manager.rankings.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),added,removed,roleDecisions,oldFacts:Object.fromEntries(prior.players.map(p=>[p.id,facts(p)])),newFacts:Object.fromEntries([...additions].map(([id,p])=>[id,facts(p)])),
    fixtures:Object.fromEntries(["clubs","participants","groups","leaguePhase","matches","knockout","evaluatedClubs","qualifiers"].filter(k=>Object.hasOwn(prior,k)).map(k=>[k,prior[k]])),
-   historical:{meta:prior.meta,players:prior.players,bestXi:prior.bestXi},sourceRows:parsed.rawRows,sourceXiRows:xi.map(x=>x.sourceLine)};
+   historical:{meta:prior.meta,players:prior.players,bestXi:prior.bestXi},historicalManagerRankings:origAssess.editions[key].rankings.map(x=>({id:x.id,team:x.team,tier:x.tier,rank:x.rank})),sourceRows:parsed.rawRows,sourceXiRows:xi.map(x=>x.sourceLine)};
   checkLocal(d,f);eq(m.matches,oldManager.matches,"manager fixture evidence");
   master=candidateMaster;assess.editions[key]=nextEdition;
   staged.push({key,season,sourcePath,sourceBlobSha,sourceCommitSha,baseCommitSha,raw,sourceAudit,file,managerFile,d,m,f,prior,summary:{players:n,added:adds,excluded:removes,managers:mgrCount,bestXi:11,bestManager:manager.rankings[0].id,sourceValues:"exact"}});
@@ -347,6 +347,27 @@ for(const [file,needle,body] of [
  const old='      assert.equal(read("data/players/aliases/" + playerBucket(key) + ".json")[key],entry.canonical);';
  const next='      const active=read("data/players/aliases/" + playerBucket(key) + ".json")[key];\n      if(active===undefined){\n        const manifest=read("audit/evaluation-verified-source/"+season+".json");\n        assert(manifest.removed.includes(id),key);\n        assert(target.archivedRecords?.some(r=>r.archivedSourceKey===key&&r.originalSourceRecord.id===id&&r.archiveStatus==="excluded_from_active_candidate_pool"),key);\n      }else assert.equal(active,entry.canonical,key);';
  assert(test.includes(old));test=test.replace(old,next);
+ fs.writeFileSync(path,test);
+}
+
+
+// Preserve independent World manager decisions; explicitly record the UCL qualification delta.
+{
+ const topManager=new Set(tiers.slice(0,4));
+ const comps=["premierleague","laliga","seriea","bundesliga","ligue1","ucl","uel","uecl"];
+ const qualified=(a,season)=>new Set(comps.flatMap(c=>(a.editions[c+"-"+season]?.rankings||[]).filter(r=>topManager.has(r.tier)).map(r=>r.id)));
+ for(const x of staged){
+  const before=qualified(origAssess,x.season),after=qualified(assess,x.season);
+  x.f.managerSourceEligibility={status:"pending_independent_world_review",newlyQualified:[...after].filter(id=>!before.has(id)).sort(),formerlyQualified:[...before].filter(id=>!after.has(id)).sort(),note:"World manager ratings and selections unchanged; only competition eligibility changed."};
+  write("audit/evaluation-verified-source/"+x.key+".json",x.f);
+ }
+ const path="scripts/test-manager-archive.mjs";let test=fs.readFileSync(path,"utf8");
+ const old='    const retained=entry.retainedIndependentSourceEligibility||{};';
+ const next='    const retained=entry.retainedIndependentSourceEligibility||{};\n    const manifestPath=new URL("../audit/evaluation-verified-source/ucl-"+season+".json",import.meta.url);\n    const manifest=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath)):null;\n    let independentCandidates=candidates;\n    if(manifest?.managerSourceEligibility){\n      const oldUcl=manifest.historicalManagerRankings;\n      const oldCandidates=new Set(clubCompetitions.flatMap(c=>(c==="ucl"?oldUcl:(assessments.editions[c+"-"+season]?.rankings||[])).filter(r=>top.has(r.tier)).map(r=>r.id)));\n      assert.deepEqual(manifest.managerSourceEligibility.newlyQualified,[...candidates].filter(id=>!oldCandidates.has(id)).sort(),season+" new source qualification");\n      assert.deepEqual(manifest.managerSourceEligibility.formerlyQualified,[...oldCandidates].filter(id=>!candidates.has(id)).sort(),season+" former source qualification");\n      independentCandidates=oldCandidates;\n    }';
+ assert(test.includes(old));test=test.replace(old,next);
+ test=test.replace('assert(!candidates.has(id)&&record.reason','assert(!independentCandidates.has(id)&&record.reason');
+ test=test.replace('[...candidates,...Object.keys(retained)].sort(),season+" candidate coverage"','[...independentCandidates,...Object.keys(retained)].sort(),season+" candidate coverage"');
+ if(!/^import \{[^}]*\bexistsSync\b[^}]*\} from "node:fs";/m.test(test))test='import {existsSync} from "node:fs";\n'+test;
  fs.writeFileSync(path,test);
 }
 
