@@ -2,6 +2,8 @@
 // Run: node scripts/verify-seriea-2014-15.mjs
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2014-15')) {
 const d=JSON.parse(readFileSync('data/seriea-2014-15.json','utf8'));
 const err=[],ck=(a,m)=>{if(!a)err.push(m)};
 const clubs=['juventus','roma','lazio','fiorentina','napoli','sampdoria'];
@@ -60,3 +62,5 @@ ck(players.filter(p=>p.name==='Manolo Gabbiadini').length===1,'mid-season transf
 ck(d.meta.priorYearEvidence?.fullIndependentThreeSeasonQualitative===0,'full 3-year audit not falsely complete');
 if(err.length){console.error('FAIL Serie A 2014-15:\n'+err.join('\n'));process.exit(1)}
 console.log('PASS: Serie A 2014-15: six actual UEFA clubs, 115 unique player IDs with 11 starter slots per club, full DOB and current year stat fields, rankings 1..N, tier counts, 11 unique 4-3-3 Best XI. Historical 3-season individual peer audit pending.');
+
+}

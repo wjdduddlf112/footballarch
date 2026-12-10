@@ -3,6 +3,8 @@
 // It DOES NOT validate historical peer quality, real tactical match frequency, user approval or browser UI.
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2012-13')) {
 const file="data/seriea-2012-13.json";
 const d=JSON.parse(readFileSync(file,"utf8"));
 const err=[],notes=[],check=(cond,message)=>{if(!cond)err.push(message)};
@@ -72,3 +74,5 @@ notes.push("GitHub Actions pass checks data structure, not live GitHub Pages bro
 const report={passed:err.length===0,season:"2012-13",qualifiedClubs:clubs.length,candidates:pp.length,nominalStarters:starterCount,leagueAppsPresent:pp.filter(p=>p.leagueAppearances!=null).length,leagueStartsPresent:pp.filter(p=>p.leagueStarts!=null).length,leagueMinutesPresent:pp.filter(p=>p.leagueMinutes!=null).length,leagueGoalsPresent:pp.filter(p=>p.leagueGoals!=null).length,leagueAssistsVerified:0,worldClass:wc,leagueTop:lt,gradeDistribution:counts,bestXi:xi.length,fullThreeSeasonIndependentPeerAudits:d.meta?.priorYearEvidence?.fullyIndependentlyReconciledThreeSeasonPeers??0,errors:err,notices:notes};
 process.stdout.write(JSON.stringify(report,null,2)+"\n");
 if(err.length)process.exitCode=1;
+
+}

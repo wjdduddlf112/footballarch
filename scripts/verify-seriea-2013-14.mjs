@@ -2,6 +2,8 @@
 // Structural integrity and recorded current-year numeric consistency only.
 // Passing does not establish historical source-by-source individual grade or live browser correctness.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2013-14')) {
 const d=JSON.parse(readFileSync("data/seriea-2013-14.json","utf8"));
 const errors=[],check=(ok,msg)=>{if(!ok)errors.push(msg)};
 const clubs=["juventus","roma","napoli","fiorentina","inter","torino"];
@@ -70,3 +72,5 @@ check(players.filter(p=>p.nameOriginal==="Danilo D'Ambrosio").length===1&&player
 const stats={passed:errors.length===0,season:d.meta.season,actualUEFAClubs:clubs.length,players:players.length,starters,apps:players.filter(p=>p.leagueAppearances!=null).length,starts:players.filter(p=>p.leagueStarts!=null).length,minutes:players.filter(p=>p.leagueMinutes!=null).length,goals:players.filter(p=>p.leagueGoals!=null).length,assistsVerified:0,bestXi:xi.length,worldClass:wc,leagueTop,grades:counts,fullyIndependentlyReviewedThreeSeasonQuality:d.meta?.priorYearEvidence?.fullIndependentThreeSeasonQualitative??0,errors,notes:["BDFutbol 2013-14 per-club player lines were transcribed for current-year numerics; individual 2nd-source reconciliation pending.","Old DRAFT 2011-12/2012-13 numeric links not fully independently re-audited. Four leading-player 2-year records independently checked.","DOB all present but individual two-source DOB audits and exact 38-match modal role unconfirmed.","Action pass does not mean historical quality validation or functioning live website UI."]};
 process.stdout.write(JSON.stringify(stats,null,2)+"\n");
 if(errors.length)process.exitCode=1;
+
+}

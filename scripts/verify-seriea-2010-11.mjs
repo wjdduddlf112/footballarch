@@ -1,6 +1,8 @@
 // Run from repository root: node scripts/verify-seriea-2010-11.mjs
 // Automated structural checks cannot establish objective historical player performance.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2010-11')) {
 const d=JSON.parse(readFileSync("data/seriea-2010-11.json","utf8"));
 const errors=[],notices=[],fail=(ok,msg)=>{if(!ok)errors.push(msg)};
 const clubIds=["milan","inter","napoli","udinese","lazio","roma","palermo"];
@@ -79,3 +81,5 @@ const result={passed:errors.length===0,season:"2010-11",clubs:clubIds.length,pla
  worldClass:wc,leagueTop:top,bestXi:xi.length,gradeCounts:counts,errors,notices};
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
 if(errors.length)process.exitCode=1;
+
+}

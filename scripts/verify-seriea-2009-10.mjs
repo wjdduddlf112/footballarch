@@ -1,6 +1,8 @@
 // Run from repository root: node scripts/verify-seriea-2009-10.mjs
 // Historical evidence audit is separate; passing this script is not proof of individual sporting performance.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2009-10')) {
 const file = "data/seriea-2009-10.json";
 const d=JSON.parse(readFileSync(file,"utf8"));
 const errors=[],notices=[];
@@ -80,3 +82,5 @@ const report={passed:errors.length===0,season:d.meta.season,clubs:clubs.length,p
  bestXiCount:xi.length,errors,notices};
 process.stdout.write(JSON.stringify(report,null,2)+"\n");
 if(errors.length)process.exitCode=1;
+
+}
