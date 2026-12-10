@@ -1,3 +1,4 @@
+import {existsSync} from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync, readdirSync} from "node:fs";
@@ -332,11 +333,21 @@ test("All competition editions and populated world seasons obey manager assessme
     const all=[...selected,...rejected,...held];
     assert.equal(new Set(all.map(r=>r.id)).size,all.length,season+" duplicate candidate");
     const retained=entry.retainedIndependentSourceEligibility||{};
+    const manifestPath=new URL("../audit/evaluation-verified-source/ucl-"+season+".json",import.meta.url);
+    const manifest=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath)):null;
+    let independentCandidates=candidates;
+    if(manifest?.managerSourceEligibility){
+      const oldUcl=manifest.historicalManagerRankings;
+      const oldCandidates=new Set(clubCompetitions.flatMap(c=>(c==="ucl"?oldUcl:(assessments.editions[c+"-"+season]?.rankings||[])).filter(r=>top.has(r.tier)).map(r=>r.id)));
+      assert.deepEqual(manifest.managerSourceEligibility.newlyQualified,[...candidates].filter(id=>!oldCandidates.has(id)).sort(),season+" new source qualification");
+      assert.deepEqual(manifest.managerSourceEligibility.formerlyQualified,[...oldCandidates].filter(id=>!candidates.has(id)).sort(),season+" former source qualification");
+      independentCandidates=oldCandidates;
+    }
     for(const [id,record] of Object.entries(retained)){
-      assert(!candidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
+      assert(!independentCandidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
       assert([...selected,...rejected,...held].some(r=>r.id===id),season+" retained independent record missing");
     }
-    assert.deepEqual(all.map(r=>r.id).sort(),[...candidates,...Object.keys(retained)].sort(),season+" candidate coverage");
+    assert.deepEqual(all.map(r=>r.id).sort(),[...independentCandidates,...Object.keys(retained)].sort(),season+" candidate coverage");
     assert.equal(selected.filter(r=>r.bestManager).length,1,season);
     assert(selected[0].bestManager,season);
     assert(selected.every(r=>top.has(r.tier)),season);

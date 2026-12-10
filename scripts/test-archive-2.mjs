@@ -232,15 +232,23 @@ test("source corrections resolve to the established profiles and preserve season
     const key = change.context + ":" + change.id;
     if (!seasons.has(change.context)) seasons.set(change.context,read("data/" + change.context + ".json"));
     const season = seasons.get(change.context);
-    const source = season.players.find(p => p.id === change.id);
+    const active = season.players.find(p => p.id === change.id);
     const profile = get(change.profile);
+    const archived = active ? undefined : profile.archivedRecords?.find(r=>r.archivedSourceKey===key);
+    if (!active) {
+      const manifest=read("audit/evaluation-verified-source/"+change.context+".json");
+      assert(manifest.removed.includes(change.id),key);
+      assert(archived && archived.archiveStatus==="excluded_from_active_candidate_pool",key);
+      assert(!master[change.profile].sourceKeys.includes(key),key);
+    }
+    const source=active||archived.originalSourceRecord;
     assert.equal(source.born,change.newBorn,key);
     assert.equal(source.nameOriginal || source.originalName || source.name,change.newName,key);
     assert.equal(profile.born,source.born,key);
-    assert(master[change.profile].sourceKeys.includes(key));
+    if(active) assert(master[change.profile].sourceKeys.includes(key));
     assert.match(change.source,/^https:\/\//);
     const competition = change.context.split("-")[0];
-    const record = profile.records.find(r => r.sourceId === change.id && r.competition === competition);
+    const record = active ? profile.records.find(r => r.sourceId === change.id && r.competition === competition) : archived;
     assert(record,key);
     assert.equal(record.age,ageAt(source.born,ageReference(competition,record.season,season.meta)),key);
     if (change.oldProfile !== change.profile) assert.equal(redirects[change.oldProfile],change.profile,key);
@@ -301,7 +309,12 @@ test("corroborated homonyms retain every source row and redirect obsolete IDs", 
     assert.equal(redirects[entry.redirected],entry.canonical,entry.name);
     for (const [season,id] of [...entry.oldRecords,...entry.correctRecords]) {
       const key = season + ":" + id;
-      assert.equal(read("data/players/aliases/" + playerBucket(key) + ".json")[key],entry.canonical);
+      const active=read("data/players/aliases/" + playerBucket(key) + ".json")[key];
+      if(active===undefined){
+        const manifest=read("audit/evaluation-verified-source/"+season+".json");
+        assert(manifest.removed.includes(id),key);
+        assert(target.archivedRecords?.some(r=>r.archivedSourceKey===key&&r.originalSourceRecord.id===id&&r.archiveStatus==="excluded_from_active_candidate_pool"),key);
+      }else assert.equal(active,entry.canonical,key);
     }
   }
   for (const group of verifiedDistinct) {

@@ -1,7 +1,9 @@
+import {pinnedFinalErrors} from "./verify-pinned-ucl-final.mjs";
 import fs from "node:fs";
 import {checkUefaDisplay} from "./check-uefa-display.mjs";
 import {matchMarkup} from "../assets/tournament.mjs";
 function verify(d,e){
+ if(d.meta.status==="approved"&&d.meta.independentFinalEvaluation?.sourceBlobSha){const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+d.meta.season+".json","utf8"));if(f.historical){const prior=verify({...d,...f.historical},e);const finalErrors=pinnedFinalErrors(d,f);checkUefaDisplay(d);return {...prior,errors:[...prior.errors,...finalErrors],newErrors:[...prior.newErrors,...finalErrors],finalCandidates:d.players.length};}}
  const [s,,matches,goals,players,fields,held]=e,errors=[],ok=(v,k)=>{if(!v)errors.push(k)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),unique=a=>new Set(a).size===a.length,ids=new Set(d.clubs.map(c=>c.id)),pids=new Map(d.players.map(p=>[p.id,p])),modern=Number(s.slice(0,4))>=2024,norm=r=>r==="quarter_finals"?"quarter_final":r==="semi_finals"?"semi_final":r;
  const a=d.audit.uclHistoricalPatch,stage=modern?"league_phase":"group_stage";ok(d.meta.season===s&&d.meta.competitionId==="ucl"&&ids.size===(modern?36:32)&&d.participants.length===ids.size&&unique(d.participants.map(p=>p.club)),"clubs");
  ok(d.matches.length===matches&&unique(d.matches.map(m=>m.id)),"match count/IDs");ok(d.matches.filter(m=>m.round===stage).length===(modern?144:96),"league/group count");ok(d.matches.reduce((n,m)=>n+m.homeGoals+m.awayGoals,0)===goals,"goals");

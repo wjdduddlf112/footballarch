@@ -1,0 +1,533 @@
+STATUS: COMPLETE
+대상 UEFA Champions League | ucl | 2013-14
+Repository https://github.com/wjdduddlf112/footballarch
+Base main SHA d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703
+실제 수정 파일 data/ucl-2013-14.json; data/managers/ucl-2013-14.json (실제 구조에 맞게 평가 동기화); data/manager-assessments.json editions.ucl-2013-14만. 신원 data/manager-master.json 조회만. data/world-index.json, docs/WORLD_ARCHIVE_SCHEMA.md, scripts/audit-world-candidate-evidence.mjs 규칙에 따라 후보 근거와 파생 선수 색인 동기화. World 통합 티어·Best XI·Hall of Fame·World Manager 불변.
+기존 후보 297명 전원 검토. 제외 7, 신규 8, 최종 적격 298명 전원 평가, 유지 41, 변경 249, 추가 8, 미평가 0. 감독 18/18, 유지 9, 변경 9, 임시대행 제외 3, 신규 적격 ID 0. 팀별 인원 {"bayern":18,"atleti":20,"realmadrid":19,"chelsea":18,"manutd":21,"olympiacos":16,"psg":17,"dortmund":18,"barcelona":19,"arsenal":21,"mancity":19,"leverkusen":18,"galatasaray":18,"milan":18,"zenit":17,"schalke":21}. 티어 분포 {"S":9,"A+":38,"A":34,"A-":53,"B+":74,"B":51,"B-":34,"C+":5}.
+정성 판단: 당 시즌 60%, 2012-13 30%, 2011-12 10%; 경기력 30, 역할기록 25, 전술 20, 당시 평가 15, 지속성 10. 기존 저장소 출전/선발/분/득점, UEFA 대회 통계와 기술위원 명단, 직전 두 시즌 공식 통계 및 전문지식으로 전 포지션을 독립 정렬. 경기별 평점 및 과거 두 시즌 개별 전수 로그는 새로 확보하지 않았고 수치 평점은 창작하지 않음. 본선 실출전 없는 후보 제외. 기존 후보의 실제 복수 전술 슬롯 경쟁은 보호하고 팀당 최대 22 준수; 세 명의 ST가 실제 교대 출전한 Chelsea, Gala, City 등은 전술 가변성과 실제 기여를 인정하여 유지. 순위는 주 포지션별 연속 순위. 후속 시즌 명성·팀 진출 성적 자체를 선수 티어에 가산하지 않음.
+=== 전체 최종 선수 ID | 이름 | position | tier | rank | 기존 position/tier/rank | 작업 ===
+ucl-2013-14-bayern-manuelneuer | Manuel Neuer | GK | S | 1 | GK/S/2 | UPDATE
+ucl-2013-14-atleti-thibautcourtois | Thibaut Courtois | GK | S | 2 | GK/S/1 | UPDATE
+ucl-2013-14-realmadrid-ikercasillas | Iker Casillas | GK | A+ | 3 | GK/A+/3 | KEEP
+ucl-2013-14-chelsea-petrcech | Petr Čech | GK | A+ | 4 | GK/A+/5 | UPDATE
+ucl-2013-14-manutd-daviddegea | David de Gea | GK | A | 5 | GK/A/8 | UPDATE
+ucl-2013-14-olympiacos-robertojimenez | Roberto Jiménez | GK | A | 6 | GK/A+/4 | UPDATE
+ucl-2013-14-psg-salvatoresirigu | Salvatore Sirigu | GK | A | 7 | GK/A/7 | KEEP
+ucl-2013-14-dortmund-romanweidenfeller | Roman Weidenfeller | GK | A | 8 | GK/A/9 | UPDATE
+ucl-2013-14-barcelona-victorvaldes | Víctor Valdés | GK | A | 9 | GK/A-/12 | UPDATE
+ucl-2013-14-arsenal-wojciechszczesny | Wojciech Szczęsny | GK | A- | 10 | GK/A+/6 | UPDATE
+ucl-2013-14-mancity-joehart | Joe Hart | GK | A- | 11 | GK/A-/13 | UPDATE
+ucl-2013-14-leverkusen-berndleno | Bernd Leno | GK | A- | 12 | GK/A-/11 | UPDATE
+ucl-2013-14-galatasaray-fernandomuslera | Fernando Muslera | GK | A- | 13 | GK/B+/17 | UPDATE
+ucl-2013-14-milan-christianabbiati | Christian Abbiati | GK | B+ | 14 | GK/B+/16 | UPDATE
+ucl-2013-14-zenit-yurilodygin | Yuri Lodygin | GK | B+ | 15 | GK/A/10 | UPDATE
+ucl-2013-14-schalke-ralffahrmann | Ralf Fährmann | GK | B+ | 16 | GK/B+/15 | UPDATE
+ucl-2013-14-schalke-timohildebrand | Timo Hildebrand | GK | B | 17 | GK/B/19 | UPDATE
+ucl-2013-14-arsenal-lukaszfabianski | Łukasz Fabiański | GK | B | 18 | GK/B/21 | UPDATE
+ucl-2013-14-realmadrid-diegolopez | Diego López | GK | B | 19 | GK/A-/14 | UPDATE
+ucl-2013-14-chelsea-markschwarzer | Mark Schwarzer | GK | B | 20 | GK/B-/23 | UPDATE
+ucl-2013-14-barcelona-josemanuelpinto | José Manuel Pinto | GK | B | 21 | GK/B/18 | UPDATE
+ucl-2013-14-mancity-costelpantilimon | Costel Pantilimon | GK | B- | 22 | GK/B/20 | UPDATE
+ucl-2013-14-zenit-vyacheslavmalafeev | Vyacheslav Malafeev | GK | B- | 23 | GK/C+/29 | UPDATE
+ucl-2013-14-dortmund-mitchelllangerak | Mitchell Langerak | GK | B- | 24 | GK/B-/22 | UPDATE
+ucl-2013-14-milan-marcoamelia | Marco Amelia | GK | C+ | 25 | GK/C+/28 | UPDATE
+ucl-2013-14-galatasaray-erayiscan | Eray İşcan | GK | C+ | 26 | GK/C+/27 | UPDATE
+ucl-2013-14-atleti-danielaranzubia | Daniel Aranzubia | GK | C+ | 27 | GK/C/30 | UPDATE
+ucl-2013-14-realmadrid-sergioramos | Sergio Ramos | CB | S | 1 | CB/S/1 | KEEP
+ucl-2013-14-atleti-diegogodin | Diego Godín | CB | A+ | 2 | CB/A+/2 | KEEP
+ucl-2013-14-realmadrid-pepe | Pepe | CB | A+ | 3 | CB/A+/3 | KEEP
+ucl-2013-14-atleti-miranda | Miranda | CB | A+ | 4 | CB/A+/4 | KEEP
+ucl-2013-14-chelsea-johnterry | John Terry | CB | A+ | 5 | CB/A+/9 | UPDATE
+ucl-2013-14-chelsea-garycahill | Gary Cahill | CB | A+ | 6 | CB/A+/6 | KEEP
+ucl-2013-14-psg-thiagosilva | Thiago Silva | CB | A+ | 7 | CB/A+/5 | UPDATE
+ucl-2013-14-dortmund-matshummels | Mats Hummels | CB | A+ | 8 | CB/A+/7 | UPDATE
+ucl-2013-14-bayern-jeromeboateng | Jérôme Boateng | CB | A | 9 | CB/A/12 | UPDATE
+ucl-2013-14-bayern-dante | Dante | CB | A | 10 | CB/A+/8 | UPDATE
+ucl-2013-14-barcelona-gerardpique | Gerard Piqué | CB | A | 11 | CB/A-/19 | UPDATE
+ucl-2013-14-barcelona-javiermascherano | Javier Mascherano | CB | A | 12 | CB/A-/18 | UPDATE
+ucl-2013-14-arsenal-laurentkoscielny | Laurent Koscielny | CB | A | 13 | CB/A-/21 | UPDATE
+ucl-2013-14-arsenal-permertesacker | Per Mertesacker | CB | A | 14 | CB/A-/22 | UPDATE
+ucl-2013-14-mancity-vincentkompany | Vincent Kompany | CB | A | 15 | CB/A+/10 | UPDATE
+ucl-2013-14-manutd-nemanjavidic | Nemanja Vidić | CB | A- | 16 | CB/B+/32 | UPDATE
+ucl-2013-14-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB | A- | 17 | CB/A/13 | UPDATE
+ucl-2013-14-olympiacos-kostasmanolas | Kostas Manolas | CB | A- | 18 | CB/A/14 | UPDATE
+ucl-2013-14-psg-alex | Alex | CB | A- | 19 | CB/A-/17 | UPDATE
+ucl-2013-14-leverkusen-omertoprak | Ömer Toprak | CB | A- | 20 | CB/B+/23 | UPDATE
+ucl-2013-14-psg-marquinhos | Marquinhos | CB | A- | 21 | CB/A-/15 | UPDATE
+ucl-2013-14-schalke-benedikthowedes | Benedikt Höwedes | CB | A- | 22 | CB/A-/20 | UPDATE
+ucl-2013-14-schalke-joelmatip | Joël Matip | CB | A- | 23 | CB/A-/16 | UPDATE
+ucl-2013-14-manutd-rioferdinand | Rio Ferdinand | CB | B+ | 24 | CB/B+/35 | UPDATE
+ucl-2013-14-dortmund-nevensubotic | Neven Subotić | CB | B+ | 25 | CB/B+/28 | UPDATE
+ucl-2013-14-realmadrid-raphaelvarane | Raphaël Varane | CB | B+ | 26 | CB/B+/27 | UPDATE
+ucl-2013-14-manutd-philjones | Phil Jones | CB | B+ | 27 | NEW | ADD
+ucl-2013-14-zenit-nicolaslombaerts | Nicolas Lombaerts | CB | B+ | 28 | CB/B+/33 | UPDATE
+ucl-2013-14-olympiacos-dimitrissiovas | Dimitris Siovas | CB | B+ | 29 | NEW | ADD
+ucl-2013-14-galatasaray-aurelienchedjou | Aurélien Chedjou | CB | B+ | 30 | CB/A/11 | UPDATE
+ucl-2013-14-leverkusen-emirspahic | Emir Spahić | CB | B+ | 31 | CB/B+/24 | UPDATE
+ucl-2013-14-barcelona-marcbartra | Marc Bartra | CB | B+ | 32 | CB/B+/26 | UPDATE
+ucl-2013-14-milan-cristianzapata | Cristián Zapata | CB | B+ | 33 | CB/B+/30 | UPDATE
+ucl-2013-14-milan-philippemexes | Philippe Mexès | CB | B+ | 34 | CB/B+/34 | KEEP
+ucl-2013-14-mancity-martindemichelis | Martín Demichelis | CB | B+ | 35 | CB/B+/25 | UPDATE
+ucl-2013-14-galatasaray-semihkaya | Semih Kaya | CB | B | 36 | CB/B+/36 | UPDATE
+ucl-2013-14-zenit-luisneto | Luís Neto | CB | B | 37 | CB/B+/31 | UPDATE
+ucl-2013-14-zenit-tomashubocan | Tomáš Hubočan | CB | B | 38 | CB/B/44 | UPDATE
+ucl-2013-14-manutd-jonnyevans | Jonny Evans | CB | B | 39 | CB/B/43 | UPDATE
+ucl-2013-14-leverkusen-philippwollscheid | Philipp Wollscheid | CB | B | 40 | CB/B/38 | UPDATE
+ucl-2013-14-atleti-tobyalderweireld | Toby Alderweireld | CB | B | 41 | CB/B/40 | UPDATE
+ucl-2013-14-schalke-felipesantana | Felipe Santana | CB | B | 42 | CB/B/37 | UPDATE
+ucl-2013-14-milan-danielebonera | Daniele Bonera | CB | B | 43 | CB/B/41 | UPDATE
+ucl-2013-14-olympiacos-ivanmarcano | Iván Marcano | CB | B | 44 | CB/B/42 | UPDATE
+ucl-2013-14-mancity-matijanastasic | Matija Nastasić | CB | B- | 45 | CB/B-/45 | KEEP
+ucl-2013-14-galatasaray-gokhanzan | Gökhan Zan | CB | B- | 46 | CB/B-/48 | UPDATE
+ucl-2013-14-arsenal-thomasvermaelen | Thomas Vermaelen | CB | B- | 47 | CB/B-/46 | UPDATE
+ucl-2013-14-bayern-danielvanbuyten | Daniel van Buyten | CB | B- | 48 | CB/B/39 | UPDATE
+ucl-2013-14-bayern-davidalaba | David Alaba | LB | A+ | 1 | LB/A+/2 | UPDATE
+ucl-2013-14-atleti-filipeluis | Filipe Luís | LB | A+ | 2 | LB/A+/1 | UPDATE
+ucl-2013-14-chelsea-cesarazpilicueta | César Azpilicueta | LB | A+ | 3 | LB/A+/3 | KEEP
+ucl-2013-14-realmadrid-marcelo | Marcelo | LB | A | 4 | LB/A-/5 | UPDATE
+ucl-2013-14-manutd-patriceevra | Patrice Evra | LB | A | 5 | LB/A-/6 | UPDATE
+ucl-2013-14-barcelona-jordialba | Jordi Alba | LB | A | 6 | LB/A-/4 | UPDATE
+ucl-2013-14-psg-maxwell | Maxwell | LB | A- | 7 | LB/A-/7 | KEEP
+ucl-2013-14-realmadrid-fabiocoentrao | Fábio Coentrão | LB | A- | 8 | LB/B/24 | UPDATE
+ucl-2013-14-mancity-aleksandarkolarov | Aleksandar Kolarov | LB | A- | 9 | LB/B+/11 | UPDATE
+ucl-2013-14-arsenal-kierangibbs | Kieran Gibbs | LB | B+ | 10 | LB/B+/12 | UPDATE
+ucl-2013-14-mancity-gaelclichy | Gaël Clichy | LB | B+ | 11 | LB/B+/16 | UPDATE
+ucl-2013-14-dortmund-marcelschmelzer | Marcel Schmelzer | LB | B+ | 12 | LB/B+/10 | UPDATE
+ucl-2013-14-barcelona-adrianocorreia | Adriano Correia | LB | B+ | 13 | LB/B+/13 | KEEP
+ucl-2013-14-olympiacos-joseholebas | José Holebas | LB | B+ | 14 | LB/B+/19 | UPDATE
+ucl-2013-14-dortmund-erikdurm | Erik Durm | LB | B+ | 15 | LB/B+/14 | UPDATE
+ucl-2013-14-chelsea-ashleycole | Ashley Cole | LB | B+ | 16 | LB/B+/15 | UPDATE
+ucl-2013-14-zenit-domenicocriscito | Domenico Criscito | LB | B+ | 17 | LB/B+/18 | UPDATE
+ucl-2013-14-schalke-dennisaogo | Dennis Aogo | LB | B+ | 18 | LB/B/23 | UPDATE
+ucl-2013-14-schalke-seadkolasinac | Sead Kolašinac | LB | B | 19 | LB/B+/9 | UPDATE
+ucl-2013-14-leverkusen-sebastianboenisch | Sebastian Boenisch | LB | B | 20 | LB/B+/8 | UPDATE
+ucl-2013-14-arsenal-nachomonreal | Nacho Monreal | LB | B | 21 | LB/B+/17 | UPDATE
+ucl-2013-14-galatasaray-albertriera | Albert Riera | LB | B | 22 | NEW | ADD
+ucl-2013-14-milan-urbyemanuelson | Urby Emanuelson | LB | B | 23 | LB/B+/20 | UPDATE
+ucl-2013-14-milan-mattiadesciglio | Mattia De Sciglio | LB | B | 24 | LB/B+/21 | UPDATE
+ucl-2013-14-galatasaray-hakanbalta | Hakan Balta | LB | B- | 25 | LB/B/25 | UPDATE
+ucl-2013-14-galatasaray-alextelles | Alex Telles | LB | B- | 26 | LB/B/26 | UPDATE
+ucl-2013-14-manutd-alexanderbuttner | Alexander Büttner | LB | B- | 27 | LB/B/27 | UPDATE
+ucl-2013-14-psg-lucasdigne | Lucas Digne | LB | B- | 28 | LB/B/22 | UPDATE
+ucl-2013-14-olympiacos-gaetanbong | Gaëtan Bong | LB | B- | 29 | LB/B/28 | UPDATE
+ucl-2013-14-atleti-emilianoinsua | Emiliano Insúa | LB | B- | 30 | LB/B-/30 | KEEP
+ucl-2013-14-bayern-diegocontento | Diego Contento | LB | B- | 31 | LB/B-/29 | UPDATE
+ucl-2013-14-atleti-juanfran | Juanfran | RB | A+ | 1 | RB/A+/2 | UPDATE
+ucl-2013-14-realmadrid-danicarvajal | Dani Carvajal | RB | A+ | 2 | RB/A+/1 | UPDATE
+ucl-2013-14-chelsea-branislavivanovic | Branislav Ivanović | RB | A | 3 | RB/A-/5 | UPDATE
+ucl-2013-14-barcelona-danialves | Dani Alves | RB | A | 4 | RB/A/4 | KEEP
+ucl-2013-14-mancity-pablozabaleta | Pablo Zabaleta | RB | A | 5 | RB/A+/3 | UPDATE
+ucl-2013-14-arsenal-bacarysagna | Bacary Sagna | RB | A- | 6 | RB/A-/7 | UPDATE
+ucl-2013-14-dortmund-kevingrokreutz | Kevin Großkreutz | RB | A- | 7 | RB/B+/12 | UPDATE
+ucl-2013-14-dortmund-lukaszpiszczek | Łukasz Piszczek | RB | A- | 8 | RB/A-/6 | UPDATE
+ucl-2013-14-bayern-rafinha | Rafinha | RB | B+ | 9 | RB/B+/9 | KEEP
+ucl-2013-14-manutd-rafael | Rafael | RB | B+ | 10 | RB/B+/8 | UPDATE
+ucl-2013-14-psg-gregoryvanderwiel | Gregory van der Wiel | RB | B+ | 11 | RB/B+/10 | UPDATE
+ucl-2013-14-galatasaray-emmanueleboue | Emmanuel Eboué | RB | B+ | 12 | RB/B+/14 | UPDATE
+ucl-2013-14-schalke-atsutouchida | Atsuto Uchida | RB | B+ | 13 | RB/B+/11 | UPDATE
+ucl-2013-14-manutd-chrissmalling | Chris Smalling | RB | B+ | 14 | RB/B+/18 | UPDATE
+ucl-2013-14-milan-ignazioabate | Ignazio Abate | RB | B+ | 15 | RB/B+/15 | KEEP
+ucl-2013-14-olympiacos-leandrosalino | Leandro Salino | RB | B+ | 16 | RB/B+/17 | UPDATE
+ucl-2013-14-realmadrid-alvaroarbeloa | Álvaro Arbeloa | RB | B | 17 | RB/B/22 | UPDATE
+ucl-2013-14-zenit-igorsmolnikov | Igor Smolnikov | RB | B | 18 | RB/B+/16 | UPDATE
+ucl-2013-14-psg-christophejallet | Christophe Jallet | RB | B | 19 | RB/B+/13 | UPDATE
+ucl-2013-14-leverkusen-giuliodonati | Giulio Donati | RB | B | 20 | RB/B/19 | UPDATE
+ucl-2013-14-zenit-aleksandranyukov | Aleksandr Anyukov | RB | B | 21 | RB/B/24 | UPDATE
+ucl-2013-14-leverkusen-robertohilbert | Roberto Hilbert | RB | B | 22 | RB/B/20 | UPDATE
+ucl-2013-14-barcelona-martinmontoya | Martín Montoya | RB | B- | 23 | RB/B/23 | UPDATE
+ucl-2013-14-mancity-micahrichards | Micah Richards | RB | B- | 24 | RB/C+/28 | UPDATE
+ucl-2013-14-schalke-timhoogland | Tim Hoogland | RB | B- | 25 | RB/B/21 | UPDATE
+ucl-2013-14-arsenal-carljenkinson | Carl Jenkinson | RB | B- | 26 | RB/B-/26 | KEEP
+ucl-2013-14-atleti-javimanquillo | Javi Manquillo | RB | C+ | 27 | RB/C+/27 | KEEP
+ucl-2013-14-bayern-philipplahm | Philipp Lahm | DM | S | 1 | DM/S/2 | UPDATE
+ucl-2013-14-atleti-gabi | Gabi | DM | A+ | 2 | DM/S/1 | UPDATE
+ucl-2013-14-realmadrid-xabialonso | Xabi Alonso | DM | A+ | 3 | DM/A+/3 | KEEP
+ucl-2013-14-barcelona-sergiobusquets | Sergio Busquets | DM | A+ | 4 | DM/A+/4 | KEEP
+ucl-2013-14-psg-thiagomotta | Thiago Motta | DM | A | 5 | DM/A+/5 | UPDATE
+ucl-2013-14-manutd-michaelcarrick | Michael Carrick | DM | A | 6 | DM/A/6 | KEEP
+ucl-2013-14-chelsea-davidluiz | David Luiz | DM | A | 7 | CB/B+/29 | UPDATE
+ucl-2013-14-bayern-javimartinez | Javi Martínez | DM | A | 8 | DM/B+/16 | UPDATE
+ucl-2013-14-galatasaray-felipemelo | Felipe Melo | DM | A- | 9 | DM/A-/11 | UPDATE
+ucl-2013-14-mancity-fernandinho | Fernandinho | DM | A- | 10 | DM/A-/8 | UPDATE
+ucl-2013-14-zenit-axelwitsel | Axel Witsel | DM | A- | 11 | DM/A/7 | UPDATE
+ucl-2013-14-arsenal-mikelarteta | Mikel Arteta | DM | A- | 12 | DM/A-/9 | UPDATE
+ucl-2013-14-milan-nigeldejong | Nigel de Jong | DM | B+ | 13 | DM/B+/19 | UPDATE
+ucl-2013-14-leverkusen-simonrolfes | Simon Rolfes | DM | B+ | 14 | DM/B+/13 | UPDATE
+ucl-2013-14-dortmund-svenbender | Sven Bender | DM | B+ | 15 | DM/B+/14 | UPDATE
+ucl-2013-14-schalke-romanneustadter | Roman Neustädter | DM | B+ | 16 | DM/B+/12 | UPDATE
+ucl-2013-14-atleti-tiagomendes | Tiago Mendes | DM | B+ | 17 | CM/B+/18 | UPDATE
+ucl-2013-14-chelsea-johnobimikel | John Obi Mikel | DM | B+ | 18 | DM/B+/15 | UPDATE
+ucl-2013-14-arsenal-mathieuflamini | Mathieu Flamini | DM | B+ | 19 | DM/B+/18 | UPDATE
+ucl-2013-14-olympiacos-andreassamaris | Andreas Samaris | DM | B | 20 | DM/A-/10 | UPDATE
+ucl-2013-14-dortmund-sebastiankehl | Sebastian Kehl | DM | B | 21 | DM/B+/17 | UPDATE
+ucl-2013-14-olympiacos-delvinndinga | Delvin N'Dinga | DM | B | 22 | DM/B+/20 | UPDATE
+ucl-2013-14-atleti-mariosuarez | Mario Suárez | DM | B | 23 | DM/B/21 | UPDATE
+ucl-2013-14-realmadrid-asierillarramendi | Asier Illarramendi | DM | B | 24 | DM/B/22 | UPDATE
+ucl-2013-14-leverkusen-stefanreinartz | Stefan Reinartz | DM | B | 25 | DM/B/23 | UPDATE
+ucl-2013-14-mancity-javigarcia | Javi García | DM | B | 26 | DM/B/25 | UPDATE
+ucl-2013-14-barcelona-alexsong | Alex Song | DM | B | 27 | DM/B/24 | UPDATE
+ucl-2013-14-schalke-marcohoger | Marco Höger | DM | B- | 28 | DM/B-/26 | UPDATE
+ucl-2013-14-galatasaray-ceyhungulselam | Ceyhun Gülselam | DM | B- | 29 | NEW | ADD
+ucl-2013-14-realmadrid-lukamodric | Luka Modrić | CM | S | 1 | CM/S/2 | UPDATE
+ucl-2013-14-realmadrid-angeldimaria | Ángel Di María | CM | S | 2 | CM/S/1 | UPDATE
+ucl-2013-14-barcelona-andresiniesta | Andrés Iniesta | CM | A+ | 3 | CM/A+/4 | UPDATE
+ucl-2013-14-bayern-tonikroos | Toni Kroos | CM | A+ | 4 | CM/A+/3 | UPDATE
+ucl-2013-14-bayern-bastianschweinsteiger | Bastian Schweinsteiger | CM | A+ | 5 | CM/A+/5 | KEEP
+ucl-2013-14-barcelona-xavihernandez | Xavi Hernández | CM | A+ | 6 | CM/A+/6 | KEEP
+ucl-2013-14-mancity-yayatoure | Yaya Touré | CM | A+ | 7 | CM/A/10 | UPDATE
+ucl-2013-14-psg-blaisematuidi | Blaise Matuidi | CM | A+ | 8 | CM/A+/7 | UPDATE
+ucl-2013-14-psg-marcoverratti | Marco Verratti | CM | A+ | 9 | CM/A+/8 | UPDATE
+ucl-2013-14-arsenal-aaronramsey | Aaron Ramsey | CM | A | 10 | CM/A+/9 | UPDATE
+ucl-2013-14-barcelona-cescfabregas | Cesc Fàbregas | CM | A | 11 | CM/A-/14 | UPDATE
+ucl-2013-14-chelsea-ramires | Ramires | CM | A- | 12 | CM/B+/20 | UPDATE
+ucl-2013-14-chelsea-franklampard | Frank Lampard | CM | A- | 13 | CM/B+/22 | UPDATE
+ucl-2013-14-leverkusen-larsbender | Lars Bender | CM | A- | 14 | CM/A-/13 | UPDATE
+ucl-2013-14-dortmund-nurisahin | Nuri Şahin | CM | A- | 15 | CM/A-/12 | UPDATE
+ucl-2013-14-galatasaray-selcukinan | Selçuk İnan | CM | A- | 16 | CM/A-/16 | KEEP
+ucl-2013-14-olympiacos-giannismaniatis | Giannis Maniatis | CM | B+ | 17 | CM/A-/15 | UPDATE
+ucl-2013-14-leverkusen-gonzalocastro | Gonzalo Castro | CM | B+ | 18 | CM/B+/17 | UPDATE
+ucl-2013-14-milan-riccardomontolivo | Riccardo Montolivo | CM | B+ | 19 | CM/B+/24 | UPDATE
+ucl-2013-14-manutd-ryangiggs | Ryan Giggs | CM | B+ | 20 | CM/B+/25 | UPDATE
+ucl-2013-14-arsenal-jackwilshere | Jack Wilshere | CM | B+ | 21 | CM/B+/23 | UPDATE
+ucl-2013-14-leverkusen-emrecan | Emre Can | CM | B+ | 22 | CM/B+/21 | UPDATE
+ucl-2013-14-milan-andreapoli | Andrea Poli | CM | B+ | 23 | NEW | ADD
+ucl-2013-14-milan-sulleymuntari | Sulley Muntari | CM | B+ | 24 | CM/B+/28 | UPDATE
+ucl-2013-14-zenit-viktorfayzulin | Viktor Fayzulin | CM | B+ | 25 | CM/B+/26 | UPDATE
+ucl-2013-14-psg-adrienrabiot | Adrien Rabiot | CM | B | 26 | CM/B/29 | UPDATE
+ucl-2013-14-manutd-marouanefellaini | Marouane Fellaini | CM | B | 27 | CM/B-/33 | UPDATE
+ucl-2013-14-schalke-jermainejones | Jermaine Jones | CM | B | 28 | CM/B/30 | UPDATE
+ucl-2013-14-manutd-tomcleverley | Tom Cleverley | CM | B | 29 | NEW | ADD
+ucl-2013-14-schalke-leongoretzka | Leon Goretzka | CM | B- | 30 | CM/B+/19 | UPDATE
+ucl-2013-14-galatasaray-yektakurtulus | Yekta Kurtuluş | CM | B- | 31 | CM/B-/31 | KEEP
+ucl-2013-14-manutd-waynerooney | Wayne Rooney | CAM | A+ | 1 | CAM/A+/1 | KEEP
+ucl-2013-14-arsenal-mesutozil | Mesut Özil | CAM | A+ | 2 | CAM/A-/9 | UPDATE
+ucl-2013-14-mancity-davidsilva | David Silva | CAM | A+ | 3 | CAM/A/2 | UPDATE
+ucl-2013-14-bayern-thomasmuller | Thomas Müller | CAM | A+ | 4 | RW/A+/4 | UPDATE
+ucl-2013-14-bayern-mariogotze | Mario Götze | CAM | A | 5 | CAM/A/3 | UPDATE
+ucl-2013-14-galatasaray-wesleysneijder | Wesley Sneijder | CAM | A | 6 | CAM/A-/4 | UPDATE
+ucl-2013-14-dortmund-henrikhmkhitaryan | Henrikh Mkhitaryan | CAM | A | 7 | CAM/A-/7 | UPDATE
+ucl-2013-14-realmadrid-isco | Isco | CAM | A- | 8 | CM/A-/11 | UPDATE
+ucl-2013-14-chelsea-oscar | Oscar | CAM | A- | 9 | CAM/A-/5 | UPDATE
+ucl-2013-14-milan-kaka | Kaká | CAM | A- | 10 | CAM/A-/6 | UPDATE
+ucl-2013-14-schalke-kevinprinceboateng | Kevin-Prince Boateng | CAM | A- | 11 | CAM/A-/8 | UPDATE
+ucl-2013-14-olympiacos-alejandrodominguez | Alejandro Domínguez | CAM | A- | 12 | CAM/A-/10 | UPDATE
+ucl-2013-14-zenit-romanshirokov | Roman Shirokov | CAM | A- | 13 | CAM/A-/11 | UPDATE
+ucl-2013-14-psg-javierpastore | Javier Pastore | CAM | B+ | 14 | CAM/B+/13 | UPDATE
+ucl-2013-14-arsenal-tomasrosicky | Tomáš Rosický | CAM | B+ | 15 | CAM/B+/14 | UPDATE
+ucl-2013-14-manutd-shinjikagawa | Shinji Kagawa | CAM | B+ | 16 | CAM/B+/15 | UPDATE
+ucl-2013-14-schalke-maxmeyer | Max Meyer | CAM | B+ | 17 | CAM/B+/12 | UPDATE
+ucl-2013-14-atleti-diegoribas | Diego Ribas | CAM | B+ | 18 | CAM/B/16 | UPDATE
+ucl-2013-14-dortmund-milosjojic | Miloš Jojić | CAM | B- | 19 | CAM/B-/17 | UPDATE
+ucl-2013-14-realmadrid-cristianoronaldo | Cristiano Ronaldo | LW | S | 1 | LW/S/1 | KEEP
+ucl-2013-14-dortmund-marcoreus | Marco Reus | LW | A+ | 2 | LW/A+/2 | KEEP
+ucl-2013-14-bayern-franckribery | Franck Ribéry | LW | A+ | 3 | LW/A+/3 | KEEP
+ucl-2013-14-chelsea-edenhazard | Eden Hazard | LW | A+ | 4 | LW/A+/4 | KEEP
+ucl-2013-14-atleti-koke | Koke | LW | A+ | 5 | RW/A+/3 | UPDATE
+ucl-2013-14-barcelona-neymar | Neymar | LW | A | 6 | LW/A/5 | UPDATE
+ucl-2013-14-arsenal-santicazorla | Santi Cazorla | LW | A- | 7 | LW/A-/12 | UPDATE
+ucl-2013-14-mancity-samirnasri | Samir Nasri | LW | A- | 8 | LW/A-/8 | KEEP
+ucl-2013-14-zenit-danny | Danny | LW | A- | 9 | LW/A-/7 | UPDATE
+ucl-2013-14-psg-ezequiellavezzi | Ezequiel Lavezzi | LW | A- | 10 | LW/A-/11 | UPDATE
+ucl-2013-14-schalke-juliandraxler | Julian Draxler | LW | A- | 11 | LW/A-/10 | UPDATE
+ucl-2013-14-leverkusen-sonheungmin | Son Heung-min | LW | B+ | 12 | LW/A-/9 | UPDATE
+ucl-2013-14-chelsea-andreschurrle | André Schürrle | LW | B+ | 13 | RW/B+/17 | UPDATE
+ucl-2013-14-manutd-dannywelbeck | Danny Welbeck | LW | B+ | 14 | LW/B+/15 | UPDATE
+ucl-2013-14-olympiacos-davidfuster | David Fuster | LW | B+ | 15 | LW/B+/16 | UPDATE
+ucl-2013-14-zenit-olegshatov | Oleg Shatov | LW | B+ | 16 | CM/B+/27 | UPDATE
+ucl-2013-14-arsenal-lukaspodolski | Lukas Podolski | LW | B+ | 17 | LW/B+/14 | UPDATE
+ucl-2013-14-manutd-ashleyyoung | Ashley Young | LW | B | 18 | LW/B-/23 | UPDATE
+ucl-2013-14-galatasaray-bruma | Bruma | LW | B | 19 | LW/B-/24 | UPDATE
+ucl-2013-14-zenit-andreyarshavin | Andrey Arshavin | LW | B | 20 | LW/B/19 | UPDATE
+ucl-2013-14-milan-robinho | Robinho | LW | B | 21 | LW/B/18 | UPDATE
+ucl-2013-14-realmadrid-jeserodriguez | Jesé Rodríguez | LW | B | 22 | LW/B/17 | UPDATE
+ucl-2013-14-bayern-xherdanshaqiri | Xherdan Shaqiri | LW | B- | 23 | LW/B+/13 | UPDATE
+ucl-2013-14-milan-stephanelshaarawy | Stephan El Shaarawy | LW | B- | 24 | LW/B-/25 | UPDATE
+ucl-2013-14-leverkusen-julianbrandt | Julian Brandt | LW | B- | 25 | LW/B-/21 | UPDATE
+ucl-2013-14-atleti-cristianrodriguez | Cristian Rodríguez | LW | B- | 26 | LW/C+/26 | UPDATE
+ucl-2013-14-schalke-christianclemens | Christian Clemens | LW | B- | 27 | LW/B-/20 | UPDATE
+ucl-2013-14-barcelona-cristiantello | Cristian Tello | LW | B- | 28 | LW/B-/22 | UPDATE
+ucl-2013-14-bayern-arjenrobben | Arjen Robben | RW | A+ | 1 | RW/A+/1 | KEEP
+ucl-2013-14-realmadrid-garethbale | Gareth Bale | RW | A+ | 2 | RW/A+/2 | KEEP
+ucl-2013-14-atleti-ardaturan | Arda Turan | RW | A | 3 | LW/A/6 | UPDATE
+ucl-2013-14-psg-edinsoncavani | Edinson Cavani | RW | A | 4 | RW/A+/5 | UPDATE
+ucl-2013-14-zenit-hulk | Hulk | RW | A | 5 | RW/A/6 | UPDATE
+ucl-2013-14-chelsea-willian | Willian | RW | A- | 6 | RW/B+/14 | UPDATE
+ucl-2013-14-barcelona-alexissanchez | Alexis Sánchez | RW | A- | 7 | RW/A-/9 | UPDATE
+ucl-2013-14-leverkusen-sidneysam | Sidney Sam | RW | A- | 8 | RW/A-/11 | UPDATE
+ucl-2013-14-schalke-jeffersonfarfan | Jefferson Farfán | RW | A- | 9 | RW/A-/10 | UPDATE
+ucl-2013-14-manutd-antoniovalencia | Antonio Valencia | RW | A- | 10 | RW/B+/20 | UPDATE
+ucl-2013-14-barcelona-pedrorodriguez | Pedro Rodríguez | RW | A- | 11 | RW/A-/12 | UPDATE
+ucl-2013-14-olympiacos-joelcampbell | Joel Campbell | RW | B+ | 12 | RW/A/7 | UPDATE
+ucl-2013-14-mancity-jesusnavas | Jesús Navas | RW | B+ | 13 | RW/B+/13 | KEEP
+ucl-2013-14-mancity-jamesmilner | James Milner | RW | B+ | 14 | RW/B+/18 | UPDATE
+ucl-2013-14-psg-lucasmoura | Lucas Moura | RW | B+ | 15 | RW/B+/15 | KEEP
+ucl-2013-14-dortmund-jakubblaszczykowski | Jakub Błaszczykowski | RW | B+ | 16 | RW/B+/16 | KEEP
+ucl-2013-14-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | RW | B+ | 17 | RW/A/8 | UPDATE
+ucl-2013-14-arsenal-theowalcott | Theo Walcott | RW | B+ | 18 | RW/B+/19 | UPDATE
+ucl-2013-14-olympiacos-vladimirweiss | Vladimír Weiss | RW | B+ | 19 | RW/B+/21 | UPDATE
+ucl-2013-14-arsenal-alexoxladechamberlain | Alex Oxlade-Chamberlain | RW | B | 20 | RW/B/22 | UPDATE
+ucl-2013-14-manutd-nani | Nani | RW | B | 21 | RW/B-/27 | UPDATE
+ucl-2013-14-atleti-adrianlopez | Adrián López | RW | B | 22 | RW/B-/24 | UPDATE
+ucl-2013-14-milan-valterbirsa | Valter Birsa | RW | B | 23 | RW/B-/26 | UPDATE
+ucl-2013-14-schalke-chineduobasi | Chinedu Obasi | RW | B- | 24 | RW/B-/23 | UPDATE
+ucl-2013-14-leverkusen-robbiekruse | Robbie Kruse | RW | B- | 25 | RW/B-/25 | KEEP
+ucl-2013-14-barcelona-lionelmessi | Lionel Messi | ST | S | 1 | ST/S/2 | UPDATE
+ucl-2013-14-psg-zlatanibrahimovic | Zlatan Ibrahimović | ST | S | 2 | ST/S/1 | UPDATE
+ucl-2013-14-atleti-diegocosta | Diego Costa | ST | A+ | 3 | ST/A+/3 | KEEP
+ucl-2013-14-dortmund-robertlewandowski | Robert Lewandowski | ST | A+ | 4 | ST/A+/6 | UPDATE
+ucl-2013-14-realmadrid-karimbenzema | Karim Benzema | ST | A+ | 5 | ST/A+/4 | UPDATE
+ucl-2013-14-mancity-sergioaguero | Sergio Agüero | ST | A+ | 6 | ST/A+/5 | UPDATE
+ucl-2013-14-manutd-robinvanpersie | Robin van Persie | ST | A | 7 | ST/A/7 | KEEP
+ucl-2013-14-bayern-mariomandzukic | Mario Mandžukić | ST | A | 8 | ST/A/8 | KEEP
+ucl-2013-14-mancity-alvaronegredo | Álvaro Negredo | ST | A | 9 | NEW | ADD
+ucl-2013-14-atleti-raulgarcia | Raúl García | ST | A- | 10 | ST/A/9 | UPDATE
+ucl-2013-14-leverkusen-stefankieling | Stefan Kießling | ST | A- | 11 | ST/A-/12 | UPDATE
+ucl-2013-14-olympiacos-kostasmitroglou | Kostas Mitroglou | ST | A- | 12 | ST/A-/10 | UPDATE
+ucl-2013-14-chelsea-fernandotorres | Fernando Torres | ST | A- | 13 | NEW | ADD
+ucl-2013-14-atleti-davidvilla | David Villa | ST | A- | 14 | ST/A-/11 | UPDATE
+ucl-2013-14-arsenal-oliviergiroud | Olivier Giroud | ST | A- | 15 | ST/A-/14 | UPDATE
+ucl-2013-14-mancity-edindzeko | Edin Džeko | ST | A- | 16 | ST/A-/15 | UPDATE
+ucl-2013-14-galatasaray-didierdrogba | Didier Drogba | ST | A- | 17 | ST/A-/16 | UPDATE
+ucl-2013-14-schalke-klaasjanhuntelaar | Klaas-Jan Huntelaar | ST | A- | 18 | ST/A-/13 | UPDATE
+ucl-2013-14-chelsea-samueletoo | Samuel Eto'o | ST | B+ | 19 | ST/B+/17 | UPDATE
+ucl-2013-14-milan-mariobalotelli | Mario Balotelli | ST | B+ | 20 | ST/B+/23 | UPDATE
+ucl-2013-14-galatasaray-burakyilmaz | Burak Yılmaz | ST | B+ | 21 | ST/B+/21 | KEEP
+ucl-2013-14-zenit-aleksandrkerzhakov | Aleksandr Kerzhakov | ST | B+ | 22 | ST/B+/20 | UPDATE
+ucl-2013-14-manutd-javierhernandez | Javier Hernández | ST | B+ | 23 | ST/B+/24 | UPDATE
+ucl-2013-14-olympiacos-javiersaviola | Javier Saviola | ST | B+ | 24 | ST/B+/22 | UPDATE
+ucl-2013-14-galatasaray-umutbulut | Umut Bulut | ST | B+ | 25 | ST/B/27 | UPDATE
+ucl-2013-14-chelsea-dembaba | Demba Ba | ST | B | 26 | ST/B-/29 | UPDATE
+ucl-2013-14-schalke-adamszalai | Ádám Szalai | ST | B | 27 | ST/B+/18 | UPDATE
+ucl-2013-14-realmadrid-alvaromorata | Álvaro Morata | ST | B | 28 | ST/B/25 | UPDATE
+ucl-2013-14-zenit-salomonrondon | Salomón Rondón | ST | B | 29 | ST/B/26 | UPDATE
+ucl-2013-14-leverkusen-erenderdiyok | Eren Derdiyok | ST | B- | 30 | ST/B-/28 | UPDATE
+ucl-2013-14-milan-giampaolopazzini | Giampaolo Pazzini | ST | B- | 31 | ST/B-/30 | UPDATE
+ucl-2013-14-bayern-claudiopizarro | Claudio Pizarro | ST | B- | 32 | ST/B+/19 | UPDATE
+ucl-2013-14-arsenal-nicklasbendtner | Nicklas Bendtner | ST | C+ | 33 | ST/C+/31 | UPDATE
+=== 신규 후보 데이터 ===
+{"id":"ucl-2013-14-manutd-philjones","name":"Phil Jones","nameOriginal":"Phil Jones","nameKo":"필 존스","born":"1992-02-21","club":"manutd","position":"CB","role":"starter","appearances":8,"starts":6,"minutes":null,"goals":1,"source":"https://dr.statbunker.com/competitions/SeasonAppearances?club_id=3&comp_id=468","clubNameOriginal":"Manchester United FC","tier":"B+","rank":27,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-olympiacos-dimitrissiovas","name":"Dimitris Siovas","nameOriginal":"Dimitris Siovas","nameKo":"디미트리스 시오바스","born":"1988-09-16","club":"olympiacos","position":"CB","role":"starter","appearances":6,"starts":6,"minutes":540,"goals":0,"source":"https://www.bdfutbol.com/en/t/t2013-1410026.html","clubNameOriginal":"Olympiacos FC","tier":"B+","rank":29,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-galatasaray-albertriera","name":"Albert Riera","nameOriginal":"Albert Riera","nameKo":"알베르트 리에라","born":"1982-04-15","club":"galatasaray","position":"LB","role":"starter","appearances":5,"starts":4,"minutes":null,"goals":0,"source":"https://www.statbunker.com/competitions/SeasonAppearances?club_id=119&comp_id=468","clubNameOriginal":"Galatasaray AŞ","tier":"B","rank":22,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-galatasaray-ceyhungulselam","name":"Ceyhun Gülselam","nameOriginal":"Ceyhun Gülselam","nameKo":"제이훈 귈셀람","born":"1987-12-25","club":"galatasaray","position":"DM","role":"backup","appearances":4,"starts":0,"minutes":null,"goals":0,"source":"https://www.statbunker.com/competitions/SeasonAppearances?club_id=119&comp_id=468","clubNameOriginal":"Galatasaray AŞ","tier":"B-","rank":29,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-milan-andreapoli","name":"Andrea Poli","nameOriginal":"Andrea Poli","nameKo":"안드레아 폴리","born":"1989-09-29","club":"milan","position":"CM","role":"starter","appearances":8,"starts":null,"minutes":502,"goals":0,"source":"https://fbref.com/en/squads/dc56fe14/2013-2014/c8/Milan-Stats-Champions-League","clubNameOriginal":"AC Milan","tier":"B+","rank":23,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-manutd-tomcleverley","name":"Tom Cleverley","nameOriginal":"Tom Cleverley","nameKo":"톰 클레벌리","born":"1989-08-12","club":"manutd","position":"CM","role":"backup","appearances":4,"starts":2,"minutes":null,"goals":0,"source":"https://dr.statbunker.com/competitions/SeasonAppearances?club_id=3&comp_id=468","clubNameOriginal":"Manchester United FC","tier":"B","rank":29,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-mancity-alvaronegredo","name":"Álvaro Negredo","nameOriginal":"Álvaro Negredo","nameKo":"알바로 네그레도","born":"1985-08-20","club":"mancity","position":"ST","role":"backup","appearances":8,"starts":3,"minutes":326,"goals":5,"source":"https://fbref.com/en/squads/b8fd03ef/2013-2014/c8/Manchester-City-Stats-Champions-League","clubNameOriginal":"Manchester City FC","tier":"A","rank":9,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+{"id":"ucl-2013-14-chelsea-fernandotorres","name":"Fernando Torres","nameOriginal":"Fernando Torres","nameKo":"페르난도 토레스","born":"1984-03-20","club":"chelsea","position":"ST","role":"backup","appearances":9,"starts":5,"minutes":418,"goals":4,"source":"https://fbref.com/en/squads/cff3d9bb/2013-2014/c8/Chelsea-Stats-Champions-League","clubNameOriginal":"Chelsea FC","tier":"A-","rank":13,"reason":"실제 본선 출전 및 전술 슬롯 경쟁 후보 확인; 수치 미확인 항목은 null 유지"}
+=== 제외 ===
+ucl-2013-14-manutd-anderslindegaard | Anders Lindegaard | 기존 GK/C+/25 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-galatasaray-sabrisarioglu | Sabri Sarıoğlu | 기존 RB/B/25 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-psg-nicolasdouchez | Nicolas Douchez | 기존 GK/C-/31 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-olympiacos-avraampapadopoulos | Avraam Papadopoulos | 기존 CB/B-/47 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-olympiacos-balazsmegyeri | Balázs Megyeri | 기존 GK/C+/26 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-bayern-tomstarke | Tom Starke | 기존 GK/C+/24 | 본선 실출전 없음; 등록/벤치 이력 보존, 평가 후보 제외
+ucl-2013-14-galatasaray-hamitaltintop | Hamit Altıntop | 기존 CM/B-/32 | 본선 실출전 없음 (Statbunker 당해 시즌 실제 출전 명단 없음); 등록/벤치 이력 보존, 평가 후보 제외
+=== 포지션 변경 ===
+ucl-2013-14-chelsea-davidluiz CB -> DM
+ucl-2013-14-atleti-tiagomendes CM -> DM
+ucl-2013-14-bayern-thomasmuller RW -> CAM
+ucl-2013-14-realmadrid-isco CM -> CAM
+ucl-2013-14-atleti-koke RW -> LW
+ucl-2013-14-chelsea-andreschurrle RW -> LW
+ucl-2013-14-zenit-olegshatov CM -> LW
+ucl-2013-14-atleti-ardaturan LW -> RW
+=== 감독 최종 ID | 이름 | 팀 | tier | rank | 이전 | 전술 | 근거 ===
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | S | 1 | S/1 | 4-4-2 | 전력 대비 결승, 결승 전 무패, 중앙 압축과 전환, 바르셀로나·첼시 상대 대응
+m-club-c00fa57f15411785 | Carlo Ancelotti | realmadrid | S | 2 | S/2 | 4-3-3 / 4-4-2 | 디 마리아 중원 전환과 BBC 조합, 바이에른전 공간 공략 및 결승 운영
+m-club-e3a23fa6706b40d4 | Michel | olympiacos | A | 3 | A-/7 | 4-2-3-1 | 벤피카를 제친 조 통과, 맨유 홈 2-0, 제한된 전력 대비 경쟁력
+m-club-b66b6977e5e3ad7d | José Mourinho | chelsea | A | 4 | A+/3 | 4-2-3-1 | PSG 역전, 수비 블록과 경기별 접근, 아틀레티코 홈에서 한계
+m-club-a2e5ad4310bd6613 | Jürgen Klopp | dortmund | A | 5 | A/6 | 4-2-3-1 | 부상 다수에도 어려운 조 통과 및 레알전 반격, 압박과 대체 자원 활용
+m-club-3870b7abfbd3d914 | Pep Guardiola | bayern | A- | 6 | A/4 | 4-1-4-1 / 4-2-3-1 | 점유·전진 구조 정착; 레알전 전환 대응 실패
+m-club-524577fe2fb72d6c | Laurent Blanc | psg | A- | 7 | A/5 | 4-3-3 | 중원 삼각형과 공격 조합 정착, 첼시 원정 우위 보존 실패
+m-club-94fa6a65d88ceda0 | David Moyes | manutd | A- | 8 | A-/8 | 4-2-3-1 / 4-4-1-1 | 조 무패 및 올림피아코스 역전, 바이에른 상대 경쟁; 공격 전개 한계
+m-club-2ef183724fd883c1 | Arsène Wenger | arsenal | A- | 9 | B+/11 | 4-2-3-1 | 어려운 조 통과, 바이에른 상대 수적 열세와 부상 고려
+m-club-b86076b00f339a62 | Roberto Mancini | galatasaray | B+ | 10 | B+/9 | 4-2-3-1 / 3백 변형 | 중도 부임 후 유벤투스를 제치고 진출, 첼시전 공격 대응 부족
+m-club-b58012053fbca744 | Manuel Pellegrini | mancity | B+ | 11 | B+/12 | 4-4-2 / 4-2-3-1 | 바이에른 원정 승리와 조 5승, 바르셀로나 상대 수비 균형 한계
+m-fjelstul-244 | Gerardo Martino | barcelona | B+ | 12 | B+/10 | 4-3-3 | 맨시티전 2승, 전력 대비 아틀레티코전 공격 해법 부족
+m-club-864773268b4356a8 | Jens Keller | schalke | B | 13 | B/13 | 4-2-3-1 | 조 통과, 유망주 활용, 레알전 수비 구조 붕괴
+m-club-88b22e7ba7c24238 | Sami Hyypiä | leverkusen | B | 14 | B/14 | 4-3-3 | 조 통과, 강팀 상대 압박과 수비 안정성 부족
+m-club-5f099aa04d24b865 | Massimiliano Allegri | milan | B | 15 | B/15 | 4-3-1-2 / 4-3-3 | 셀틱·아약스 경쟁 속 조 통과, 제한된 전력 고려
+m-club-77d65880ec332c35 | Luciano Spalletti | zenit | B- | 16 | B-/16 | 4-2-3-1 | 조 1승, 공격 자원 대비 수비와 결과 불안정
+m-club-24bf8bb554783bde | Clarence Seedorf | milan | B- | 17 | B-/17 | 4-2-3-1 | 중도 부임 후 아틀레티코전 두 경기, 첫 경기 경쟁력에도 결과 부족
+m-club-934a98fa366c773c | Fatih Terim | galatasaray | C+ | 18 | C+/18 | 4-4-2 변형 | 레알전 1경기 1-6, 짧은 표본 고려
+감독 경기기록 유지, 감독 신원 마스터 기존 ID 재사용. 임시대행 제외: m-club-3503b92d38a3e0ee (Zeljko Buvac, Klopp 징계 대행 2경기), m-club-3c67a4ade7c4e34d (Rubén Cousillas, Pellegrini 징계 대행 1경기), m-ucl-historical-semak (Sergei Semak, 임시 1경기). 실제 경기 귀속 기록 삭제 금지. Best Manager m-club-14d5e71c6ee94e04 Diego Simeone (S, 1). 감독은 당해 대회만 100% 평가, 전력 대비 30/성과 25/전술 20/발전 15/운영 10, 이전 커리어 직접 반영 금지.
+=== Best XI: 4-3-3 (당대 레알 등에서 사용한 수미 1+중미 2, 좌우 공격수) ===
+GK | ucl-2013-14-bayern-manuelneuer | Manuel Neuer | primary GK | S/1
+CB | ucl-2013-14-realmadrid-sergioramos | Sergio Ramos | primary CB | S/1
+CB | ucl-2013-14-atleti-diegogodin | Diego Godín | primary CB | A+/2
+LB | ucl-2013-14-bayern-davidalaba | David Alaba | primary LB | A+/1
+RB | ucl-2013-14-atleti-juanfran | Juanfran | primary RB | A+/1
+DM | ucl-2013-14-bayern-philipplahm | Philipp Lahm | primary DM | S/1
+CM | ucl-2013-14-realmadrid-lukamodric | Luka Modrić | primary CM | S/1
+CM | ucl-2013-14-realmadrid-angeldimaria | Ángel Di María | primary CM | S/2
+LW | ucl-2013-14-realmadrid-cristianoronaldo | Cristiano Ronaldo | primary LW | S/1
+RW | ucl-2013-14-bayern-arjenrobben | Arjen Robben | primary RW | A+/1
+ST | ucl-2013-14-barcelona-lionelmessi | Lionel Messi | primary ST | S/1
+=== Competition Top Class 전체 134 ===
+ucl-2013-14-bayern-manuelneuer S
+ucl-2013-14-atleti-thibautcourtois S
+ucl-2013-14-realmadrid-ikercasillas A+
+ucl-2013-14-chelsea-petrcech A+
+ucl-2013-14-manutd-daviddegea A
+ucl-2013-14-olympiacos-robertojimenez A
+ucl-2013-14-psg-salvatoresirigu A
+ucl-2013-14-dortmund-romanweidenfeller A
+ucl-2013-14-barcelona-victorvaldes A
+ucl-2013-14-arsenal-wojciechszczesny A-
+ucl-2013-14-mancity-joehart A-
+ucl-2013-14-leverkusen-berndleno A-
+ucl-2013-14-galatasaray-fernandomuslera A-
+ucl-2013-14-realmadrid-sergioramos S
+ucl-2013-14-atleti-diegogodin A+
+ucl-2013-14-realmadrid-pepe A+
+ucl-2013-14-atleti-miranda A+
+ucl-2013-14-chelsea-johnterry A+
+ucl-2013-14-chelsea-garycahill A+
+ucl-2013-14-psg-thiagosilva A+
+ucl-2013-14-dortmund-matshummels A+
+ucl-2013-14-bayern-jeromeboateng A
+ucl-2013-14-bayern-dante A
+ucl-2013-14-barcelona-gerardpique A
+ucl-2013-14-barcelona-javiermascherano A
+ucl-2013-14-arsenal-laurentkoscielny A
+ucl-2013-14-arsenal-permertesacker A
+ucl-2013-14-mancity-vincentkompany A
+ucl-2013-14-manutd-nemanjavidic A-
+ucl-2013-14-dortmund-sokratispapastathopoulos A-
+ucl-2013-14-olympiacos-kostasmanolas A-
+ucl-2013-14-psg-alex A-
+ucl-2013-14-leverkusen-omertoprak A-
+ucl-2013-14-psg-marquinhos A-
+ucl-2013-14-schalke-benedikthowedes A-
+ucl-2013-14-schalke-joelmatip A-
+ucl-2013-14-bayern-davidalaba A+
+ucl-2013-14-atleti-filipeluis A+
+ucl-2013-14-chelsea-cesarazpilicueta A+
+ucl-2013-14-realmadrid-marcelo A
+ucl-2013-14-manutd-patriceevra A
+ucl-2013-14-barcelona-jordialba A
+ucl-2013-14-psg-maxwell A-
+ucl-2013-14-realmadrid-fabiocoentrao A-
+ucl-2013-14-mancity-aleksandarkolarov A-
+ucl-2013-14-atleti-juanfran A+
+ucl-2013-14-realmadrid-danicarvajal A+
+ucl-2013-14-chelsea-branislavivanovic A
+ucl-2013-14-barcelona-danialves A
+ucl-2013-14-mancity-pablozabaleta A
+ucl-2013-14-arsenal-bacarysagna A-
+ucl-2013-14-dortmund-kevingrokreutz A-
+ucl-2013-14-dortmund-lukaszpiszczek A-
+ucl-2013-14-bayern-philipplahm S
+ucl-2013-14-atleti-gabi A+
+ucl-2013-14-realmadrid-xabialonso A+
+ucl-2013-14-barcelona-sergiobusquets A+
+ucl-2013-14-psg-thiagomotta A
+ucl-2013-14-manutd-michaelcarrick A
+ucl-2013-14-chelsea-davidluiz A
+ucl-2013-14-bayern-javimartinez A
+ucl-2013-14-galatasaray-felipemelo A-
+ucl-2013-14-mancity-fernandinho A-
+ucl-2013-14-zenit-axelwitsel A-
+ucl-2013-14-arsenal-mikelarteta A-
+ucl-2013-14-realmadrid-lukamodric S
+ucl-2013-14-realmadrid-angeldimaria S
+ucl-2013-14-barcelona-andresiniesta A+
+ucl-2013-14-bayern-tonikroos A+
+ucl-2013-14-bayern-bastianschweinsteiger A+
+ucl-2013-14-barcelona-xavihernandez A+
+ucl-2013-14-mancity-yayatoure A+
+ucl-2013-14-psg-blaisematuidi A+
+ucl-2013-14-psg-marcoverratti A+
+ucl-2013-14-arsenal-aaronramsey A
+ucl-2013-14-barcelona-cescfabregas A
+ucl-2013-14-chelsea-ramires A-
+ucl-2013-14-chelsea-franklampard A-
+ucl-2013-14-leverkusen-larsbender A-
+ucl-2013-14-dortmund-nurisahin A-
+ucl-2013-14-galatasaray-selcukinan A-
+ucl-2013-14-manutd-waynerooney A+
+ucl-2013-14-arsenal-mesutozil A+
+ucl-2013-14-mancity-davidsilva A+
+ucl-2013-14-bayern-thomasmuller A+
+ucl-2013-14-bayern-mariogotze A
+ucl-2013-14-galatasaray-wesleysneijder A
+ucl-2013-14-dortmund-henrikhmkhitaryan A
+ucl-2013-14-realmadrid-isco A-
+ucl-2013-14-chelsea-oscar A-
+ucl-2013-14-milan-kaka A-
+ucl-2013-14-schalke-kevinprinceboateng A-
+ucl-2013-14-olympiacos-alejandrodominguez A-
+ucl-2013-14-zenit-romanshirokov A-
+ucl-2013-14-realmadrid-cristianoronaldo S
+ucl-2013-14-dortmund-marcoreus A+
+ucl-2013-14-bayern-franckribery A+
+ucl-2013-14-chelsea-edenhazard A+
+ucl-2013-14-atleti-koke A+
+ucl-2013-14-barcelona-neymar A
+ucl-2013-14-arsenal-santicazorla A-
+ucl-2013-14-mancity-samirnasri A-
+ucl-2013-14-zenit-danny A-
+ucl-2013-14-psg-ezequiellavezzi A-
+ucl-2013-14-schalke-juliandraxler A-
+ucl-2013-14-bayern-arjenrobben A+
+ucl-2013-14-realmadrid-garethbale A+
+ucl-2013-14-atleti-ardaturan A
+ucl-2013-14-psg-edinsoncavani A
+ucl-2013-14-zenit-hulk A
+ucl-2013-14-chelsea-willian A-
+ucl-2013-14-barcelona-alexissanchez A-
+ucl-2013-14-leverkusen-sidneysam A-
+ucl-2013-14-schalke-jeffersonfarfan A-
+ucl-2013-14-manutd-antoniovalencia A-
+ucl-2013-14-barcelona-pedrorodriguez A-
+ucl-2013-14-barcelona-lionelmessi S
+ucl-2013-14-psg-zlatanibrahimovic S
+ucl-2013-14-atleti-diegocosta A+
+ucl-2013-14-dortmund-robertlewandowski A+
+ucl-2013-14-realmadrid-karimbenzema A+
+ucl-2013-14-mancity-sergioaguero A+
+ucl-2013-14-manutd-robinvanpersie A
+ucl-2013-14-bayern-mariomandzukic A
+ucl-2013-14-mancity-alvaronegredo A
+ucl-2013-14-atleti-raulgarcia A-
+ucl-2013-14-leverkusen-stefankieling A-
+ucl-2013-14-olympiacos-kostasmitroglou A-
+ucl-2013-14-chelsea-fernandotorres A-
+ucl-2013-14-atleti-davidvilla A-
+ucl-2013-14-arsenal-oliviergiroud A-
+ucl-2013-14-mancity-edindzeko A-
+ucl-2013-14-galatasaray-didierdrogba A-
+ucl-2013-14-schalke-klaasjanhuntelaar A-
+승격/신규 UCL A- 이상: ucl-2013-14-galatasaray-fernandomuslera B+->A-; ucl-2013-14-manutd-nemanjavidic B+->A-; ucl-2013-14-leverkusen-omertoprak B+->A-; ucl-2013-14-realmadrid-fabiocoentrao B->A-; ucl-2013-14-mancity-aleksandarkolarov B+->A-; ucl-2013-14-dortmund-kevingrokreutz B+->A-; ucl-2013-14-chelsea-davidluiz B+->A; ucl-2013-14-bayern-javimartinez B+->A; ucl-2013-14-chelsea-ramires B+->A-; ucl-2013-14-chelsea-franklampard B+->A-; ucl-2013-14-chelsea-willian B+->A-; ucl-2013-14-manutd-antoniovalencia B+->A-; ucl-2013-14-mancity-alvaronegredo NEW->A; ucl-2013-14-chelsea-fernandotorres NEW->A-
+하락 UCL 자격: ucl-2013-14-zenit-yurilodygin A->B+; ucl-2013-14-realmadrid-diegolopez A-->B; ucl-2013-14-galatasaray-aurelienchedjou A->B+; ucl-2013-14-olympiacos-andreassamaris A-->B; ucl-2013-14-olympiacos-giannismaniatis A-->B+; ucl-2013-14-leverkusen-sonheungmin A-->B+; ucl-2013-14-olympiacos-joelcampbell A->B+; ucl-2013-14-dortmund-pierreemerickaubameyang A->B+
+제외로 인한 기존 UCL 자격 상실: 없음.
+World Collection 자격은 해당 시즌 UCL A- 이상 근거를 위와 같이 갱신; 다른 국내/유럽 대회 A- 이상 근거가 남으면 후보 자격 유지. 승격자는 UCL 근거 신규 부여, 하락자는 UCL 근거만 제거; 기존 최종 World 평가 불변. 후보 개인 신원은 이름+생년월일로 확인하고 기존 ID/alias 유지. 다른 대회 중복 자격 여부는 개별 확정하지 않았으므로 파생 색인 동기화 시 기존 규칙에 따라 판정할 것.
+=== 핵심 판단 ===
+Neuer는 UEFA 기술위원 선정 및 2011-13의 강한 지속성으로 Courtois에 근소 우위(둘 S). Courtois는 결승까지 뛰어난 선방·안정성. Ramos는 준결승 2골과 결승 동점골 외에도 수비·전진 기여. Godín/Miranda/Pepe의 수비 안정성, Ramos와 Godín 조합. Alaba는 당해 12선발과 전진, 직전 바이에른 우승 시즌의 역할을 합쳐 Filipe에 근소 우위. Juanfran과 Carvajal 같은 A+; UEFA 선정 Carvajal의 당해 기여는 높지만 Juanfran의 출전 안정성과 직전 시즌 반영. Lahm은 과르디올라 체제 중앙 피벗, Gabi는 압축 수비·전환으로 A+; Alonso/Busquets도 경쟁. Modrić와 Di María 전개·전진·압박 균형, Iniesta/Kroos A+ 경합. Rooney는 CAM/세컨드 스트라이커로 평가하되 4-3-3 XI에서 제외. Koke 왼쪽 좁은 측면/중원, Arda 오른쪽과 중앙 이동; 좌우 유동적이나 대표 전술 배치 기준 수정. Müller 오른쪽과 최전방 겸했지만 세컨드 스트라이커/공격형 중원 성격 반영. Raúl García는 세컨드 스트라이커와 우측 겸업, ST 유지. Tiago, David Luiz 중원 보호 역할 반영 DM. Özil은 당시 Arsenal 성과와 2011-13 Real 창조성 고려. Robben과 Bale 모두 A+; Robben 이전 시즌 및 1대1 창출, Bale 6골·전환과 2012-13 Tottenham 기여 경쟁. Ronaldo 17골 및 직전 시즌 유럽 득점·위협으로 S. Messi 8골과 2011-12/2012-13 지배력 합산으로 Ibrahimović(당해 10골)와 근소 차이, 둘 S. Diego Costa 8골·전환 압박은 A+; 이전 UCL 경력이 제한적. Negredo 5골, Torres 4골, Siovas 6선발, Jones 8경기, Poli 8경기 등 명백한 누락 보강. UEFA/FBref 어시스트 정의 차이 및 원본 미검증 기록은 정성 비교에만 사용. 기존 원본 경기 수치 임의 재작성 금지. 포메이션별 주 포지션 일부는 모든 경기의 좌표를 전수 확인하지 않은 정성적 대표 분류이다.
+=== 실제 확인 출처 ===
+https://www.uefa.com/uefachampionsleague/history/seasons/2014/
+https://www.uefa.com/uefachampionsleague/history/seasons/2014/groups/
+https://www.uefa.com/uefachampionsleague/history/seasons/2014/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2013/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2012/statistics/
+https://www.uefa.com/uefachampionsleague/news/0252-0ce44643bfcd-c32e4b484ab1-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0252-0cdc68c5ee7f-854c7d82fcc8-1000--record-breaking-ronaldo-takes-scoring-honours/
+https://www.uefa.com/uefachampionsleague/news/0218-0e8bfcfa5772-e526123ccfff-1000--technical-report-out-now/
+https://fbref.com/en/comps/8/2013-2014/stats/2013-2014-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/news/025a-0ea7afff94fb-5a8c7dd10719-1000%E2%80%93road-to-the-final-atletico/
+https://www.rsssf.org/tablesd/duitec-borussiad2014.html
+https://footballbh.net/2020/03/25/uefa-champions-league-201314-chelsea-vs-atletico-madrid-tactical-analysis-tactics/
+https://as.com/futbol/2014/05/21/champions/1400665613_469481.html
+https://dr.statbunker.com/competitions/SeasonAppearances?club_id=3&comp_id=468
+https://www.bdfutbol.com/en/t/t2013-1410026.html
+https://fbref.com/en/squads/cff3d9bb/2013-2014/c8/Chelsea-Stats-Champions-League
+https://fbref.com/en/squads/b8fd03ef/2013-2014/c8/Manchester-City-Stats-Champions-League
+https://www.statbunker.com/competitions/SeasonAppearances?club_id=119&comp_id=468
+https://fbref.com/en/squads/dc56fe14/2013-2014/c8/Milan-Stats-Champions-League
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/ucl-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/managers/ucl-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/scripts/audit-world-candidate-evidence.mjs
+=== 수정 전담 GPT 실행 지시 ===
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다. 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회의 평가를 보호한다. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다. 6. 테스트를 수행한다. 7. 커밋 및 PR을 생성한다. 8. main에 병합한다. 9. 기존 GitHub Pages 배포 방식으로 배포한다. 10. 실제 반영 및 배포 결과를 확인한다. 재평가 금지.

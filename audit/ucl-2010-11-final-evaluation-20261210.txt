@@ -1,0 +1,751 @@
+STATUS: COMPLETE
+Football Archive — UEFA Champions League 2010-11 독립 최종 평가
+competition: ucl
+season: 2010-11
+repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703
+
+[수정 대상 및 범위]
+data/ucl-2010-11.json — players, meta, bestXi, 승인/평가 메타데이터; 경기·결과·구단·참가 자격 기록 보존.
+data/managers/ucl-2010-11.json — evaluations; matches 보존.
+data/manager-assessments.json — editions.ucl-2010-11만 갱신. policy 및 World Manager 보존.
+data/manager-master.json — 신원 대조 완료; 변경 필요 없음.
+data/world-index.json — seasons.2010-11.sourceEligibilityByCompetition.ucl 후보 근거만 동기화. 기존 worldClass/bestXi/worldTier 및 Hall of Fame 확정값을 변경하지 않음.
+data/player-master.json — 신원 연결 대조용; 기존 신원 보존. data/players/ 파생 색인: scripts/build-player-directory.mjs로 동기화.
+
+[완료 집계]
+기존 선수 후보 288; 기존 후보 자격 검토 288/288; 최종 적격 선수 290, 평가 완료 290, 미평가 0; 유지 56, 변경 229, 신규 5, 제외 3. 유지/변경은 position/tier/rank 조합 기준.
+감독 적격 19, 평가 완료 19, 미평가 0; 유지 6, 변경 13, 신규 0, 제외 임시대행 1.
+32개 본선 구단 중 기존 대회별 16강 진출 16구단 후보 범위 유지. 예선 제외. 팀당 22명 이하 확인; 후보 슬롯은 복수 CM/CB/ST 등 실제 포메이션을 반영하며 부족 슬롯을 기계적으로 채우지 않음.
+
+[확정 선수 전체 — position|rank|tier|id|name]
+GK | 1 | S | ucl-2010-11-schalke-manuelneuer | Manuel Neuer
+GK | 2 | A+ | ucl-2010-11-manutd-edwinvandersar | Edwin van der Sar
+GK | 3 | A+ | ucl-2010-11-barcelona-victorvaldes | Víctor Valdés
+GK | 4 | A+ | ucl-2010-11-realmadrid-ikercasillas | Iker Casillas
+GK | 5 | A+ | ucl-2010-11-chelsea-petrcech | Petr Čech
+GK | 6 | A | ucl-2010-11-lyon-hugolloris | Hugo Lloris
+GK | 7 | A | ucl-2010-11-marseille-stevemandanda | Steve Mandanda
+GK | 8 | A | ucl-2010-11-shakhtar-andriypyatov | Andriy Pyatov
+GK | 9 | A | ucl-2010-11-inter-juliocesar | Júlio César
+GK | 10 | A- | ucl-2010-11-milan-christianabbiati | Christian Abbiati
+GK | 11 | B+ | ucl-2010-11-copenhagen-johanwiland | Johan Wiland
+GK | 12 | B+ | ucl-2010-11-tottenham-heurelhogomes | Heurelho Gomes
+GK | 13 | B+ | ucl-2010-11-bayern-hansjorgbutt | Hans-Jörg Butt
+GK | 14 | B+ | ucl-2010-11-valencia-vicenteguaita | Vicente Guaita
+GK | 15 | B+ | ucl-2010-11-arsenal-ukaszfabianski | Łukasz Fabiański
+GK | 16 | B | ucl-2010-11-valencia-cesarsanchez | César Sánchez
+GK | 17 | B | ucl-2010-11-inter-lucacastellazzi | Luca Castellazzi
+GK | 18 | B | ucl-2010-11-bayern-thomaskraft | Thomas Kraft
+GK | 19 | B | ucl-2010-11-roma-doni | Doni
+GK | 20 | B | ucl-2010-11-roma-juliosergio | Júlio Sérgio
+GK | 21 | B- | ucl-2010-11-milan-marcoamelia | Marco Amelia
+GK | 22 | B- | ucl-2010-11-arsenal-wojciechszczesny | Wojciech Szczęsny
+GK | 23 | B- | ucl-2010-11-tottenham-carlocudicini | Carlo Cudicini
+GK | 24 | C+ | ucl-2010-11-barcelona-josemanuelpinto | José Manuel Pinto
+GK | 25 | C+ | ucl-2010-11-manutd-tomaszkuszczak | Tomasz Kuszczak
+GK | 26 | C | ucl-2010-11-realmadrid-antonioadan | Antonio Adán
+CB | 1 | S | ucl-2010-11-manutd-nemanjavidic | Nemanja Vidić
+CB | 2 | S | ucl-2010-11-barcelona-gerardpique | Gerard Piqué
+CB | 3 | A+ | ucl-2010-11-inter-lucio | Lúcio
+CB | 4 | A+ | ucl-2010-11-barcelona-carlespuyol | Carles Puyol
+CB | 5 | A+ | ucl-2010-11-milan-thiagosilva | Thiago Silva
+CB | 6 | A+ | ucl-2010-11-chelsea-johnterry | John Terry
+CB | 7 | A | ucl-2010-11-manutd-rioferdinand | Rio Ferdinand
+CB | 8 | A | ucl-2010-11-realmadrid-ricardocarvalho | Ricardo Carvalho
+CB | 9 | A | ucl-2010-11-realmadrid-pepe | Pepe
+CB | 10 | A | ucl-2010-11-barcelona-javiermascherano | Javier Mascherano
+CB | 11 | A | ucl-2010-11-milan-alessandronesta | Alessandro Nesta
+CB | 12 | A- | ucl-2010-11-schalke-benedikthowedes | Benedikt Höwedes
+CB | 13 | A- | ucl-2010-11-shakhtar-yaroslavrakitskiy | Yaroslav Rakitskiy
+CB | 14 | A- | ucl-2010-11-tottenham-williamgallas | William Gallas
+CB | 15 | A- | ucl-2010-11-marseille-souleymanediawara | Souleymane Diawara
+CB | 16 | A- | ucl-2010-11-marseille-stephanembia | Stéphane Mbia
+CB | 17 | A- | ucl-2010-11-schalke-christophmetzelder | Christoph Metzelder
+CB | 18 | B+ | ucl-2010-11-manutd-chrissmalling | Chris Smalling
+CB | 19 | B+ | ucl-2010-11-marseille-gabrielheinze | Gabriel Heinze
+CB | 20 | B+ | ucl-2010-11-copenhagen-mikaelantonsson | Mikael Antonsson
+CB | 21 | B+ | ucl-2010-11-arsenal-johandjourou | Johan Djourou
+CB | 22 | B+ | ucl-2010-11-chelsea-alex | Alex
+CB | 23 | B+ | ucl-2010-11-shakhtar-dmytrochygrynskiy | Dmytro Chygrynskiy
+CB | 24 | B+ | ucl-2010-11-arsenal-laurentkoscielny | Laurent Koscielny
+CB | 25 | B+ | ucl-2010-11-tottenham-michaeldawson | Michael Dawson
+CB | 26 | B+ | ucl-2010-11-realmadrid-raulalbiol | Raúl Albiol
+CB | 27 | B+ | ucl-2010-11-roma-nicolasburdisso | Nicolás Burdisso
+CB | 28 | B+ | ucl-2010-11-roma-philippemexes | Philippe Mexès
+CB | 29 | B+ | ucl-2010-11-lyon-dejanlovren | Dejan Lovren
+CB | 30 | B+ | ucl-2010-11-roma-juan | Juan
+CB | 31 | B+ | ucl-2010-11-inter-andrearanocchia | Andrea Ranocchia
+CB | 32 | B+ | ucl-2010-11-bayern-holgerbadstuber | Holger Badstuber
+CB | 33 | B+ | ucl-2010-11-bayern-anatoliytymoshchuk | Anatoliy Tymoshchuk
+CB | 34 | B+ | ucl-2010-11-lyon-cris | Cris
+CB | 35 | B+ | ucl-2010-11-copenhagen-mathiaszankajrgensen | Mathias Zanka Jørgensen
+CB | 36 | B+ | ucl-2010-11-valencia-ricardocosta | Ricardo Costa
+CB | 37 | B | ucl-2010-11-schalke-kyriakospapadopoulos | Kyriakos Papadopoulos
+CB | 38 | B | ucl-2010-11-valencia-davidnavarro | David Navarro
+CB | 39 | B | ucl-2010-11-lyon-papediakhate | Pape Diakhaté
+CB | 40 | B | ucl-2010-11-bayern-danielvanbuyten | Daniel van Buyten
+CB | 41 | B | ucl-2010-11-inter-ivancordoba | Iván Córdoba
+CB | 42 | B | ucl-2010-11-shakhtar-oleksandrkucher | Oleksandr Kucher
+CB | 43 | B | ucl-2010-11-milan-marioyepes | Mario Yepes
+CB | 44 | B | ucl-2010-11-tottenham-sebastienbassong | Sébastien Bassong
+CB | 45 | B- | ucl-2010-11-arsenal-sebastiensquillaci | Sébastien Squillaci
+CB | 46 | B- | ucl-2010-11-copenhagen-solviottesen | Sölvi Ottesen
+CB | 47 | C | ucl-2010-11-barcelona-gabrielmilito | Gabriel Milito
+LB | 1 | A+ | ucl-2010-11-realmadrid-marcelo | Marcelo
+LB | 2 | A+ | ucl-2010-11-chelsea-ashleycole | Ashley Cole
+LB | 3 | A+ | ucl-2010-11-barcelona-ericabidal | Éric Abidal
+LB | 4 | A | ucl-2010-11-manutd-patriceevra | Patrice Evra
+LB | 5 | A- | ucl-2010-11-shakhtar-razvanrat | Răzvan Raț
+LB | 6 | A- | ucl-2010-11-arsenal-gaelclichy | Gaël Clichy
+LB | 7 | A- | ucl-2010-11-realmadrid-alvaroarbeloa | Álvaro Arbeloa
+LB | 8 | A- | ucl-2010-11-marseille-tayetaiwo | Taye Taiwo
+LB | 9 | B+ | ucl-2010-11-tottenham-benoitassouekotto | Benoît Assou-Ekotto
+LB | 10 | B+ | ucl-2010-11-copenhagen-oscarwendt | Oscar Wendt
+LB | 11 | B+ | ucl-2010-11-valencia-jeremymathieu | Jérémy Mathieu
+LB | 12 | B+ | ucl-2010-11-lyon-alycissokho | Aly Cissokho
+LB | 13 | B+ | ucl-2010-11-barcelona-adrianocorreia | Adriano Correia
+LB | 14 | B+ | ucl-2010-11-inter-cristianchivu | Cristian Chivu
+LB | 15 | B+ | ucl-2010-11-roma-johnarneriise | John Arne Riise
+LB | 16 | B | ucl-2010-11-bayern-danijelpranjic | Danijel Pranjić
+LB | 17 | B | ucl-2010-11-barcelona-maxwell | Maxwell
+LB | 18 | B | ucl-2010-11-valencia-jordialba | Jordi Alba
+LB | 19 | B | ucl-2010-11-schalke-lukasschmitz | Lukas Schmitz
+LB | 20 | B | ucl-2010-11-milan-gianlucazambrotta | Gianluca Zambrotta
+LB | 21 | B | ucl-2010-11-chelsea-yuriyzhirkov | Yuriy Zhirkov
+LB | 22 | B | ucl-2010-11-milan-lucaantonini | Luca Antonini
+LB | 23 | B | ucl-2010-11-schalke-hanssarpei | Hans Sarpei
+LB | 24 | B | ucl-2010-11-bayern-diegocontento | Diego Contento
+LB | 25 | B | ucl-2010-11-inter-yutonagatomo | Yuto Nagatomo
+LB | 26 | B- | ucl-2010-11-roma-paolocastellini | Paolo Castellini
+LB | 27 | B- | ucl-2010-11-arsenal-kierangibbs | Kieran Gibbs
+LB | 28 | B- | ucl-2010-11-shakhtar-vyacheslavshevchuk | Vyacheslav Shevchuk
+LB | 29 | C+ | ucl-2010-11-copenhagen-pierrebengtsson | Pierre Bengtsson
+LB | 30 | C | ucl-2010-11-lyon-timotheekolodziejczak | Timothée Kolodziejczak
+RB | 1 | S | ucl-2010-11-barcelona-danialves | Dani Alves
+RB | 2 | A+ | ucl-2010-11-bayern-philipplahm | Philipp Lahm
+RB | 3 | A+ | ucl-2010-11-shakhtar-darijosrna | Darijo Srna
+RB | 4 | A | ucl-2010-11-realmadrid-sergioramos | Sergio Ramos
+RB | 5 | A | ucl-2010-11-chelsea-branislavivanovic | Branislav Ivanović
+RB | 6 | A | ucl-2010-11-arsenal-bacarysagna | Bacary Sagna
+RB | 7 | A- | ucl-2010-11-inter-maicon | Maicon
+RB | 8 | A- | ucl-2010-11-lyon-anthonyreveillere | Anthony Réveillère
+RB | 9 | A- | ucl-2010-11-schalke-atsutouchida | Atsuto Uchida
+RB | 10 | B+ | ucl-2010-11-copenhagen-zdenekpospech | Zdeněk Pospěch
+RB | 11 | B+ | ucl-2010-11-milan-ignazioabate | Ignazio Abate
+RB | 12 | B+ | ucl-2010-11-tottenham-vedrancorluka | Vedran Ćorluka
+RB | 13 | B+ | ucl-2010-11-manutd-rafael | Rafael
+RB | 14 | B+ | ucl-2010-11-manutd-fabio | Fábio
+RB | 15 | B+ | ucl-2010-11-manutd-johnoshea | John O'Shea
+RB | 16 | B+ | ucl-2010-11-marseille-cesarazpilicueta | César Azpilicueta
+RB | 17 | B+ | ucl-2010-11-roma-marcocassetti | Marco Cassetti
+RB | 18 | B | ucl-2010-11-valencia-brunosaltor | Bruno Saltor
+RB | 19 | B | ucl-2010-11-valencia-miguelmonteiro | Miguel Monteiro
+RB | 20 | B | ucl-2010-11-chelsea-josebosingwa | José Bosingwa
+RB | 21 | B | ucl-2010-11-arsenal-emmanueleboue | Emmanuel Eboué
+RB | 22 | B | ucl-2010-11-marseille-rodfanni | Rod Fanni
+RB | 23 | B | ucl-2010-11-tottenham-alanhutton | Alan Hutton
+RB | 24 | B | ucl-2010-11-milan-danielebonera | Daniele Bonera
+RB | 25 | C+ | ucl-2010-11-inter-davidesanton | Davide Santon
+RB | 26 | C+ | ucl-2010-11-roma-aleandrorosi | Aleandro Rosi
+DM | 1 | S | ucl-2010-11-barcelona-sergiobusquets | Sergio Busquets
+DM | 2 | A+ | ucl-2010-11-realmadrid-xabialonso | Xabi Alonso
+DM | 3 | A+ | ucl-2010-11-inter-estebancambiasso | Esteban Cambiasso
+DM | 4 | A | ucl-2010-11-manutd-michaelcarrick | Michael Carrick
+DM | 5 | A | ucl-2010-11-roma-danielederossi | Daniele De Rossi
+DM | 6 | A- | ucl-2010-11-lyon-jeremytoulalan | Jérémy Toulalan
+DM | 7 | A- | ucl-2010-11-arsenal-alexandresong | Alexandre Song
+DM | 8 | A- | ucl-2010-11-shakhtar-tomashubschman | Tomáš Hübschman
+DM | 9 | B+ | ucl-2010-11-copenhagen-williamkvist | William Kvist
+DM | 10 | B+ | ucl-2010-11-schalke-joelmatip | Joel Matip
+DM | 11 | B+ | ucl-2010-11-tottenham-tomhuddlestone | Tom Huddlestone
+DM | 12 | B+ | ucl-2010-11-tottenham-sandro | Sandro
+DM | 13 | B+ | ucl-2010-11-chelsea-johnobimikel | John Obi Mikel
+DM | 14 | B+ | ucl-2010-11-manutd-darrenfletcher | Darren Fletcher
+DM | 15 | B+ | ucl-2010-11-realmadrid-lassanadiarra | Lassana Diarra
+DM | 16 | B+ | ucl-2010-11-bayern-markvanbommel | Mark van Bommel
+DM | 17 | B+ | ucl-2010-11-inter-thiagomotta | Thiago Motta
+DM | 18 | B+ | ucl-2010-11-valencia-mehmettopal | Mehmet Topal
+DM | 19 | B+ | ucl-2010-11-milan-gennarogattuso | Gennaro Gattuso
+DM | 20 | B | ucl-2010-11-bayern-luizgustavo | Luiz Gustavo
+DM | 21 | B | ucl-2010-11-valencia-davidalbelda | David Albelda
+DM | 22 | B | ucl-2010-11-marseille-edouardcisse | Édouard Cissé
+DM | 23 | B | ucl-2010-11-marseille-charleskabore | Charles Kaboré
+DM | 24 | B | ucl-2010-11-lyon-maximegonalons | Maxime Gonalons
+DM | 25 | B | ucl-2010-11-tottenham-wilsonpalacios | Wilson Palacios
+DM | 26 | B | ucl-2010-11-bayern-andreasottl | Andreas Ottl
+DM | 27 | B- | ucl-2010-11-shakhtar-tarasstepanenko | Taras Stepanenko
+DM | 28 | B- | ucl-2010-11-arsenal-denilson | Denílson
+CM | 1 | S | ucl-2010-11-barcelona-xavihernandez | Xavi Hernández
+CM | 2 | S | ucl-2010-11-barcelona-andresiniesta | Andrés Iniesta
+CM | 3 | A+ | ucl-2010-11-bayern-bastianschweinsteiger | Bastian Schweinsteiger
+CM | 4 | A+ | ucl-2010-11-tottenham-lukamodric | Luka Modrić
+CM | 5 | A | ucl-2010-11-manutd-ryangiggs | Ryan Giggs
+CM | 6 | A | ucl-2010-11-chelsea-franklampard | Frank Lampard
+CM | 7 | A | ucl-2010-11-inter-javierzanetti | Javier Zanetti
+CM | 8 | A- | ucl-2010-11-arsenal-jackwilshere | Jack Wilshere
+CM | 9 | A- | ucl-2010-11-chelsea-michaelessien | Michael Essien
+CM | 10 | A- | ucl-2010-11-marseille-luchogonzalez | Lucho González
+CM | 11 | A- | ucl-2010-11-valencia-everbanega | Éver Banega
+CM | 12 | B+ | ucl-2010-11-inter-dejanstankovic | Dejan Stanković
+CM | 13 | B+ | ucl-2010-11-copenhagen-claudemir | Claudemir
+CM | 14 | B+ | ucl-2010-11-manutd-paulscholes | Paul Scholes
+CM | 15 | B+ | ucl-2010-11-barcelona-seydoukeita | Seydou Keita
+CM | 16 | B+ | ucl-2010-11-marseille-benoitcheyrou | Benoît Cheyrou
+CM | 17 | B+ | ucl-2010-11-shakhtar-henrikhmkhitaryan | Henrikh Mkhitaryan
+CM | 18 | B+ | ucl-2010-11-realmadrid-samikhedira | Sami Khedira
+CM | 19 | B+ | ucl-2010-11-chelsea-ramires | Ramires
+CM | 20 | B+ | ucl-2010-11-valencia-tinocosta | Tino Costa
+CM | 21 | B+ | ucl-2010-11-milan-clarenceseedorf | Clarence Seedorf
+CM | 22 | B+ | ucl-2010-11-manutd-anderson | Anderson
+CM | 23 | B+ | ucl-2010-11-roma-davidpizarro | David Pizarro
+CM | 24 | B+ | ucl-2010-11-lyon-kimkallstrom | Kim Källström
+CM | 25 | B+ | ucl-2010-11-bayern-tonikroos | Toni Kroos
+CM | 26 | B+ | ucl-2010-11-schalke-ivanrakitic | Ivan Rakitić
+CM | 27 | B+ | ucl-2010-11-milan-andreapirlo | Andrea Pirlo
+CM | 28 | B+ | ucl-2010-11-lyon-miralempjanic | Miralem Pjanić
+CM | 29 | B | ucl-2010-11-schalke-peerkluge | Peer Kluge
+CM | 30 | B | ucl-2010-11-tottenham-jermainejenas | Jermaine Jenas
+CM | 31 | B | ucl-2010-11-milan-mathieuflamini | Mathieu Flamini
+CM | 32 | B | ucl-2010-11-roma-matteobrighi | Matteo Brighi
+CM | 33 | B | ucl-2010-11-valencia-hedwigesmaduro | Hedwiges Maduro
+CM | 34 | B | ucl-2010-11-realmadrid-estebangranero | Esteban Granero
+CM | 35 | B | ucl-2010-11-shakhtar-fernandinho | Fernandinho
+CM | 36 | B- | ucl-2010-11-arsenal-aboudiaby | Abou Diaby
+CM | 37 | C+ | ucl-2010-11-marseille-fabriceabriel | Fabrice Abriel
+CM | 38 | C+ | ucl-2010-11-copenhagen-thomaskristensen | Thomas Kristensen
+CM | 39 | C+ | ucl-2010-11-copenhagen-hjaltenrregaard | Hjalte Nørregaard
+CAM | 1 | A+ | ucl-2010-11-manutd-waynerooney | Wayne Rooney
+CAM | 2 | A+ | ucl-2010-11-realmadrid-mesutozil | Mesut Özil
+CAM | 3 | A+ | ucl-2010-11-inter-wesleysneijder | Wesley Sneijder
+CAM | 4 | A | ucl-2010-11-arsenal-cescfabregas | Cesc Fàbregas
+CAM | 5 | A | ucl-2010-11-bayern-thomasmuller | Thomas Müller
+CAM | 6 | A | ucl-2010-11-tottenham-rafaelvandervaart | Rafael van der Vaart
+CAM | 7 | A- | ucl-2010-11-shakhtar-jadson | Jádson
+CAM | 8 | B+ | ucl-2010-11-copenhagen-jespergrnkjr | Jesper Grønkjær
+CAM | 9 | B+ | ucl-2010-11-milan-kevinprinceboateng | Kevin-Prince Boateng
+CAM | 10 | B+ | ucl-2010-11-lyon-yoanngourcuff | Yoann Gourcuff
+CAM | 11 | B+ | ucl-2010-11-shakhtar-alexteixeira | Alex Teixeira
+CAM | 12 | B | ucl-2010-11-roma-simoneperrotta | Simone Perrotta
+CAM | 13 | B | ucl-2010-11-arsenal-tomasrosicky | Tomáš Rosický
+CAM | 14 | B | ucl-2010-11-roma-fabiosimplicio | Fábio Simplício
+CAM | 15 | B | ucl-2010-11-schalke-alexanderbaumjohann | Alexander Baumjohann
+CAM | 16 | C+ | ucl-2010-11-realmadrid-kaka | Kaká
+CAM | 17 | C+ | ucl-2010-11-inter-philippecoutinho | Philippe Coutinho
+LW | 1 | S | ucl-2010-11-realmadrid-cristianoronaldo | Cristiano Ronaldo
+LW | 2 | A+ | ucl-2010-11-barcelona-davidvilla | David Villa
+LW | 3 | A+ | ucl-2010-11-tottenham-garethbale | Gareth Bale
+LW | 4 | A | ucl-2010-11-bayern-franckribery | Franck Ribéry
+LW | 5 | A | ucl-2010-11-shakhtar-willian | Willian
+LW | 6 | A | ucl-2010-11-valencia-juanmata | Juan Mata
+LW | 7 | A | ucl-2010-11-chelsea-florentmalouda | Florent Malouda
+LW | 8 | A | ucl-2010-11-marseille-andreayew | André Ayew
+LW | 9 | A- | ucl-2010-11-manutd-parkjisung | Park Ji-Sung
+LW | 10 | A- | ucl-2010-11-lyon-michelbastos | Michel Bastos
+LW | 11 | A- | ucl-2010-11-arsenal-andreyarshavin | Andrey Arshavin
+LW | 12 | A- | ucl-2010-11-roma-mirkovucinic | Mirko Vučinić
+LW | 13 | B+ | ucl-2010-11-schalke-josemanueljurado | José Manuel Jurado
+LW | 14 | B+ | ucl-2010-11-copenhagen-martinvingaard | Martin Vingaard
+LW | 15 | B+ | ucl-2010-11-chelsea-salomonkalou | Salomon Kalou
+LW | 16 | B | ucl-2010-11-marseille-andrepierregignac | André-Pierre Gignac
+LW | 17 | B | ucl-2010-11-lyon-cesardelgado | César Delgado
+LW | 18 | C+ | ucl-2010-11-tottenham-nikokranjcar | Niko Kranjčar
+LW | 19 | C+ | ucl-2010-11-schalke-juliandraxler | Julian Draxler
+RW | 1 | A+ | ucl-2010-11-barcelona-pedrorodriguez | Pedro Rodríguez
+RW | 2 | A+ | ucl-2010-11-realmadrid-angeldimaria | Ángel Di María
+RW | 3 | A | ucl-2010-11-schalke-jeffersonfarfan | Jefferson Farfán
+RW | 4 | A | ucl-2010-11-manutd-nani | Nani
+RW | 5 | A | ucl-2010-11-arsenal-samirnasri | Samir Nasri
+RW | 6 | A- | ucl-2010-11-bayern-arjenrobben | Arjen Robben
+RW | 7 | A- | ucl-2010-11-marseille-mathieuvalbuena | Mathieu Valbuena
+RW | 8 | A- | ucl-2010-11-shakhtar-douglascosta | Douglas Costa
+RW | 9 | A- | ucl-2010-11-tottenham-aaronlennon | Aaron Lennon
+RW | 10 | B+ | ucl-2010-11-manutd-antoniovalencia | Antonio Valencia
+RW | 11 | B+ | ucl-2010-11-arsenal-theowalcott | Theo Walcott
+RW | 12 | B+ | ucl-2010-11-valencia-pablohernandez | Pablo Hernández
+RW | 13 | B+ | ucl-2010-11-valencia-joaquin | Joaquín
+RW | 14 | B+ | ucl-2010-11-roma-jeremymenez | Jérémy Ménez
+RW | 15 | B+ | ucl-2010-11-lyon-jimmybriand | Jimmy Briand
+RW | 16 | B | ucl-2010-11-copenhagen-christianbolanos | Christian Bolaños
+RW | 17 | B | ucl-2010-11-inter-goranpandev | Goran Pandev
+RW | 18 | B | ucl-2010-11-bayern-hamitaltntop | Hamit Altıntop
+RW | 19 | C+ | ucl-2010-11-lyon-jeremypied | Jérémy Pied
+RW | 20 | C+ | ucl-2010-11-barcelona-ibrahimafellay | Ibrahim Afellay
+RW | 21 | C+ | ucl-2010-11-roma-rodrigotaddei | Rodrigo Taddei
+RW | 22 | C | ucl-2010-11-marseille-jordanayew | Jordan Ayew
+ST | 1 | S | ucl-2010-11-barcelona-lionelmessi | Lionel Messi
+ST | 2 | S | ucl-2010-11-inter-samueletoo | Samuel Eto'o
+ST | 3 | A+ | ucl-2010-11-bayern-mariogomez | Mario Gómez
+ST | 4 | A+ | ucl-2010-11-schalke-raulgonzalez | Raúl González
+ST | 5 | A+ | ucl-2010-11-realmadrid-karimbenzema | Karim Benzema
+ST | 6 | A+ | ucl-2010-11-milan-zlatanibrahimovic | Zlatan Ibrahimović
+ST | 7 | A+ | ucl-2010-11-chelsea-nicolasanelka | Nicolas Anelka
+ST | 8 | A | ucl-2010-11-valencia-robertosoldado | Roberto Soldado
+ST | 9 | A | ucl-2010-11-chelsea-didierdrogba | Didier Drogba
+ST | 10 | A | ucl-2010-11-arsenal-robinvanpersie | Robin van Persie
+ST | 11 | A | ucl-2010-11-manutd-javierhernandez | Javier Hernández
+ST | 12 | A- | ucl-2010-11-lyon-lisandrolopez | Lisandro López
+ST | 13 | A- | ucl-2010-11-shakhtar-luizadriano | Luiz Adriano
+ST | 14 | A- | ucl-2010-11-tottenham-petercrouch | Peter Crouch
+ST | 15 | A- | ucl-2010-11-roma-francescototti | Francesco Totti
+ST | 16 | A- | ucl-2010-11-roma-marcoborriello | Marco Borriello
+ST | 17 | A- | ucl-2010-11-shakhtar-eduardodasilva | Eduardo da Silva
+ST | 18 | B+ | ucl-2010-11-copenhagen-damendoye | Dame N'Doye
+ST | 19 | B+ | ucl-2010-11-milan-alexandrepato | Alexandre Pato
+ST | 20 | B+ | ucl-2010-11-milan-robinho | Robinho
+ST | 21 | B+ | ucl-2010-11-marseille-loicremy | Loïc Rémy
+ST | 22 | B+ | ucl-2010-11-realmadrid-gonzalohiguain | Gonzalo Higuaín
+ST | 23 | B+ | ucl-2010-11-valencia-aritzaduriz | Aritz Aduriz
+ST | 24 | B+ | ucl-2010-11-arsenal-marouanechamakh | Marouane Chamakh
+ST | 25 | B+ | ucl-2010-11-inter-diegomilito | Diego Milito
+ST | 26 | B+ | ucl-2010-11-schalke-klaasjanhuntelaar | Klaas-Jan Huntelaar
+ST | 27 | B+ | ucl-2010-11-lyon-bafetimbigomis | Bafétimbi Gomis
+ST | 28 | B+ | ucl-2010-11-manutd-dimitarberbatov | Dimitar Berbatov
+ST | 29 | B+ | ucl-2010-11-tottenham-romanpavlyuchenko | Roman Pavlyuchenko
+ST | 30 | B | ucl-2010-11-schalke-edu | Edu
+ST | 31 | B | ucl-2010-11-marseille-brandao | Brandão
+ST | 32 | B | ucl-2010-11-chelsea-fernandotorres | Fernando Torres
+ST | 33 | B- | ucl-2010-11-bayern-miroslavklose | Miroslav Klose
+ST | 34 | B- | ucl-2010-11-copenhagen-cesarsantin | César Santin
+ST | 35 | C+ | ucl-2010-11-barcelona-bojankrkic | Bojan Krkić
+ST | 36 | C | ucl-2010-11-shakhtar-marcelomoreno | Marcelo Moreno
+
+[변경 선수 — 이름|ID|기존 position/tier/rank → 확정 position/tier/rank]
+Petr Čech | ucl-2010-11-chelsea-petrcech | GK/A+/6 -> GK/A+/5
+Hugo Lloris | ucl-2010-11-lyon-hugolloris | GK/A+/5 -> GK/A/6
+Steve Mandanda | ucl-2010-11-marseille-stevemandanda | GK/A+/7 -> GK/A/7
+Júlio César | ucl-2010-11-inter-juliocesar | GK/A/10 -> GK/A/9
+Christian Abbiati | ucl-2010-11-milan-christianabbiati | GK/A/9 -> GK/A-/10
+Johan Wiland | ucl-2010-11-copenhagen-johanwiland | GK/B+/13 -> GK/B+/11
+Hans-Jörg Butt | ucl-2010-11-bayern-hansjorgbutt | GK/B+/11 -> GK/B+/13
+Łukasz Fabiański | ucl-2010-11-arsenal-ukaszfabianski | GK/B/17 -> GK/B+/15
+César Sánchez | ucl-2010-11-valencia-cesarsanchez | GK/B/18 -> GK/B/16
+Luca Castellazzi | ucl-2010-11-inter-lucacastellazzi | GK/B/20 -> GK/B/17
+Thomas Kraft | ucl-2010-11-bayern-thomaskraft | GK/B/21 -> GK/B/18
+Júlio Sérgio | ucl-2010-11-roma-juliosergio | GK/B/16 -> GK/B/20
+Marco Amelia | ucl-2010-11-milan-marcoamelia | GK/B-/22 -> GK/B-/21
+Wojciech Szczęsny | ucl-2010-11-arsenal-wojciechszczesny | GK/B+/15 -> GK/B-/22
+Carlo Cudicini | ucl-2010-11-tottenham-carlocudicini | GK/C+/23 -> GK/B-/23
+Tomasz Kuszczak | ucl-2010-11-manutd-tomaszkuszczak | GK/C/26 -> GK/C+/25
+Antonio Adán | ucl-2010-11-realmadrid-antonioadan | GK/C/24 -> GK/C/26
+Nemanja Vidić | ucl-2010-11-manutd-nemanjavidic | CB/S/2 -> CB/S/1
+Gerard Piqué | ucl-2010-11-barcelona-gerardpique | CB/S/1 -> CB/S/2
+Lúcio | ucl-2010-11-inter-lucio | CB/A+/5 -> CB/A+/3
+Carles Puyol | ucl-2010-11-barcelona-carlespuyol | CB/A+/3 -> CB/A+/4
+Thiago Silva | ucl-2010-11-milan-thiagosilva | CB/A/6 -> CB/A+/5
+John Terry | ucl-2010-11-chelsea-johnterry | CB/A+/4 -> CB/A+/6
+Rio Ferdinand | ucl-2010-11-manutd-rioferdinand | CB/A/8 -> CB/A/7
+Ricardo Carvalho | ucl-2010-11-realmadrid-ricardocarvalho | CB/A/7 -> CB/A/8
+Javier Mascherano | ucl-2010-11-barcelona-javiermascherano | DM/A-/8 -> CB/A/10
+Alessandro Nesta | ucl-2010-11-milan-alessandronesta | CB/A/10 -> CB/A/11
+Yaroslav Rakitskiy | ucl-2010-11-shakhtar-yaroslavrakitskiy | CB/A/11 -> CB/A-/13
+William Gallas | ucl-2010-11-tottenham-williamgallas | CB/A-/15 -> CB/A-/14
+Souleymane Diawara | ucl-2010-11-marseille-souleymanediawara | CB/A-/13 -> CB/A-/15
+Stéphane Mbia | ucl-2010-11-marseille-stephanembia | CB/A-/14 -> CB/A-/16
+Christoph Metzelder | ucl-2010-11-schalke-christophmetzelder | CB/B+/18 -> CB/A-/17
+Chris Smalling | ucl-2010-11-manutd-chrissmalling | CB/B/38 -> CB/B+/18
+Gabriel Heinze | ucl-2010-11-marseille-gabrielheinze | CB/B+/31 -> CB/B+/19
+Mikael Antonsson | ucl-2010-11-copenhagen-mikaelantonsson | CB/B+/26 -> CB/B+/20
+Johan Djourou | ucl-2010-11-arsenal-johandjourou | CB/B+/22 -> CB/B+/21
+Alex | ucl-2010-11-chelsea-alex | CB/B+/16 -> CB/B+/22
+Dmytro Chygrynskiy | ucl-2010-11-shakhtar-dmytrochygrynskiy | CB/B+/20 -> CB/B+/23
+Raúl Albiol | ucl-2010-11-realmadrid-raulalbiol | CB/B+/33 -> CB/B+/26
+Philippe Mexès | ucl-2010-11-roma-philippemexes | CB/B+/32 -> CB/B+/28
+Dejan Lovren | ucl-2010-11-lyon-dejanlovren | CB/B+/30 -> CB/B+/29
+Juan | ucl-2010-11-roma-juan | CB/B+/23 -> CB/B+/30
+Andrea Ranocchia | ucl-2010-11-inter-andrearanocchia | CB/B+/17 -> CB/B+/31
+Holger Badstuber | ucl-2010-11-bayern-holgerbadstuber | CB/B+/21 -> CB/B+/32
+Anatoliy Tymoshchuk | ucl-2010-11-bayern-anatoliytymoshchuk | CB/B+/29 -> CB/B+/33
+Cris | ucl-2010-11-lyon-cris | CB/B+/19 -> CB/B+/34
+Mathias Zanka Jørgensen | ucl-2010-11-copenhagen-mathiaszankajrgensen | CB/B/36 -> CB/B+/35
+Ricardo Costa | ucl-2010-11-valencia-ricardocosta | CB/B+/28 -> CB/B+/36
+Kyriakos Papadopoulos | ucl-2010-11-schalke-kyriakospapadopoulos | CB/B/41 -> CB/B/37
+David Navarro | ucl-2010-11-valencia-davidnavarro | CB/B/39 -> CB/B/38
+Pape Diakhaté | ucl-2010-11-lyon-papediakhate | CB/B/37 -> CB/B/39
+Daniel van Buyten | ucl-2010-11-bayern-danielvanbuyten | CB/B/34 -> CB/B/40
+Iván Córdoba | ucl-2010-11-inter-ivancordoba | CB/B/40 -> CB/B/41
+Oleksandr Kucher | ucl-2010-11-shakhtar-oleksandrkucher | CB/B/43 -> CB/B/42
+Mario Yepes | ucl-2010-11-milan-marioyepes | CB/B/42 -> CB/B/43
+Sébastien Squillaci | ucl-2010-11-arsenal-sebastiensquillaci | CB/B-/47 -> CB/B-/45
+Sölvi Ottesen | ucl-2010-11-copenhagen-solviottesen | CB/B/45 -> CB/B-/46
+Gabriel Milito | ucl-2010-11-barcelona-gabrielmilito | CB/B-/46 -> CB/C/47
+Ashley Cole | ucl-2010-11-chelsea-ashleycole | LB/A+/3 -> LB/A+/2
+Éric Abidal | ucl-2010-11-barcelona-ericabidal | LB/A+/2 -> LB/A+/3
+Răzvan Raț | ucl-2010-11-shakhtar-razvanrat | LB/A-/7 -> LB/A-/5
+Gaël Clichy | ucl-2010-11-arsenal-gaelclichy | LB/A-/5 -> LB/A-/6
+Álvaro Arbeloa | ucl-2010-11-realmadrid-alvaroarbeloa | LB/B+/14 -> LB/A-/7
+Taye Taiwo | ucl-2010-11-marseille-tayetaiwo | LB/A-/6 -> LB/A-/8
+Oscar Wendt | ucl-2010-11-copenhagen-oscarwendt | LB/B+/13 -> LB/B+/10
+Aly Cissokho | ucl-2010-11-lyon-alycissokho | LB/B+/8 -> LB/B+/12
+Adriano Correia | ucl-2010-11-barcelona-adrianocorreia | RB/B/19 -> LB/B+/13
+Cristian Chivu | ucl-2010-11-inter-cristianchivu | LB/B+/10 -> LB/B+/14
+John Arne Riise | ucl-2010-11-roma-johnarneriise | LB/B+/12 -> LB/B+/15
+Danijel Pranjić | ucl-2010-11-bayern-danijelpranjic | LB/B/17 -> LB/B/16
+Maxwell | ucl-2010-11-barcelona-maxwell | LB/B/23 -> LB/B/17
+Jordi Alba | ucl-2010-11-valencia-jordialba | LB/B+/15 -> LB/B/18
+Lukas Schmitz | ucl-2010-11-schalke-lukasschmitz | LB/B/22 -> LB/B/19
+Gianluca Zambrotta | ucl-2010-11-milan-gianlucazambrotta | LB/B/21 -> LB/B/20
+Yuriy Zhirkov | ucl-2010-11-chelsea-yuriyzhirkov | LB/B/25 -> LB/B/21
+Luca Antonini | ucl-2010-11-milan-lucaantonini | LB/B/19 -> LB/B/22
+Hans Sarpei | ucl-2010-11-schalke-hanssarpei | LB/B/18 -> LB/B/23
+Diego Contento | ucl-2010-11-bayern-diegocontento | LB/B/20 -> LB/B/24
+Yuto Nagatomo | ucl-2010-11-inter-yutonagatomo | LB/B+/16 -> LB/B/25
+Paolo Castellini | ucl-2010-11-roma-paolocastellini | LB/B-/27 -> LB/B-/26
+Kieran Gibbs | ucl-2010-11-arsenal-kierangibbs | LB/C+/29 -> LB/B-/27
+Vyacheslav Shevchuk | ucl-2010-11-shakhtar-vyacheslavshevchuk | LB/B/24 -> LB/B-/28
+Pierre Bengtsson | ucl-2010-11-copenhagen-pierrebengtsson | LB/B-/28 -> LB/C+/29
+Sergio Ramos | ucl-2010-11-realmadrid-sergioramos | RB/A+/4 -> RB/A/4
+Branislav Ivanović | ucl-2010-11-chelsea-branislavivanovic | RB/A/6 -> RB/A/5
+Bacary Sagna | ucl-2010-11-arsenal-bacarysagna | RB/A+/5 -> RB/A/6
+Maicon | ucl-2010-11-inter-maicon | RB/A-/9 -> RB/A-/7
+Anthony Réveillère | ucl-2010-11-lyon-anthonyreveillere | RB/A-/7 -> RB/A-/8
+Atsuto Uchida | ucl-2010-11-schalke-atsutouchida | RB/B+/10 -> RB/A-/9
+Zdeněk Pospěch | ucl-2010-11-copenhagen-zdenekpospech | RB/B+/14 -> RB/B+/10
+Ignazio Abate | ucl-2010-11-milan-ignazioabate | RB/A-/8 -> RB/B+/11
+Vedran Ćorluka | ucl-2010-11-tottenham-vedrancorluka | RB/B+/13 -> RB/B+/12
+Rafael | ucl-2010-11-manutd-rafael | RB/B+/15 -> RB/B+/13
+Fábio | ucl-2010-11-manutd-fabio | LB/B-/26 -> RB/B+/14
+John O'Shea | ucl-2010-11-manutd-johnoshea | RB/B+/12 -> RB/B+/15
+César Azpilicueta | ucl-2010-11-marseille-cesarazpilicueta | RB/B+/11 -> RB/B+/16
+Marco Cassetti | ucl-2010-11-roma-marcocassetti | RB/B/17 -> RB/B+/17
+Bruno Saltor | ucl-2010-11-valencia-brunosaltor | RB/B/21 -> RB/B/18
+Miguel Monteiro | ucl-2010-11-valencia-miguelmonteiro | RB/B/18 -> RB/B/19
+José Bosingwa | ucl-2010-11-chelsea-josebosingwa | RB/B/24 -> RB/B/20
+Emmanuel Eboué | ucl-2010-11-arsenal-emmanueleboue | RB/B/23 -> RB/B/21
+Rod Fanni | ucl-2010-11-marseille-rodfanni | RB/B+/16 -> RB/B/22
+Alan Hutton | ucl-2010-11-tottenham-alanhutton | RB/B/20 -> RB/B/23
+Daniele Bonera | ucl-2010-11-milan-danielebonera | RB/B/22 -> RB/B/24
+Davide Santon | ucl-2010-11-inter-davidesanton | RB/B-/26 -> RB/C+/25
+Aleandro Rosi | ucl-2010-11-roma-aleandrorosi | RB/B-/25 -> RB/C+/26
+Sergio Busquets | ucl-2010-11-barcelona-sergiobusquets | DM/A+/1 -> DM/S/1
+Xabi Alonso | ucl-2010-11-realmadrid-xabialonso | DM/A+/3 -> DM/A+/2
+Esteban Cambiasso | ucl-2010-11-inter-estebancambiasso | DM/A+/4 -> DM/A+/3
+Michael Carrick | ucl-2010-11-manutd-michaelcarrick | DM/A+/2 -> DM/A/4
+Jérémy Toulalan | ucl-2010-11-lyon-jeremytoulalan | DM/A-/7 -> DM/A-/6
+Alexandre Song | ucl-2010-11-arsenal-alexandresong | DM/A-/6 -> DM/A-/7
+Tomáš Hübschman | ucl-2010-11-shakhtar-tomashubschman | DM/B+/15 -> DM/A-/8
+William Kvist | ucl-2010-11-copenhagen-williamkvist | DM/B+/16 -> DM/B+/9
+Sandro | ucl-2010-11-tottenham-sandro | DM/B+/14 -> DM/B+/12
+John Obi Mikel | ucl-2010-11-chelsea-johnobimikel | DM/B+/11 -> DM/B+/13
+Darren Fletcher | ucl-2010-11-manutd-darrenfletcher | DM/B+/17 -> DM/B+/14
+Lassana Diarra | ucl-2010-11-realmadrid-lassanadiarra | DM/B+/18 -> DM/B+/15
+Mark van Bommel | ucl-2010-11-bayern-markvanbommel | DM/B+/12 -> DM/B+/16
+Thiago Motta | ucl-2010-11-inter-thiagomotta | DM/B+/19 -> DM/B+/17
+Mehmet Topal | ucl-2010-11-valencia-mehmettopal | DM/B+/13 -> DM/B+/18
+Gennaro Gattuso | ucl-2010-11-milan-gennarogattuso | DM/B+/9 -> DM/B+/19
+David Albelda | ucl-2010-11-valencia-davidalbelda | DM/B/23 -> DM/B/21
+Édouard Cissé | ucl-2010-11-marseille-edouardcisse | DM/B/20 -> DM/B/22
+Charles Kaboré | ucl-2010-11-marseille-charleskabore | DM/B/22 -> DM/B/23
+Wilson Palacios | ucl-2010-11-tottenham-wilsonpalacios | DM/B/26 -> DM/B/25
+Andreas Ottl | ucl-2010-11-bayern-andreasottl | DM/B/21 -> DM/B/26
+Taras Stepanenko | ucl-2010-11-shakhtar-tarasstepanenko | DM/B/25 -> DM/B-/27
+Denílson | ucl-2010-11-arsenal-denilson | DM/B-/27 -> DM/B-/28
+Bastian Schweinsteiger | ucl-2010-11-bayern-bastianschweinsteiger | CM/A+/5 -> CM/A+/3
+Luka Modrić | ucl-2010-11-tottenham-lukamodric | CM/A+/3 -> CM/A+/4
+Ryan Giggs | ucl-2010-11-manutd-ryangiggs | CM/A+/4 -> CM/A/5
+Frank Lampard | ucl-2010-11-chelsea-franklampard | CM/A/7 -> CM/A/6
+Javier Zanetti | ucl-2010-11-inter-javierzanetti | CM/A/8 -> CM/A/7
+Jack Wilshere | ucl-2010-11-arsenal-jackwilshere | CM/A/6 -> CM/A-/8
+Michael Essien | ucl-2010-11-chelsea-michaelessien | CM/A-/12 -> CM/A-/9
+Lucho González | ucl-2010-11-marseille-luchogonzalez | CM/A-/11 -> CM/A-/10
+Éver Banega | ucl-2010-11-valencia-everbanega | CM/A-/10 -> CM/A-/11
+Dejan Stanković | ucl-2010-11-inter-dejanstankovic | CM/B+/20 -> CM/B+/12
+Claudemir | ucl-2010-11-copenhagen-claudemir | CM/B+/15 -> CM/B+/13
+Paul Scholes | ucl-2010-11-manutd-paulscholes | CM/B+/23 -> CM/B+/14
+Seydou Keita | ucl-2010-11-barcelona-seydoukeita | CM/B+/25 -> CM/B+/15
+Benoît Cheyrou | ucl-2010-11-marseille-benoitcheyrou | CM/A-/9 -> CM/B+/16
+Sami Khedira | ucl-2010-11-realmadrid-samikhedira | CM/B+/19 -> CM/B+/18
+Ramires | ucl-2010-11-chelsea-ramires | CM/B+/24 -> CM/B+/19
+Tino Costa | ucl-2010-11-valencia-tinocosta | CAM/B+/10 -> CM/B+/20
+Clarence Seedorf | ucl-2010-11-milan-clarenceseedorf | CM/B+/14 -> CM/B+/21
+David Pizarro | ucl-2010-11-roma-davidpizarro | CM/B+/16 -> CM/B+/23
+Kim Källström | ucl-2010-11-lyon-kimkallstrom | CM/B+/18 -> CM/B+/24
+Toni Kroos | ucl-2010-11-bayern-tonikroos | CM/B+/26 -> CM/B+/25
+Ivan Rakitić | ucl-2010-11-schalke-ivanrakitic | CM/B+/21 -> CM/B+/26
+Andrea Pirlo | ucl-2010-11-milan-andreapirlo | CM/B+/13 -> CM/B+/27
+Miralem Pjanić | ucl-2010-11-lyon-miralempjanic | CM/B+/22 -> CM/B+/28
+Peer Kluge | ucl-2010-11-schalke-peerkluge | CM/B/27 -> CM/B/29
+Jermaine Jenas | ucl-2010-11-tottenham-jermainejenas | CM/B/33 -> CM/B/30
+Mathieu Flamini | ucl-2010-11-milan-mathieuflamini | CM/B/34 -> CM/B/31
+Matteo Brighi | ucl-2010-11-roma-matteobrighi | CM/B/35 -> CM/B/32
+Hedwiges Maduro | ucl-2010-11-valencia-hedwigesmaduro | CM/B/31 -> CM/B/33
+Esteban Granero | ucl-2010-11-realmadrid-estebangranero | CM/B/29 -> CM/B/34
+Fernandinho | ucl-2010-11-shakhtar-fernandinho | CM/B/30 -> CM/B/35
+Abou Diaby | ucl-2010-11-arsenal-aboudiaby | CM/B/28 -> CM/B-/36
+Fabrice Abriel | ucl-2010-11-marseille-fabriceabriel | CM/C+/36 -> CM/C+/37
+Thomas Kristensen | ucl-2010-11-copenhagen-thomaskristensen | RW/B/19 -> CM/C+/38
+Hjalte Nørregaard | ucl-2010-11-copenhagen-hjaltenrregaard | CM/B/32 -> CM/C+/39
+Wayne Rooney | ucl-2010-11-manutd-waynerooney | CAM/A+/2 -> CAM/A+/1
+Mesut Özil | ucl-2010-11-realmadrid-mesutozil | CAM/A+/1 -> CAM/A+/2
+Thomas Müller | ucl-2010-11-bayern-thomasmuller | CAM/A/6 -> CAM/A/5
+Rafael van der Vaart | ucl-2010-11-tottenham-rafaelvandervaart | CAM/A/5 -> CAM/A/6
+Yoann Gourcuff | ucl-2010-11-lyon-yoanngourcuff | CAM/B+/11 -> CAM/B+/10
+Alex Teixeira | ucl-2010-11-shakhtar-alexteixeira | CAM/B+/12 -> CAM/B+/11
+Simone Perrotta | ucl-2010-11-roma-simoneperrotta | CAM/B/13 -> CAM/B/12
+Tomáš Rosický | ucl-2010-11-arsenal-tomasrosicky | CAM/B/15 -> CAM/B/13
+Kaká | ucl-2010-11-realmadrid-kaka | CAM/C+/17 -> CAM/C+/16
+Philippe Coutinho | ucl-2010-11-inter-philippecoutinho | CAM/B-/16 -> CAM/C+/17
+Franck Ribéry | ucl-2010-11-bayern-franckribery | LW/A+/4 -> LW/A/4
+Willian | ucl-2010-11-shakhtar-willian | LW/A/8 -> LW/A/5
+Juan Mata | ucl-2010-11-valencia-juanmata | LW/A/7 -> LW/A/6
+Florent Malouda | ucl-2010-11-chelsea-florentmalouda | LW/A/6 -> LW/A/7
+André Ayew | ucl-2010-11-marseille-andreayew | LW/A/5 -> LW/A/8
+Park Ji-Sung | ucl-2010-11-manutd-parkjisung | LW/B+/14 -> LW/A-/9
+Michel Bastos | ucl-2010-11-lyon-michelbastos | LW/A-/9 -> LW/A-/10
+Andrey Arshavin | ucl-2010-11-arsenal-andreyarshavin | LW/B+/11 -> LW/A-/11
+Mirko Vučinić | ucl-2010-11-roma-mirkovucinic | LW/A-/10 -> LW/A-/12
+José Manuel Jurado | ucl-2010-11-schalke-josemanueljurado | LW/B+/12 -> LW/B+/13
+Martin Vingaard | ucl-2010-11-copenhagen-martinvingaard | LW/B+/13 -> LW/B+/14
+Niko Kranjčar | ucl-2010-11-tottenham-nikokranjcar | LW/B-/18 -> LW/C+/18
+Arjen Robben | ucl-2010-11-bayern-arjenrobben | RW/A/6 -> RW/A-/6
+Mathieu Valbuena | ucl-2010-11-marseille-mathieuvalbuena | RW/A-/9 -> RW/A-/7
+Aaron Lennon | ucl-2010-11-tottenham-aaronlennon | RW/A/7 -> RW/A-/9
+Antonio Valencia | ucl-2010-11-manutd-antoniovalencia | RW/B+/13 -> RW/B+/10
+Theo Walcott | ucl-2010-11-arsenal-theowalcott | RW/B+/15 -> RW/B+/11
+Pablo Hernández | ucl-2010-11-valencia-pablohernandez | RW/B+/14 -> RW/B+/12
+Joaquín | ucl-2010-11-valencia-joaquin | RW/B+/12 -> RW/B+/13
+Jérémy Ménez | ucl-2010-11-roma-jeremymenez | RW/B+/10 -> RW/B+/14
+Jimmy Briand | ucl-2010-11-lyon-jimmybriand | RW/B+/11 -> RW/B+/15
+Jérémy Pied | ucl-2010-11-lyon-jeremypied | RW/C+/22 -> RW/C+/19
+Ibrahim Afellay | ucl-2010-11-barcelona-ibrahimafellay | RW/B-/20 -> RW/C+/20
+Rodrigo Taddei | ucl-2010-11-roma-rodrigotaddei | RW/B-/21 -> RW/C+/21
+Jordan Ayew | ucl-2010-11-marseille-jordanayew | RW/C+/23 -> RW/C/22
+Zlatan Ibrahimović | ucl-2010-11-milan-zlatanibrahimovic | ST/A+/7 -> ST/A+/6
+Nicolas Anelka | ucl-2010-11-chelsea-nicolasanelka | ST/A/8 -> ST/A+/7
+Roberto Soldado | ucl-2010-11-valencia-robertosoldado | ST/A/11 -> ST/A/8
+Robin van Persie | ucl-2010-11-arsenal-robinvanpersie | ST/A+/6 -> ST/A/10
+Javier Hernández | ucl-2010-11-manutd-javierhernandez | ST/A/12 -> ST/A/11
+Lisandro López | ucl-2010-11-lyon-lisandrolopez | ST/A/10 -> ST/A-/12
+Luiz Adriano | ucl-2010-11-shakhtar-luizadriano | ST/A-/16 -> ST/A-/13
+Peter Crouch | ucl-2010-11-tottenham-petercrouch | ST/A-/13 -> ST/A-/14
+Francesco Totti | ucl-2010-11-roma-francescototti | ST/A-/14 -> ST/A-/15
+Marco Borriello | ucl-2010-11-roma-marcoborriello | ST/A-/17 -> ST/A-/16
+Eduardo da Silva | ucl-2010-11-shakhtar-eduardodasilva | ST/A-/15 -> ST/A-/17
+Dame N'Doye | ucl-2010-11-copenhagen-damendoye | ST/A-/19 -> ST/B+/18
+Alexandre Pato | ucl-2010-11-milan-alexandrepato | ST/A-/18 -> ST/B+/19
+Robinho | ucl-2010-11-milan-robinho | ST/B+/22 -> ST/B+/20
+Loïc Rémy | ucl-2010-11-marseille-loicremy | ST/A-/20 -> ST/B+/21
+Gonzalo Higuaín | ucl-2010-11-realmadrid-gonzalohiguain | ST/B+/28 -> ST/B+/22
+Aritz Aduriz | ucl-2010-11-valencia-aritzaduriz | ST/B+/25 -> ST/B+/23
+Marouane Chamakh | ucl-2010-11-arsenal-marouanechamakh | ST/B+/30 -> ST/B+/24
+Diego Milito | ucl-2010-11-inter-diegomilito | ST/B+/23 -> ST/B+/25
+Klaas-Jan Huntelaar | ucl-2010-11-schalke-klaasjanhuntelaar | ST/B+/29 -> ST/B+/26
+Bafétimbi Gomis | ucl-2010-11-lyon-bafetimbigomis | ST/B+/26 -> ST/B+/27
+Dimitar Berbatov | ucl-2010-11-manutd-dimitarberbatov | ST/A-/21 -> ST/B+/28
+Roman Pavlyuchenko | ucl-2010-11-tottenham-romanpavlyuchenko | ST/B/31 -> ST/B+/29
+Edu | ucl-2010-11-schalke-edu | ST/B+/24 -> ST/B/30
+Brandão | ucl-2010-11-marseille-brandao | ST/B-/33 -> ST/B/31
+Fernando Torres | ucl-2010-11-chelsea-fernandotorres | ST/B-/34 -> ST/B/32
+Miroslav Klose | ucl-2010-11-bayern-miroslavklose | ST/B-/35 -> ST/B-/33
+César Santin | ucl-2010-11-copenhagen-cesarsantin | ST/B+/27 -> ST/B-/34
+Bojan Krkić | ucl-2010-11-barcelona-bojankrkic | ST/B-/32 -> ST/C+/35
+Marcelo Moreno | ucl-2010-11-shakhtar-marcelomoreno | ST/C+/36 -> ST/C/36
+
+[포지션 변경]
+ucl-2010-11-barcelona-javiermascherano | Javier Mascherano | DM -> CB
+ucl-2010-11-barcelona-adrianocorreia | Adriano Correia | RB -> LB
+ucl-2010-11-manutd-fabio | Fábio | LB -> RB
+ucl-2010-11-valencia-tinocosta | Tino Costa | CAM -> CM
+ucl-2010-11-copenhagen-thomaskristensen | Thomas Kristensen | RW -> CM
+Mascherano: 토너먼트·결승의 중앙 수비 역할, 초기 DM 병행. Fábio: 결승 등 실제 우측 수비 출전. Adriano: Alves의 우측 출전 안정성 및 좌측 대체 역할. Tino Costa: 중앙 더블 피벗·전개. Thomas Kristensen: 중앙 미드필더. 기존 좌우 중복·다기능 선수는 해당 대회 역할 우선, 불분명할 때 과도한 변경 금지.
+
+[신규 후보 — 적용 데이터]
+{"id":"ucl-2010-11-barcelona-josemanuelpinto","club":"barcelona","clubNameOriginal":"FC Barcelona","name":"José Manuel Pinto","nameOriginal":"José Manuel Pinto","nameKo":"호세 마누엘 핀토","born":"1975-11-08","position":"GK","originalTacticalRole":"GK","role":"backup","appearances":2,"minutes":180,"goals":0,"assists":null,"reason":"Valdés의 실제 대체 선발","sources":["https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf"],"tier":"C+","rank":24,"appearanceScope":"UEFA Champions League 2010-11 main stage; no qualifiers"}
+{"id":"ucl-2010-11-manutd-anderson","club":"manutd","clubNameOriginal":"Manchester United FC","name":"Anderson","nameOriginal":"Anderson","nameKo":"안데르송","born":"1988-04-13","position":"CM","originalTacticalRole":"CM","role":"backup","appearances":6,"minutes":374,"goals":3,"assists":null,"reason":"준결승 샬케전 2골 포함, 실제 로테이션 중원","sources":["https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf"],"tier":"B+","rank":22,"appearanceScope":"UEFA Champions League 2010-11 main stage; no qualifiers"}
+{"id":"ucl-2010-11-tottenham-tomhuddlestone","club":"tottenham","clubNameOriginal":"Tottenham Hotspur FC","name":"Tom Huddlestone","nameOriginal":"Tom Huddlestone","nameKo":"톰 허들스톤","born":"1986-12-28","position":"DM","originalTacticalRole":"DM","role":"backup","appearances":5,"minutes":421,"goals":0,"assists":null,"reason":"조별리그 주요 선발 및 8강 출전","sources":["https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf"],"tier":"B+","rank":11,"appearanceScope":"UEFA Champions League 2010-11 main stage; no qualifiers"}
+{"id":"ucl-2010-11-schalke-alexanderbaumjohann","club":"schalke","clubNameOriginal":"FC Schalke 04","name":"Alexander Baumjohann","nameOriginal":"Alexander Baumjohann","nameKo":"알렉산더 바움요한","born":"1987-01-23","position":"CAM","originalTacticalRole":"CAM","role":"backup","appearances":4,"minutes":247,"goals":0,"assists":null,"reason":"랑니크 체제 토너먼트 4경기 선발, 측면과 중앙 연결","sources":["https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf"],"tier":"B","rank":15,"appearanceScope":"UEFA Champions League 2010-11 main stage; no qualifiers"}
+{"id":"ucl-2010-11-bayern-luizgustavo","club":"bayern","clubNameOriginal":"FC Bayern München","name":"Luiz Gustavo","nameOriginal":"Luiz Gustavo","nameKo":"루이스 구스타부","born":"1987-07-23","position":"DM","originalTacticalRole":"DM","role":"backup","appearances":2,"minutes":180,"goals":0,"assists":null,"reason":"겨울 합류 후 인테르 16강 두 경기 선발","sources":["https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf"],"tier":"B","rank":20,"appearanceScope":"UEFA Champions League 2010-11 main stage; no qualifiers"}
+
+[제외 후보]
+ucl-2010-11-valencia-mariusstankevicius | Marius Stankevičius | CB/B/35 | 삼프도리아 예선 출전으로 발렌시아 조별리그 출전 불가; 발렌시아 본선 출전 확인되지 않음
+ucl-2010-11-lyon-remyvercoutre | Rémy Vercoutre | GK/C/25 | 본선 0경기, 실제 경기 기여 후보 범위 제외
+ucl-2010-11-lyon-laminegassama | Lamine Gassama | RB/C/27 | 본선 0경기, 실제 경기 기여 후보 범위 제외
+
+[감독 전원 — rank|tier|id|team|name|games|old tier/rank|reason]
+1 | S | m-club-3870b7abfbd3d914 | barcelona | Pep Guardiola | 13 | S/1 | 점유·압박·위치 교환의 완성도, 아스널/레알/맨유 상대 전술 우위. 최강 전력의 기대치를 충족하는 수준을 넘어 경기 통제에서 독보적.
+2 | A+ | m-club-f42203d1c64eb984 | manutd | Alex Ferguson | 13 | A+/2 | 결승 전 무패, 다양한 상대에 맞춘 4-4-1-1과 수비 조직. 결승에서는 중앙 통제 실패.
+3 | A+ | m-club-b66b6977e5e3ad7d | realmadrid | José Mourinho | 10 | A/4 | 조별리그와 리옹·토트넘전의 압도적 결과, 빠른 전환과 알론소 중심 중원. 바르셀로나전 공격 전개 제한.
+4 | A+ | m-club-c4d65dd0966510cf | shakhtar | Mircea Lucescu | 10 | A/7 | 브라질 공격진과 균형 잡힌 더블 피벗, 아스널 포함 조 1위, 로마 합계 6-2; 전력 대비 성과 매우 높음.
+5 | A+ | m-club-faa82f63bda406dd | tottenham | Harry Redknapp | 10 | A/6 | 첫 본선에서 인테르 포함 조 1위, 밀란 무실점 제압; 측면 공격의 효과와 레알전 대응 실패를 함께 고려.
+6 | A | m-bundesliga-history-felixmagath | schalke | Felix Magath | 8 | A/5 | 8경기 조 1위·발렌시아 제압; 8강 이후 성과를 귀속하지 않음.
+7 | A | m-club-5cc8ebb751fe7021 | schalke | Ralf Rangnick | 4 | A+/3 | 부임 후 인테르 두 경기 승리, 공격적 역할 재구성 성공; 맨유에 두 경기 패배 및 짧은 표본.
+8 | A | m-club-f036cd76d0868f50 | copenhagen | Ståle Solbakken | 8 | A-/8 | 구단 최초 16강, 바르셀로나 홈 무승부, 조직적 4-4-2와 낮은 기대치 대비 우수.
+9 | B+ | m-fjelstul-097 | marseille | Didier Deschamps | 8 | B+/11 | 조별리그 통과, 맨유와 16강에서 접전; 낮은 실점과 조직력.
+10 | B+ | m-club-c00fa57f15411785 | chelsea | Carlo Ancelotti | 10 | B+/9 | 조별 5승, 코펜하겐 제압; 맨유전 공격 조합과 경기 운영 한계.
+11 | B+ | m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | 8 | B+/13 | 조별 공격 생산성과 바르셀로나 홈 승리, 원정 통제 및 조별 원정 일관성 부족.
+12 | B+ | m-fjelstul-444 | bayern | Louis van Gaal | 8 | B+/12 | 조별 5승·인테르 원정 승리, 홈 리드 관리 실패와 수비 불균형.
+13 | B+ | m-club-35634173c3db28c9 | valencia | Unai Emery | 8 | B/14 | 비야·실바 이탈 이후 조별리그 경쟁력, 샬케전 기회 활용 실패.
+14 | B | m-club-71cbef14cf230c08 | lyon | Claude Puel | 8 | B/16 | 조별 통과, 레알 홈 무승부와 원정 완패; 이전 기대치 대비 보통.
+15 | B | m-club-5f099aa04d24b865 | milan | Massimiliano Allegri | 8 | B/15 | 조별 통과했지만 토트넘전 두 경기 무득점; 좁은 공격 구조의 한계.
+16 | B | m-seriea-leonardo | inter | Leonardo | 4 | B+/10 | 바이에른 원정 역전은 공로, 샬케전 두 경기 7실점과 수비 구조 붕괴.
+17 | B- | m-club-3c642ee6594eb715 | inter | Rafael Benítez | 6 | B/17 | 전년도 우승 전력으로 조 2위, 토트넘 원정 등 수비 불안; 6경기만 평가.
+18 | B- | m-club-c5c7e10942082e2b | roma | Claudio Ranieri | 7 | B-/18 | 바이에른 홈 역전 등 조별 성과, 샤흐타르 홈 패배와 불안정한 수비.
+19 | C+ | m-club-0cd8e948df55f6bc | roma | Vincenzo Montella | 1 | C+/19 | 정식 후임으로 자격 인정; 유일한 샤흐타르 원정 패배, 단일 경기 한계로 낮은 확신.
+제외: m-ucl-historical-aitorkaranka | Aitor Karanka | realmadrid | 2경기 임시 대행, 평가 제외, 경기 귀속 유지. Mourinho 징계 시 벤치 대행을 별도 감독 평가로 가산하지 않음. Montella는 실제 정식 후임으로 포함.
+
+[대표 포메이션 및 Best XI]
+4-3-3 (단일 수비형 미드필더; 4-2-3-1도 대회 전반에 널리 사용되었으나 이 XI는 Xavi·Iniesta의 CM 동시 배치와 Messi false nine을 살리기 위한 대표 포메이션으로 선정).
+GK | ucl-2010-11-schalke-manuelneuer | Manuel Neuer | GK | S | 1
+RB | ucl-2010-11-barcelona-danialves | Dani Alves | RB | S | 1
+CB | ucl-2010-11-manutd-nemanjavidic | Nemanja Vidić | CB | S | 1
+CB | ucl-2010-11-barcelona-gerardpique | Gerard Piqué | CB | S | 2
+LB | ucl-2010-11-realmadrid-marcelo | Marcelo | LB | A+ | 1
+DM | ucl-2010-11-barcelona-sergiobusquets | Sergio Busquets | DM | S | 1
+CM | ucl-2010-11-barcelona-xavihernandez | Xavi Hernández | CM | S | 1
+CM | ucl-2010-11-barcelona-andresiniesta | Andrés Iniesta | CM | S | 2
+LW | ucl-2010-11-realmadrid-cristianoronaldo | Cristiano Ronaldo | LW | S | 1
+RW | ucl-2010-11-barcelona-pedrorodriguez | Pedro Rodríguez | RW | A+ | 1
+ST | ucl-2010-11-barcelona-lionelmessi | Lionel Messi | ST | S | 1
+Best Manager: Pep Guardiola | m-club-3870b7abfbd3d914 | S | rank 1
+
+[Competition Top Class / World 후보 자격]
+기존 상위티어 108 → 확정 108; 승격/신규 6; 하락/제외 6.
+상위 티어 진입: ucl-2010-11-schalke-christophmetzelder (Christoph Metzelder, A-); ucl-2010-11-realmadrid-alvaroarbeloa (Álvaro Arbeloa, A-); ucl-2010-11-schalke-atsutouchida (Atsuto Uchida, A-); ucl-2010-11-shakhtar-tomashubschman (Tomáš Hübschman, A-); ucl-2010-11-manutd-parkjisung (Park Ji-Sung, A-); ucl-2010-11-arsenal-andreyarshavin (Andrey Arshavin, A-)
+상위 티어 이탈: ucl-2010-11-manutd-dimitarberbatov (Dimitar Berbatov, B+); ucl-2010-11-milan-ignazioabate (Ignazio Abate, B+); ucl-2010-11-milan-alexandrepato (Alexandre Pato, B+); ucl-2010-11-marseille-benoitcheyrou (Benoît Cheyrou, B+); ucl-2010-11-marseille-loicremy (Loïc Rémy, B+); ucl-2010-11-copenhagen-damendoye (Dame N'Doye, B+)
+World Collection 연계: 위 상위티어 전체를 UCL source eligibility로 기록. 이미 다른 대회에서 얻은 자격 유지; UCL 자격만 제거/추가. 기존 월드 후보 목록에 없는 경우에도 독립 World tier 또는 World Class를 임의 부여하지 말 것. UCL source eligibility가 base에는 미존재하므로 전체 집합을 아래 ID로 최초 구축.
+UCL eligibility 전체 — competition player ID | tier | 기존 world identity (없거나 이름 대조 불명확하면 생년월일/정규화 이름으로 기존 별칭 규칙 사용; 동명이인 자동 병합 금지)
+ucl-2010-11-schalke-manuelneuer | S | world-manuelneuer-1986-03-27 | Manuel Neuer | 1986-03-27
+ucl-2010-11-manutd-edwinvandersar | A+ | world-edwinvandersar-1970-10-29 | Edwin van der Sar | 1970-10-29
+ucl-2010-11-barcelona-victorvaldes | A+ | world-victorvaldes-1982-01-14 | Víctor Valdés | 1982-01-14
+ucl-2010-11-realmadrid-ikercasillas | A+ | world-ikercasillas-1981-05-20 | Iker Casillas | 1981-05-20
+ucl-2010-11-chelsea-petrcech | A+ | world-petrcech-1982-05-20 | Petr Čech | 1982-05-20
+ucl-2010-11-lyon-hugolloris | A | identity resolution via existing rules | Hugo Lloris | 1986-12-26
+ucl-2010-11-marseille-stevemandanda | A | identity resolution via existing rules | Steve Mandanda | 1985-03-28
+ucl-2010-11-shakhtar-andriypyatov | A | identity resolution via existing rules | Andriy Pyatov | 1984-06-28
+ucl-2010-11-inter-juliocesar | A | world-juliocesar-1979-09-03 | Júlio César | 1979-09-03
+ucl-2010-11-milan-christianabbiati | A- | identity resolution via existing rules | Christian Abbiati | 1977-07-08
+ucl-2010-11-manutd-nemanjavidic | S | world-nemanjavidic-1981-10-21 | Nemanja Vidić | 1981-10-21
+ucl-2010-11-barcelona-gerardpique | S | world-gerardpique-1987-02-02 | Gerard Piqué | 1987-02-02
+ucl-2010-11-inter-lucio | A+ | world-lucio-1978-05-08 | Lúcio | 1978-05-08
+ucl-2010-11-barcelona-carlespuyol | A+ | world-carlespuyol-1978-04-13 | Carles Puyol | 1978-04-13
+ucl-2010-11-milan-thiagosilva | A+ | world-thiagosilva-1984-09-22 | Thiago Silva | 1984-09-22
+ucl-2010-11-chelsea-johnterry | A+ | world-johnterry-1980-12-07 | John Terry | 1980-12-07
+ucl-2010-11-manutd-rioferdinand | A | world-rioferdinand-1978-11-07 | Rio Ferdinand | 1978-11-07
+ucl-2010-11-realmadrid-ricardocarvalho | A | world-ricardocarvalho-1978-05-18 | Ricardo Carvalho | 1978-05-18
+ucl-2010-11-realmadrid-pepe | A | world-pepe-1983-02-26 | Pepe | 1983-02-26
+ucl-2010-11-barcelona-javiermascherano | A | world-javiermascherano-1984-06-08 | Javier Mascherano | 1984-06-08
+ucl-2010-11-milan-alessandronesta | A | world-alessandronesta-1976-03-19 | Alessandro Nesta | 1976-03-19
+ucl-2010-11-schalke-benedikthowedes | A- | identity resolution via existing rules | Benedikt Höwedes | 1988-02-29
+ucl-2010-11-shakhtar-yaroslavrakitskiy | A- | identity resolution via existing rules | Yaroslav Rakitskiy | 1989-08-03
+ucl-2010-11-tottenham-williamgallas | A- | world-williamgallas-1977-08-17 | William Gallas | 1977-08-17
+ucl-2010-11-marseille-souleymanediawara | A- | identity resolution via existing rules | Souleymane Diawara | 1978-12-24
+ucl-2010-11-marseille-stephanembia | A- | identity resolution via existing rules | Stéphane Mbia | 1986-05-20
+ucl-2010-11-schalke-christophmetzelder | A- | identity resolution via existing rules | Christoph Metzelder | 1980-11-05
+ucl-2010-11-realmadrid-marcelo | A+ | world-marcelo-1988-05-12 | Marcelo | 1988-05-12
+ucl-2010-11-chelsea-ashleycole | A+ | world-ashleycole-1980-12-20 | Ashley Cole | 1980-12-20
+ucl-2010-11-barcelona-ericabidal | A+ | world-ericabidal-1979-09-11 | Éric Abidal | 1979-09-11
+ucl-2010-11-manutd-patriceevra | A | world-patriceevra-1981-05-15 | Patrice Evra | 1981-05-15
+ucl-2010-11-shakhtar-razvanrat | A- | identity resolution via existing rules | Răzvan Raț | 1981-05-26
+ucl-2010-11-arsenal-gaelclichy | A- | world-gaelclichy-1985-07-26 | Gaël Clichy | 1985-07-26
+ucl-2010-11-realmadrid-alvaroarbeloa | A- | identity resolution via existing rules | Álvaro Arbeloa | 1983-01-17
+ucl-2010-11-marseille-tayetaiwo | A- | identity resolution via existing rules | Taye Taiwo | 1985-04-16
+ucl-2010-11-barcelona-danialves | S | world-danialves-1983-05-06 | Dani Alves | 1983-05-06
+ucl-2010-11-bayern-philipplahm | A+ | world-philipplahm-1983-11-11 | Philipp Lahm | 1983-11-11
+ucl-2010-11-shakhtar-darijosrna | A+ | world-darijosrna-1982-05-01 | Darijo Srna | 1982-05-01
+ucl-2010-11-realmadrid-sergioramos | A | world-sergioramos-1986-03-30 | Sergio Ramos | 1986-03-30
+ucl-2010-11-chelsea-branislavivanovic | A | world-branislavivanovic-1984-02-22 | Branislav Ivanović | 1984-02-22
+ucl-2010-11-arsenal-bacarysagna | A | world-bacarysagna-1983-02-14 | Bacary Sagna | 1983-02-14
+ucl-2010-11-inter-maicon | A- | world-maicon-1981-07-26 | Maicon | 1981-07-26
+ucl-2010-11-lyon-anthonyreveillere | A- | identity resolution via existing rules | Anthony Réveillère | 1979-11-10
+ucl-2010-11-schalke-atsutouchida | A- | identity resolution via existing rules | Atsuto Uchida | 1988-03-27
+ucl-2010-11-barcelona-sergiobusquets | S | world-sergiobusquets-1988-07-16 | Sergio Busquets | 1988-07-16
+ucl-2010-11-realmadrid-xabialonso | A+ | world-xabialonso-1981-11-25 | Xabi Alonso | 1981-11-25
+ucl-2010-11-inter-estebancambiasso | A+ | world-estebancambiasso-1980-08-18 | Esteban Cambiasso | 1980-08-18
+ucl-2010-11-manutd-michaelcarrick | A | identity resolution via existing rules | Michael Carrick | 1981-07-28
+ucl-2010-11-roma-danielederossi | A | identity resolution via existing rules | Daniele De Rossi | 1983-07-24
+ucl-2010-11-lyon-jeremytoulalan | A- | identity resolution via existing rules | Jérémy Toulalan | 1983-09-10
+ucl-2010-11-arsenal-alexandresong | A- | identity resolution via existing rules | Alexandre Song | 1987-09-09
+ucl-2010-11-shakhtar-tomashubschman | A- | identity resolution via existing rules | Tomáš Hübschman | 1981-09-04
+ucl-2010-11-barcelona-xavihernandez | S | world-xavihernandez-1980-01-25 | Xavi Hernández | 1980-01-25
+ucl-2010-11-barcelona-andresiniesta | S | world-andresiniesta-1984-05-11 | Andrés Iniesta | 1984-05-11
+ucl-2010-11-bayern-bastianschweinsteiger | A+ | world-bastianschweinsteiger-1984-08-01 | Bastian Schweinsteiger | 1984-08-01
+ucl-2010-11-tottenham-lukamodric | A+ | world-lukamodric-1985-09-09 | Luka Modrić | 1985-09-09
+ucl-2010-11-manutd-ryangiggs | A | world-ryangiggs-1973-11-29 | Ryan Giggs | 1973-11-29
+ucl-2010-11-chelsea-franklampard | A | world-franklampard-1978-06-20 | Frank Lampard | 1978-06-20
+ucl-2010-11-inter-javierzanetti | A | world-javierzanetti-1973-08-10 | Javier Zanetti | 1973-08-10
+ucl-2010-11-arsenal-jackwilshere | A- | world-jackwilshere-1992-01-01 | Jack Wilshere | 1992-01-01
+ucl-2010-11-chelsea-michaelessien | A- | world-michaelessien-1982-12-03 | Michael Essien | 1982-12-03
+ucl-2010-11-marseille-luchogonzalez | A- | identity resolution via existing rules | Lucho González | 1981-01-19
+ucl-2010-11-valencia-everbanega | A- | identity resolution via existing rules | Éver Banega | 1988-06-29
+ucl-2010-11-manutd-waynerooney | A+ | world-waynerooney-1985-10-24 | Wayne Rooney | 1985-10-24
+ucl-2010-11-realmadrid-mesutozil | A+ | world-mesutozil-1988-10-15 | Mesut Özil | 1988-10-15
+ucl-2010-11-inter-wesleysneijder | A+ | world-wesleysneijder-1984-06-09 | Wesley Sneijder | 1984-06-09
+ucl-2010-11-arsenal-cescfabregas | A | world-cescfabregas-1987-05-04 | Cesc Fàbregas | 1987-05-04
+ucl-2010-11-bayern-thomasmuller | A | world-thomasmuller-1989-09-13 | Thomas Müller | 1989-09-13
+ucl-2010-11-tottenham-rafaelvandervaart | A | identity resolution via existing rules | Rafael van der Vaart | 1983-02-11
+ucl-2010-11-shakhtar-jadson | A- | identity resolution via existing rules | Jádson | 1983-10-05
+ucl-2010-11-realmadrid-cristianoronaldo | S | world-cristianoronaldo-1985-02-05 | Cristiano Ronaldo | 1985-02-05
+ucl-2010-11-barcelona-davidvilla | A+ | world-davidvilla-1981-12-03 | David Villa | 1981-12-03
+ucl-2010-11-tottenham-garethbale | A+ | world-garethbale-1989-07-16 | Gareth Bale | 1989-07-16
+ucl-2010-11-bayern-franckribery | A | world-franckribery-1983-04-07 | Franck Ribéry | 1983-04-07
+ucl-2010-11-shakhtar-willian | A | identity resolution via existing rules | Willian | 1988-08-09
+ucl-2010-11-valencia-juanmata | A | world-juanmata-1988-04-28 | Juan Mata | 1988-04-28
+ucl-2010-11-chelsea-florentmalouda | A | identity resolution via existing rules | Florent Malouda | 1980-06-13
+ucl-2010-11-marseille-andreayew | A | identity resolution via existing rules | André Ayew | 1989-12-17
+ucl-2010-11-manutd-parkjisung | A- | identity resolution via existing rules | Park Ji-Sung | 1981-02-25
+ucl-2010-11-lyon-michelbastos | A- | identity resolution via existing rules | Michel Bastos | 1983-08-02
+ucl-2010-11-arsenal-andreyarshavin | A- | world-andreyarshavin-1981-05-29 | Andrey Arshavin | 1981-05-29
+ucl-2010-11-roma-mirkovucinic | A- | identity resolution via existing rules | Mirko Vučinić | 1983-10-01
+ucl-2010-11-barcelona-pedrorodriguez | A+ | world-pedrorodriguez-1987-07-28 | Pedro Rodríguez | 1987-07-28
+ucl-2010-11-realmadrid-angeldimaria | A+ | world-angeldimaria-1988-02-14 | Ángel Di María | 1988-02-14
+ucl-2010-11-schalke-jeffersonfarfan | A | identity resolution via existing rules | Jefferson Farfán | 1984-10-26
+ucl-2010-11-manutd-nani | A | world-nani-1986-11-17 | Nani | 1986-11-17
+ucl-2010-11-arsenal-samirnasri | A | world-samirnasri-1987-06-26 | Samir Nasri | 1987-06-26
+ucl-2010-11-bayern-arjenrobben | A- | world-arjenrobben-1984-01-23 | Arjen Robben | 1984-01-23
+ucl-2010-11-marseille-mathieuvalbuena | A- | identity resolution via existing rules | Mathieu Valbuena | 1984-09-28
+ucl-2010-11-shakhtar-douglascosta | A- | identity resolution via existing rules | Douglas Costa | 1990-09-14
+ucl-2010-11-tottenham-aaronlennon | A- | identity resolution via existing rules | Aaron Lennon | 1987-04-16
+ucl-2010-11-barcelona-lionelmessi | S | world-lionelmessi-1987-06-24 | Lionel Messi | 1987-06-24
+ucl-2010-11-inter-samueletoo | S | world-samueletoo-1981-03-10 | Samuel Eto'o | 1981-03-10
+ucl-2010-11-bayern-mariogomez | A+ | world-mariogomez-1985-07-10 | Mario Gómez | 1985-07-10
+ucl-2010-11-schalke-raulgonzalez | A+ | world-raulgonzalez-1977-06-27 | Raúl González | 1977-06-27
+ucl-2010-11-realmadrid-karimbenzema | A+ | world-karimbenzema-1987-12-19 | Karim Benzema | 1987-12-19
+ucl-2010-11-milan-zlatanibrahimovic | A+ | world-zlatanibrahimovic-1981-10-03 | Zlatan Ibrahimović | 1981-10-03
+ucl-2010-11-chelsea-nicolasanelka | A+ | world-nicolasanelka-1979-03-14 | Nicolas Anelka | 1979-03-14
+ucl-2010-11-valencia-robertosoldado | A | identity resolution via existing rules | Roberto Soldado | 1985-05-27
+ucl-2010-11-chelsea-didierdrogba | A | world-didierdrogba-1978-03-11 | Didier Drogba | 1978-03-11
+ucl-2010-11-arsenal-robinvanpersie | A | world-robinvanpersie-1983-08-06 | Robin van Persie | 1983-08-06
+ucl-2010-11-manutd-javierhernandez | A | identity resolution via existing rules | Javier Hernández | 1988-06-01
+ucl-2010-11-lyon-lisandrolopez | A- | identity resolution via existing rules | Lisandro López | 1983-03-02
+ucl-2010-11-shakhtar-luizadriano | A- | identity resolution via existing rules | Luiz Adriano | 1987-04-12
+ucl-2010-11-tottenham-petercrouch | A- | identity resolution via existing rules | Peter Crouch | 1981-01-30
+ucl-2010-11-roma-francescototti | A- | world-francescototti-1976-09-27 | Francesco Totti | 1976-09-27
+ucl-2010-11-roma-marcoborriello | A- | identity resolution via existing rules | Marco Borriello | 1982-06-18
+ucl-2010-11-shakhtar-eduardodasilva | A- | identity resolution via existing rules | Eduardo da Silva | 1983-02-25
+
+[판단 근거 및 한계]
+2010-11 60%, 2009-10 30%, 2008-09 10%를 정성적 가중으로 사용. 실제 경기력 30%, 포지션 기록 25%, 전술 영향 20%, 동시대 평가 15%, 안정성 10%. 이전 시즌 타팀 활약 및 해당 시즌 기록을 함께 고려. 팀 진출 자체를 개인 점수에 가산하지 않음. 모든 개인의 3개 시즌 경기별 평점 데이터가 있는 것은 아니며, 자료 부족을 부진으로 치환하지 않고 공동 자료, 원본 출전 기록, 당시 전술적 역할 및 전문지식에 따른 상대평가를 적용. 임의 소수점 점수 없음. 전수 독립 상대평가 완료와 전 경기 개별 기록 실측 검증은 구분.
+GK: Neuer의 준결승 선방과 전체 활동 범위, Van der Sar의 안정성과 이전 두 시즌, Valdés의 빌드업, Casillas의 선방·수비 범위 비교. Cech는 꾸준함과 최근 시즌 기여로 A+. 짧은 표본의 후보는 실질 역할과 이전 경험으로 판단.
+CB: Vidić의 공중볼·대인수비와 Piqué의 전개·커버를 최상위. Puyol은 제한된 출전, Lúcio는 이전 우승 시즌의 강한 기여에도 이번 시즌 수비 불안, Thiago Silva는 개인 수비력을 반영하여 A+. Mascherano는 후반부 CB 기여로 A. Höwedes, Rakitskiy, Gallas는 개인 수비·전개 및 중요한 경기 장면으로 A-.
+풀백: Alves의 우측 전개와 압박, Lahm·Srna의 넓은 활동, Marcelo의 공격적 돌파, Cole의 양방향 균형, Abidal의 수비력과 출전 공백을 비교. Sagna는 4경기 표본으로 A; Uchida는 11경기 측면 기여로 A-.
+DM/CM: Busquets는 단일 피벗에서 압박 회피와 연결의 대체 불가능성, Alonso의 긴 전환 패스, Cambiasso의 최근 3시즌 전술 기여, Carrick의 후방 연결을 비교. Xavi·Iniesta는 압박 속 점유, 패스와 전진의 최정상; Schweinsteiger와 Modrić는 전진·전개 중심의 A+. Giggs·Lampard는 고점과 이전 성과를 인정하되 이번 시즌 출전량으로 A. Claudemir·Kvist의 조직적 기여, Wilshere의 전진 및 대 바르셀로나 활약 반영.
+CAM: Rooney의 연계·압박·득점 및 전년 활약으로 1위, Özil은 기회 창출, Sneijder는 전년 우승 시기와 이번 9경기 3골. Müller는 8경기 3골, Fàbregas는 출전 공백과 지난 시즌 기여, Jádson의 연결 기여 고려.
+LW/RW: Ronaldo의 득점·위협·지속성으로 S, Villa·Bale의 침투 및 결정적 경기로 A+. Pedro 5골과 압박·폭·결승 득점으로 RW 1위, Di María의 전환·창조성 A+. Farfán 4골과 세트피스·측면 기여 A. Robben은 전년 고점 대비 이번 2경기로 A-, Nani는 12경기 1골 및 전개 기여 A. Park은 토너먼트 수비·침투 기여 A-.
+ST: Messi 3시즌 득점왕(9,8,12)과 가짜 9번·드리블·창조성 최상위. Eto'o 8골과 지난 시즌 기여 S. Gómez 8골, Raúl 5골과 연결, Benzema 6골, Anelka 7골, Ibrahimović 4골 및 최근 시즌 기여 A+. Soldado 6골과 이전 기여 A. Van Persie는 3경기 표본으로 A. Eduardo 4골의 교체 영향 및 Crouch 4골의 제공권을 A-. Torres는 리버풀의 이전 성과를 인정하지만 이번 대회 Chelsea 4경기 무득점으로 B.
+Best XI: 공격진 Pedro의 폭과 압박, Ronaldo의 좌측 안쪽 침투, Messi의 중앙 이탈을 결합. Busquets 뒤에서 Xavi·Iniesta가 조율. Eto'o·Rooney·Özil은 뛰어나지만 중앙 역할 중복을 피함. 중앙수비는 Vidić의 대인·공중볼과 Piqué의 전개로 구성. 감독은 전력 기대치와 대회 전술 구현을 종합해 Guardiola; 우승 자동 1위 아님. Lucescu, Redknapp, Magath, Rangnick, Solbakken의 상대 전력 대비 성과 별도 반영.
+신규 후보는 본선 출전/전술 기록에서 명확한 대체 선발 또는 중요한 전술 기여가 확인된 5명만 반영. 기타 한정 출전 선수(예: Bendtner, Paulo Ferreira)는 기존 슬롯의 선발·대체 후보 우선 및 비기계적 정원 원칙으로 신규 확장하지 않음. 특정 선수의 역할 전환은 해당 대회 최종 기여 중심이며 다기능 선수는 단일 대표 포지션으로 기록.
+UEFA 기술보고서 PDF 텍스트의 기술적 관찰과 선수 출전표를 사용. 화면 캡처 도구 접근 오류로 PDF 이미지 검증은 수행하지 못함. 원본 개별 출전 수치의 전체 재입력은 이 평가 범위 밖; 확인하지 않은 기존 수치를 임의 수정하지 않음.
+
+[실제 확인한 출처 URL]
+https://www.uefa.com/MultimediaFiles/Download/TechnicalReport/competitions/UCL/01/68/34/73/1683473_DOWNLOAD.pdf
+https://www.uefa.com/uefachampionsleague/history/seasons/2011/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2010/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2009/statistics/
+https://www.uefa.com/uefachampionsleague/news/0250-0c50f3a82b36-4e60a564966f-1000--2010-11-barcelona-back-on-top-of-europe-s-elite/
+https://www.uefa.com/uefachampionsleague/news/0250-0c50f88b35dd-6201a404d177-1000--a-champions-league-season-to-remember/
+https://www.skysports.com/football/news/6959549/cl-team-of-season
+https://fbref.com/en/comps/8/2010-2011/stats/2010-2011-Champions-League-Stats
+https://statbunker.com/competitions/SeasonAppearances?comp_id=332
+https://www.uefa.com/uefachampionsleague/news/01f0-0e77e9aefaf2-5bea5f083c5c-1000--schalke-soaring-in-roller-coaster-year/
+https://www.uefa.com/news/0254-0d7cefad3819-f19508355c7f-1000--solbakken-to-leave-fck-for-koln/
+https://es.uefa.com/uefachampionsleague/news/01e8-0e75591bbec1-9f09fd1495ca-1000--stankevicius-cierra-la-plantilla-che/
+https://www.uefa.com/news-media/mediaservices/informationkits/competitions/uefachampionsleague/2011/match/2002835/printmatchpresskits/
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/europapokal/champions-league-20102011/
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/ucl-2010-11.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/managers/ucl-2010-11.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/world-index.json
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다. 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회 평가를 보호한다. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다. 6. 테스트를 수행한다. 7. 커밋 및 PR을 생성한다. 8. main에 병합한다. 9. 기존 GitHub Pages 배포 방식을 통해 배포한다. 10. 실제 반영 및 배포 결과를 확인한다. World Class/World Best XI/Hall of Fame/World Manager 독립 평가는 변경 금지. 미확인 개별 경기 통계는 보존. 기존 승인 여부 및 스키마와 조화시키되 확정 순위와 티어를 재평가하지 말 것.

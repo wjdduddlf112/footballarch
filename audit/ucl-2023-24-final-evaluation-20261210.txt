@@ -1,0 +1,610 @@
+STATUS: COMPLETE
+대회: UEFA Champions League (ucl) 2023-24
+저장소: https://github.com/wjdduddlf112/footballarch
+평가 기준 main SHA: 575491eb77257c5a318b16f2c7d783a8114ad015
+수정 대상: data/ucl-2023-24.json (players, bestXi, meta.formation 및 대회 평가 상태), data/managers/ucl-2023-24.json (evaluations), data/manager-assessments.json (editions.ucl-2023-24); data/manager-master.json은 ID 확인용, 수정 불필요. 기존 생성 파이프라인으로 대회 Top Class 및 World Collection 후보 연계, 선수 디렉터리·프로필·별칭·coverage·world-index와 감독 index 동기화. World 최종 평가/Best XI/Hall of Fame/World Manager의 확정 평가값 보호. 기존 시즌 JSON에 Top Class/worldClass 배열은 없으므로 새 필드를 임의로 강제하지 말고 기존 파생 구조를 사용.
+범위: 기존 282명 전수 검토; 추가 1, 제외 0, 최종 283/283 적격 전원 평가 완료. 기존 유지 42, 변경 240 (tier/rank/position 중 하나라도 변경), 추가 1, 제외 0, 미평가 0. 감독 경기 기록 18명, 18/18 평가 완료, 제외 0; 시즌 evaluations 빈 배열에 18명 최초 반영, 통합 edition 18명 draft에서 확정. 감독 순위/티어 변경 12명, 값 유지 6명. 구단별 후보수: {"dortmund":21,"mancity":19,"inter":18,"bayern":20,"porto":17,"atleti":16,"realmadrid":19,"psg":16,"arsenal":18,"barcelona":18,"realsociedad":17,"lazio":19,"copenhagen":16,"psv":16,"napoli":15,"leipzig":18}
+평가 기준: 현 시즌 60%, 이전 30%, 전전 10%; 경기력/개인기록/전술/동시대 평가/안정성 30/25/20/15/10 정성 적용. 16강 진출 16팀 및 실제 본선 경기 범위, 기존 후보 선정 범위 준수. 기존 공식 기술보고서 추출 기록을 사용하고 UEFA/FotMob/FBref 및 이전 두 시즌 아카이브 기록을 교차 활용. 이전 국내 리그·이적 전 활약은 축구 전문 지식으로 정성 보정(예: 라이스 웨스트햄, 케인 토트넘, 그리즈만 아틀레티코, 비티냐 포르투, 디오구 코스타 포르투). 모든 후보의 이전 국내 리그 평점과 실제 세부 위치의 경기별 전수 로그를 독립 확보하지는 않았음. 개별 평점 미확인과 경기 출전량 차이를 부진으로 간주하지 않고 임의 점수 없음. COMPLETE는 적격 전원의 편집 판단 완료이며 사료 전수 재검증 의미 아님. 티어/순위는 포지션별 정성 상대평가, 동티어 내 연속 순위.
+전체 최종 선수 (ID|포지션|티어|순위; 모든 적격 포함)
+ucl-2023-24-dortmund-gregorkobel-19971206|GK|A+|1
+ucl-2023-24-mancity-ederson-19930817|GK|A+|2
+ucl-2023-24-inter-yannsommer-19881217|GK|A|3
+ucl-2023-24-bayern-manuelneuer-19860327|GK|A|4
+ucl-2023-24-porto-diogocosta-19990919|GK|A|5
+ucl-2023-24-atleti-janoblak-19930107|GK|A|6
+ucl-2023-24-realmadrid-andriylunin-19990211|GK|A|7
+ucl-2023-24-psg-gianluigidonnarumma-19990225|GK|A|8
+ucl-2023-24-arsenal-davidraya-19950915|GK|A|9
+ucl-2023-24-barcelona-marcandreterstegen-19920430|GK|A|10
+ucl-2023-24-realsociedad-alexremiro-19950324|GK|A-|11
+ucl-2023-24-lazio-ivanprovedel-19940317|GK|A-|12
+ucl-2023-24-copenhagen-kamilgrabara-19990108|GK|A-|13
+ucl-2023-24-psv-walterbenitez-19930119|GK|A-|14
+ucl-2023-24-mancity-stefanortega-19921106|GK|B+|15
+ucl-2023-24-realmadrid-kepaarrizabalaga-19941003|GK|B+|16
+ucl-2023-24-napoli-alexmeret-19970322|GK|B+|17
+ucl-2023-24-leipzig-petergulacsi-19900506|GK|B+|18
+ucl-2023-24-leipzig-janisblaswich-19910502|GK|B+|19
+ucl-2023-24-bayern-svenulreich-19880803|GK|B|20
+ucl-2023-24-arsenal-aaronramsdale-19980514|GK|B|21
+ucl-2023-24-dortmund-alexandermeyer-19910413|GK|B|22
+ucl-2023-24-inter-emilaudero-19970118|GK|C+|23
+ucl-2023-24-barcelona-inakipena-19990302|GK|C+|24
+ucl-2023-24-realmadrid-antoniorudiger-19930303|CB|S|1
+ucl-2023-24-dortmund-matshummels-19881216|CB|A+|2
+ucl-2023-24-mancity-rubendias-19970514|CB|A+|3
+ucl-2023-24-arsenal-williamsaliba-20010324|CB|A+|4
+ucl-2023-24-inter-alessandrobastoni-19990413|CB|A+|5
+ucl-2023-24-arsenal-gabrielmagalhaes-19971219|CB|A|6
+ucl-2023-24-dortmund-nicoschlotterbeck-19991201|CB|A|7
+ucl-2023-24-psg-marquinhos-19940514|CB|A|8
+ucl-2023-24-mancity-manuelakanji-19950719|CB|A|9
+ucl-2023-24-inter-benjaminpavard-19960328|CB|A|10
+ucl-2023-24-porto-pepe-19830226|CB|A|11
+ucl-2023-24-barcelona-ronaldaraujo-19990307|CB|A|12
+ucl-2023-24-bayern-matthijsdeligt-19990812|CB|A|13
+ucl-2023-24-mancity-johnstones-19940528|CB|A|14
+ucl-2023-24-realmadrid-nachofernandez-19900118|CB|A-|15
+ucl-2023-24-bayern-kimminjae-19961115|CB|A-|16
+ucl-2023-24-inter-stefandevrij-19920205|CB|A-|17
+ucl-2023-24-inter-francescoacerbi-19880210|CB|A-|18
+ucl-2023-24-atleti-axelwitsel-19890112|CB|A-|19
+ucl-2023-24-realsociedad-igorzubeldia-19970330|CB|A-|20
+ucl-2023-24-realsociedad-robinlenormand-19961111|CB|A-|21
+ucl-2023-24-atleti-mariohermoso-19950618|CB|A-|22
+ucl-2023-24-bayern-dayotupamecano-19981027|CB|A-|23
+ucl-2023-24-bayern-ericdier-19940115|CB|A-|24
+ucl-2023-24-realmadrid-davidalaba-19920624|CB|A-|25
+ucl-2023-24-leipzig-mohamedsimakan-20000503|CB|A-|26
+ucl-2023-24-leipzig-castellolukeba-20021217|CB|A-|27
+ucl-2023-24-atleti-josemariagimenez-19950120|CB|A-|28
+ucl-2023-24-psv-olivierboscagli-19971118|CB|B+|29
+ucl-2023-24-copenhagen-denisvavro-19960410|CB|B+|30
+ucl-2023-24-copenhagen-kevindiks-19961006|CB|B+|31
+ucl-2023-24-dortmund-niklassule-19950903|CB|B+|32
+ucl-2023-24-psg-milanskriniar-19950211|CB|B+|33
+ucl-2023-24-psg-lucasberaldo-20031124|CB|B+|34
+ucl-2023-24-napoli-amirrrahmani-19940224|CB|B+|35
+ucl-2023-24-lazio-alessioromagnoli-19950112|CB|B+|36
+ucl-2023-24-barcelona-paucubarsi-20070122|CB|B+|37
+ucl-2023-24-atleti-stefansavic-19910108|CB|B+|38
+ucl-2023-24-leipzig-lukasklostermann-19960603|CB|B+|39
+ucl-2023-24-psv-andreramalho-19920216|CB|B|40
+ucl-2023-24-napoli-juanjesus-19910610|CB|B|41
+ucl-2023-24-napoli-natan-20010206|CB|B|42
+ucl-2023-24-lazio-patric-19930417|CB|B|43
+ucl-2023-24-lazio-mariogila-20000829|CB|B|44
+ucl-2023-24-barcelona-inigomartinez-19910517|CB|B|45
+ucl-2023-24-porto-davidcarmo-19990719|CB|B|46
+ucl-2023-24-porto-fabiocardoso-19940419|CB|B|47
+ucl-2023-24-copenhagen-scottmckenna-19961112|CB|B-|48
+ucl-2023-24-realsociedad-jonpacheco-20010108|CB|B-|49
+ucl-2023-24-psv-armandoobispo-19990305|CB|C+|50
+ucl-2023-24-mancity-joskogvardiol-20020123|LB|A+|1
+ucl-2023-24-barcelona-joaocancelo-19940527|LB|A+|2
+ucl-2023-24-realmadrid-ferlandmendy-19950608|LB|A|3
+ucl-2023-24-inter-federicodimarco-19971110|LB|A|4
+ucl-2023-24-dortmund-ianmaatsen-20020310|LB|A|5
+ucl-2023-24-bayern-alphonsodavies-20001102|LB|A|6
+ucl-2023-24-psg-lucashernandez-19960214|LB|A|7
+ucl-2023-24-atleti-samuellino-19991223|LB|A-|8
+ucl-2023-24-leipzig-davidraum-19980422|LB|A-|9
+ucl-2023-24-psg-nunomendes-20020619|LB|A-|10
+ucl-2023-24-mancity-nathanake-19950218|LB|A-|11
+ucl-2023-24-psv-serginodest-20001103|LB|A-|12
+ucl-2023-24-bayern-noussairmazraoui-19971114|LB|A-|13
+ucl-2023-24-arsenal-oleksandrzinchenko-19961215|LB|A-|14
+ucl-2023-24-arsenal-jakubkiwior-20000215|LB|B+|15
+ucl-2023-24-inter-carlosaugusto-19990107|LB|B+|16
+ucl-2023-24-realsociedad-aihenmunoz-19970816|LB|B+|17
+ucl-2023-24-barcelona-alejandrobalde-20031018|LB|B+|18
+ucl-2023-24-lazio-adammarusic-19921017|LB|B+|19
+ucl-2023-24-atleti-rodrigoriquelme-20000402|LB|B+|20
+ucl-2023-24-porto-wendell-19930720|LB|B+|21
+ucl-2023-24-napoli-mathiasolivera-19971031|LB|B+|22
+ucl-2023-24-dortmund-ramybensebaini-19950416|LB|B+|23
+ucl-2023-24-napoli-mariorui-19910527|LB|B+|24
+ucl-2023-24-realmadrid-frangarcia-19990814|LB|B|25
+ucl-2023-24-psv-maurojunior-19990506|LB|B|26
+ucl-2023-24-realsociedad-javigalan-19941119|LB|B|27
+ucl-2023-24-porto-zaidusanusi-19970613|LB|B|28
+ucl-2023-24-copenhagen-birgermeling-19941217|LB|B|29
+ucl-2023-24-lazio-lucapellegrini-19990307|LB|B|30
+ucl-2023-24-leipzig-christopherlenz-19940922|LB|C+|31
+ucl-2023-24-realmadrid-danicarvajal-19920111|RB|A+|1
+ucl-2023-24-bayern-joshuakimmich-19950208|RB|A+|2
+ucl-2023-24-psg-achrafhakimi-19981104|RB|A+|3
+ucl-2023-24-arsenal-benwhite-19971008|RB|A|4
+ucl-2023-24-mancity-kylewalker-19900528|RB|A|5
+ucl-2023-24-barcelona-juleskounde-19981112|RB|A|6
+ucl-2023-24-dortmund-julianryerson-19971117|RB|A-|7
+ucl-2023-24-napoli-giovannidilorenzo-19930804|RB|A-|8
+ucl-2023-24-atleti-nahuelmolina-19980406|RB|A-|9
+ucl-2023-24-leipzig-benjaminhenrichs-19970223|RB|A-|10
+ucl-2023-24-mancity-ricolewis-20041121|RB|A-|11
+ucl-2023-24-inter-matteodarmian-19891202|RB|A-|12
+ucl-2023-24-inter-denzeldumfries-19960418|RB|A-|13
+ucl-2023-24-arsenal-takehirotomiyasu-19981105|RB|B+|14
+ucl-2023-24-psv-jordanteze-19990930|RB|B+|15
+ucl-2023-24-realmadrid-lucasvazquez-19910701|RB|B+|16
+ucl-2023-24-realsociedad-hamaritraore-19920127|RB|B+|17
+ucl-2023-24-porto-joaomario-20000103|RB|B+|18
+ucl-2023-24-copenhagen-eliasjelert-20030612|RB|B+|19
+ucl-2023-24-copenhagen-peterankersen-19900922|RB|B+|20
+ucl-2023-24-atleti-cesarazpilicueta-19890828|RB|B|21
+ucl-2023-24-lazio-manuellazzari-19931129|RB|B|22
+ucl-2023-24-lazio-elseidhysaj-19940202|RB|B|23
+ucl-2023-24-dortmund-mariuswolf-19950527|RB|B|24
+ucl-2023-24-realsociedad-aritzelustondo-19940328|RB|B|25
+ucl-2023-24-porto-jorgesanchez-19971210|RB|B|26
+ucl-2023-24-mancity-rodri-19960622|DM|S|1
+ucl-2023-24-realmadrid-tonikroos-19900104|DM|S|2
+ucl-2023-24-arsenal-declanrice-19990114|DM|A+|3
+ucl-2023-24-inter-hakancalhanoglu-19940208|DM|A+|4
+ucl-2023-24-realmadrid-aurelientchouameni-20000127|DM|A|5
+ucl-2023-24-napoli-stanislavlobotka-19941125|DM|A|6
+ucl-2023-24-realsociedad-martinzubimendi-19990202|DM|A|7
+ucl-2023-24-dortmund-emrecan-19940112|DM|A-|8
+ucl-2023-24-atleti-koke-19920108|DM|A-|9
+ucl-2023-24-bayern-konradlaimer-19970527|DM|A-|10
+ucl-2023-24-leipzig-xaverschlager-19970928|DM|A-|11
+ucl-2023-24-porto-alanvarela-20010704|DM|A-|12
+ucl-2023-24-arsenal-jorginho-19911220|DM|A-|13
+ucl-2023-24-psv-jerdyschouten-19970112|DM|A-|14
+ucl-2023-24-copenhagen-rasmusfalk-19920115|DM|B+|15
+ucl-2023-24-psg-manuelugarte-20010411|DM|B+|16
+ucl-2023-24-barcelona-andreaschristensen-19960410|DM|B+|17
+ucl-2023-24-dortmund-salihozcan-19980111|DM|B+|18
+ucl-2023-24-lazio-matiasvecino-19910824|DM|B+|19
+ucl-2023-24-bayern-aleksandarpavlovic-20040503|DM|B|20
+ucl-2023-24-inter-kristjanasllani-20020309|DM|B|21
+ucl-2023-24-leipzig-nicolasseiwald-20010504|DM|B|22
+ucl-2023-24-lazio-danilocataldi-19940806|DM|B|23
+ucl-2023-24-barcelona-oriolromeu-19910924|DM|B-|24
+ucl-2023-24-realmadrid-federicovalverde-19980722|CM|S|1
+ucl-2023-24-psg-vitinha-20000213|CM|A+|2
+ucl-2023-24-inter-nicolobarella-19970207|CM|A+|3
+ucl-2023-24-barcelona-ilkaygundogan-19901024|CM|A+|4
+ucl-2023-24-dortmund-marcelsabitzer-19940317|CM|A|5
+ucl-2023-24-realsociedad-mikelmerino-19960622|CM|A|6
+ucl-2023-24-realmadrid-eduardocamavinga-20021110|CM|A|7
+ucl-2023-24-psg-warrenzaireemery-20060308|CM|A|8
+ucl-2023-24-realmadrid-lukamodric-19850909|CM|A|9
+ucl-2023-24-barcelona-frenkiedejong-19970512|CM|A|10
+ucl-2023-24-realsociedad-braismendez-19970107|CM|A-|11
+ucl-2023-24-bayern-leongoretzka-19950206|CM|A-|12
+ucl-2023-24-inter-henrikhmkhitaryan-19890121|CM|A-|13
+ucl-2023-24-atleti-rodrigodepaul-19940524|CM|A-|14
+ucl-2023-24-napoli-piotrzielinski-19940520|CM|A-|15
+ucl-2023-24-barcelona-pedri-20021125|CM|A-|16
+ucl-2023-24-psg-fabianruiz-19960403|CM|A-|17
+ucl-2023-24-psv-joeyveerman-19981119|CM|A-|18
+ucl-2023-24-napoli-andrefrankzamboanguissa-19951116|CM|A-|19
+ucl-2023-24-atleti-marcosllorente-19950130|CM|A-|20
+ucl-2023-24-arsenal-kaihavertz-19990611|CM|B+|21
+ucl-2023-24-bayern-raphaelguerreiro-19931222|CM|B+|22
+ucl-2023-24-lazio-matteoguendouzi-19990414|CM|B+|23
+ucl-2023-24-lazio-luisalberto-19920928|CM|B+|24
+ucl-2023-24-mancity-mateokovacic-19940506|CM|B+|25
+ucl-2023-24-copenhagen-lukaslerager-19930712|CM|B+|26
+ucl-2023-24-copenhagen-diogogoncalves-19970206|CM|B+|27
+ucl-2023-24-inter-davidefrattesi-19990922|CM|B+|28
+ucl-2023-24-psv-maliktillman-20020528|CM|B+|29
+ucl-2023-24-psv-ismaelsaibari-20010128|CM|B+|30
+ucl-2023-24-porto-stepheneustaquio-19961221|CM|B+|31
+ucl-2023-24-leipzig-amadouhaidara-19980131|CM|B|32
+ucl-2023-24-leipzig-kevinkampl-19901009|CM|B|33
+ucl-2023-24-atleti-saulniguez-19941121|CM|B|34
+ucl-2023-24-dortmund-felixnmecha-20001010|CM|B|35
+ucl-2023-24-lazio-daichikamada-19960805|CM|B|36
+ucl-2023-24-porto-nicogonzalez-20020103|CM|B|37
+ucl-2023-24-realsociedad-benatturrientes-20020131|CM|B|38
+ucl-2023-24-napoli-jenscajuste-19990810|CM|C+|39
+ucl-2023-24-copenhagen-magnusmattsson-19990225|CM|C+|40
+ucl-2023-24-realmadrid-judebellingham-20030629|CAM|S|1
+ucl-2023-24-mancity-philfoden-20000528|CAM|A+|2
+ucl-2023-24-mancity-kevindebruyne-19910628|CAM|A+|3
+ucl-2023-24-bayern-jamalmusiala-20030226|CAM|A+|4
+ucl-2023-24-arsenal-martindegaard-19981217|CAM|A|5
+ucl-2023-24-leipzig-xavisimons-20030421|CAM|A|6
+ucl-2023-24-dortmund-julianbrandt-19960502|CAM|A|7
+ucl-2023-24-realmadrid-brahimdiaz-19990803|CAM|A-|8
+ucl-2023-24-porto-pepe-19970224|CAM|A-|9
+ucl-2023-24-bayern-thomasmuller-19890913|CAM|A-|10
+ucl-2023-24-leipzig-daniolmo-19980507|CAM|A-|11
+ucl-2023-24-dortmund-marcoreus-19890531|CAM|A-|12
+ucl-2023-24-leipzig-emilforsberg-19911023|CAM|B+|13
+ucl-2023-24-porto-andrefranco-19980412|CAM|B|14
+ucl-2023-24-realmadrid-viniciusjunior-20000712|LW|S|1
+ucl-2023-24-porto-galeno-19971022|LW|A+|2
+ucl-2023-24-napoli-khvichakvaratskhelia-20010212|LW|A|3
+ucl-2023-24-arsenal-leandrotrossard-19941204|LW|A|4
+ucl-2023-24-arsenal-gabrielmartinelli-20010618|LW|A|5
+ucl-2023-24-bayern-kingsleycoman-19960613|LW|A-|6
+ucl-2023-24-mancity-jackgrealish-19950910|LW|A-|7
+ucl-2023-24-dortmund-karimadeyemi-20020118|LW|A-|8
+ucl-2023-24-barcelona-joaofelix-19991110|LW|A-|9
+ucl-2023-24-barcelona-ferrantorres-20000229|LW|A-|10
+ucl-2023-24-mancity-jeremydoku-20020527|LW|A-|11
+ucl-2023-24-psg-bradleybarcola-20020902|LW|A-|12
+ucl-2023-24-bayern-sergegnabry-19950714|LW|B+|13
+ucl-2023-24-copenhagen-eliasachouri-19990210|LW|B+|14
+ucl-2023-24-realsociedad-anderbarrenetxea-20011227|LW|B+|15
+ucl-2023-24-lazio-mattiazaccagni-19950616|LW|B+|16
+ucl-2023-24-lazio-pedrorodriguez-19870728|LW|B+|17
+ucl-2023-24-psv-hirvinglozano-19950730|LW|B+|18
+ucl-2023-24-dortmund-jamiebynoegittens-20040808|LW|B|19
+ucl-2023-24-psv-noalang-19990617|LW|B|20
+ucl-2023-24-realsociedad-arsenzakharyan-20030526|LW|B|21
+ucl-2023-24-arsenal-bukayosaka-20010905|RW|A+|1
+ucl-2023-24-realmadrid-rodrygo-20010109|RW|A+|2
+ucl-2023-24-mancity-bernardosilva-19940810|RW|A+|3
+ucl-2023-24-bayern-leroysane-19960111|RW|A|4
+ucl-2023-24-psg-ousmanedembele-19970515|RW|A|5
+ucl-2023-24-barcelona-raphinha-19961214|RW|A|6
+ucl-2023-24-psv-johanbakayoko-20030420|RW|A-|7
+ucl-2023-24-barcelona-lamineyamal-20070713|RW|A-|8
+ucl-2023-24-dortmund-jadonsancho-20000325|RW|A-|9
+ucl-2023-24-realsociedad-takefusakubo-20010604|RW|A-|10
+ucl-2023-24-copenhagen-mohamedelyounoussi-19940804|RW|A-|11
+ucl-2023-24-napoli-matteopolitano-19930803|RW|B+|12
+ucl-2023-24-lazio-felipeanderson-19930415|RW|B+|13
+ucl-2023-24-dortmund-donyellmalen-19990119|RW|B+|14
+ucl-2023-24-psg-leekangin-20010219|RW|B+|15
+ucl-2023-24-porto-franciscoconceicao-20021214|RW|B+|16
+ucl-2023-24-arsenal-reissnelson-19991210|RW|B|17
+ucl-2023-24-lazio-gustavisaksen-20010419|RW|B|18
+ucl-2023-24-copenhagen-roonybardghji-20051115|RW|B|19
+ucl-2023-24-mancity-oscarbobb-20030712|RW|B|20
+ucl-2023-24-bayern-harrykane-19930728|ST|S|1
+ucl-2023-24-psg-kylianmbappe-19981220|ST|S|2
+ucl-2023-24-mancity-erlinghaaland-20000721|ST|S|3
+ucl-2023-24-atleti-antoinegriezmann-19910321|ST|S|4
+ucl-2023-24-inter-lautaromartinez-19970822|ST|A+|5
+ucl-2023-24-arsenal-gabrieljesus-19970403|ST|A|6
+ucl-2023-24-napoli-victorosimhen-19981229|ST|A|7
+ucl-2023-24-barcelona-robertlewandowski-19880821|ST|A|8
+ucl-2023-24-mancity-julianalvarez-20000131|ST|A|9
+ucl-2023-24-dortmund-niclasfullkrug-19930209|ST|A|10
+ucl-2023-24-atleti-alvaromorata-19921023|ST|A-|11
+ucl-2023-24-leipzig-loisopenda-20000216|ST|A-|12
+ucl-2023-24-porto-evanilson-19991006|ST|A-|13
+ucl-2023-24-realmadrid-joselu-19900327|ST|A-|14
+ucl-2023-24-lazio-ciroimmobile-19900220|ST|A-|15
+ucl-2023-24-psv-luukdejong-19900827|ST|A-|16
+ucl-2023-24-porto-mehditaremi-19920718|ST|A-|17
+ucl-2023-24-inter-marcusthuram-19970806|ST|A-|18
+ucl-2023-24-realsociedad-mikeloyarzabal-19970421|ST|A-|19
+ucl-2023-24-leipzig-benjaminsesko-20030531|ST|B+|20
+ucl-2023-24-inter-alexissanchez-19881219|ST|B+|21
+ucl-2023-24-atleti-angelcorrea-19950309|ST|B+|22
+ucl-2023-24-psg-randalkolomuani-19981205|ST|B+|23
+ucl-2023-24-bayern-mathystel-20050427|ST|B+|24
+ucl-2023-24-napoli-giacomoraspadori-20000218|ST|B+|25
+ucl-2023-24-copenhagen-viktorclaesson-19920102|ST|B+|26
+ucl-2023-24-leipzig-yussufpoulsen-19940615|ST|B|27
+ucl-2023-24-psv-ricardopepi-20030109|ST|B|28
+ucl-2023-24-arsenal-eddienketiah-19990530|ST|B|29
+ucl-2023-24-lazio-valentincastellanos-19981003|ST|B|30
+ucl-2023-24-copenhagen-orrioskarsson-20040829|ST|B|31
+ucl-2023-24-realsociedad-umarsadiq-19970202|ST|C+|32
+ucl-2023-24-dortmund-sebastienhaller-19940622|ST|C+|33
+변경 선수 (이름|ID|기존 포지션/티어/순위|최종 포지션/티어/순위)
+Ederson|ucl-2023-24-mancity-ederson-19930817|GK/A/8|GK/A+/2
+Yann Sommer|ucl-2023-24-inter-yannsommer-19881217|GK/A/9|GK/A/3
+Manuel Neuer|ucl-2023-24-bayern-manuelneuer-19860327|GK/A/6|GK/A/4
+Diogo Costa|ucl-2023-24-porto-diogocosta-19990919|GK/A/7|GK/A/5
+Jan Oblak|ucl-2023-24-atleti-janoblak-19930107|GK/A+/2|GK/A/6
+Andriy Lunin|ucl-2023-24-realmadrid-andriylunin-19990211|GK/A/4|GK/A/7
+Gianluigi Donnarumma|ucl-2023-24-psg-gianluigidonnarumma-19990225|GK/A/3|GK/A/8
+David Raya|ucl-2023-24-arsenal-davidraya-19950915|GK/A/5|GK/A/9
+Marc-André ter Stegen|ucl-2023-24-barcelona-marcandreterstegen-19920430|GK/A-/13|GK/A/10
+Álex Remiro|ucl-2023-24-realsociedad-alexremiro-19950324|GK/A/10|GK/A-/11
+Ivan Provedel|ucl-2023-24-lazio-ivanprovedel-19940317|GK/A-/11|GK/A-/12
+Kamil Grabara|ucl-2023-24-copenhagen-kamilgrabara-19990108|GK/A-/12|GK/A-/13
+Walter Benítez|ucl-2023-24-psv-walterbenitez-19930119|GK/B+/15|GK/A-/14
+Stefan Ortega|ucl-2023-24-mancity-stefanortega-19921106|GK/B+/18|GK/B+/15
+Kepa Arrizabalaga|ucl-2023-24-realmadrid-kepaarrizabalaga-19941003|GK/B/19|GK/B+/16
+Alex Meret|ucl-2023-24-napoli-alexmeret-19970322|GK/B+/14|GK/B+/17
+Péter Gulácsi|ucl-2023-24-leipzig-petergulacsi-19900506|GK/B+/17|GK/B+/18
+Janis Blaswich|ucl-2023-24-leipzig-janisblaswich-19910502|GK/B+/16|GK/B+/19
+Aaron Ramsdale|ucl-2023-24-arsenal-aaronramsdale-19980514|GK/C+/22|GK/B/21
+Alexander Meyer|ucl-2023-24-dortmund-alexandermeyer-19910413|GK/C+/23|GK/B/22
+Emil Audero|ucl-2023-24-inter-emilaudero-19970118|GK/C+/24|GK/C+/23
+Iñaki Peña|ucl-2023-24-barcelona-inakipena-19990302|GK/B/21|GK/C+/24
+Antonio Rüdiger|ucl-2023-24-realmadrid-antoniorudiger-19930303|CB/A+/1|CB/S/1
+Rúben Dias|ucl-2023-24-mancity-rubendias-19970514|CB/A/5|CB/A+/3
+William Saliba|ucl-2023-24-arsenal-williamsaliba-20010324|CB/A+/3|CB/A+/4
+Alessandro Bastoni|ucl-2023-24-inter-alessandrobastoni-19990413|CB/A/6|CB/A+/5
+Gabriel Magalhães|ucl-2023-24-arsenal-gabrielmagalhaes-19971219|CB/A/9|CB/A/6
+Nico Schlotterbeck|ucl-2023-24-dortmund-nicoschlotterbeck-19991201|CB/A/4|CB/A/7
+Manuel Akanji|ucl-2023-24-mancity-manuelakanji-19950719|CB/A/7|CB/A/9
+Benjamin Pavard|ucl-2023-24-inter-benjaminpavard-19960328|CB/A-/19|CB/A/10
+Ronald Araújo|ucl-2023-24-barcelona-ronaldaraujo-19990307|CB/A-/16|CB/A/12
+Matthijs de Ligt|ucl-2023-24-bayern-matthijsdeligt-19990812|CB/A-/20|CB/A/13
+John Stones|ucl-2023-24-mancity-johnstones-19940528|CB/A-/21|CB/A/14
+Nacho Fernández|ucl-2023-24-realmadrid-nachofernandez-19900118|CB/A-/13|CB/A-/15
+Kim Min-jae|ucl-2023-24-bayern-kimminjae-19961115|CB/A-/12|CB/A-/16
+Stefan de Vrij|ucl-2023-24-inter-stefandevrij-19920205|CB/B+/30|CB/A-/17
+Francesco Acerbi|ucl-2023-24-inter-francescoacerbi-19880210|CB/B+/32|CB/A-/18
+Axel Witsel|ucl-2023-24-atleti-axelwitsel-19890112|CB/A/10|CB/A-/19
+Igor Zubeldia|ucl-2023-24-realsociedad-igorzubeldia-19970330|CB/A-/15|CB/A-/20
+Robin Le Normand|ucl-2023-24-realsociedad-robinlenormand-19961111|CB/A-/18|CB/A-/21
+Mario Hermoso|ucl-2023-24-atleti-mariohermoso-19950618|CB/A-/14|CB/A-/22
+Dayot Upamecano|ucl-2023-24-bayern-dayotupamecano-19981027|CB/B+/29|CB/A-/23
+David Alaba|ucl-2023-24-realmadrid-davidalaba-19920624|CB/B/46|CB/A-/25
+Mohamed Simakan|ucl-2023-24-leipzig-mohamedsimakan-20000503|CB/A-/17|CB/A-/26
+Castello Lukeba|ucl-2023-24-leipzig-castellolukeba-20021217|CB/B+/24|CB/A-/27
+José María Giménez|ucl-2023-24-atleti-josemariagimenez-19950120|CB/B+/31|CB/A-/28
+Olivier Boscagli|ucl-2023-24-psv-olivierboscagli-19971118|CB/B+/25|CB/B+/29
+Denis Vavro|ucl-2023-24-copenhagen-denisvavro-19960410|CB/B+/22|CB/B+/30
+Kevin Diks|ucl-2023-24-copenhagen-kevindiks-19961006|CB/B+/23|CB/B+/31
+Niklas Süle|ucl-2023-24-dortmund-niklassule-19950903|CB/B+/34|CB/B+/32
+Milan Škriniar|ucl-2023-24-psg-milanskriniar-19950211|CB/B+/28|CB/B+/33
+Lucas Beraldo|ucl-2023-24-psg-lucasberaldo-20031124|CB/B+/33|CB/B+/34
+Amir Rrahmani|ucl-2023-24-napoli-amirrrahmani-19940224|CB/B+/26|CB/B+/35
+Alessio Romagnoli|ucl-2023-24-lazio-alessioromagnoli-19950112|CB/B+/27|CB/B+/36
+Stefan Savić|ucl-2023-24-atleti-stefansavic-19910108|CB/B/41|CB/B+/38
+Lukas Klostermann|ucl-2023-24-leipzig-lukasklostermann-19960603|CB/B/43|CB/B+/39
+Juan Jesus|ucl-2023-24-napoli-juanjesus-19910610|CB/B/39|CB/B/41
+Natan|ucl-2023-24-napoli-natan-20010206|CB/B/38|CB/B/42
+Patric|ucl-2023-24-lazio-patric-19930417|CB/B+/35|CB/B/43
+Mario Gila|ucl-2023-24-lazio-mariogila-20000829|CB/B+/36|CB/B/44
+Iñigo Martínez|ucl-2023-24-barcelona-inigomartinez-19910517|CB/B/44|CB/B/45
+David Carmo|ucl-2023-24-porto-davidcarmo-19990719|CB/B/42|CB/B/46
+Fábio Cardoso|ucl-2023-24-porto-fabiocardoso-19940419|CB/B/45|CB/B/47
+Scott McKenna|ucl-2023-24-copenhagen-scottmckenna-19961112|CB/B/47|CB/B-/48
+Jon Pacheco|ucl-2023-24-realsociedad-jonpacheco-20010108|CB/B/48|CB/B-/49
+Armando Obispo|ucl-2023-24-psv-armandoobispo-19990305|CB/C+/49|CB/C+/50
+Joško Gvardiol|ucl-2023-24-mancity-joskogvardiol-20020123|LB/A/5|LB/A+/1
+João Cancelo|ucl-2023-24-barcelona-joaocancelo-19940527|LB/A/4|LB/A+/2
+Federico Dimarco|ucl-2023-24-inter-federicodimarco-19971110|LB/A-/9|LB/A/4
+Ian Maatsen|ucl-2023-24-dortmund-ianmaatsen-20020310|LB/A+/1|LB/A/5
+Alphonso Davies|ucl-2023-24-bayern-alphonsodavies-20001102|LB/A-/6|LB/A/6
+Lucas Hernández|ucl-2023-24-psg-lucashernandez-19960214|LB/A-/7|LB/A/7
+Samuel Lino|ucl-2023-24-atleti-samuellino-19991223|LB/A+/2|LB/A-/8
+David Raum|ucl-2023-24-leipzig-davidraum-19980422|LB/A-/8|LB/A-/9
+Nuno Mendes|ucl-2023-24-psg-nunomendes-20020619|LB/B+/16|LB/A-/10
+Nathan Aké|ucl-2023-24-mancity-nathanake-19950218|LB/B+/19|LB/A-/11
+Sergiño Dest|ucl-2023-24-psv-serginodest-20001103|LB/B+/11|LB/A-/12
+Noussair Mazraoui|ucl-2023-24-bayern-noussairmazraoui-19971114|LB/B+/10|LB/A-/13
+Oleksandr Zinchenko|ucl-2023-24-arsenal-oleksandrzinchenko-19961215|LB/B/25|LB/A-/14
+Jakub Kiwior|ucl-2023-24-arsenal-jakubkiwior-20000215|LB/B+/18|LB/B+/15
+Carlos Augusto|ucl-2023-24-inter-carlosaugusto-19990107|LB/B+/15|LB/B+/16
+Aihen Muñoz|ucl-2023-24-realsociedad-aihenmunoz-19970816|LB/B+/14|LB/B+/17
+Alejandro Balde|ucl-2023-24-barcelona-alejandrobalde-20031018|LB/B/23|LB/B+/18
+Adam Marušić|ucl-2023-24-lazio-adammarusic-19921017|LB/B+/13|LB/B+/19
+Rodrigo Riquelme|ucl-2023-24-atleti-rodrigoriquelme-20000402|LB/B+/21|LB/B+/20
+Wendell|ucl-2023-24-porto-wendell-19930720|LB/B+/17|LB/B+/21
+Mathías Olivera|ucl-2023-24-napoli-mathiasolivera-19971031|LB/B+/20|LB/B+/22
+Ramy Bensebaini|ucl-2023-24-dortmund-ramybensebaini-19950416|LB/B/22|LB/B+/23
+Mário Rui|ucl-2023-24-napoli-mariorui-19910527|LB/B/26|LB/B+/24
+Fran García|ucl-2023-24-realmadrid-frangarcia-19990814|LB/B/28|LB/B/25
+Mauro Júnior|ucl-2023-24-psv-maurojunior-19990506|LB/B/29|LB/B/26
+Javi Galán|ucl-2023-24-realsociedad-javigalan-19941119|LB/B/30|LB/B/27
+Zaidu Sanusi|ucl-2023-24-porto-zaidusanusi-19970613|LB/B/24|LB/B/28
+Birger Meling|ucl-2023-24-copenhagen-birgermeling-19941217|LB/B/27|LB/B/29
+Luca Pellegrini|ucl-2023-24-lazio-lucapellegrini-19990307|LB/B-/31|LB/B/30
+Christopher Lenz|ucl-2023-24-leipzig-christopherlenz-19940922|LB/C+/32|LB/C+/31
+Ben White|ucl-2023-24-arsenal-benwhite-19971008|RB/A-/7|RB/A/4
+Kyle Walker|ucl-2023-24-mancity-kylewalker-19900528|RB/A-/10|RB/A/5
+Jules Koundé|ucl-2023-24-barcelona-juleskounde-19981112|RB/A/5|RB/A/6
+Julian Ryerson|ucl-2023-24-dortmund-julianryerson-19971117|RB/A/4|RB/A-/7
+Nahuel Molina|ucl-2023-24-atleti-nahuelmolina-19980406|RB/A/6|RB/A-/9
+Benjamin Henrichs|ucl-2023-24-leipzig-benjaminhenrichs-19970223|RB/B+/14|RB/A-/10
+Rico Lewis|ucl-2023-24-mancity-ricolewis-20041121|RB/B+/12|RB/A-/11
+Matteo Darmian|ucl-2023-24-inter-matteodarmian-19891202|RB/B+/15|RB/A-/12
+Denzel Dumfries|ucl-2023-24-inter-denzeldumfries-19960418|RB/B+/18|RB/A-/13
+Takehiro Tomiyasu|ucl-2023-24-arsenal-takehirotomiyasu-19981105|RB/B+/16|RB/B+/14
+Jordan Teze|ucl-2023-24-psv-jordanteze-19990930|RB/A-/9|RB/B+/15
+Lucas Vázquez|ucl-2023-24-realmadrid-lucasvazquez-19910701|RB/B+/17|RB/B+/16
+Hamari Traoré|ucl-2023-24-realsociedad-hamaritraore-19920127|RB/B+/13|RB/B+/17
+João Mário|ucl-2023-24-porto-joaomario-20000103|RB/B+/11|RB/B+/18
+Elias Jelert|ucl-2023-24-copenhagen-eliasjelert-20030612|LB/B+/12|RB/B+/19
+Peter Ankersen|ucl-2023-24-copenhagen-peterankersen-19900922|RB/B/19|RB/B+/20
+César Azpilicueta|ucl-2023-24-atleti-cesarazpilicueta-19890828|RB/B/22|RB/B/21
+Manuel Lazzari|ucl-2023-24-lazio-manuellazzari-19931129|RB/B/20|RB/B/22
+Elseid Hysaj|ucl-2023-24-lazio-elseidhysaj-19940202|RB/B/21|RB/B/23
+Marius Wolf|ucl-2023-24-dortmund-mariuswolf-19950527|RB/B/23|RB/B/24
+Aritz Elustondo|ucl-2023-24-realsociedad-aritzelustondo-19940328|RB/B/24|RB/B/25
+Jorge Sánchez|ucl-2023-24-porto-jorgesanchez-19971210|RB/B-/25|RB/B/26
+Toni Kroos|ucl-2023-24-realmadrid-tonikroos-19900104|DM/A+/2|DM/S/2
+Hakan Çalhanoğlu|ucl-2023-24-inter-hakancalhanoglu-19940208|DM/A/5|DM/A+/4
+Aurélien Tchouaméni|ucl-2023-24-realmadrid-aurelientchouameni-20000127|DM/A-/13|DM/A/5
+Stanislav Lobotka|ucl-2023-24-napoli-stanislavlobotka-19941125|DM/A-/10|DM/A/6
+Martín Zubimendi|ucl-2023-24-realsociedad-martinzubimendi-19990202|DM/A/4|DM/A/7
+Emre Can|ucl-2023-24-dortmund-emrecan-19940112|DM/A/6|DM/A-/8
+Koke|ucl-2023-24-atleti-koke-19920108|DM/A-/7|DM/A-/9
+Konrad Laimer|ucl-2023-24-bayern-konradlaimer-19970527|DM/A-/8|DM/A-/10
+Alan Varela|ucl-2023-24-porto-alanvarela-20010704|DM/A-/9|DM/A-/12
+Jorginho|ucl-2023-24-arsenal-jorginho-19911220|DM/B+/15|DM/A-/13
+Jerdy Schouten|ucl-2023-24-psv-jerdyschouten-19970112|DM/A-/12|DM/A-/14
+Rasmus Falk|ucl-2023-24-copenhagen-rasmusfalk-19920115|DM/B+/14|DM/B+/15
+Manuel Ugarte|ucl-2023-24-psg-manuelugarte-20010411|DM/B+/19|DM/B+/16
+Matías Vecino|ucl-2023-24-lazio-matiasvecino-19910824|DM/B+/16|DM/B+/19
+Aleksandar Pavlović|ucl-2023-24-bayern-aleksandarpavlovic-20040503|DM/B/22|DM/B/20
+Kristjan Asllani|ucl-2023-24-inter-kristjanasllani-20020309|DM/B/23|DM/B/21
+Nicolas Seiwald|ucl-2023-24-leipzig-nicolasseiwald-20010504|DM/B/21|DM/B/22
+Danilo Cataldi|ucl-2023-24-lazio-danilocataldi-19940806|DM/B/24|DM/B/23
+Oriol Romeu|ucl-2023-24-barcelona-oriolromeu-19910924|DM/B/20|DM/B-/24
+Federico Valverde|ucl-2023-24-realmadrid-federicovalverde-19980722|CM/A+/3|CM/S/1
+Vitinha|ucl-2023-24-psg-vitinha-20000213|CM/A+/1|CM/A+/2
+Nicolò Barella|ucl-2023-24-inter-nicolobarella-19970207|CM/A/6|CM/A+/3
+Marcel Sabitzer|ucl-2023-24-dortmund-marcelsabitzer-19940317|CM/A+/2|CM/A/5
+Mikel Merino|ucl-2023-24-realsociedad-mikelmerino-19960622|CM/A/5|CM/A/6
+Luka Modrić|ucl-2023-24-realmadrid-lukamodric-19850909|CM/A-/20|CM/A/9
+Frenkie de Jong|ucl-2023-24-barcelona-frenkiedejong-19970512|CM/A-/21|CM/A/10
+Brais Méndez|ucl-2023-24-realsociedad-braismendez-19970107|CM/A-/18|CM/A-/11
+Leon Goretzka|ucl-2023-24-bayern-leongoretzka-19950206|CM/A-/10|CM/A-/12
+Henrikh Mkhitaryan|ucl-2023-24-inter-henrikhmkhitaryan-19890121|CM/A-/19|CM/A-/13
+Rodrigo De Paul|ucl-2023-24-atleti-rodrigodepaul-19940524|CM/A-/15|CM/A-/14
+Piotr Zieliński|ucl-2023-24-napoli-piotrzielinski-19940520|CM/B+/27|CM/A-/15
+Pedri|ucl-2023-24-barcelona-pedri-20021125|CM/A-/22|CM/A-/16
+Fabián Ruiz|ucl-2023-24-psg-fabianruiz-19960403|CM/A-/14|CM/A-/17
+Joey Veerman|ucl-2023-24-psv-joeyveerman-19981119|CM/A-/16|CM/A-/18
+André-Frank Zambo Anguissa|ucl-2023-24-napoli-andrefrankzamboanguissa-19951116|CM/A-/13|CM/A-/19
+Marcos Llorente|ucl-2023-24-atleti-marcosllorente-19950130|CM/A-/11|CM/A-/20
+Kai Havertz|ucl-2023-24-arsenal-kaihavertz-19990611|CM/A-/9|CM/B+/21
+Raphaël Guerreiro|ucl-2023-24-bayern-raphaelguerreiro-19931222|CM/B+/30|CM/B+/22
+Matteo Guendouzi|ucl-2023-24-lazio-matteoguendouzi-19990414|CM/B+/26|CM/B+/23
+Luis Alberto|ucl-2023-24-lazio-luisalberto-19920928|CM/A-/12|CM/B+/24
+Mateo Kovačić|ucl-2023-24-mancity-mateokovacic-19940506|CM/B+/29|CM/B+/25
+Lukas Lerager|ucl-2023-24-copenhagen-lukaslerager-19930712|CM/A-/17|CM/B+/26
+Diogo Gonçalves|ucl-2023-24-copenhagen-diogogoncalves-19970206|CM/B+/23|CM/B+/27
+Malik Tillman|ucl-2023-24-psv-maliktillman-20020528|CM/B+/25|CM/B+/29
+Ismael Saibari|ucl-2023-24-psv-ismaelsaibari-20010128|CM/B+/31|CM/B+/30
+Stephen Eustáquio|ucl-2023-24-porto-stepheneustaquio-19961221|CM/B+/24|CM/B+/31
+Amadou Haidara|ucl-2023-24-leipzig-amadouhaidara-19980131|CM/B+/33|CM/B/32
+Kevin Kampl|ucl-2023-24-leipzig-kevinkampl-19901009|CM/B+/32|CM/B/33
+Jens Cajuste|ucl-2023-24-napoli-jenscajuste-19990810|CM/B/39|CM/C+/39
+Magnus Mattsson|ucl-2023-24-copenhagen-magnusmattsson-19990225|CM/B/40|CM/C+/40
+Kevin De Bruyne|ucl-2023-24-mancity-kevindebruyne-19910628|CAM/A-/8|CAM/A+/3
+Martin Ødegaard|ucl-2023-24-arsenal-martindegaard-19981217|CAM/A+/3|CAM/A/5
+Julian Brandt|ucl-2023-24-dortmund-julianbrandt-19960502|CAM/A/5|CAM/A/7
+Brahim Díaz|ucl-2023-24-realmadrid-brahimdiaz-19990803|CAM/B+/10|CAM/A-/8
+Pepê|ucl-2023-24-porto-pepe-19970224|CAM/A-/7|CAM/A-/9
+Thomas Müller|ucl-2023-24-bayern-thomasmuller-19890913|CAM/B+/11|CAM/A-/10
+Dani Olmo|ucl-2023-24-leipzig-daniolmo-19980507|CAM/B+/13|CAM/A-/11
+Marco Reus|ucl-2023-24-dortmund-marcoreus-19890531|CAM/B+/9|CAM/A-/12
+Emil Forsberg|ucl-2023-24-leipzig-emilforsberg-19911023|CAM/B+/12|CAM/B+/13
+Khvicha Kvaratskhelia|ucl-2023-24-napoli-khvichakvaratskhelia-20010212|LW/A-/3|LW/A/3
+Leandro Trossard|ucl-2023-24-arsenal-leandrotrossard-19941204|LW/A-/5|LW/A/4
+Gabriel Martinelli|ucl-2023-24-arsenal-gabrielmartinelli-20010618|LW/B+/6|LW/A/5
+Kingsley Coman|ucl-2023-24-bayern-kingsleycoman-19960613|LW/B+/10|LW/A-/6
+Jack Grealish|ucl-2023-24-mancity-jackgrealish-19950910|LW/B+/9|LW/A-/7
+Karim Adeyemi|ucl-2023-24-dortmund-karimadeyemi-20020118|LW/A-/4|LW/A-/8
+João Félix|ucl-2023-24-barcelona-joaofelix-19991110|LW/B+/8|LW/A-/9
+Ferran Torres|ucl-2023-24-barcelona-ferrantorres-20000229|LW/B+/7|LW/A-/10
+Jérémy Doku|ucl-2023-24-mancity-jeremydoku-20020527|LW/B+/12|LW/A-/11
+Bradley Barcola|ucl-2023-24-psg-bradleybarcola-20020902|LW/B+/14|LW/A-/12
+Serge Gnabry|ucl-2023-24-bayern-sergegnabry-19950714|LW/B/17|LW/B+/13
+Elias Achouri|ucl-2023-24-copenhagen-eliasachouri-19990210|LW/B+/13|LW/B+/14
+Ander Barrenetxea|ucl-2023-24-realsociedad-anderbarrenetxea-20011227|LW/B+/11|LW/B+/15
+Mattia Zaccagni|ucl-2023-24-lazio-mattiazaccagni-19950616|LW/B+/15|LW/B+/16
+Pedro Rodríguez|ucl-2023-24-lazio-pedrorodriguez-19870728|LW/B/18|LW/B+/17
+Hirving Lozano|ucl-2023-24-psv-hirvinglozano-19950730|LW/B+/16|LW/B+/18
+Noa Lang|ucl-2023-24-psv-noalang-19990617|LW/B-/21|LW/B/20
+Arsen Zakharyan|ucl-2023-24-realsociedad-arsenzakharyan-20030526|LW/B/20|LW/B/21
+Bernardo Silva|ucl-2023-24-mancity-bernardosilva-19940810|RW/A/6|RW/A+/3
+Raphinha|ucl-2023-24-barcelona-raphinha-19961214|RW/A+/3|RW/A/6
+Johan Bakayoko|ucl-2023-24-psv-johanbakayoko-20030420|RW/A-/8|RW/A-/7
+Lamine Yamal|ucl-2023-24-barcelona-lamineyamal-20070713|RW/A-/9|RW/A-/8
+Jadon Sancho|ucl-2023-24-dortmund-jadonsancho-20000325|RW/A-/10|RW/A-/9
+Takefusa Kubo|ucl-2023-24-realsociedad-takefusakubo-20010604|RW/B+/16|RW/A-/10
+Mohamed Elyounoussi|ucl-2023-24-copenhagen-mohamedelyounoussi-19940804|RW/A-/7|RW/A-/11
+Matteo Politano|ucl-2023-24-napoli-matteopolitano-19930803|RW/B+/11|RW/B+/12
+Felipe Anderson|ucl-2023-24-lazio-felipeanderson-19930415|RW/B+/14|RW/B+/13
+Donyell Malen|ucl-2023-24-dortmund-donyellmalen-19990119|RW/B+/15|RW/B+/14
+Lee Kang-in|ucl-2023-24-psg-leekangin-20010219|RW/B+/12|RW/B+/15
+Francisco Conceição|ucl-2023-24-porto-franciscoconceicao-20021214|RW/B+/13|RW/B+/16
+Reiss Nelson|ucl-2023-24-arsenal-reissnelson-19991210|RW/C+/20|RW/B/17
+Gustav Isaksen|ucl-2023-24-lazio-gustavisaksen-20010419|RW/B/17|RW/B/18
+Oscar Bobb|ucl-2023-24-mancity-oscarbobb-20030712|RW/B/18|RW/B/20
+Erling Haaland|ucl-2023-24-mancity-erlinghaaland-20000721|ST/A+/3|ST/S/3
+Antoine Griezmann|ucl-2023-24-atleti-antoinegriezmann-19910321|ST/A+/4|ST/S/4
+Lautaro Martínez|ucl-2023-24-inter-lautaromartinez-19970822|ST/A-/16|ST/A+/5
+Gabriel Jesus|ucl-2023-24-arsenal-gabrieljesus-19970403|ST/A-/8|ST/A/6
+Victor Osimhen|ucl-2023-24-napoli-victorosimhen-19981229|ST/A-/17|ST/A/7
+Robert Lewandowski|ucl-2023-24-barcelona-robertlewandowski-19880821|ST/A/6|ST/A/8
+Julián Álvarez|ucl-2023-24-mancity-julianalvarez-20000131|ST/A-/9|ST/A/9
+Niclas Füllkrug|ucl-2023-24-dortmund-niclasfullkrug-19930209|ST/A/7|ST/A/10
+Álvaro Morata|ucl-2023-24-atleti-alvaromorata-19921023|ST/A/5|ST/A-/11
+Evanilson|ucl-2023-24-porto-evanilson-19991006|ST/A-/10|ST/A-/13
+Joselu|ucl-2023-24-realmadrid-joselu-19900327|ST/A-/11|ST/A-/14
+Ciro Immobile|ucl-2023-24-lazio-ciroimmobile-19900220|ST/A-/14|ST/A-/15
+Luuk de Jong|ucl-2023-24-psv-luukdejong-19900827|ST/A-/15|ST/A-/16
+Mehdi Taremi|ucl-2023-24-porto-mehditaremi-19920718|ST/A-/13|ST/A-/17
+Marcus Thuram|ucl-2023-24-inter-marcusthuram-19970806|ST/B+/20|ST/A-/18
+Mikel Oyarzabal|ucl-2023-24-realsociedad-mikeloyarzabal-19970421|ST/A-/18|ST/A-/19
+Benjamin Šeško|ucl-2023-24-leipzig-benjaminsesko-20030531|ST/B+/19|ST/B+/20
+Alexis Sánchez|ucl-2023-24-inter-alexissanchez-19881219|ST/B/23|ST/B+/21
+Ángel Correa|ucl-2023-24-atleti-angelcorrea-19950309|ST/B/26|ST/B+/22
+Randal Kolo Muani|ucl-2023-24-psg-randalkolomuani-19981205|ST/B/24|ST/B+/23
+Mathys Tel|ucl-2023-24-bayern-mathystel-20050427|ST/B/22|ST/B+/24
+Giacomo Raspadori|ucl-2023-24-napoli-giacomoraspadori-20000218|ST/B/27|ST/B+/25
+Viktor Claesson|ucl-2023-24-copenhagen-viktorclaesson-19920102|ST/B+/21|ST/B+/26
+Yussuf Poulsen|ucl-2023-24-leipzig-yussufpoulsen-19940615|ST/B/25|ST/B/27
+Ricardo Pepi|ucl-2023-24-psv-ricardopepi-20030109|ST/B-/30|ST/B/28
+Eddie Nketiah|ucl-2023-24-arsenal-eddienketiah-19990530|ST/C+/31|ST/B/29
+Valentín Castellanos|ucl-2023-24-lazio-valentincastellanos-19981003|ST/B/29|ST/B/30
+Orri Óskarsson|ucl-2023-24-copenhagen-orrioskarsson-20040829|ST/B/28|ST/B/31
+Umar Sadiq|ucl-2023-24-realsociedad-umarsadiq-19970202|ST/C+/33|ST/C+/32
+Sébastien Haller|ucl-2023-24-dortmund-sebastienhaller-19940622|ST/C+/32|ST/C+/33
+포지션 변경: Elias Jelert ucl-2023-24-copenhagen-eliasjelert-20030612: LB -> RB; Jelert는 MD1·MD5·16강 양 경기 우측 수비, MD3·MD4·MD6 좌측으로 혼용, 다수 선발 우측 우선. Diks CB 유지(좌측도 소화). Kimmich는 중원 및 RB, 토너먼트 우측 풀백 우선. Havertz는 전방 및 CM 혼용, 조별 선발 중원과 후반기 ST 모두 고려하여 기존 CM 유지. Lino는 좌측 윙백으로 LB 슬롯 유지; Foden은 10번/우측 공격수 겸임 CAM 유지; Kroos는 왼쪽 CM/빌드업 DM, 기존 DM 유지. 실제 주 포지션과 Best XI 슬롯 구분.
+추가 후보 (확정 신규 데이터; 기존 인물 프로필과 연결): {"id":"ucl-2023-24-bayern-ericdier-19940115","club":"bayern","clubNameOriginal":"FC Bayern München","name":"Eric Dier","nameOriginal":"Eric Dier","nameKo":"에릭 다이어","born":"1994-01-15","position":"CB","role":"starter","appearances":5,"starts":5,"minutes":450,"goals":0,"assists":0,"appearanceScope":"2023-24 UCL main stage, club-specific","sources":["https://fbref.com/en/squads/054efa67/2023-2024/c8/Bayern-Munich-Stats-Champions-League","https://datencenter.dfb.de/en/data-center/people/eric-dier/player","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2023-24.json"],"identityLink":"bundesliga-2023-bayern-ericdier","candidateSelectionEvidence":"5 starts in five knockout matches, omission from four CB starter/backup slots; 2022-23 Tottenham UCL prior archive ID ucl-2022-23-tottenham-ericdier-19940115.","tier":"A-","rank":24,"review":"approved","evaluationStatus":"approved","birthVerificationStatus":"verified_official","birthVerificationSource":"https://datencenter.dfb.de/en/data-center/people/eric-dier/player"}; 시즌 ID는 기존 UCL 형식 준수, 글로벌 기존 인물과 동일인 연결. 바이에른 CB 2슬롯×2 후보 4명 충족. 기존 부상·전술 로테이션 후보 유지.
+제외 후보: 없음. Courtois 결승 1경기만 출전, 기존 Lunin/Kepa 2명 원칙으로 신규 미추가. PSG Danilo 3경기 2선발 158분, Ramos 7경기 2선발로 기존 후보와 비교해 명백한 누락 아님. Copenhagen Larsson 5경기 1선발로 기존 두 ST 후보 대비 추가를 강제하지 않음.
+감독 최종 (ID|이름|팀|티어|순위|기존 tier/rank|전술 및 판단 근거)
+m-club-5e569be97bd3caa3|Edin Terzic|dortmund|S|1|S/2|등록 선발 배치 13/13경기: 4-2-3-1 9회, 4-3-3 Attacking 3회, 3-5-2 1회. 누락 배치는 추정하지 않음. 죽음의 조 1위, 아틀레티코전 재조정·PSG전 두 경기 무실점. 낮은 상대 기대치와 결승 진출, 압박과 뒷공간 활용을 가장 높이 평가.
+m-club-c00fa57f15411785|Carlo Ancelotti|realmadrid|S|2|S/1|등록 선발 배치 12/13경기: 4-3-1-2 8회, 4-3-3 Attacking 2회, 4-2-3-1 1회, 4-4-2 double 6 1회. 누락 배치는 추정하지 않음. 무패 13경기, 공격수 부재를 벨링엄 전방 배치로 보완. 맨시티전 압축 수비, 바이에른전 교체, 결승 후반 조정. 우승 자체만이 아니라 전술과 운영.
+m-club-3870b7abfbd3d914|Pep Guardiola|mancity|A+|3|A+/3|등록 선발 배치 9/10경기: 4-2-3-1 5회, 3-4-2-1 2회, 4-1-4-1 1회, 4-3-3 Attacking 1회. 누락 배치는 추정하지 않음. 조별 전승 및 8강 무패, 중원 수적 우위와 지속적인 기회 생산. 레알전 결정력 및 승부차기 탈락, 기대치 높음.
+m-club-f6caba19defa53ee|Thomas Tuchel|bayern|A+|4|A+/4|등록 선발 배치 12/12경기: 4-2-3-1 12회. 누락 배치는 추정하지 않음. 조별 무패, 아스널 상대 측면·전환과 수비 조정. 레알전 후반 리드 유지 실패와 교체의 한계.
+m-club-db0d7ffbefc1d33a|Imanol Alguacil|realsociedad|A+|5|A/5|등록 선발 배치 6/8경기: 4-3-3 Attacking 5회, 4-4-2 1회. 누락 배치는 추정하지 않음. 인테르 포함 조에서 무패 1위, 전방 압박과 삼각 전개. PSG에 열세였지만 자원 대비 성과 탁월.
+m-club-a867ecd71615815a|Jacob Neestrup|copenhagen|A|6|A/6|등록 선발 배치 8/8경기: 4-3-3 Attacking 7회, 5-4-1 1회. 누락 배치는 추정하지 않음. 맨유·갈라타사라이를 제치고 조 통과, 압박과 블록 구조. 맨시티전 전력 차이를 감안.
+m-club-f93791d7b95a6fbe|Sérgio Conceição|porto|A|7|A-/10|등록 선발 배치 7/8경기: 4-4-2 double 6 4회, 4-2-3-1 2회, 4-4-2 1회. 누락 배치는 추정하지 않음. 조별 4승과 아스널을 승부차기까지 끌고 간 저블록·전환, 상대 전력 대비 효율.
+m-club-460efec42b0878a2|Mikel Arteta|arsenal|A|8|A/7|등록 선발 배치 9/10경기: 4-3-3 Attacking 8회, 4-2-3-1 1회. 누락 배치는 추정하지 않음. 오랜만의 UCL에서 조 1위, 견고한 압박 및 수비. 포르투·바이에른전 공격 운영의 한계.
+m-fjelstul-116|Luis Enrique|psg|A|9|A/8|등록 선발 배치 12/12경기: 4-3-3 Attacking 10회, 4-3-1-2 1회, 4-4-2 double 6 1회. 누락 배치는 추정하지 않음. 조별 어려움 이후 4강, 비티냐 중심 중원 및 젊은 선수 활용. 도르트문트전 기회 대비 득점 실패 및 수비 전환.
+m-club-14d5e71c6ee94e04|Diego Simeone|atleti|A-|10|A-/9|등록 선발 배치 9/10경기: 3-5-2 flat 6회, 3-4-1-2 1회, 3-4-2-1 1회, 5-3-2 1회. 누락 배치는 추정하지 않음. 조별 무패, 그리즈만의 연결과 인테르전 역전. 도르트문트 원정의 실점 관리 약점.
+m-club-624347429d2cb61e|Marco Rose|leipzig|A-|11|B+/12|등록 선발 배치 8/8경기: 4-4-2 5회, 4-4-2 double 6 2회, 5-4-1 1회. 누락 배치는 추정하지 않음. 조별 4승, 레알전 상대 압박과 기회 창출로 접전. 마무리 한계.
+m-club-4693f3c5138ebd5d|Xavi|barcelona|A-|12|B+/13|등록 선발 배치 10/10경기: 4-3-3 Attacking 10회. 누락 배치는 추정하지 않음. 조 1위, 나폴리 제압과 PSG 원정 승리. 젊은 선수 활용, 퇴장 후 수비 대응 미흡.
+m-club-f6efe36b0d827a62|Peter Bosz|psv|B+|13|B+/11|등록 선발 배치 8/8경기: 4-3-3 Attacking 4회, 4-3-3 Defending 4회. 누락 배치는 추정하지 않음. 조 통과 및 세비야 원정 역전, 도르트문트전 결정력 부족.
+m-club-8a9ae4ae753784b4|Maurizio Sarri|lazio|B+|14|B/15|등록 선발 배치 8/8경기: 4-3-3 Attacking 8회. 누락 배치는 추정하지 않음. 조 통과와 바이에른 홈 승리, 원정 대응 한계. 기대치 대비 소폭 우수.
+m-club-0efc689b4d5df66a|Simone Inzaghi|inter|B+|15|B/14|등록 선발 배치 5/8경기: 3-5-2 flat 5회. 누락 배치는 추정하지 않음. 조 무패, 아틀레티코전 첫 경기 우세. 높은 기대치 대비 16강 탈락 및 원정 리드 관리.
+m-club-09ed24bf1978051d|Rudi Garcia|napoli|B|16|B/16|등록 선발 배치 4/4경기: 4-3-3 Attacking 4회. 누락 배치는 추정하지 않음. 4경기 2승 1무 1패; 우니온 홈 무승부 등 기대 대비 평범한 공격 운영.
+m-club-81d7c7f080359fd8|Walter Mazzarri|napoli|B|17|B/17|등록 선발 배치 2/2경기: 4-3-3 Attacking 2회. 누락 배치는 추정하지 않음. 2경기 1승 1패, 브라가전 조 통과 확정. 제한 표본으로 단정적 저평가 금지.
+m-club-613ca95447cc62e8|Francesco Calzona|napoli|B-|18|B-/18|등록 선발 배치 2/2경기: 4-3-3 Attacking 2회. 누락 배치는 추정하지 않음. 부임 직후 바르셀로나전 1무 1패. 조직 개선 시간 부족, 실제 경기 운영과 수비 한계.
+대표 포메이션: 4-3-3 (DM-CM-CAM 변형; 전술 슬롯과 선수 등록 포지션 구분). 대회 여러 4-3-3 변형 및 4-2-3-1 사용, 정확한 대회 전체 빈도는 미확정.
+최종 Best XI (전술 슬롯|ID|이름|등록 포지션|티어|포지션 순위)
+GK|ucl-2023-24-dortmund-gregorkobel-19971206|Gregor Kobel|GK|A+|1
+CB-L|ucl-2023-24-realmadrid-antoniorudiger-19930303|Antonio Rüdiger|CB|S|1
+CB-R|ucl-2023-24-dortmund-matshummels-19881216|Mats Hummels|CB|A+|2
+LB|ucl-2023-24-mancity-joskogvardiol-20020123|Joško Gvardiol|LB|A+|1
+RB|ucl-2023-24-realmadrid-danicarvajal-19920111|Dani Carvajal|RB|A+|1
+DM|ucl-2023-24-mancity-rodri-19960622|Rodri|DM|S|1
+CM|ucl-2023-24-realmadrid-tonikroos-19900104|Toni Kroos|DM|S|2
+CAM|ucl-2023-24-realmadrid-judebellingham-20030629|Jude Bellingham|CAM|S|1
+LW|ucl-2023-24-realmadrid-viniciusjunior-20000712|Vinícius Júnior|LW|S|1
+RW|ucl-2023-24-arsenal-bukayosaka-20010905|Bukayo Saka|RW|A+|1
+ST|ucl-2023-24-bayern-harrykane-19930728|Harry Kane|ST|S|1
+Best Manager: m-club-5e569be97bd3caa3 Edin Terzic (S, 1위). Ancelotti와 같은 S, 전력·기대치 대비 성과 비중 때문에 Terzic 우선.
+Competition Top Class 157명 (S/A+/A/A-), 신규 32: ucl-2023-24-psv-walterbenitez-19930119, ucl-2023-24-inter-stefandevrij-19920205, ucl-2023-24-inter-francescoacerbi-19880210, ucl-2023-24-bayern-dayotupamecano-19981027, ucl-2023-24-bayern-ericdier-19940115, ucl-2023-24-realmadrid-davidalaba-19920624, ucl-2023-24-leipzig-castellolukeba-20021217, ucl-2023-24-atleti-josemariagimenez-19950120, ucl-2023-24-psg-nunomendes-20020619, ucl-2023-24-mancity-nathanake-19950218, ucl-2023-24-psv-serginodest-20001103, ucl-2023-24-bayern-noussairmazraoui-19971114, ucl-2023-24-arsenal-oleksandrzinchenko-19961215, ucl-2023-24-leipzig-benjaminhenrichs-19970223, ucl-2023-24-mancity-ricolewis-20041121, ucl-2023-24-inter-matteodarmian-19891202, ucl-2023-24-inter-denzeldumfries-19960418, ucl-2023-24-arsenal-jorginho-19911220, ucl-2023-24-napoli-piotrzielinski-19940520, ucl-2023-24-realmadrid-brahimdiaz-19990803, ucl-2023-24-bayern-thomasmuller-19890913, ucl-2023-24-leipzig-daniolmo-19980507, ucl-2023-24-dortmund-marcoreus-19890531, ucl-2023-24-arsenal-gabrielmartinelli-20010618, ucl-2023-24-bayern-kingsleycoman-19960613, ucl-2023-24-mancity-jackgrealish-19950910, ucl-2023-24-barcelona-joaofelix-19991110, ucl-2023-24-barcelona-ferrantorres-20000229, ucl-2023-24-mancity-jeremydoku-20020527, ucl-2023-24-psg-bradleybarcola-20020902, ucl-2023-24-realsociedad-takefusakubo-20010604, ucl-2023-24-inter-marcusthuram-19970806; 제외 4: ucl-2023-24-copenhagen-lukaslerager-19930712, ucl-2023-24-arsenal-kaihavertz-19990611, ucl-2023-24-psv-jordanteze-19990930, ucl-2023-24-lazio-luisalberto-19920928; 최종 ID: ucl-2023-24-dortmund-gregorkobel-19971206, ucl-2023-24-mancity-ederson-19930817, ucl-2023-24-inter-yannsommer-19881217, ucl-2023-24-bayern-manuelneuer-19860327, ucl-2023-24-porto-diogocosta-19990919, ucl-2023-24-atleti-janoblak-19930107, ucl-2023-24-realmadrid-andriylunin-19990211, ucl-2023-24-psg-gianluigidonnarumma-19990225, ucl-2023-24-arsenal-davidraya-19950915, ucl-2023-24-barcelona-marcandreterstegen-19920430, ucl-2023-24-realsociedad-alexremiro-19950324, ucl-2023-24-lazio-ivanprovedel-19940317, ucl-2023-24-copenhagen-kamilgrabara-19990108, ucl-2023-24-psv-walterbenitez-19930119, ucl-2023-24-realmadrid-antoniorudiger-19930303, ucl-2023-24-dortmund-matshummels-19881216, ucl-2023-24-mancity-rubendias-19970514, ucl-2023-24-arsenal-williamsaliba-20010324, ucl-2023-24-inter-alessandrobastoni-19990413, ucl-2023-24-arsenal-gabrielmagalhaes-19971219, ucl-2023-24-dortmund-nicoschlotterbeck-19991201, ucl-2023-24-psg-marquinhos-19940514, ucl-2023-24-mancity-manuelakanji-19950719, ucl-2023-24-inter-benjaminpavard-19960328, ucl-2023-24-porto-pepe-19830226, ucl-2023-24-barcelona-ronaldaraujo-19990307, ucl-2023-24-bayern-matthijsdeligt-19990812, ucl-2023-24-mancity-johnstones-19940528, ucl-2023-24-realmadrid-nachofernandez-19900118, ucl-2023-24-bayern-kimminjae-19961115, ucl-2023-24-inter-stefandevrij-19920205, ucl-2023-24-inter-francescoacerbi-19880210, ucl-2023-24-atleti-axelwitsel-19890112, ucl-2023-24-realsociedad-igorzubeldia-19970330, ucl-2023-24-realsociedad-robinlenormand-19961111, ucl-2023-24-atleti-mariohermoso-19950618, ucl-2023-24-bayern-dayotupamecano-19981027, ucl-2023-24-bayern-ericdier-19940115, ucl-2023-24-realmadrid-davidalaba-19920624, ucl-2023-24-leipzig-mohamedsimakan-20000503, ucl-2023-24-leipzig-castellolukeba-20021217, ucl-2023-24-atleti-josemariagimenez-19950120, ucl-2023-24-mancity-joskogvardiol-20020123, ucl-2023-24-barcelona-joaocancelo-19940527, ucl-2023-24-realmadrid-ferlandmendy-19950608, ucl-2023-24-inter-federicodimarco-19971110, ucl-2023-24-dortmund-ianmaatsen-20020310, ucl-2023-24-bayern-alphonsodavies-20001102, ucl-2023-24-psg-lucashernandez-19960214, ucl-2023-24-atleti-samuellino-19991223, ucl-2023-24-leipzig-davidraum-19980422, ucl-2023-24-psg-nunomendes-20020619, ucl-2023-24-mancity-nathanake-19950218, ucl-2023-24-psv-serginodest-20001103, ucl-2023-24-bayern-noussairmazraoui-19971114, ucl-2023-24-arsenal-oleksandrzinchenko-19961215, ucl-2023-24-realmadrid-danicarvajal-19920111, ucl-2023-24-bayern-joshuakimmich-19950208, ucl-2023-24-psg-achrafhakimi-19981104, ucl-2023-24-arsenal-benwhite-19971008, ucl-2023-24-mancity-kylewalker-19900528, ucl-2023-24-barcelona-juleskounde-19981112, ucl-2023-24-dortmund-julianryerson-19971117, ucl-2023-24-napoli-giovannidilorenzo-19930804, ucl-2023-24-atleti-nahuelmolina-19980406, ucl-2023-24-leipzig-benjaminhenrichs-19970223, ucl-2023-24-mancity-ricolewis-20041121, ucl-2023-24-inter-matteodarmian-19891202, ucl-2023-24-inter-denzeldumfries-19960418, ucl-2023-24-mancity-rodri-19960622, ucl-2023-24-realmadrid-tonikroos-19900104, ucl-2023-24-arsenal-declanrice-19990114, ucl-2023-24-inter-hakancalhanoglu-19940208, ucl-2023-24-realmadrid-aurelientchouameni-20000127, ucl-2023-24-napoli-stanislavlobotka-19941125, ucl-2023-24-realsociedad-martinzubimendi-19990202, ucl-2023-24-dortmund-emrecan-19940112, ucl-2023-24-atleti-koke-19920108, ucl-2023-24-bayern-konradlaimer-19970527, ucl-2023-24-leipzig-xaverschlager-19970928, ucl-2023-24-porto-alanvarela-20010704, ucl-2023-24-arsenal-jorginho-19911220, ucl-2023-24-psv-jerdyschouten-19970112, ucl-2023-24-realmadrid-federicovalverde-19980722, ucl-2023-24-psg-vitinha-20000213, ucl-2023-24-inter-nicolobarella-19970207, ucl-2023-24-barcelona-ilkaygundogan-19901024, ucl-2023-24-dortmund-marcelsabitzer-19940317, ucl-2023-24-realsociedad-mikelmerino-19960622, ucl-2023-24-realmadrid-eduardocamavinga-20021110, ucl-2023-24-psg-warrenzaireemery-20060308, ucl-2023-24-realmadrid-lukamodric-19850909, ucl-2023-24-barcelona-frenkiedejong-19970512, ucl-2023-24-realsociedad-braismendez-19970107, ucl-2023-24-bayern-leongoretzka-19950206, ucl-2023-24-inter-henrikhmkhitaryan-19890121, ucl-2023-24-atleti-rodrigodepaul-19940524, ucl-2023-24-napoli-piotrzielinski-19940520, ucl-2023-24-barcelona-pedri-20021125, ucl-2023-24-psg-fabianruiz-19960403, ucl-2023-24-psv-joeyveerman-19981119, ucl-2023-24-napoli-andrefrankzamboanguissa-19951116, ucl-2023-24-atleti-marcosllorente-19950130, ucl-2023-24-realmadrid-judebellingham-20030629, ucl-2023-24-mancity-philfoden-20000528, ucl-2023-24-mancity-kevindebruyne-19910628, ucl-2023-24-bayern-jamalmusiala-20030226, ucl-2023-24-arsenal-martindegaard-19981217, ucl-2023-24-leipzig-xavisimons-20030421, ucl-2023-24-dortmund-julianbrandt-19960502, ucl-2023-24-realmadrid-brahimdiaz-19990803, ucl-2023-24-porto-pepe-19970224, ucl-2023-24-bayern-thomasmuller-19890913, ucl-2023-24-leipzig-daniolmo-19980507, ucl-2023-24-dortmund-marcoreus-19890531, ucl-2023-24-realmadrid-viniciusjunior-20000712, ucl-2023-24-porto-galeno-19971022, ucl-2023-24-napoli-khvichakvaratskhelia-20010212, ucl-2023-24-arsenal-leandrotrossard-19941204, ucl-2023-24-arsenal-gabrielmartinelli-20010618, ucl-2023-24-bayern-kingsleycoman-19960613, ucl-2023-24-mancity-jackgrealish-19950910, ucl-2023-24-dortmund-karimadeyemi-20020118, ucl-2023-24-barcelona-joaofelix-19991110, ucl-2023-24-barcelona-ferrantorres-20000229, ucl-2023-24-mancity-jeremydoku-20020527, ucl-2023-24-psg-bradleybarcola-20020902, ucl-2023-24-arsenal-bukayosaka-20010905, ucl-2023-24-realmadrid-rodrygo-20010109, ucl-2023-24-mancity-bernardosilva-19940810, ucl-2023-24-bayern-leroysane-19960111, ucl-2023-24-psg-ousmanedembele-19970515, ucl-2023-24-barcelona-raphinha-19961214, ucl-2023-24-psv-johanbakayoko-20030420, ucl-2023-24-barcelona-lamineyamal-20070713, ucl-2023-24-dortmund-jadonsancho-20000325, ucl-2023-24-realsociedad-takefusakubo-20010604, ucl-2023-24-copenhagen-mohamedelyounoussi-19940804, ucl-2023-24-bayern-harrykane-19930728, ucl-2023-24-psg-kylianmbappe-19981220, ucl-2023-24-mancity-erlinghaaland-20000721, ucl-2023-24-atleti-antoinegriezmann-19910321, ucl-2023-24-inter-lautaromartinez-19970822, ucl-2023-24-arsenal-gabrieljesus-19970403, ucl-2023-24-napoli-victorosimhen-19981229, ucl-2023-24-barcelona-robertlewandowski-19880821, ucl-2023-24-mancity-julianalvarez-20000131, ucl-2023-24-dortmund-niclasfullkrug-19930209, ucl-2023-24-atleti-alvaromorata-19921023, ucl-2023-24-leipzig-loisopenda-20000216, ucl-2023-24-porto-evanilson-19991006, ucl-2023-24-realmadrid-joselu-19900327, ucl-2023-24-lazio-ciroimmobile-19900220, ucl-2023-24-psv-luukdejong-19900827, ucl-2023-24-porto-mehditaremi-19920718, ucl-2023-24-inter-marcusthuram-19970806, ucl-2023-24-realsociedad-mikeloyarzabal-19970421
+World Collection 대회 후보 연계 (S/A+, 기존 적용 UECL 사례의 규칙): 34명, 신규 10: ucl-2023-24-mancity-ederson-19930817, ucl-2023-24-mancity-rubendias-19970514, ucl-2023-24-inter-alessandrobastoni-19990413, ucl-2023-24-mancity-joskogvardiol-20020123, ucl-2023-24-barcelona-joaocancelo-19940527, ucl-2023-24-inter-hakancalhanoglu-19940208, ucl-2023-24-inter-nicolobarella-19970207, ucl-2023-24-mancity-kevindebruyne-19910628, ucl-2023-24-mancity-bernardosilva-19940810, ucl-2023-24-inter-lautaromartinez-19970822; 제외 6: ucl-2023-24-arsenal-martindegaard-19981217, ucl-2023-24-atleti-janoblak-19930107, ucl-2023-24-atleti-samuellino-19991223, ucl-2023-24-dortmund-ianmaatsen-20020310, ucl-2023-24-dortmund-marcelsabitzer-19940317, ucl-2023-24-barcelona-raphinha-19961214; 최종 대회 후보 ID: ucl-2023-24-dortmund-gregorkobel-19971206, ucl-2023-24-mancity-ederson-19930817, ucl-2023-24-realmadrid-antoniorudiger-19930303, ucl-2023-24-dortmund-matshummels-19881216, ucl-2023-24-mancity-rubendias-19970514, ucl-2023-24-arsenal-williamsaliba-20010324, ucl-2023-24-inter-alessandrobastoni-19990413, ucl-2023-24-mancity-joskogvardiol-20020123, ucl-2023-24-barcelona-joaocancelo-19940527, ucl-2023-24-realmadrid-danicarvajal-19920111, ucl-2023-24-bayern-joshuakimmich-19950208, ucl-2023-24-psg-achrafhakimi-19981104, ucl-2023-24-mancity-rodri-19960622, ucl-2023-24-realmadrid-tonikroos-19900104, ucl-2023-24-arsenal-declanrice-19990114, ucl-2023-24-inter-hakancalhanoglu-19940208, ucl-2023-24-realmadrid-federicovalverde-19980722, ucl-2023-24-psg-vitinha-20000213, ucl-2023-24-inter-nicolobarella-19970207, ucl-2023-24-barcelona-ilkaygundogan-19901024, ucl-2023-24-realmadrid-judebellingham-20030629, ucl-2023-24-mancity-philfoden-20000528, ucl-2023-24-mancity-kevindebruyne-19910628, ucl-2023-24-bayern-jamalmusiala-20030226, ucl-2023-24-realmadrid-viniciusjunior-20000712, ucl-2023-24-porto-galeno-19971022, ucl-2023-24-arsenal-bukayosaka-20010905, ucl-2023-24-realmadrid-rodrygo-20010109, ucl-2023-24-mancity-bernardosilva-19940810, ucl-2023-24-bayern-harrykane-19930728, ucl-2023-24-psg-kylianmbappe-19981220, ucl-2023-24-mancity-erlinghaaland-20000721, ucl-2023-24-atleti-antoinegriezmann-19910321, ucl-2023-24-inter-lautaromartinez-19970822. 실제 전역 후보 유지 여부는 다른 대회 자격과 기존 파생 규칙을 합산하여 결정, 독립 World 최종 평가 변경 금지.
+주요 근거: Kobel 선방 및 전 시즌 주전 안정성으로 GK 1위, Lunin의 맨시티전 방어와 승부차기 기여는 A, 적은 이전 표본을 고려. Rüdiger의 대인수비·커버 및 Hummels의 빌드업과 박스 방어, Dias의 지난 시즌 지속성, Saliba의 안정성, Bastoni의 전진성. Gvardiol의 빌드업·전환 및 2022-23 라이프치히 경험을 Maatsen의 한정된 반시즌 출전보다 높임; Cancelo의 기회 창출과 이전 두 시즌 지속성 반영하되 수비 밸런스를 고려해 XI에서 Gvardiol 선택. Carvajal의 공수 균형과 큰 경기 영향력, Kimmich의 중원-풀백 전환 및 출전 안정성. Rodri(현 시즌 FotMob 8.08, 2022-23 대회 MVP), Kroos의 압박 탈출·전개 및 Valverde의 커버와 전진을 S. Valverde도 S이나 Rodri-Kroos-Bellingham의 압박 저항과 전진·공격 밸런스 고려해 CM 슬롯은 Kroos. Vitinha의 PSG 전개, Barella와 Gündogan의 과거 시즌 강점, Sabitzer의 압박·5도움과 Merino의 공수 기여. Bellingham의 4골 5도움과 박스 진입 및 Dortmund 이전 시즌, Foden의 5골 3도움과 높은 평점. De Bruyne은 당해 202분으로 S를 제한하지만 이전 두 시즌 창출과 당해 짧은 시간 기여 A+. Vini 6골 5도움 및 UEFA MVP, 이전 두 시즌 반복된 영향력 S. Galeno의 5골 4도움 및 FotMob 상위 평점은 A+, 장기간 세계 최정상급 근거 부족. Saka 4골 4도움과 이전 국내·유럽 무대 역할, Rodrygo의 지속성과 Bernardo의 전술 기여 A+. Kane 8골 4도움, Mbappe 8골, Haaland의 전 시즌 12골과 당해 6골, Griezmann 6골 1도움과 연결·압박·이전 시즌의 꾸준함으로 S. Kane은 창출과 득점 균형에서 ST XI 우선. Jesus와 Alvarez의 효율은 높으나 출전량 및 주전 지속성 제한. Haller의 제한된 당해 시간은 이전 Ajax 활약을 무효화하지 않되 C+로 평가. 제한된 후보의 실질 기여와 경기 투입 역할에 따라 B~C+를 구분; D 부여 없음.
+실제 확인 출처:
+https://www.uefa.com/uefachampionsleague/history/seasons/2024/statistics/
+https://www.uefa.com/uefachampionsleague/news/028e-1b0b073031ef-cb7193efc2dc-1000--2023-24-team-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/028e-1b0b054fab71-50d454377428-1000--vinicius-junior-named-2023-24-uefa-champions-league-playe/
+https://www.uefa.com/news-media/news/0290-1bb67e814cd7-efcec6f408f4-1000--expert-analysis-in-2023-24-uefa-technical-reports/
+https://www.uefa.com/uefachampionsleague/news/028c-1ab88d1dbff7-a3a7970115ff-1000--insights-in-game-management/
+https://www.uefa.com/uefachampionsleague/news/028e-1b0b8f0dfe11-7221a1d0c10b-1000--in-the-zone-how-madrid-turned-the-tide-on-dortmund/
+https://www.fotmob.com/leagues/42/stats/season/20961/players/rating/champions-league
+https://www.uefa.com/uefachampionsleague/news/0287-198eca20b462-828fa062f9df-1000--who-qualified-for-the-last-16/
+https://www.uefa.com/uefachampionsleague/news/0288-19b1a932170d-2ad29e93fd75-1000--champions-league-round-of-16-meet-the-teams/
+https://www.uefa.com/uefachampionsleague/news/028a-1a200aed021e-8fa76c25c063-1000--napoli-vs-barcelona-champions-league-round-of-16-first-leg/
+https://www.uefa.com/uefachampionsleague/news/0282-183b47300272-09e23ed6220b-1000/
+https://www.uefa.com/uefachampionsleague/news/0275-154650014aef-02a394f30379-1000--202122-uefa-champions-league-team-of-the-season/
+https://www.uefa.com/uefachampionsleague/history/seasons/2023/statistics/
+https://www.uefa.com/uefachampionsleague/news/0284-18c4875c5c5b-4bb185955cb9-1000--technical-report-overview/
+https://fbref.com/en/comps/8/2023-2024/stats/Champions-League-Stats
+https://fbref.com/en/squads/054efa67/2023-2024/c8/Bayern-Munich-Stats-Champions-League
+https://datencenter.dfb.de/en/data-center/people/eric-dier/player
+https://fbref.com/en/squads/e2d8892c/2023-2024/c8/Paris-Saint-Germain-Stats-Champions-League
+https://fbref.com/en/squads/18050b20/2023-2024/c8/FC-Copenhagen-Stats-Champions-League
+https://fbref.com/en/squads/18bb7c10/2023-2024/c8/Arsenal-Stats-Champions-League
+https://www.uefa.com/uefachampionsleague/news/0285-19022e895aa0-d3a628ed3023-1000--champions-league-matchday-1-starting-line-ups/
+https://www.uefa.com/uefachampionsleague/news/028a-1a2a0075d134-5090bb26faad-1000--champions-league-round-of-16-first-legs-all-the-starting-line-ups/
+https://www.uefa.com/uefachampionsleague/news/0287-198f2a13c56b-71169e900b09-1000--champions-league-matchday-5-starting-line-ups/
+https://www.uefa.com/uefachampionsleague/news/028b-1a541dbe11dd-a06c876cbe19-1000--champions-league-round-of-16-second-legs-possible-line-up/
+https://www.uefa.com/uefachampionsleague/news/0287-1965075bfc99-0cb7f90577f8-1000--champions-league-matchday-4-starting-line-ups/
+https://www.uefa.com/uefachampionsleague/news/0286-19488b5fa2b1-e54b56e69982-1000--champions-league-matchday-3-starting-line-ups/
+https://www.uefa.com/uefachampionsleague/news/0288-19ab3003d173-09733bede7eb-1000--starting-and-possible-line-ups-team-news/
+https://www.uefa.com/uefachampionsleague/news/028c-1a9d3d2281c3-0ed9e0742797-1000--report-madrid-and-city-draw-classic/
+https://www.uefa.com/uefachampionsleague/news/028c-1aad6a5c7b4a-4c4a76ccd847-1000--manchester-city-1-1-real-madrid-agg-4-4-aet-3-4-pens-real-/
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2021-22.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/audit/uecl-2023-24-final-evaluation-20261210.txt
+수정 전담 GPT: 1 최신 main과 확정값 대조 2 확정값만 반영(재평가 금지) 3 관련 파생 데이터 동기화 4 기존 정상 데이터와 다른 대회 보호 5 정합성·티어·포지션 순위·Best XI 및 감독 검증 6 테스트 7 커밋/PR 8 main 병합 9 기존 GitHub Pages 배포 10 실제 반영 및 배포 확인. 시즌 ID와 글로벌 인물 ID를 구별하고 기존 공식 경기 기록·타 대회·World 최종 독립 평가를 보호.

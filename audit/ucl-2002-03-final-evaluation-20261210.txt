@@ -1,0 +1,932 @@
+STATUS: COMPLETE
+UEFA Champions League 2002-03 | competition=ucl | season=2002-03
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+실제 수정 대상: data/ucl-2002-03.json (players, bestXi, meta.formation 및 승인/검수 메타), data/managers/ucl-2002-03.json (evaluations), data/manager-assessments.json (editions.ucl-2002-03만), data/world-index.json (meta.pendingCompetitionCandidateSync.ucl-2002-03 및 시즌의 sourceEligibilityByCompetition.ucl 등 소스 후보 자격만), scripts/build-player-directory.mjs의 기존 방식으로 파생 선수 디렉터리 재생성. data/manager-master.json과 data/player-master.json은 신원 대조용; 필요한 새 후보의 실제 신원 링크만 기존 방식에 따라 동기화. World 후보 독립 등급/순위, world-candidate-ratings.json.gz, World Best XI, World Class, Hall of Fame, World Manager 평가값 보호.
+기존 선수 292명 전수 검토: 적격 유지대상 285명 평가, 후보 제외 7명. 신규 11명 평가. 최종 평가대상 296명, 평가완료 296명, 미평가 0명. 기존 동일(position/tier/rank) 29명, 기존 변경 256명, 추가 11명, 제외 7명. 순위 변경만도 변경에 포함. 감독 대상 18명, 완료 18명, 미평가 0명; 대회별 evaluations 기존 0건 → 18건 신규, 통합 기존 18건 → 18건 독립 확정.
+적격 구단 16: {"juventus":19,"inter":19,"realmadrid":19,"milan":19,"valencia":18,"dortmund":15,"newcastle":19,"arsenal":18,"lokomotiv":16,"basel":17,"manutd":18,"ajax":20,"leverkusen":20,"barcelona":20,"roma":19,"deportivo":20}
+평가 기준: 해당 UCL 60%, 2001-02 30%, 2000-01 10%; 포지션별 경기력·출전·공격/수비·역할·동시대 평가를 정성적으로 비교. 대회 전체 157경기 본선 기준. 이전 두 시즌의 실제 활동과 알려진 동시대 역할은 가중 판단에 반영하되 기존 저장소 잠정 평가값은 정답으로 사용하지 않음. 팀 성적 자체를 선수 티어에 가산하지 않음. 자료 부족은 D 사유가 아님. 일부 하위 후보는 공통 기록 및 당시 역할로 평가했고 모든 경기 평점·개별 직전 시즌 통계·전술 포메이션 빈도를 전수 독립 검증한 것은 아님. 임의 점수·평점 생성 금지. 기존 후보 외 명백한 실제 참가 누락과 후보 정원만 수정.
+전체 확정 선수 ID | 이름 | 실제 주포지션 | 티어 | 포지션 내 순위 (적용용, 전원 포함)
+ucl-2002-03-juventus-gianluigi-buffon | Gianluigi Buffon | GK | S | 1
+ucl-2002-03-inter-francesco-toldo | Francesco Toldo | GK | A+ | 2
+ucl-2002-03-realmadrid-iker-casillas | Iker Casillas | GK | A+ | 3
+ucl-2002-03-milan-dida | Dida | GK | A+ | 4
+ucl-2002-03-valencia-santiago-canizares | Santiago Cañizares | GK | A+ | 5
+ucl-2002-03-dortmund-jens-lehmann | Jens Lehmann | GK | A | 6
+ucl-2002-03-newcastle-shay-given | Shay Given | GK | A | 7
+ucl-2002-03-arsenal-david-seaman | David Seaman | GK | A- | 8
+ucl-2002-03-lokomotiv-sergei-ovchinnikov | Sergei Ovchinnikov | GK | A- | 9
+ucl-2002-03-basel-pascal-zuberbuhler | Pascal Zuberbühler | GK | A- | 10
+ucl-2002-03-manutd-fabien-barthez | Fabien Barthez | GK | B+ | 11
+ucl-2002-03-ajax-bogdan-lobont | Bogdan Lobonț | GK | B+ | 12
+ucl-2002-03-leverkusen-hans-jorg-butt | Hans-Jörg Butt | GK | B+ | 13
+ucl-2002-03-barcelona-roberto-bonano | Roberto Bonano | GK | B+ | 14
+ucl-2002-03-roma-francesco-antonioli | Francesco Antonioli | GK | B+ | 15
+ucl-2002-03-deportivo-juanmi-garcia | Juanmi García | GK | B | 16
+ucl-2002-03-ajax-joey-didulica | Joey Didulica | GK | B | 17
+ucl-2002-03-milan-christian-abbiati | Christian Abbiati | GK | B | 18
+ucl-2002-03-barcelona-victor-valdes | Víctor Valdés | GK | B | 19
+ucl-2002-03-roma-ivan-pelizzoli | Ivan Pelizzoli | GK | B | 20
+ucl-2002-03-deportivo-jose-francisco-molina | José Francisco Molina | GK | B- | 21
+ucl-2002-03-juventus-antonio-chimenti | Antonio Chimenti | GK | B- | 22
+ucl-2002-03-newcastle-steve-harper | Steve Harper | GK | B- | 23
+ucl-2002-03-realmadrid-cesar-sanchez | César Sánchez | GK | B- | 24
+ucl-2002-03-manutd-roy-carroll | Roy Carroll | GK | B- | 25
+ucl-2002-03-arsenal-stuart-taylor | Stuart Taylor | GK | B- | 26
+ucl-2002-03-milan-alessandro-nesta | Alessandro Nesta | CB | S | 1
+ucl-2002-03-milan-paolo-maldini | Paolo Maldini | CB | A+ | 2
+ucl-2002-03-valencia-roberto-ayala | Roberto Ayala | CB | A+ | 3
+ucl-2002-03-inter-fabio-cannavaro | Fabio Cannavaro | CB | A+ | 4
+ucl-2002-03-barcelona-carles-puyol | Carles Puyol | CB | A | 5
+ucl-2002-03-arsenal-sol-campbell | Sol Campbell | CB | A | 6
+ucl-2002-03-ajax-cristian-chivu | Cristian Chivu | CB | A | 7
+ucl-2002-03-inter-ivan-cordoba | Iván Córdoba | CB | A | 8
+ucl-2002-03-roma-walter-samuel | Walter Samuel | CB | A | 9
+ucl-2002-03-manutd-rio-ferdinand | Rio Ferdinand | CB | A | 10
+ucl-2002-03-realmadrid-ivan-helguera | Iván Helguera | CB | A | 11
+ucl-2002-03-juventus-paolo-montero | Paolo Montero | CB | A- | 12
+ucl-2002-03-juventus-ciro-ferrara | Ciro Ferrara | CB | A- | 13
+ucl-2002-03-inter-marco-materazzi | Marco Materazzi | CB | A- | 14
+ucl-2002-03-barcelona-frank-de-boer | Frank de Boer | CB | A- | 15
+ucl-2002-03-leverkusen-lucio | Lúcio | CB | A- | 16
+ucl-2002-03-manutd-mikael-silvestre | Mikaël Silvestre | CB | A- | 17
+ucl-2002-03-dortmund-christoph-metzelder | Christoph Metzelder | CB | A- | 18
+ucl-2002-03-dortmund-christian-worns | Christian Wörns | CB | A- | 19
+ucl-2002-03-basel-murat-yakin | Murat Yakin | CB | A- | 20
+ucl-2002-03-deportivo-noureddine-naybet | Noureddine Naybet | CB | A- | 21
+ucl-2002-03-valencia-mauricio-pellegrino | Mauricio Pellegrino | CB | B+ | 22
+ucl-2002-03-lokomotiv-sergei-ignashevich | Sergei Ignashevich | CB | B+ | 23
+ucl-2002-03-arsenal-martin-keown | Martin Keown | CB | B+ | 24
+ucl-2002-03-realmadrid-fernando-hierro | Fernando Hierro | CB | B+ | 25
+ucl-2002-03-juventus-igor-tudor | Igor Tudor | CB | B+ | 26
+ucl-2002-03-manutd-wes-brown | Wes Brown | CB | B+ | 27
+ucl-2002-03-ajax-petri-pasanen | Petri Pasanen | CB | B+ | 28
+ucl-2002-03-ajax-andre-bergdolmo | André Bergdølmo | CB | B+ | 29
+ucl-2002-03-roma-jonathan-zebina | Jonathan Zebina | CB | B+ | 30
+ucl-2002-03-newcastle-andy-o-brien | Andy O'Brien | CB | B+ | 31
+ucl-2002-03-lokomotiv-dmitri-sennikov | Dmitri Sennikov | CB | B+ | 32
+ucl-2002-03-basel-marco-zwyssig | Marco Zwyssig | CB | B+ | 33
+ucl-2002-03-realmadrid-francisco-pavon | Francisco Pavón | CB | B | 34
+ucl-2002-03-arsenal-pascal-cygan | Pascal Cygan | CB | B | 35
+ucl-2002-03-valencia-carlos-marchena | Carlos Marchena | CB | B | 36
+ucl-2002-03-deportivo-cesar-martin | César Martín | CB | B | 37
+ucl-2002-03-leverkusen-boris-zivkovic | Boris Živković | CB | B | 38
+ucl-2002-03-newcastle-nikolaos-dabizas | Nikolaos Dabizas | CB | B | 39
+ucl-2002-03-newcastle-titus-bramble | Titus Bramble | CB | B | 40
+ucl-2002-03-lokomotiv-gennadi-nizhegorodov | Gennadi Nizhegorodov | CB | B | 41
+ucl-2002-03-lokomotiv-dmitri-pashinin | Oleg Pashinin | CB | B | 42
+ucl-2002-03-leverkusen-juan | Juan Silveira dos Santos | CB | B | 43
+ucl-2002-03-deportivo-donato | Donato | CB | B | 44
+ucl-2002-03-juventus-mark-iuliano | Mark Iuliano | CB | B | 45
+ucl-2002-03-dortmund-ahmed-madouni | Ahmed Madouni | CB | B | 46
+ucl-2002-03-manutd-laurent-blanc | Laurent Blanc | CB | B | 47
+ucl-2002-03-deportivo-jorge-andrade | Jorge Andrade | CB | B | 48
+ucl-2002-03-leverkusen-pawel-kaluzny | Radosław Kałużny | CB | B | 49
+ucl-2002-03-leverkusen-cris | Cris | CB | B- | 50
+ucl-2002-03-leverkusen-thomas-kleine | Thomas Kleine | CB | B- | 51
+ucl-2002-03-basel-alexandre-quennoz | Alexandre Quennoz | CB | B- | 52
+ucl-2002-03-roma-traianos-dellas | Traianos Dellas | CB | B- | 53
+ucl-2002-03-roma-aldair | Aldair | CB | B- | 54
+ucl-2002-03-milan-martin-laursen | Martin Laursen | CB | B- | 55
+ucl-2002-03-barcelona-patrik-andersson | Patrik Andersson | CB | B- | 56
+ucl-2002-03-milan-roque-junior | Roque Júnior | CB | C+ | 57
+ucl-2002-03-barcelona-philippe-christanval | Philippe Christanval | CB | C+ | 58
+ucl-2002-03-realmadrid-roberto-carlos | Roberto Carlos | LB | S | 1
+ucl-2002-03-juventus-gianluca-zambrotta | Gianluca Zambrotta | LB | A | 2
+ucl-2002-03-arsenal-ashley-cole | Ashley Cole | LB | A | 3
+ucl-2002-03-valencia-amedeo-carboni | Amedeo Carboni | LB | A- | 4
+ucl-2002-03-milan-kakha-kaladze | Kakha Kaladze | LB | A- | 5
+ucl-2002-03-dortmund-dede | Dedê | LB | A- | 6
+ucl-2002-03-manutd-john-o-shea | John O'Shea | LB | A- | 7
+ucl-2002-03-roma-vincent-candela | Vincent Candela | LB | B+ | 8
+ucl-2002-03-deportivo-enrique-romero | Enrique Romero | LB | B+ | 9
+ucl-2002-03-deportivo-joan-capdevila | Joan Capdevila | LB | B+ | 10
+ucl-2002-03-basel-thimothee-atouba | Thimothée Atouba | LB | B+ | 11
+ucl-2002-03-leverkusen-diego-placente | Diego Placente | LB | B+ | 12
+ucl-2002-03-ajax-maxwell | Maxwell | LB | B+ | 13
+ucl-2002-03-inter-francesco-coco | Francesco Coco | LB | B+ | 14
+ucl-2002-03-milan-serginho | Serginho | LB | B+ | 15
+ucl-2002-03-newcastle-olivier-bernard | Olivier Bernard | LB | B | 16
+ucl-2002-03-barcelona-fernando-navarro | Fernando Navarro | LB | B | 17
+ucl-2002-03-lokomotiv-jacob-lekgetho | Jacob Lekgetho | LB | B | 18
+ucl-2002-03-ajax-john-o-brien | John O'Brien | LB | B | 19
+ucl-2002-03-valencia-fabio-aurelio | Fábio Aurélio | LB | B | 20
+ucl-2002-03-arsenal-giovanni-van-bronckhorst | Giovanni van Bronckhorst | LB | B | 21
+ucl-2002-03-dortmund-jorg-heinrich | Jörg Heinrich | LB | B | 22
+ucl-2002-03-inter-giovanni-pasquale | Giovanni Pasquale | LB | B | 23
+ucl-2002-03-ajax-jelle-van-damme | Jelle Van Damme | LB | B | 24
+ucl-2002-03-juventus-gianluca-pessotto | Gianluca Pessotto | LB | B | 25
+ucl-2002-03-roma-leandro-cufre | Leandro Cufré | LB | B- | 26
+ucl-2002-03-basel-gregory-duruz | Grégory Duruz | LB | B- | 27
+ucl-2002-03-newcastle-robbie-elliott | Robbie Elliott | LB | B- | 28
+ucl-2002-03-inter-javier-zanetti | Javier Zanetti | RB | A+ | 1
+ucl-2002-03-juventus-lilian-thuram | Lilian Thuram | RB | A+ | 2
+ucl-2002-03-ajax-hatem-trabelsi | Hatem Trabelsi | RB | A | 3
+ucl-2002-03-realmadrid-michel-salgado | Míchel Salgado | RB | A | 4
+ucl-2002-03-roma-cafu | Cafu | RB | A | 5
+ucl-2002-03-manutd-gary-neville | Gary Neville | RB | A- | 6
+ucl-2002-03-roma-christian-panucci | Christian Panucci | RB | A- | 7
+ucl-2002-03-arsenal-lauren | Lauren | RB | A- | 8
+ucl-2002-03-milan-alessandro-costacurta | Alessandro Costacurta | RB | A- | 9
+ucl-2002-03-valencia-curro-torres | Curro Torres | RB | A- | 10
+ucl-2002-03-barcelona-michael-reiziger | Michael Reiziger | RB | B+ | 11
+ucl-2002-03-milan-dario-simic | Dario Šimić | RB | B+ | 12
+ucl-2002-03-newcastle-aaron-hughes | Aaron Hughes | RB | B+ | 13
+ucl-2002-03-lokomotiv-vadim-evseev | Vadim Evseev | RB | B+ | 14
+ucl-2002-03-juventus-alessandro-birindelli | Alessandro Birindelli | RB | B+ | 15
+ucl-2002-03-valencia-anthony-reveillere | Anthony Réveillère | RB | B+ | 16
+ucl-2002-03-deportivo-lionel-scaloni | Lionel Scaloni | RB | B+ | 17
+ucl-2002-03-newcastle-andy-griffin | Andy Griffin | RB | B+ | 18
+ucl-2002-03-dortmund-evanilson | Evanílson | RB | B | 19
+ucl-2002-03-dortmund-stefan-reuter | Stefan Reuter | RB | B | 20
+ucl-2002-03-manutd-phil-neville | Phil Neville | RB | B | 21
+ucl-2002-03-basel-bernt-haas | Bernt Haas | RB | B | 22
+ucl-2002-03-deportivo-hector-berenguel | Héctor Berenguel | RB | B | 23
+ucl-2002-03-leverkusen-christian-preu | Christoph Preuß | RB | B- | 24
+ucl-2002-03-realmadrid-claude-makelele | Claude Makélélé | DM | A+ | 1
+ucl-2002-03-valencia-david-albelda | David Albelda | DM | A | 2
+ucl-2002-03-roma-emerson | Emerson | DM | A | 3
+ucl-2002-03-milan-andrea-pirlo | Andrea Pirlo | DM | A | 4
+ucl-2002-03-arsenal-gilberto-silva | Gilberto Silva | DM | A | 5
+ucl-2002-03-juventus-alessio-tacchinardi | Alessio Tacchinardi | DM | A | 6
+ucl-2002-03-manutd-roy-keane | Roy Keane | DM | A- | 7
+ucl-2002-03-deportivo-mauro-silva | Mauro Silva | DM | A- | 8
+ucl-2002-03-barcelona-phillip-cocu | Phillip Cocu | DM | A- | 9
+ucl-2002-03-ajax-tomas-galasek | Tomáš Galásek | DM | A- | 10
+ucl-2002-03-barcelona-thiago-motta | Thiago Motta | DM | B+ | 11
+ucl-2002-03-dortmund-sebastian-kehl | Sebastian Kehl | DM | B+ | 12
+ucl-2002-03-inter-luigi-di-biagio | Luigi Di Biagio | DM | B+ | 13
+ucl-2002-03-manutd-nicky-butt | Nicky Butt | DM | B+ | 14
+ucl-2002-03-lokomotiv-dmitri-maminov | Vladimir Maminov | DM | B+ | 15
+ucl-2002-03-milan-massimo-ambrosini | Massimo Ambrosini | DM | B+ | 16
+ucl-2002-03-basel-mario-cantaluppi | Mario Cantaluppi | DM | B+ | 17
+ucl-2002-03-leverkusen-carsten-ramelow | Carsten Ramelow | DM | B+ | 18
+ucl-2002-03-inter-cristiano-zanetti | Cristiano Zanetti | DM | B | 19
+ucl-2002-03-inter-matias-almeyda | Matías Almeyda | DM | B | 20
+ucl-2002-03-realmadrid-flavio-conceicao | Flávio Conceição | DM | B | 21
+ucl-2002-03-leverkusen-hanno-balitsch | Hanno Balitsch | DM | B | 22
+ucl-2002-03-deportivo-aldo-duscher | Aldo Duscher | DM | B | 23
+ucl-2002-03-ajax-abubakari-yakubu | Abubakari Yakubu | DM | B | 24
+ucl-2002-03-lokomotiv-yuri-drozdov | Yuri Drozdov | DM | B | 25
+ucl-2002-03-basel-benjamin-huggel | Benjamin Huggel | DM | B- | 26
+ucl-2002-03-arsenal-patrick-vieira | Patrick Vieira | CM | A+ | 1
+ucl-2002-03-juventus-edgar-davids | Edgar Davids | CM | A | 2
+ucl-2002-03-manutd-paul-scholes | Paul Scholes | CM | A | 3
+ucl-2002-03-valencia-ruben-baraja | Rubén Baraja | CM | A | 4
+ucl-2002-03-milan-clarence-seedorf | Clarence Seedorf | CM | A | 5
+ucl-2002-03-barcelona-xavi-hernandez | Xavi Hernández | CM | A | 6
+ucl-2002-03-milan-gennaro-gattuso | Gennaro Gattuso | CM | A | 7
+ucl-2002-03-manutd-juan-sebastian-veron | Juan Sebastián Verón | CM | A | 8
+ucl-2002-03-dortmund-torsten-frings | Torsten Frings | CM | A- | 9
+ucl-2002-03-newcastle-gary-speed | Gary Speed | CM | A- | 10
+ucl-2002-03-lokomotiv-dmitri-loskov | Dmitri Loskov | CM | A- | 11
+ucl-2002-03-inter-emre-belozoglu | Emre Belözoğlu | CM | A- | 12
+ucl-2002-03-newcastle-kieron-dyer | Kieron Dyer | CM | B+ | 13
+ucl-2002-03-newcastle-jermaine-jenas | Jermaine Jenas | CM | B+ | 14
+ucl-2002-03-roma-damiano-tommasi | Damiano Tommasi | CM | B+ | 15
+ucl-2002-03-deportivo-sergio-gonzalez | Sergio González | CM | B+ | 16
+ucl-2002-03-realmadrid-guti | Guti | CM | B+ | 17
+ucl-2002-03-basel-sebastien-barberis | Sébastien Barberis | CM | B+ | 18
+ucl-2002-03-ajax-nigel-de-jong | Nigel de Jong | CM | B+ | 19
+ucl-2002-03-roma-francisco-lima | Francisco Lima | CM | B+ | 20
+ucl-2002-03-ajax-richard-witschge | Richard Witschge | CM | B+ | 21
+ucl-2002-03-barcelona-gabri | Gabri | CM | B | 22
+ucl-2002-03-realmadrid-esteban-cambiasso | Esteban Cambiasso | CM | B | 23
+ucl-2002-03-basel-ivan-ergic | Ivan Ergić | CM | B | 24
+ucl-2002-03-newcastle-hugo-viana | Hugo Viana | CM | B | 25
+ucl-2002-03-juventus-antonio-conte | Antonio Conte | CM | B | 26
+ucl-2002-03-inter-okan-buruk | Okan Buruk | CM | B- | 27
+ucl-2002-03-arsenal-ray-parlour | Ray Parlour | CM | B- | 28
+ucl-2002-03-roma-gianni-guigou | Gianni Guigou | CM | B- | 29
+ucl-2002-03-barcelona-andres-iniesta | Andrés Iniesta | CM | C+ | 30
+ucl-2002-03-juventus-pavel-nedved | Pavel Nedvěd | CAM | S | 1
+ucl-2002-03-realmadrid-zinedine-zidane | Zinédine Zidane | CAM | S | 2
+ucl-2002-03-milan-rui-costa | Rui Costa | CAM | A+ | 3
+ucl-2002-03-valencia-pablo-aimar | Pablo Aimar | CAM | A | 4
+ucl-2002-03-roma-francesco-totti | Francesco Totti | CAM | A | 5
+ucl-2002-03-dortmund-tomas-rosicky | Tomáš Rosický | CAM | A- | 6
+ucl-2002-03-ajax-rafael-van-der-vaart | Rafael van der Vaart | CAM | A- | 7
+ucl-2002-03-basel-hakan-yakin | Hakan Yakin | CAM | A- | 8
+ucl-2002-03-deportivo-juan-carlos-valeron | Juan Carlos Valerón | CAM | A- | 9
+ucl-2002-03-roma-antonio-cassano | Antonio Cassano | CAM | B+ | 10
+ucl-2002-03-leverkusen-y-ld-ray-basturk | Yıldıray Baştürk | CAM | B+ | 11
+ucl-2002-03-barcelona-juan-roman-riquelme | Juan Román Riquelme | CAM | B+ | 12
+ucl-2002-03-barcelona-luis-enrique | Luis Enrique | CAM | B+ | 13
+ucl-2002-03-ajax-jari-litmanen | Jari Litmanen | CAM | B+ | 14
+ucl-2002-03-milan-rivaldo | Rivaldo | CAM | B+ | 15
+ucl-2002-03-lokomotiv-marat-izmailov | Marat Izmailov | CAM | B+ | 16
+ucl-2002-03-inter-francesco-morfeo | Domenico Morfeo | CAM | B | 17
+ucl-2002-03-inter-stephane-dalmat | Stéphane Dalmat | CAM | B | 18
+ucl-2002-03-leverkusen-jan-simak | Jan Šimák | CAM | B | 19
+ucl-2002-03-dortmund-lars-ricken | Lars Ricken | CAM | B | 20
+ucl-2002-03-ajax-wesley-sneijder | Wesley Sneijder | CAM | B- | 21
+ucl-2002-03-manutd-ryan-giggs | Ryan Giggs | LW | A+ | 1
+ucl-2002-03-arsenal-robert-pires | Robert Pirès | LW | A | 2
+ucl-2002-03-valencia-vicente-rodriguez | Vicente Rodríguez | LW | A- | 3
+ucl-2002-03-leverkusen-marko-babic | Marko Babić | LW | A- | 4
+ucl-2002-03-newcastle-laurent-robert | Laurent Robert | LW | B+ | 5
+ucl-2002-03-ajax-steven-pienaar | Steven Pienaar | LW | B+ | 6
+ucl-2002-03-valencia-kily-gonzalez | Kily González | LW | B+ | 7
+ucl-2002-03-basel-scott-chipperfield | Scott Chipperfield | LW | B+ | 8
+ucl-2002-03-barcelona-marc-overmars | Marc Overmars | LW | B+ | 9
+ucl-2002-03-deportivo-fran-gonzalez | Fran González | LW | B+ | 10
+ucl-2002-03-realmadrid-santiago-solari | Santiago Solari | LW | B | 11
+ucl-2002-03-deportivo-albert-luque | Albert Luque | LW | B | 12
+ucl-2002-03-leverkusen-daniel-bierofka | Daniel Bierofka | LW | B | 13
+ucl-2002-03-deportivo-jose-emilio-amavisca | José Emilio Amavisca | LW | B- | 14
+ucl-2002-03-realmadrid-luis-figo | Luís Figo | RW | A+ | 1
+ucl-2002-03-manutd-david-beckham | David Beckham | RW | A+ | 2
+ucl-2002-03-leverkusen-bernd-schneider | Bernd Schneider | RW | A | 3
+ucl-2002-03-ajax-andy-van-der-meyde | Andy van der Meyde | RW | A | 4
+ucl-2002-03-arsenal-fredrik-ljungberg | Fredrik Ljungberg | RW | A- | 5
+ucl-2002-03-juventus-mauro-camoranesi | Mauro Camoranesi | RW | A- | 6
+ucl-2002-03-barcelona-gaizka-mendieta | Gaizka Mendieta | RW | A- | 7
+ucl-2002-03-manutd-ole-gunnar-solskj-r | Ole Gunnar Solskjær | RW | A- | 8
+ucl-2002-03-newcastle-nolberto-solano | Nolberto Solano | RW | B+ | 9
+ucl-2002-03-valencia-miguel-angel-angulo | Miguel Ángel Angulo | RW | B+ | 10
+ucl-2002-03-valencia-rufete | Rufete | RW | B+ | 11
+ucl-2002-03-dortmund-ewerthon | Ewerthon | RW | B+ | 12
+ucl-2002-03-arsenal-sylvain-wiltord | Sylvain Wiltord | RW | B+ | 13
+ucl-2002-03-deportivo-victor-sanchez | Víctor Sánchez | RW | B+ | 14
+ucl-2002-03-inter-sergio-conceicao | Sérgio Conceição | RW | B | 15
+ucl-2002-03-lokomotiv-julio-cesar | Julio César | RW | B | 16
+ucl-2002-03-realmadrid-steve-mcmanaman | Steve McManaman | RW | B | 17
+ucl-2002-03-basel-carlos-varela | Carlos Varela | RW | B- | 18
+ucl-2002-03-manutd-ruud-van-nistelrooy | Ruud van Nistelrooy | ST | S | 1
+ucl-2002-03-realmadrid-raul-gonzalez-blanco | Raúl González Blanco | ST | S | 2
+ucl-2002-03-arsenal-thierry-henry | Thierry Henry | ST | S | 3
+ucl-2002-03-milan-filippo-inzaghi | Filippo Inzaghi | ST | A+ | 4
+ucl-2002-03-inter-hernan-crespo | Hernán Crespo | ST | A+ | 5
+ucl-2002-03-deportivo-roy-makaay | Roy Makaay | ST | A+ | 6
+ucl-2002-03-realmadrid-ronaldo-nazario | Ronaldo Nazário | ST | A+ | 7
+ucl-2002-03-inter-christian-vieri | Christian Vieri | ST | A+ | 8
+ucl-2002-03-newcastle-alan-shearer | Alan Shearer | ST | A | 9
+ucl-2002-03-dortmund-jan-koller | Jan Koller | ST | A | 10
+ucl-2002-03-barcelona-javier-saviola | Javier Saviola | ST | A | 11
+ucl-2002-03-milan-andriy-shevchenko | Andriy Shevchenko | ST | A | 12
+ucl-2002-03-juventus-alessandro-del-piero | Alessandro Del Piero | ST | A | 13
+ucl-2002-03-juventus-david-trezeguet | David Trezeguet | ST | A | 14
+ucl-2002-03-barcelona-patrick-kluivert | Patrick Kluivert | ST | A | 15
+ucl-2002-03-ajax-zlatan-ibrahimovic | Zlatan Ibrahimović | ST | A | 16
+ucl-2002-03-valencia-john-carew | John Carew | ST | A- | 17
+ucl-2002-03-deportivo-diego-tristan | Diego Tristán | ST | A- | 18
+ucl-2002-03-basel-christian-gimenez | Christian Giménez | ST | A- | 19
+ucl-2002-03-basel-julio-rossi | Julio Rossi | ST | A- | 20
+ucl-2002-03-inter-alvaro-recoba | Álvaro Recoba | ST | A- | 21
+ucl-2002-03-newcastle-craig-bellamy | Craig Bellamy | ST | A- | 22
+ucl-2002-03-arsenal-dennis-bergkamp | Dennis Bergkamp | ST | B+ | 23
+ucl-2002-03-juventus-marco-di-vaio | Marco Di Vaio | ST | B+ | 24
+ucl-2002-03-juventus-marcelo-zalayeta | Marcelo Zalayeta | ST | B+ | 25
+ucl-2002-03-milan-jon-dahl-tomasson | Jon Dahl Tomasson | ST | B+ | 26
+ucl-2002-03-dortmund-marcio-amoroso | Márcio Amoroso | ST | B+ | 27
+ucl-2002-03-newcastle-shola-ameobi | Shola Ameobi | ST | B+ | 28
+ucl-2002-03-leverkusen-dimitar-berbatov | Dimitar Berbatov | ST | B+ | 29
+ucl-2002-03-leverkusen-oliver-neuville | Oliver Neuville | ST | B+ | 30
+ucl-2002-03-valencia-juan-sanchez | Juan Sánchez | ST | B+ | 31
+ucl-2002-03-roma-marco-delvecchio | Marco Delvecchio | ST | B+ | 32
+ucl-2002-03-leverkusen-franca | França | ST | B | 33
+ucl-2002-03-leverkusen-thomas-brdaric | Thomas Brdarić | ST | B | 34
+ucl-2002-03-valencia-mista | Mista | ST | B | 35
+ucl-2002-03-ajax-mido | Mido | ST | B | 36
+ucl-2002-03-roma-vincenzo-montella | Vincenzo Montella | ST | B | 37
+ucl-2002-03-newcastle-lomana-lualua | Lomana LuaLua | ST | B | 38
+ucl-2002-03-manutd-diego-forlan | Diego Forlán | ST | B | 39
+ucl-2002-03-realmadrid-fernando-morientes | Fernando Morientes | ST | B | 40
+ucl-2002-03-lokomotiv-james-obiorah | James Obiorah | ST | B | 41
+ucl-2002-03-lokomotiv-ruslan-pimenov | Ruslan Pimenov | ST | B | 42
+ucl-2002-03-inter-obafemi-martins | Obafemi Martins | ST | B | 43
+ucl-2002-03-barcelona-dani-garcia | Dani García | ST | B- | 44
+ucl-2002-03-arsenal-nwankwo-kanu | Nwankwo Kanu | ST | B- | 45
+ucl-2002-03-roma-gabriel-batistuta | Gabriel Batistuta | ST | B- | 46
+ucl-2002-03-realmadrid-javier-portillo | Javier Portillo | ST | B- | 47
+ucl-2002-03-lokomotiv-maksim-buznikin | Maksim Buznikin | ST | B- | 48
+ucl-2002-03-basel-herve-tum | Hervé Tum | ST | B- | 49
+ucl-2002-03-arsenal-francis-jeffers | Francis Jeffers | ST | C+ | 50
+ucl-2002-03-lokomotiv-winston-parks | Winston Parks | ST | C+ | 51
+기존 변경 목록 ID | 이름 | 기존 포지션/티어/순위 → 최종 포지션/티어/순위
+ucl-2002-03-inter-francesco-toldo | Francesco Toldo | GK/A/3 → GK/A+/2
+ucl-2002-03-realmadrid-iker-casillas | Iker Casillas | GK/A+/2 → GK/A+/3
+ucl-2002-03-milan-dida | Dida | GK/A/4 → GK/A+/4
+ucl-2002-03-valencia-santiago-canizares | Santiago Cañizares | GK/A/5 → GK/A+/5
+ucl-2002-03-dortmund-jens-lehmann | Jens Lehmann | GK/B+/9 → GK/A/6
+ucl-2002-03-newcastle-shay-given | Shay Given | GK/A-/6 → GK/A/7
+ucl-2002-03-arsenal-david-seaman | David Seaman | GK/B+/11 → GK/A-/8
+ucl-2002-03-lokomotiv-sergei-ovchinnikov | Sergei Ovchinnikov | GK/B+/14 → GK/A-/9
+ucl-2002-03-basel-pascal-zuberbuhler | Pascal Zuberbühler | GK/B+/10 → GK/A-/10
+ucl-2002-03-manutd-fabien-barthez | Fabien Barthez | GK/B+/8 → GK/B+/11
+ucl-2002-03-ajax-bogdan-lobont | Bogdan Lobonț | GK/B+/7 → GK/B+/12
+ucl-2002-03-leverkusen-hans-jorg-butt | Hans-Jörg Butt | GK/B/15 → GK/B+/13
+ucl-2002-03-barcelona-roberto-bonano | Roberto Bonano | GK/B+/13 → GK/B+/14
+ucl-2002-03-roma-francesco-antonioli | Francesco Antonioli | GK/B+/12 → GK/B+/15
+ucl-2002-03-milan-christian-abbiati | Christian Abbiati | GK/B/20 → GK/B/18
+ucl-2002-03-barcelona-victor-valdes | Víctor Valdés | GK/C+/25 → GK/B/19
+ucl-2002-03-roma-ivan-pelizzoli | Ivan Pelizzoli | GK/B/18 → GK/B/20
+ucl-2002-03-deportivo-jose-francisco-molina | José Francisco Molina | GK/B/21 → GK/B-/21
+ucl-2002-03-realmadrid-cesar-sanchez | César Sánchez | GK/B/17 → GK/B-/24
+ucl-2002-03-manutd-roy-carroll | Roy Carroll | GK/B/19 → GK/B-/25
+ucl-2002-03-arsenal-stuart-taylor | Stuart Taylor | GK/C+/23 → GK/B-/26
+ucl-2002-03-milan-alessandro-nesta | Alessandro Nesta | CB/A+/1 → CB/S/1
+ucl-2002-03-inter-fabio-cannavaro | Fabio Cannavaro | CB/A/8 → CB/A+/4
+ucl-2002-03-barcelona-carles-puyol | Carles Puyol | CB/A/9 → CB/A/5
+ucl-2002-03-arsenal-sol-campbell | Sol Campbell | CB/A/5 → CB/A/6
+ucl-2002-03-inter-ivan-cordoba | Iván Córdoba | CB/A-/17 → CB/A/8
+ucl-2002-03-roma-walter-samuel | Walter Samuel | CB/A/4 → CB/A/9
+ucl-2002-03-manutd-rio-ferdinand | Rio Ferdinand | CB/A/6 → CB/A/10
+ucl-2002-03-realmadrid-ivan-helguera | Iván Helguera | CB/A-/11 → CB/A/11
+ucl-2002-03-inter-marco-materazzi | Marco Materazzi | CB/A-/15 → CB/A-/14
+ucl-2002-03-barcelona-frank-de-boer | Frank de Boer | CB/A-/16 → CB/A-/15
+ucl-2002-03-manutd-mikael-silvestre | Mikaël Silvestre | LB/B+/10 → CB/A-/17
+ucl-2002-03-dortmund-christoph-metzelder | Christoph Metzelder | CB/B+/19 → CB/A-/18
+ucl-2002-03-dortmund-christian-worns | Christian Wörns | CB/B+/20 → CB/A-/19
+ucl-2002-03-basel-murat-yakin | Murat Yakin | CB/A-/14 → CB/A-/20
+ucl-2002-03-deportivo-noureddine-naybet | Noureddine Naybet | CB/A-/10 → CB/A-/21
+ucl-2002-03-valencia-mauricio-pellegrino | Mauricio Pellegrino | CB/B+/21 → CB/B+/22
+ucl-2002-03-lokomotiv-sergei-ignashevich | Sergei Ignashevich | CB/B+/29 → CB/B+/23
+ucl-2002-03-arsenal-martin-keown | Martin Keown | CB/B+/18 → CB/B+/24
+ucl-2002-03-realmadrid-fernando-hierro | Fernando Hierro | CB/B+/23 → CB/B+/25
+ucl-2002-03-juventus-igor-tudor | Igor Tudor | CB/B+/27 → CB/B+/26
+ucl-2002-03-manutd-wes-brown | Wes Brown | CB/B+/28 → CB/B+/27
+ucl-2002-03-ajax-petri-pasanen | Petri Pasanen | CB/B+/26 → CB/B+/28
+ucl-2002-03-roma-jonathan-zebina | Jonathan Zebina | CB/B+/24 → CB/B+/30
+ucl-2002-03-newcastle-andy-o-brien | Andy O'Brien | CB/B/34 → CB/B+/31
+ucl-2002-03-lokomotiv-dmitri-sennikov | Dmitri Sennikov | CB/B/36 → CB/B+/32
+ucl-2002-03-basel-marco-zwyssig | Marco Zwyssig | CB/B+/22 → CB/B+/33
+ucl-2002-03-realmadrid-francisco-pavon | Francisco Pavón | CB/B/40 → CB/B/34
+ucl-2002-03-arsenal-pascal-cygan | Pascal Cygan | CB/B/37 → CB/B/35
+ucl-2002-03-valencia-carlos-marchena | Carlos Marchena | CB/B+/30 → CB/B/36
+ucl-2002-03-deportivo-cesar-martin | César Martín | CB/B/35 → CB/B/37
+ucl-2002-03-leverkusen-boris-zivkovic | Boris Živković | CB/B-/49 → CB/B/38
+ucl-2002-03-newcastle-nikolaos-dabizas | Nikolaos Dabizas | CB/B/33 → CB/B/39
+ucl-2002-03-newcastle-titus-bramble | Titus Bramble | CB/B-/47 → CB/B/40
+ucl-2002-03-lokomotiv-gennadi-nizhegorodov | Gennadi Nizhegorodov | CM/B/27 → CB/B/41
+ucl-2002-03-lokomotiv-dmitri-pashinin | Oleg Pashinin | CM/B-/33 → CB/B/42
+ucl-2002-03-juventus-mark-iuliano | Mark Iuliano | CB/B/41 → CB/B/45
+ucl-2002-03-dortmund-ahmed-madouni | Ahmed Madouni | CB/B/38 → CB/B/46
+ucl-2002-03-manutd-laurent-blanc | Laurent Blanc | CB/B-/48 → CB/B/47
+ucl-2002-03-deportivo-jorge-andrade | Jorge Andrade | CB/B+/32 → CB/B/48
+ucl-2002-03-leverkusen-pawel-kaluzny | Radosław Kałużny | CM/B-/32 → CB/B/49
+ucl-2002-03-leverkusen-cris | Cris | CB/B-/46 → CB/B-/50
+ucl-2002-03-leverkusen-thomas-kleine | Thomas Kleine | CB/C+/51 → CB/B-/51
+ucl-2002-03-basel-alexandre-quennoz | Alexandre Quennoz | CB/B/39 → CB/B-/52
+ucl-2002-03-roma-traianos-dellas | Traianos Dellas | CB/B+/31 → CB/B-/53
+ucl-2002-03-roma-aldair | Aldair | CB/B-/45 → CB/B-/54
+ucl-2002-03-milan-martin-laursen | Martin Laursen | CB/B/42 → CB/B-/55
+ucl-2002-03-barcelona-patrik-andersson | Patrik Andersson | CB/C+/53 → CB/B-/56
+ucl-2002-03-milan-roque-junior | Roque Júnior | CB/B/43 → CB/C+/57
+ucl-2002-03-barcelona-philippe-christanval | Philippe Christanval | CB/B-/50 → CB/C+/58
+ucl-2002-03-valencia-amedeo-carboni | Amedeo Carboni | LB/B+/7 → LB/A-/4
+ucl-2002-03-milan-kakha-kaladze | Kakha Kaladze | LB/B+/11 → LB/A-/5
+ucl-2002-03-dortmund-dede | Dedê | LB/A-/4 → LB/A-/6
+ucl-2002-03-manutd-john-o-shea | John O'Shea | LB/A-/5 → LB/A-/7
+ucl-2002-03-roma-vincent-candela | Vincent Candela | LB/B+/9 → LB/B+/8
+ucl-2002-03-deportivo-enrique-romero | Enrique Romero | LB/B+/12 → LB/B+/9
+ucl-2002-03-deportivo-joan-capdevila | Joan Capdevila | LB/B+/13 → LB/B+/10
+ucl-2002-03-basel-thimothee-atouba | Thimothée Atouba | LB/B+/8 → LB/B+/11
+ucl-2002-03-leverkusen-diego-placente | Diego Placente | LB/B/18 → LB/B+/12
+ucl-2002-03-ajax-maxwell | Maxwell | LB/B+/6 → LB/B+/13
+ucl-2002-03-inter-francesco-coco | Francesco Coco | LB/B+/15 → LB/B+/14
+ucl-2002-03-milan-serginho | Serginho | LB/B+/16 → LB/B+/15
+ucl-2002-03-newcastle-olivier-bernard | Olivier Bernard | LB/B/26 → LB/B/16
+ucl-2002-03-barcelona-fernando-navarro | Fernando Navarro | LB/B-/28 → LB/B/17
+ucl-2002-03-lokomotiv-jacob-lekgetho | Jacob Lekgetho | LB/B/21 → LB/B/18
+ucl-2002-03-ajax-john-o-brien | John O'Brien | CB/B+/25 → LB/B/19
+ucl-2002-03-valencia-fabio-aurelio | Fábio Aurélio | LB/B+/14 → LB/B/20
+ucl-2002-03-arsenal-giovanni-van-bronckhorst | Giovanni van Bronckhorst | LB/B/22 → LB/B/21
+ucl-2002-03-dortmund-jorg-heinrich | Jörg Heinrich | LB/B/19 → LB/B/22
+ucl-2002-03-inter-giovanni-pasquale | Giovanni Pasquale | LB/B/20 → LB/B/23
+ucl-2002-03-roma-leandro-cufre | Leandro Cufré | LB/B/23 → LB/B-/26
+ucl-2002-03-basel-gregory-duruz | Grégory Duruz | RB/B/23 → LB/B-/27
+ucl-2002-03-newcastle-robbie-elliott | Robbie Elliott | LB/C+/29 → LB/B-/28
+ucl-2002-03-inter-javier-zanetti | Javier Zanetti | RB/A+/2 → RB/A+/1
+ucl-2002-03-juventus-lilian-thuram | Lilian Thuram | RB/A+/1 → RB/A+/2
+ucl-2002-03-ajax-hatem-trabelsi | Hatem Trabelsi | RB/A-/4 → RB/A/3
+ucl-2002-03-realmadrid-michel-salgado | Míchel Salgado | RB/A-/7 → RB/A/4
+ucl-2002-03-roma-cafu | Cafu | RB/A/3 → RB/A/5
+ucl-2002-03-roma-christian-panucci | Christian Panucci | RB/A-/8 → RB/A-/7
+ucl-2002-03-arsenal-lauren | Lauren | RB/A-/5 → RB/A-/8
+ucl-2002-03-milan-alessandro-costacurta | Alessandro Costacurta | RB/B+/10 → RB/A-/9
+ucl-2002-03-barcelona-michael-reiziger | Michael Reiziger | RB/B+/12 → RB/B+/11
+ucl-2002-03-milan-dario-simic | Dario Šimić | RB/B/24 → RB/B+/12
+ucl-2002-03-newcastle-aaron-hughes | Aaron Hughes | RB/B/22 → RB/B+/13
+ucl-2002-03-lokomotiv-vadim-evseev | Vadim Evseev | RB/B+/13 → RB/B+/14
+ucl-2002-03-juventus-alessandro-birindelli | Alessandro Birindelli | RB/B+/16 → RB/B+/15
+ucl-2002-03-valencia-anthony-reveillere | Anthony Réveillère | RB/B/19 → RB/B+/16
+ucl-2002-03-deportivo-lionel-scaloni | Lionel Scaloni | RB/B+/11 → RB/B+/17
+ucl-2002-03-newcastle-andy-griffin | Andy Griffin | RB/B/21 → RB/B+/18
+ucl-2002-03-dortmund-evanilson | Evanílson | RB/B+/14 → RB/B/19
+ucl-2002-03-dortmund-stefan-reuter | Stefan Reuter | RB/B/18 → RB/B/20
+ucl-2002-03-manutd-phil-neville | Phil Neville | RB/B+/17 → RB/B/21
+ucl-2002-03-basel-bernt-haas | Bernt Haas | RB/B/20 → RB/B/22
+ucl-2002-03-deportivo-hector-berenguel | Héctor Berenguel | RB/B/25 → RB/B/23
+ucl-2002-03-leverkusen-christian-preu | Christoph Preuß | RB/B-/26 → RB/B-/24
+ucl-2002-03-valencia-david-albelda | David Albelda | DM/A/3 → DM/A/2
+ucl-2002-03-roma-emerson | Emerson | DM/A/4 → DM/A/3
+ucl-2002-03-milan-andrea-pirlo | Andrea Pirlo | CM/A/3 → DM/A/4
+ucl-2002-03-arsenal-gilberto-silva | Gilberto Silva | DM/A-/9 → DM/A/5
+ucl-2002-03-juventus-alessio-tacchinardi | Alessio Tacchinardi | DM/A-/8 → DM/A/6
+ucl-2002-03-manutd-roy-keane | Roy Keane | DM/A-/10 → DM/A-/7
+ucl-2002-03-deportivo-mauro-silva | Mauro Silva | DM/A-/7 → DM/A-/8
+ucl-2002-03-barcelona-phillip-cocu | Phillip Cocu | DM/A-/11 → DM/A-/9
+ucl-2002-03-ajax-tomas-galasek | Tomáš Galásek | DM/A-/6 → DM/A-/10
+ucl-2002-03-barcelona-thiago-motta | Thiago Motta | DM/B+/17 → DM/B+/11
+ucl-2002-03-inter-luigi-di-biagio | Luigi Di Biagio | CM/B+/21 → DM/B+/13
+ucl-2002-03-manutd-nicky-butt | Nicky Butt | DM/B+/15 → DM/B+/14
+ucl-2002-03-lokomotiv-dmitri-maminov | Vladimir Maminov | DM/B/23 → DM/B+/15
+ucl-2002-03-milan-massimo-ambrosini | Massimo Ambrosini | DM/B+/19 → DM/B+/16
+ucl-2002-03-basel-mario-cantaluppi | Mario Cantaluppi | DM/B+/13 → DM/B+/17
+ucl-2002-03-leverkusen-carsten-ramelow | Carsten Ramelow | DM/B+/16 → DM/B+/18
+ucl-2002-03-inter-cristiano-zanetti | Cristiano Zanetti | DM/B+/18 → DM/B/19
+ucl-2002-03-inter-matias-almeyda | Matías Almeyda | DM/B+/14 → DM/B/20
+ucl-2002-03-leverkusen-hanno-balitsch | Hanno Balitsch | DM/B-/25 → DM/B/22
+ucl-2002-03-deportivo-aldo-duscher | Aldo Duscher | DM/B+/20 → DM/B/23
+ucl-2002-03-ajax-abubakari-yakubu | Abubakari Yakubu | DM/B/22 → DM/B/24
+ucl-2002-03-lokomotiv-yuri-drozdov | Yuri Drozdov | CB/B/44 → DM/B/25
+ucl-2002-03-basel-benjamin-huggel | Benjamin Huggel | DM/B/24 → DM/B-/26
+ucl-2002-03-juventus-edgar-davids | Edgar Davids | DM/A/2 → CM/A/2
+ucl-2002-03-manutd-paul-scholes | Paul Scholes | CM/A/4 → CM/A/3
+ucl-2002-03-valencia-ruben-baraja | Rubén Baraja | CM/A-/5 → CM/A/4
+ucl-2002-03-milan-clarence-seedorf | Clarence Seedorf | CM/A/2 → CM/A/5
+ucl-2002-03-barcelona-xavi-hernandez | Xavi Hernández | CM/A-/7 → CM/A/6
+ucl-2002-03-milan-gennaro-gattuso | Gennaro Gattuso | DM/A/5 → CM/A/7
+ucl-2002-03-manutd-juan-sebastian-veron | Juan Sebastián Verón | CM/B+/22 → CM/A/8
+ucl-2002-03-dortmund-torsten-frings | Torsten Frings | CM/A-/6 → CM/A-/9
+ucl-2002-03-newcastle-gary-speed | Gary Speed | CM/B+/10 → CM/A-/10
+ucl-2002-03-lokomotiv-dmitri-loskov | Dmitri Loskov | CM/B+/15 → CM/A-/11
+ucl-2002-03-inter-emre-belozoglu | Emre Belözoğlu | CM/A-/8 → CM/A-/12
+ucl-2002-03-newcastle-kieron-dyer | Kieron Dyer | CM/A-/9 → CM/B+/13
+ucl-2002-03-roma-damiano-tommasi | Damiano Tommasi | CM/B+/12 → CM/B+/15
+ucl-2002-03-deportivo-sergio-gonzalez | Sergio González | CM/B+/14 → CM/B+/16
+ucl-2002-03-realmadrid-guti | Guti | CM/B+/18 → CM/B+/17
+ucl-2002-03-basel-sebastien-barberis | Sébastien Barberis | CM/B+/11 → CM/B+/18
+ucl-2002-03-ajax-nigel-de-jong | Nigel de Jong | CM/B/29 → CM/B+/19
+ucl-2002-03-roma-francisco-lima | Francisco Lima | CM/B/24 → CM/B+/20
+ucl-2002-03-barcelona-gabri | Gabri | CM/B/31 → CM/B/22
+ucl-2002-03-realmadrid-esteban-cambiasso | Esteban Cambiasso | CM/B+/20 → CM/B/23
+ucl-2002-03-basel-ivan-ergic | Ivan Ergić | CM/B+/17 → CM/B/24
+ucl-2002-03-newcastle-hugo-viana | Hugo Viana | CM/B/26 → CM/B/25
+ucl-2002-03-juventus-antonio-conte | Antonio Conte | CM/B/30 → CM/B/26
+ucl-2002-03-inter-okan-buruk | Okan Buruk | CM/B/25 → CM/B-/27
+ucl-2002-03-arsenal-ray-parlour | Ray Parlour | CM/B+/16 → CM/B-/28
+ucl-2002-03-roma-gianni-guigou | Gianni Guigou | CM/B/28 → CM/B-/29
+ucl-2002-03-barcelona-andres-iniesta | Andrés Iniesta | CM/C+/35 → CM/C+/30
+ucl-2002-03-realmadrid-zinedine-zidane | Zinédine Zidane | CAM/A+/2 → CAM/S/2
+ucl-2002-03-milan-rui-costa | Rui Costa | CAM/A/4 → CAM/A+/3
+ucl-2002-03-valencia-pablo-aimar | Pablo Aimar | CAM/A/3 → CAM/A/4
+ucl-2002-03-dortmund-tomas-rosicky | Tomáš Rosický | CAM/A-/8 → CAM/A-/6
+ucl-2002-03-basel-hakan-yakin | Hakan Yakin | CAM/A-/9 → CAM/A-/8
+ucl-2002-03-deportivo-juan-carlos-valeron | Juan Carlos Valerón | CAM/A/6 → CAM/A-/9
+ucl-2002-03-roma-antonio-cassano | Antonio Cassano | CAM/A-/10 → CAM/B+/10
+ucl-2002-03-leverkusen-y-ld-ray-basturk | Yıldıray Baştürk | CAM/B+/12 → CAM/B+/11
+ucl-2002-03-barcelona-juan-roman-riquelme | Juan Román Riquelme | CAM/B+/11 → CAM/B+/12
+ucl-2002-03-ajax-jari-litmanen | Jari Litmanen | ST/B/44 → CAM/B+/14
+ucl-2002-03-milan-rivaldo | Rivaldo | CAM/B+/13 → CAM/B+/15
+ucl-2002-03-lokomotiv-marat-izmailov | Marat Izmailov | CAM/B+/14 → CAM/B+/16
+ucl-2002-03-inter-francesco-morfeo | Domenico Morfeo | CAM/B/15 → CAM/B/17
+ucl-2002-03-inter-stephane-dalmat | Stéphane Dalmat | CAM/B/16 → CAM/B/18
+ucl-2002-03-leverkusen-jan-simak | Jan Šimák | CAM/C+/18 → CAM/B/19
+ucl-2002-03-dortmund-lars-ricken | Lars Ricken | ST/B/37 → CAM/B/20
+ucl-2002-03-ajax-wesley-sneijder | Wesley Sneijder | CAM/B/17 → CAM/B-/21
+ucl-2002-03-manutd-ryan-giggs | Ryan Giggs | LW/A-/3 → LW/A+/1
+ucl-2002-03-arsenal-robert-pires | Robert Pirès | LW/A-/2 → LW/A/2
+ucl-2002-03-valencia-vicente-rodriguez | Vicente Rodríguez | LW/A-/1 → LW/A-/3
+ucl-2002-03-leverkusen-marko-babic | Marko Babić | LB/B-/27 → LW/A-/4
+ucl-2002-03-ajax-steven-pienaar | Steven Pienaar | LW/B+/7 → LW/B+/6
+ucl-2002-03-valencia-kily-gonzalez | Kily González | LW/B+/6 → LW/B+/7
+ucl-2002-03-barcelona-marc-overmars | Marc Overmars | LW/A-/4 → LW/B+/9
+ucl-2002-03-deportivo-fran-gonzalez | Fran González | LW/B/10 → LW/B+/10
+ucl-2002-03-realmadrid-santiago-solari | Santiago Solari | CM/B+/19 → LW/B/11
+ucl-2002-03-deportivo-albert-luque | Albert Luque | RW/A-/6 → LW/B/12
+ucl-2002-03-deportivo-jose-emilio-amavisca | José Emilio Amavisca | LW/B/9 → LW/B-/14
+ucl-2002-03-manutd-david-beckham | David Beckham | RW/A-/2 → RW/A+/2
+ucl-2002-03-leverkusen-bernd-schneider | Bernd Schneider | RB/B+/9 → RW/A/3
+ucl-2002-03-ajax-andy-van-der-meyde | Andy van der Meyde | RW/B+/11 → RW/A/4
+ucl-2002-03-juventus-mauro-camoranesi | Mauro Camoranesi | RW/A-/3 → RW/A-/6
+ucl-2002-03-barcelona-gaizka-mendieta | Gaizka Mendieta | CM/B+/23 → RW/A-/7
+ucl-2002-03-manutd-ole-gunnar-solskj-r | Ole Gunnar Solskjær | RW/B+/7 → RW/A-/8
+ucl-2002-03-newcastle-nolberto-solano | Nolberto Solano | RW/B+/8 → RW/B+/9
+ucl-2002-03-valencia-rufete | Rufete | RW/B+/9 → RW/B+/11
+ucl-2002-03-dortmund-ewerthon | Ewerthon | RW/A-/4 → RW/B+/12
+ucl-2002-03-arsenal-sylvain-wiltord | Sylvain Wiltord | ST/B+/21 → RW/B+/13
+ucl-2002-03-deportivo-victor-sanchez | Víctor Sánchez | CM/B+/13 → RW/B+/14
+ucl-2002-03-inter-sergio-conceicao | Sérgio Conceição | RW/B-/15 → RW/B/15
+ucl-2002-03-lokomotiv-julio-cesar | Julio César | RW/B/14 → RW/B/16
+ucl-2002-03-realmadrid-steve-mcmanaman | Steve McManaman | RW/B/13 → RW/B/17
+ucl-2002-03-basel-carlos-varela | Carlos Varela | RW/B/12 → RW/B-/18
+ucl-2002-03-arsenal-thierry-henry | Thierry Henry | ST/A+/7 → ST/S/3
+ucl-2002-03-milan-filippo-inzaghi | Filippo Inzaghi | ST/A+/3 → ST/A+/4
+ucl-2002-03-inter-hernan-crespo | Hernán Crespo | ST/A+/4 → ST/A+/5
+ucl-2002-03-deportivo-roy-makaay | Roy Makaay | ST/A+/9 → ST/A+/6
+ucl-2002-03-realmadrid-ronaldo-nazario | Ronaldo Nazário | ST/A+/6 → ST/A+/7
+ucl-2002-03-inter-christian-vieri | Christian Vieri | ST/A+/5 → ST/A+/8
+ucl-2002-03-newcastle-alan-shearer | Alan Shearer | ST/A-/12 → ST/A/9
+ucl-2002-03-barcelona-javier-saviola | Javier Saviola | ST/B+/34 → ST/A/11
+ucl-2002-03-milan-andriy-shevchenko | Andriy Shevchenko | ST/A+/8 → ST/A/12
+ucl-2002-03-juventus-alessandro-del-piero | Alessandro Del Piero | ST/A/11 → ST/A/13
+ucl-2002-03-juventus-david-trezeguet | David Trezeguet | ST/A-/14 → ST/A/14
+ucl-2002-03-barcelona-patrick-kluivert | Patrick Kluivert | ST/A-/18 → ST/A/15
+ucl-2002-03-ajax-zlatan-ibrahimovic | Zlatan Ibrahimović | ST/A-/13 → ST/A/16
+ucl-2002-03-valencia-john-carew | John Carew | ST/B+/22 → ST/A-/17
+ucl-2002-03-deportivo-diego-tristan | Diego Tristán | ST/A-/15 → ST/A-/18
+ucl-2002-03-basel-christian-gimenez | Christian Giménez | ST/A-/17 → ST/A-/19
+ucl-2002-03-basel-julio-rossi | Julio Rossi | ST/B+/23 → ST/A-/20
+ucl-2002-03-inter-alvaro-recoba | Álvaro Recoba | ST/A-/19 → ST/A-/21
+ucl-2002-03-newcastle-craig-bellamy | Craig Bellamy | ST/A-/16 → ST/A-/22
+ucl-2002-03-arsenal-dennis-bergkamp | Dennis Bergkamp | ST/B+/20 → ST/B+/23
+ucl-2002-03-juventus-marco-di-vaio | Marco Di Vaio | ST/B+/31 → ST/B+/24
+ucl-2002-03-juventus-marcelo-zalayeta | Marcelo Zalayeta | ST/B+/30 → ST/B+/25
+ucl-2002-03-milan-jon-dahl-tomasson | Jon Dahl Tomasson | ST/B+/33 → ST/B+/26
+ucl-2002-03-dortmund-marcio-amoroso | Márcio Amoroso | ST/B+/26 → ST/B+/27
+ucl-2002-03-newcastle-shola-ameobi | Shola Ameobi | ST/B+/32 → ST/B+/28
+ucl-2002-03-leverkusen-dimitar-berbatov | Dimitar Berbatov | ST/B/46 → ST/B+/29
+ucl-2002-03-leverkusen-oliver-neuville | Oliver Neuville | ST/B+/24 → ST/B+/30
+ucl-2002-03-valencia-juan-sanchez | Juan Sánchez | ST/B/38 → ST/B+/31
+ucl-2002-03-roma-marco-delvecchio | Marco Delvecchio | ST/B/41 → ST/B+/32
+ucl-2002-03-leverkusen-franca | França | ST/B+/25 → ST/B/33
+ucl-2002-03-leverkusen-thomas-brdaric | Thomas Brdarić | ST/B-/50 → ST/B/34
+ucl-2002-03-valencia-mista | Mista | ST/B+/27 → ST/B/35
+ucl-2002-03-ajax-mido | Mido | ST/B/43 → ST/B/36
+ucl-2002-03-roma-vincenzo-montella | Vincenzo Montella | ST/B+/28 → ST/B/37
+ucl-2002-03-newcastle-lomana-lualua | Lomana LuaLua | ST/B-/49 → ST/B/38
+ucl-2002-03-manutd-diego-forlan | Diego Forlán | ST/B/45 → ST/B/39
+ucl-2002-03-realmadrid-fernando-morientes | Fernando Morientes | ST/B-/48 → ST/B/40
+ucl-2002-03-lokomotiv-james-obiorah | James Obiorah | ST/B/36 → ST/B/41
+ucl-2002-03-lokomotiv-ruslan-pimenov | Ruslan Pimenov | ST/B/35 → ST/B/42
+ucl-2002-03-inter-obafemi-martins | Obafemi Martins | ST/B+/29 → ST/B/43
+ucl-2002-03-barcelona-dani-garcia | Dani García | ST/C+/53 → ST/B-/44
+ucl-2002-03-arsenal-nwankwo-kanu | Nwankwo Kanu | ST/B-/47 → ST/B-/45
+ucl-2002-03-roma-gabriel-batistuta | Gabriel Batistuta | ST/C+/55 → ST/B-/46
+ucl-2002-03-realmadrid-javier-portillo | Javier Portillo | ST/B/40 → ST/B-/47
+ucl-2002-03-lokomotiv-maksim-buznikin | Maksim Buznikin | ST/B-/51 → ST/B-/48
+ucl-2002-03-basel-herve-tum | Hervé Tum | ST/B/39 → ST/B-/49
+ucl-2002-03-arsenal-francis-jeffers | Francis Jeffers | ST/C+/54 → ST/C+/50
+ucl-2002-03-lokomotiv-winston-parks | Winston Parks | ST/B-/52 → ST/C+/51
+실제 주 포지션 수정 (동일 ID 유지)
+ucl-2002-03-manutd-mikael-silvestre | Mikaël Silvestre | LB → CB
+ucl-2002-03-lokomotiv-gennadi-nizhegorodov | Gennadi Nizhegorodov | CM → CB
+ucl-2002-03-lokomotiv-dmitri-pashinin | Oleg Pashinin | CM → CB
+ucl-2002-03-leverkusen-pawel-kaluzny | Radosław Kałużny | CM → CB
+ucl-2002-03-ajax-john-o-brien | John O'Brien | CB → LB
+ucl-2002-03-basel-gregory-duruz | Grégory Duruz | RB → LB
+ucl-2002-03-milan-andrea-pirlo | Andrea Pirlo | CM → DM
+ucl-2002-03-inter-luigi-di-biagio | Luigi Di Biagio | CM → DM
+ucl-2002-03-lokomotiv-yuri-drozdov | Yuri Drozdov | CB → DM
+ucl-2002-03-juventus-edgar-davids | Edgar Davids | DM → CM
+ucl-2002-03-milan-gennaro-gattuso | Gennaro Gattuso | DM → CM
+ucl-2002-03-ajax-jari-litmanen | Jari Litmanen | ST → CAM
+ucl-2002-03-dortmund-lars-ricken | Lars Ricken | ST → CAM
+ucl-2002-03-leverkusen-marko-babic | Marko Babić | LB → LW
+ucl-2002-03-realmadrid-santiago-solari | Santiago Solari | CM → LW
+ucl-2002-03-deportivo-albert-luque | Albert Luque | RW → LW
+ucl-2002-03-leverkusen-bernd-schneider | Bernd Schneider | RB → RW
+ucl-2002-03-barcelona-gaizka-mendieta | Gaizka Mendieta | CM → RW
+ucl-2002-03-arsenal-sylvain-wiltord | Sylvain Wiltord | ST → RW
+ucl-2002-03-deportivo-victor-sanchez | Víctor Sánchez | CM → RW
+포지션 근거: Schneider, Mendieta, Wiltord, Víctor는 측면 공급·전진 역할; Babić 및 Luque는 왼쪽 폭, Solari는 좌측. Pirlo는 최후방 레지스타, Di Biagio는 수비형 축, Davids/Gattuso는 전진·회수형 중앙 셔틀러. Silvestre는 해당 시기 Ferdinand와 CB 조합; Nizhegorodov/Pashinin/Kałużny는 수비 배치, Drozdov는 수비형 중원 역할, O'Brien/Duruz는 왼쪽 수비, Litmanen/Ricken은 공격형 연결. 일부 전술적 겸업은 인정하되 실제 주포지션 단일 분류.
+추가 선수 (JSON 객체: 기존 파일 모델에 병합, null은 확인 안 된 값으로 보존; 정확한 starts는 미확정이면 null)
+{"id":"ucl-2002-03-ajax-joey-didulica","name":"Joey Didulica","nameOriginal":"Joey Didulica","nameKo":"조이 디둘리차","born":"1977-10-14","club":"ajax","clubNameOriginal":"AFC Ajax","position":"GK","appearances":4,"minutes":360,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://fbref.com/en/squads/19c3f8c4/2002-2003/c8/Ajax-Stats-Champions-League"],"tier":"B","displayTier":"B","rank":17,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-newcastle-steve-harper","name":"Steve Harper","nameOriginal":"Steve Harper","nameKo":"스티브 하퍼","born":"1975-03-14","club":"newcastle","clubNameOriginal":"Newcastle United FC","position":"GK","appearances":2,"minutes":180,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://fbref.com/en/squads/b2b47a98/2002-2003/c8/Newcastle-United-Stats-Champions-League"],"tier":"B-","displayTier":"B-","rank":23,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-leverkusen-lucio","name":"Lúcio","nameOriginal":"Lúcio","nameKo":"루시우","born":"1978-05-08","club":"leverkusen","clubNameOriginal":"Bayer 04 Leverkusen","position":"CB","appearances":6,"minutes":null,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://rsssf.org/tablesd/duitec-bayerl03.html"],"tier":"A-","displayTier":"A-","rank":16,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-ajax-andre-bergdolmo","name":"André Bergdølmo","nameOriginal":"André Bergdølmo","nameKo":"안드레 베르그돌모","born":"1971-10-13","club":"ajax","clubNameOriginal":"AFC Ajax","position":"CB","appearances":8,"minutes":null,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://www.afc-ajax.info/en/season-competition/2002-03/champions-league"],"tier":"B+","displayTier":"B+","rank":29,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-leverkusen-juan","name":"Juan Silveira dos Santos","nameOriginal":"Juan Silveira dos Santos","nameKo":"주앙","born":"1979-02-01","club":"leverkusen","clubNameOriginal":"Bayer 04 Leverkusen","position":"CB","appearances":3,"minutes":null,"goals":2,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://rsssf.org/tablesd/duitec-bayerl03.html"],"tier":"B","displayTier":"B","rank":43,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-deportivo-donato","name":"Donato","nameOriginal":"Donato","nameKo":"도나토","born":"1962-12-30","club":"deportivo","clubNameOriginal":"RC Deportivo de La Coruña","position":"CB","appearances":5,"minutes":261,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://fbref.com/en/squads/2a60ed82/2002-2003/c8/Deportivo-La-Coruna-Stats-Champions-League"],"tier":"B","displayTier":"B","rank":44,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-valencia-curro-torres","name":"Curro Torres","nameOriginal":"Curro Torres","nameKo":"쿠로 토레스","born":"1976-12-27","club":"valencia","clubNameOriginal":"Valencia CF","position":"RB","appearances":null,"minutes":630,"goals":null,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://fbref.com/en/squads/dcc91a7b/2002-2003/c8/Valencia-Stats-Champions-League"],"tier":"A-","displayTier":"A-","rank":10,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-newcastle-jermaine-jenas","name":"Jermaine Jenas","nameOriginal":"Jermaine Jenas","nameKo":"저메인 제나스","born":"1983-02-18","club":"newcastle","clubNameOriginal":"Newcastle United FC","position":"CM","appearances":7,"minutes":null,"goals":null,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://dr.statbunker.com/competitions/SeasonAppearances?club_id=16&comp_id=151"],"tier":"B+","displayTier":"B+","rank":14,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-ajax-richard-witschge","name":"Richard Witschge","nameOriginal":"Richard Witschge","nameKo":"리하르트 비츠헤","born":"1969-09-20","club":"ajax","clubNameOriginal":"AFC Ajax","position":"CM","appearances":7,"minutes":null,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://www.afc-ajax.info/en/season-competition/2002-03/champions-league"],"tier":"B+","displayTier":"B+","rank":21,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-barcelona-luis-enrique","name":"Luis Enrique","nameOriginal":"Luis Enrique","nameKo":"루이스 엔리케","born":"1970-05-08","club":"barcelona","clubNameOriginal":"FC Barcelona","position":"CAM","appearances":6,"minutes":360,"goals":2,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://fbref.com/en/squads/206d90db/2002-2003/c8/Barcelona-Stats-Champions-League"],"tier":"B+","displayTier":"B+","rank":13,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+{"id":"ucl-2002-03-leverkusen-daniel-bierofka","name":"Daniel Bierofka","nameOriginal":"Daniel Bierofka","nameKo":"다니엘 비로프카","born":"1979-02-07","club":"leverkusen","clubNameOriginal":"Bayer 04 Leverkusen","position":"LW","appearances":5,"minutes":null,"goals":0,"assists":null,"role":"starter_or_rotation_candidate","sources":["https://rsssf.org/tablesd/duitec-bayerl03.html"],"tier":"B","displayTier":"B","rank":13,"starts":null,"review":"approved","positionReview":"reviewed","tierReview":"independent_final"}
+제외 선수 (후보만 제거; 경기 명단과 참가 사실·타 시즌 데이터 유지)
+ucl-2002-03-barcelona-juan-pablo-sorin | Juan Pablo Sorín | LB/B+/17 | UEFA 2003-01-31 공식 기사: Lazio UEFA Cup 출전으로 Barcelona UCL 잔여 경기 등록 자격 없음. https://www.uefa.com/news-media/news/018d-0e6aa72bb4ee-7d4fba053a3d-1000--barca-land-sorin-as-antic-says-yes/
+ucl-2002-03-inter-mohamed-kallon | Mohamed Kallon | ST/B/42 | Inter 2공격수 슬롯의 주전·후보 4명(Crespo,Vieri,Recoba,Martins) 외 97분의 5번째 공격수. 본선 참가 사실은 보존.
+ucl-2002-03-newcastle-jamie-mcclen | Jamie McClen | CM/C+/34 | 대회 본선 출전 없음, Newcastle 중원 후보 Jenas가 실질적 주전급. https://wiki.seekkey.tech/wiki/2002%E2%80%9303_Newcastle_United_F.C._season
+ucl-2002-03-leverkusen-jens-nowotny | Jens Nowotny | CB/C+/52 | 2002-04 십자인대 부상, 2003-01 국내 복귀 즉시 재부상; 본선 출전 없음. https://www.uefa.com/uefachampionsleague/news/018d-0e6aa7663985-a30a852c6eb1-1000--nowotny-breaks-down-again/
+ucl-2002-03-valencia-jocelyn-angloma | Jocelyn Angloma | RB/B+/15 | 2001-02 종료 후 Valencia 퇴단. https://www.valenciacf.com/en-jocelyn-angloma-1997-2002-2019-08-07
+ucl-2002-03-ajax-maarten-stekelenburg | Maarten Stekelenburg | GK/C+/24 | Ajax GK 1슬롯 주전·후보 2명 원칙: Lobont 6경기, Didulica 4경기, Stekelenburg 3경기. 선수 자체는 적격 참가자이지만 후보 범위에서 제외. https://www.afc-ajax.info/en/season-competition/2002-03/champions-league
+ucl-2002-03-juventus-marcelo-salas | Marcelo Salas | ST/C+/56 | Juventus 2공격수 슬롯의 주전·후보 4명(Del Piero,Trezeguet,Di Vaio,Zalayeta) 외 208분의 5번째 공격수. 본선 참가 사실은 보존.
+데이터 주의: Newcastle Robbie Elliott의 본선 교체 출전은 RSSSF 및 구단 시즌표에서 확인되어 0분 원본 통계와 상충함; 후보는 유지, 정확한 분량은 임의 확정하지 말고 원본 출전 통계의 별도 근거 정합성 보존. 경기/기록 자체의 재작성은 이번 평가 범위 밖. 신원 ID의 철자와 display name이 다른 Lokomotiv 기존 ID는 유지(예: Vladimir Maminov, Oleg Pashinin).
+감독 전수 평가 ID | 팀 | 이름 | 기존 통합값 → 확정 티어/순위 | 판단 근거
+m-club-c00fa57f15411785 | milan | Carlo Ancelotti | A+/1 → A+/1 | 4-3-1-2/다이아몬드, 피를로 레지스타와 가투소·세도르프, 루이 코스타 중심. 인터·아약스 접전 및 결승 운영, 수비 조직과 전술적 자원 재구성. 우승 그 자체보다 전술적 성과를 우선.
+m-fjelstul-225 | juventus | Marcello Lippi | A+/2 → A+/2 | 4-4-2/4-3-1-2 변형, 네드베드의 자유로운 전진과 다비즈의 회수, 바르사·레알 격파. 결승 네드베드 결장에도 무실점; 조별 일부 불안정.
+m-club-dab4ccc67276bdd4 | ajax | Ronald Koeman | A/3 → A+/3 | 젊은 스쿼드의 4-3-3, 압박·전진, 강호들과의 2차 조 무패 및 밀란과 8강 접전. 전력 대비 성과와 육성의 결합.
+m-dfb-christiangross-1954-08-14 | basel | Christian Gross | A/4 → A+/4 | 전력 열세에서 리버풀을 제치고 2차 조 진출, 2차 조 7점, 유벤투스 격파. 야킨의 창조성과 두 공격수 활용, 실점 편차가 약점.
+m-fjelstul-088 | inter | Héctor Cúper | A/5 → A/5 | 콤팩트한 4-4-2와 측면 전환·두 스트라이커, 크레스포 부상에도 4강. 밀란전 원정골 탈락, 공격 전개의 다양성 한계.
+m-fjelstul-444 | barcelona | Louis van Gaal | A/7 → A/6 | 해당 UCL 지휘 구간 8경기 8승, 3백/4백 변형과 사비·모타·사비올라 활용; 본선 경기만 반영, 국내 성과 제외.
+m-club-3c642ee6594eb715 | valencia | Rafael Benítez | B+/9 → A/7 | 4-2-3-1, 알벨다·바라하 축, 압박과 아마르의 전개. 8강 인테르전 원정골 탈락; 안정적 조직과 수비.
+m-club-f42203d1c64eb984 | manutd | Alex Ferguson | A/8 → A/8 | 4-4-2/4-2-3-1 변형, 반 니스텔로이의 마무리와 측면 전개. 높은 조별 득점·승률, 레알전 수비 대응 한계.
+m-fjelstul-094 | realmadrid | Vicente del Bosque | A/6 → A/9 | 4-2-3-1, 지단·피구·라울·호나우두의 연결, 높은 공격 생산성. 전력 대비 4강은 양호하나 유벤투스전 수비 균형·전환 취약.
+m-club-8765c3699df4b9d9 | newcastle | Bobby Robson | B+/11 → A-/10 | 첫 3경기 패배 후 3연승, 셰어러와 빠른 측면 공격 활용. 2차 조에서도 경쟁; 수비 실점과 일관성 한계.
+m-ucl-historical-yurisemin | lokomotiv | Yuri Semin | B-/16 → A-/11 | 1차 조 후반 반전으로 2차 조 진출, 전력 열세에서 조직적 수비와 역습. 2차 조 성과 부족은 감점.
+m-dfb-matthias-sammer-1967-09-05 | dortmund | Matthias Sammer | B+/10 → B+/12 | 콜러 중심의 공격, 로시츠키·프링스 중원, 2차 조 10점에도 탈락. 경쟁력과 운영의 일부 한계.
+m-fjelstul-016 | barcelona | Radomir Antić | B+/12 → B+/13 | 후반 지휘 6경기, 2차 조 안정과 유벤투스전 연장 탈락. 기존 조직 계승, 짧은 구간 감안.
+m-laliga-javier-irureta | deportivo | Javier Irureta | B/13 → B/14 | 4-2-3-1과 마카이의 생산성, 1차 조 경쟁력; 2차 조 수비 불안과 상대별 경기력 편차.
+m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | B-/14 → B-/15 | 4-4-2, 앙리·피레스·비에이라 축의 전개는 우수했으나 2차 조 4무, 기대 대비 결정력·경기 관리 부족.
+m-fjelstul-071 | roma | Fabio Capello | B-/15 → B-/16 | 3백과 측면 윙백, 토티의 연결; 1차 조 통과 후 2차 조 최하위. 전력 대비 성과 제한과 공격 일관성 부족.
+m-bundesliga-history-klaustoppmoller | leverkusen | Klaus Toppmöller | C+/17 → C+/17 | 핵심 이탈·부상 속 1차 조 진출은 인정; 2차 조 초반 2패, 수비 안정성 및 역할 재구성 한계.
+m-ucl-historical-thomashorster | leverkusen | Thomas Hörster | C+/18 → C/18 | 정식 후임으로 UCL 4경기 지휘, 4패. 부상과 약해진 전력 감안하되 수비 조직·공격 개선 제한.
+감독 확정 적용 객체 (rankings 및 대회 evaluations에 기존 구조에 맞게 동일 평가 동기화; 원본 match attribution 유지)
+{"id":"m-club-c00fa57f15411785","team":"milan","name":"Carlo Ancelotti","tier":"A+","rank":1,"reason":"4-3-1-2/다이아몬드, 피를로 레지스타와 가투소·세도르프, 루이 코스타 중심. 인터·아약스 접전 및 결승 운영, 수비 조직과 전술적 자원 재구성. 우승 그 자체보다 전술적 성과를 우선.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.acmilan.com/en/club/palmares/2002-03-champions-league"],"bestManager":true,"status":"approved","finalDecision":true,"tactic":"4-3-1-2/다이아몬드, 피를로 레지스타와 가투소·세도르프, 루이 코스타 중심. 인터·아약스 접전 및 결승 운영, 수비 조직과 전술적 자원 재구성. 우승 그 자체보다 전술적 성과를 우선.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-225","team":"juventus","name":"Marcello Lippi","tier":"A+","rank":2,"reason":"4-4-2/4-3-1-2 변형, 네드베드의 자유로운 전진과 다비즈의 회수, 바르사·레알 격파. 결승 네드베드 결장에도 무실점; 조별 일부 불안정.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.uefa.com/uefachampionsleague/history/seasons/2002/"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-4-2/4-3-1-2 변형, 네드베드의 자유로운 전진과 다비즈의 회수, 바르사·레알 격파. 결승 네드베드 결장에도 무실점","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-club-dab4ccc67276bdd4","team":"ajax","name":"Ronald Koeman","tier":"A+","rank":3,"reason":"젊은 스쿼드의 4-3-3, 압박·전진, 강호들과의 2차 조 무패 및 밀란과 8강 접전. 전력 대비 성과와 육성의 결합.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.afc-ajax.info/en/season-competition/2002-03/champions-league"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"젊은 스쿼드의 4-3-3, 압박·전진, 강호들과의 2차 조 무패 및 밀란과 8강 접전. 전력 대비 성과와 육성의 결합.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-dfb-christiangross-1954-08-14","team":"basel","name":"Christian Gross","tier":"A+","rank":4,"reason":"전력 열세에서 리버풀을 제치고 2차 조 진출, 2차 조 7점, 유벤투스 격파. 야킨의 창조성과 두 공격수 활용, 실점 편차가 약점.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"전력 열세에서 리버풀을 제치고 2차 조 진출, 2차 조 7점, 유벤투스 격파. 야킨의 창조성과 두 공격수 활용, 실점 편차가 약점.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-088","team":"inter","name":"Héctor Cúper","tier":"A","rank":5,"reason":"콤팩트한 4-4-2와 측면 전환·두 스트라이커, 크레스포 부상에도 4강. 밀란전 원정골 탈락, 공격 전개의 다양성 한계.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"콤팩트한 4-4-2와 측면 전환·두 스트라이커, 크레스포 부상에도 4강. 밀란전 원정골 탈락, 공격 전개의 다양성 한계.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-444","team":"barcelona","name":"Louis van Gaal","tier":"A","rank":6,"reason":"해당 UCL 지휘 구간 8경기 8승, 3백/4백 변형과 사비·모타·사비올라 활용; 본선 경기만 반영, 국내 성과 제외.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"해당 UCL 지휘 구간 8경기 8승, 3백/4백 변형과 사비·모타·사비올라 활용","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-club-3c642ee6594eb715","team":"valencia","name":"Rafael Benítez","tier":"A","rank":7,"reason":"4-2-3-1, 알벨다·바라하 축, 압박과 아마르의 전개. 8강 인테르전 원정골 탈락; 안정적 조직과 수비.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-2-3-1, 알벨다·바라하 축, 압박과 아마르의 전개. 8강 인테르전 원정골 탈락","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-club-f42203d1c64eb984","team":"manutd","name":"Alex Ferguson","tier":"A","rank":8,"reason":"4-4-2/4-2-3-1 변형, 반 니스텔로이의 마무리와 측면 전개. 높은 조별 득점·승률, 레알전 수비 대응 한계.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-4-2/4-2-3-1 변형, 반 니스텔로이의 마무리와 측면 전개. 높은 조별 득점·승률, 레알전 수비 대응 한계.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-094","team":"realmadrid","name":"Vicente del Bosque","tier":"A","rank":9,"reason":"4-2-3-1, 지단·피구·라울·호나우두의 연결, 높은 공격 생산성. 전력 대비 4강은 양호하나 유벤투스전 수비 균형·전환 취약.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-2-3-1, 지단·피구·라울·호나우두의 연결, 높은 공격 생산성. 전력 대비 4강은 양호하나 유벤투스전 수비 균형·전환 취약.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-club-8765c3699df4b9d9","team":"newcastle","name":"Bobby Robson","tier":"A-","rank":10,"reason":"첫 3경기 패배 후 3연승, 셰어러와 빠른 측면 공격 활용. 2차 조에서도 경쟁; 수비 실점과 일관성 한계.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"첫 3경기 패배 후 3연승, 셰어러와 빠른 측면 공격 활용. 2차 조에서도 경쟁","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-ucl-historical-yurisemin","team":"lokomotiv","name":"Yuri Semin","tier":"A-","rank":11,"reason":"1차 조 후반 반전으로 2차 조 진출, 전력 열세에서 조직적 수비와 역습. 2차 조 성과 부족은 감점.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.uefa.com/uefachampionsleague/news/025a-0eaaf0d8f6a7-8f2dcfef0412-1000--lokomotiv-triumph-in-moscow-snow/"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"1차 조 후반 반전으로 2차 조 진출, 전력 열세에서 조직적 수비와 역습. 2차 조 성과 부족은 감점.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-dfb-matthias-sammer-1967-09-05","team":"dortmund","name":"Matthias Sammer","tier":"B+","rank":12,"reason":"콜러 중심의 공격, 로시츠키·프링스 중원, 2차 조 10점에도 탈락. 경쟁력과 운영의 일부 한계.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"콜러 중심의 공격, 로시츠키·프링스 중원, 2차 조 10점에도 탈락. 경쟁력과 운영의 일부 한계.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-016","team":"barcelona","name":"Radomir Antić","tier":"B+","rank":13,"reason":"후반 지휘 6경기, 2차 조 안정과 유벤투스전 연장 탈락. 기존 조직 계승, 짧은 구간 감안.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"후반 지휘 6경기, 2차 조 안정과 유벤투스전 연장 탈락. 기존 조직 계승, 짧은 구간 감안.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-laliga-javier-irureta","team":"deportivo","name":"Javier Irureta","tier":"B","rank":14,"reason":"4-2-3-1과 마카이의 생산성, 1차 조 경쟁력; 2차 조 수비 불안과 상대별 경기력 편차.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-2-3-1과 마카이의 생산성, 1차 조 경쟁력","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-club-2ef183724fd883c1","team":"arsenal","name":"Arsène Wenger","tier":"B-","rank":15,"reason":"4-4-2, 앙리·피레스·비에이라 축의 전개는 우수했으나 2차 조 4무, 기대 대비 결정력·경기 관리 부족.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"4-4-2, 앙리·피레스·비에이라 축의 전개는 우수했으나 2차 조 4무, 기대 대비 결정력·경기 관리 부족.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-fjelstul-071","team":"roma","name":"Fabio Capello","tier":"B-","rank":16,"reason":"3백과 측면 윙백, 토티의 연결; 1차 조 통과 후 2차 조 최하위. 전력 대비 성과 제한과 공격 일관성 부족.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.rsssf.org/ec/ec200203det.html"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"3백과 측면 윙백, 토티의 연결","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-bundesliga-history-klaustoppmoller","team":"leverkusen","name":"Klaus Toppmöller","tier":"C+","rank":17,"reason":"핵심 이탈·부상 속 1차 조 진출은 인정; 2차 조 초반 2패, 수비 안정성 및 역할 재구성 한계.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.bayer04.de/en-us/page/historie-1/seasons-1-nur-3-seiten/2002-2003"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"핵심 이탈·부상 속 1차 조 진출은 인정","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+{"id":"m-ucl-historical-thomashorster","team":"leverkusen","name":"Thomas Hörster","tier":"C","rank":18,"reason":"정식 후임으로 UCL 4경기 지휘, 4패. 부상과 약해진 전력 감안하되 수비 조직·공격 개선 제한.","sources":["https://www.rsssf.org/ec/ec200203det.html","https://www.bayer04.de/en-us/page/historie-1/seasons-1-nur-3-seiten/2002-2003"],"bestManager":false,"status":"approved","finalDecision":true,"tactic":"정식 후임으로 UCL 4경기 지휘, 4패. 부상과 약해진 전력 감안하되 수비 조직·공격 개선 제한.","evidenceLimitations":"공동 경기 자료 기반 정성 판단, 경기별 교체/벤치 전수 검증 미실시. 시즌 내 UCL 지도 기간만 반영."}
+Best Manager: m-club-c00fa57f15411785 | Carlo Ancelotti | A+ | 1
+대표 포메이션: 4-3-1-2. 실제 당시 일반적인 4-4-2 변형 및 결승의 밀란 다이아몬드 사례를 활용; 전 대회 포메이션 최빈값이라고 주장하지 않음.
+Best XI 슬롯별 확정 (포지션 및 순서 포함; 중복 없음)
+{"position":"GK","playerId":"ucl-2002-03-juventus-gianluigi-buffon","name":"Gianluigi Buffon","primaryPosition":"GK","status":"approved"}
+{"position":"RB","playerId":"ucl-2002-03-inter-javier-zanetti","name":"Javier Zanetti","primaryPosition":"RB","status":"approved"}
+{"position":"CB","playerId":"ucl-2002-03-milan-alessandro-nesta","name":"Alessandro Nesta","primaryPosition":"CB","status":"approved"}
+{"position":"CB","playerId":"ucl-2002-03-milan-paolo-maldini","name":"Paolo Maldini","primaryPosition":"CB","status":"approved"}
+{"position":"LB","playerId":"ucl-2002-03-realmadrid-roberto-carlos","name":"Roberto Carlos","primaryPosition":"LB","status":"approved"}
+{"position":"DM","playerId":"ucl-2002-03-realmadrid-claude-makelele","name":"Claude Makélélé","primaryPosition":"DM","status":"approved"}
+{"position":"CM","playerId":"ucl-2002-03-arsenal-patrick-vieira","name":"Patrick Vieira","primaryPosition":"CM","status":"approved"}
+{"position":"CM","playerId":"ucl-2002-03-juventus-edgar-davids","name":"Edgar Davids","primaryPosition":"CM","status":"approved"}
+{"position":"CAM","playerId":"ucl-2002-03-juventus-pavel-nedved","name":"Pavel Nedvěd","primaryPosition":"CAM","status":"approved"}
+{"position":"ST","playerId":"ucl-2002-03-realmadrid-raul-gonzalez-blanco","name":"Raúl González Blanco","primaryPosition":"ST","status":"approved"}
+{"position":"ST","playerId":"ucl-2002-03-manutd-ruud-van-nistelrooy","name":"Ruud van Nistelrooy","primaryPosition":"ST","status":"approved"}
+Best XI 판단: Buffon(공식 MVP·GK상), Zanetti(16경기 연속성과 폭) vs Thuram의 전술적 유연성; Nesta·Maldini의 대인/커버 조합, Roberto Carlos(공식 수비수상)의 폭, Makelele의 균형, Vieira의 볼운반 및 Davids의 압박·전진 지원, Nedvěd(공식 MF상)의 자유로운 연결, Raúl의 연계와 반 니스텔로이(공식 FW상)의 박스 마무리. Zidane은 S 동급이나 공격형 슬롯 1개에서 Nedvěd의 해당 시즌 영향 우선. A+급 골잡이·Henry(S)를 탈락시킨 것은 전술적 역할 조합(연계형 Raúl+전문 피니셔)의 선택이며 개인 순위를 하향하는 근거가 아님.
+Competition Top Class(S,A+,A,A-): 기존 95 → 최종 113; 신규 자격 23, 이탈 5. 전원 명시:
+ucl-2002-03-juventus-gianluigi-buffon | GK/S/1
+ucl-2002-03-inter-francesco-toldo | GK/A+/2
+ucl-2002-03-realmadrid-iker-casillas | GK/A+/3
+ucl-2002-03-milan-dida | GK/A+/4
+ucl-2002-03-valencia-santiago-canizares | GK/A+/5
+ucl-2002-03-dortmund-jens-lehmann | GK/A/6
+ucl-2002-03-newcastle-shay-given | GK/A/7
+ucl-2002-03-arsenal-david-seaman | GK/A-/8
+ucl-2002-03-lokomotiv-sergei-ovchinnikov | GK/A-/9
+ucl-2002-03-basel-pascal-zuberbuhler | GK/A-/10
+ucl-2002-03-milan-alessandro-nesta | CB/S/1
+ucl-2002-03-milan-paolo-maldini | CB/A+/2
+ucl-2002-03-valencia-roberto-ayala | CB/A+/3
+ucl-2002-03-inter-fabio-cannavaro | CB/A+/4
+ucl-2002-03-barcelona-carles-puyol | CB/A/5
+ucl-2002-03-arsenal-sol-campbell | CB/A/6
+ucl-2002-03-ajax-cristian-chivu | CB/A/7
+ucl-2002-03-inter-ivan-cordoba | CB/A/8
+ucl-2002-03-roma-walter-samuel | CB/A/9
+ucl-2002-03-manutd-rio-ferdinand | CB/A/10
+ucl-2002-03-realmadrid-ivan-helguera | CB/A/11
+ucl-2002-03-juventus-paolo-montero | CB/A-/12
+ucl-2002-03-juventus-ciro-ferrara | CB/A-/13
+ucl-2002-03-inter-marco-materazzi | CB/A-/14
+ucl-2002-03-barcelona-frank-de-boer | CB/A-/15
+ucl-2002-03-leverkusen-lucio | CB/A-/16
+ucl-2002-03-manutd-mikael-silvestre | CB/A-/17
+ucl-2002-03-dortmund-christoph-metzelder | CB/A-/18
+ucl-2002-03-dortmund-christian-worns | CB/A-/19
+ucl-2002-03-basel-murat-yakin | CB/A-/20
+ucl-2002-03-deportivo-noureddine-naybet | CB/A-/21
+ucl-2002-03-realmadrid-roberto-carlos | LB/S/1
+ucl-2002-03-juventus-gianluca-zambrotta | LB/A/2
+ucl-2002-03-arsenal-ashley-cole | LB/A/3
+ucl-2002-03-valencia-amedeo-carboni | LB/A-/4
+ucl-2002-03-milan-kakha-kaladze | LB/A-/5
+ucl-2002-03-dortmund-dede | LB/A-/6
+ucl-2002-03-manutd-john-o-shea | LB/A-/7
+ucl-2002-03-inter-javier-zanetti | RB/A+/1
+ucl-2002-03-juventus-lilian-thuram | RB/A+/2
+ucl-2002-03-ajax-hatem-trabelsi | RB/A/3
+ucl-2002-03-realmadrid-michel-salgado | RB/A/4
+ucl-2002-03-roma-cafu | RB/A/5
+ucl-2002-03-manutd-gary-neville | RB/A-/6
+ucl-2002-03-roma-christian-panucci | RB/A-/7
+ucl-2002-03-arsenal-lauren | RB/A-/8
+ucl-2002-03-milan-alessandro-costacurta | RB/A-/9
+ucl-2002-03-valencia-curro-torres | RB/A-/10
+ucl-2002-03-realmadrid-claude-makelele | DM/A+/1
+ucl-2002-03-valencia-david-albelda | DM/A/2
+ucl-2002-03-roma-emerson | DM/A/3
+ucl-2002-03-milan-andrea-pirlo | DM/A/4
+ucl-2002-03-arsenal-gilberto-silva | DM/A/5
+ucl-2002-03-juventus-alessio-tacchinardi | DM/A/6
+ucl-2002-03-manutd-roy-keane | DM/A-/7
+ucl-2002-03-deportivo-mauro-silva | DM/A-/8
+ucl-2002-03-barcelona-phillip-cocu | DM/A-/9
+ucl-2002-03-ajax-tomas-galasek | DM/A-/10
+ucl-2002-03-arsenal-patrick-vieira | CM/A+/1
+ucl-2002-03-juventus-edgar-davids | CM/A/2
+ucl-2002-03-manutd-paul-scholes | CM/A/3
+ucl-2002-03-valencia-ruben-baraja | CM/A/4
+ucl-2002-03-milan-clarence-seedorf | CM/A/5
+ucl-2002-03-barcelona-xavi-hernandez | CM/A/6
+ucl-2002-03-milan-gennaro-gattuso | CM/A/7
+ucl-2002-03-manutd-juan-sebastian-veron | CM/A/8
+ucl-2002-03-dortmund-torsten-frings | CM/A-/9
+ucl-2002-03-newcastle-gary-speed | CM/A-/10
+ucl-2002-03-lokomotiv-dmitri-loskov | CM/A-/11
+ucl-2002-03-inter-emre-belozoglu | CM/A-/12
+ucl-2002-03-juventus-pavel-nedved | CAM/S/1
+ucl-2002-03-realmadrid-zinedine-zidane | CAM/S/2
+ucl-2002-03-milan-rui-costa | CAM/A+/3
+ucl-2002-03-valencia-pablo-aimar | CAM/A/4
+ucl-2002-03-roma-francesco-totti | CAM/A/5
+ucl-2002-03-dortmund-tomas-rosicky | CAM/A-/6
+ucl-2002-03-ajax-rafael-van-der-vaart | CAM/A-/7
+ucl-2002-03-basel-hakan-yakin | CAM/A-/8
+ucl-2002-03-deportivo-juan-carlos-valeron | CAM/A-/9
+ucl-2002-03-manutd-ryan-giggs | LW/A+/1
+ucl-2002-03-arsenal-robert-pires | LW/A/2
+ucl-2002-03-valencia-vicente-rodriguez | LW/A-/3
+ucl-2002-03-leverkusen-marko-babic | LW/A-/4
+ucl-2002-03-realmadrid-luis-figo | RW/A+/1
+ucl-2002-03-manutd-david-beckham | RW/A+/2
+ucl-2002-03-leverkusen-bernd-schneider | RW/A/3
+ucl-2002-03-ajax-andy-van-der-meyde | RW/A/4
+ucl-2002-03-arsenal-fredrik-ljungberg | RW/A-/5
+ucl-2002-03-juventus-mauro-camoranesi | RW/A-/6
+ucl-2002-03-barcelona-gaizka-mendieta | RW/A-/7
+ucl-2002-03-manutd-ole-gunnar-solskj-r | RW/A-/8
+ucl-2002-03-manutd-ruud-van-nistelrooy | ST/S/1
+ucl-2002-03-realmadrid-raul-gonzalez-blanco | ST/S/2
+ucl-2002-03-arsenal-thierry-henry | ST/S/3
+ucl-2002-03-milan-filippo-inzaghi | ST/A+/4
+ucl-2002-03-inter-hernan-crespo | ST/A+/5
+ucl-2002-03-deportivo-roy-makaay | ST/A+/6
+ucl-2002-03-realmadrid-ronaldo-nazario | ST/A+/7
+ucl-2002-03-inter-christian-vieri | ST/A+/8
+ucl-2002-03-newcastle-alan-shearer | ST/A/9
+ucl-2002-03-dortmund-jan-koller | ST/A/10
+ucl-2002-03-barcelona-javier-saviola | ST/A/11
+ucl-2002-03-milan-andriy-shevchenko | ST/A/12
+ucl-2002-03-juventus-alessandro-del-piero | ST/A/13
+ucl-2002-03-juventus-david-trezeguet | ST/A/14
+ucl-2002-03-barcelona-patrick-kluivert | ST/A/15
+ucl-2002-03-ajax-zlatan-ibrahimovic | ST/A/16
+ucl-2002-03-valencia-john-carew | ST/A-/17
+ucl-2002-03-deportivo-diego-tristan | ST/A-/18
+ucl-2002-03-basel-christian-gimenez | ST/A-/19
+ucl-2002-03-basel-julio-rossi | ST/A-/20
+ucl-2002-03-inter-alvaro-recoba | ST/A-/21
+ucl-2002-03-newcastle-craig-bellamy | ST/A-/22
+신규 자격: ucl-2002-03-dortmund-jens-lehmann, ucl-2002-03-arsenal-david-seaman, ucl-2002-03-lokomotiv-sergei-ovchinnikov, ucl-2002-03-basel-pascal-zuberbuhler, ucl-2002-03-leverkusen-lucio, ucl-2002-03-manutd-mikael-silvestre, ucl-2002-03-dortmund-christoph-metzelder, ucl-2002-03-dortmund-christian-worns, ucl-2002-03-valencia-amedeo-carboni, ucl-2002-03-milan-kakha-kaladze, ucl-2002-03-milan-alessandro-costacurta, ucl-2002-03-valencia-curro-torres, ucl-2002-03-manutd-juan-sebastian-veron, ucl-2002-03-newcastle-gary-speed, ucl-2002-03-lokomotiv-dmitri-loskov, ucl-2002-03-leverkusen-marko-babic, ucl-2002-03-leverkusen-bernd-schneider, ucl-2002-03-ajax-andy-van-der-meyde, ucl-2002-03-barcelona-gaizka-mendieta, ucl-2002-03-manutd-ole-gunnar-solskj-r, ucl-2002-03-barcelona-javier-saviola, ucl-2002-03-valencia-john-carew, ucl-2002-03-basel-julio-rossi
+자격 이탈: ucl-2002-03-newcastle-kieron-dyer (A-→B+), ucl-2002-03-roma-antonio-cassano (A-→B+), ucl-2002-03-barcelona-marc-overmars (A-→B+), ucl-2002-03-deportivo-albert-luque (A-→B), ucl-2002-03-dortmund-ewerthon (A-→B+)
+World Collection 소스 후보 자격: UCL sourceEligibilityByCompetition.ucl 및 pendingCompetitionCandidateSync.ucl-2002-03에 다음 확정 행을 사용. 이름+생년월일의 유일 일치만 ID 링크; 별칭/동명이인 추가 검증이 필요한 경우 pending 유지. 다른 대회에서 얻은 자격을 지우지 않음. 기존 World 독립 점수/선정/HoF 변경 금지. 다음은 자격 행:
+{"sourceId":"ucl-2002-03-juventus-gianluigi-buffon","nameOriginal":"Gianluigi Buffon","born":"1978-01-28","club":"juventus","position":"GK","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-gianluigibuffon-1978-01-28","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-inter-francesco-toldo","nameOriginal":"Francesco Toldo","born":"1971-12-02","club":"inter","position":"GK","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-francescotoldo-1971-12-02","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-realmadrid-iker-casillas","nameOriginal":"Iker Casillas","born":"1981-05-20","club":"realmadrid","position":"GK","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-ikercasillas-1981-05-20","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-dida","nameOriginal":"Dida","born":"1973-10-07","club":"milan","position":"GK","competitionTier":"A+","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-dida-1973-10-07","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-santiago-canizares","nameOriginal":"Santiago Cañizares","born":"1969-12-18","club":"valencia","position":"GK","competitionTier":"A+","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-santiagocanizares-1969-12-18","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-dortmund-jens-lehmann","nameOriginal":"Jens Lehmann","born":"1969-11-10","club":"dortmund","position":"GK","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":true,"worldId":"world-jenslehmann-1969-11-10","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-newcastle-shay-given","nameOriginal":"Shay Given","born":"1976-04-20","club":"newcastle","position":"GK","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"worldId":"world-shaygiven-1976-04-20","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-david-seaman","nameOriginal":"David Seaman","born":"1963-09-19","club":"arsenal","position":"GK","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-lokomotiv-sergei-ovchinnikov","nameOriginal":"Sergei Ovchinnikov","born":"1970-11-10","club":"lokomotiv","position":"GK","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-basel-pascal-zuberbuhler","nameOriginal":"Pascal Zuberbühler","born":"1971-01-08","club":"basel","position":"GK","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-milan-alessandro-nesta","nameOriginal":"Alessandro Nesta","born":"1976-03-19","club":"milan","position":"CB","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-alessandronesta-1976-03-19","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-paolo-maldini","nameOriginal":"Paolo Maldini","born":"1968-06-26","club":"milan","position":"CB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-paolomaldini-1968-06-26","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-roberto-ayala","nameOriginal":"Roberto Ayala","born":"1973-04-14","club":"valencia","position":"CB","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-robertoayala-1973-04-14","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-inter-fabio-cannavaro","nameOriginal":"Fabio Cannavaro","born":"1973-09-13","club":"inter","position":"CB","competitionTier":"A+","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-fabiocannavaro-1973-09-13","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-barcelona-carles-puyol","nameOriginal":"Carles Puyol","born":"1978-04-13","club":"barcelona","position":"CB","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-carlespuyol-1978-04-13","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-sol-campbell","nameOriginal":"Sol Campbell","born":"1974-09-18","club":"arsenal","position":"CB","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"worldId":"world-solcampbell-1974-09-18","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-ajax-cristian-chivu","nameOriginal":"Cristian Chivu","born":"1980-10-26","club":"ajax","position":"CB","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-ivan-cordoba","nameOriginal":"Iván Córdoba","born":"1976-08-11","club":"inter","position":"CB","competitionTier":"A","competitionRank":8,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-roma-walter-samuel","nameOriginal":"Walter Samuel","born":"1978-03-23","club":"roma","position":"CB","competitionTier":"A","competitionRank":9,"qualified":true,"newlyEligible":false,"worldId":"world-waltersamuel-1978-03-23","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-rio-ferdinand","nameOriginal":"Rio Ferdinand","born":"1978-11-07","club":"manutd","position":"CB","competitionTier":"A","competitionRank":10,"qualified":true,"newlyEligible":false,"worldId":"world-rioferdinand-1978-11-07","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-realmadrid-ivan-helguera","nameOriginal":"Iván Helguera","born":"1975-03-28","club":"realmadrid","position":"CB","competitionTier":"A","competitionRank":11,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-juventus-paolo-montero","nameOriginal":"Paolo Montero","born":"1971-09-03","club":"juventus","position":"CB","competitionTier":"A-","competitionRank":12,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-juventus-ciro-ferrara","nameOriginal":"Ciro Ferrara","born":"1967-02-11","club":"juventus","position":"CB","competitionTier":"A-","competitionRank":13,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-marco-materazzi","nameOriginal":"Marco Materazzi","born":"1973-08-19","club":"inter","position":"CB","competitionTier":"A-","competitionRank":14,"qualified":true,"newlyEligible":false,"worldId":"world-marcomaterazzi-1973-08-19","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-barcelona-frank-de-boer","nameOriginal":"Frank de Boer","born":"1970-05-15","club":"barcelona","position":"CB","competitionTier":"A-","competitionRank":15,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-leverkusen-lucio","nameOriginal":"Lúcio","born":"1978-05-08","club":"leverkusen","position":"CB","competitionTier":"A-","competitionRank":16,"qualified":true,"newlyEligible":true,"worldId":"world-lucio-1978-05-08","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-mikael-silvestre","nameOriginal":"Mikaël Silvestre","born":"1977-08-09","club":"manutd","position":"CB","competitionTier":"A-","competitionRank":17,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-dortmund-christoph-metzelder","nameOriginal":"Christoph Metzelder","born":"1980-11-05","club":"dortmund","position":"CB","competitionTier":"A-","competitionRank":18,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-dortmund-christian-worns","nameOriginal":"Christian Wörns","born":"1972-05-10","club":"dortmund","position":"CB","competitionTier":"A-","competitionRank":19,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-basel-murat-yakin","nameOriginal":"Murat Yakin","born":"1974-09-15","club":"basel","position":"CB","competitionTier":"A-","competitionRank":20,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-deportivo-noureddine-naybet","nameOriginal":"Noureddine Naybet","born":"1970-02-10","club":"deportivo","position":"CB","competitionTier":"A-","competitionRank":21,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-realmadrid-roberto-carlos","nameOriginal":"Roberto Carlos","born":"1973-04-10","club":"realmadrid","position":"LB","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-robertocarlos-1973-04-10","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-gianluca-zambrotta","nameOriginal":"Gianluca Zambrotta","born":"1977-02-19","club":"juventus","position":"LB","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-gianlucazambrotta-1977-02-19","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-ashley-cole","nameOriginal":"Ashley Cole","born":"1980-12-20","club":"arsenal","position":"LB","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-ashleycole-1980-12-20","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-amedeo-carboni","nameOriginal":"Amedeo Carboni","born":"1965-04-06","club":"valencia","position":"LB","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-milan-kakha-kaladze","nameOriginal":"Kakha Kaladze","born":"1978-02-27","club":"milan","position":"LB","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-dortmund-dede","nameOriginal":"Dedê","born":"1978-04-18","club":"dortmund","position":"LB","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-manutd-john-o-shea","nameOriginal":"John O'Shea","born":"1981-04-30","club":"manutd","position":"LB","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-javier-zanetti","nameOriginal":"Javier Zanetti","born":"1973-08-10","club":"inter","position":"RB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-javierzanetti-1973-08-10","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-lilian-thuram","nameOriginal":"Lilian Thuram","born":"1972-01-01","club":"juventus","position":"RB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-lilianthuram-1972-01-01","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-ajax-hatem-trabelsi","nameOriginal":"Hatem Trabelsi","born":"1977-01-25","club":"ajax","position":"RB","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-realmadrid-michel-salgado","nameOriginal":"Míchel Salgado","born":"1975-10-22","club":"realmadrid","position":"RB","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-michelsalgado-1975-10-22","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-roma-cafu","nameOriginal":"Cafu","born":"1970-06-07","club":"roma","position":"RB","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-cafu-1970-06-07","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-gary-neville","nameOriginal":"Gary Neville","born":"1975-02-18","club":"manutd","position":"RB","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-roma-christian-panucci","nameOriginal":"Christian Panucci","born":"1973-04-12","club":"roma","position":"RB","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"worldId":"world-christianpanucci-1973-04-12","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-lauren","nameOriginal":"Lauren","born":"1977-01-19","club":"arsenal","position":"RB","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"worldId":"world-lauren-1977-01-19","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-alessandro-costacurta","nameOriginal":"Alessandro Costacurta","born":"1966-04-24","club":"milan","position":"RB","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-valencia-curro-torres","nameOriginal":"Curro Torres","born":"1976-12-27","club":"valencia","position":"RB","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-realmadrid-claude-makelele","nameOriginal":"Claude Makélélé","born":"1973-02-18","club":"realmadrid","position":"DM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-claudemakelele-1973-02-18","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-david-albelda","nameOriginal":"David Albelda","born":"1977-09-01","club":"valencia","position":"DM","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-roma-emerson","nameOriginal":"Emerson","born":"1976-04-04","club":"roma","position":"DM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-milan-andrea-pirlo","nameOriginal":"Andrea Pirlo","born":"1979-05-19","club":"milan","position":"DM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-andreapirlo-1979-05-19","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-gilberto-silva","nameOriginal":"Gilberto Silva","born":"1976-10-07","club":"arsenal","position":"DM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-juventus-alessio-tacchinardi","nameOriginal":"Alessio Tacchinardi","born":"1975-07-23","club":"juventus","position":"DM","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-manutd-roy-keane","nameOriginal":"Roy Keane","born":"1971-08-10","club":"manutd","position":"DM","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"worldId":"world-roykeane-1971-08-10","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-deportivo-mauro-silva","nameOriginal":"Mauro Silva","born":"1968-01-12","club":"deportivo","position":"DM","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-barcelona-phillip-cocu","nameOriginal":"Phillip Cocu","born":"1970-10-29","club":"barcelona","position":"DM","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-ajax-tomas-galasek","nameOriginal":"Tomáš Galásek","born":"1973-01-15","club":"ajax","position":"DM","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-arsenal-patrick-vieira","nameOriginal":"Patrick Vieira","born":"1976-06-23","club":"arsenal","position":"CM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-patrickvieira-1976-06-23","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-edgar-davids","nameOriginal":"Edgar Davids","born":"1973-03-13","club":"juventus","position":"CM","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-manutd-paul-scholes","nameOriginal":"Paul Scholes","born":"1974-11-16","club":"manutd","position":"CM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-paulscholes-1974-11-16","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-ruben-baraja","nameOriginal":"Rubén Baraja","born":"1975-07-11","club":"valencia","position":"CM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-milan-clarence-seedorf","nameOriginal":"Clarence Seedorf","born":"1976-04-01","club":"milan","position":"CM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-clarenceseedorf-1976-04-01","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-barcelona-xavi-hernandez","nameOriginal":"Xavi Hernández","born":"1980-01-25","club":"barcelona","position":"CM","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"worldId":"world-xavihernandez-1980-01-25","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-gennaro-gattuso","nameOriginal":"Gennaro Gattuso","born":"1978-01-09","club":"milan","position":"CM","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-manutd-juan-sebastian-veron","nameOriginal":"Juan Sebastián Verón","born":"1975-03-09","club":"manutd","position":"CM","competitionTier":"A","competitionRank":8,"qualified":true,"newlyEligible":true,"worldId":"world-juansebastianveron-1975-03-09","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-dortmund-torsten-frings","nameOriginal":"Torsten Frings","born":"1976-11-22","club":"dortmund","position":"CM","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-newcastle-gary-speed","nameOriginal":"Gary Speed","born":"1969-09-08","club":"newcastle","position":"CM","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-lokomotiv-dmitri-loskov","nameOriginal":"Dmitri Loskov","born":"1974-02-12","club":"lokomotiv","position":"CM","competitionTier":"A-","competitionRank":11,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-emre-belozoglu","nameOriginal":"Emre Belözoğlu","born":"1980-09-07","club":"inter","position":"CM","competitionTier":"A-","competitionRank":12,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-juventus-pavel-nedved","nameOriginal":"Pavel Nedvěd","born":"1972-08-30","club":"juventus","position":"CAM","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-pavelnedved-1972-08-30","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-realmadrid-zinedine-zidane","nameOriginal":"Zinédine Zidane","born":"1972-06-23","club":"realmadrid","position":"CAM","competitionTier":"S","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-zinedinezidane-1972-06-23","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-rui-costa","nameOriginal":"Rui Costa","born":"1972-03-29","club":"milan","position":"CAM","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-ruicosta-1972-03-29","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-pablo-aimar","nameOriginal":"Pablo Aimar","born":"1979-11-03","club":"valencia","position":"CAM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-roma-francesco-totti","nameOriginal":"Francesco Totti","born":"1976-09-27","club":"roma","position":"CAM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-francescototti-1976-09-27","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-dortmund-tomas-rosicky","nameOriginal":"Tomáš Rosický","born":"1980-10-04","club":"dortmund","position":"CAM","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-ajax-rafael-van-der-vaart","nameOriginal":"Rafael van der Vaart","born":"1983-02-11","club":"ajax","position":"CAM","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-basel-hakan-yakin","nameOriginal":"Hakan Yakin","born":"1977-02-22","club":"basel","position":"CAM","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-deportivo-juan-carlos-valeron","nameOriginal":"Juan Carlos Valerón","born":"1975-06-17","club":"deportivo","position":"CAM","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-manutd-ryan-giggs","nameOriginal":"Ryan Giggs","born":"1973-11-29","club":"manutd","position":"LW","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-ryangiggs-1973-11-29","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-arsenal-robert-pires","nameOriginal":"Robert Pirès","born":"1973-10-29","club":"arsenal","position":"LW","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-robertpires-1973-10-29","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-vicente-rodriguez","nameOriginal":"Vicente Rodríguez","born":"1981-07-16","club":"valencia","position":"LW","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-leverkusen-marko-babic","nameOriginal":"Marko Babić","born":"1981-01-28","club":"leverkusen","position":"LW","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-realmadrid-luis-figo","nameOriginal":"Luís Figo","born":"1972-11-04","club":"realmadrid","position":"RW","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-luisfigo-1972-11-04","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-david-beckham","nameOriginal":"David Beckham","born":"1975-05-02","club":"manutd","position":"RW","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-davidbeckham-1975-05-02","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-leverkusen-bernd-schneider","nameOriginal":"Bernd Schneider","born":"1973-11-17","club":"leverkusen","position":"RW","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":true,"worldId":"world-berndschneider-1973-11-17","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-ajax-andy-van-der-meyde","nameOriginal":"Andy van der Meyde","born":"1979-09-30","club":"ajax","position":"RW","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-arsenal-fredrik-ljungberg","nameOriginal":"Fredrik Ljungberg","born":"1977-04-16","club":"arsenal","position":"RW","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-fredrikljungberg-1977-04-16","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-mauro-camoranesi","nameOriginal":"Mauro Camoranesi","born":"1976-10-04","club":"juventus","position":"RW","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-barcelona-gaizka-mendieta","nameOriginal":"Gaizka Mendieta","born":"1974-03-27","club":"barcelona","position":"RW","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":true,"worldId":"world-gaizkamendieta-1974-03-27","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-ole-gunnar-solskj-r","nameOriginal":"Ole Gunnar Solskjær","born":"1973-02-26","club":"manutd","position":"RW","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":true,"worldId":"world-olegunnarsolskjær-1973-02-26","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-manutd-ruud-van-nistelrooy","nameOriginal":"Ruud van Nistelrooy","born":"1976-07-01","club":"manutd","position":"ST","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-ruudvannistelrooy-1976-07-01","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-realmadrid-raul-gonzalez-blanco","nameOriginal":"Raúl González Blanco","born":"1977-06-27","club":"realmadrid","position":"ST","competitionTier":"S","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-arsenal-thierry-henry","nameOriginal":"Thierry Henry","born":"1977-08-17","club":"arsenal","position":"ST","competitionTier":"S","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-thierryhenry-1977-08-17","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-milan-filippo-inzaghi","nameOriginal":"Filippo Inzaghi","born":"1973-08-09","club":"milan","position":"ST","competitionTier":"A+","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-filippoinzaghi-1973-08-09","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-inter-hernan-crespo","nameOriginal":"Hernán Crespo","born":"1975-07-05","club":"inter","position":"ST","competitionTier":"A+","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-hernancrespo-1975-07-05","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-deportivo-roy-makaay","nameOriginal":"Roy Makaay","born":"1975-03-09","club":"deportivo","position":"ST","competitionTier":"A+","competitionRank":6,"qualified":true,"newlyEligible":false,"worldId":"world-roymakaay-1975-03-09","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-realmadrid-ronaldo-nazario","nameOriginal":"Ronaldo Nazário","born":"1976-09-18","club":"realmadrid","position":"ST","competitionTier":"A+","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-christian-vieri","nameOriginal":"Christian Vieri","born":"1973-07-12","club":"inter","position":"ST","competitionTier":"A+","competitionRank":8,"qualified":true,"newlyEligible":false,"worldId":"world-christianvieri-1973-07-12","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-newcastle-alan-shearer","nameOriginal":"Alan Shearer","born":"1970-08-13","club":"newcastle","position":"ST","competitionTier":"A","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-dortmund-jan-koller","nameOriginal":"Jan Koller","born":"1973-03-30","club":"dortmund","position":"ST","competitionTier":"A","competitionRank":10,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-barcelona-javier-saviola","nameOriginal":"Javier Saviola","born":"1981-12-11","club":"barcelona","position":"ST","competitionTier":"A","competitionRank":11,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-milan-andriy-shevchenko","nameOriginal":"Andriy Shevchenko","born":"1976-09-29","club":"milan","position":"ST","competitionTier":"A","competitionRank":12,"qualified":true,"newlyEligible":false,"worldId":"world-andriyshevchenko-1976-09-29","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-alessandro-del-piero","nameOriginal":"Alessandro Del Piero","born":"1974-11-09","club":"juventus","position":"ST","competitionTier":"A","competitionRank":13,"qualified":true,"newlyEligible":false,"worldId":"world-alessandrodelpiero-1974-11-09","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-juventus-david-trezeguet","nameOriginal":"David Trezeguet","born":"1977-10-15","club":"juventus","position":"ST","competitionTier":"A","competitionRank":14,"qualified":true,"newlyEligible":false,"worldId":"world-davidtrezeguet-1977-10-15","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-barcelona-patrick-kluivert","nameOriginal":"Patrick Kluivert","born":"1976-07-01","club":"barcelona","position":"ST","competitionTier":"A","competitionRank":15,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-ajax-zlatan-ibrahimovic","nameOriginal":"Zlatan Ibrahimović","born":"1981-10-03","club":"ajax","position":"ST","competitionTier":"A","competitionRank":16,"qualified":true,"newlyEligible":false,"worldId":"world-zlatanibrahimovic-1981-10-03","status":"linked_existing_world_identity_world_rating_unchanged"}
+{"sourceId":"ucl-2002-03-valencia-john-carew","nameOriginal":"John Carew","born":"1979-09-05","club":"valencia","position":"ST","competitionTier":"A-","competitionRank":17,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-deportivo-diego-tristan","nameOriginal":"Diego Tristán","born":"1976-01-05","club":"deportivo","position":"ST","competitionTier":"A-","competitionRank":18,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-basel-christian-gimenez","nameOriginal":"Christian Giménez","born":"1974-11-13","club":"basel","position":"ST","competitionTier":"A-","competitionRank":19,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-basel-julio-rossi","nameOriginal":"Julio Rossi","born":"1977-02-22","club":"basel","position":"ST","competitionTier":"A-","competitionRank":20,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-inter-alvaro-recoba","nameOriginal":"Álvaro Recoba","born":"1976-03-17","club":"inter","position":"ST","competitionTier":"A-","competitionRank":21,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"ucl-2002-03-newcastle-craig-bellamy","nameOriginal":"Craig Bellamy","born":"1979-07-13","club":"newcastle","position":"ST","competitionTier":"A-","competitionRank":22,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+World UCL source 제거 행:
+{"sourceId":"ucl-2002-03-newcastle-kieron-dyer","nameOriginal":"Kieron Dyer","born":"1978-12-29","club":"newcastle","position":"CM","competitionTier":"B+","competitionRank":13,"qualified":false}
+{"sourceId":"ucl-2002-03-roma-antonio-cassano","nameOriginal":"Antonio Cassano","born":"1982-07-12","club":"roma","position":"CAM","competitionTier":"B+","competitionRank":10,"qualified":false}
+{"sourceId":"ucl-2002-03-barcelona-marc-overmars","nameOriginal":"Marc Overmars","born":"1973-03-29","club":"barcelona","position":"LW","competitionTier":"B+","competitionRank":9,"qualified":false}
+{"sourceId":"ucl-2002-03-deportivo-albert-luque","nameOriginal":"Albert Luque","born":"1978-03-11","club":"deportivo","position":"LW","competitionTier":"B","competitionRank":12,"qualified":false}
+{"sourceId":"ucl-2002-03-dortmund-ewerthon","nameOriginal":"Ewerthon","born":"1981-06-10","club":"dortmund","position":"RW","competitionTier":"B+","competitionRank":12,"qualified":false}
+주요 근거: UEFA 2002-03 공식 클럽 개인상은 Buffon, Roberto Carlos, Nedvěd, Van Nistelrooy의 당시 시즌 평가에 대한 강한 근거. Raúl은 9득점 및 도움 상위, 지난 두 UCL에서도 높은 생산성. Henry의 두 시즌 연속 7골과 역할을 반영. Inzaghi 10골, Crespo·Makaay 9골, Koller 8골, Saviola 7골, Shearer 6골. Ronaldo는 8강 맨유전 해트트릭과 6골, 직전 클럽 출전 공백으로 A+; Vieri의 이전 시즌 및 실제 공격 중심 역할, Trezeguet 직전 8골 등 반영. Milan은 중앙 수비와 레지스타, 가투소·세도르프의 조합, Rui Costa의 도움 상위권. Verón의 UCL 4골과 실제 전개는 국내리그 평판과 구분. Giggs의 5골·이전 시즌 역할과 Figo/Beckham의 지속적 측면 창출. Valencia의 Ayala·Albelda·Baraja·Aimar, Ajax의 Chivu·Trabelsi·Galásek·Ibrahimović 등 팀별 역할을 상대 비교. Basel의 Yakin 형제·Giménez·Rossi와 Lokomotiv의 Loskov·Ovchinnikov·Ignashevich 등 실제 영향력 인정, 진출 자체를 선수 티어에 가산하지 않음. Leverkusen은 전년도 Schneider·Lúcio 등의 수준을 고려하되 02-03 부상/출전과 하락을 우선 반영. 3시즌 표본에 균일 경기평점이 없어 가중치는 정성적으로 적용. 모든 평가 대상에 대해 현 시즌 출전 기록·실제 포지션·동시대 축구 지식으로 판단했으며 개별 미확인 세부 기록은 만들어내지 않음.
+확인한 공동 자료 및 후보 근거 URL:
+https://www.uefa.com/uefachampionsleague/history/seasons/2002/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2002/
+https://www.uefa.com/uefasupercup/news/0250-0c50f106a053-623169b09c79-1000--buffon-voted-season-s-finest/
+https://www.rsssf.org/ec/ec200203.html
+https://www.rsssf.org/ec/ec200203det.html
+https://fbref.com/en/comps/8/2002-2003/2002-2003-Champions-League-Stats
+https://fbref.com/en/comps/8/2002-2003/stats/2002-2003-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/history/seasons/2001/
+https://www.uefa.com/uefachampionsleague/history/seasons/2000/statistics/
+https://www.uefa.com/uefachampionsleague/match/70968--man-utd-vs-real-madrid/
+https://www.besoccer.com/competition/rankings/champions_league/2003/assists
+https://www.uefa.com/uefachampionsleague/news/018b-0e6a55b2dc7c-c53cd77ffc1f-1000--leverkusen-lose-lucio/
+https://www.uefa.com/uefachampionsleague/news/025a-0eaaebad4d41-dd5c45bf1749-1000--curro-torres-facing-fitness-race/
+https://www.uefa.com/uefachampionsleague/news/018d-0e6a594bda15-b2b1d3988cb6-1000--nowotny-breaks-down-again/
+https://datencenter.dfb.de/en/competitions/champions-league/seasons/2002-2003/teams/bayer-leverkusen
+https://www.afc-ajax.info/en/season-competition/2002-03/champions-league
+https://fbref.com/en/squads/5a8dc328/2002-2003/c8/Lokomotiv-Moscow-Stats-Champions-League
+https://www.uefa.com/uefachampionsleague/news/0188-0e6a4568908c-3568201dda5f-1000--brazilian-boost-for-lokomotiv/
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2001-02.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2000-01.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ucl-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/world-index.json
+https://dr.statbunker.com/competitions/SeasonAppearances?club_id=16&comp_id=151
+https://rsssf.org/tablesd/duitec-bayerl03.html
+https://fbref.com/en/squads/19c3f8c4/2002-2003/c8/Ajax-Stats-Champions-League
+https://fbref.com/en/squads/206d90db/2002-2003/c8/Barcelona-Stats-Champions-League
+https://fbref.com/en/squads/dcc91a7b/2002-2003/c8/Valencia-Stats-Champions-League
+https://fbref.com/en/squads/2a60ed82/2002-2003/c8/Deportivo-La-Coruna-Stats-Champions-League
+https://fbref.com/en/squads/b2b47a98/2002-2003/c8/Newcastle-United-Stats-Champions-League
+https://www.acmilan.com/en/club/palmares/2002-03-champions-league
+https://www.uefa.com/uefachampionsleague/news/025a-0eaaf0d8f6a7-8f2dcfef0412-1000--lokomotiv-triumph-in-moscow-snow/
+https://www.bayer04.de/en-us/page/historie-1/seasons-1-nur-3-seiten/2002-2003
+수정 전담 GPT 지시: 1. 최신 main과 확정 수정사항 대조(기준 SHA와 달라도 해당 필드 원본 비교 후 적용). 2. 확정된 평가값만 반영하며 재평가하지 않음. 3. 티어(displayTier 포함)·rank·position·meta.formation·bestXi·감독 평가·Top Class/World 소스 자격과 파생 디렉터리 동기화. 4. 기존 정상 데이터·원본 경기 기록·다른 대회의 평가·독립 World 통합 결과 보호. 5. 정합성, 유효 티어, 포지션 내 연속 순위, 중복 없는 XI, 감독 전수 및 Best Manager, 후보수 검증. 6. 기존 테스트 실행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영·배포 확인. 이 평가 GPT는 결과 보관 파일 외 쓰기 및 PR·병합·배포 금지.

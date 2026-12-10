@@ -1,0 +1,479 @@
+STATUS: COMPLETE
+대상: UEFA Champions League | ucl | 2007-08
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+실제 수정 대상: data/ucl-2007-08.json; data/managers/ucl-2007-08.json; data/manager-assessments.json (editions.ucl-2007-08만). 신원 확인: data/manager-master.json; World 후보 규칙 확인: docs/WORLD_ARCHIVE_SCHEMA.md, scripts/audit-world-candidate-evidence.mjs, data/world-index.json. 파생 선수/감독 검색 색인만 기존 생성 절차에 따라 동기화; World 통합 티어·랭킹·Best XI·Hall of Fame·World Manager 불변.
+기존 후보 299명 전원 검토, 부적격 9명 제외, 신규 14명, 최종 적격 304명 평가 완료 304명, 미평가 0. 기존 유지(티어·순위·포지션 모두 동일) 26, 변경 264, 추가 14, 제외 9. 감독 18/18, 기존 통합 초안 18명, 시즌 파일 평가 배열 0명 → 18명 신규 입력; 통합 초안 유지 6, 변경 12, 미평가 0.
+팀별 최종 후보 수 {"chelsea":21,"manutd":21,"schalke":19,"realmadrid":18,"liverpool":18,"inter":18,"barcelona":21,"arsenal":20,"celtic":18,"olympiacos":18,"roma":19,"porto":17,"sevilla":20,"fenerbahce":18,"lyon":19,"milan":19}; 티어 분포 {"A+":35,"A":54,"A-":59,"B+":58,"B":52,"C+":19,"S":6,"B-":10,"C":10,"C-":1}. 순위는 대회 내 최종 주 포지션별 1부터 연속 순위. 역할 표기는 기존 참가 후보 존중; 새로운 후보는 실제 출전량과 전술 슬롯에 근거한 후보 보강. 일부 유연한 포메이션의 양쪽 동일 포지션 로테이션은 보존하되 팀당 22명 이하, 신규 후보를 통해 전체 선수단을 재구축하지 않음.
+평가 방식: 2007-08 60%, 2006-07 30%, 2005-06 10%를 정성적 비중으로 적용. 경기력 30/포지션 기록 25/전술 20/동시대 평가 15/지속성 10. 공식 기술보고서의 팀별 전술과 출장·득점, 시즌 기록, 전문가 우수선수 명단 및 이전 시즌 활동에 관한 전문지식을 종합. 모든 경기 평점·이전 2시즌의 개별 로그를 새로 전수 수집한 것은 아니며 정량 점수를 만들지 않음. 팀 성적 자체를 선수에게 가산하지 않음. 기존의 후보/출전 기록은 검토 자료이며 기존 티어와 순위를 복사하지 않음. 자료 부족은 부진으로 처리하지 않음.
+=== 최종 전체 선수 평가 (ID | 이름 | 최종 포지션 | 티어 | 순위 | 기존 포지션/티어/순위 | 작업) ===
+ucl-2007-08-chelsea-petrcech | Petr Čech | GK | A+ | 1 | GK/A+/1 | KEEP
+ucl-2007-08-manutd-edwinvandersar | Edwin van der Sar | GK | A+ | 2 | GK/A+/4 | UPDATE
+ucl-2007-08-schalke-manuelneuer | Manuel Neuer | GK | A+ | 3 | GK/A+/2 | UPDATE
+ucl-2007-08-realmadrid-ikercasillas | Iker Casillas | GK | A+ | 4 | GK/A+/5 | UPDATE
+ucl-2007-08-liverpool-pepereina | Pepe Reina | GK | A+ | 5 | GK/A+/3 | UPDATE
+ucl-2007-08-inter-juliocesar | Júlio César | GK | A | 6 | GK/A+/6 | UPDATE
+ucl-2007-08-barcelona-victorvaldes | Víctor Valdés | GK | A | 7 | GK/A+/7 | UPDATE
+ucl-2007-08-arsenal-manuelalmunia | Manuel Almunia | GK | A | 8 | GK/A/12 | UPDATE
+ucl-2007-08-celtic-arturboruc | Artur Boruc | GK | A | 9 | GK/A/9 | KEEP
+ucl-2007-08-olympiacos-antoniosnikopolidis | Antonios Nikopolidis | GK | A- | 10 | GK/A/8 | UPDATE
+ucl-2007-08-roma-doni | Doni | GK | A- | 11 | GK/A/10 | UPDATE
+ucl-2007-08-porto-helton | Helton | GK | A- | 12 | GK/A/14 | UPDATE
+ucl-2007-08-sevilla-andrespalop | Andrés Palop | GK | A- | 13 | GK/A/11 | UPDATE
+ucl-2007-08-fenerbahce-volkandemirel | Volkan Demirel | GK | A- | 14 | GK/A/15 | UPDATE
+ucl-2007-08-lyon-gregorycoupet | Grégory Coupet | GK | A- | 15 | GK/A/13 | UPDATE
+ucl-2007-08-milan-dida | Dida | GK | B+ | 16 | GK/B+/26 | UPDATE
+ucl-2007-08-milan-zeljkokalac | Željko Kalac | GK | B+ | 17 | GK/A-/16 | UPDATE
+ucl-2007-08-lyon-remyvercoutre | Rémy Vercoutre | GK | B+ | 18 | GK/B+/17 | UPDATE
+ucl-2007-08-manutd-tomaszkuszczak | Tomasz Kuszczak | GK | B | 19 | GK/B+/19 | UPDATE
+ucl-2007-08-chelsea-carlocudicini | Carlo Cudicini | GK | B | 20 | GK/B+/18 | UPDATE
+ucl-2007-08-arsenal-jenslehmann | Jens Lehmann | GK | B | 21 | GK/B+/21 | UPDATE
+ucl-2007-08-sevilla-morgandesanctis | Morgan De Sanctis | GK | B | 22 | GK/B+/20 | UPDATE
+ucl-2007-08-porto-nunoespiritosanto | Nuno Espírito Santo | GK | C+ | 23 | GK/B+/27 | UPDATE
+ucl-2007-08-roma-gianlucacurci | Gianluca Curci | GK | C+ | 24 | GK/B+/24 | UPDATE
+ucl-2007-08-barcelona-albertjorquera | Albert Jorquera | GK | C+ | 25 | NEW | ADD
+ucl-2007-08-manutd-rioferdinand | Rio Ferdinand | CB | S | 1 | CB/A+/1 | UPDATE
+ucl-2007-08-chelsea-johnterry | John Terry | CB | A+ | 2 | CB/A+/2 | KEEP
+ucl-2007-08-manutd-nemanjavidic | Nemanja Vidić | CB | A+ | 3 | CB/A+/4 | UPDATE
+ucl-2007-08-chelsea-ricardocarvalho | Ricardo Carvalho | CB | A+ | 4 | CB/A+/6 | UPDATE
+ucl-2007-08-barcelona-carlespuyol | Carles Puyol | CB | A+ | 5 | CB/A+/5 | KEEP
+ucl-2007-08-liverpool-jamiecarragher | Jamie Carragher | CB | A+ | 6 | CB/A+/3 | UPDATE
+ucl-2007-08-milan-alessandronesta | Alessandro Nesta | CB | A+ | 7 | CB/A+/7 | KEEP
+ucl-2007-08-roma-philippemexes | Philippe Mexès | CB | A | 8 | CB/A/12 | UPDATE
+ucl-2007-08-liverpool-samihyypia | Sami Hyypiä | CB | A | 9 | CB/A/15 | UPDATE
+ucl-2007-08-arsenal-williamgallas | William Gallas | CB | A | 10 | CB/A/11 | UPDATE
+ucl-2007-08-arsenal-kolotoure | Kolo Touré | CB | A | 11 | CB/A/13 | UPDATE
+ucl-2007-08-schalke-marcelobordon | Marcelo Bordon | CB | A | 12 | CB/A/10 | UPDATE
+ucl-2007-08-realmadrid-fabiocannavaro | Fabio Cannavaro | CB | A | 13 | CB/A/8 | UPDATE
+ucl-2007-08-porto-brunoalves | Bruno Alves | CB | A | 14 | CB/A/23 | UPDATE
+ucl-2007-08-barcelona-gabrielmilito | Gabriel Milito | CB | A | 15 | CB/A/14 | UPDATE
+ucl-2007-08-lyon-sebastiensquillaci | Sébastien Squillaci | CB | A | 16 | CB/A/9 | UPDATE
+ucl-2007-08-inter-waltersamuel | Walter Samuel | CB | A- | 17 | NEW | ADD
+ucl-2007-08-barcelona-rafaelmarquez | Rafael Márquez | CB | A- | 18 | CB/A/21 | UPDATE
+ucl-2007-08-roma-juan | Juan | CB | A- | 19 | CB/A/18 | UPDATE
+ucl-2007-08-inter-ivancordoba | Iván Córdoba | CB | A- | 20 | CB/A/17 | UPDATE
+ucl-2007-08-fenerbahce-diegolugano | Diego Lugano | CB | A- | 21 | CB/A/24 | UPDATE
+ucl-2007-08-inter-cristianchivu | Cristian Chivu | CB | A- | 22 | LB/A/7 | UPDATE
+ucl-2007-08-milan-kakhakaladze | Kakha Kaladze | CB | A- | 23 | CB/A-/33 | UPDATE
+ucl-2007-08-fenerbahce-edudracena | Edu Dracena | CB | A- | 24 | CB/A/25 | UPDATE
+ucl-2007-08-schalke-mladenkrstajic | Mladen Krstajić | CB | A- | 25 | CB/A-/28 | UPDATE
+ucl-2007-08-arsenal-philippesenderos | Philippe Senderos | CB | B+ | 26 | CB/A-/31 | UPDATE
+ucl-2007-08-chelsea-alex | Alex | CB | B+ | 27 | CB/A/16 | UPDATE
+ucl-2007-08-liverpool-martinskrtel | Martin Škrtel | CB | B+ | 28 | CB/A-/32 | UPDATE
+ucl-2007-08-realmadrid-pepe | Pepe | CB | B+ | 29 | CB/A/19 | UPDATE
+ucl-2007-08-barcelona-lilianthuram | Lilian Thuram | CB | B+ | 30 | NEW | ADD
+ucl-2007-08-inter-marcomaterazzi | Marco Materazzi | CB | B+ | 31 | CB/A/20 | UPDATE
+ucl-2007-08-sevilla-julienescude | Julien Escudé | CB | B+ | 32 | CB/A-/30 | UPDATE
+ucl-2007-08-olympiacos-michazewakow | Michał Żewłakow | CB | B+ | 33 | CB/A-/34 | UPDATE
+ucl-2007-08-celtic-stephenmcmanus | Stephen McManus | CB | B+ | 34 | CB/A-/36 | UPDATE
+ucl-2007-08-olympiacos-paraskevasantzas | Paraskevas Antzas | CB | B+ | 35 | CB/B+/47 | UPDATE
+ucl-2007-08-lyon-cris | Cris | CB | B+ | 36 | CB/A/22 | UPDATE
+ucl-2007-08-celtic-garycaldwell | Gary Caldwell | CB | B | 37 | CB/B+/44 | UPDATE
+ucl-2007-08-lyon-cleberanderson | Cléber Anderson | CB | B | 38 | NEW | ADD
+ucl-2007-08-porto-pedroemanuel | Pedro Emanuel | CB | B | 39 | CB/A-/35 | UPDATE
+ucl-2007-08-porto-milanstepanov | Milan Stepanov | CB | B | 40 | CB/B+/46 | UPDATE
+ucl-2007-08-sevilla-aquivaldomosquera | Aquivaldo Mosquera | CB | B | 41 | CB/B+/37 | UPDATE
+ucl-2007-08-realmadrid-christophmetzelder | Christoph Metzelder | CB | B | 42 | CB/B+/40 | UPDATE
+ucl-2007-08-roma-matteoferrari | Matteo Ferrari | CB | B | 43 | CB/B+/39 | UPDATE
+ucl-2007-08-sevilla-federicofazio | Federico Fazio | CB | B | 44 | CB/A-/29 | UPDATE
+ucl-2007-08-olympiacos-juliocesar | Júlio César | CB | B | 45 | CB/B+/45 | UPDATE
+ucl-2007-08-lyon-mathieubodmer | Mathieu Bodmer | CB | B- | 46 | CB/A-/27 | UPDATE
+ucl-2007-08-inter-nicolasburdisso | Nicolás Burdisso | CB | B- | 47 | CB/B+/38 | UPDATE
+ucl-2007-08-manutd-gerardpique | Gerard Piqué | CB | B- | 48 | CB/B+/41 | UPDATE
+ucl-2007-08-schalke-benedikthowedes | Benedikt Höwedes | CB | C+ | 49 | CB/B+/42 | UPDATE
+ucl-2007-08-celtic-darrenodea | Darren O'Dea | CB | C+ | 50 | CB/B+/43 | UPDATE
+ucl-2007-08-fenerbahce-yasincakmak | Yasin Çakmak | CB | C+ | 51 | CB/B/48 | UPDATE
+ucl-2007-08-manutd-patriceevra | Patrice Evra | LB | A+ | 1 | LB/A+/1 | KEEP
+ucl-2007-08-chelsea-ashleycole | Ashley Cole | LB | A | 2 | LB/A/5 | UPDATE
+ucl-2007-08-arsenal-gaelclichy | Gaël Clichy | LB | A | 3 | LB/A/2 | UPDATE
+ucl-2007-08-barcelona-ericabidal | Éric Abidal | LB | A | 4 | LB/A/4 | KEEP
+ucl-2007-08-schalke-heikowestermann | Heiko Westermann | LB | A- | 5 | LB/A/3 | UPDATE
+ucl-2007-08-milan-paolomaldini | Paolo Maldini | LB | A- | 6 | CB/A/26 | UPDATE
+ucl-2007-08-inter-maxwell | Maxwell | LB | A- | 7 | LB/A/6 | UPDATE
+ucl-2007-08-porto-jorgefucile | Jorge Fucile | LB | A- | 8 | LB/A-/17 | UPDATE
+ucl-2007-08-roma-maxtonetto | Max Tonetto | LB | A- | 9 | LB/A-/8 | UPDATE
+ucl-2007-08-sevilla-ivicadragutinovic | Ivica Dragutinović | LB | A- | 10 | LB/A-/11 | UPDATE
+ucl-2007-08-lyon-fabiogrosso | Fabio Grosso | LB | A- | 11 | LB/A-/9 | UPDATE
+ucl-2007-08-fenerbahce-robertocarlos | Roberto Carlos | LB | A- | 12 | LB/A-/19 | UPDATE
+ucl-2007-08-fenerbahce-gokcekvederson | Gökçek Vederson | LB | B+ | 13 | LB/B+/26 | UPDATE
+ucl-2007-08-liverpool-johnarneriise | John Arne Riise | LB | B+ | 14 | LB/A-/12 | UPDATE
+ucl-2007-08-liverpool-fabioaurelio | Fábio Aurélio | LB | B+ | 15 | LB/A-/14 | UPDATE
+ucl-2007-08-realmadrid-marcelo | Marcelo | LB | B+ | 16 | LB/A-/10 | UPDATE
+ucl-2007-08-realmadrid-gabrielheinze | Gabriel Heinze | LB | B+ | 17 | LB/A-/13 | UPDATE
+ucl-2007-08-schalke-christianpander | Christian Pander | LB | B+ | 18 | LB/B+/20 | UPDATE
+ucl-2007-08-celtic-leenaylor | Lee Naylor | LB | B | 19 | LB/B+/27 | UPDATE
+ucl-2007-08-olympiacos-anastasiospantos | Anastasios Pantos | LB | B | 20 | LB/B+/24 | UPDATE
+ucl-2007-08-milan-marekjankulovski | Marek Jankulovski | LB | B | 21 | LB/A-/18 | UPDATE
+ucl-2007-08-barcelona-sylvinho | Sylvinho | LB | B | 22 | LB/A-/15 | UPDATE
+ucl-2007-08-chelsea-waynebridge | Wayne Bridge | LB | B | 23 | LB/A-/16 | UPDATE
+ucl-2007-08-olympiacos-raulbravo | Raúl Bravo | LB | B | 24 | LB/B+/29 | UPDATE
+ucl-2007-08-porto-marekcech | Marek Čech | LB | B | 25 | LB/B+/28 | UPDATE
+ucl-2007-08-milan-giuseppefavalli | Giuseppe Favalli | LB | B | 26 | LB/B+/25 | UPDATE
+ucl-2007-08-manutd-mikaelsilvestre | Mikaël Silvestre | LB | C+ | 27 | LB/B+/22 | UPDATE
+ucl-2007-08-lyon-nadirbelhadj | Nadir Belhadj | LB | C+ | 28 | LB/B+/23 | UPDATE
+ucl-2007-08-sevilla-joseangelcrespo | José Ángel Crespo | LB | C+ | 29 | LB/B+/21 | UPDATE
+ucl-2007-08-sevilla-danialves | Dani Alves | RB | A+ | 1 | RB/A+/1 | KEEP
+ucl-2007-08-realmadrid-sergioramos | Sergio Ramos | RB | A+ | 2 | RB/A+/2 | KEEP
+ucl-2007-08-porto-josebosingwa | José Bosingwa | RB | A | 3 | RB/A+/4 | UPDATE
+ucl-2007-08-inter-maicon | Maicon | RB | A | 4 | RB/A+/3 | UPDATE
+ucl-2007-08-manutd-wesbrown | Wes Brown | RB | A | 5 | RB/A/5 | KEEP
+ucl-2007-08-arsenal-bacarysagna | Bacary Sagna | RB | A | 6 | RB/A/7 | UPDATE
+ucl-2007-08-schalke-rafinha | Rafinha | RB | A | 7 | RB/A/6 | UPDATE
+ucl-2007-08-barcelona-gianlucazambrotta | Gianluca Zambrotta | RB | A | 8 | RB/A/9 | UPDATE
+ucl-2007-08-liverpool-alvaroarbeloa | Álvaro Arbeloa | RB | A- | 9 | RB/A/8 | UPDATE
+ucl-2007-08-fenerbahce-gokhangonul | Gökhan Gönül | RB | A- | 10 | RB/A/10 | UPDATE
+ucl-2007-08-lyon-anthonyreveillere | Anthony Réveillère | RB | A- | 11 | RB/A-/11 | KEEP
+ucl-2007-08-roma-christianpanucci | Christian Panucci | RB | A- | 12 | RB/A-/12 | KEEP
+ucl-2007-08-roma-marcocassetti | Marco Cassetti | RB | B+ | 13 | NEW | ADD
+ucl-2007-08-chelsea-julianobelletti | Juliano Belletti | RB | B+ | 14 | RB/A-/14 | UPDATE
+ucl-2007-08-chelsea-pauloferreira | Paulo Ferreira | RB | B+ | 15 | RB/A-/16 | UPDATE
+ucl-2007-08-liverpool-stevefinnan | Steve Finnan | RB | B+ | 16 | RB/B+/19 | UPDATE
+ucl-2007-08-lyon-francoisclerc | François Clerc | RB | B+ | 17 | RB/A-/13 | UPDATE
+ucl-2007-08-olympiacos-vasilistorosidis | Vasilis Torosidis | RB | B+ | 18 | RB/A-/18 | UPDATE
+ucl-2007-08-olympiacos-christospatsatzoglou | Christos Patsatzoglou | RB | B+ | 19 | RB/B+/26 | UPDATE
+ucl-2007-08-manutd-johnoshea | John O'Shea | RB | B+ | 20 | RB/B+/21 | UPDATE
+ucl-2007-08-roma-cicinho | Cicinho | RB | B | 21 | RB/A-/15 | UPDATE
+ucl-2007-08-fenerbahce-onderturac | Önder Turacı | RB | B | 22 | RB/B+/28 | UPDATE
+ucl-2007-08-milan-massimooddo | Massimo Oddo | RB | B | 23 | RB/A-/17 | UPDATE
+ucl-2007-08-celtic-markwilson | Mark Wilson | RB | B | 24 | RB/B+/27 | UPDATE
+ucl-2007-08-realmadrid-migueltorres | Miguel Torres | RB | C+ | 25 | RB/B+/20 | UPDATE
+ucl-2007-08-milan-cafu | Cafu | RB | C+ | 26 | RB/B+/25 | UPDATE
+ucl-2007-08-barcelona-oleguerpresas | Oleguer Presas | RB | C+ | 27 | RB/B+/22 | UPDATE
+ucl-2007-08-arsenal-justinhoyte | Justin Hoyte | RB | C | 28 | RB/B+/24 | UPDATE
+ucl-2007-08-sevilla-khalidboulahrouz | Khalid Boulahrouz | RB | C | 29 | RB/B+/23 | UPDATE
+ucl-2007-08-celtic-paulcaddis | Paul Caddis | RB | C | 30 | RB/B/29 | UPDATE
+ucl-2007-08-milan-andreapirlo | Andrea Pirlo | DM | A+ | 1 | DM/A+/2 | UPDATE
+ucl-2007-08-liverpool-javiermascherano | Javier Mascherano | DM | A+ | 2 | DM/A+/7 | UPDATE
+ucl-2007-08-chelsea-claudemakelele | Claude Makélélé | DM | A+ | 3 | DM/A+/8 | UPDATE
+ucl-2007-08-manutd-michaelcarrick | Michael Carrick | DM | A+ | 4 | DM/A+/1 | UPDATE
+ucl-2007-08-roma-danielederossi | Daniele De Rossi | DM | A+ | 5 | DM/A+/3 | UPDATE
+ucl-2007-08-inter-estebancambiasso | Esteban Cambiasso | DM | A+ | 6 | DM/A+/4 | UPDATE
+ucl-2007-08-arsenal-mathieuflamini | Mathieu Flamini | DM | A | 7 | DM/A+/5 | UPDATE
+ucl-2007-08-barcelona-yayatoure | Yaya Touré | DM | A | 8 | DM/A/11 | UPDATE
+ucl-2007-08-lyon-jeremytoulalan | Jérémy Toulalan | DM | A | 9 | DM/A+/6 | UPDATE
+ucl-2007-08-sevilla-christianpoulsen | Christian Poulsen | DM | A | 10 | DM/A/12 | UPDATE
+ucl-2007-08-realmadrid-mahamadoudiarra | Mahamadou Diarra | DM | A | 11 | DM/A/10 | UPDATE
+ucl-2007-08-porto-pauloassuncao | Paulo Assunção | DM | A | 12 | DM/A/17 | UPDATE
+ucl-2007-08-olympiacos-ieroklisstoltidis | Ieroklis Stoltidis | DM | A- | 13 | DM/A/15 | UPDATE
+ucl-2007-08-fenerbahce-mehmetaurelio | Mehmet Aurélio | DM | A- | 14 | DM/A/16 | UPDATE
+ucl-2007-08-schalke-jermainejones | Jermaine Jones | DM | A- | 15 | DM/A/9 | UPDATE
+ucl-2007-08-manutd-owenhargreaves | Owen Hargreaves | DM | A- | 16 | DM/A/14 | UPDATE
+ucl-2007-08-liverpool-xabialonso | Xabi Alonso | DM | A- | 17 | CM/A-/21 | UPDATE
+ucl-2007-08-realmadrid-fernandogago | Fernando Gago | DM | B+ | 18 | DM/B+/19 | UPDATE
+ucl-2007-08-arsenal-gilbertosilva | Gilberto Silva | DM | B+ | 19 | DM/A-/18 | UPDATE
+ucl-2007-08-celtic-paulhartley | Paul Hartley | DM | B+ | 20 | DM/B+/30 | UPDATE
+ucl-2007-08-chelsea-johnobimikel | John Obi Mikel | DM | B | 21 | DM/A/13 | UPDATE
+ucl-2007-08-schalke-zlatanbajramovic | Zlatan Bajramović | DM | B | 22 | DM/B+/21 | UPDATE
+ucl-2007-08-inter-olivierdacourt | Olivier Dacourt | DM | B | 23 | DM/B+/24 | UPDATE
+ucl-2007-08-fenerbahce-denizbars | Deniz Barış | DM | B | 24 | CM/B+/31 | UPDATE
+ucl-2007-08-liverpool-lucasleiva | Lucas Leiva | DM | B | 25 | DM/B+/20 | UPDATE
+ucl-2007-08-fenerbahce-claudiomaldonado | Cláudio Maldonado | DM | B | 26 | DM/B+/27 | UPDATE
+ucl-2007-08-lyon-fabiosantos | Fábio Santos | DM | B | 27 | DM/B+/22 | UPDATE
+ucl-2007-08-sevilla-joseluismarti | José Luis Martí | DM | C+ | 28 | DM/B+/26 | UPDATE
+ucl-2007-08-celtic-evandersno | Evander Sno | DM | C+ | 29 | DM/B+/29 | UPDATE
+ucl-2007-08-roma-matteobrighi | Matteo Brighi | DM | C | 30 | DM/B+/23 | UPDATE
+ucl-2007-08-milan-emerson | Emerson | DM | C | 31 | DM/B+/28 | UPDATE
+ucl-2007-08-barcelona-edmilson | Edmílson | DM | C | 32 | DM/B+/25 | UPDATE
+ucl-2007-08-chelsea-franklampard | Frank Lampard | CM | S | 1 | CM/A+/1 | UPDATE
+ucl-2007-08-arsenal-cescfabregas | Cesc Fàbregas | CM | A+ | 2 | CM/A+/2 | KEEP
+ucl-2007-08-chelsea-michaelessien | Michael Essien | CM | A+ | 3 | CM/A+/7 | UPDATE
+ucl-2007-08-manutd-paulscholes | Paul Scholes | CM | A+ | 4 | CM/A+/8 | UPDATE
+ucl-2007-08-barcelona-xavihernandez | Xavi Hernández | CM | A+ | 5 | CM/A+/4 | UPDATE
+ucl-2007-08-barcelona-andresiniesta | Andrés Iniesta | CM | A+ | 6 | CM/A+/6 | KEEP
+ucl-2007-08-inter-javierzanetti | Javier Zanetti | CM | A+ | 7 | CM/A+/3 | UPDATE
+ucl-2007-08-lyon-juninhopernambucano | Juninho Pernambucano | CM | A+ | 8 | CM/A+/5 | UPDATE
+ucl-2007-08-porto-luchogonzalez | Lucho González | CM | A | 9 | CAM/A/6 | UPDATE
+ucl-2007-08-milan-clarenceseedorf | Clarence Seedorf | CM | A | 10 | CM/A/14 | UPDATE
+ucl-2007-08-milan-gennarogattuso | Gennaro Gattuso | CM | A | 11 | CM/A/15 | UPDATE
+ucl-2007-08-realmadrid-guti | Guti | CM | A | 12 | CM/A/12 | KEEP
+ucl-2007-08-sevilla-seydoukeita | Seydou Keita | CM | A | 13 | CM/A/11 | UPDATE
+ucl-2007-08-porto-raulmeireles | Raul Meireles | CM | A | 14 | CM/A/17 | UPDATE
+ucl-2007-08-milan-massimoambrosini | Massimo Ambrosini | CM | A | 15 | CM/A/16 | UPDATE
+ucl-2007-08-roma-davidpizarro | David Pizarro | CM | A | 16 | CM/A/9 | UPDATE
+ucl-2007-08-lyon-kimkallstrom | Kim Källström | CM | A- | 17 | CM/A/10 | UPDATE
+ucl-2007-08-realmadrid-wesleysneijder | Wesley Sneijder | CM | A- | 18 | CM/A-/19 | UPDATE
+ucl-2007-08-barcelona-deco | Deco | CM | A- | 19 | CM/A-/22 | UPDATE
+ucl-2007-08-schalke-fabianernst | Fabian Ernst | CM | A- | 20 | CM/A-/18 | UPDATE
+ucl-2007-08-roma-albertoaquilani | Alberto Aquilani | CM | A- | 21 | CM/A/13 | UPDATE
+ucl-2007-08-celtic-scottbrown | Scott Brown | CM | A- | 22 | CM/A-/27 | UPDATE
+ucl-2007-08-olympiacos-cristianledesma | Cristian Ledesma | CM | A- | 23 | CM/A-/26 | UPDATE
+ucl-2007-08-manutd-anderson | Anderson | CM | B+ | 24 | CM/A-/20 | UPDATE
+ucl-2007-08-inter-patrickvieira | Patrick Vieira | CM | B+ | 25 | CM/A-/23 | UPDATE
+ucl-2007-08-sevilla-renato | Renato | CM | B+ | 26 | CM/B+/29 | UPDATE
+ucl-2007-08-celtic-massimodonati | Massimo Donati | CM | B | 27 | CM/B+/33 | UPDATE
+ucl-2007-08-manutd-darrenfletcher | Darren Fletcher | CM | B | 28 | NEW | ADD
+ucl-2007-08-arsenal-denilson | Denílson | CM | B | 29 | CM/A-/24 | UPDATE
+ucl-2007-08-fenerbahce-selcuksahin | Selçuk Şahin | CM | B | 30 | CM/A-/28 | UPDATE
+ucl-2007-08-celtic-jirijarosik | Jiří Jarošík | CM | B | 31 | NEW | ADD
+ucl-2007-08-schalke-carlosgrossmuller | Carlos Grossmüller | CM | B | 32 | NEW | ADD
+ucl-2007-08-olympiacos-fernandobelluschi | Fernando Belluschi | CM | C+ | 33 | CM/B+/32 | UPDATE
+ucl-2007-08-porto-przemysawkazmierczak | Przemysław Kaźmierczak | CM | C | 34 | CM/B+/34 | UPDATE
+ucl-2007-08-liverpool-stevengerrard | Steven Gerrard | CAM | S | 1 | CAM/S/1 | KEEP
+ucl-2007-08-milan-kaka | Kaká | CAM | A+ | 2 | CAM/A+/4 | UPDATE
+ucl-2007-08-fenerbahce-alex | Alex | CAM | A+ | 3 | CAM/A+/2 | UPDATE
+ucl-2007-08-chelsea-michaelballack | Michael Ballack | CAM | A+ | 4 | CAM/A+/3 | UPDATE
+ucl-2007-08-roma-simoneperrotta | Simone Perrotta | CAM | A- | 5 | CAM/A/5 | UPDATE
+ucl-2007-08-inter-dejanstankovic | Dejan Stanković | CAM | A- | 6 | CAM/A-/8 | UPDATE
+ucl-2007-08-schalke-ivanrakitic | Ivan Rakitić | CAM | A- | 7 | CAM/A-/7 | KEEP
+ucl-2007-08-schalke-mesutozil | Mesut Özil | CAM | B- | 8 | NEW | ADD
+ucl-2007-08-milan-yoanngourcuff | Yoann Gourcuff | CAM | C+ | 9 | CAM/B+/11 | UPDATE
+ucl-2007-08-realmadrid-robinho | Robinho | LW | A | 1 | LW/A/1 | KEEP
+ucl-2007-08-liverpool-ryanbabel | Ryan Babel | LW | A | 2 | LW/A/2 | KEEP
+ucl-2007-08-barcelona-thierryhenry | Thierry Henry | LW | A | 3 | LW/A/6 | UPDATE
+ucl-2007-08-porto-ricardoquaresma | Ricardo Quaresma | LW | A | 4 | LW/A/9 | UPDATE
+ucl-2007-08-roma-mancini | Mancini | LW | A | 5 | LW/A/5 | KEEP
+ucl-2007-08-olympiacos-predragdordevic | Predrag Đorđević | LW | A- | 6 | LW/A/4 | UPDATE
+ucl-2007-08-barcelona-ronaldinho | Ronaldinho | LW | A- | 7 | LW/A-/16 | UPDATE
+ucl-2007-08-roma-mirkovucinic | Mirko Vučinić | LW | A- | 8 | LW/A/3 | UPDATE
+ucl-2007-08-manutd-ryangiggs | Ryan Giggs | LW | A- | 9 | LW/A/7 | UPDATE
+ucl-2007-08-manutd-nani | Nani | LW | A- | 10 | LW/A-/14 | UPDATE
+ucl-2007-08-chelsea-florentmalouda | Florent Malouda | LW | A- | 11 | LW/A-/13 | UPDATE
+ucl-2007-08-celtic-aidenmcgeady | Aiden McGeady | LW | B+ | 12 | LW/A-/18 | UPDATE
+ucl-2007-08-chelsea-salomonkalou | Salomon Kalou | LW | B+ | 13 | LW/A-/10 | UPDATE
+ucl-2007-08-lyon-hatembenarfa | Hatem Ben Arfa | LW | B+ | 14 | LW/A/8 | UPDATE
+ucl-2007-08-realmadrid-arjenrobben | Arjen Robben | LW | B+ | 15 | RW/A-/16 | UPDATE
+ucl-2007-08-arsenal-tomasrosicky | Tomáš Rosický | LW | B+ | 16 | LW/A-/15 | UPDATE
+ucl-2007-08-sevilla-diegocapel | Diego Capel | LW | B+ | 17 | LW/A-/12 | UPDATE
+ucl-2007-08-sevilla-adrianocorreia | Adriano Correia | LW | B+ | 18 | LW/A-/11 | UPDATE
+ucl-2007-08-fenerbahce-ugurboral | Uğur Boral | LW | B+ | 19 | LW/A-/19 | UPDATE
+ucl-2007-08-arsenal-aboudiaby | Abou Diaby | LW | B | 20 | LW/B+/20 | UPDATE
+ucl-2007-08-schalke-levankobiashvili | Levan Kobiashvili | LW | B | 21 | LW/A-/17 | UPDATE
+ucl-2007-08-porto-marianogonzalez | Mariano González | LW | B | 22 | LW/B+/24 | UPDATE
+ucl-2007-08-schalke-peterlovenkrands | Peter Løvenkrands | LW | B- | 23 | NEW | ADD
+ucl-2007-08-liverpool-harrykewell | Harry Kewell | LW | B- | 24 | LW/B+/21 | UPDATE
+ucl-2007-08-celtic-barryrobson | Barry Robson | LW | C+ | 25 | LW/B/25 | UPDATE
+ucl-2007-08-realmadrid-roystondrenthe | Royston Drenthe | LW | C+ | 26 | LW/B+/22 | UPDATE
+ucl-2007-08-olympiacos-rodrigoarchubi | Rodrigo Archubi | LW | C | 27 | LW/B/26 | UPDATE
+ucl-2007-08-manutd-cristianoronaldo | Cristiano Ronaldo | RW | S | 1 | RW/S/1 | KEEP
+ucl-2007-08-barcelona-lionelmessi | Lionel Messi | RW | S | 2 | RW/A+/2 | UPDATE
+ucl-2007-08-liverpool-dirkkuyt | Dirk Kuyt | RW | A | 3 | RW/A/3 | KEEP
+ucl-2007-08-fenerbahce-deivid | Deivid | RW | A | 4 | RW/A/4 | KEEP
+ucl-2007-08-arsenal-aliaksandrhleb | Aliaksandr Hleb | RW | A | 5 | RW/A/5 | KEEP
+ucl-2007-08-chelsea-joecole | Joe Cole | RW | A | 6 | RW/A/7 | UPDATE
+ucl-2007-08-sevilla-jesusnavas | Jesús Navas | RW | A | 7 | RW/A/6 | UPDATE
+ucl-2007-08-lyon-sidneygovou | Sidney Govou | RW | A- | 8 | RW/A/8 | UPDATE
+ucl-2007-08-olympiacos-lucianogalletti | Luciano Galletti | RW | A- | 9 | RW/A/9 | UPDATE
+ucl-2007-08-celtic-shunsukenakamura | Shunsuke Nakamura | RW | A- | 10 | RW/A/10 | UPDATE
+ucl-2007-08-liverpool-yossibenayoun | Yossi Benayoun | RW | A- | 11 | RW/A-/15 | UPDATE
+ucl-2007-08-manutd-parkjisung | Park Ji-sung | RW | A- | 12 | RW/A-/17 | UPDATE
+ucl-2007-08-arsenal-emmanueleboue | Emmanuel Eboué | RW | B+ | 13 | RW/A-/13 | UPDATE
+ucl-2007-08-roma-ludovicgiuly | Ludovic Giuly | RW | B+ | 14 | CAM/A-/9 | UPDATE
+ucl-2007-08-arsenal-theowalcott | Theo Walcott | RW | B+ | 15 | NEW | ADD
+ucl-2007-08-roma-rodrigotaddei | Rodrigo Taddei | RW | B+ | 16 | RW/A-/11 | UPDATE
+ucl-2007-08-schalke-geraldasamoah | Gerald Asamoah | RW | B+ | 17 | RW/A-/12 | UPDATE
+ucl-2007-08-porto-tariksektioui | Tarik Sektioui | RW | B+ | 18 | RW/A-/18 | UPDATE
+ucl-2007-08-inter-luisfigo | Luís Figo | RW | B+ | 19 | CAM/A-/10 | UPDATE
+ucl-2007-08-fenerbahce-colinkazmrichards | Colin Kâzım-Richards | RW | B+ | 20 | LW/B+/23 | UPDATE
+ucl-2007-08-chelsea-shaunwrightphillips | Shaun Wright-Phillips | RW | B | 21 | RW/B+/19 | UPDATE
+ucl-2007-08-lyon-abdulkaderkeita | Abdul Kader Keïta | RW | B | 22 | RW/A-/14 | UPDATE
+ucl-2007-08-barcelona-giovanidossantos | Giovani dos Santos | RW | B | 23 | RW/B+/20 | UPDATE
+ucl-2007-08-schalke-vicentesanchez | Vicente Sánchez | RW | C+ | 24 | RW/B+/21 | UPDATE
+ucl-2007-08-sevilla-tomdemul | Tom De Mul | RW | C | 25 | RW/B+/22 | UPDATE
+ucl-2007-08-olympiacos-konstantinosmendrinos | Konstantinos Mendrinos | RW | C | 26 | RW/B/23 | UPDATE
+ucl-2007-08-chelsea-didierdrogba | Didier Drogba | ST | S | 1 | ST/A+/1 | UPDATE
+ucl-2007-08-liverpool-fernandotorres | Fernando Torres | ST | A+ | 2 | ST/A+/2 | KEEP
+ucl-2007-08-manutd-waynerooney | Wayne Rooney | ST | A+ | 3 | ST/A+/11 | UPDATE
+ucl-2007-08-inter-zlatanibrahimovic | Zlatan Ibrahimović | ST | A+ | 4 | ST/A+/4 | KEEP
+ucl-2007-08-realmadrid-ruudvannistelrooy | Ruud van Nistelrooy | ST | A+ | 5 | ST/A+/7 | UPDATE
+ucl-2007-08-arsenal-emmanueladebayor | Emmanuel Adebayor | ST | A+ | 6 | ST/A+/8 | UPDATE
+ucl-2007-08-sevilla-frederickanoute | Frédéric Kanouté | ST | A | 7 | ST/A+/3 | UPDATE
+ucl-2007-08-manutd-carlostevez | Carlos Tévez | ST | A | 8 | ST/A+/9 | UPDATE
+ucl-2007-08-roma-francescototti | Francesco Totti | ST | A | 9 | ST/A+/10 | UPDATE
+ucl-2007-08-realmadrid-raulgonzalez | Raúl González | ST | A | 10 | ST/A/13 | UPDATE
+ucl-2007-08-lyon-karimbenzema | Karim Benzema | ST | A | 11 | ST/A+/5 | UPDATE
+ucl-2007-08-porto-lisandrolopez | Lisandro López | ST | A | 12 | ST/A+/12 | UPDATE
+ucl-2007-08-sevilla-luisfabiano | Luís Fabiano | ST | A | 13 | ST/A+/6 | UPDATE
+ucl-2007-08-barcelona-samueletoo | Samuel Eto'o | ST | A | 14 | ST/A/16 | UPDATE
+ucl-2007-08-milan-filippoinzaghi | Filippo Inzaghi | ST | A- | 15 | ST/A/18 | UPDATE
+ucl-2007-08-schalke-kevinkuranyi | Kevin Kurányi | ST | A- | 16 | ST/A/14 | UPDATE
+ucl-2007-08-arsenal-robinvanpersie | Robin van Persie | ST | A- | 17 | ST/A/17 | UPDATE
+ucl-2007-08-inter-julioricardocruz | Julio Ricardo Cruz | ST | A- | 18 | ST/A/15 | UPDATE
+ucl-2007-08-olympiacos-darkokovacevic | Darko Kovačević | ST | A- | 19 | ST/A-/24 | UPDATE
+ucl-2007-08-liverpool-petercrouch | Peter Crouch | ST | A- | 20 | ST/A-/22 | UPDATE
+ucl-2007-08-chelsea-andriyshevchenko | Andriy Shevchenko | ST | B+ | 21 | NEW | ADD
+ucl-2007-08-celtic-scottmcdonald | Scott McDonald | ST | B+ | 22 | ST/A/19 | UPDATE
+ucl-2007-08-fenerbahce-semihsenturk | Semih Şentürk | ST | B+ | 23 | ST/A-/25 | UPDATE
+ucl-2007-08-arsenal-nicklasbendtner | Nicklas Bendtner | ST | B+ | 24 | ST/A-/23 | UPDATE
+ucl-2007-08-inter-hernancrespo | Hernán Crespo | ST | B+ | 25 | NEW | ADD
+ucl-2007-08-celtic-janvennegoorofhesselink | Jan Vennegoor of Hesselink | ST | B+ | 26 | ST/B+/35 | UPDATE
+ucl-2007-08-barcelona-bojankrkic | Bojan Krkić | ST | B+ | 27 | ST/A-/20 | UPDATE
+ucl-2007-08-milan-albertogilardino | Alberto Gilardino | ST | B+ | 28 | ST/B+/32 | UPDATE
+ucl-2007-08-schalke-halilaltntop | Halil Altıntop | ST | B | 29 | ST/B+/26 | UPDATE
+ucl-2007-08-olympiacos-lomanalualua | Lomana LuaLua | ST | B | 30 | ST/B+/36 | UPDATE
+ucl-2007-08-fenerbahce-matejakezman | Mateja Kežman | ST | B | 31 | ST/B+/37 | UPDATE
+ucl-2007-08-inter-davidsuazo | David Suazo | ST | B | 32 | NEW | ADD
+ucl-2007-08-chelsea-nicolasanelka | Nicolas Anelka | ST | B | 33 | ST/A-/21 | UPDATE
+ucl-2007-08-manutd-louissaha | Louis Saha | ST | B | 34 | ST/B+/31 | UPDATE
+ucl-2007-08-realmadrid-gonzalohiguain | Gonzalo Higuaín | ST | B | 35 | ST/B+/29 | UPDATE
+ucl-2007-08-milan-alexandrepato | Alexandre Pato | ST | B | 36 | ST/B+/33 | UPDATE
+ucl-2007-08-sevilla-arounakone | Arouna Koné | ST | B- | 37 | ST/B+/28 | UPDATE
+ucl-2007-08-porto-ernestofarias | Ernesto Farías | ST | B- | 38 | ST/B+/34 | UPDATE
+ucl-2007-08-lyon-fred | Fred | ST | B- | 39 | ST/B+/27 | UPDATE
+ucl-2007-08-celtic-georgiossamaras | Georgios Samaras | ST | B- | 40 | ST/B/38 | UPDATE
+ucl-2007-08-olympiacos-michaliskonstantinou | Michalis Konstantinou | ST | C- | 41 | ST/B/39 | UPDATE
+=== 신규 후보 추가 데이터 (JSON 각 행; 최종 rank/tier 포함) ===
+{"id":"ucl-2007-08-barcelona-albertjorquera","club":"barcelona","name":"Albert Jorquera","nameOriginal":"Albert Jorquera","nameKo":"알베르트 조르케라","born":"1979-03-03","position":"GK","role":"backup","appearances":1,"minutes":90,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Barcelona","tier":"C+","rank":25,"review":"approved","selectionReason":"본선 실제 출전한 대체 골키퍼"}
+{"id":"ucl-2007-08-inter-waltersamuel","club":"inter","name":"Walter Samuel","nameOriginal":"Walter Samuel","nameKo":"왈테르 사무엘","born":"1978-03-23","position":"CB","role":"starter","appearances":5,"minutes":450,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Internazionale Milano","tier":"A-","rank":17,"review":"approved","selectionReason":"부상 이전 중심 수비수"}
+{"id":"ucl-2007-08-barcelona-lilianthuram","club":"barcelona","name":"Lilian Thuram","nameOriginal":"Lilian Thuram","nameKo":"릴리앙 튀랑","born":"1972-01-01","position":"CB","role":"backup","appearances":6,"minutes":540,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Barcelona","tier":"B+","rank":30,"review":"approved","selectionReason":"6경기 540분 센터백 로테이션"}
+{"id":"ucl-2007-08-lyon-cleberanderson","club":"lyon","name":"Cléber Anderson","nameOriginal":"Cléber Anderson","nameKo":"클레베르 안데르손","born":"1980-08-23","position":"CB","role":"starter","appearances":5,"minutes":450,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"Olympique Lyonnais","tier":"B","rank":38,"review":"approved","selectionReason":"크리스 부상 기간 실전 센터백"}
+{"id":"ucl-2007-08-roma-marcocassetti","club":"roma","name":"Marco Cassetti","nameOriginal":"Marco Cassetti","nameKo":"마르코 카세티","born":"1977-05-29","position":"RB","role":"starter","appearances":7,"minutes":597,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"AS Roma","tier":"B+","rank":13,"review":"approved","selectionReason":"7경기 597분 1골, 우측 수비 주전"}
+{"id":"ucl-2007-08-manutd-darrenfletcher","club":"manutd","name":"Darren Fletcher","nameOriginal":"Darren Fletcher","nameKo":"대런 플레처","born":"1984-02-01","position":"CM","role":"backup","appearances":6,"minutes":418,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"Manchester United FC","tier":"B","rank":28,"review":"approved","selectionReason":"중원에서 6경기, 418분; 실질적인 로테이션"}
+{"id":"ucl-2007-08-celtic-jirijarosik","club":"celtic","name":"Jiří Jarošík","nameOriginal":"Jiří Jarošík","nameKo":"이르지 야로시크","born":"1977-10-27","position":"CM","role":"backup","appearances":5,"minutes":408,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"Celtic FC","tier":"B","rank":31,"review":"approved","selectionReason":"5경기 408분 1골; 중원 및 좌측 미드필드"}
+{"id":"ucl-2007-08-schalke-carlosgrossmuller","club":"schalke","name":"Carlos Grossmüller","nameOriginal":"Carlos Grossmüller","nameKo":"카를로스 그로스뮐러","born":"1983-05-04","position":"CM","role":"backup","appearances":8,"minutes":407,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Schalke 04","tier":"B","rank":32,"review":"approved","selectionReason":"8경기 407분 중원 로테이션"}
+{"id":"ucl-2007-08-schalke-mesutozil","club":"schalke","name":"Mesut Özil","nameOriginal":"Mesut Özil","nameKo":"메수트 외질","born":"1988-10-15","position":"CAM","role":"backup","appearances":4,"minutes":265,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Schalke 04","tier":"B-","rank":8,"review":"approved","selectionReason":"전반기 4경기 265분, 공격형 미드필더 교체 자원"}
+{"id":"ucl-2007-08-schalke-peterlovenkrands","club":"schalke","name":"Peter Løvenkrands","nameOriginal":"Peter Løvenkrands","nameKo":"페테르 뢰벤크란스","born":"1980-01-29","position":"LW","role":"backup","appearances":5,"minutes":202,"goals":0,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Schalke 04","tier":"B-","rank":23,"review":"approved","selectionReason":"좌측 공격 로테이션"}
+{"id":"ucl-2007-08-arsenal-theowalcott","club":"arsenal","name":"Theo Walcott","nameOriginal":"Theo Walcott","nameKo":"시오 월컷","born":"1989-03-16","position":"RW","role":"backup","appearances":8,"minutes":365,"goals":2,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"Arsenal FC","tier":"B+","rank":15,"review":"approved","selectionReason":"8경기 2골, 리버풀전 역습 도움 등 교체 영향"}
+{"id":"ucl-2007-08-chelsea-andriyshevchenko","club":"chelsea","name":"Andriy Shevchenko","nameOriginal":"Andriy Shevchenko","nameKo":"안드리 셰우첸코","born":"1976-09-29","position":"ST","role":"backup","appearances":5,"minutes":159,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"Chelsea FC","tier":"B+","rank":21,"review":"approved","selectionReason":"5경기 159분 1골, 당해 제한적 역할이나 이전 2시즌 반영"}
+{"id":"ucl-2007-08-inter-hernancrespo","club":"inter","name":"Hernán Crespo","nameOriginal":"Hernán Crespo","nameKo":"에르난 크레스포","born":"1975-07-05","position":"ST","role":"backup","appearances":5,"minutes":294,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Internazionale Milano","tier":"B+","rank":25,"review":"approved","selectionReason":"5경기 294분 1골, 이전 2시즌의 득점력"}
+{"id":"ucl-2007-08-inter-davidsuazo","club":"inter","name":"David Suazo","nameOriginal":"David Suazo","nameKo":"다비드 수아소","born":"1979-11-05","position":"ST","role":"backup","appearances":6,"minutes":219,"goals":1,"sources":["https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf"],"statsScope":"2007-08 UEFA Champions League main stage, excludes qualifying","clubNameOriginal":"FC Internazionale Milano","tier":"B","rank":32,"review":"approved","selectionReason":"6경기 219분 1골, 두 공격 슬롯의 대체 자원"}
+=== 후보 제외 (ID, 이름, 기존 포지션/티어/순위, 사유) ===
+ucl-2007-08-barcelona-josemanuelpinto | José Manuel Pinto | GK/B+/22 | 본선 0경기, Jorquera가 실제 출전한 대체 GK
+ucl-2007-08-inter-francescotoldo | Francesco Toldo | GK/B+/23 | 본선 0경기
+ucl-2007-08-inter-maniche | Maniche | CM/A-/25 | 본선 0경기
+ucl-2007-08-inter-mariobalotelli | Mario Balotelli | ST/B+/30 | 2007-08 본선 미출전; 다음 시즌부터 UCL 출전
+ucl-2007-08-realmadrid-jerzydudek | Jerzy Dudek | GK/B+/25 | 본선 0경기
+ucl-2007-08-lyon-marccrosas | Marc Crosas | CM/B+/30 | 이 시즌 UCL 1경기는 바르셀로나 소속; 리옹 본선 미출전
+ucl-2007-08-fenerbahce-serdarkulbilge | Serdar Kulbilge | GK/B/30 | 본선 0경기
+ucl-2007-08-olympiacos-michalissifakis | Michalis Sifakis | GK/B/29 | 본선 0경기
+ucl-2007-08-celtic-markbrown | Mark Brown | GK/B/28 | 본선 0경기
+=== 주 포지션 변경 ===
+ucl-2007-08-inter-cristianchivu Cristian Chivu LB → CB: 인테르 센터백과 좌측 수비 병행, 막스웰이 주전 LB; 중앙 수비 역할을 주 포지션으로 분류
+ucl-2007-08-milan-paolomaldini Paolo Maldini CB → LB: 밀란 아스널전 등 왼쪽 풀백 역할
+ucl-2007-08-liverpool-xabialonso Xabi Alonso CM → DM: 리버풀 더블 피벗의 후방 배급 역할
+ucl-2007-08-fenerbahce-denizbars Deniz Barış CM → DM: 페네르바흐체 중원 수비형 역할
+ucl-2007-08-porto-luchogonzalez Lucho González CAM → CM: 포르투 4-3-3에서 아순상 앞 중앙 인테리어, 메이렐레스와 역할 분담
+ucl-2007-08-realmadrid-arjenrobben Arjen Robben RW → LW: 레알 초기 주로 좌측 공격, 당시 로비뉴와 경쟁
+ucl-2007-08-roma-ludovicgiuly Ludovic Giuly CAM → RW: 로마 4-2-3-1 우측 공격과 타데이 대체
+ucl-2007-08-inter-luisfigo Luís Figo CAM → RW: 인테르 우측 미드필드/측면 창조
+ucl-2007-08-fenerbahce-colinkazmrichards Colin Kâzım-Richards LW → RW: 우측 공격수 및 데이비드와의 측면 교대
+보조 출전 기록 정정(기존 수치 오류/누락): manutd John O'Shea 6경기 397분; lyon Rémy Vercoutre 6경기 540분; fenerbahce Mateja Kežman 7경기 464분; inter Olivier Dacourt 3경기 237분; celtic Evander Sno 4경기 92분. UEFA 기술보고서 근거. statsScope 본선. Lyon Cris는 부상으로 1경기, Cléber Anderson을 해당 시즌 실제 중앙 수비 주전 후보로 설정; Vercoutre 실제 본선 주전/ Coupet 부상 복귀 후보로 역할 정정. Roma Cassetti RB 주전; Cicinho·Panucci는 유연한 측면/중앙 대체. 기타 기존 정상 수치는 임의 변경 금지.
+=== 최종 감독 평가 (ID | 이름 | 팀 | 티어 | 순위 | 지휘경기 | 기존 티어/순위 | 근거) ===
+m-club-f42203d1c64eb984 | Alex Ferguson | manutd | S | 1 | 13 | S/1 | 13경기 무패; 로마·바르셀로나전 무실점, 유연한 공격 역할과 압축 수비의 균형. 결승 승부차기 이전에도 상대 대응 일관성.
+m-fjelstul-475 | Zico | fenerbahce | A+ | 2 | 10 | A+/3 | 전력 대비 8강 및 세비야 격파, 첼시 1차전 승리. 알렉 중심 창조와 측면 전환, 홈 경기 운영.
+m-club-ad3fbff6dac0ab2f | Avram Grant | chelsea | A+ | 3 | 12 | A+/2 | 시즌 중 부임 후 12경기 6승5무1패, 결승 진출. 드로그바 중심 4-3-3, 리버풀 연장 승리와 안정적 수비.
+m-club-3c642ee6594eb715 | Rafael Benítez | liverpool | A+ | 4 | 12 | A/4 | 조별리그 위기에서 3연승, 인터·아스널 격파, 4강. 제라드-토레스 연결과 압박 전환, 대회 29득점.
+m-club-77d65880ec332c35 | Luciano Spalletti | roma | A | 5 | 10 | B+/6 | 레알 상대로 두 경기 승리; 토티의 가짜 9번, 역습과 전방 압박. 맨유전 한계.
+m-club-2ef183724fd883c1 | Arsène Wenger | arsenal | A | 6 | 10 | B+/8 | 젊은 팀으로 밀란을 원정에서 제압, 8강. 파브레가스·플라미니 중심 전진 패스와 압박, 리버풀전 후반 운영 한계.
+m-dfb-mirko-slomka-1967-09-12 | Mirko Slomka | schalke | A | 7 | 10 | B+/7 | 전력 대비 첫 UCL 8강. 노이어와 조직적 블록, 포르투 승부차기 승리; 공격 생산성 한계.
+m-bdfutbol-3179 | Frank Rijkaard | barcelona | A- | 8 | 12 | A/5 | 볼 순환과 폭 활용으로 4강, 12경기 1패. 높은 기대치 대비 맨유 수비 블록을 두 경기 연속 뚫지 못함.
+m-ucl-historical-takislemonis | Takis Lemonis | olympiacos | A- | 9 | 8 | B+/9 | 전력 대비 16강, 조별 원정 경쟁력 개선과 수비 조직, 첼시전 한계.
+m-ucl-historical-jesualdoferreira | Jesualdo Ferreira | porto | B+ | 10 | 8 | B+/10 | 조 1위, 16강 승부차기 패배. 4-3-3과 아순상 중심 안정적 빌드업.
+m-laliga-manuel-jimenez | Manolo Jiménez | sevilla | B+ | 11 | 5 | B+/11 | 중도 부임 후 5경기 4승1패, 조 1위 유지. 페네르바흐체와 승부차기 탈락.
+m-club-18bb70293326a2e6 | Gordon Strachan | celtic | B+ | 12 | 8 | B/13 | 전력 대비 16강, 홈 3승. 조직적 압박과 측면 전개, 원정 경쟁력 부족.
+m-ligue1-history-alainperrin | Alain Perrin | lyon | B | 13 | 8 | B/14 | 16강 진출, 맨유와 접전. 조별 수비 불안과 공격 의존성.
+m-club-b86076b00f339a62 | Roberto Mancini | inter | B | 14 | 8 | B/15 | 조별 5승, 리버풀전 무득점 탈락. 높은 전력 대비 결과 제한.
+m-club-147ee918d20cc3a7 | Juande Ramos | sevilla | B | 15 | 3 | B/12 | 개막 3경기 2승1패만 평가. 초기 공격 조직 유지, 아스널전 패배; 후임 성과 제외.
+m-club-c00fa57f15411785 | Carlo Ancelotti | milan | B- | 16 | 8 | B-/16 | 조별 통과, 아스널전 16강 탈락. 높은 기대 대비 공격 전환·속도 한계, 전년도 성과 미가산.
+m-bdfutbol-316 | Bernd Schuster | realmadrid | B- | 17 | 8 | B-/17 | 로마 상대 두 경기 패배, 16강. 공격 재능 대비 수비·경기 운영 불안.
+m-club-b66b6977e5e3ad7d | José Mourinho | chelsea | B- | 18 | 1 | B-/18 | 로센보리 홈 1-1 한 경기만 지휘. 단일 경기의 제한된 근거; 후임 성과 및 이전 명성 미가산.
+감독 정책: 해당 시즌 대회 지휘 성과 100%; 기대 대비 30, 성적 25, 전술 20, 선수·팀 발전 15, 운영 10을 정성 적용. 실제 기록의 18개 감독-팀 조합 전원 평가, 정식 부임한 중도 교체 감독 포함. 감독 신원은 마스터와 대조; 경기별 벤치 귀속은 저장소의 검증된 재임 근거와 실제 경기 결과를 사용. 감독 배열 신규 생성과 통합 초안 동기화. held 없음.
+=== Best XI / 4-2-3-1 ===
+GK | ucl-2007-08-chelsea-petrcech | Petr Čech | primary=GK | A+/1
+RB | ucl-2007-08-sevilla-danialves | Dani Alves | primary=RB | A+/1
+CB | ucl-2007-08-manutd-rioferdinand | Rio Ferdinand | primary=CB | S/1
+CB | ucl-2007-08-chelsea-johnterry | John Terry | primary=CB | A+/2
+LB | ucl-2007-08-manutd-patriceevra | Patrice Evra | primary=LB | A+/1
+DM | ucl-2007-08-chelsea-michaelessien | Michael Essien | primary=CM | A+/3
+CM | ucl-2007-08-chelsea-franklampard | Frank Lampard | primary=CM | S/1
+CAM | ucl-2007-08-liverpool-stevengerrard | Steven Gerrard | primary=CAM | S/1
+LW | ucl-2007-08-manutd-cristianoronaldo | Cristiano Ronaldo | primary=RW | S/1
+RW | ucl-2007-08-barcelona-lionelmessi | Lionel Messi | primary=RW | S/2
+ST | ucl-2007-08-chelsea-didierdrogba | Didier Drogba | primary=ST | S/1
+Best Manager: m-club-f42203d1c64eb984 | Alex Ferguson | manutd | S | 1
+대표 포메이션 근거: UEFA 기술보고서에서 리버풀, 로마, 아스널의 4-2-3-1과 맨유의 유연한 공격 배치 확인. 에시앙은 실제 주 포지션 CM이나 수비·전진을 모두 수행하는 더블 피벗 DM 전술 슬롯. 호날두는 주 포지션 RW이나 결승에서 실제 왼쪽으로 배치되었으며 왼쪽 전술 슬롯에 기용해 메시를 오른쪽에 배치. 중복 ID 없음.
+=== Competition Top Class / World Collection 후보 ===
+Top Class 기존 207 → 최종 154; 진입 1, 이탈 54. World 후보 기준: 해당 시즌 타 국내 리그/유럽 대회 포함 S/A+/A/A- 중 하나 이상. 아래는 UCL 출처 자격 변경; 타 대회 유지 자격은 동일 시즌 실제 파일 이름/생년월일/ID를 대조한 결과. 기존 World 평가값·World XI·Hall of Fame은 수정하지 않으며, 새 평가 후보 또는 후보 출처만 동기화.
+TOP_IN | ucl-2007-08-inter-waltersamuel | A- | 다른 대회 Top Class 이미 존재: seriea:seriea-2007-08-inter-waltersamuel:A-
+TOP_OUT | ucl-2007-08-manutd-anderson | A- → B+ | 다른 대회 Top Class 유지: uel:uel-2007-08-psv-dirkmarcellis:A-
+TOP_OUT | ucl-2007-08-chelsea-alex | A → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-chelsea-waynebridge | A- → B | 다른 대회 Top Class 유지: uel:uel-2007-08-psv-jasonculina:A-
+TOP_OUT | ucl-2007-08-chelsea-julianobelletti | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-chelsea-pauloferreira | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-chelsea-johnobimikel | A → B | 다른 대회 Top Class 유지: premierleague:pl-2007-08-chelsea-10:A-
+TOP_OUT | ucl-2007-08-chelsea-salomonkalou | A- → B+ | 다른 대회 Top Class 유지: premierleague:pl-2007-08-chelsea-16:A-
+TOP_OUT | ucl-2007-08-chelsea-nicolasanelka | A- → B | 다른 대회 Top Class 유지: premierleague:pl-2007-08-chelsea-20:A-
+TOP_OUT | ucl-2007-08-liverpool-martinskrtel | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-liverpool-fabioaurelio | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-liverpool-johnarneriise | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-barcelona-sylvinho | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-barcelona-bojankrkic | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-roma-cicinho | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-roma-ludovicgiuly | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-roma-rodrigotaddei | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-schalke-levankobiashvili | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-schalke-geraldasamoah | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-arsenal-philippesenderos | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-arsenal-gilbertosilva | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-arsenal-denilson | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-arsenal-tomasrosicky | A- → B+ | 다른 대회 Top Class 유지: premierleague:pl-2007-08-arsenal-13:A-
+TOP_OUT | ucl-2007-08-arsenal-emmanueleboue | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-arsenal-nicklasbendtner | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-inter-marcomaterazzi | A → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-inter-patrickvieira | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-inter-maniche | A- → EXCLUDED | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-inter-luisfigo | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-milan-zeljkokalac | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-milan-marekjankulovski | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-milan-massimooddo | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-realmadrid-pepe | A → B+ | 다른 대회 Top Class 유지: laliga:laliga-200708-madrid-04:A-
+TOP_OUT | ucl-2007-08-realmadrid-marcelo | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-realmadrid-gabrielheinze | A- → B+ | 다른 대회 Top Class 유지: laliga:laliga-200708-madrid-07:A-
+TOP_OUT | ucl-2007-08-realmadrid-arjenrobben | A- → B+ | 다른 대회 Top Class 유지: laliga:laliga-200708-madrid-16:A-
+TOP_OUT | ucl-2007-08-lyon-mathieubodmer | A- → B- | 다른 대회 Top Class 유지: premierleague:pl-2007-08-everton-16:A,ligue1:ligue1-2007-08-lyon-mathieubodmer:A-
+TOP_OUT | ucl-2007-08-lyon-cris | A → B+ | 다른 대회 Top Class 유지: ligue1:ligue1-2007-08-lyon-cris:A-
+TOP_OUT | ucl-2007-08-lyon-francoisclerc | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-lyon-hatembenarfa | A → B+ | 다른 대회 Top Class 유지: ligue1:ligue1-2007-08-lyon-hatembenarfa:A-
+TOP_OUT | ucl-2007-08-lyon-abdulkaderkeita | A- → B | 다른 대회 Top Class 유지: ligue1:ligue1-2007-08-lyon-abdulkaderkeita:A-
+TOP_OUT | ucl-2007-08-sevilla-federicofazio | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-sevilla-julienescude | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-sevilla-diegocapel | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-sevilla-adrianocorreia | A- → B+ | 다른 대회 Top Class 유지: uel:uel-2007-08-psv-jeffersonfarfan:A
+TOP_OUT | ucl-2007-08-fenerbahce-selcuksahin | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-fenerbahce-ugurboral | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-olympiacos-vasilistorosidis | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-olympiacos-michazewakow | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-porto-pedroemanuel | A- → B | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-porto-tariksektioui | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-celtic-stephenmcmanus | A- → B+ | 다른 대회 Top Class 유지: bundesliga:bundesliga-2007-bremen-naldo:A+
+TOP_OUT | ucl-2007-08-celtic-aidenmcgeady | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-celtic-scottmcdonald | A → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+TOP_OUT | ucl-2007-08-fenerbahce-semihsenturk | A- → B+ | 확인한 타 대회 Top Class 없음; UCL 경로 자격 제거, 통합 평가값 자체 불변
+=== 핵심 판단 근거 ===
+호날두: 대회 8골과 UEFA 전체 최우수 선수·공격수, 3시즌 발전과 지속성으로 S/RW 1위. 메시: 9경기 6골과 기술보고서 우수선수, 1대1 창출 및 전환으로 S/RW 2위; 후대 커리어 미반영. 드로그바: 11경기 6골, 전방 공중볼·홀드업·압박, 전년도 득점력으로 ST 1위 S; 토레스는 10경기 6골과 공간 침투로 A+ 2위. 제라드: 6골 4도움, 2선 리더십과 이전 두 시즌 지속성 S. 램파드: 4골과 UEFA 미드필더상, 중원 전진 및 꾸준함 S. 퍼디난드: 전진 패스·수비 조직과 안정성 S; 테리는 UEFA 수비수상과 3시즌 기여로 A+ 2위, 비디치/카르발류/푸욜/캐러거/네스타도 A+. 체흐는 포지션상 및 3시즌 꾸준함, 판데르사르는 결정적 선방, 노이어는 포르투전 결정적 방어와 10경기 활약으로 A+ 상위. 카카는 2006-07 UCL 10골 및 최우수 선수와 당해 8경기 2골의 영향력 반영, A+ (당해 비중으로 제라드 아래). 알렉 2골 6도움, 페네르바흐체 창조 핵심 A+. 파브레가스 4골과 조직 전개, 에시앙의 역할 다변성, 스콜스의 바르셀로나전 결정적 득점, 기술보고서 후보 근거 A+. 피를로의 4도움과 이전 대회 중심 역할, 마스체라노의 보호·압박과 마켈렐레의 13경기 전술 안정성 A+. 알베스의 8경기 2골 및 세트피스·오버래핑, 에브라의 수비 회복과 전환 A+. 로비뉴 4골 4도움, 바벨 5골, 디르크 카윗 5골과 압박, 데이비드 5골, 흐렙 4도움은 높은 개인기여이나 상위 S/A+의 지속성과 전술 영향보다 낮게 A. 상위 티어 진입은 과거 명성만으로 결정하지 않고 실제 현재 출전·영향과 이전 기록을 함께 고려. 출전시간이 매우 제한된 선수의 기존 A-/B+ 과대 초안은 C+/C 등으로 조정; 무출전은 D가 아니라 후보 제외. 감독 퍼거슨은 기대 대비 결과와 조직적 전술 유연성 양쪽에서 가장 높은 판단, 지코는 상대 전력 대비 토너먼트 성과로 2위.
+공동 자료 실제 확인 URL:
+https://www.uefa.com/MultimediaFiles/Download/Publications/uefa/UEFAMedia/75/74/66/757466_DOWNLOAD.pdf
+https://doczz.net/doc/6118471/2007-08-uefa-champions-league-technical-report
+https://www.uefa.com/uefachampionsleague/history/seasons/2008/statistics/
+https://www.uefa.com/uefasupercup/news/0250-0c50f25ea222-1cdc46249bd2-1000--english-sides-dominate-nominees/
+https://www.uefa.com/news-media/news/0250-0c50f41f3c36-73a920d50345-1000%E2%80%93uefa-club-football-awards/
+https://www.rsssf.org/ec/ec200708.html
+https://www.rsssf.org/ec/ec200708det.html
+https://www.uefa.com/uefachampionsleague/news/01c1-0ea8c20e4510-53f348a882b6-1000--kaka-tops-goalscoring-chart/
+https://www.uefa.com/uefachampionsleague/history/seasons/2006/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2005/statistics/
+https://www.uefa.com/news-media/news/01c7-0f84bb2161ab-f69ea5f67a80-1000--spotlight-on-technical-trends/
+https://www.uefa.com/news-media/news/01d2-0f84e8dd7903-803982382f08-1000--uefa-tracks-champions-league-trends/
+https://www.inter.it/en/archivio_giocatore/G0823
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ucl-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/scripts/audit-world-candidate-evidence.mjs
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/premierleague-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/laliga-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/seriea-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/bundesliga-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2007-08.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/uel-2007-08.json
+=== 수정 전담 GPT 실행 지시 ===
+1. 최신 main과 확정 수정사항 대조.
+2. 확정값만 반영; 모든 선수 행의 tier/rank/position, 후보 추가·제외 및 감독 평가, Best XI, Best Manager를 적용하고 이중 초안 tier/rank 필드가 있으면 정합성 유지.
+3. 관련 데이터·파생 색인·Competition Top Class 및 World 후보 근거 동기화. 기존 World 통합 평가값 및 Hall of Fame 불변.
+4. 기존 정상 데이터와 다른 대회의 평가 보호.
+5. 데이터 정합성, 티어, 순위, Best XI, 감독 데이터 검증.
+6. 테스트 수행.
+7. 커밋 및 PR 생성.
+8. main 병합.
+9. 기존 GitHub Pages 방식 배포.
+10. 실제 반영 및 배포 확인. 본 평가 브랜치는 위 서비스 변경을 수행하지 않음.

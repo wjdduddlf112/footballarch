@@ -1,0 +1,593 @@
+STATUS: COMPLETE
+Competition: UEFA Champions League (ucl)
+Season: 2019-20
+Repository: https://github.com/wjdduddlf112/footballarch
+Base commit: 575491eb77257c5a318b16f2c7d783a8114ad015
+Actual target files: data/ucl-2019-20.json; data/managers/ucl-2019-20.json; data/manager-assessments.json (editions.ucl-2019-20 only); data/world-index.json (2019-20 sourceEligibilityByCompetition / source qualification metadata only); derived data/players/ via existing build-player-directory.mjs. data/manager-master.json and data/player-master.json read-only identity references unless new identity linking is required by normal sync. World ratings, World Best XI, Hall of Fame, world manager ratings untouched.
+Players: existing 298; reviewed existing 298; additions 3; excluded 8; eligible final 293; evaluated 293/293; unchanged 33; changed 257; unassessed 0. Existing candidate review includes exclusions; final rank scope excludes them.
+Managers: eligible 21; evaluated 21/21; unchanged tier/rank 6; changed tier/rank 15; new integrated rankings 0; new season evaluation rows 21 (existing season array empty); excluded 0; unassessed 0.
+Position counts: {"GK":28,"CB":52,"LB":28,"RB":27,"DM":28,"CM":38,"CAM":12,"LW":24,"RW":24,"ST":32}; tier counts: {"S":9,"A+":28,"A":48,"A-":57,"B+":71,"B":46,"B-":20,"C+":10,"C":4}
+Method: 16 actual round-of-16 clubs per archive; UCL 2019-20 current 60%, 2018-19 30%, 2017-18 10%, qualitative weighting of form/individual stats/tactical contribution/contemporary evaluations/consistency at 30/25/20/15/10. Current season archive minutes and goals are supporting observations, not fabricated ratings. Prior seasons considered qualitatively using prior UEFA squads and known contemporaneous club form, not every player's match log independently audited. No invented scores, no automatic team-stage bonus. Within-tier ranks independently ordered by positional role, current contribution and prior context. Earlier-season or later-career fame alone not grounds for promotion. All existing candidates received a decision; 0-appearance candidates are excluded from performance rankings rather than assigned D. This is a qualitative evaluation, not a claim of exhaustive individual historical-statistic verification. Where exact match-by-match lateral distribution is unavailable, primary role is a reasoned classification. Existing identity IDs retained even when position changes.
+FULL FINAL PLAYER TABLE: position|rank|tier|ID|name|old position|old tier|old rank|decision (KEEP/CHANGE/ADD). CB/RB/LB represent central/right/left defender; LW/RW left/right attacking roles; wingbacks mapped by flank; Best XI slots separate.
+GK|1|S|ucl-2019-20-bayern-manuelneuer|Manuel Neuer|GK|S|1|KEEP
+GK|2|S|ucl-2019-20-atleti-janoblak|Jan Oblak|GK|A+|2|CHANGE
+GK|3|A+|ucl-2019-20-liverpool-alissonbecker|Alisson Becker|GK|A+|8|CHANGE
+GK|4|A+|ucl-2019-20-barcelona-marcandreterstegen|Marc-André ter Stegen|GK|A+|4|KEEP
+GK|5|A+|ucl-2019-20-psg-keylornavas|Keylor Navas|GK|A+|7|CHANGE
+GK|6|A+|ucl-2019-20-lyon-anthonylopes|Anthony Lopes|GK|A+|3|CHANGE
+GK|7|A|ucl-2019-20-realmadrid-thibautcourtois|Thibaut Courtois|GK|A+|5|CHANGE
+GK|8|A|ucl-2019-20-leipzig-petergulacsi|Péter Gulácsi|GK|A|9|CHANGE
+GK|9|A|ucl-2019-20-mancity-ederson|Ederson|GK|A|11|CHANGE
+GK|10|A|ucl-2019-20-juventus-wojciechszczesny|Wojciech Szczęsny|GK|A+|6|CHANGE
+GK|11|A-|ucl-2019-20-tottenham-hugolloris|Hugo Lloris|GK|B+|14|CHANGE
+GK|12|A-|ucl-2019-20-dortmund-romanburki|Roman Bürki|GK|A|10|CHANGE
+GK|13|A-|ucl-2019-20-napoli-alexmeret|Alex Meret|GK|B+|15|CHANGE
+GK|14|A-|ucl-2019-20-atalanta-pierluigigollini|Pierluigi Gollini|GK|A-|12|CHANGE
+GK|15|B+|ucl-2019-20-napoli-davidospina|David Ospina|GK|A-|13|CHANGE
+GK|16|B|ucl-2019-20-valencia-jaspercillessen|Jasper Cillessen|GK|C+|23|CHANGE
+GK|17|B|ucl-2019-20-tottenham-paulogazzaniga|Paulo Gazzaniga|GK|B|19|CHANGE
+GK|18|B|ucl-2019-20-liverpool-adrian|Adrián|GK|B|18|KEEP
+GK|19|B|ucl-2019-20-atalanta-marcosportiello|Marco Sportiello|GK|B|17|CHANGE
+GK|20|B|ucl-2019-20-psg-sergiorico|Sergio Rico|GK|C+|27|CHANGE
+GK|21|B-|ucl-2019-20-chelsea-kepaarrizabalaga|Kepa Arrizabalaga|GK|B-|21|KEEP
+GK|22|B-|ucl-2019-20-chelsea-willycaballero|Willy Caballero|GK|B-|22|KEEP
+GK|23|C+|ucl-2019-20-juventus-gianluigibuffon|Gianluigi Buffon|GK|B+|16|CHANGE
+GK|24|C+|ucl-2019-20-mancity-claudiobravo|Claudio Bravo|GK|C+|30|CHANGE
+GK|25|C+|ucl-2019-20-realmadrid-alphonseareola|Alphonse Areola|GK|C+|24|CHANGE
+GK|26|C+|ucl-2019-20-barcelona-neto|Neto|GK|C+|26|KEEP
+GK|27|C+|ucl-2019-20-valencia-jaumedomenech|Jaume Doménech|GK|C+|31|CHANGE
+GK|28|C|ucl-2019-20-leipzig-yvonmvogo|Yvon Mvogo|GK|C+|28|CHANGE
+CB|1|S|ucl-2019-20-liverpool-virgilvandijk|Virgil van Dijk|CB|A+|2|CHANGE
+CB|2|A+|ucl-2019-20-bayern-davidalaba|David Alaba|CB|A+|1|CHANGE
+CB|3|A+|ucl-2019-20-leipzig-dayotupamecano|Dayot Upamecano|CB|A|6|CHANGE
+CB|4|A+|ucl-2019-20-psg-thiagosilva|Thiago Silva|CB|A|13|CHANGE
+CB|5|A|ucl-2019-20-realmadrid-sergioramos|Sergio Ramos|CB|A+|3|CHANGE
+CB|6|A|ucl-2019-20-juventus-matthijsdeligt|Matthijs de Ligt|CB|A-|20|CHANGE
+CB|7|A|ucl-2019-20-napoli-kalidoukoulibaly|Kalidou Koulibaly|CB|A|12|CHANGE
+CB|8|A|ucl-2019-20-dortmund-matshummels|Mats Hummels|CB|A|9|CHANGE
+CB|9|A|ucl-2019-20-psg-presnelkimpembe|Presnel Kimpembe|CB|B+|29|CHANGE
+CB|10|A|ucl-2019-20-realmadrid-raphaelvarane|Raphaël Varane|CB|A|8|CHANGE
+CB|11|A|ucl-2019-20-bayern-jeromeboateng|Jérôme Boateng|CB|B+|28|CHANGE
+CB|12|A|ucl-2019-20-barcelona-gerardpique|Gerard Piqué|CB|A|7|CHANGE
+CB|13|A-|ucl-2019-20-atleti-felipe|Felipe|CB|A-|22|CHANGE
+CB|14|A-|ucl-2019-20-juventus-leonardobonucci|Leonardo Bonucci|CB|A-|14|KEEP
+CB|15|A-|ucl-2019-20-mancity-fernandinho|Fernandinho|CB|B+|32|CHANGE
+CB|16|A-|ucl-2019-20-barcelona-clementlenglet|Clément Lenglet|CB|A-|17|CHANGE
+CB|17|A-|ucl-2019-20-leipzig-lukasklostermann|Lukas Klostermann|CB|A-|16|CHANGE
+CB|18|A-|ucl-2019-20-tottenham-tobyalderweireld|Toby Alderweireld|CB|A-|26|CHANGE
+CB|19|A-|ucl-2019-20-napoli-kostasmanolas|Kostas Manolas|CB|A-|21|CHANGE
+CB|20|A-|ucl-2019-20-lyon-jasondenayer|Jason Denayer|CB|A-|25|CHANGE
+CB|21|A-|ucl-2019-20-atalanta-rafaeltoloi|Rafael Tolói|CB|A|10|CHANGE
+CB|22|A-|ucl-2019-20-mancity-aymericlaporte|Aymeric Laporte|CB|A-|24|CHANGE
+CB|23|A-|ucl-2019-20-liverpool-joegomez|Joe Gomez|CB|A+|4|CHANGE
+CB|24|B+|ucl-2019-20-atleti-josemariagimenez|José María Giménez|CB|B+|38|CHANGE
+CB|25|B+|ucl-2019-20-atleti-stefansavic|Stefan Savić|CB|A-|23|CHANGE
+CB|26|B+|ucl-2019-20-atalanta-beratdjimsiti|Berat Djimsiti|CB|A-|15|CHANGE
+CB|27|B+|ucl-2019-20-atalanta-joseluispalomino|José Luis Palomino|CB|A-|18|CHANGE
+CB|28|B+|ucl-2019-20-lyon-marcelo|Marcelo|CB|B+|35|CHANGE
+CB|29|B+|ucl-2019-20-valencia-gabrielpaulista|Gabriel Paulista|CB|B+|33|CHANGE
+CB|30|B+|ucl-2019-20-dortmund-manuelakanji|Manuel Akanji|CB|A|11|CHANGE
+CB|31|B+|ucl-2019-20-dortmund-ukaszpiszczek|Łukasz Piszczek|CB|B+|36|CHANGE
+CB|32|B+|ucl-2019-20-leipzig-marcelhalstenberg|Marcel Halstenberg|CB|A-|19|CHANGE
+CB|33|B+|ucl-2019-20-tottenham-davinsonsanchez|Davinson Sánchez|CB|B+|31|CHANGE
+CB|34|B+|ucl-2019-20-chelsea-kurtzouma|Kurt Zouma|CB|B+|34|KEEP
+CB|35|B+|ucl-2019-20-valencia-ezequielgaray|Ezequiel Garay|CB|A-|27|CHANGE
+CB|36|B+|ucl-2019-20-chelsea-antoniorudiger|Antonio Rüdiger|CB|B|45|CHANGE
+CB|37|B+|ucl-2019-20-tottenham-janvertonghen|Jan Vertonghen|CB|B+|44|CHANGE
+CB|38|B|ucl-2019-20-dortmund-danaxelzagadou|Dan-Axel Zagadou|CB|B+|30|CHANGE
+CB|39|B|ucl-2019-20-lyon-marcal|Marçal|CB|B|46|CHANGE
+CB|40|B|ucl-2019-20-napoli-nikolamaksimovic|Nikola Maksimović|CB|B+|37|CHANGE
+CB|41|B|ucl-2019-20-leipzig-williorban|Willi Orban|CB|B+|41|CHANGE
+CB|42|B|ucl-2019-20-bayern-niklassule|Niklas Süle|CB|B+|42|CHANGE
+CB|43|B|ucl-2019-20-mancity-nicolasotamendi|Nicolás Otamendi|CB|B|50|CHANGE
+CB|44|B|ucl-2019-20-chelsea-andreaschristensen|Andreas Christensen|CB|B|49|CHANGE
+CB|45|B|ucl-2019-20-valencia-mouctardiakhaby|Mouctar Diakhaby|CB|B|47|CHANGE
+CB|46|B|ucl-2019-20-tottenham-ericdier|Eric Dier|DM|B|26|CHANGE
+CB|47|B|ucl-2019-20-realmadrid-edermilitao|Éder Militão|CB|B+|40|CHANGE
+CB|48|B|ucl-2019-20-lyon-joachimandersen|Joachim Andersen|CB|C+|52|CHANGE
+CB|49|B|ucl-2019-20-liverpool-dejanlovren|Dejan Lovren|CB|B+|43|CHANGE
+CB|50|B-|ucl-2019-20-barcelona-samuelumtiti|Samuel Umtiti|CB|B-|51|CHANGE
+CB|51|B-|ucl-2019-20-atalanta-mattiacaldara|Mattia Caldara|CB|B|48|CHANGE
+CB|52|B-|ucl-2019-20-psg-abdoudiallo|Abdou Diallo|CB|B+|39|CHANGE
+LB|1|A+|ucl-2019-20-bayern-alphonsodavies|Alphonso Davies|LB|A+|1|KEEP
+LB|2|A+|ucl-2019-20-liverpool-andyrobertson|Andy Robertson|LB|A+|2|KEEP
+LB|3|A|ucl-2019-20-leipzig-angelino|Angeliño|LB|A|3|KEEP
+LB|4|A|ucl-2019-20-atalanta-robingosens|Robin Gosens|LB|A|4|KEEP
+LB|5|A|ucl-2019-20-barcelona-jordialba|Jordi Alba|LB|A|5|KEEP
+LB|6|A-|ucl-2019-20-dortmund-raphaelguerreiro|Raphaël Guerreiro|LB|A-|7|CHANGE
+LB|7|A-|ucl-2019-20-psg-juanbernat|Juan Bernat|LB|A-|9|CHANGE
+LB|8|A-|ucl-2019-20-realmadrid-ferlandmendy|Ferland Mendy|LB|A-|8|KEEP
+LB|9|A-|ucl-2019-20-atleti-renanlodi|Renan Lodi|LB|B+|10|CHANGE
+LB|10|A-|ucl-2019-20-juventus-alexsandro|Alex Sandro|LB|A-|6|CHANGE
+LB|11|B+|ucl-2019-20-valencia-joseluisgaya|José Luis Gayà|LB|B|19|CHANGE
+LB|12|B+|ucl-2019-20-napoli-mariorui|Mário Rui|LB|B+|11|CHANGE
+LB|13|B+|ucl-2019-20-lyon-maxwelcornet|Maxwel Cornet|LB|B+|12|CHANGE
+LB|14|B+|ucl-2019-20-liverpool-jamesmilner|James Milner|LB|B+|14|KEEP
+LB|15|B+|ucl-2019-20-realmadrid-marcelo|Marcelo|LB|B|21|CHANGE
+LB|16|B+|ucl-2019-20-chelsea-marcosalonso|Marcos Alonso|LB|B|20|CHANGE
+LB|17|B|ucl-2019-20-mancity-benjaminmendy|Benjamin Mendy|LB|B|18|CHANGE
+LB|18|B|ucl-2019-20-mancity-joaocancelo|João Cancelo|RB|B|24|CHANGE
+LB|19|B|ucl-2019-20-tottenham-bendavies|Ben Davies|LB|B|17|CHANGE
+LB|20|B|ucl-2019-20-lyon-youssoufkone|Youssouf Koné|LB|B+|16|CHANGE
+LB|21|B|ucl-2019-20-bayern-lucashernandez|Lucas Hernández|LB|B|22|CHANGE
+LB|22|B|ucl-2019-20-mancity-oleksandrzinchenko|Oleksandr Zinchenko|LB|B|25|CHANGE
+LB|23|B|ucl-2019-20-psg-layvinkurzawa|Layvin Kurzawa|LB|B|23|KEEP
+LB|24|B-|ucl-2019-20-chelsea-emersonpalmieri|Emerson Palmieri|LB|B-|27|CHANGE
+LB|25|B-|ucl-2019-20-barcelona-juniorfirpo|Júnior Firpo|LB|B-|26|CHANGE
+LB|26|B-|ucl-2019-20-valencia-jaumecosta|Jaume Costa|LB|B+|15|CHANGE
+LB|27|B-|ucl-2019-20-tottenham-ryansessegnon|Ryan Sessegnon|LB|B-|29|CHANGE
+LB|28|C|ucl-2019-20-dortmund-marcelschmelzer|Marcel Schmelzer|LB|B-|28|CHANGE
+RB|1|A+|ucl-2019-20-liverpool-trentalexanderarnold|Trent Alexander-Arnold|RB|A+|2|CHANGE
+RB|2|A+|ucl-2019-20-dortmund-achrafhakimi|Achraf Hakimi|RB|A|3|CHANGE
+RB|3|A|ucl-2019-20-mancity-kylewalker|Kyle Walker|RB|A-|8|CHANGE
+RB|4|A|ucl-2019-20-bayern-benjaminpavard|Benjamin Pavard|RB|A|4|KEEP
+RB|5|A|ucl-2019-20-realmadrid-danicarvajal|Dani Carvajal|RB|A-|6|CHANGE
+RB|6|A-|ucl-2019-20-atalanta-hanshateboer|Hans Hateboer|RB|A-|7|CHANGE
+RB|7|A-|ucl-2019-20-chelsea-cesarazpilicueta|César Azpilicueta|RB|B+|13|CHANGE
+RB|8|A-|ucl-2019-20-napoli-giovannidilorenzo|Giovanni Di Lorenzo|RB|A-|5|CHANGE
+RB|9|A-|ucl-2019-20-leipzig-nordimukiele|Nordi Mukiele|RB|B+|12|CHANGE
+RB|10|A-|ucl-2019-20-atleti-kierantrippier|Kieran Trippier|RB|B+|11|CHANGE
+RB|11|B+|ucl-2019-20-atalanta-timothycastagne|Timothy Castagne|RB|-|-|ADD
+RB|12|B+|ucl-2019-20-juventus-juancuadrado|Juan Cuadrado|RB|B+|9|CHANGE
+RB|13|B+|ucl-2019-20-valencia-danielwass|Daniel Wass|RB|B+|14|CHANGE
+RB|14|B+|ucl-2019-20-lyon-leodubois|Léo Dubois|RB|B+|15|CHANGE
+RB|15|B+|ucl-2019-20-psg-thomasmeunier|Thomas Meunier|RB|B+|19|CHANGE
+RB|16|B+|ucl-2019-20-tottenham-sergeaurier|Serge Aurier|RB|B+|16|KEEP
+RB|17|B+|ucl-2019-20-barcelona-nelsonsemedo|Nélson Semedo|RB|B+|10|CHANGE
+RB|18|B+|ucl-2019-20-barcelona-sergiroberto|Sergi Roberto|RB|B+|18|KEEP
+RB|19|B+|ucl-2019-20-psg-thilokehrer|Thilo Kehrer|RB|B+|17|CHANGE
+RB|20|B+|ucl-2019-20-chelsea-reecejames|Reece James|RB|B+|21|CHANGE
+RB|21|B|ucl-2019-20-juventus-danilo|Danilo|LB|B|24|CHANGE
+RB|22|B|ucl-2019-20-leipzig-tyleradams|Tyler Adams|RB|B|23|CHANGE
+RB|23|B|ucl-2019-20-atleti-santiagoarias|Santiago Arias|RB|B|22|CHANGE
+RB|24|B-|ucl-2019-20-realmadrid-nachofernandez|Nacho Fernández|RB|B|25|CHANGE
+RB|25|B-|ucl-2019-20-juventus-mattiadesciglio|Mattia De Sciglio|RB|B-|26|CHANGE
+RB|26|B-|ucl-2019-20-valencia-alessandroflorenzi|Alessandro Florenzi|RB|-|-|ADD
+RB|27|C+|ucl-2019-20-lyon-rafael|Rafael|RB|C+|27|KEEP
+DM|1|S|ucl-2019-20-bayern-joshuakimmich|Joshua Kimmich|RB|S|1|CHANGE
+DM|2|A+|ucl-2019-20-bayern-thiagoalcantara|Thiago Alcântara|DM|A+|1|CHANGE
+DM|3|A+|ucl-2019-20-psg-marquinhos|Marquinhos|DM|A+|2|CHANGE
+DM|4|A+|ucl-2019-20-realmadrid-casemiro|Casemiro|DM|A|4|CHANGE
+DM|5|A|ucl-2019-20-liverpool-fabinho|Fabinho|DM|A|7|CHANGE
+DM|6|A|ucl-2019-20-barcelona-sergiobusquets|Sergio Busquets|DM|A|5|CHANGE
+DM|7|A|ucl-2019-20-atleti-thomaspartey|Thomas Partey|DM|A|6|CHANGE
+DM|8|A|ucl-2019-20-juventus-miralempjanic|Miralem Pjanić|DM|A+|3|CHANGE
+DM|9|A|ucl-2019-20-leipzig-konradlaimer|Konrad Laimer|DM|A-|9|CHANGE
+DM|10|A-|ucl-2019-20-mancity-rodri|Rodri|DM|A-|12|CHANGE
+DM|11|A-|ucl-2019-20-dortmund-axelwitsel|Axel Witsel|DM|A-|10|CHANGE
+DM|12|A-|ucl-2019-20-atalanta-martenderoon|Marten de Roon|DM|A-|8|CHANGE
+DM|13|A-|ucl-2019-20-chelsea-jorginho|Jorginho|DM|B+|16|CHANGE
+DM|14|A-|ucl-2019-20-chelsea-ngolokante|N'Golo Kanté|CM|A-|22|CHANGE
+DM|15|A-|ucl-2019-20-valencia-geoffreykondogbia|Geoffrey Kondogbia|DM|A-|11|CHANGE
+DM|16|B+|ucl-2019-20-psg-idrissagueye|Idrissa Gueye|CM|A-|16|CHANGE
+DM|17|B+|ucl-2019-20-psg-leandroparedes|Leandro Paredes|DM|B+|18|CHANGE
+DM|18|B+|ucl-2019-20-napoli-allan|Allan|DM|B|21|CHANGE
+DM|19|B+|ucl-2019-20-lyon-lucastousart|Lucas Tousart|DM|B+|20|CHANGE
+DM|20|B+|ucl-2019-20-valencia-franciscoquelin|Francis Coquelin|DM|B+|19|CHANGE
+DM|21|B+|ucl-2019-20-lyon-brunoguimaraes|Bruno Guimarães|DM|B+|14|CHANGE
+DM|22|B+|ucl-2019-20-tottenham-harrywinks|Harry Winks|DM|B+|15|CHANGE
+DM|23|B|ucl-2019-20-lyon-thiagomendes|Thiago Mendes|CM|A|13|CHANGE
+DM|24|B|ucl-2019-20-atleti-hectorherrera|Héctor Herrera|DM|B|22|CHANGE
+DM|25|B|ucl-2019-20-bayern-javimartinez|Javi Martínez|DM|B|24|CHANGE
+DM|26|B|ucl-2019-20-dortmund-thomasdelaney|Thomas Delaney|DM|B|23|CHANGE
+DM|27|B|ucl-2019-20-napoli-diegodemme|Diego Demme|DM|B+|17|CHANGE
+DM|28|B|ucl-2019-20-leipzig-amadouhaidara|Amadou Haidara|DM|B|25|CHANGE
+CM|1|S|ucl-2019-20-mancity-kevindebruyne|Kevin De Bruyne|CM|S|1|KEEP
+CM|2|A+|ucl-2019-20-bayern-leongoretzka|Leon Goretzka|CM|A+|2|KEEP
+CM|3|A+|ucl-2019-20-leipzig-marcelsabitzer|Marcel Sabitzer|CM|A|4|CHANGE
+CM|4|A|ucl-2019-20-realmadrid-tonikroos|Toni Kroos|CM|A|8|CHANGE
+CM|5|A|ucl-2019-20-psg-marcoverratti|Marco Verratti|CM|A+|3|CHANGE
+CM|6|A|ucl-2019-20-lyon-houssemaouar|Houssem Aouar|CM|A|5|CHANGE
+CM|7|A|ucl-2019-20-atleti-saulniguez|Saúl Ñíguez|CM|A|6|CHANGE
+CM|8|A|ucl-2019-20-realmadrid-lukamodric|Luka Modrić|CM|A|10|CHANGE
+CM|9|A|ucl-2019-20-liverpool-jordanhenderson|Jordan Henderson|CM|A|12|CHANGE
+CM|10|A|ucl-2019-20-liverpool-georginiowijnaldum|Georginio Wijnaldum|CM|A|11|CHANGE
+CM|11|A|ucl-2019-20-mancity-ilkaygundogan|İlkay Gündoğan|CM|A-|20|CHANGE
+CM|12|A|ucl-2019-20-valencia-daniparejo|Dani Parejo|CM|A-|18|CHANGE
+CM|13|A-|ucl-2019-20-barcelona-frenkiedejong|Frenkie de Jong|CM|A-|15|CHANGE
+CM|14|A-|ucl-2019-20-atleti-koke|Koke|LW|A|6|CHANGE
+CM|15|A-|ucl-2019-20-atalanta-remofreuler|Remo Freuler|CM|A|9|CHANGE
+CM|16|A-|ucl-2019-20-juventus-rodrigobentancur|Rodrigo Bentancur|CM|A-|14|CHANGE
+CM|17|A-|ucl-2019-20-chelsea-mateokovacic|Mateo Kovačić|CM|A-|21|CHANGE
+CM|18|A-|ucl-2019-20-napoli-fabianruiz|Fabián Ruiz|CM|A-|19|CHANGE
+CM|19|A-|ucl-2019-20-napoli-piotrzielinski|Piotr Zieliński|CM|A|7|CHANGE
+CM|20|A-|ucl-2019-20-dortmund-julianbrandt|Julian Brandt|CM|A-|23|CHANGE
+CM|21|A-|ucl-2019-20-atalanta-mariopasalic|Mario Pašalić|CM|B+|30|CHANGE
+CM|22|A-|ucl-2019-20-realmadrid-federicovalverde|Federico Valverde|CM|A-|24|CHANGE
+CM|23|B+|ucl-2019-20-tottenham-moussasissoko|Moussa Sissoko|CM|B+|29|CHANGE
+CM|24|B+|ucl-2019-20-tottenham-giovanilocelso|Giovani Lo Celso|CM|B+|36|CHANGE
+CM|25|B+|ucl-2019-20-mancity-davidsilva|David Silva|CM|A-|25|CHANGE
+CM|26|B+|ucl-2019-20-juventus-blaisematuidi|Blaise Matuidi|CM|B+|26|KEEP
+CM|27|B+|ucl-2019-20-dortmund-emrecan|Emre Can|CM|A-|17|CHANGE
+CM|28|B+|ucl-2019-20-juventus-adrienrabiot|Adrien Rabiot|CM|B+|31|CHANGE
+CM|29|B+|ucl-2019-20-barcelona-arturovidal|Arturo Vidal|CM|B+|32|CHANGE
+CM|30|B+|ucl-2019-20-barcelona-ivanrakitic|Ivan Rakitić|CM|B+|27|CHANGE
+CM|31|B+|ucl-2019-20-liverpool-alexoxladechamberlain|Alex Oxlade-Chamberlain|CM|B+|34|CHANGE
+CM|32|B+|ucl-2019-20-atleti-marcosllorente|Marcos Llorente|CM|-|-|ADD
+CM|33|B+|ucl-2019-20-valencia-carlossoler|Carlos Soler|CM|B+|35|CHANGE
+CM|34|B+|ucl-2019-20-lyon-maxencecaqueret|Maxence Caqueret|CM|B+|28|CHANGE
+CM|35|B|ucl-2019-20-bayern-corentintolisso|Corentin Tolisso|CM|B|39|CHANGE
+CM|36|B|ucl-2019-20-psg-anderherrera|Ander Herrera|CM|B|40|CHANGE
+CM|37|B|ucl-2019-20-liverpool-nabykeita|Naby Keïta|DM|B|27|CHANGE
+CM|38|B-|ucl-2019-20-napoli-eljifelmas|Eljif Elmas|CM|B|38|CHANGE
+CAM|1|A+|ucl-2019-20-bayern-thomasmuller|Thomas Müller|CAM|A+|1|KEEP
+CAM|2|A+|ucl-2019-20-atalanta-alejandrogomez|Alejandro Gómez|CAM|A+|2|KEEP
+CAM|3|A|ucl-2019-20-atalanta-josipilicic|Josip Iličić|ST|A+|5|CHANGE
+CAM|4|A|ucl-2019-20-juventus-paulodybala|Paulo Dybala|ST|A|10|CHANGE
+CAM|5|A-|ucl-2019-20-tottenham-christianeriksen|Christian Eriksen|CAM|A|3|CHANGE
+CAM|6|A-|ucl-2019-20-leipzig-christophernkunku|Christopher Nkunku|LW|A|7|CHANGE
+CAM|7|B+|ucl-2019-20-leipzig-emilforsberg|Emil Forsberg|CM|B+|33|CHANGE
+CAM|8|B+|ucl-2019-20-atalanta-ruslanmalinovskyi|Ruslan Malinovskyi|DM|A-|13|CHANGE
+CAM|9|B+|ucl-2019-20-chelsea-masonmount|Mason Mount|CM|B+|37|CHANGE
+CAM|10|B+|ucl-2019-20-tottenham-delealli|Dele Alli|CAM|B+|4|CHANGE
+CAM|11|B+|ucl-2019-20-leipzig-daniolmo|Dani Olmo|RW|B+|12|CHANGE
+CAM|12|B+|ucl-2019-20-bayern-philippecoutinho|Philippe Coutinho|CAM|B+|5|CHANGE
+LW|1|S|ucl-2019-20-psg-neymar|Neymar|LW|S|1|KEEP
+LW|2|S|ucl-2019-20-juventus-cristianoronaldo|Cristiano Ronaldo|LW|A|9|CHANGE
+LW|3|A+|ucl-2019-20-mancity-raheemsterling|Raheem Sterling|LW|A+|2|CHANGE
+LW|4|A+|ucl-2019-20-liverpool-sadiomane|Sadio Mané|LW|A+|3|CHANGE
+LW|5|A+|ucl-2019-20-tottenham-sonheungmin|Son Heung-min|LW|A+|4|CHANGE
+LW|6|A|ucl-2019-20-bayern-kingsleycoman|Kingsley Coman|LW|A|8|CHANGE
+LW|7|A|ucl-2019-20-napoli-lorenzoinsigne|Lorenzo Insigne|LW|A|5|CHANGE
+LW|8|A|ucl-2019-20-bayern-ivanperisic|Ivan Perišić|LW|A|11|CHANGE
+LW|9|A|ucl-2019-20-barcelona-antoinegriezmann|Antoine Griezmann|LW|A-|12|CHANGE
+LW|10|A-|ucl-2019-20-dortmund-marcoreus|Marco Reus|LW|A|10|CHANGE
+LW|11|A-|ucl-2019-20-dortmund-thorganhazard|Thorgan Hazard|LW|A-|13|CHANGE
+LW|12|A-|ucl-2019-20-chelsea-christianpulisic|Christian Pulisic|LW|A-|14|CHANGE
+LW|13|B+|ucl-2019-20-realmadrid-viniciusjunior|Vinícius Júnior|LW|B+|16|CHANGE
+LW|14|B+|ucl-2019-20-realmadrid-edenhazard|Eden Hazard|LW|B|22|CHANGE
+LW|15|B+|ucl-2019-20-valencia-denischeryshev|Denis Cheryshev|LW|B+|21|CHANGE
+LW|16|B+|ucl-2019-20-valencia-goncaloguedes|Gonçalo Guedes|LW|A-|15|CHANGE
+LW|17|B|ucl-2019-20-napoli-hirvinglozano|Hirving Lozano|LW|B|23|CHANGE
+LW|18|B|ucl-2019-20-atleti-thomaslemar|Thomas Lemar|LW|B-|24|CHANGE
+LW|19|B|ucl-2019-20-liverpool-divockorigi|Divock Origi|LW|B-|26|CHANGE
+LW|20|B|ucl-2019-20-lyon-karltokoekambi|Karl Toko Ekambi|ST|C+|33|CHANGE
+LW|21|B-|ucl-2019-20-chelsea-callumhudsonodoi|Callum Hudson-Odoi|LW|B-|25|CHANGE
+LW|22|B-|ucl-2019-20-barcelona-ansufati|Ansu Fati|LW|B+|18|CHANGE
+LW|23|B-|ucl-2019-20-leipzig-ademolalookman|Ademola Lookman|LB|B+|13|CHANGE
+LW|24|C+|ucl-2019-20-juventus-douglascosta|Douglas Costa|LW|B+|19|CHANGE
+RW|1|S|ucl-2019-20-barcelona-lionelmessi|Lionel Messi|RW|S|2|CHANGE
+RW|2|A+|ucl-2019-20-bayern-sergegnabry|Serge Gnabry|RW|S|1|CHANGE
+RW|3|A+|ucl-2019-20-liverpool-mohamedsalah|Mohamed Salah|RW|A+|5|CHANGE
+RW|4|A+|ucl-2019-20-psg-angeldimaria|Ángel Di María|RW|A+|4|KEEP
+RW|5|A|ucl-2019-20-dortmund-jadonsancho|Jadon Sancho|RW|A+|3|CHANGE
+RW|6|A|ucl-2019-20-mancity-riyadmahrez|Riyad Mahrez|RW|A-|8|CHANGE
+RW|7|A|ucl-2019-20-mancity-bernardosilva|Bernardo Silva|LW|B+|20|CHANGE
+RW|8|A|ucl-2019-20-tottenham-lucasmoura|Lucas Moura|RW|A-|7|CHANGE
+RW|9|A-|ucl-2019-20-valencia-ferrantorres|Ferran Torres|RW|B-|21|CHANGE
+RW|10|A-|ucl-2019-20-napoli-josecallejon|José Callejón|RW|A-|6|CHANGE
+RW|11|A-|ucl-2019-20-chelsea-willian|Willian|RW|B+|13|CHANGE
+RW|12|B+|ucl-2019-20-atleti-angelcorrea|Ángel Correa|RW|B+|10|CHANGE
+RW|13|B+|ucl-2019-20-psg-pablosarabia|Pablo Sarabia|LW|B+|17|CHANGE
+RW|14|B+|ucl-2019-20-realmadrid-rodrygo|Rodrygo|RW|B+|11|CHANGE
+RW|15|B|ucl-2019-20-mancity-philfoden|Phil Foden|RW|B|19|CHANGE
+RW|16|B|ucl-2019-20-juventus-federicobernardeschi|Federico Bernardeschi|RW|B|16|KEEP
+RW|17|B|ucl-2019-20-barcelona-ousmanedembele|Ousmane Dembélé|RW|A-|9|CHANGE
+RW|18|B|ucl-2019-20-tottenham-eriklamela|Erik Lamela|LW|B-|27|CHANGE
+RW|19|B-|ucl-2019-20-realmadrid-garethbale|Gareth Bale|RW|B-|22|CHANGE
+RW|20|B-|ucl-2019-20-tottenham-stevenbergwijn|Steven Bergwijn|RW|B|20|CHANGE
+RW|21|B-|ucl-2019-20-atleti-vitolo|Vitolo|RW|B|17|CHANGE
+RW|22|B-|ucl-2019-20-napoli-matteopolitano|Matteo Politano|RW|B|18|CHANGE
+RW|23|C+|ucl-2019-20-dortmund-giovannireyna|Giovanni Reyna|RW|C+|23|KEEP
+RW|24|C+|ucl-2019-20-liverpool-xherdanshaqiri|Xherdan Shaqiri|RW|B+|15|CHANGE
+ST|1|S|ucl-2019-20-bayern-robertlewandowski|Robert Lewandowski|ST|S|1|KEEP
+ST|2|A+|ucl-2019-20-psg-kylianmbappe|Kylian Mbappé|ST|A+|2|KEEP
+ST|3|A+|ucl-2019-20-realmadrid-karimbenzema|Karim Benzema|ST|A+|3|KEEP
+ST|4|A+|ucl-2019-20-tottenham-harrykane|Harry Kane|ST|A+|7|CHANGE
+ST|5|A+|ucl-2019-20-dortmund-erlinghaaland|Erling Haaland|ST|A+|6|CHANGE
+ST|6|A|ucl-2019-20-leipzig-timowerner|Timo Werner|ST|A+|4|CHANGE
+ST|7|A|ucl-2019-20-barcelona-luissuarez|Luis Suárez|ST|A|11|CHANGE
+ST|8|A|ucl-2019-20-napoli-driesmertens|Dries Mertens|ST|A|12|CHANGE
+ST|9|A|ucl-2019-20-mancity-gabrieljesus|Gabriel Jesus|ST|B+|22|CHANGE
+ST|10|A|ucl-2019-20-lyon-memphisdepay|Memphis Depay|ST|A|13|CHANGE
+ST|11|A|ucl-2019-20-liverpool-robertofirmino|Roberto Firmino|ST|A|14|CHANGE
+ST|12|A-|ucl-2019-20-psg-mauroicardi|Mauro Icardi|ST|A|15|CHANGE
+ST|13|A-|ucl-2019-20-atalanta-duvanzapata|Duván Zapata|ST|A|9|CHANGE
+ST|14|A-|ucl-2019-20-mancity-sergioaguero|Sergio Agüero|ST|A-|19|CHANGE
+ST|15|A-|ucl-2019-20-lyon-moussadembele|Moussa Dembélé|ST|A-|16|CHANGE
+ST|16|A-|ucl-2019-20-atleti-alvaromorata|Álvaro Morata|ST|B+|20|CHANGE
+ST|17|A-|ucl-2019-20-napoli-arkadiuszmilik|Arkadiusz Milik|ST|A-|18|CHANGE
+ST|18|A-|ucl-2019-20-valencia-rodrigomoreno|Rodrigo Moreno|ST|A-|17|CHANGE
+ST|19|A-|ucl-2019-20-atleti-joaofelix|João Félix|ST|B+|21|CHANGE
+ST|20|B+|ucl-2019-20-chelsea-tammyabraham|Tammy Abraham|ST|B+|23|CHANGE
+ST|21|B+|ucl-2019-20-atalanta-luismuriel|Luis Muriel|ST|A+|8|CHANGE
+ST|22|B+|ucl-2019-20-leipzig-yussufpoulsen|Yussuf Poulsen|ST|B+|25|CHANGE
+ST|23|B+|ucl-2019-20-leipzig-patrikschick|Patrik Schick|RW|B+|14|CHANGE
+ST|24|B+|ucl-2019-20-juventus-gonzalohiguain|Gonzalo Higuaín|ST|B+|24|KEEP
+ST|25|B+|ucl-2019-20-valencia-kevingameiro|Kevin Gameiro|ST|B+|27|CHANGE
+ST|26|B+|ucl-2019-20-valencia-maxigomez|Maxi Gómez|ST|B|29|CHANGE
+ST|27|B+|ucl-2019-20-dortmund-pacoalcacer|Paco Alcácer|ST|B+|26|CHANGE
+ST|28|B|ucl-2019-20-atleti-diegocosta|Diego Costa|ST|B|30|CHANGE
+ST|29|B|ucl-2019-20-chelsea-oliviergiroud|Olivier Giroud|ST|B+|28|CHANGE
+ST|30|C+|ucl-2019-20-realmadrid-lukajovic|Luka Jović|ST|C+|31|CHANGE
+ST|31|C|ucl-2019-20-bayern-joshuazirkzee|Joshua Zirkzee|ST|C+|32|CHANGE
+ST|32|C|ucl-2019-20-liverpool-takumiminamino|Takumi Minamino|ST|C+|34|CHANGE
+POSITION CHANGES (old -> new):
+Eric Dier | ucl-2019-20-tottenham-ericdier | DM -> CB
+João Cancelo | ucl-2019-20-mancity-joaocancelo | RB -> LB
+Danilo | ucl-2019-20-juventus-danilo | LB -> RB
+Joshua Kimmich | ucl-2019-20-bayern-joshuakimmich | RB -> DM
+N'Golo Kanté | ucl-2019-20-chelsea-ngolokante | CM -> DM
+Idrissa Gueye | ucl-2019-20-psg-idrissagueye | CM -> DM
+Thiago Mendes | ucl-2019-20-lyon-thiagomendes | CM -> DM
+Koke | ucl-2019-20-atleti-koke | LW -> CM
+Naby Keïta | ucl-2019-20-liverpool-nabykeita | DM -> CM
+Josip Iličić | ucl-2019-20-atalanta-josipilicic | ST -> CAM
+Paulo Dybala | ucl-2019-20-juventus-paulodybala | ST -> CAM
+Christopher Nkunku | ucl-2019-20-leipzig-christophernkunku | LW -> CAM
+Emil Forsberg | ucl-2019-20-leipzig-emilforsberg | CM -> CAM
+Ruslan Malinovskyi | ucl-2019-20-atalanta-ruslanmalinovskyi | DM -> CAM
+Mason Mount | ucl-2019-20-chelsea-masonmount | CM -> CAM
+Dani Olmo | ucl-2019-20-leipzig-daniolmo | RW -> CAM
+Karl Toko Ekambi | ucl-2019-20-lyon-karltokoekambi | ST -> LW
+Ademola Lookman | ucl-2019-20-leipzig-ademolalookman | LB -> LW
+Bernardo Silva | ucl-2019-20-mancity-bernardosilva | LW -> RW
+Pablo Sarabia | ucl-2019-20-psg-pablosarabia | LW -> RW
+Erik Lamela | ucl-2019-20-tottenham-eriklamela | LW -> RW
+Patrik Schick | ucl-2019-20-leipzig-patrikschick | RW -> ST
+POSITION NOTES: Kimmich primary DM (regular midfield before Pavard injury), RB Best XI slot because decisive late knockout RB performances and official defender award. Pavard regular RB, Cancelo played multiple fullback sides including left in knockout; Danilo right-sided fullback; Dier CB/DM; Schick central striker, not right winger; Lookman left winger, not LB. Iličić and Dybala second striker/attacking midfielder represented CAM; Nkunku and Olmo central/half-space attacking roles; Koke central midfielder with wide midfield tactical usage; Bernardo Silva right-sided creator; Kanté defensive/central ball-winning midfielder; no invented left/right center-back frequency. Existing roster roles retained except obvious Kimmich/Pavard starter slot treatment: Kimmich DM starter, Pavard RB starter, Thiago DM starter as double pivot; listed backup roles elsewhere remain candidate designation not actual minutes assertion. Positional remapping does not create extra players.
+ADDITIONS (full JSON data; only provided verified stats, no invented assists/starts):
+{"club":"atalanta","nameOriginal":"Timothy Castagne","nameKo":"티모시 카스타뉴","born":"1995-12-05","position":"RB","role":"backup","appearances":6,"starts":4,"minutes":394,"goals":1,"sources":["https://fbref.com/en/squads/922493f3/2019-2020/c8/Atalanta-Stats-Champions-League","https://theanalyst.com/players/4026/timothy-castagne/career"],"why":"양쪽 윙백 로테이션 6경기 4선발; 하테부르의 우측 대체 후보.","id":"ucl-2019-20-atalanta-timothycastagne","name":"Timothy Castagne","clubNameOriginal":"Atalanta BC","appearanceScope":"2019-20 UEFA Champions League main stage only","tier":"B+","rank":11,"review":"approved","evaluationStatus":"approved"}
+{"club":"atleti","nameOriginal":"Marcos Llorente","nameKo":"마르코스 요렌테","born":"1995-01-30","position":"CM","role":"backup","appearances":4,"minutes":207,"goals":2,"sources":["https://theanalyst.com/players/1335/marcos-llorente/career","https://www.uefa.com/uefachampionsleague/news/025b-0ee802907580-c9c77f445752-1000--liverpool-2-3-atletico-aet-agg-2-4-llorente-double-sinks-holder/"],"why":"리버풀전 교체 2골, 중원에서 전방으로 이동 가능한 실질 로테이션.","id":"ucl-2019-20-atleti-marcosllorente","name":"Marcos Llorente","clubNameOriginal":"Atlético de Madrid","appearanceScope":"2019-20 UEFA Champions League main stage only","tier":"B+","rank":32,"review":"approved","evaluationStatus":"approved"}
+{"club":"valencia","nameOriginal":"Alessandro Florenzi","nameKo":"알레산드로 플로렌치","born":"1991-03-11","position":"RB","role":"backup","appearances":1,"starts":0,"minutes":11,"goals":0,"sources":["https://theanalyst.com/players/4376/alessandro-florenzi/career","https://www.uefa.com/uefachampionsleague/news/025a-0e9f860d1ead-8bbf93333ce2-1000/"],"why":"피치니 장기 부상으로 겨울 임대 후 실제 본선 출전한 오른쪽 풀백.","id":"ucl-2019-20-valencia-alessandroflorenzi","name":"Alessandro Florenzi","clubNameOriginal":"Valencia CF","appearanceScope":"2019-20 UEFA Champions League main stage only","tier":"B-","rank":26,"review":"approved","evaluationStatus":"approved"}
+EXCLUSIONS (remove from evaluated list, preserve underlying match history):
+Sven Ulreich|ucl-2019-20-bayern-svenulreich|GK B #20|본선 0경기; 등록 예비 GK이나 실제 대회 경기력 평가 대상에서 제외.
+Giorgio Chiellini|ucl-2019-20-juventus-giorgiochiellini|CB A+ #5|본선 0경기, 장기 부상; 이전 활약만으로 A+ 유지 불가.
+Manu Sánchez|ucl-2019-20-atleti-manusanchez|LB C+ #30|본선 0경기; 실제 대회 출전 후보 아님.
+Faouzi Ghoulam|ucl-2019-20-napoli-faouzighoulam|LB C+ #31|본선 0경기; 실제 대회 출전 후보 아님.
+Marwin Hitz|ucl-2019-20-dortmund-marwinhitz|GK C+ #25|본선 0경기; 등록 예비 GK이나 실제 대회 경기력 평가 대상에서 제외.
+Ciprian Tătărușanu|ucl-2019-20-lyon-cipriantatarusanu|GK C+ #29|본선 0경기; 등록 예비 GK이나 실제 대회 경기력 평가 대상에서 제외.
+Billy Gilmour|ucl-2019-20-chelsea-billygilmour|DM C+ #28|본선 0경기; 실제 대회 출전 후보 아님.
+Cristiano Piccini|ucl-2019-20-valencia-cristianopiccini|RB B+ #20|2019-08-24 이후 2020-08-22까지 장기 부상, 본선 무출전. 플로렌치로 교체.
+MANAGERS (final actual match-based IDs, all 21; apply same complete array to season evaluations and integrated edition rankings; preserve matches and world records):
+{"id":"m-fjelstul-127","team":"bayern","name":"플리크","tier":"S","rank":1,"status":"approved","bestManager":true,"oldTier":"S","oldRank":1,"reason":"8전 전승·30득점 4실점. 뮐러 재활성화, 압박·높은 라인과 경기별 측면 대응, 결승 안정적 운영.","tactic":"4-2-3-1 6회, 4-3-3 Attacking 2회","matches":8}
+{"id":"m-club-a76a38e8110aec5a","team":"leipzig","name":"나겔스만","tier":"A+","rank":2,"status":"approved","bestManager":false,"oldTier":"A+","oldRank":2,"reason":"10경기 6승 2무 2패. 유동적 백3와 압박, 토트넘·아틀레티코 제압. 전력 대비 첫 4강.","tactic":"4-4-2 double 6 2회, 5-3-2 1회, 4-4-2 1회, 4-2-3-1 1회, 3-4-1-2 1회, 3-4-2-1 2회, 5-4-1 1회, 4-1-4-1 1회","matches":10}
+{"id":"m-club-09ed24bf1978051d","team":"lyon","name":"루디 가르시아","tier":"A+","rank":3,"status":"approved","bestManager":false,"oldTier":"A+","oldRank":4,"reason":"유벤투스·맨시티를 탈락시키고 백3 전환으로 전력 차를 극복. 4강까지의 경기 운영.","tactic":"4-2-3-1 2회, 4-4-2 double 6 1회, 4-1-4-1 1회, 3-5-2 flat 4회","matches":8}
+{"id":"m-club-dfc38fc8841161f6","team":"atalanta","name":"가스페리니","tier":"A+","rank":4,"status":"approved","bestManager":false,"oldTier":"A+","oldRank":3,"reason":"첫 참가, 조별 3연패를 만회하고 발렌시아 제압. 공격적 백3·전진 윙백, PSG전 막판 한계.","tactic":"3-4-2-1 4회, 3-4-1-2 3회, 3-5-2 flat 1회, 5-3-2 1회","matches":9}
+{"id":"m-club-f6caba19defa53ee","team":"psg","name":"투헬","tier":"A+","rank":5,"status":"approved","bestManager":false,"oldTier":"A+","oldRank":5,"reason":"조별 1위, 도르트문트 역전·아탈란타 대응·라이프치히 완승. 결승에서 공격 마무리 한계.","tactic":"4-3-3 Attacking 7회, 4-4-2 double 6 2회, 3-4-3 1회, 4-1-4-1 1회","matches":11}
+{"id":"m-club-14d5e71c6ee94e04","team":"atleti","name":"시메오네","tier":"A","rank":6,"status":"approved","bestManager":false,"oldTier":"A","oldRank":7,"reason":"디펜딩 챔피언 리버풀에 2승, 교체와 수비 전환 강점. 라이프치히전 공격 한계.","tactic":"4-4-2 double 6 3회, 4-4-2 5회, 4-3-1-2 1회","matches":9}
+{"id":"m-club-3870b7abfbd3d914","team":"mancity","name":"과르디올라","tier":"A","rank":7,"status":"approved","bestManager":false,"oldTier":"A","oldRank":6,"reason":"레알 홈·원정 제압, 조별 무패. 리옹전의 배치 및 전환 대응은 감점.","tactic":"4-2-3-1 3회, 4-3-3 Attacking 4회, 4-1-4-1 1회, 3-5-2 flat 1회","matches":9}
+{"id":"m-fjelstul-206","team":"bayern","name":"코바치","tier":"A-","rank":8,"status":"approved","bestManager":false,"oldTier":"B+","oldRank":8,"reason":"조별 3전 전승, 토트넘 원정 7-2. 짧은 지휘 표본 내에서만 평가.","tactic":"4-3-3 Attacking 1회, 4-2-3-1 2회","matches":3}
+{"id":"m-club-c00fa57f15411785","team":"napoli","name":"안첼로티","tier":"A-","rank":9,"status":"approved","bestManager":false,"oldTier":"B+","oldRank":10,"reason":"조별 무패, 리버풀 상대 1승 1무. 후임 감독 성과 제외.","tactic":"4-4-2 double 6 2회, 4-4-2 2회","matches":6}
+{"id":"m-club-5df32d8787b852d4","team":"barcelona","name":"발베르데","tier":"A-","rank":10,"status":"approved","bestManager":false,"oldTier":"B+","oldRank":9,"reason":"강한 조에서 무패 1위. 조별 6경기만 평가하며 후임의 대패는 귀속하지 않음.","tactic":"4-3-3 Attacking 5회, 3-5-2 flat 1회","matches":6}
+{"id":"m-club-717dff3dfc63699d","team":"valencia","name":"셀라데스","tier":"B+","rank":11,"status":"approved","bestManager":false,"oldTier":"B+","oldRank":11,"reason":"첼시·아약스 포함 조 1위, 두 원정 승리. 아탈란타전 수비 붕괴.","tactic":"4-4-2 6회, 4-2-3-1 1회, 4-4-2 double 6 1회","matches":8}
+{"id":"m-club-a2e5ad4310bd6613","team":"liverpool","name":"클롭","tier":"B+","rank":12,"status":"approved","bestManager":false,"oldTier":"B","oldRank":14,"reason":"조 1위와 높은 압박·기회 창출. 아틀레티코전 두 경기 패배 및 기회 활용 실패.","tactic":"4-3-3 Attacking 5회, 4-1-4-1 1회","matches":8}
+{"id":"m-club-f97db653ca48e53e","team":"chelsea","name":"램파드","tier":"B+","rank":13,"status":"approved","bestManager":false,"oldTier":"B","oldRank":13,"reason":"이적 제한·젊은 선수 활용, 조 통과. 바이에른전 전력차와 수비 대응 실패.","tactic":"3-4-2-1 2회, 5-4-1 1회, 4-3-3 2회, 4-3-3 Attacking 2회, 4-4-2 1회","matches":8}
+{"id":"m-club-8a9ae4ae753784b4","team":"juventus","name":"사리","tier":"B+","rank":14,"status":"approved","bestManager":false,"oldTier":"B-","oldRank":18,"reason":"조별 5승 1무 및 1위, 리옹전 탈락으로 강팀 기대 대비 감점.","tactic":"4-3-3 Attacking 3회, 4-3-1-2 5회","matches":8}
+{"id":"m-club-91e2357a52b07bf3","team":"dortmund","name":"파브르","tier":"B+","rank":15,"status":"approved","bestManager":false,"oldTier":"B","oldRank":12,"reason":"강한 조 통과, PSG 1차전 승리. 원정 공격 전개 실패.","tactic":"4-2-3-1 4회, 3-4-2-1 1회, 3-4-3 3회","matches":8}
+{"id":"m-club-3398cf8449646112","team":"realmadrid","name":"지단","tier":"B","rank":16,"status":"approved","bestManager":false,"oldTier":"B-","oldRank":19,"reason":"조별 2위, 맨시티에 연패. 팀 전력 대비 기대 이하.","tactic":"4-3-3 Attacking 8회","matches":8}
+{"id":"m-club-e23ca94cadab8089","team":"napoli","name":"가투소","tier":"B","rank":17,"status":"approved","bestManager":false,"oldTier":"B","oldRank":17,"reason":"바르셀로나 홈 무승부 후 원정 패배. 두 경기 표본에서 수비 조직과 전환 평가.","tactic":"4-3-3 Attacking 2회","matches":2}
+{"id":"m-club-b66b6977e5e3ad7d","team":"tottenham","name":"무리뉴","tier":"B-","rank":18,"status":"approved","bestManager":false,"oldTier":"B-","oldRank":20,"reason":"조 통과 이후 공격수 부상 속 라이프치히에 2패. 4경기 한정.","tactic":"4-2-3-1 2회, 4-4-2 1회, 5-4-1 1회","matches":4}
+{"id":"m-club-8f6fa5cf54f4eea7","team":"tottenham","name":"포체티노","tier":"B-","rank":19,"status":"approved","bestManager":false,"oldTier":"B","oldRank":15,"reason":"조별 2승 1무 1패, 바이에른 2-7 패배. 후임 성적 제외.","tactic":"4-2-3-1 3회, 4-3-1-2 1회","matches":4}
+{"id":"m-club-d2a96f83a4d94167","team":"lyon","name":"실비뉴","tier":"B-","rank":20,"status":"approved","bestManager":false,"oldTier":"B","oldRank":16,"reason":"조별 1승 1무. 전술 안정화 미흡·두 경기 표본 제한, 후임 4강 공로 제외.","tactic":"4-3-3 1회, 5-3-2 1회","matches":2}
+{"id":"m-club-82d8f70827341e19","team":"barcelona","name":"세티엔","tier":"C+","rank":21,"status":"approved","bestManager":false,"oldTier":"C+","oldRank":21,"reason":"나폴리 통과에도 바이에른 2-8 패배, 전술·경기 운영 실패. 실제 3경기만 평가.","tactic":"4-3-3 Attacking 1회, 4-3-1-2 1회, 4-4-2 double 6 1회","matches":3}
+FORMATION: 4-2-3-1
+BEST XI (slot, playerId, primaryPosition, name, tier, position rank):
+{"slot":"GK","playerId":"ucl-2019-20-bayern-manuelneuer","primaryPosition":"GK","name":"Manuel Neuer","tier":"S","rank":1}
+{"slot":"RB","playerId":"ucl-2019-20-bayern-joshuakimmich","primaryPosition":"DM","name":"Joshua Kimmich","tier":"S","rank":1}
+{"slot":"RCB","playerId":"ucl-2019-20-liverpool-virgilvandijk","primaryPosition":"CB","name":"Virgil van Dijk","tier":"S","rank":1}
+{"slot":"LCB","playerId":"ucl-2019-20-bayern-davidalaba","primaryPosition":"CB","name":"David Alaba","tier":"A+","rank":2}
+{"slot":"LB","playerId":"ucl-2019-20-bayern-alphonsodavies","primaryPosition":"LB","name":"Alphonso Davies","tier":"A+","rank":1}
+{"slot":"DM","playerId":"ucl-2019-20-bayern-thiagoalcantara","primaryPosition":"DM","name":"Thiago Alcântara","tier":"A+","rank":2}
+{"slot":"CM","playerId":"ucl-2019-20-mancity-kevindebruyne","primaryPosition":"CM","name":"Kevin De Bruyne","tier":"S","rank":1}
+{"slot":"CAM","playerId":"ucl-2019-20-bayern-thomasmuller","primaryPosition":"CAM","name":"Thomas Müller","tier":"A+","rank":1}
+{"slot":"LW","playerId":"ucl-2019-20-psg-neymar","primaryPosition":"LW","name":"Neymar","tier":"S","rank":1}
+{"slot":"RW","playerId":"ucl-2019-20-barcelona-lionelmessi","primaryPosition":"RW","name":"Lionel Messi","tier":"S","rank":1}
+{"slot":"ST","playerId":"ucl-2019-20-bayern-robertlewandowski","primaryPosition":"ST","name":"Robert Lewandowski","tier":"S","rank":1}
+BEST MANAGER: m-fjelstul-127 | 플리크 | S | 1
+COMPETITION TOP CLASS: 142; eligibility changes +17/-16. Final list (all S/A+/A/A-):
+ucl-2019-20-bayern-manuelneuer|GK|S|1
+ucl-2019-20-atleti-janoblak|GK|S|2
+ucl-2019-20-liverpool-alissonbecker|GK|A+|3
+ucl-2019-20-barcelona-marcandreterstegen|GK|A+|4
+ucl-2019-20-psg-keylornavas|GK|A+|5
+ucl-2019-20-lyon-anthonylopes|GK|A+|6
+ucl-2019-20-realmadrid-thibautcourtois|GK|A|7
+ucl-2019-20-leipzig-petergulacsi|GK|A|8
+ucl-2019-20-mancity-ederson|GK|A|9
+ucl-2019-20-juventus-wojciechszczesny|GK|A|10
+ucl-2019-20-tottenham-hugolloris|GK|A-|11
+ucl-2019-20-dortmund-romanburki|GK|A-|12
+ucl-2019-20-napoli-alexmeret|GK|A-|13
+ucl-2019-20-atalanta-pierluigigollini|GK|A-|14
+ucl-2019-20-liverpool-virgilvandijk|CB|S|1
+ucl-2019-20-bayern-davidalaba|CB|A+|2
+ucl-2019-20-leipzig-dayotupamecano|CB|A+|3
+ucl-2019-20-psg-thiagosilva|CB|A+|4
+ucl-2019-20-realmadrid-sergioramos|CB|A|5
+ucl-2019-20-juventus-matthijsdeligt|CB|A|6
+ucl-2019-20-napoli-kalidoukoulibaly|CB|A|7
+ucl-2019-20-dortmund-matshummels|CB|A|8
+ucl-2019-20-psg-presnelkimpembe|CB|A|9
+ucl-2019-20-realmadrid-raphaelvarane|CB|A|10
+ucl-2019-20-bayern-jeromeboateng|CB|A|11
+ucl-2019-20-barcelona-gerardpique|CB|A|12
+ucl-2019-20-atleti-felipe|CB|A-|13
+ucl-2019-20-juventus-leonardobonucci|CB|A-|14
+ucl-2019-20-mancity-fernandinho|CB|A-|15
+ucl-2019-20-barcelona-clementlenglet|CB|A-|16
+ucl-2019-20-leipzig-lukasklostermann|CB|A-|17
+ucl-2019-20-tottenham-tobyalderweireld|CB|A-|18
+ucl-2019-20-napoli-kostasmanolas|CB|A-|19
+ucl-2019-20-lyon-jasondenayer|CB|A-|20
+ucl-2019-20-atalanta-rafaeltoloi|CB|A-|21
+ucl-2019-20-mancity-aymericlaporte|CB|A-|22
+ucl-2019-20-liverpool-joegomez|CB|A-|23
+ucl-2019-20-bayern-alphonsodavies|LB|A+|1
+ucl-2019-20-liverpool-andyrobertson|LB|A+|2
+ucl-2019-20-leipzig-angelino|LB|A|3
+ucl-2019-20-atalanta-robingosens|LB|A|4
+ucl-2019-20-barcelona-jordialba|LB|A|5
+ucl-2019-20-dortmund-raphaelguerreiro|LB|A-|6
+ucl-2019-20-psg-juanbernat|LB|A-|7
+ucl-2019-20-realmadrid-ferlandmendy|LB|A-|8
+ucl-2019-20-atleti-renanlodi|LB|A-|9
+ucl-2019-20-juventus-alexsandro|LB|A-|10
+ucl-2019-20-liverpool-trentalexanderarnold|RB|A+|1
+ucl-2019-20-dortmund-achrafhakimi|RB|A+|2
+ucl-2019-20-mancity-kylewalker|RB|A|3
+ucl-2019-20-bayern-benjaminpavard|RB|A|4
+ucl-2019-20-realmadrid-danicarvajal|RB|A|5
+ucl-2019-20-atalanta-hanshateboer|RB|A-|6
+ucl-2019-20-chelsea-cesarazpilicueta|RB|A-|7
+ucl-2019-20-napoli-giovannidilorenzo|RB|A-|8
+ucl-2019-20-leipzig-nordimukiele|RB|A-|9
+ucl-2019-20-atleti-kierantrippier|RB|A-|10
+ucl-2019-20-bayern-joshuakimmich|DM|S|1
+ucl-2019-20-bayern-thiagoalcantara|DM|A+|2
+ucl-2019-20-psg-marquinhos|DM|A+|3
+ucl-2019-20-realmadrid-casemiro|DM|A+|4
+ucl-2019-20-liverpool-fabinho|DM|A|5
+ucl-2019-20-barcelona-sergiobusquets|DM|A|6
+ucl-2019-20-atleti-thomaspartey|DM|A|7
+ucl-2019-20-juventus-miralempjanic|DM|A|8
+ucl-2019-20-leipzig-konradlaimer|DM|A|9
+ucl-2019-20-mancity-rodri|DM|A-|10
+ucl-2019-20-dortmund-axelwitsel|DM|A-|11
+ucl-2019-20-atalanta-martenderoon|DM|A-|12
+ucl-2019-20-chelsea-jorginho|DM|A-|13
+ucl-2019-20-chelsea-ngolokante|DM|A-|14
+ucl-2019-20-valencia-geoffreykondogbia|DM|A-|15
+ucl-2019-20-mancity-kevindebruyne|CM|S|1
+ucl-2019-20-bayern-leongoretzka|CM|A+|2
+ucl-2019-20-leipzig-marcelsabitzer|CM|A+|3
+ucl-2019-20-realmadrid-tonikroos|CM|A|4
+ucl-2019-20-psg-marcoverratti|CM|A|5
+ucl-2019-20-lyon-houssemaouar|CM|A|6
+ucl-2019-20-atleti-saulniguez|CM|A|7
+ucl-2019-20-realmadrid-lukamodric|CM|A|8
+ucl-2019-20-liverpool-jordanhenderson|CM|A|9
+ucl-2019-20-liverpool-georginiowijnaldum|CM|A|10
+ucl-2019-20-mancity-ilkaygundogan|CM|A|11
+ucl-2019-20-valencia-daniparejo|CM|A|12
+ucl-2019-20-barcelona-frenkiedejong|CM|A-|13
+ucl-2019-20-atleti-koke|CM|A-|14
+ucl-2019-20-atalanta-remofreuler|CM|A-|15
+ucl-2019-20-juventus-rodrigobentancur|CM|A-|16
+ucl-2019-20-chelsea-mateokovacic|CM|A-|17
+ucl-2019-20-napoli-fabianruiz|CM|A-|18
+ucl-2019-20-napoli-piotrzielinski|CM|A-|19
+ucl-2019-20-dortmund-julianbrandt|CM|A-|20
+ucl-2019-20-atalanta-mariopasalic|CM|A-|21
+ucl-2019-20-realmadrid-federicovalverde|CM|A-|22
+ucl-2019-20-bayern-thomasmuller|CAM|A+|1
+ucl-2019-20-atalanta-alejandrogomez|CAM|A+|2
+ucl-2019-20-atalanta-josipilicic|CAM|A|3
+ucl-2019-20-juventus-paulodybala|CAM|A|4
+ucl-2019-20-tottenham-christianeriksen|CAM|A-|5
+ucl-2019-20-leipzig-christophernkunku|CAM|A-|6
+ucl-2019-20-psg-neymar|LW|S|1
+ucl-2019-20-juventus-cristianoronaldo|LW|S|2
+ucl-2019-20-mancity-raheemsterling|LW|A+|3
+ucl-2019-20-liverpool-sadiomane|LW|A+|4
+ucl-2019-20-tottenham-sonheungmin|LW|A+|5
+ucl-2019-20-bayern-kingsleycoman|LW|A|6
+ucl-2019-20-napoli-lorenzoinsigne|LW|A|7
+ucl-2019-20-bayern-ivanperisic|LW|A|8
+ucl-2019-20-barcelona-antoinegriezmann|LW|A|9
+ucl-2019-20-dortmund-marcoreus|LW|A-|10
+ucl-2019-20-dortmund-thorganhazard|LW|A-|11
+ucl-2019-20-chelsea-christianpulisic|LW|A-|12
+ucl-2019-20-barcelona-lionelmessi|RW|S|1
+ucl-2019-20-bayern-sergegnabry|RW|A+|2
+ucl-2019-20-liverpool-mohamedsalah|RW|A+|3
+ucl-2019-20-psg-angeldimaria|RW|A+|4
+ucl-2019-20-dortmund-jadonsancho|RW|A|5
+ucl-2019-20-mancity-riyadmahrez|RW|A|6
+ucl-2019-20-mancity-bernardosilva|RW|A|7
+ucl-2019-20-tottenham-lucasmoura|RW|A|8
+ucl-2019-20-valencia-ferrantorres|RW|A-|9
+ucl-2019-20-napoli-josecallejon|RW|A-|10
+ucl-2019-20-chelsea-willian|RW|A-|11
+ucl-2019-20-bayern-robertlewandowski|ST|S|1
+ucl-2019-20-psg-kylianmbappe|ST|A+|2
+ucl-2019-20-realmadrid-karimbenzema|ST|A+|3
+ucl-2019-20-tottenham-harrykane|ST|A+|4
+ucl-2019-20-dortmund-erlinghaaland|ST|A+|5
+ucl-2019-20-leipzig-timowerner|ST|A|6
+ucl-2019-20-barcelona-luissuarez|ST|A|7
+ucl-2019-20-napoli-driesmertens|ST|A|8
+ucl-2019-20-mancity-gabrieljesus|ST|A|9
+ucl-2019-20-lyon-memphisdepay|ST|A|10
+ucl-2019-20-liverpool-robertofirmino|ST|A|11
+ucl-2019-20-psg-mauroicardi|ST|A-|12
+ucl-2019-20-atalanta-duvanzapata|ST|A-|13
+ucl-2019-20-mancity-sergioaguero|ST|A-|14
+ucl-2019-20-lyon-moussadembele|ST|A-|15
+ucl-2019-20-atleti-alvaromorata|ST|A-|16
+ucl-2019-20-napoli-arkadiuszmilik|ST|A-|17
+ucl-2019-20-valencia-rodrigomoreno|ST|A-|18
+ucl-2019-20-atleti-joaofelix|ST|A-|19
+World Collection source eligibility: synchronize ucl source qualification only, identity linkage via exact name+DOB and existing source ID; newly qualifying source rows below, not automatic World Class or a new World rating. Preserve other competition sources and existing independent World selections even if this source ceases to qualify. Source rows already qualifying refresh tier/rank/position in sourceEligibilityByCompetition; unmatched identities recorded pending identity/rating review, not guessed. No change to World integrated ratings or selection lists.
+NEW QUALIFICATION:
+ucl-2019-20-tottenham-hugolloris|Hugo Lloris|1986-12-26|tottenham|GK|A-|11
+ucl-2019-20-napoli-alexmeret|Alex Meret|1997-03-22|napoli|GK|A-|13
+ucl-2019-20-psg-presnelkimpembe|Presnel Kimpembe|1995-08-13|psg|CB|A|9
+ucl-2019-20-bayern-jeromeboateng|Jérôme Boateng|1988-09-03|bayern|CB|A|11
+ucl-2019-20-mancity-fernandinho|Fernandinho|1985-05-04|mancity|CB|A-|15
+ucl-2019-20-atleti-renanlodi|Renan Lodi|1998-04-08|atleti|LB|A-|9
+ucl-2019-20-chelsea-cesarazpilicueta|César Azpilicueta|1989-08-28|chelsea|RB|A-|7
+ucl-2019-20-leipzig-nordimukiele|Nordi Mukiele|1997-11-01|leipzig|RB|A-|9
+ucl-2019-20-atleti-kierantrippier|Kieran Trippier|1990-09-19|atleti|RB|A-|10
+ucl-2019-20-chelsea-jorginho|Jorginho|1991-12-20|chelsea|DM|A-|13
+ucl-2019-20-atalanta-mariopasalic|Mario Pašalić|1995-02-09|atalanta|CM|A-|21
+ucl-2019-20-mancity-bernardosilva|Bernardo Silva|1994-08-10|mancity|RW|A|7
+ucl-2019-20-valencia-ferrantorres|Ferran Torres|2000-02-29|valencia|RW|A-|9
+ucl-2019-20-chelsea-willian|Willian|1988-08-09|chelsea|RW|A-|11
+ucl-2019-20-mancity-gabrieljesus|Gabriel Jesus|1997-04-03|mancity|ST|A|9
+ucl-2019-20-atleti-alvaromorata|Álvaro Morata|1992-10-23|atleti|ST|A-|16
+ucl-2019-20-atleti-joaofelix|João Félix|1999-11-10|atleti|ST|A-|19
+REMOVED QUALIFICATION:
+ucl-2019-20-napoli-davidospina|David Ospina|1988-08-31|napoli|A-->B+
+ucl-2019-20-atleti-stefansavic|Stefan Savić|1991-01-08|atleti|A-->B+
+ucl-2019-20-atalanta-beratdjimsiti|Berat Djimsiti|1993-02-19|atalanta|A-->B+
+ucl-2019-20-atalanta-joseluispalomino|José Luis Palomino|1990-01-05|atalanta|A-->B+
+ucl-2019-20-dortmund-manuelakanji|Manuel Akanji|1995-07-19|dortmund|A->B+
+ucl-2019-20-leipzig-marcelhalstenberg|Marcel Halstenberg|1991-09-27|leipzig|A-->B+
+ucl-2019-20-valencia-ezequielgaray|Ezequiel Garay|1986-10-10|valencia|A-->B+
+ucl-2019-20-psg-idrissagueye|Idrissa Gueye|1989-09-26|psg|A-->B+
+ucl-2019-20-lyon-thiagomendes|Thiago Mendes|1992-03-15|lyon|A->B
+ucl-2019-20-mancity-davidsilva|David Silva|1986-01-08|mancity|A-->B+
+ucl-2019-20-dortmund-emrecan|Emre Can|1994-01-12|dortmund|A-->B+
+ucl-2019-20-atalanta-ruslanmalinovskyi|Ruslan Malinovskyi|1993-05-04|atalanta|A-->B+
+ucl-2019-20-valencia-goncaloguedes|Gonçalo Guedes|1996-11-29|valencia|A-->B+
+ucl-2019-20-barcelona-ousmanedembele|Ousmane Dembélé|1997-05-15|barcelona|A-->B
+ucl-2019-20-atalanta-luismuriel|Luis Muriel|1991-04-16|atalanta|A+->B+
+ucl-2019-20-juventus-giorgiochiellini|Giorgio Chiellini|1984-08-14|juventus|A+->EXCLUDED
+KEY JUDGMENTS: Lewandowski 15 goals is clear S; Haaland 10 tournament goals including Salzburg, but shorter prior elite sample -> A+. Jesus six goals and pressing improves B+ to A. Messi current three goals yet creative load and 2018-19 scoring peak sustain S and edge Gnabry under three-year weights; Gnabry nine goals and strong knockout play A+. Ronaldo S for individual three-season production despite Lyon exit; Neymar's more influential current creation and progression gives LW XI. Neuer and Oblak S; Neuer decisive final saves and sustained current performance edges Oblak, whose Liverpool tie was outstanding. Van Dijk's current individual level plus 2018-19 peak outweighs early exit, paired with Alaba's left-footed buildup. Upamecano A+ for recovery and progression, especially Atlético, but shorter prior top-level record. Davies and Robertson A+, Davies's current knockout contribution edges Robertson. De Bruyne S creator and official midfield award; Thiago's press resistance and circulation balance De Bruyne and Müller. Müller and Papu Gómez A+; Müller chosen for pressing/space occupation and final third combinations. Angeliño's combined City and Leipzig UCL context considered; Haaland's Salzburg goals counted qualitatively in current overall competition assessment without assigning them to Dortmund archive club stats. Muriel reduced due limited UCL role; Chiellini excluded because no minutes, not an injury penalty to historical career. Flick chosen for actual 8 wins, tactical improvement and player activation rather than title alone. Nagelsmann, Garcia, Gasperini and Tuchel A+ for different levels of expectation-adjusted performance.
+Evidence limitations: archived statistical lines are not all independently verified, official observer and season statistics are corroborating common sources. No assertion of per-match 3-season audit. No extra long individual reports. For low-sample reserves, conservative qualitative ranks and tier distinctions rather than false precision. Exact prior-year raw numbers not entered unless verified. Do not alter historical match data or existing player IDs.
+ACTUALLY CONSULTED PUBLIC SOURCE URLs:
+https://www.uefa.com/uefachampionsleague/news/0260-103d6b6179e6-7a1932c7a58c-1000--official-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0261-10637ee207b7-6faa2f96cc04-1000--champions-league-positional-awards-why-they-were-nominated/
+https://www.uefa.com/uefachampionsleague/history/seasons/2020/statistics/
+https://www.uefa.com/uefachampionsleague/news/0257-0e99e420ecfb-e0d56f21f69f-1000--champions-league-fixtures-and-results/
+https://www.uefa.com/news-media/news/0262-10b3b2d87eb7-616ea3d0da42-1000--champions-league-technical-report/
+https://www.uefa.com/uefachampionsleague/news/0260-10252a8e8911-f9a7f55c34ea-1000--champions-league-semi-finalists-talking-tactics-season-recap/
+https://www.uefa.com/uefachampionsleague/news/0252-0e99c3f9c0f4-c762bb0ec7f4-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0253-0d8222ae4584-fc81fa8bf4d6-1000--uefa-champions-league-squad-of-the-season/
+https://fbref.com/en/comps/8/2019-2020/stats/
+https://www.fotmob.com/leagues/42/stats/players?season=2019-2020
+https://www.valenciacf.com/en-piccini-returns-after-almost-1-year-out-2020-08-22
+https://fbref.com/en/players/49296448/matchlogs/2019-2020/c8/summary/Joshua-Kimmich-Match-Logs
+https://www.bavarianfootballworks.com/2020/9/8/21426351/bayern-munich-davies-alaba-kimmich-neymar-messi-suarez-champions-league-hansi-flick-player-ratings
+https://www.uefa.com/uefachampionsleague/news/0262-1081c9d10974-6cca82198695-1000/
+https://fbref.com/en/players/68252d6d/matchlogs/2019-2020/c8/Josip-Ilicic-Match-Logs
+https://fbref.com/en/players/e0921a4f/matchlogs/2019-2020/c8/Paulo-Dybala-Match-Logs
+https://www.transfermarkt.com/tottenham-hotspur-rb-leipzig/index/spielbericht/3291933
+https://fbref.com/en/squads/922493f3/2019-2020/c8/Atalanta-Stats-Champions-League
+https://theanalyst.com/players/4026/timothy-castagne/career
+https://theanalyst.com/players/1335/marcos-llorente/career
+https://www.uefa.com/uefachampionsleague/news/025b-0ee802907580-c9c77f445752-1000--liverpool-2-3-atletico-aet-agg-2-4-llorente-double-sinks-holder/
+https://theanalyst.com/players/4376/alessandro-florenzi/career
+https://www.uefa.com/uefachampionsleague/news/025a-0e9f860d1ead-8bbf93333ce2-1000/
+Repository references:
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2019-20.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2019-20.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/player-master.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/scripts/build-player-directory.mjs
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/docs/FOOTBALL_ARCHIVE_2.md
+MODIFICATION GPT INSTRUCTIONS (not executed by evaluator): 1. Compare latest main with this final patch and base SHA; reconcile structural conflicts without re-evaluating players. 2. Apply final values only, including all 293 final player IDs and 21 manager rows; add three, exclude eight. 3. Sync season metadata, Best XI, Competition Top Class, source eligibility and derived player directory, manager edition rankings and season evaluations, not World evaluations. 4. Protect all other seasons and valid existing data. 5. Validate tiers, per-position contiguous ranks, unique Best XI, manager IDs and ranking. 6. Run existing tests. 7. Commit and open PR. 8. Merge main. 9. Deploy through existing GitHub Pages. 10. Verify actual deployed data and deployment status. Do not apply if status is INCOMPLETE.
