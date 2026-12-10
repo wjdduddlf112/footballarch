@@ -252,7 +252,8 @@ test("source corrections resolve to the established profiles and preserve season
   assert.equal(park.born,"1981-02-25");
   assert.deepEqual(park.nationalities,["Korea Republic"]);
   assert.deepEqual(park.nationalTeams,["Korea Republic"]);
-  assert.equal(park.records.length,15);
+  assert.equal(park.records.length,hasFinalSource("2011-12")?16:15);
+  if(hasFinalSource("2011-12"))assert(park.records.some(r=>r.sourceId==="pl-2011-12-new-manutd-park"&&r.season==="2011-12"));
   assert.deepEqual(park.records.filter(r => r.competition === "worldcup").map(r => r.season),["2010","2002"]);
   assert(park.records.some(r => r.teamId === "psv"));
   assert.equal(park.records.find(r => r.sourceId === "ucl-2006-07-manutd-parkjisung").age,26);
@@ -537,6 +538,14 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
 
 test("PL 2008-09 independent review preserves candidate, profile, and World source eligibility integrity", () => {
   const context="premierleague-2008-09", d=read("data/"+context+".json"), active=d.players.filter(eligible);
+  if(hasFinalSource("2008-09")){
+    verifyFinalSource("2008-09");
+    const key=context+":pl-2008-09-new-liverpool-hyypia", id=read("data/players/aliases/"+playerBucket(key)+".json")[key];assert.equal(id,"world-samihyypia-1973-10-07");
+    const h=read("data/players/profiles/"+playerBucket(id)+".json")[id], p=active.find(x=>x.id==="pl-2008-09-new-liverpool-hyypia");
+    assert(h.records.some(x=>x.sourceId===p.id&&x.rank===p.rank&&x.tier===p.tier));
+    const matches=read("data/managers/"+context+".json").matches;assert.equal(matches.length,224);assert.equal(new Set(matches.map(x=>x.id)).size,224);
+    return;
+  }
   assert.equal(active.length,123); assert.equal(d.meta.candidateCount,123);
   assert.equal(new Set(active.map(p=>p.id)).size,123);
   assert.equal(d.meta.independentReview20261208.tierChanges,11);
@@ -554,4 +563,10 @@ test("PL 2008-09 independent review preserves candidate, profile, and World sour
   for(const x of source.candidates){const p=active.find(p=>p.id===x.sourceId);assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);const k=context+":"+p.id;assert.equal(read("data/players/aliases/"+playerBucket(k)+".json")[k],x.profileId);}
   const matches=read("data/managers/"+context+".json").matches;assert.equal(matches.length,224);assert.equal(new Set(matches.map(x=>x.id)).size,224);
   const ed=read("data/manager-assessments.json").editions[context];assert.equal(ed.rankings[3].id,"m-club-94fa6a65d88ceda0");assert.equal(ed.rankings[3].tier,"A+");assert.equal(ed.rankings[4].id,"m-fjelstul-168");assert.equal(ed.rankings[4].tier,"A+");assert.equal(ed.rankings[0].id,"m-club-f42203d1c64eb984");
+});
+
+// Every applied independent final source is rechecked in the standard archive CI.
+test("Pinned Premier League final sources preserve exact decisions and factual evidence",()=>{
+  for(const s of ["2004-05","2005-06","2006-07","2008-09","2010-11","2011-12","2012-13","2013-14","2014-15"])if(hasFinalSource(s))verifyFinalSource(s);
+  if(hasFinalSource("2011-12")){const id="p-4ba0f59db2fab5ba8a91";const p=read("data/players/profiles/"+playerBucket(id)+".json")[id];assert.equal(p.records.length,0);assert.equal(p.archivedRecords.length,1);assert.equal(p.archivedRecords[0].sourceId,"pl-2011-12-arsenal-15");assert(read("data/portraits.json")[id]);}
 });

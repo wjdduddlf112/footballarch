@@ -196,6 +196,15 @@ def apply(season,spec):
  for o in objects(p):
   if o.get("id") in added and o.get("born") and o.get("club") and o.get("sources"): newobjs[o["id"]].append(o)
  oldprofiles=profiles();pnames=profile_names(oldprofiles)
+ if season=="2011-12":
+  pid="p-4ba0f59db2fab5ba8a91";rid="pl-2011-12-arsenal-15"
+  check(rid in removed and pid in oldprofiles,"Frimpong exclusion identity mismatch")
+  prof=oldprofiles[pid];records=[r for r in prof["records"] if r["sourceId"]==rid and r["competition"]=="premierleague" and r["season"]==season]
+  check(len(records)==1 and len(prof["records"])==1,"Frimpong profile record mismatch")
+  master=read("data/player-master.json");check(pid not in master,"Frimpong master already exists")
+  rec=copy.deepcopy(records[0]);rec.update(archiveStatus="excluded_from_active_candidate_pool",archiveReason="2011-12 independent final source excluded active candidate; original profile, historical record and attributed portrait preserved.")
+  master[pid]=dict(nameKo=prof["nameKo"],nameOriginal=prof["nameOriginal"],born=prof["born"],previousIds=[],archivedRecords=[rec])
+  write("data/player-master.json",master)
  players=[]
  for pid,r in rows.items():
   if pid in oldmap:
@@ -281,10 +290,11 @@ def apply(season,spec):
  d["meta"].setdefault("bestXiReview",{}).update(formation=formation,source="audit/"+eid+"-final-evaluation-20261210.txt",note="Independent final editorial decision; separate approval status unchanged.")
  d["bestXi"]=[dict(playerId=pid,position=SLOTS[slot],displayPosition=SLOTS[slot],tacticalSlot=slot,actualPosition=rows[pid]["position"],seasonPrimaryPosition=rows[pid]["position"],reason="독립 최종 평가 원문의 확정 Best XI: "+src) for slot,pid in xi]
  # Persist exact source-derived expectations and original facts, independent of the generated output.
- manifest={"schema":"football-archive-final-source-verification-v1","season":season,"sourceBlobSha":blob,"sourceCommitSha":sha,"sourceAudit":"audit/"+eid+"-final-evaluation-20261210.txt","auditSha256":__import__("hashlib").sha256(p.encode()).hexdigest(),"formation":formation,"players":{pid:[r["position"],r["tier"],r["rank"]] for pid,r in rows.items()},"xi":[list(x) for x in xi],"managers":[[r["id"],r["team"],r["tier"],r["rank"],r["bestManager"]] for r in managers],"added":sorted(added),"removed":sorted(removed),"oldFacts":{x["id"]:{k:x.get(k) for k in ("club","born","nameOriginal","nameKo","role","leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes")} for x in old if x["id"] not in removed},"newFacts":{x["id"]:{k:x.get(k) for k in ("club","born","nameOriginal","nameKo","role","leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes")} for x in players if x["id"] in added},"qualifiers":d["qualifiers"],"standings":d["standings"]}
+ normalized_p="\n".join(line.rstrip() for line in p.split("\n"))
+ manifest={"rawAuditSha256":__import__("hashlib").sha256(p.encode()).hexdigest(),"whitespaceNormalization":"trailing whitespace only; exact raw source retained at pinned source commit","schema":"football-archive-final-source-verification-v1","season":season,"sourceBlobSha":blob,"sourceCommitSha":sha,"sourceAudit":"audit/"+eid+"-final-evaluation-20261210.txt","auditSha256":__import__("hashlib").sha256(normalized_p.encode()).hexdigest(),"formation":formation,"players":{pid:[r["position"],r["tier"],r["rank"]] for pid,r in rows.items()},"xi":[list(x) for x in xi],"managers":[[r["id"],r["team"],r["tier"],r["rank"],r["bestManager"]] for r in managers],"added":sorted(added),"removed":sorted(removed),"oldFacts":{x["id"]:{k:x.get(k) for k in ("club","born","nameOriginal","nameKo","role","leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes")} for x in old if x["id"] not in removed},"newFacts":{x["id"]:{k:x.get(k) for k in ("club","born","nameOriginal","nameKo","role","leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes")} for x in players if x["id"] in added},"qualifiers":d["qualifiers"],"standings":d["standings"]}
  write("audit/evaluation-verified-source/"+eid+".json",manifest)
  write(path,d);write(mpath,m);write(ASS,a)
- audit=Path("audit/"+eid+"-final-evaluation-20261210.txt");audit.write_text(p)
+ audit=Path("audit/"+eid+"-final-evaluation-20261210.txt");audit.write_text(normalized_p)
  cmd("node","scripts/build-player-directory.mjs")
  extra=sync_world(season,old,players,profiles(),src)
  cmd("node","scripts/build-manager-directory.mjs")
@@ -353,6 +363,18 @@ def main():
  if not good:
   print(json.dumps(REPORT,ensure_ascii=False),flush=True);raise SystemExit("No season passed; no applied receipt or result commit")
  core()
+ # Resolve the pre-existing historical qualifier reference discrepancy against UEFA's official 2015/16 participant listing.
+ if any(s=="2014-15" for s,_ in good):
+  hpath=Path("data/premierleague-europe-qualification-1999-2026.json")
+  h=read(hpath);entry=h["seasons"]["2014-15"]
+  check(len(entry["entrants"])==7 and not any(x["club"]=="westham" for x in entry["entrants"]),"unexpected historical reference state")
+  entry["entrants"].append({"club":"westham","competition":"UEL"})
+  entry["notes"]="West Ham United entered first qualifying round through UEFA Respect Fair Play additional berth."
+  entry["sources"]=list(dict.fromkeys([*entry["sources"],"https://www.uefa.com/uefachampionsleague/news/0222-0e90d96737ad-d098b34c86da-1000--who-is-in-champions-league-and-europa-league/","https://www.uefa.com/uefaeuropaleague/news/0222-0e911e062c65-1e11b9372b7e-1000--2015-16-uefa-europa-league-list-of-participants/"]))
+  write(hpath,h)
+  hist=cmd("node","scripts/verify-premierleague.mjs",check=False);check(hist.returncode==0,"historical reference reconciliation failed "+hist.stdout[-2500:])
+  for _,result in good:result["historicalVerifier"]["finalExit"]=hist.returncode
+ for season,_ in good:cmd("node","scripts/verify-final-pl-source.mjs",season)
  check(cmd("git","ls-remote","origin","refs/heads/main").stdout.split()[0]==BASE,"main advanced; no push")
  # Remove temporary execution scaffolding before the final result commit.
  for p in [Path(".github/workflows/temp-evaluation-repair-1005.yml"),Path("scripts/temp-evaluation-repair-1005.py")]:p.unlink()
