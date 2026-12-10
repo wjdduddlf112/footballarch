@@ -175,7 +175,10 @@ test("player identity revisions are reproducible and preserve selection totals",
     assert.equal(results[0][0],id,query);
   }
   assert.notEqual(directorySearch(directory,"Rolando")[0][0],id);
-  assert.equal(player.records.length,42);
+  const ronaldoFinalUcl=existsSync(new URL("../audit/evaluation-verified-source/ucl-2003-04.json",import.meta.url)) ? read("audit/evaluation-verified-source/ucl-2003-04.json") : null;
+  const newRonaldoRecord=ronaldoFinalUcl?.added?.includes("ucl-2003-04-manutd-cristiano-ronaldo")?1:0;
+  assert.equal(player.records.length,42+newRonaldoRecord);
+  if(newRonaldoRecord)assert(player.records.some(r=>r.sourceId==="ucl-2003-04-manutd-cristiano-ronaldo"&&r.competition==="ucl"&&r.season==="2003-04"));
   assert(player.records.some(r => r.season === "2018-19" && r.competition === "seriea"));
   assert(player.records.some(r => r.season === "2018-19" && r.competition === "ucl"));
   assert.equal(player.selections.length,new Set(player.selections.map(s => s.season)).size);
