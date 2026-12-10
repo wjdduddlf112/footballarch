@@ -147,7 +147,7 @@ function parseManagers(lines,objects,edition,oldEd,n,url,managerMaster){
  for(const [k,r] of actual){if(rows.has(k))continue;const jsonEx=objects.find(({obj:o})=>o.id===r.id&&o.team===r.team&&!isRank(o.rank));
   const exLine=lines.find(l=>l.includes(r.id)&&/제외|대행|EXCLUDE|temporary_assignment|caretaker/i.test(l));
   assert(jsonEx||exLine,"missing manager decision "+k);
-  excluded.push({id:r.id,team:r.team,reason:jsonEx?.obj.reason||exLine,category:"temporary_assignment",sources:[url]});
+  excluded.push({id:r.id,team:r.team,reason:jsonEx?.obj.reason||exLine,category:"temporary_assignment",matches:r.matches,sources:[url]});
  }
  for(const k of old.keys())assert(rows.has(k)||excluded.some(x=>x.id+"|"+x.team===k),"old manager not accounted "+k);
  assert(rankings[0].bestManager&&rankings.filter(x=>x.bestManager).length===1,"manager winner");
@@ -171,7 +171,7 @@ function checkLocal(d,f){
  for(const c of d.evaluatedClubs)assert(d.players.filter(p=>p.club===c).length<=22,"club cap "+c);
 }
 if(process.argv.includes("--receipts")){
- const state=read(temp);const paths=git("diff","--name-only",main).split("\n").filter(p=>p.startsWith("data/")||p.startsWith("audit/")||p.startsWith("scripts/verify-"));
+ const state=read(temp);const paths=[...git("diff","--name-only",main).split("\n"),...git("ls-files","--others","--exclude-standard").split("\n"),...state.applied.map(x=>"audit/evaluation-applied/"+x.key+".json"),"audit/ucl-batch-20261210-application-report.json"].filter(p=>p.startsWith("data/")||p.startsWith("audit/")||p.startsWith("scripts/verify-")||p==="scripts/test-archive-2.mjs");
  for(const x of state.applied){
   const changedPaths=[...new Set([...paths,"audit/evaluation-applied/"+x.key+".json"])].sort();
   write("audit/evaluation-applied/"+x.key+".json",{schema:"football-archive-applied-v1",competition:"ucl",season:x.season,
@@ -224,7 +224,7 @@ for(const [season,sourceCommitSha,sourceBlobSha,n0,n,adds,removes,mgrCount,forma
    additions.set(id,p);
   }
   for(const id of removed){
-   const mention=lines.slice(parsed.lastIndex+1).find(l=>l.includes(id)&&/제외|EXCLUDE|exclude|REMOVE|ineligible|등록|0경기|0분|appearance|부적격/i.test(l))||lines.slice(parsed.lastIndex+1).find(l=>parts(l)[0]===id&&parts(l).length>=3);
+   const mention=lines.slice(parsed.lastIndex+1).find(l=>l.includes(id)&&/제외|EXCLUDE|exclude|REMOVE|ineligible|등록|0경기|0분|appearance|부적격/i.test(l))||lines.slice(parsed.lastIndex+1).find(l=>parts(l).includes(id)&&parts(l).length>=3);
    assert(mention,"missing explicit exclusion evidence "+id);
    const alias=oldAliases[sourceKey(key,id)],profile=oldProfiles[alias],record=profile?.records?.find(r=>r.competition==="ucl"&&r.season===season&&r.sourceId===id);
    if(alias&&record){
@@ -334,6 +334,22 @@ for(const [file,needle,body] of [
  const old=fs.readFileSync(file,"utf8");assert(old.includes(needle),"historical verifier changed "+file);
  fs.writeFileSync(file,'import {pinnedFinalErrors} from "./verify-pinned-ucl-final.mjs";\n'+old.replace(needle,needle+"\n "+body));
 }
+
+// Exact final exclusions retain corrected identities as archived records, not active candidates.
+{
+ const path="scripts/test-archive-2.mjs";
+ let test=fs.readFileSync(path,"utf8");
+ const before='    const source = season.players.find(p => p.id === change.id);\n    const profile = get(change.profile);';
+ const after='    const active = season.players.find(p => p.id === change.id);\n    const profile = get(change.profile);\n    const archived = active ? undefined : profile.archivedRecords?.find(r=>r.archivedSourceKey===key);\n    if (!active) {\n      const manifest=read("audit/evaluation-verified-source/"+change.context+".json");\n      assert(manifest.removed.includes(change.id),key);\n      assert(archived && archived.archiveStatus==="excluded_from_active_candidate_pool",key);\n      assert(!master[change.profile].sourceKeys.includes(key),key);\n    }\n    const source=active||archived.originalSourceRecord;';
+ assert(test.includes(before));test=test.replace(before,after);
+ test=test.replace('    assert(master[change.profile].sourceKeys.includes(key));','    if(active) assert(master[change.profile].sourceKeys.includes(key));');
+ test=test.replace('    const record = profile.records.find(r => r.sourceId === change.id && r.competition === competition);','    const record = active ? profile.records.find(r => r.sourceId === change.id && r.competition === competition) : archived;');
+ const old='      assert.equal(read("data/players/aliases/" + playerBucket(key) + ".json")[key],entry.canonical);';
+ const next='      const active=read("data/players/aliases/" + playerBucket(key) + ".json")[key];\n      if(active===undefined){\n        const manifest=read("audit/evaluation-verified-source/"+season+".json");\n        assert(manifest.removed.includes(id),key);\n        assert(target.archivedRecords?.some(r=>r.archivedSourceKey===key&&r.originalSourceRecord.id===id&&r.archiveStatus==="excluded_from_active_candidate_pool"),key);\n      }else assert.equal(active,entry.canonical,key);';
+ assert(test.includes(old));test=test.replace(old,next);
+ fs.writeFileSync(path,test);
+}
+
 write(temp,{applied:staged.map(({key,season,sourcePath,sourceBlobSha,sourceCommitSha,baseCommitSha,summary})=>({key,season,sourcePath,sourceBlobSha,sourceCommitSha,baseCommitSha,summary})),held});
 write(report,{applied:staged.map(x=>({season:x.season,...x.summary})),held});
 console.log(JSON.stringify({applied:staged.map(x=>({season:x.season,...x.summary})),held},null,2));
