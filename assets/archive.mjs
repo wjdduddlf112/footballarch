@@ -100,7 +100,8 @@ const layouts = {
   "4-2-3-1":[["ST"],["LW","CAM","RW"],["DM","CM"],["LB","CB","CB","RB"],["GK"]],
   "4-2-2-2":[["ST","ST"],["LW","RW"],["DM","CM"],["LB","CB","CB","RB"],["GK"]],
   "4-1-2-3":[["LW","ST","RW"],["CM","CM"],["DM"],["LB","CB","CB","RB"],["GK"]],
-  "4-3-3":[["LW","ST","RW"],["CM","DM","CAM"],["LB","CB","CB","RB"],["GK"]]
+  "4-3-3":[["LW","ST","RW"],["CM","DM","CAM"],["LB","CB","CB","RB"],["GK"]],
+  "4-3-3 Attacking":[["LW","ST","RW"],["CAM"],["DM","CM"],["LB","CB","CB","RB"],["GK"]]
 };
 
 export function positionLineup(formation, slots) {
