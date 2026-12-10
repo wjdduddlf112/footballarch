@@ -115,6 +115,38 @@ if(process.argv[2]==="--baseline"){
    assert.deepEqual(after.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
    assert(after.bestXi.every(x=>x.status==="approved"&&newIds.has(x.playerId)));
    assert.deepEqual(after.qualifiers,m.qualifiers);
+  }else if(f.startsWith("uel-")&&before.meta.status!=="approved"&&after.meta.status==="approved"&&fs.existsSync(manifest)&&fs.existsSync(receipt)){
+   // Independently finalized historical UEL editions are co-targets only with exact source and receipt.
+   const m=JSON.parse(fs.readFileSync(manifest,"utf8")),r=JSON.parse(fs.readFileSync(receipt,"utf8"));
+   assert.equal(r.schema,"football-archive-applied-v1");assert.equal(r.status,"APPLIED");assert.equal(r.competition,"uel");assert.equal(r.season,after.meta.season);
+   assert.equal(m.schema,"football-archive-verified-source-v1");assert.equal(m.season,r.season);
+   assert.equal(r.sourceBlobSha,m.sourceBlobSha);assert.equal(r.sourceCommitSha,m.sourceCommitSha);assert.equal(r.baseCommitSha,m.baseCommitSha);
+   assert.equal(after.meta.independentFinalEvaluation.sourceBlobSha,m.sourceBlobSha);
+   assert.equal(before.players.length,m.historicalPlayerCount);
+   const allowed=new Set(["meta","audit","players","bestXi","competitionTopClass","worldClass","clubFormations"]);
+   for(const k of new Set([...Object.keys(before),...Object.keys(after)]))if(!allowed.has(k))assert.deepEqual(after[k],before[k],eid+" preserved "+k);
+   for(const k of new Set([...Object.keys(before.audit),...Object.keys(after.audit)]))if(k!=="independentFinalEvaluation")assert.deepEqual(after.audit[k],before.audit[k],eid+" historical audit "+k);
+   for(const k of new Set([...Object.keys(before.meta),...Object.keys(after.meta)]))if(!["status","formation","verification","bestXiNote","bestXiReview","independentFinalEvaluation"].includes(k))assert.deepEqual(after.meta[k],before.meta[k],eid+" meta "+k);
+   const oldIds=new Set(before.players.map(p=>p.id)),newIds=new Set(after.players.map(p=>p.id));
+   assert.equal(newIds.size,after.players.length);assert([...oldIds].every(id=>newIds.has(id)),eid+" historical rows retained");
+   assert.deepEqual([...newIds].filter(id=>!oldIds.has(id)).sort(),[...m.added].sort());
+   const active=after.players.filter(p=>!/^not_eligible|^ineligible/.test(p.eligibilityStatus||""));
+   assert.deepEqual(active.map(p=>p.id).sort(),Object.keys(m.players).sort(),eid+" exact active candidate set");
+   assert.deepEqual(after.players.filter(p=>!active.includes(p)).map(p=>p.id).sort(),[...m.excluded].sort(),eid+" exclusions");
+   const evaluationFields=new Set(["position","tier","displayTier","rank","review","assessmentStatus","rankStatus","evaluationStatus","candidateStatus","finalEvaluationSource","role","eligibilityStatus","exclusionReason","proposedTier"]);
+   for(const p of after.players){
+    const original=before.players.find(x=>x.id===p.id);
+    if(original)for(const k of new Set([...Object.keys(original),...Object.keys(p)]))if(!evaluationFields.has(k))assert.deepEqual(p[k],original[k],p.id+" preserved "+k);
+    if(m.players[p.id]){assert.deepEqual([p.position,p.tier,p.rank],m.players[p.id],p.id);assert.equal(p.review,"approved");assert.equal(p.displayTier,p.tier);assert(after.evaluatedClubs.includes(p.club));}
+   }
+   assert.equal(after.meta.formation,m.formation);
+   assert.deepEqual(after.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
+   assert(after.bestXi.every(x=>x.status==="approved"&&m.players[x.playerId]));
+   assert.deepEqual([...after.competitionTopClass].sort(),active.filter(p=>["S","A+","A","A-"].includes(p.tier)).map(p=>p.id).sort(),eid+" top class");
+   if(JSON.stringify(after.worldClass)!==JSON.stringify(before.worldClass))assert(after.worldClass.every(id=>after.competitionTopClass.includes(id)),eid+" competition-local world class");
+   if(eid==="uel-2010-11"){
+    const expected=structuredClone(before.clubFormations);const club=expected.find(x=>x.club==="spartak-moskva");const idx=club.starters.indexOf("uel-2010-11-spartak-moskva-nicolaspareja");assert(idx>=0);club.starters[idx]="uel-2010-11-spartak-moskva-marcosrojo";assert.deepEqual(after.clubFormations,expected);
+   }else assert.deepEqual(after.clubFormations,before.clubFormations,eid+" club formations");
   }else checkSeasonDobDelta(f,withPlayerStatisticsDelta(eid,before,stats),after);
   checkUefaDisplay(after);rendered++;
  }
