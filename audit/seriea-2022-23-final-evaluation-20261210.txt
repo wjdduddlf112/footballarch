@@ -1,0 +1,373 @@
+STATUS: COMPLETE
+Competition: seriea | Serie A 2022-23
+Repository: https://github.com/wjdduddlf112/footballarch
+BaseCommitSha: 616aebc746038357c6b7006ae29c95d01087fc8d
+실제 수정 원본: data/seriea-2022-23.json; data/managers/seriea-2022-23.json (evaluations); data/manager-assessments.json (editions.seriea-2022-23). 파생 검색/프로필은 scripts/build-player-directory.mjs에 따라 동기화. data/player-master.json 신규 신원 연결 검토. World 후보 자격/출처 동기화는 data/world-index.json의 meta.pendingCompetitionCandidateSync 기존 방식을 따르고 기존 World 평가 및 data/world-candidate-ratings.json.gz는 변경하지 않는다.
+적격 7팀: Napoli Lazio Inter Milan UCL, Atalanta Roma UEL, Fiorentina UECL (Juventus 제외).
+선수 기존 132, 신규 6, 최종 138, 평가 완료 138, 유지 37, 변경 95, 추가 6, 제외 0, 미평가 0.
+감독 적격 7, 평가 완료 7, 기존 통합 평가 유지 5, 변경 2, 시즌 evaluations 신규 7, 미평가 0.
+평가: 2022-23 60%, 2021-22 30%, 2020-21 10%; 경기력 30·포지션 기록 25·전술 20·동시대 평가 15·꾸준함 10의 정성 종합. 선수별 가공 점수 없음. 기존 시즌별 출전 기록과 당대 평점·Opta·공식 수상을 함께 고려. 과거 타리그 자료 일부는 전문 지식 기반 정성 판단이며 전원 경기별 평점의 독립 확인은 하지 않음. 팀 성적 직접 가산 및 이후 경력 배제.
+
+[FINAL PLAYER VALUES: id | position | tier | rank | name]
+seriea-2022-23-lazio-ivanprovedel | GK | A+ | 1 | Ivan Provedel
+seriea-2022-23-milan-mikemaignan | GK | A+ | 2 | Mike Maignan
+seriea-2022-23-inter-andreonana | GK | A | 3 | André Onana
+seriea-2022-23-napoli-alexmeret | GK | A- | 4 | Alex Meret
+seriea-2022-23-roma-ruipatricio | GK | B+ | 5 | Rui Patrício
+seriea-2022-23-atalanta-juanmusso | GK | B+ | 6 | Juan Musso
+seriea-2022-23-fiorentina-pietroterracciano | GK | B+ | 7 | Pietro Terracciano
+seriea-2022-23-inter-samirhandanovic | GK | B | 8 | Samir Handanović
+seriea-2022-23-napoli-pierluigigollini | GK | B | 9 | Pierluigi Gollini
+seriea-2022-23-atalanta-marcosportiello | GK | B | 10 | Marco Sportiello
+seriea-2022-23-milan-cipriantatarusanu | GK | B- | 11 | Ciprian Tătărușanu
+seriea-2022-23-fiorentina-michelecerofolini | GK | C+ | 12 | Michele Cerofolini
+seriea-2022-23-roma-milesvilar | GK | C | 13 | Mile Svilar
+seriea-2022-23-lazio-luismaximiano | GK | C- | 14 | Luís Maximiano
+seriea-2022-23-napoli-kimminjae | CB | A+ | 1 | Kim Min-jae
+seriea-2022-23-inter-alessandrobastoni | CB | A+ | 2 | Alessandro Bastoni
+seriea-2022-23-roma-chrissmalling | CB | A | 3 | Chris Smalling
+seriea-2022-23-lazio-alessioromagnoli | CB | A | 4 | Alessio Romagnoli
+seriea-2022-23-inter-francescoacerbi | CB | A | 5 | Francesco Acerbi
+seriea-2022-23-inter-milanskriniar | CB | A- | 6 | Milan Škriniar
+seriea-2022-23-milan-fikayotomori | CB | A- | 7 | Fikayo Tomori
+seriea-2022-23-napoli-amirrrahmani | CB | A- | 8 | Amir Rrahmani
+seriea-2022-23-roma-gianlucamancini | CB | A- | 9 | Gianluca Mancini
+seriea-2022-23-roma-rogeribanez | CB | B+ | 10 | Roger Ibañez
+seriea-2022-23-inter-matteodarmian | CB | B+ | 11 | Matteo Darmian
+seriea-2022-23-atalanta-giorgioscalvini | CB | B+ | 12 | Giorgio Scalvini
+seriea-2022-23-lazio-nicolocasale | CB | B+ | 13 | Nicolò Casale
+seriea-2022-23-atalanta-rafaeltoloi | CB | B+ | 14 | Rafael Tolói
+seriea-2022-23-fiorentina-nikolamilenkovic | CB | B+ | 15 | Nikola Milenković
+seriea-2022-23-atalanta-beratdjimsiti | CB | B+ | 16 | Berat Djimsiti
+seriea-2022-23-fiorentina-lucasmartinezquarta | CB | B+ | 17 | Lucas Martínez Quarta
+seriea-2022-23-inter-stefandevrij | CB | B+ | 18 | Stefan de Vrij
+seriea-2022-23-milan-pierrekalulu | CB | B+ | 19 | Pierre Kalulu
+seriea-2022-23-fiorentina-igorjulio | CB | B | 20 | Igor Julio
+seriea-2022-23-atalanta-merihdemiral | CB | B | 21 | Merih Demiral
+seriea-2022-23-milan-malickthiaw | CB | B | 22 | Malick Thiaw
+seriea-2022-23-atalanta-joseluispalomino | CB | B | 23 | José Luis Palomino
+seriea-2022-23-lazio-patricgabarron | CB | B | 24 | Patric Gabarrón
+seriea-2022-23-napoli-juanjesus | CB | B | 25 | Juan Jesus
+seriea-2022-23-roma-diegollorente | CB | C+ | 26 | Diego Llorente
+seriea-2022-23-fiorentina-lucaranieri | CB | C | 27 | Luca Ranieri
+seriea-2022-23-milan-theohernandez | LB | A+ | 1 | Theo Hernández
+seriea-2022-23-inter-federicodimarco | LB | A | 2 | Federico Dimarco
+seriea-2022-23-fiorentina-cristianobiraghi | LB | A- | 3 | Cristiano Biraghi
+seriea-2022-23-napoli-mariorui | LB | B+ | 4 | Mário Rui
+seriea-2022-23-atalanta-joakimmhle | LB | B+ | 5 | Joakim Mæhle
+seriea-2022-23-lazio-adammarusic | LB | B+ | 6 | Adam Marušić
+seriea-2022-23-napoli-mathiasolivera | LB | B+ | 7 | Mathías Olivera
+seriea-2022-23-roma-leonardospinazzola | LB | B+ | 8 | Leonardo Spinazzola
+seriea-2022-23-roma-nicolazalewski | LB | B+ | 9 | Nicola Zalewski
+seriea-2022-23-inter-robingosens | LB | B | 10 | Robin Gosens
+seriea-2022-23-lazio-elseidhysaj | LB | B | 11 | Elseid Hysaj
+seriea-2022-23-fiorentina-aleksaterzic | LB | B | 12 | Aleksa Terzić
+seriea-2022-23-atalanta-matteoruggeri | LB | C+ | 13 | Matteo Ruggeri
+seriea-2022-23-milan-fodeballotoure | LB | C | 14 | Fodé Ballo-Touré
+seriea-2022-23-napoli-giovannidilorenzo | RB | A+ | 1 | Giovanni Di Lorenzo
+seriea-2022-23-inter-denzeldumfries | RB | A- | 2 | Denzel Dumfries
+seriea-2022-23-atalanta-davidezappacosta | RB | B+ | 3 | Davide Zappacosta
+seriea-2022-23-fiorentina-dodo | RB | B+ | 4 | Dodô
+seriea-2022-23-lazio-manuellazzari | RB | B+ | 5 | Manuel Lazzari
+seriea-2022-23-milan-davidecalabria | RB | B+ | 6 | Davide Calabria
+seriea-2022-23-atalanta-hanshateboer | RB | B+ | 7 | Hans Hateboer
+seriea-2022-23-roma-zekicelik | RB | B | 8 | Zeki Çelik
+seriea-2022-23-roma-rickkarsdorp | RB | B | 9 | Rick Karsdorp
+seriea-2022-23-fiorentina-lorenzovenuti | RB | B- | 10 | Lorenzo Venuti
+seriea-2022-23-inter-raoulbellanova | RB | B- | 11 | Raoul Bellanova
+seriea-2022-23-napoli-bartomiejbereszynski | RB | B- | 12 | Bartosz Bereszyński
+seriea-2022-23-milan-alessandroflorenzi | RB | C+ | 13 | Alessandro Florenzi
+seriea-2022-23-napoli-stanislavlobotka | DM | A+ | 1 | Stanislav Lobotka
+seriea-2022-23-inter-marcelobrozovic | DM | A | 2 | Marcelo Brozović
+seriea-2022-23-milan-sandrotonali | DM | A | 3 | Sandro Tonali
+seriea-2022-23-inter-hakancalhanoglu | DM | A | 4 | Hakan Çalhanoğlu
+seriea-2022-23-atalanta-martenderoon | DM | A- | 5 | Marten de Roon
+seriea-2022-23-milan-ismaelbennacer | DM | A- | 6 | Ismaël Bennacer
+seriea-2022-23-fiorentina-sofyanamrabat | DM | B+ | 7 | Sofyan Amrabat
+seriea-2022-23-roma-bryancristante | DM | B+ | 8 | Bryan Cristante
+seriea-2022-23-lazio-danilocataldi | DM | B+ | 9 | Danilo Cataldi
+seriea-2022-23-roma-nemanjamatic | DM | B+ | 10 | Nemanja Matić
+seriea-2022-23-milan-radekrunic | DM | B | 11 | Rade Krunić
+seriea-2022-23-inter-kristjanasllani | DM | C+ | 12 | Kristjan Asllani
+seriea-2022-23-lazio-marcosantonio | DM | C+ | 13 | Marcos Antônio
+seriea-2022-23-napoli-diegodemme | DM | C | 14 | Diego Demme
+seriea-2022-23-inter-nicolobarella | CM | A+ | 1 | Nicolò Barella
+seriea-2022-23-lazio-sergejmilinkovicsavic | CM | A+ | 2 | Sergej Milinković-Savić
+seriea-2022-23-lazio-luisalberto | CM | A | 3 | Luis Alberto
+seriea-2022-23-atalanta-teunkoopmeiners | CM | A | 4 | Teun Koopmeiners
+seriea-2022-23-napoli-piotrzielinski | CM | A | 5 | Piotr Zieliński
+seriea-2022-23-napoli-andrefrankzamboanguissa | CM | A | 6 | André-Frank Zambo Anguissa
+seriea-2022-23-inter-henrikhmkhitaryan | CM | A- | 7 | Henrikh Mkhitaryan
+seriea-2022-23-napoli-eljifelmas | CM | B+ | 8 | Eljif Elmas
+seriea-2022-23-fiorentina-giacomobonaventura | CM | B+ | 9 | Giacomo Bonaventura
+seriea-2022-23-atalanta-ederson | CM | B+ | 10 | Éderson
+seriea-2022-23-lazio-matiasvecino | CM | B+ | 11 | Matías Vecino
+seriea-2022-23-fiorentina-rolandomandragora | CM | B+ | 12 | Rolando Mandragora
+seriea-2022-23-fiorentina-alfredduncan | CM | B | 13 | Alfred Duncan
+seriea-2022-23-roma-edoardobove | CM | B | 14 | Edoardo Bove
+seriea-2022-23-inter-robertogagliardini | CM | C+ | 15 | Roberto Gagliardini
+seriea-2022-23-roma-paulodybala | CAM | A+ | 1 | Paulo Dybala
+seriea-2022-23-roma-lorenzopellegrini | CAM | A | 2 | Lorenzo Pellegrini
+seriea-2022-23-milan-brahimdiaz | CAM | B+ | 3 | Brahim Díaz
+seriea-2022-23-atalanta-mariopasalic | CAM | B+ | 4 | Mario Pašalić
+seriea-2022-23-fiorentina-antoninbarak | CAM | B+ | 5 | Antonín Barák
+seriea-2022-23-atalanta-jeremieboga | CAM | B | 6 | Jérémie Boga
+seriea-2022-23-milan-charlesdeketelaere | CAM | C | 7 | Charles De Ketelaere
+seriea-2022-23-milan-rafaelleao | LW | S | 1 | Rafael Leão
+seriea-2022-23-napoli-khvichakvaratskhelia | LW | A+ | 2 | Khvicha Kvaratskhelia
+seriea-2022-23-lazio-mattiazaccagni | LW | A | 3 | Mattia Zaccagni
+seriea-2022-23-roma-stephanelshaarawy | LW | B+ | 4 | Stephan El Shaarawy
+seriea-2022-23-lazio-pedrorodriguez | LW | B+ | 5 | Pedro Rodríguez
+seriea-2022-23-fiorentina-christiankouame | LW | B+ | 6 | Christian Kouamé
+seriea-2022-23-milan-anterebic | LW | B- | 7 | Ante Rebić
+seriea-2022-23-fiorentina-riccardosaponara | LW | C+ | 8 | Riccardo Saponara
+seriea-2022-23-lazio-felipeanderson | RW | A | 1 | Felipe Anderson
+seriea-2022-23-fiorentina-nicolasgonzalez | RW | A- | 2 | Nicolás González
+seriea-2022-23-napoli-hirvinglozano | RW | B+ | 3 | Hirving Lozano
+seriea-2022-23-napoli-matteopolitano | RW | B+ | 4 | Matteo Politano
+seriea-2022-23-fiorentina-jonathanikone | RW | B | 5 | Jonathan Ikoné
+seriea-2022-23-milan-juniormessias | RW | B | 6 | Junior Messias
+seriea-2022-23-milan-alexissaelemaekers | RW | B | 7 | Alexis Saelemaekers
+seriea-2022-23-lazio-matteocancellieri | RW | C | 8 | Matteo Cancellieri
+seriea-2022-23-napoli-victorosimhen | ST | S | 1 | Victor Osimhen
+seriea-2022-23-inter-lautarojaviermartinez | ST | S | 2 | Lautaro Javier Martínez
+seriea-2022-23-lazio-ciroimmobile | ST | A | 3 | Ciro Immobile
+seriea-2022-23-inter-romelulukaku | ST | A- | 4 | Romelu Lukaku
+seriea-2022-23-milan-oliviergiroud | ST | A- | 5 | Olivier Giroud
+seriea-2022-23-atalanta-ademolalookman | ST | A- | 6 | Ademola Lookman
+seriea-2022-23-inter-edindzeko | ST | B+ | 7 | Edin Džeko
+seriea-2022-23-roma-tammyabraham | ST | B+ | 8 | Tammy Abraham
+seriea-2022-23-atalanta-rasmushjlund | ST | B+ | 9 | Rasmus Højlund
+seriea-2022-23-napoli-giovannisimeone | ST | B+ | 10 | Giovanni Simeone
+seriea-2022-23-atalanta-luismuriel | ST | B+ | 11 | Luis Muriel
+seriea-2022-23-atalanta-duvanzapata | ST | B | 12 | Duván Zapata
+seriea-2022-23-fiorentina-arthurcabral | ST | B | 13 | Arthur Cabral
+seriea-2022-23-napoli-giacomoraspadori | ST | B | 14 | Giacomo Raspadori
+seriea-2022-23-fiorentina-lukajovic | ST | B | 15 | Luka Jović
+seriea-2022-23-inter-joaquincorrea | ST | B- | 16 | Joaquín Correa
+seriea-2022-23-roma-andreabelotti | ST | C+ | 17 | Andrea Belotti
+seriea-2022-23-milan-divockorigi | ST | C | 18 | Divock Origi
+
+[CHANGES: name | id | old position/tier/rank -> final position/tier/rank]
+Alex Meret | seriea-2022-23-napoli-alexmeret | GK/A/4 -> GK/A-/4
+Juan Musso | seriea-2022-23-atalanta-juanmusso | GK/B+/7 -> GK/B+/6
+Pietro Terracciano | seriea-2022-23-fiorentina-pietroterracciano | GK/B+/6 -> GK/B+/7
+Samir Handanović | seriea-2022-23-inter-samirhandanovic | GK/B+/8 -> GK/B/8
+Pierluigi Gollini | seriea-2022-23-napoli-pierluigigollini | GK/B/12 -> GK/B/9
+Ciprian Tătărușanu | seriea-2022-23-milan-cipriantatarusanu | GK/B/9 -> GK/B-/11
+Michele Cerofolini | seriea-2022-23-fiorentina-michelecerofolini | GK/B/11 -> GK/C+/12
+Mile Svilar | seriea-2022-23-roma-milesvilar | GK/C+/13 -> GK/C/13
+Alessio Romagnoli | seriea-2022-23-lazio-alessioromagnoli | CB/A-/4 -> CB/A/4
+Francesco Acerbi | seriea-2022-23-inter-francescoacerbi | CB/A-/9 -> CB/A/5
+Milan Škriniar | seriea-2022-23-inter-milanskriniar | CB/B+/19 -> CB/A-/6
+Fikayo Tomori | seriea-2022-23-milan-fikayotomori | CB/A-/6 -> CB/A-/7
+Gianluca Mancini | seriea-2022-23-roma-gianlucamancini | CB/A-/5 -> CB/A-/9
+Matteo Darmian | seriea-2022-23-inter-matteodarmian | RB/B+/4 -> CB/B+/11
+Giorgio Scalvini | seriea-2022-23-atalanta-giorgioscalvini | CB/A-/7 -> CB/B+/12
+Nicolò Casale | seriea-2022-23-lazio-nicolocasale | CB/B+/12 -> CB/B+/13
+Rafael Tolói | seriea-2022-23-atalanta-rafaeltoloi | CB/B+/11 -> CB/B+/14
+Berat Djimsiti | seriea-2022-23-atalanta-beratdjimsiti | CB/B+/18 -> CB/B+/16
+Lucas Martínez Quarta | seriea-2022-23-fiorentina-lucasmartinezquarta | CB/B+/14 -> CB/B+/17
+Stefan de Vrij | seriea-2022-23-inter-stefandevrij | CB/B+/17 -> CB/B+/18
+Pierre Kalulu | seriea-2022-23-milan-pierrekalulu | CB/B+/13 -> CB/B+/19
+Igor Julio | seriea-2022-23-fiorentina-igorjulio | CB/B+/16 -> CB/B/20
+Merih Demiral | seriea-2022-23-atalanta-merihdemiral | CB/B/22 -> CB/B/21
+Malick Thiaw | seriea-2022-23-milan-malickthiaw | CB/B+/20 -> CB/B/22
+Patric Gabarrón | seriea-2022-23-lazio-patricgabarron | CB/B/21 -> CB/B/24
+Juan Jesus | seriea-2022-23-napoli-juanjesus | CB/B/23 -> CB/B/25
+Diego Llorente | seriea-2022-23-roma-diegollorente | CB/B/24 -> CB/C+/26
+Luca Ranieri | seriea-2022-23-fiorentina-lucaranieri | CB/B-/25 -> CB/C/27
+Federico Dimarco | seriea-2022-23-inter-federicodimarco | LB/A+/2 -> LB/A/2
+Mário Rui | seriea-2022-23-napoli-mariorui | LB/B+/7 -> LB/B+/4
+Joakim Mæhle | seriea-2022-23-atalanta-joakimmhle | LB/A-/4 -> LB/B+/5
+Adam Marušić | seriea-2022-23-lazio-adammarusic | LB/B+/5 -> LB/B+/6
+Mathías Olivera | seriea-2022-23-napoli-mathiasolivera | LB/B+/9 -> LB/B+/7
+Nicola Zalewski | seriea-2022-23-roma-nicolazalewski | LB/B+/6 -> LB/B+/9
+Robin Gosens | seriea-2022-23-inter-robingosens | LB/B/11 -> LB/B/10
+Elseid Hysaj | seriea-2022-23-lazio-elseidhysaj | LB/B/10 -> LB/B/11
+Matteo Ruggeri | seriea-2022-23-atalanta-matteoruggeri | LB/B/13 -> LB/C+/13
+Fodé Ballo-Touré | seriea-2022-23-milan-fodeballotoure | LB/C+/14 -> LB/C/14
+Denzel Dumfries | seriea-2022-23-inter-denzeldumfries | RB/B+/3 -> RB/A-/2
+Davide Zappacosta | seriea-2022-23-atalanta-davidezappacosta | RB/B+/7 -> RB/B+/3
+Dodô | seriea-2022-23-fiorentina-dodo | RB/B+/2 -> RB/B+/4
+Hans Hateboer | seriea-2022-23-atalanta-hanshateboer | RB/B+/8 -> RB/B+/7
+Zeki Çelik | seriea-2022-23-roma-zekicelik | RB/B/9 -> RB/B/8
+Rick Karsdorp | seriea-2022-23-roma-rickkarsdorp | RB/B-/11 -> RB/B/9
+Bartosz Bereszyński | seriea-2022-23-napoli-bartomiejbereszynski | RB/C+/13 -> RB/B-/12
+Alessandro Florenzi | seriea-2022-23-milan-alessandroflorenzi | RB/C+/12 -> RB/C+/13
+Marcelo Brozović | seriea-2022-23-inter-marcelobrozovic | DM/A-/6 -> DM/A/2
+Sandro Tonali | seriea-2022-23-milan-sandrotonali | DM/A+/2 -> DM/A/3
+Hakan Çalhanoğlu | seriea-2022-23-inter-hakancalhanoglu | CM/A/5 -> DM/A/4
+Marten de Roon | seriea-2022-23-atalanta-martenderoon | DM/A-/3 -> DM/A-/5
+Ismaël Bennacer | seriea-2022-23-milan-ismaelbennacer | DM/A-/4 -> DM/A-/6
+Sofyan Amrabat | seriea-2022-23-fiorentina-sofyanamrabat | DM/A-/5 -> DM/B+/7
+Bryan Cristante | seriea-2022-23-roma-bryancristante | DM/B+/7 -> DM/B+/8
+Danilo Cataldi | seriea-2022-23-lazio-danilocataldi | DM/B+/8 -> DM/B+/9
+Rade Krunić | seriea-2022-23-milan-radekrunic | DM/B+/9 -> DM/B/11
+Kristjan Asllani | seriea-2022-23-inter-kristjanasllani | DM/B/11 -> DM/C+/12
+Marcos Antônio | seriea-2022-23-lazio-marcosantonio | DM/B-/12 -> DM/C+/13
+Diego Demme | seriea-2022-23-napoli-diegodemme | DM/C+/13 -> DM/C/14
+Luis Alberto | seriea-2022-23-lazio-luisalberto | CM/A/6 -> CM/A/3
+Teun Koopmeiners | seriea-2022-23-atalanta-teunkoopmeiners | CM/A/3 -> CM/A/4
+Piotr Zieliński | seriea-2022-23-napoli-piotrzielinski | CM/A-/7 -> CM/A/5
+André-Frank Zambo Anguissa | seriea-2022-23-napoli-andrefrankzamboanguissa | CM/A/4 -> CM/A/6
+Henrikh Mkhitaryan | seriea-2022-23-inter-henrikhmkhitaryan | CM/A-/8 -> CM/A-/7
+Eljif Elmas | seriea-2022-23-napoli-eljifelmas | CM/B+/13 -> CM/B+/8
+Giacomo Bonaventura | seriea-2022-23-fiorentina-giacomobonaventura | CM/B+/11 -> CM/B+/9
+Éderson | seriea-2022-23-atalanta-ederson | CM/B+/9 -> CM/B+/10
+Matías Vecino | seriea-2022-23-lazio-matiasvecino | CM/B+/12 -> CM/B+/11
+Rolando Mandragora | seriea-2022-23-fiorentina-rolandomandragora | CM/B+/10 -> CM/B+/12
+Alfred Duncan | seriea-2022-23-fiorentina-alfredduncan | CM/B/14 -> CM/B/13
+Edoardo Bove | seriea-2022-23-roma-edoardobove | CM/B/15 -> CM/B/14
+Lorenzo Pellegrini | seriea-2022-23-roma-lorenzopellegrini | CAM/A-/2 -> CAM/A/2
+Charles De Ketelaere | seriea-2022-23-milan-charlesdeketelaere | CAM/B-/6 -> CAM/C/7
+Rafael Leão | seriea-2022-23-milan-rafaelleao | LW/A+/2 -> LW/S/1
+Khvicha Kvaratskhelia | seriea-2022-23-napoli-khvichakvaratskhelia | LW/S/1 -> LW/A+/2
+Stephan El Shaarawy | seriea-2022-23-roma-stephanelshaarawy | LW/B+/6 -> LW/B+/4
+Christian Kouamé | seriea-2022-23-fiorentina-christiankouame | LW/B+/4 -> LW/B+/6
+Ante Rebić | seriea-2022-23-milan-anterebic | LW/B-/9 -> LW/B-/7
+Riccardo Saponara | seriea-2022-23-fiorentina-riccardosaponara | LW/B/7 -> LW/C+/8
+Hirving Lozano | seriea-2022-23-napoli-hirvinglozano | RW/B+/4 -> RW/B+/3
+Matteo Politano | seriea-2022-23-napoli-matteopolitano | RW/B+/5 -> RW/B+/4
+Jonathan Ikoné | seriea-2022-23-fiorentina-jonathanikone | RW/B+/3 -> RW/B/5
+Matteo Cancellieri | seriea-2022-23-lazio-matteocancellieri | RW/C+/8 -> RW/C/8
+Lautaro Javier Martínez | seriea-2022-23-inter-lautarojaviermartinez | ST/A+/2 -> ST/S/2
+Ciro Immobile | seriea-2022-23-lazio-ciroimmobile | ST/A-/4 -> ST/A/3
+Romelu Lukaku | seriea-2022-23-inter-romelulukaku | ST/A-/6 -> ST/A-/4
+Ademola Lookman | seriea-2022-23-atalanta-ademolalookman | ST/A/3 -> ST/A-/6
+Edin Džeko | seriea-2022-23-inter-edindzeko | ST/B+/8 -> ST/B+/7
+Tammy Abraham | seriea-2022-23-roma-tammyabraham | ST/B/11 -> ST/B+/8
+Rasmus Højlund | seriea-2022-23-atalanta-rasmushjlund | ST/B+/7 -> ST/B+/9
+Duván Zapata | seriea-2022-23-atalanta-duvanzapata | ST/B/13 -> ST/B/12
+Arthur Cabral | seriea-2022-23-fiorentina-arthurcabral | ST/B+/9 -> ST/B/13
+Giacomo Raspadori | seriea-2022-23-napoli-giacomoraspadori | LW/B/8 -> ST/B/14
+Luka Jović | seriea-2022-23-fiorentina-lukajovic | ST/B/12 -> ST/B/15
+Andrea Belotti | seriea-2022-23-roma-andreabelotti | ST/B-/14 -> ST/C+/17
+Divock Origi | seriea-2022-23-milan-divockorigi | ST/B-/15 -> ST/C/18
+
+[POSITION CHANGES]
+seriea-2022-23-inter-matteodarmian: RB -> CB; RCB, 스리백 오른쪽 중심; RWB 겸임
+seriea-2022-23-inter-hakancalhanoglu: CM -> DM; regista 중심, CM 겸임
+seriea-2022-23-napoli-giacomoraspadori: LW -> ST; CF/SS 중심, LW 겸임
+Lookman은 실제 SS/왼쪽 하프스페이스 공격수로 ST 유지; 윙백은 기존 LB/RB로 매핑; Tonali/Bennacer의 더블피벗은 DM 유지. Zalewski 양쪽 윙백, 정확한 좌우 출전 비중 미검증으로 기존 LB 유지. El Shaarawy LW는 왼쪽 공격 슬롯/윙백 겸임.
+
+[NEW CANDIDATES: complete insert data]
+{"id":"seriea-2022-23-atalanta-joseluispalomino","name":"José Luis Palomino","nameOriginal":"José Luis Palomino","originalName":"José Luis Palomino","nameKo":"호세 루이스 팔로미노","born":"1990-01-05","club":"atalanta","clubId":"atalanta","clubName":"Atalanta BC","position":"CB","originalTacticalRole":"CB","role":"backup","leagueAppearances":15,"leagueStarts":8,"starts":8,"leagueMinutes":759,"leagueGoals":1,"leagueAssists":0,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://fbref.com/en/squads/922493f3/2022-2023/Atalanta-Stats"],"tier":"B","displayTier":"B","rank":23,"assessmentRationale":"15경기 8선발, 스리백 CB 로테이션; 이전 주전 기여."}
+{"id":"seriea-2022-23-inter-raoulbellanova","name":"Raoul Bellanova","nameOriginal":"Raoul Bellanova","originalName":"Raoul Bellanova","nameKo":"라울 벨라노바","born":"2000-05-17","club":"inter","clubId":"inter","clubName":"Inter Milan","position":"RB","originalTacticalRole":"RWB","role":"backup","leagueAppearances":18,"leagueStarts":3,"starts":3,"leagueMinutes":487,"leagueGoals":0,"leagueAssists":0,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://theanalyst.com/players/4503/raoul-bellanova/career"],"tier":"B-","displayTier":"B-","rank":11,"assessmentRationale":"18경기 RWB 대체 자원; 2021-22 칼리아리 주전 경험."}
+{"id":"seriea-2022-23-inter-robertogagliardini","name":"Roberto Gagliardini","nameOriginal":"Roberto Gagliardini","originalName":"Roberto Gagliardini","nameKo":"로베르토 갈리아르디니","born":"1994-04-07","club":"inter","clubId":"inter","clubName":"Inter Milan","position":"CM","originalTacticalRole":"CM","role":"backup","leagueAppearances":19,"leagueStarts":7,"starts":7,"leagueMinutes":783,"leagueGoals":0,"leagueAssists":0,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://fbref.com/en/squads/d609edc0/2022-2023/c11/Internazionale-Stats-Serie-A-M"],"tier":"C+","displayTier":"C+","rank":15,"assessmentRationale":"19경기 7선발, 중원 로테이션; 공격 기여 제한."}
+{"id":"seriea-2022-23-atalanta-jeremieboga","name":"Jérémie Boga","nameOriginal":"Jérémie Boga","originalName":"Jérémie Boga","nameKo":"제레미 보가","born":"1997-01-03","club":"atalanta","clubId":"atalanta","clubName":"Atalanta BC","position":"CAM","originalTacticalRole":"left attacking half-space/SS","role":"backup","leagueAppearances":23,"leagueStarts":5,"starts":5,"leagueMinutes":767,"leagueGoals":2,"leagueAssists":5,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://theanalyst.com/players/3430/jeremie-boga/career"],"tier":"B","displayTier":"B","rank":6,"assessmentRationale":"23경기 2골 5도움, 좌측 하프스페이스 교체 자원."}
+{"id":"seriea-2022-23-atalanta-luismuriel","name":"Luis Muriel","nameOriginal":"Luis Muriel","originalName":"Luis Muriel","nameKo":"루이스 무리엘","born":"1991-04-16","club":"atalanta","clubId":"atalanta","clubName":"Atalanta BC","position":"ST","originalTacticalRole":"CF/SS","role":"backup","leagueAppearances":29,"leagueStarts":10,"starts":10,"leagueMinutes":1073,"leagueGoals":3,"leagueAssists":3,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://fbref.com/en/squads/922493f3/2022-2023/Atalanta-Stats"],"tier":"B+","displayTier":"B+","rank":11,"assessmentRationale":"29경기 10선발, 이전 2시즌 공격 생산성에 비해 하락했으나 실질적 로테이션."}
+{"id":"seriea-2022-23-inter-joaquincorrea","name":"Joaquín Correa","nameOriginal":"Joaquín Correa","originalName":"Joaquín Correa","nameKo":"호아킨 코레아","born":"1994-08-13","club":"inter","clubId":"inter","clubName":"Inter Milan","position":"ST","originalTacticalRole":"SS/CF","role":"backup","leagueAppearances":26,"leagueStarts":12,"starts":12,"leagueMinutes":950,"leagueGoals":3,"leagueAssists":1,"statsScope":"2022-23 Serie A, source-specific minutes","sources":["https://fbref.com/en/squads/d609edc0/2022-2023/c11/Internazionale-Stats-Serie-A-M"],"tier":"B-","displayTier":"B-","rank":16,"assessmentRationale":"26경기 12선발, 투톱 로테이션이나 생산성 제한."}
+제외 없음. 신규는 누락된 전술 로테이션 슬롯 보완만 수행; 팀별 22명 이하. 인테르 Darmian의 CB 전환에 따라 Bellanova를 RWB 백업으로 추가. 기존 저출전 후보는 실제 등록·역할 및 과거 시즌 기여를 고려해 유지(기계적 강등/삭제 아님).
+
+[MANAGER FINAL: ID | team | rank | tier | formation | old values | reason]
+m-club-77d65880ec332c35 | napoli | 1 | S | 4-3-3 | old S/1 | Luciano Spalletti | 38경기 | 90점, 77득점 28실점. 전력 재편에도 4-3-3의 압박·후방 전개·폭 활용을 정립하고 선수 성장과 안정적 경기 운영을 결합. | bestManager=true
+m-club-8a9ae4ae753784b4 | lazio | 2 | A+ | 4-3-3 | old A+/2 | Maurizio Sarri | 38경기 | 74점, 30실점. 상대적으로 얕은 선수층에서 높은 수비 조직력, 전방 압박과 위치 기반 빌드업으로 기대치를 크게 상회. | bestManager=false
+m-club-dfc38fc8841161f6 | atalanta | 3 | A | 3-4-2-1 / 3-4-1-2 | old A/3 | Gian Piero Gasperini | 38경기 | 64점, 66득점. 공격진 재편과 Lookman·Højlund·Scalvini 활용, 유럽권 복귀. 수비 변동성은 감점. | bestManager=false
+m-club-0efc689b4d5df66a | inter | 4 | B+ | 3-5-2 | old B+/4 | Simone Inzaghi | 38경기 | 72점, 12패. 공격 전개와 regista 전환은 좋았으나 강한 선수층 대비 리그 일관성 미흡. 컵·유럽 성과 제외. | bestManager=false
+m-club-b66b6977e5e3ad7d | roma | 5 | B+ | 3-4-2-1 | old B/6 | José Mourinho | 38경기 | 63점, 38실점. 스리백 수비와 세트피스·상대 맞춤 운영의 장점, 공격 생산성 및 시즌 후반 안정성 한계. | bestManager=false
+m-club-7edca8e137c8c932 | milan | 6 | B | 4-2-3-1 / 3-4-2-1 | old B+/5 | Stefano Pioli | 38경기 | 70점, 43실점. 전년도 우승 전력 대비 후퇴와 겨울 부진, 스리백 전환과 회복은 긍정적. 유럽 성과 제외. | bestManager=false
+m-club-8fa15853c1a63f20 | fiorentina | 7 | B | 4-3-3 / 4-2-3-1 | old B/7 | Vincenzo Italiano | 38경기 | 56점, 53득점 43실점. 높은 점유·압박과 후반 반등, 기회 대비 결정력과 수비 전환 한계. 컵 성과 제외. | bestManager=false
+Best Manager: m-club-77d65880ec332c35 (Luciano Spalletti). 모든 감독 38경기, 실제 매치 감독 ID와 master 신원 대조 완료. 감독별 reason/tactic/팀/등급/순위는 위 확정값; 시즌 배열과 통합 editions만 동기화. World Manager 유지.
+
+[BEST XI]
+formation=4-3-3
+GK | seriea-2022-23-lazio-ivanprovedel | primaryPosition=GK | Ivan Provedel
+LB | seriea-2022-23-milan-theohernandez | primaryPosition=LB | Theo Hernández
+LCB | seriea-2022-23-napoli-kimminjae | primaryPosition=CB | Kim Min-jae
+RCB | seriea-2022-23-roma-chrissmalling | primaryPosition=CB | Chris Smalling
+RB | seriea-2022-23-napoli-giovannidilorenzo | primaryPosition=RB | Giovanni Di Lorenzo
+DM | seriea-2022-23-napoli-stanislavlobotka | primaryPosition=DM | Stanislav Lobotka
+LCM | seriea-2022-23-lazio-sergejmilinkovicsavic | primaryPosition=CM | Sergej Milinković-Savić
+RCM | seriea-2022-23-inter-nicolobarella | primaryPosition=CM | Nicolò Barella
+LW | seriea-2022-23-milan-rafaelleao | primaryPosition=LW | Rafael Leão
+RW | seriea-2022-23-lazio-felipeanderson | primaryPosition=RW | Felipe Anderson
+ST | seriea-2022-23-napoli-victorosimhen | primaryPosition=ST | Victor Osimhen
+선수 중복 없음. 대표 4-3-3은 Napoli/Lazio/Fiorentina에서 실제 반복 사용. Provedel의 당해 선방률·안정성, Smalling의 수비 경합 및 개인 기록, Leão의 2021-22 MVP와 2022-23 15골을 반영. Kvaratskhelia는 당해 MVP이나 직전 시즌의 리그 수준과 누적 기여 비교로 LW 2위; Osimhen과 Lautaro는 S이나 단일 ST 슬롯에서 당해 득점 생산성으로 Osimhen 선정. 우측 Felipe Anderson은 실제 RW 역할을 우선.
+
+[COMPETITION TOP CLASS / WORLD SOURCE ELIGIBILITY]
+기존 45명 -> 최종 44명. 전체 최종 Top Class:
+seriea-2022-23-lazio-ivanprovedel | A+ | GK
+seriea-2022-23-milan-mikemaignan | A+ | GK
+seriea-2022-23-inter-andreonana | A | GK
+seriea-2022-23-napoli-alexmeret | A- | GK
+seriea-2022-23-napoli-kimminjae | A+ | CB
+seriea-2022-23-inter-alessandrobastoni | A+ | CB
+seriea-2022-23-roma-chrissmalling | A | CB
+seriea-2022-23-lazio-alessioromagnoli | A | CB
+seriea-2022-23-inter-francescoacerbi | A | CB
+seriea-2022-23-inter-milanskriniar | A- | CB
+seriea-2022-23-milan-fikayotomori | A- | CB
+seriea-2022-23-napoli-amirrrahmani | A- | CB
+seriea-2022-23-roma-gianlucamancini | A- | CB
+seriea-2022-23-milan-theohernandez | A+ | LB
+seriea-2022-23-inter-federicodimarco | A | LB
+seriea-2022-23-fiorentina-cristianobiraghi | A- | LB
+seriea-2022-23-napoli-giovannidilorenzo | A+ | RB
+seriea-2022-23-inter-denzeldumfries | A- | RB
+seriea-2022-23-napoli-stanislavlobotka | A+ | DM
+seriea-2022-23-inter-marcelobrozovic | A | DM
+seriea-2022-23-milan-sandrotonali | A | DM
+seriea-2022-23-inter-hakancalhanoglu | A | DM
+seriea-2022-23-atalanta-martenderoon | A- | DM
+seriea-2022-23-milan-ismaelbennacer | A- | DM
+seriea-2022-23-inter-nicolobarella | A+ | CM
+seriea-2022-23-lazio-sergejmilinkovicsavic | A+ | CM
+seriea-2022-23-lazio-luisalberto | A | CM
+seriea-2022-23-atalanta-teunkoopmeiners | A | CM
+seriea-2022-23-napoli-piotrzielinski | A | CM
+seriea-2022-23-napoli-andrefrankzamboanguissa | A | CM
+seriea-2022-23-inter-henrikhmkhitaryan | A- | CM
+seriea-2022-23-roma-paulodybala | A+ | CAM
+seriea-2022-23-roma-lorenzopellegrini | A | CAM
+seriea-2022-23-milan-rafaelleao | S | LW
+seriea-2022-23-napoli-khvichakvaratskhelia | A+ | LW
+seriea-2022-23-lazio-mattiazaccagni | A | LW
+seriea-2022-23-lazio-felipeanderson | A | RW
+seriea-2022-23-fiorentina-nicolasgonzalez | A- | RW
+seriea-2022-23-napoli-victorosimhen | S | ST
+seriea-2022-23-inter-lautarojaviermartinez | S | ST
+seriea-2022-23-lazio-ciroimmobile | A | ST
+seriea-2022-23-inter-romelulukaku | A- | ST
+seriea-2022-23-milan-oliviergiroud | A- | ST
+seriea-2022-23-atalanta-ademolalookman | A- | ST
+ADD eligible source: seriea-2022-23-inter-milanskriniar | B+ -> A- | other qualifying exact identity: none matched
+ADD eligible source: seriea-2022-23-inter-denzeldumfries | B+ -> A- | other qualifying exact identity: ucl:ucl-2022-23-inter-denzeldumfries-19960418:A-
+REMOVE eligible source: seriea-2022-23-atalanta-giorgioscalvini | A- -> B+ | other qualifying exact identity: none matched; check canonical aliases before deleting candidate
+REMOVE eligible source: seriea-2022-23-atalanta-joakimmhle | A- -> B+ | other qualifying exact identity: none matched; check canonical aliases before deleting candidate
+REMOVE eligible source: seriea-2022-23-fiorentina-sofyanamrabat | A- -> B+ | other qualifying exact identity: uecl:sofyan-amrabat:A
+기존 World 최종 평가/순위/XI/Hall of Fame 및 World Manager 불변. 다른 대회 상위 기록 존재 시 해당 선수 후보 자격 유지. source tier 변경은 pendingCompetitionCandidateSync에서 기록하여 기존 확정 World 성과 보호. exact name+DOB 대조 결과는 위와 같으며 canonical alias가 있으면 우선한다.
+
+[KEY EVIDENCE]
+Provedel: 21 clean sheets, Opta 77% save rate; Maignan은 전년 GK상과 당해 높은 수준에도 22경기. Kim 공식 수비상 및 3055분, 빌드업·대인 수비; Bastoni 이전 두 시즌 일관성, Smalling 69% 경합 성공. Di Lorenzo 37경기와 전진 패스/찬스 창출. Theo 지속적인 전진 위협, Dimarco는 뛰어난 당해 기여에 비해 이전 시즌 역할이 상대적으로 제한되어 A. Lobotka 전개 및 압박 회피, Brozović 이전 두 시즌 상위 활약이나 당해 출전 제한. Barella 6골과 창출·수비, Milinković-Savić 9골 8도움 및 이전 두 시즌 생산성. Koopmeiners 10골, Zieliński와 Luis Alberto의 연결·창출, Anguissa의 운반·압박. Dybala 25경기 12골 및 찬스 창출이나 출전 제한. Leão 15골과 전년 MVP; Kvara 12골 10도움 당해 MVP, 이전 러시아/조지아 기여 고려. Osimhen 26골, Lautaro 21골 및 전년 21골, 전전년 17골; Immobile 12골로 하락했지만 직전 27골/20골. Lukaku는 2020-21 24골과 2021-22 첼시의 리그 부진을 함께 반영. Lookman 13골 및 역할 대비 생산성, 이전 EPL의 상대적으로 제한적 영향으로 A-. De Ketelaere 0골 및 제한된 선발, Origi 2골, Belotti 0골: 장기적 명성보다 실제 기여 우선. 개별 대조는 공개 평점·기록과 기존 3개년 기록을 정성적으로 종합; 출전 기록이 출처별 상이할 수 있어 기존 통계는 이번 평가에서 임의 정정하지 않음.
+
+[SOURCES ACTUALLY CONSULTED]
+https://theanalyst.com/articles/serie-a-team-of-the-season-2022-23
+https://football-italia.net/kvaratskhelia-serie-a-mvp-and-spalletti-coach-of-the-season/
+https://www.gazzetta.it/Calcio/Serie-A/02-06-2023/mvp-serie-a-202223-kvaratskhelia-miglior-giocatore-4601872455138.shtml
+https://www.fantacalcio.it/statistiche-serie-a/2022-23/italia/medie
+https://www.fantacalcio.it/statistiche-serie-a/2021-22/italia/medie
+https://www.fantacalcio.it/statistiche-serie-a/2020-21/italia
+https://fbref.com/en/comps/11/2022-2023/stats/2022-2023-Serie-A-Stats
+https://fbref.com/en/comps/11/2022-2023/2022-2023-Serie-A-Stats
+https://football-italia.net/fiorentina-replace-juventus-in-conference-league/
+https://www.inter.it/en/news/torino-inter-serie-a-2022-23
+https://www.cbssports.com/soccer/news/hakan-calhanoglus-new-position-key-to-inter-milan-dealing-without-marcelo-brozovic-a-big-decision-looms/
+https://www.inter.it/en/news/atalanta-inter-serie-a-22-23
+https://fbref.com/en/squads/922493f3/2022-2023/Atalanta-Stats
+https://fbref.com/en/squads/d609edc0/2022-2023/c11/Internazionale-Stats-Serie-A-M
+https://theanalyst.com/players/3430/jeremie-boga/career
+https://theanalyst.com/players/4503/raoul-bellanova/career
+https://fbref.com/en/players/6e058f06/matchlogs/2022-2023/c11/summary/Giacomo-Raspadori-Match-Logs
+https://football-italia.net/premier-league-sides-want-roma-winger-zalewski/
+https://en.wikipedia.org/wiki/2021%E2%80%9322_Serie_A
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/seriea-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/managers/seriea-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/world-index.json
+
+[MODIFICATION GPT INSTRUCTIONS]
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정 평가값만 반영한다(표준 tier S,A+,A,A-,B+,B,B-,C+,C,C-,D; displayTier도 동일). 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회 평가를 보호한다. 5. 데이터 정합성·티어·순위·Best XI·감독 데이터를 검증한다. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 결과 확인. 기존 승인 정책 준수, World 최종값 불변.

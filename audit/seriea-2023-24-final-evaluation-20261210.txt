@@ -1,0 +1,358 @@
+STATUS: COMPLETE
+대회: Serie A (seriea) 2023-24 | 저장소 https://github.com/wjdduddlf112/footballarch | 기준 main SHA 616aebc746038357c6b7006ae29c95d01087fc8d
+실제 수정 파일: data/seriea-2023-24.json; data/managers/seriea-2023-24.json (evaluations 신규); data/manager-assessments.json (editions.seriea-2023-24 rankings 및 excluded 동기화); data/world-index.json (seasons.2023-24.sourceEligibilityByCompetition.seriea 경쟁 대회 자격만; 기존 world rankings, tiers, XI 및 Hall of Fame 불변). data/player-master.json은 신규 후보 신원 연결 필요 시에만 동기화, data/manager-master.json 신원 수정 없음. 관련 파생 인덱스/메타데이터는 실제 구조에 따라 동기화하되 타 대회 수정 금지.
+적격 팀: Inter, Milan, Juventus, Atalanta, Bologna (UCL); Roma, Lazio (UEL); Fiorentina (UECL). 2024-25 실제 UEFA 참가 확인; 이탈리아 추가 UCL 성적 슬롯, Atalanta UEL 우승 중복 자격, Napoli 제외. 다음 시즌 성과 평가 미사용.
+선수 기존 151명 전수 평가, 신규 4명 평가, 제외 0명, 최종 대상 155명/완료 155명. 기존 유지(티어·순위·포지션 모두 동일) 36명, 변경 115명, 신규 4명, 제외 0명, 미평가 0명. 감독 적격 9명/완료 9명, 시즌 evaluations 신규 9, 통합 기존 비교는 아래, 미평가 0. 11경기 미만 3명은 적격 범위 밖.
+방법: 23/24 60%, 22/23 30%, 21/22 10%의 정성적 상대평가; 경기력 30/포지션 기록 25/전술 20/동시대 평가 15/꾸준함 10. 임의 점수 없이 구단별 리그 기록, 과거 기록, 동시대 결산·수상·전술 맥락과 전문 지식을 종합. 팀 우승 자체 가산 없음. 기존 후보와 저장된 과거 데이터는 비교 및 사실 근거만 사용. 모든 선수의 과거 수치 및 경기별 평점을 독립적으로 재수집하지 않았으며 기존 과거 기록 누락 92 슬롯은 임의 보충하지 않음. 타 리그 과거 기록은 알고 있는 실제 활약을 정성 반영.
+전체 최종 선수 목록 (ID | 포지션 | 티어 | 포지션별 순위, 모두 확정; 해당 포지션 순위는 1부터 연속):
+seriea-2023-24-inter-yannsommer | GK | A+ | 1
+seriea-2023-24-milan-mikemaignan | GK | A+ | 2
+seriea-2023-24-juventus-wojciechszczesny | GK | A+ | 3
+seriea-2023-24-lazio-ivanprovedel | GK | A- | 4
+seriea-2023-24-bologna-ukaszskorupski | GK | A- | 5
+seriea-2023-24-atalanta-marcocarnesecchi | GK | A- | 6
+seriea-2023-24-roma-milesvilar | GK | B+ | 7
+seriea-2023-24-fiorentina-pietroterracciano | GK | B+ | 8
+seriea-2023-24-atalanta-juanmusso | GK | B+ | 9
+seriea-2023-24-roma-ruipatricio | GK | B | 10
+seriea-2023-24-juventus-mattiaperin | GK | B | 11
+seriea-2023-24-milan-marcosportiello | GK | B | 12
+seriea-2023-24-inter-emilaudero | GK | B | 13
+seriea-2023-24-lazio-christosmandas | GK | C+ | 14
+seriea-2023-24-bologna-federicoravaglia | GK | C+ | 15
+seriea-2023-24-fiorentina-oliverchristensen | GK | C+ | 16
+seriea-2023-24-inter-alessandrobastoni | CB | S | 1
+seriea-2023-24-juventus-gleisonbremer | CB | A+ | 2
+seriea-2023-24-inter-benjaminpavard | CB | A | 3
+seriea-2023-24-inter-francescoacerbi | CB | A | 4
+seriea-2023-24-bologna-riccardocalafiori | CB | A | 5
+seriea-2023-24-milan-fikayotomori | CB | A- | 6
+seriea-2023-24-roma-gianlucamancini | CB | A- | 7
+seriea-2023-24-juventus-daniloluizdasilva | CB | A- | 8
+seriea-2023-24-atalanta-giorgioscalvini | CB | A- | 9
+seriea-2023-24-atalanta-beratdjimsiti | CB | A- | 10
+seriea-2023-24-bologna-sambeukema | CB | B+ | 11
+seriea-2023-24-juventus-federicogatti | CB | B+ | 12
+seriea-2023-24-inter-stefandevrij | CB | B+ | 13
+seriea-2023-24-fiorentina-lucasmartinezquarta | CB | B+ | 14
+seriea-2023-24-lazio-alessioromagnoli | CB | B+ | 15
+seriea-2023-24-atalanta-seadkolasinac | CB | B+ | 16
+seriea-2023-24-bologna-jhonlucumi | CB | B+ | 17
+seriea-2023-24-roma-diegollorente | CB | B+ | 18
+seriea-2023-24-fiorentina-nikolamilenkovic | CB | B+ | 19
+seriea-2023-24-roma-evanndicka | CB | B+ | 20
+seriea-2023-24-atalanta-isakhien | CB | B+ | 21
+seriea-2023-24-fiorentina-lucaranieri | CB | B+ | 22
+seriea-2023-24-lazio-mariogila | CB | B+ | 23
+seriea-2023-24-milan-malickthiaw | CB | B | 24
+seriea-2023-24-milan-matteogabbia | CB | B | 25
+seriea-2023-24-lazio-patricgabarron | CB | B | 26
+seriea-2023-24-juventus-danielerugani | CB | B | 27
+seriea-2023-24-inter-yannbisseck | CB | B | 28
+seriea-2023-24-roma-deanhuijsen | CB | C+ | 29
+seriea-2023-24-inter-federicodimarco | LB | A+ | 1
+seriea-2023-24-milan-theohernandez | LB | A+ | 2
+seriea-2023-24-atalanta-matteoruggeri | LB | A- | 3
+seriea-2023-24-inter-carlosaugusto | LB | B+ | 4
+seriea-2023-24-fiorentina-cristianobiraghi | LB | B+ | 5
+seriea-2023-24-lazio-adammarusic | LB | B+ | 6
+seriea-2023-24-bologna-victorkristiansen | LB | B+ | 7
+seriea-2023-24-juventus-filipkostic | LB | B+ | 8
+seriea-2023-24-roma-angelino | LB | B+ | 9
+seriea-2023-24-roma-leonardospinazzola | LB | B | 10
+seriea-2023-24-fiorentina-fabianoparisi | LB | B | 11
+seriea-2023-24-bologna-charalamposlykogiannis | LB | B | 12
+seriea-2023-24-lazio-lucapellegrini | LB | B | 13
+seriea-2023-24-juventus-samuelilingjunior | LB | C+ | 14
+seriea-2023-24-atalanta-mitchelbakker | LB | C+ | 15
+seriea-2023-24-inter-matteodarmian | RB | A- | 1
+seriea-2023-24-inter-denzeldumfries | RB | A- | 2
+seriea-2023-24-juventus-andreacambiaso | RB | A- | 3
+seriea-2023-24-bologna-stefanposch | RB | B+ | 4
+seriea-2023-24-atalanta-davidezappacosta | RB | B+ | 5
+seriea-2023-24-milan-davidecalabria | RB | B+ | 6
+seriea-2023-24-milan-alessandroflorenzi | RB | B+ | 7
+seriea-2023-24-fiorentina-michaelkayode | RB | B+ | 8
+seriea-2023-24-lazio-manuellazzari | RB | B+ | 9
+seriea-2023-24-fiorentina-dodo | RB | B | 10
+seriea-2023-24-lazio-elseidhysaj | RB | B | 11
+seriea-2023-24-atalanta-hanshateboer | RB | B | 12
+seriea-2023-24-roma-rasmuskristensen | RB | B | 13
+seriea-2023-24-bologna-lorenzodesilvestri | RB | B | 14
+seriea-2023-24-roma-rickkarsdorp | RB | B | 15
+seriea-2023-24-juventus-timothyweah | RB | B | 16
+seriea-2023-24-inter-hakancalhanoglu | DM | S | 1
+seriea-2023-24-atalanta-martenderoon | DM | A | 2
+seriea-2023-24-bologna-remofreuler | DM | A- | 3
+seriea-2023-24-juventus-manuellocatelli | DM | A- | 4
+seriea-2023-24-roma-leandroparedes | DM | A- | 5
+seriea-2023-24-milan-ismaelbennacer | DM | B+ | 6
+seriea-2023-24-lazio-nicolorovella | DM | B+ | 7
+seriea-2023-24-fiorentina-arthurmelo | DM | B+ | 8
+seriea-2023-24-milan-yacineadli | DM | B | 9
+seriea-2023-24-lazio-danilocataldi | DM | B | 10
+seriea-2023-24-inter-kristjanasllani | DM | B | 11
+seriea-2023-24-bologna-nikolamoro | DM | B | 12
+seriea-2023-24-juventus-hansnicolussicaviglia | DM | C+ | 13
+seriea-2023-24-inter-nicolobarella | CM | S | 1
+seriea-2023-24-inter-henrikhmkhitaryan | CM | A | 2
+seriea-2023-24-atalanta-ederson | CM | A | 3
+seriea-2023-24-lazio-luisalberto | CM | A | 4
+seriea-2023-24-juventus-adrienrabiot | CM | A | 5
+seriea-2023-24-milan-tijjanireijnders | CM | A- | 6
+seriea-2023-24-roma-bryancristante | CM | A- | 7
+seriea-2023-24-juventus-westonmckennie | CM | A- | 8
+seriea-2023-24-lazio-matteoguendouzi | CM | B+ | 9
+seriea-2023-24-inter-davidefrattesi | CM | B+ | 10
+seriea-2023-24-atalanta-mariopasalic | CM | B+ | 11
+seriea-2023-24-bologna-michelaebischer | CM | B+ | 12
+seriea-2023-24-fiorentina-alfredduncan | CM | B+ | 13
+seriea-2023-24-roma-edoardobove | CM | B+ | 14
+seriea-2023-24-bologna-giovannifabbian | CM | B+ | 15
+seriea-2023-24-lazio-daichikamada | CM | B | 16
+seriea-2023-24-fiorentina-rolandomandragora | CM | B | 17
+seriea-2023-24-juventus-fabiomiretti | CM | B | 18
+seriea-2023-24-milan-yunusmusah | CM | B | 19
+seriea-2023-24-roma-houssemaouar | CM | C+ | 20
+seriea-2023-24-atalanta-teunkoopmeiners | CAM | A+ | 1
+seriea-2023-24-bologna-lewisferguson | CAM | A | 2
+seriea-2023-24-roma-lorenzopellegrini | CAM | A | 3
+seriea-2023-24-fiorentina-giacomobonaventura | CAM | A- | 4
+seriea-2023-24-milan-rubenloftuscheek | CAM | B+ | 5
+seriea-2023-24-atalanta-alekseymiranchuk | CAM | B+ | 6
+seriea-2023-24-fiorentina-antoninbarak | CAM | B | 7
+seriea-2023-24-milan-rafaelleao | LW | A+ | 1
+seriea-2023-24-lazio-mattiazaccagni | LW | A- | 2
+seriea-2023-24-bologna-alexissaelemaekers | LW | B+ | 3
+seriea-2023-24-roma-stephanelshaarawy | LW | B+ | 4
+seriea-2023-24-milan-noahokafor | LW | B+ | 5
+seriea-2023-24-fiorentina-christiankouame | LW | B | 6
+seriea-2023-24-fiorentina-riccardosottil | LW | B | 7
+seriea-2023-24-lazio-pedrorodriguez | LW | B | 8
+seriea-2023-24-bologna-kacperurbanski | LW | C+ | 9
+seriea-2023-24-milan-christianpulisic | RW | A | 1
+seriea-2023-24-bologna-riccardoorsolini | RW | A | 2
+seriea-2023-24-fiorentina-nicolasgonzalez | RW | A | 3
+seriea-2023-24-lazio-felipeanderson | RW | A- | 4
+seriea-2023-24-bologna-danndoye | RW | B+ | 5
+seriea-2023-24-lazio-gustavisaksen | RW | B | 6
+seriea-2023-24-fiorentina-jonathanikone | RW | B | 7
+seriea-2023-24-milan-samuelchukwueze | RW | B | 8
+seriea-2023-24-inter-lautarojaviermartinez | ST | S | 1
+seriea-2023-24-roma-paulodybala | ST | A+ | 2
+seriea-2023-24-juventus-dusanvlahovic | ST | A+ | 3
+seriea-2023-24-inter-marcusthuram | ST | A+ | 4
+seriea-2023-24-milan-oliviergiroud | ST | A | 5
+seriea-2023-24-atalanta-ademolalookman | ST | A | 6
+seriea-2023-24-bologna-joshuazirkzee | ST | A | 7
+seriea-2023-24-roma-romelulukaku | ST | A | 8
+seriea-2023-24-atalanta-gianlucascamacca | ST | A- | 9
+seriea-2023-24-atalanta-charlesdeketelaere | ST | A- | 10
+seriea-2023-24-juventus-federicochiesa | ST | A- | 11
+seriea-2023-24-lazio-ciroimmobile | ST | B+ | 12
+seriea-2023-24-inter-alexissanchez | ST | B+ | 13
+seriea-2023-24-inter-markoarnautovic | ST | B+ | 14
+seriea-2023-24-fiorentina-lucasbeltran | ST | B+ | 15
+seriea-2023-24-juventus-arkadiuszmilik | ST | B | 16
+seriea-2023-24-milan-lukajovic | ST | B | 17
+seriea-2023-24-lazio-valentincastellanos | ST | B | 18
+seriea-2023-24-juventus-kenanyldz | ST | B | 19
+seriea-2023-24-roma-andreabelotti | ST | B | 20
+seriea-2023-24-fiorentina-mbalanzola | ST | B | 21
+seriea-2023-24-bologna-santiagocastro | ST | C+ | 22
+변경 상세 (이름 | ID | 기존 포지션/티어/순위 -> 확정 포지션/티어/순위):
+Mike Maignan | seriea-2023-24-milan-mikemaignan | GK/A+/3 -> GK/A+/2
+Wojciech Szczęsny | seriea-2023-24-juventus-wojciechszczesny | GK/A+/2 -> GK/A+/3
+Ivan Provedel | seriea-2023-24-lazio-ivanprovedel | GK/B+/7 -> GK/A-/4
+Łukasz Skorupski | seriea-2023-24-bologna-ukaszskorupski | GK/A-/4 -> GK/A-/5
+Marco Carnesecchi | seriea-2023-24-atalanta-marcocarnesecchi | GK/A-/5 -> GK/A-/6
+Mile Svilar | seriea-2023-24-roma-milesvilar | GK/B+/8 -> GK/B+/7
+Pietro Terracciano | seriea-2023-24-fiorentina-pietroterracciano | GK/B+/6 -> GK/B+/8
+Juan Musso | seriea-2023-24-atalanta-juanmusso | GK/B/10 -> GK/B+/9
+Rui Patrício | seriea-2023-24-roma-ruipatricio | GK/B/9 -> GK/B/10
+Mattia Perin | seriea-2023-24-juventus-mattiaperin | GK/B/16 -> GK/B/11
+Emil Audero | seriea-2023-24-inter-emilaudero | GK/B/15 -> GK/B/13
+Christos Mandas | seriea-2023-24-lazio-christosmandas | GK/B/11 -> GK/C+/14
+Federico Ravaglia | seriea-2023-24-bologna-federicoravaglia | GK/B/13 -> GK/C+/15
+Oliver Christensen | seriea-2023-24-fiorentina-oliverchristensen | GK/B/14 -> GK/C+/16
+Benjamin Pavard | seriea-2023-24-inter-benjaminpavard | CB/A-/10 -> CB/A/3
+Francesco Acerbi | seriea-2023-24-inter-francescoacerbi | CB/A-/8 -> CB/A/4
+Riccardo Calafiori | seriea-2023-24-bologna-riccardocalafiori | CB/A/3 -> CB/A/5
+Fikayo Tomori | seriea-2023-24-milan-fikayotomori | CB/A-/9 -> CB/A-/6
+Gianluca Mancini | seriea-2023-24-roma-gianlucamancini | CB/A-/4 -> CB/A-/7
+Danilo Luiz da Silva | seriea-2023-24-juventus-daniloluizdasilva | CB/B+/13 -> CB/A-/8
+Giorgio Scalvini | seriea-2023-24-atalanta-giorgioscalvini | CB/A-/6 -> CB/A-/9
+Berat Djimsiti | seriea-2023-24-atalanta-beratdjimsiti | CB/A-/5 -> CB/A-/10
+Sam Beukema | seriea-2023-24-bologna-sambeukema | CB/B+/12 -> CB/B+/11
+Federico Gatti | seriea-2023-24-juventus-federicogatti | CB/B+/11 -> CB/B+/12
+Stefan de Vrij | seriea-2023-24-inter-stefandevrij | CB/B+/23 -> CB/B+/13
+Lucas Martínez Quarta | seriea-2023-24-fiorentina-lucasmartinezquarta | CB/A-/7 -> CB/B+/14
+Alessio Romagnoli | seriea-2023-24-lazio-alessioromagnoli | CB/B+/16 -> CB/B+/15
+Sead Kolašinac | seriea-2023-24-atalanta-seadkolasinac | CB/B+/17 -> CB/B+/16
+Jhon Lucumí | seriea-2023-24-bologna-jhonlucumi | CB/B+/20 -> CB/B+/17
+Diego Llorente | seriea-2023-24-roma-diegollorente | CB/B+/14 -> CB/B+/18
+Nikola Milenković | seriea-2023-24-fiorentina-nikolamilenkovic | CB/B+/15 -> CB/B+/19
+Evan Ndicka | seriea-2023-24-roma-evanndicka | CB/B+/18 -> CB/B+/20
+Isak Hien | seriea-2023-24-atalanta-isakhien | CB/B+/25 -> CB/B+/21
+Luca Ranieri | seriea-2023-24-fiorentina-lucaranieri | CB/B+/19 -> CB/B+/22
+Mario Gila | seriea-2023-24-lazio-mariogila | CB/B+/21 -> CB/B+/23
+Malick Thiaw | seriea-2023-24-milan-malickthiaw | CB/B+/22 -> CB/B/24
+Matteo Gabbia | seriea-2023-24-milan-matteogabbia | CB/B+/24 -> CB/B/25
+Dean Huijsen | seriea-2023-24-roma-deanhuijsen | CB/B/28 -> CB/C+/29
+Carlos Augusto | seriea-2023-24-inter-carlosaugusto | LB/B+/7 -> LB/B+/4
+Adam Marušić | seriea-2023-24-lazio-adammarusic | LB/B+/4 -> LB/B+/6
+Victor Kristiansen | seriea-2023-24-bologna-victorkristiansen | LB/B+/6 -> LB/B+/7
+Filip Kostić | seriea-2023-24-juventus-filipkostic | LB/B/9 -> LB/B+/8
+Angeliño | seriea-2023-24-roma-angelino | LB/B+/8 -> LB/B+/9
+Leonardo Spinazzola | seriea-2023-24-roma-leonardospinazzola | LB/B/11 -> LB/B/10
+Fabiano Parisi | seriea-2023-24-fiorentina-fabianoparisi | LB/B/10 -> LB/B/11
+Samuel Iling-Junior | seriea-2023-24-juventus-samuelilingjunior | LB/B/14 -> LB/C+/14
+Matteo Darmian | seriea-2023-24-inter-matteodarmian | RB/B+/3 -> RB/A-/1
+Denzel Dumfries | seriea-2023-24-inter-denzeldumfries | RB/B+/7 -> RB/A-/2
+Andrea Cambiaso | seriea-2023-24-juventus-andreacambiaso | RB/A-/1 -> RB/A-/3
+Stefan Posch | seriea-2023-24-bologna-stefanposch | RB/B+/2 -> RB/B+/4
+Davide Calabria | seriea-2023-24-milan-davidecalabria | RB/B+/4 -> RB/B+/6
+Alessandro Florenzi | seriea-2023-24-milan-alessandroflorenzi | RB/B+/8 -> RB/B+/7
+Michael Kayode | seriea-2023-24-fiorentina-michaelkayode | RB/B+/6 -> RB/B+/8
+Dodô | seriea-2023-24-fiorentina-dodo | RB/B/16 -> RB/B/10
+Elseid Hysaj | seriea-2023-24-lazio-elseidhysaj | RB/B/13 -> RB/B/11
+Hans Hateboer | seriea-2023-24-atalanta-hanshateboer | RB/B/14 -> RB/B/12
+Rasmus Kristensen | seriea-2023-24-roma-rasmuskristensen | RB/B/10 -> RB/B/13
+Lorenzo De Silvestri | seriea-2023-24-bologna-lorenzodesilvestri | RB/B/15 -> RB/B/14
+Rick Karsdorp | seriea-2023-24-roma-rickkarsdorp | RB/B/11 -> RB/B/15
+Timothy Weah | seriea-2023-24-juventus-timothyweah | RB/B/12 -> RB/B/16
+Marten de Roon | seriea-2023-24-atalanta-martenderoon | DM/A-/4 -> DM/A/2
+Manuel Locatelli | seriea-2023-24-juventus-manuellocatelli | DM/B+/5 -> DM/A-/4
+Leandro Paredes | seriea-2023-24-roma-leandroparedes | DM/A-/2 -> DM/A-/5
+Ismaël Bennacer | seriea-2023-24-milan-ismaelbennacer | DM/B+/8 -> DM/B+/6
+Arthur Melo | seriea-2023-24-fiorentina-arthurmelo | DM/B+/6 -> DM/B+/8
+Kristjan Asllani | seriea-2023-24-inter-kristjanasllani | DM/B/12 -> DM/B/11
+Nikola Moro | seriea-2023-24-bologna-nikolamoro | DM/B/11 -> DM/B/12
+Nicolò Barella | seriea-2023-24-inter-nicolobarella | CM/A+/1 -> CM/S/1
+Henrikh Mkhitaryan | seriea-2023-24-inter-henrikhmkhitaryan | CM/A-/4 -> CM/A/2
+Éderson | seriea-2023-24-atalanta-ederson | CM/A/2 -> CM/A/3
+Luis Alberto | seriea-2023-24-lazio-luisalberto | CM/A/3 -> CM/A/4
+Adrien Rabiot | seriea-2023-24-juventus-adrienrabiot | CM/A-/6 -> CM/A/5
+Tijjani Reijnders | seriea-2023-24-milan-tijjanireijnders | CM/A-/5 -> CM/A-/6
+Bryan Cristante | seriea-2023-24-roma-bryancristante | CM/B+/7 -> CM/A-/7
+Weston McKennie | seriea-2023-24-juventus-westonmckennie | CM/B+/8 -> CM/A-/8
+Davide Frattesi | seriea-2023-24-inter-davidefrattesi | CM/B+/15 -> CM/B+/10
+Mario Pašalić | seriea-2023-24-atalanta-mariopasalic | CM/B+/12 -> CM/B+/11
+Michel Aebischer | seriea-2023-24-bologna-michelaebischer | CM/B+/10 -> CM/B+/12
+Alfred Duncan | seriea-2023-24-fiorentina-alfredduncan | CM/B+/11 -> CM/B+/13
+Edoardo Bove | seriea-2023-24-roma-edoardobove | CM/B+/13 -> CM/B+/14
+Giovanni Fabbian | seriea-2023-24-bologna-giovannifabbian | CM/B+/14 -> CM/B+/15
+Houssem Aouar | seriea-2023-24-roma-houssemaouar | CM/B/20 -> CM/C+/20
+Lewis Ferguson | seriea-2023-24-bologna-lewisferguson | CAM/A/3 -> CAM/A/2
+Lorenzo Pellegrini | seriea-2023-24-roma-lorenzopellegrini | CAM/A-/5 -> CAM/A/3
+Ruben Loftus-Cheek | seriea-2023-24-milan-rubenloftuscheek | CAM/B+/6 -> CAM/B+/5
+Aleksey Miranchuk | seriea-2023-24-atalanta-alekseymiranchuk | CAM/B+/7 -> CAM/B+/6
+Antonín Barák | seriea-2023-24-fiorentina-antoninbarak | CAM/B/8 -> CAM/B/7
+Mattia Zaccagni | seriea-2023-24-lazio-mattiazaccagni | LW/B+/2 -> LW/A-/2
+Stephan El Shaarawy | seriea-2023-24-roma-stephanelshaarawy | LW/B/5 -> LW/B+/4
+Noah Okafor | seriea-2023-24-milan-noahokafor | LW/B+/4 -> LW/B+/5
+Christian Kouamé | seriea-2023-24-fiorentina-christiankouame | LW/B/7 -> LW/B/6
+Riccardo Sottil | seriea-2023-24-fiorentina-riccardosottil | LW/B/6 -> LW/B/7
+Pedro Rodríguez | seriea-2023-24-lazio-pedrorodriguez | LW/B-/9 -> LW/B/8
+Kacper Urbański | seriea-2023-24-bologna-kacperurbanski | LW/B/8 -> LW/C+/9
+Nicolás González | seriea-2023-24-fiorentina-nicolasgonzalez | RW/A-/3 -> RW/A/3
+Felipe Anderson | seriea-2023-24-lazio-felipeanderson | RW/B+/4 -> RW/A-/4
+Gustav Isaksen | seriea-2023-24-lazio-gustavisaksen | RW/B/7 -> RW/B/6
+Jonathan Ikoné | seriea-2023-24-fiorentina-jonathanikone | RW/B/6 -> RW/B/7
+Paulo Dybala | seriea-2023-24-roma-paulodybala | CAM/A+/2 -> ST/A+/2
+Dušan Vlahović | seriea-2023-24-juventus-dusanvlahovic | ST/A+/2 -> ST/A+/3
+Marcus Thuram | seriea-2023-24-inter-marcusthuram | ST/A/3 -> ST/A+/4
+Joshua Zirkzee | seriea-2023-24-bologna-joshuazirkzee | ST/A/4 -> ST/A/7
+Romelu Lukaku | seriea-2023-24-roma-romelulukaku | ST/A-/8 -> ST/A/8
+Gianluca Scamacca | seriea-2023-24-atalanta-gianlucascamacca | ST/A/7 -> ST/A-/9
+Charles De Ketelaere | seriea-2023-24-atalanta-charlesdeketelaere | ST/A-/9 -> ST/A-/10
+Federico Chiesa | seriea-2023-24-juventus-federicochiesa | ST/A-/10 -> ST/A-/11
+Ciro Immobile | seriea-2023-24-lazio-ciroimmobile | ST/B+/11 -> ST/B+/12
+Marko Arnautović | seriea-2023-24-inter-markoarnautovic | ST/B/18 -> ST/B+/14
+Lucas Beltrán | seriea-2023-24-fiorentina-lucasbeltran | ST/B+/12 -> ST/B+/15
+Luka Jović | seriea-2023-24-milan-lukajovic | ST/B/16 -> ST/B/17
+Valentín Castellanos | seriea-2023-24-lazio-valentincastellanos | ST/B/14 -> ST/B/18
+Kenan Yıldız | seriea-2023-24-juventus-kenanyldz | ST/B+/13 -> ST/B/19
+Andrea Belotti | seriea-2023-24-roma-andreabelotti | ST/B/17 -> ST/B/20
+M'Bala Nzola | seriea-2023-24-fiorentina-mbalanzola | ST/B/15 -> ST/B/21
+Santiago Castro | seriea-2023-24-bologna-santiagocastro | ST/B/19 -> ST/C+/22
+포지션 변경: Paulo Dybala CAM -> ST (원 전술 역할 SS/right inside forward 유지; Mourinho 3-5-2와 De Rossi 전술의 중앙 지향 자유 공격수, 일반 10번으로 고정하지 않음). 다른 선수의 기존 주 포지션 유지. LB/RB는 3백의 LWB/RWB 포함. Chiesa/Lookman/De Ketelaere/Yıldız는 실제 2선 공격수 또는 투톱 파트너이므로 ST 분류 유지. Cambiaso 양쪽 가능하나 대표 Juventus RWB 유지. Calafiori는 Bologna 중앙 수비. Ferguson은 고급 mezzala/10번이므로 CAM, Luis Alberto는 4-3-3 mezzala CM.
+신규 후보 (확정 데이터; minutes는 FBref 정의, 출처별 소폭 차이 가능; 누락된 수치 null/미확인 유지):
+{"id":"seriea-2023-24-inter-yannbisseck","nameOriginal":"Yann Aurel Bisseck","nameKo":"얀 비세크","born":"2000-11-29","club":"inter","clubNameOriginal":"FC Internazionale Milano","position":"CB","originalTacticalRole":"RCB","role":"backup","leagueAppearances":16,"leagueStarts":9,"leagueMinutes":904,"leagueGoals":2,"leagueAssists":0,"sources":["https://fbref.com/en/players/3963c25b/Yann-Aurel-Bisseck","https://www.inter.it/en/news/official-lineups-bologna-inter-serie-a-23-24"],"clubId":"inter","name":"Yann Aurel Bisseck","originalName":"Yann Aurel Bisseck","starts":9,"tier":"B","displayTier":"B","rank":28,"assessmentRationale":"파바르의 우측 센터백 직접 대안; 전진 및 공중볼 기여, 직전 Aarhus 경험과 리그 차이 고려 B."}
+{"id":"seriea-2023-24-inter-alexissanchez","nameOriginal":"Alexis Sánchez","nameKo":"알렉시스 산체스","born":"1988-12-19","club":"inter","clubNameOriginal":"FC Internazionale Milano","position":"ST","originalTacticalRole":"SS","role":"backup","leagueAppearances":23,"leagueStarts":6,"leagueMinutes":763,"leagueGoals":2,"leagueAssists":5,"sources":["https://fbref.com/en/players/2c0f8e9e/Alexis-Sanchez","https://www.inter.it/en/news/official-lineups-bologna-inter-serie-a-23-24"],"clubId":"inter","name":"Alexis Sánchez","originalName":"Alexis Sánchez","starts":6,"tier":"B+","displayTier":"B+","rank":13,"assessmentRationale":"두 번째 공격수 직접 대안. 제한된 현 시즌 출전에도 5도움, 직전 Marseille 리그 14골, 21/22 Inter 5골로 B+."}
+{"id":"seriea-2023-24-juventus-arkadiuszmilik","nameOriginal":"Arkadiusz Milik","nameKo":"아르카디우시 밀리크","born":"1994-02-28","club":"juventus","clubNameOriginal":"Juventus FC","position":"ST","originalTacticalRole":"CF","role":"backup","leagueAppearances":32,"leagueStarts":7,"leagueMinutes":919,"leagueGoals":4,"sources":["https://fbref.com/en/squads/e0652b02/2023-2024/Juventus-Stats","https://jacademy.juventus.com/en/teams/first-team-men/squad/arkadiusz-milik"],"clubId":"juventus","name":"Arkadiusz Milik","originalName":"Arkadiusz Milik","starts":7,"tier":"B","displayTier":"B","rank":16,"assessmentRationale":"블라호비치의 직접적인 중앙 9번 대안. 이전 Marseille/Juventus 득점력 반영 B."}
+{"id":"seriea-2023-24-juventus-hansnicolussicaviglia","nameOriginal":"Hans Nicolussi Caviglia","nameKo":"한스 니콜루시 카빌리아","born":"2000-06-18","club":"juventus","clubNameOriginal":"Juventus FC","position":"DM","originalTacticalRole":"regista","role":"backup","leagueAppearances":8,"leagueStarts":3,"leagueMinutes":268,"leagueGoals":0,"leagueAssists":1,"sources":["https://fbref.com/en/squads/e0652b02/2023-2024/Juventus-Stats","https://www.datasport.it/calcio/calciatori/Nicolussi-caviglia-Hans-10254.html"],"clubId":"juventus","name":"Hans Nicolussi Caviglia","originalName":"Hans Nicolussi Caviglia","starts":3,"tier":"C+","displayTier":"C+","rank":13,"assessmentRationale":"로카텔리의 실제 직접 대체 슬롯. 출전 제한 및 이전 하위 리그 경험을 감안한 C+."}
+후보 제외 없음. 명백한 누락인 Inter RCB Bisseck 및 SS Sánchez, Juventus CF Milik 및 regista Nicolussi Caviglia 추가. 최종 Inter 20, Milan 19, Juventus 19, Atalanta 18, Bologna 20, Roma 19, Lazio 20, Fiorentina 20 (합 155), 팀 cap 22 이내. 저출전 Iling-Junior, Bakker, Castro, Huijsen은 실제 해당 슬롯 교대 자원이므로 보존; 출전이 제한되어 C+ 등으로 평가. Roma Belotti는 전반기 실제 Lukaku 대안으로 유지, Azmoun은 동 슬롯 후보 중 선발/이전 활약 비교 시 추가할 명백한 우위 없음. Bologna Odgaard는 우측과 중앙의 혼용, Ndoye/Orsolini/Castro의 기존 후보를 대체할 명백한 근거 부족; 정원 기계적 충족 금지. 타 팀 등록만 한 선수 미추가.
+감독 최종 (ID | 이름 | 팀 | 티어 | 순위 | 실제 지휘/근거):
+m-club-18869ee112f5ac18 | Thiago Motta | bologna | S | 1 | 38경기 68점, 5위. 전력 대비 최대 초과 성과, 4-2-3-1/4-3-3 유동적 후방 구성, Calafiori 전진과 Zirkzee 연계, Ferguson의 침투 활용. Best Manager.
+m-club-0efc689b4d5df66a | Simone Inzaghi | inter | S | 2 | 38경기 94점, 89득점 22실점. 3-5-2의 센터백·윙백 교환 및 regista 활용, 공격수 재구성 성공. 공식 최우수 감독이나 전력 대비 초과 성과에서 Motta 근소 우위.
+m-club-dfc38fc8841161f6 | Gian Piero Gasperini | atalanta | A+ | 3 | 38경기 69점, 72득점. 대인 압박과 3-4-2-1 유동적 전방, Koopmeiners 및 De Ketelaere의 활용. 리그 11패의 일관성 한계. 유럽 결과 미가산.
+m-club-b8a34559689883e4 | Daniele De Rossi | roma | A | 4 | 18경기 34점. 4-3-3 전환, 중원과 Dybala의 연결 및 전진 압박으로 경기력 반등; 표본과 후반기 기복 고려.
+m-club-7edca8e137c8c932 | Stefano Pioli | milan | A- | 5 | 38경기 75점, 76득점. Pulisic 및 Reijnders 적응과 공격 생산성은 우수, 수비 49실점과 전환 구조 약점.
+m-club-5f099aa04d24b865 | Massimiliano Allegri | juventus | B+ | 6 | 36경기 67점. 3-5-2 수비 조직, 전반기 경쟁 및 젊은 선수 기용; 후반기 장기 부진과 공격 전개 한계.
+m-club-8fa15853c1a63f20 | Vincenzo Italiano | fiorentina | B+ | 7 | 38경기 60점. 4-2-3-1 점유와 적극적 압박, 공격 패턴 다양화; 결정력과 수비 전환의 기복.
+m-club-8a9ae4ae753784b4 | Maurizio Sarri | lazio | B- | 8 | 28경기 40점. 4-3-3 조직적 빌드업과 압박 기조, 핵심 자원 이탈 이후 중원 및 공격 생산성 저하.
+m-club-b66b6977e5e3ad7d | José Mourinho | roma | B- | 9 | 20경기 29점. 3백의 수비·직접 전개와 핵심 공격수 활용에도 리그 기대치 미달, 공격 연결 및 경기 지배력 한계.
+기존 통합 감독 비교: Motta S1 유지, Inzaghi S2 유지, Gasperini A+3 유지, De Rossi A4 유지, Pioli A5->A-5, Allegri B+7->B+6, Italiano B+6->B+7, Sarri C+8->B-8, Mourinho C+9->B-9. 시즌 evaluations 빈 배열에 9명 최초 생성. Best Manager 플래그 Motta만 true. 제외 기록: Lazio Igor Tudor m-club-f1a6587075c56d2c 9경기; Juventus Paolo Montero m-club-d48b9a68acf75584 2경기; Lazio Giovanni Martusciello m-club-eebf7a9d0c3046a5 1경기. 실제 경기 기록 보존, 순위/티어 없음. World Manager 기존 통합 결과 불변.
+대표 포메이션: 3-5-2 (Inter/Juventus 대표 전술, Atalanta와 Roma 전반기 유사 3백). 전술적 적합성을 위해 두 명의 주전 중앙 공격수 중 Dybala는 자유 SS, Lautaro는 주득점원. Pavard는 RCB, Bremer는 중앙 대인 수비, Bastoni는 LCB; Dimarco와 Darmian은 폭과 비대칭적 균형. Koopmeiners는 원 주 포지션 CAM이나 실제 공격적 mezzala를 활용해 LCM; Barella RCM, Çalhanoğlu regista. GK Sommer의 현재 시즌 및 전개, Maignan과 Szczęsny의 3년 기록을 비교.
+Best XI (슬롯 | 선수 ID | 주 포지션 | 티어 | 순위):
+GK | seriea-2023-24-inter-yannsommer | GK | A+ | 1
+LCB | seriea-2023-24-inter-alessandrobastoni | CB | S | 1
+CB | seriea-2023-24-juventus-gleisonbremer | CB | A+ | 2
+RCB | seriea-2023-24-inter-benjaminpavard | CB | A | 3
+LWB | seriea-2023-24-inter-federicodimarco | LB | A+ | 1
+RWB | seriea-2023-24-inter-matteodarmian | RB | A- | 1
+DM | seriea-2023-24-inter-hakancalhanoglu | DM | S | 1
+RCM | seriea-2023-24-inter-nicolobarella | CM | S | 1
+LCM | seriea-2023-24-atalanta-teunkoopmeiners | CAM | A+ | 1
+SS | seriea-2023-24-roma-paulodybala | ST | A+ | 2
+ST | seriea-2023-24-inter-lautarojaviermartinez | ST | S | 1
+Best Manager: Thiago Motta | m-club-18869ee112f5ac18 | Bologna | S | 1.
+Competition Top Class: 56명 (S/A+/A/A-). 신규 9명, 이탈 1명.
+TOP ADD seriea-2023-24-lazio-ivanprovedel | Ivan Provedel | B+ -> A-
+TOP ADD seriea-2023-24-juventus-daniloluizdasilva | Danilo Luiz da Silva | B+ -> A-
+TOP ADD seriea-2023-24-inter-matteodarmian | Matteo Darmian | B+ -> A-
+TOP ADD seriea-2023-24-inter-denzeldumfries | Denzel Dumfries | B+ -> A-
+TOP ADD seriea-2023-24-juventus-manuellocatelli | Manuel Locatelli | B+ -> A-
+TOP ADD seriea-2023-24-roma-bryancristante | Bryan Cristante | B+ -> A-
+TOP ADD seriea-2023-24-juventus-westonmckennie | Weston McKennie | B+ -> A-
+TOP ADD seriea-2023-24-lazio-mattiazaccagni | Mattia Zaccagni | B+ -> A-
+TOP ADD seriea-2023-24-lazio-felipeanderson | Felipe Anderson | B+ -> A-
+TOP REMOVE seriea-2023-24-fiorentina-lucasmartinezquarta | Lucas Martínez Quarta | A- -> B+
+World Collection 후보 자격: 위 TOP ADD는 Serie A source eligibility 추가, TOP REMOVE는 해당 대회 source eligibility 제거(타 대회 근거 유지 시 전체 후보 제거 금지). 2023-24 World index에는 현재 seriea 별도 sourceEligibilityByCompetition 키가 없으므로 최종 Top Class 전체의 해당 시즌 경쟁대회 근거를 기록; 기존 후보 및 선정과 순위 자체는 변경하지 않는다. Dybala 포지션 변경은 해당 대회 참조에만 반영하고 World primaryPosition 자동 변경 금지. 신규 4명은 모두 비Top. World Class / World Best XI / Hall of Fame / World Manager 통합 평가 변경 금지.
+주요 판단: Lautaro 24골과 직전 두 시즌 리그 각 21골 및 연계 능력, 공식 시즌 MVP; Çalhanoğlu는 후방 전개의 중심과 수비 균형 및 공식 MF상 (13골 중 다수 PK를 감안), Bastoni는 빌드업 및 전진 수비·공식 수비수상, Barella는 3시즌 공수 영향력으로 S. Bremer의 21/22 Torino 및 Juventus 두 시즌 대인 수비는 A+, Pavard의 Bayern 기여 및 Inter RCB 기여 A, Acerbi는 Lazio/Inter 최근 3년 안정성 A, Calafiori는 23/24 Opta/AIC 선정과 전진 수비 탁월하나 직전 두 시즌 최고 레벨의 표본 부족으로 A. Sommer의 34선발·클린시트와 과거 Bundesliga 기여, Maignan의 21/22 최고 수준과 이후 부상, Szczęsny의 안정성은 A+; Provedel 22/23 강세와 23/24 기여 A-, Svilar는 뛰어난 후반기 선방에도 15선발 및 과거 표본 제한 B+. Theo와 Dimarco 모두 A+, Theo는 3년 지속성, Dimarco는 23/24 윙백 창출 및 AIC 선정으로 근소 앞섬. Darmian의 전술적 다재성과 꾸준함, Dumfries의 공격력, Cambiaso의 양쪽 전개가 A-이나 Torino Bellanova는 구단 자격 미충족. De Roon은 지속적인 수비 균형과 커버 A, Locatelli는 유의미한 3년 주전 기여 A-. Mkhitaryan의 35선발 및 연결·공수 균형 A, Rabiot의 22/23 8골과 현재 5골 및 커버 A, Éderson은 23/24 압박 회피와 전환 A. Koopmeiners의 12골 및 22/23 10골, 전술적 유연성 A+. Ferguson은 6골과 직전 7골, 중원 침투·압박 A. Leão는 21/22 MVP 및 22/23 15골, 이번 9골 및 도움 9개로 A+이나 23/24 일관성 제한. Pulisic 12골과 전진/창출 A, Orsolini는 10골과 전년 11골 A, Nicolás González는 12골과 이전 시즌의 생산성 A, Felipe Anderson은 현재 및 이전 두 시즌 지속적 기여 A-. Dybala 13골·9도움과 직전 12골 및 21/22 10골, 다재성·부상 절충 A+. Vlahović 16골 및 공식 FW상과 이전 두 시즌 득점 A+, Thuram 13골과 전술적 연계 및 22/23 Gladbach 활약 A+, Giroud 15골·전 13/11골 A, Lookman 11골과 전 13골 A, Zirkzee 11골·공식 U23상 및 연계 A이나 이전 표본 부족, Lukaku는 13골과 이전 Inter/Chelsea 기여 A. Scamacca 12골에도 출전 변동 및 West Ham 시즌 제한 A-, De Ketelaere는 반등과 Brugge 과거 활약 A-, Chiesa는 현 시즌 9골과 앞선 부상 기간 A-. Immobile의 21/22 27골 및 22/23 12골에도 현 시즌 7골과 출전 감소로 B+. 낮은 출전 후보는 역할 및 최근 3시즌 기여 기준으로 평가하며 자료 누락 자체를 부진으로 간주하지 않았다. 모든 이전 시즌 개별 수치, 경기별 포지션 및 평점은 독립 재검증하지 않았음. 사실 확인과 전문적 판단을 구분; 후속 커리어 제외.
+실제 확인한 공동 출처 URL:
+https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/
+https://www.uefa.com/uefaconferenceleague/history/seasons/2025/clubs/
+https://www.rsssf.org/tablesi/ital2024.html
+https://fbref.com/en/comps/11/2023-2024/2023-2024-Serie-A-Stats
+https://fbref.com/en/comps/11/2023-2024/stats/2023-2024-Serie-A-Stats
+https://fbref.com/en/comps/11/2022-2023/stats/2022-2023-Serie-A-Stats
+https://fbref.com/en/comps/11/2021-2022/2021-2022-Serie-A-Stats
+https://www.fantacalcio.it/statistiche-serie-a/2023-24
+https://sport.sky.it/calcio/serie-a/2024/05/27/serie-a-2023-2024-top-11-migliori-giocatori-opta
+https://football-italia.net/football-italia-writers-serie-a-xi-2023-24/
+https://www.assocalciatori.it/news/gran-gal%C3%A0-del-calcio-aic-2024-tutti-i-vincitori
+https://www.aa.com.tr/en/sports/inters-martinez-named-best-overall-player-in-italian-serie-a-calhanoglu-receives-best-midfielder-award-for-2023-24-/3229866
+https://www.theguardian.com/football/article/2024/jun/06/imperious-inter-show-mourinho-and-allegri-the-door-serie-a-season-review
+https://www.theguardian.com/football/blog/2023/jun/15/its-the-bandinis-2023-the-complete-serie-a-season-review
+https://theanalyst.com/articles/thiago-motta-bologna-transformation
+https://www.inter.it/en/news/simone-inzaghi-best-coach-serie-a-23-24?platform=app
+https://football-italia.net/serie-a-team-of-year-award-nominees-announced/
+https://fbref.com/en/squads/d609edc0/2023-2024/c11/Internazionale-Stats-Serie-A
+https://fbref.com/en/squads/cf74a709/2023-2024/Roma-Stats
+https://fbref.com/en/players/3963c25b/Yann-Aurel-Bisseck
+https://www.inter.it/en/news/official-lineups-bologna-inter-serie-a-23-24
+https://fbref.com/en/players/2c0f8e9e/Alexis-Sanchez
+https://fbref.com/en/squads/e0652b02/2023-2024/Juventus-Stats
+https://jacademy.juventus.com/en/teams/first-team-men/squad/arkadiusz-milik
+https://www.datasport.it/calcio/calciatori/Nicolussi-caviglia-Hans-10254.html
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/seriea-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/managers/seriea-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/player-master.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/docs/WORLD_ARCHIVE_SCHEMA.md
+수정 전담 GPT 지시: 1 최신 main과 확정 수정사항 대조. 2 확정값만 반영, 재평가 금지. 3 관련 데이터 및 기존 메타/티어 분포/후보 수/Best XI와 감독 평가 동기화. 4 기존 정상 데이터와 타 대회 보호. 5 정합성, 티어, 연속 순위, XI 11인 및 감독 검증. 6 테스트. 7 커밋 및 PR 생성. 8 main 병합. 9 기존 GitHub Pages 배포 방식으로 배포. 10 실제 반영 및 배포 결과 확인. 확인되지 않은 경기별 기록 임의 생성 금지.

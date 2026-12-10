@@ -1,6 +1,9 @@
 // Structure-only audit, separate from third-party historical source/3-season qualitative audits.
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2017-18')) {
+
 const d=JSON.parse(readFileSync('data/seriea-2017-18.json','utf8'));
 const p=d.players||[],problems=[],ok=(cond,msg)=>{if(!cond)problems.push(msg)};
 const clubs=['juventus','napoli','roma','inter','lazio','milan','atalanta'];
@@ -80,3 +83,5 @@ ok(p.some(x=>x.nameOriginal==='Franck Kessié'&&x.club==='milan')&&!p.some(x=>x.
 ok(p.some(x=>x.nameOriginal==='Ciro Immobile'&&x.leagueGoals===29)&&p.some(x=>x.nameOriginal==='Mauro Icardi'&&x.leagueGoals===29),'co-leading scorers 29');
 if(problems.length){console.error('FAIL Serie A 2017-18 draft structural validation\n'+problems.join('\n'));process.exit(1)}
 console.log('PASS Serie A 2017-18 DRAFT: 7 actual 2018-19 UEFA clubs, 123 nominees, 77 starting roles, 46 reserves, 10 ranked position groups, 25 World/56 League Top, 56 detailed individual player reasons, 4-3-3 Best XI. Independent 3-season historical review remains incomplete.');
+
+}

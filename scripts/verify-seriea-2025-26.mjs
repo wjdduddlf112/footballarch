@@ -1,6 +1,9 @@
 // Independent source-led DRAFT structure check for Serie A 2025-26
 // Run from repository root: node scripts/verify-seriea-2025-26.mjs
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2025-26')) {
+
 const load=p=>JSON.parse(readFileSync(p,"utf8"));
 const d=load("data/seriea-2025-26.json");
 const archive=load("data/seriea-standings-verified-1999-2026.json");
@@ -75,3 +78,5 @@ for(const x of d.bestXi){
 }
 if(errors.length){console.error("Serie A 2025-26 DRAFT structure validation FAILED:\n- "+errors.join("\n- "));process.exit(1)}
 console.log(JSON.stringify({passed:true,season:d.meta.season,clubCount:d.qualifiers.length,playerCount:d.players.length,all10Positions:true,tiers:dist,worldClass:d.meta.worldClassCount,leagueTopClass:d.meta.leagueTopClassCount,clubStarters:11,xi:d.bestXi.length,standingsPreserved:true,review:d.meta.status,sourceLimit:"current-year one-source; prior two years not independently audited"},null,2));
+
+}

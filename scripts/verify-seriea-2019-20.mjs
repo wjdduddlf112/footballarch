@@ -1,6 +1,9 @@
 // Run from project root: node scripts/verify-seriea-2019-20.mjs
 // Structural/data consistency check, not a certification of independently checked historical stats.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2019-20')) {
+
 const d=JSON.parse(readFileSync("data/seriea-2019-20.json","utf8"));
 const archive=JSON.parse(readFileSync("data/seriea-standings-verified-1999-2026.json","utf8"));
 const e=[], eligible=["juventus","inter","atalanta","lazio","roma","milan","napoli"], positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"], tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -34,3 +37,5 @@ if(d.meta.previousYearGaps!==d.players.length*2-verifiedPrevious)e.push("histori
 const distribution=Object.fromEntries(tiers.map(t=>[t,d.players.filter(p=>p.tier===t).length]));
 console.log(JSON.stringify({season:d.meta.season,qualifiedClubs:d.qualifiers.length,players:d.players.length,worldClass:distribution.S+distribution["A+"],leagueTop:distribution.S+distribution["A+"]+distribution.A+distribution["A-"],historicalGaps:d.meta.previousYearGaps,errors:e},null,2));
 if(e.length)process.exitCode=1;
+
+}

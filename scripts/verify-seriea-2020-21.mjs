@@ -1,6 +1,9 @@
 // Run from repository root: node scripts/verify-seriea-2020-21.mjs
 // Structure, eligibility, identity and arithmetic checks. Does NOT certify historical facts or player grades.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2020-21')) {
+
 const d=JSON.parse(readFileSync("data/seriea-2020-21.json","utf8"));
 const original=JSON.parse(readFileSync("data/seriea-standings-verified-1999-2026.json","utf8"));
 const eligible=["inter","milan","atalanta","juventus","napoli","lazio","roma"];
@@ -45,3 +48,5 @@ if(missing!==d.meta.previousYearGaps)errors.push("year gap metadata incorrect");
 const distribution=Object.fromEntries(tiers.map(t=>[t,d.players.filter(p=>p.tier===t).length]));
 console.log(JSON.stringify({season:d.meta.season,eligible:d.qualifiers.length,candidates:d.players.length,worldClass:distribution.S+distribution["A+"],leagueTop:distribution.S+distribution["A+"]+distribution.A+distribution["A-"],missingPriorSeasonSlots:missing,errors},null,2));
 if(errors.length)process.exitCode=1;
+
+}
