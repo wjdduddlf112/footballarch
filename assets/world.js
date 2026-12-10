@@ -12,7 +12,7 @@ const selector = document.getElementById("world-season");
 const seasonButtons = [...document.querySelectorAll("[data-world-season-step]")];
 let availableSeasons = [];
 let db, teams, season, view, position = "ALL";
-let worldClassReview;
+let worldClassReview, worldClassReview2;
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
 const team = label => teamMarkup(club(label), season,{link:true});
 const person = id => db.players[id] || {};
@@ -92,13 +92,13 @@ function draw() {
     loadManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
-  const review = worldClassReview?.seasons?.[season];
+  const review = worldClassReview?.seasons?.[season] ?? worldClassReview2?.seasons?.[season];
   const classRankings = review?.rankings ?? worldClass.rankings;
   const className = row => review
     ? (db.players[row.playerId] ? name(row.playerId) : escape(originalLabel(row.nameOriginal)))
     : name(row.playerId);
   const classBorn = row => review ? row.born : person(row.playerId).born;
-  const reviewNotice = review ? '<p class="small muted">독립 평가 1차 반영 · World Class만 갱신 · Best XI 및 명예의 전당은 기존 자료 유지</p>' : '';
+  const reviewNotice = review ? '<p class="small muted">독립 평가 단계별 반영 · World Class만 갱신 · Best XI 및 명예의 전당은 기존 자료 유지</p>' : '';
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>
     `<button type="button" class="pill ${pos === position ? "active" : ""}" data-world-pos="${pos}" aria-pressed="${pos === position}">${pos === "ALL" ? "전체" : pos}</button>`).join("")}</div>`;
   const groups = (position === "ALL" ? positions : [position]).map(pos => {
@@ -113,8 +113,9 @@ try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
   // A manager deep link can fetch its data alongside the season selector.
   if (managerView) import("./manager-world.mjs?v=20261209-tier").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
-  [db, worldClassReview] = await Promise.all([readJson("./data/world-index.json"),readJson("./data/world-class-review.json").catch(() => null),managerView || loadTeams(),loadEmblems()]);
+  [db, worldClassReview, worldClassReview2] = await Promise.all([readJson("./data/world-index.json"),readJson("./data/world-class-review.json").catch(() => null),readJson("./data/world-class-review-2.json").catch(() => null),managerView || loadTeams(),loadEmblems()]);
   if (worldClassReview?.schema !== "football-archive-world-class-review-v1") worldClassReview = null;
+  if (worldClassReview2?.schema !== "football-archive-world-class-review-v1") worldClassReview2 = null;
   availableSeasons = Object.keys(db.seasons).sort();
   selector.innerHTML = availableSeasons.slice().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));
