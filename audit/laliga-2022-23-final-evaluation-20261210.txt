@@ -1,0 +1,374 @@
+STATUS: COMPLETE
+대회: laliga / La Liga 2022-23
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: 788d42c6007acde4d3281f6fbe3a122484cc122f
+수정 대상: data/laliga-2022-23.json; data/managers/laliga-2022-23.json (evaluations); data/manager-assessments.json (editions.laliga-2022-23); data/world-index.json (pendingCompetitionCandidateSync.laliga-2022-23만); 파생 data/players/ 검색·프로필은 기존 생성 절차에 따라 동기화. data/player-master.json 신규 ID 연결은 기존 신원과 대조하여 중복 금지. data/manager-master.json은 신원 확인용이며 변경 없음.
+범위: 8팀 Barcelona, Real Madrid, Atlético, Sociedad, Sevilla(UCL: UEL 우승 경로), Villarreal, Betis(UEL), Osasuna(UECL 실제 플레이오프).
+선수 기존 151명, 최종 대상 153명, 평가 완료 153명; 유지 30명 / 변경 121명 / 추가 2명 / 제외 0명 / 미평가 0명.
+감독 적격 10명/평가 완료 10명, 기존 통합 평가 10명, 신규 시즌 evaluations 배열 10명; 기존 통합 평가 기준 유지 7명, 변경 3명, 제외 1명(별도 비적격), 미평가 0명.
+평가 기준: 선수 2022-23 60 / 2021-22 30 / 2020-21 10, 경기력·역할·개인 기록·동시대 평가·출전 안정성을 정성 종합, 팀 결과 직접 가산 없음. 과거 타 리그 활약도 전문 지식으로 반영(레반도프스키 바이에른 41·35골, 뤼디거 첼시, 하피냐 리즈 등). 모든 선수 개별 세부 통계 및 경기별 포지션은 재검증하지 않았고 원본 BDFutbol 기반 출전/과거 기록과 공개 공통 자료를 활용. 임의 정량 평점 없음. 외부 자료의 세부 페이지 전체를 열람하지 못한 경우 검색 결과 확인 범위만 활용. 정성 판단과 확인 기록 구분.
+
+전체 확정 선수 ID | 이름 | 팀 | 포지션 | 티어 | 순위 (포지션별 연속 순위)
+laliga-202223-barca-01 | Marc-André ter Stegen | barca | GK | S | 1
+laliga-202223-madrid-01 | Thibaut Courtois | madrid | GK | S | 2
+laliga-202223-atleti-01 | Jan Oblak | atleti | GK | A | 3
+laliga-202223-sociedad-01 | Álex Remiro | sociedad | GK | A | 4
+laliga-202223-sevilla-01 | Yassine Bounou | sevilla | GK | A- | 5
+laliga-202223-betis-01 | Rui Silva | betis | GK | B+ | 6
+laliga-202223-villarreal-02 | Gerónimo Rulli | villarreal | GK | B+ | 7
+laliga-202223-villarreal-01 | Pepe Reina | villarreal | GK | B+ | 8
+laliga-202223-osasuna-02 | Sergio Herrera | osasuna | GK | B+ | 9
+laliga-202223-osasuna-01 | Aitor Fernández | osasuna | GK | B+ | 10
+laliga-202223-betis-02 | Claudio Bravo | betis | GK | B | 11
+laliga-202223-sevilla-02 | Marko Dmitrović | sevilla | GK | B | 12
+laliga-202223-madrid-02 | Andriy Lunin | madrid | GK | C+ | 13
+laliga-202223-atleti-02 | Ivo Grbić | atleti | GK | C+ | 14
+laliga-202223-madrid-03 | Éder Militão | madrid | CB | A+ | 1
+laliga-202223-barca-03 | Ronald Araújo | barca | CB | A+ | 2
+laliga-202223-villarreal-03 | Pau Torres | villarreal | CB | A | 3
+laliga-202223-sociedad-02 | Robin Le Normand | sociedad | CB | A | 4
+laliga-202223-barca-02 | Andreas Christensen | barca | CB | A | 5
+laliga-202223-madrid-04 | Antonio Rüdiger | madrid | CB | A | 6
+laliga-202223-osasuna-03 | David García | osasuna | CB | A | 7
+laliga-202223-madrid-05 | David Alaba | madrid | CB | A | 8
+laliga-202223-villarreal-04 | Raúl Albiol | villarreal | CB | A- | 9
+laliga-202223-atleti-03 | José María Giménez | atleti | CB | A- | 10
+laliga-202223-atleti-04 | Mario Hermoso | atleti | CB | A- | 11
+laliga-202223-sociedad-03 | Igor Zubeldia | sociedad | CB | A- | 12
+laliga-202223-atleti-05 | Stefan Savić | atleti | CB | B+ | 13
+laliga-202223-sevilla-03 | Nemanja Gudelj | sevilla | CB | B+ | 14
+laliga-202223-betis-03 | Germán Pezzella | betis | CB | B+ | 15
+laliga-202223-madrid-18 | Nacho Fernández | madrid | CB | B+ | 16
+laliga-202223-sevilla-04 | Loïc Badé | sevilla | CB | B+ | 17
+laliga-202223-betis-04 | Luiz Felipe | betis | CB | B+ | 18
+laliga-202223-atleti-09 | Axel Witsel | atleti | CB | B+ | 19
+laliga-202223-osasuna-04 | Aridane Hernández | osasuna | CB | B | 20
+laliga-202223-osasuna-05 | Unai García | osasuna | CB | B | 21
+laliga-202223-sociedad-04 | Aritz Elustondo | sociedad | CB | B | 22
+laliga-202223-betis-05 | Edgar González | betis | CB | B | 23
+laliga-202223-villarreal-05 | Aïssa Mandi | villarreal | CB | B | 24
+laliga-202223-barca-04 | Eric García | barca | CB | B | 25
+laliga-202223-sevilla-05 | Tanguy Nianzou | sevilla | CB | B- | 26
+laliga-202223-barca-05 | Alejandro Balde | barca | LB | A | 1
+laliga-202223-betis-07 | Álex Moreno | betis | LB | A- | 2
+laliga-202223-sevilla-06 | Marcos Acuña | sevilla | LB | A- | 3
+laliga-202223-barca-06 | Jordi Alba | barca | LB | A- | 4
+laliga-202223-villarreal-06 | Alfonso Pedraza | villarreal | LB | B+ | 5
+laliga-202223-atleti-06 | Reinildo Mandava | atleti | LB | B+ | 6
+laliga-202223-madrid-07 | Ferland Mendy | madrid | LB | B+ | 7
+laliga-202223-osasuna-06 | Manu Sánchez | osasuna | LB | B+ | 8
+laliga-202223-osasuna-07 | Juan Cruz | osasuna | LB | B+ | 9
+laliga-202223-sociedad-05 | Aihen Muñoz | sociedad | LB | B+ | 10
+laliga-202223-betis-06 | Juan Miranda | betis | LB | B | 11
+laliga-202223-sociedad-06 | Diego Rico | sociedad | LB | B | 12
+laliga-202223-villarreal-07 | Alberto Moreno | villarreal | LB | B | 13
+laliga-202223-sevilla-07 | Alex Telles | sevilla | LB | B | 14
+laliga-202223-barca-07 | Jules Koundé | barca | RB | A+ | 1
+laliga-202223-atleti-07 | Nahuel Molina | atleti | RB | A | 2
+laliga-202223-villarreal-08 | Juan Foyth | villarreal | RB | A- | 3
+laliga-202223-madrid-08 | Dani Carvajal | madrid | RB | A- | 4
+laliga-202223-sevilla-08 | Jesús Navas | sevilla | RB | A- | 5
+laliga-202223-betis-08 | Youssouf Sabaly | betis | RB | B+ | 6
+laliga-202223-barca-08 | Sergi Roberto | barca | RB | B+ | 7
+laliga-202223-sociedad-07 | Andoni Gorosabel | sociedad | RB | B | 8
+laliga-202223-osasuna-08 | Nacho Vidal | osasuna | RB | B | 9
+laliga-202223-betis-09 | Aitor Ruibal | betis | RB | B | 10
+laliga-202223-sevilla-09 | Gonzalo Montiel | sevilla | RB | B | 11
+laliga-202223-villarreal-09 | Kiko Femenía | villarreal | RB | B | 12
+laliga-202223-madrid-09 | Lucas Vázquez | madrid | RB | B | 13
+laliga-202223-osasuna-09 | Rubén Peña | osasuna | RB | B | 14
+laliga-202223-sociedad-08 | Martín Zubimendi | sociedad | DM | A+ | 1
+laliga-202223-barca-09 | Sergio Busquets | barca | DM | A | 2
+laliga-202223-betis-10 | Guido Rodríguez | betis | DM | A | 3
+laliga-202223-atleti-08 | Jorge Resurrección Merodio (Koke) | atleti | DM | A | 4
+laliga-202223-madrid-10 | Aurélien Tchouaméni | madrid | DM | A- | 5
+laliga-202223-madrid-06 | Eduardo Camavinga | madrid | DM | A- | 6
+laliga-202223-osasuna-10 | Lucas Torró | osasuna | DM | B+ | 7
+laliga-202223-villarreal-10 | Étienne Capoue | villarreal | DM | B+ | 8
+laliga-202223-sevilla-10 | Fernando Reges | sevilla | DM | B+ | 9
+laliga-202223-betis-11 | Andrés Guardado | betis | DM | B | 10
+laliga-202223-sociedad-09 | Asier Illarramendi | sociedad | DM | B | 11
+laliga-202223-sevilla-11 | Pape Gueye | sevilla | DM | B | 12
+laliga-202223-osasuna-11 | Pablo Ibáñez | osasuna | DM | C+ | 13
+laliga-202223-villarreal-11 | Francis Coquelin | villarreal | DM | C+ | 14
+laliga-202223-barca-10 | Frenkie de Jong | barca | CM | A+ | 1
+laliga-202223-barca-11 | Pedro González López (Pedri) | barca | CM | A+ | 2
+laliga-202223-madrid-12 | Toni Kroos | madrid | CM | A+ | 3
+laliga-202223-madrid-11 | Federico Valverde | madrid | CM | A | 4
+laliga-202223-villarreal-12 | Dani Parejo | villarreal | CM | A | 5
+laliga-202223-sociedad-10 | Mikel Merino | sociedad | CM | A | 6
+laliga-202223-madrid-13 | Luka Modrić | madrid | CM | A | 7
+laliga-202223-atleti-10 | Rodrigo De Paul | atleti | CM | A- | 8
+laliga-202223-sociedad-11 | Brais Méndez | sociedad | CM | A- | 9
+laliga-202223-atleti-14 | Marcos Llorente | atleti | CM | A- | 10
+laliga-202223-villarreal-13 | Álex Baena | villarreal | CM | A- | 11
+laliga-202223-betis-12 | William Carvalho | betis | CM | B+ | 12
+laliga-202223-villarreal-14 | Giovani Lo Celso | villarreal | CM | B+ | 13
+laliga-202223-osasuna-12 | Jon Moncayola | osasuna | CM | B+ | 14
+laliga-202223-madrid-19 | Dani Ceballos | madrid | CM | B+ | 15
+laliga-202223-atleti-11 | Thomas Lemar | atleti | CM | B+ | 16
+laliga-202223-sevilla-13 | Ivan Rakitić | sevilla | CM | B+ | 17
+laliga-202223-sevilla-12 | Óliver Torres | sevilla | CM | B+ | 18
+laliga-202223-osasuna-13 | Darko Brašanac | osasuna | CM | B | 19
+laliga-202223-atleti-13 | Saúl Ñíguez | atleti | CM | B | 20
+laliga-202223-barca-12 | Franck Kessié | barca | CM | B | 21
+laliga-202223-sevilla-14 | Joan Jordán | sevilla | CM | B | 22
+laliga-202223-betis-13 | Sergio Canales | betis | CAM | A | 1
+laliga-202223-sociedad-12 | David Silva | sociedad | CAM | A | 2
+laliga-202223-betis-14 | Nabil Fekir | betis | CAM | A- | 3
+laliga-202223-osasuna-14 | Aimar Oroz | osasuna | CAM | B+ | 4
+laliga-202223-osasuna-15 | Rubén García | osasuna | CAM | B | 5
+laliga-202223-madrid-14 | Vinícius Júnior | madrid | LW | S | 1
+laliga-202223-barca-13 | Pablo Martín Páez Gavira (Gavi) | barca | LW | A | 2
+laliga-202223-atleti-12 | Yannick Carrasco | atleti | LW | A | 3
+laliga-202223-sociedad-13 | Mikel Oyarzabal | sociedad | LW | A- | 4
+laliga-202223-villarreal-15 | Yeremy Pino | villarreal | LW | B+ | 5
+laliga-202223-osasuna-16 | Moi Gómez | osasuna | LW | B+ | 6
+laliga-202223-osasuna-17 | Abde Ezzalzouli | osasuna | LW | B+ | 7
+laliga-202223-barca-14 | Ansu Fati | barca | LW | B+ | 8
+laliga-202223-betis-18 | Ayoze Pérez | betis | LW | B+ | 9
+laliga-202223-sevilla-15 | Lucas Ocampos | sevilla | LW | B+ | 10
+laliga-202223-betis-16 | Juanmi | betis | LW | B | 11
+laliga-202223-villarreal-16 | Arnaut Danjuma | villarreal | LW | B | 12
+laliga-202223-sociedad-14 | Ander Barrenetxea | sociedad | LW | B | 13
+laliga-202223-sevilla-16 | Bryan Gil | sevilla | LW | B | 14
+laliga-202223-madrid-15 | Rodrygo Goes | madrid | RW | A | 1
+laliga-202223-barca-15 | Raphael Dias Belloli (Raphinha) | barca | RW | A | 2
+laliga-202223-sociedad-15 | Takefusa Kubo | sociedad | RW | A | 3
+laliga-202223-villarreal-17 | Samuel Chukwueze | villarreal | RW | A | 4
+laliga-202223-barca-16 | Ousmane Dembélé | barca | RW | A- | 5
+laliga-202223-madrid-16 | Marco Asensio | madrid | RW | A- | 6
+laliga-202223-osasuna-18 | Chimy Ávila | osasuna | RW | B+ | 7
+laliga-202223-betis-15 | Rodri Sánchez | betis | RW | B+ | 8
+laliga-202223-sevilla-17 | Erik Lamela | sevilla | RW | B+ | 9
+laliga-202223-osasuna-19 | Kike Barja | osasuna | RW | B+ | 10
+laliga-202223-betis-17 | Luiz Henrique | betis | RW | B | 11
+laliga-202223-barca-18 | Ferran Torres | barca | RW | B | 12
+laliga-202223-sevilla-18 | Suso | sevilla | RW | B | 13
+laliga-202223-sociedad-16 | Mohamed-Ali Cho | sociedad | RW | C+ | 14
+laliga-202223-barca-17 | Robert Lewandowski | barca | ST | S | 1
+laliga-202223-madrid-17 | Karim Benzema | madrid | ST | S | 2
+laliga-202223-atleti-16 | Antoine Griezmann | atleti | ST | S | 3
+laliga-202223-betis-19 | Borja Iglesias | betis | ST | A | 4
+laliga-202223-atleti-17 | Álvaro Morata | atleti | ST | A | 5
+laliga-202223-villarreal-19 | Gerard Moreno | villarreal | ST | A | 6
+laliga-202223-sociedad-17 | Alexander Sørloth | sociedad | ST | A- | 7
+laliga-202223-villarreal-18 | Nicolas Jackson | villarreal | ST | A- | 8
+laliga-202223-sevilla-19 | Youssef En-Nesyri | sevilla | ST | A- | 9
+laliga-202223-atleti-15 | Ángel Correa | atleti | ST | A- | 10
+laliga-202223-osasuna-20 | Ante Budimir | osasuna | ST | B+ | 11
+laliga-202223-sevilla-20 | Rafa Mir | sevilla | ST | B+ | 12
+laliga-202223-atleti-18 | Memphis Depay | atleti | ST | B | 13
+laliga-202223-osasuna-21 | Kike García | osasuna | ST | B | 14
+laliga-202223-betis-20 | Willian José | betis | ST | C+ | 15
+laliga-202223-sociedad-18 | Carlos Fernández | sociedad | ST | C+ | 16
+
+변경 선수: 이름 | ID | 기존 포지션/티어/순위 → 확정 포지션/티어/순위
+Thibaut Courtois | laliga-202223-madrid-01 | GK/A+/3 → GK/S/2
+Jan Oblak | laliga-202223-atleti-01 | GK/A/4 → GK/A/3
+Álex Remiro | laliga-202223-sociedad-01 | GK/A+/2 → GK/A/4
+Yassine Bounou | laliga-202223-sevilla-01 | GK/B+/6 → GK/A-/5
+Rui Silva | laliga-202223-betis-01 | GK/B+/5 → GK/B+/6
+Gerónimo Rulli | laliga-202223-villarreal-02 | GK/B+/9 → GK/B+/7
+Pepe Reina | laliga-202223-villarreal-01 | GK/B+/7 → GK/B+/8
+Sergio Herrera | laliga-202223-osasuna-02 | GK/B/11 → GK/B+/9
+Aitor Fernández | laliga-202223-osasuna-01 | GK/B+/8 → GK/B+/10
+Claudio Bravo | laliga-202223-betis-02 | GK/B+/10 → GK/B/11
+Andriy Lunin | laliga-202223-madrid-02 | GK/C+/14 → GK/C+/13
+Ivo Grbić | laliga-202223-atleti-02 | GK/B-/13 → GK/C+/14
+Ronald Araújo | laliga-202223-barca-03 | CB/A/5 → CB/A+/2
+Pau Torres | laliga-202223-villarreal-03 | CB/A/2 → CB/A/3
+Robin Le Normand | laliga-202223-sociedad-02 | CB/A/3 → CB/A/4
+Andreas Christensen | laliga-202223-barca-02 | CB/A/4 → CB/A/5
+Antonio Rüdiger | laliga-202223-madrid-04 | CB/A-/9 → CB/A/6
+David García | laliga-202223-osasuna-03 | CB/A-/6 → CB/A/7
+David Alaba | laliga-202223-madrid-05 | CB/A-/12 → CB/A/8
+Raúl Albiol | laliga-202223-villarreal-04 | CB/A-/11 → CB/A-/9
+José María Giménez | laliga-202223-atleti-03 | CB/A-/8 → CB/A-/10
+Mario Hermoso | laliga-202223-atleti-04 | CB/A-/10 → CB/A-/11
+Igor Zubeldia | laliga-202223-sociedad-03 | CB/A-/7 → CB/A-/12
+Stefan Savić | laliga-202223-atleti-05 | CB/B+/16 → CB/B+/13
+Nemanja Gudelj | laliga-202223-sevilla-03 | CB/B+/13 → CB/B+/14
+Germán Pezzella | laliga-202223-betis-03 | CB/B+/14 → CB/B+/15
+Luiz Felipe | laliga-202223-betis-04 | CB/B+/15 → CB/B+/18
+Axel Witsel | laliga-202223-atleti-09 | DM/B+/7 → CB/B+/19
+Aridane Hernández | laliga-202223-osasuna-04 | CB/B/18 → CB/B/20
+Unai García | laliga-202223-osasuna-05 | CB/B/19 → CB/B/21
+Edgar González | laliga-202223-betis-05 | CB/B/20 → CB/B/23
+Aïssa Mandi | laliga-202223-villarreal-05 | CB/B/23 → CB/B/24
+Eric García | laliga-202223-barca-04 | CB/B/24 → CB/B/25
+Tanguy Nianzou | laliga-202223-sevilla-05 | CB/B/21 → CB/B-/26
+Marcos Acuña | laliga-202223-sevilla-06 | LB/B+/5 → LB/A-/3
+Jordi Alba | laliga-202223-barca-06 | LB/B+/10 → LB/A-/4
+Alfonso Pedraza | laliga-202223-villarreal-06 | LB/B+/7 → LB/B+/5
+Reinildo Mandava | laliga-202223-atleti-06 | LB/B+/4 → LB/B+/6
+Ferland Mendy | laliga-202223-madrid-07 | LB/B/13 → LB/B+/7
+Manu Sánchez | laliga-202223-osasuna-06 | LB/B+/3 → LB/B+/8
+Juan Cruz | laliga-202223-osasuna-07 | LB/B/11 → LB/B+/9
+Aihen Muñoz | laliga-202223-sociedad-05 | LB/B+/8 → LB/B+/10
+Juan Miranda | laliga-202223-betis-06 | LB/B+/9 → LB/B/11
+Alberto Moreno | laliga-202223-villarreal-07 | LB/B/15 → LB/B/13
+Jules Koundé | laliga-202223-barca-07 | RB/A/2 → RB/A+/1
+Nahuel Molina | laliga-202223-atleti-07 | RB/A+/1 → RB/A/2
+Dani Carvajal | laliga-202223-madrid-08 | RB/B+/5 → RB/A-/4
+Jesús Navas | laliga-202223-sevilla-08 | RB/B+/4 → RB/A-/5
+Nacho Vidal | laliga-202223-osasuna-08 | RB/B/11 → RB/B/9
+Gonzalo Montiel | laliga-202223-sevilla-09 | RB/B/9 → RB/B/11
+Kiko Femenía | laliga-202223-villarreal-09 | RB/B/13 → RB/B/12
+Lucas Vázquez | laliga-202223-madrid-09 | RB/B/14 → RB/B/13
+Rubén Peña | laliga-202223-osasuna-09 | RB/B/12 → RB/B/14
+Sergio Busquets | laliga-202223-barca-09 | DM/A/4 → DM/A/2
+Guido Rodríguez | laliga-202223-betis-10 | DM/A/2 → DM/A/3
+Jorge Resurrección Merodio (Koke) | laliga-202223-atleti-08 | DM/A/3 → DM/A/4
+Eduardo Camavinga | laliga-202223-madrid-06 | LB/B+/6 → DM/A-/6
+Lucas Torró | laliga-202223-osasuna-10 | DM/B+/6 → DM/B+/7
+Fernando Reges | laliga-202223-sevilla-10 | DM/B/9 → DM/B+/9
+Asier Illarramendi | laliga-202223-sociedad-09 | DM/B/12 → DM/B/11
+Pape Gueye | laliga-202223-sevilla-11 | DM/B/11 → DM/B/12
+Pablo Ibáñez | laliga-202223-osasuna-11 | DM/B/13 → DM/C+/13
+Francis Coquelin | laliga-202223-villarreal-11 | DM/B-/14 → DM/C+/14
+Toni Kroos | laliga-202223-madrid-12 | CM/A/6 → CM/A+/3
+Dani Parejo | laliga-202223-villarreal-12 | CM/A/3 → CM/A/5
+Mikel Merino | laliga-202223-sociedad-10 | CM/A/5 → CM/A/6
+Luka Modrić | laliga-202223-madrid-13 | CM/A-/9 → CM/A/7
+Rodrigo De Paul | laliga-202223-atleti-10 | CM/A/7 → CM/A-/8
+Brais Méndez | laliga-202223-sociedad-11 | CM/A-/8 → CM/A-/9
+Marcos Llorente | laliga-202223-atleti-14 | RW/B+/9 → CM/A-/10
+Álex Baena | laliga-202223-villarreal-13 | CM/B+/14 → CM/A-/11
+William Carvalho | laliga-202223-betis-12 | CM/B+/10 → CM/B+/12
+Giovani Lo Celso | laliga-202223-villarreal-14 | CM/B+/16 → CM/B+/13
+Jon Moncayola | laliga-202223-osasuna-12 | CM/B+/12 → CM/B+/14
+Thomas Lemar | laliga-202223-atleti-11 | CM/B+/15 → CM/B+/16
+Ivan Rakitić | laliga-202223-sevilla-13 | CM/B+/13 → CM/B+/17
+Óliver Torres | laliga-202223-sevilla-12 | CM/B+/11 → CM/B+/18
+Darko Brašanac | laliga-202223-osasuna-13 | CM/B/18 → CM/B/19
+Saúl Ñíguez | laliga-202223-atleti-13 | LW/B/11 → CM/B/20
+Franck Kessié | laliga-202223-barca-12 | CM/B/19 → CM/B/21
+Joan Jordán | laliga-202223-sevilla-14 | CM/B/17 → CM/B/22
+Sergio Canales | laliga-202223-betis-13 | CAM/A-/1 → CAM/A/1
+David Silva | laliga-202223-sociedad-12 | CAM/A-/2 → CAM/A/2
+Nabil Fekir | laliga-202223-betis-14 | CAM/B+/4 → CAM/A-/3
+Aimar Oroz | laliga-202223-osasuna-14 | CAM/B+/3 → CAM/B+/4
+Vinícius Júnior | laliga-202223-madrid-14 | LW/A+/1 → LW/S/1
+Mikel Oyarzabal | laliga-202223-sociedad-13 | LW/B+/8 → LW/A-/4
+Yeremy Pino | laliga-202223-villarreal-15 | LW/B+/4 → LW/B+/5
+Moi Gómez | laliga-202223-osasuna-16 | LW/B+/5 → LW/B+/6
+Abde Ezzalzouli | laliga-202223-osasuna-17 | LW/B+/6 → LW/B+/7
+Ansu Fati | laliga-202223-barca-14 | LW/B+/9 → LW/B+/8
+Ayoze Pérez | laliga-202223-betis-18 | RW/B+/11 → LW/B+/9
+Lucas Ocampos | laliga-202223-sevilla-15 | LW/B/10 → LW/B+/10
+Juanmi | laliga-202223-betis-16 | LW/B/13 → LW/B/11
+Arnaut Danjuma | laliga-202223-villarreal-16 | LW/B-/15 → LW/B/12
+Ander Barrenetxea | laliga-202223-sociedad-14 | LW/B/14 → LW/B/13
+Bryan Gil | laliga-202223-sevilla-16 | LW/B/12 → LW/B/14
+Rodrygo Goes | laliga-202223-madrid-15 | RW/A/3 → RW/A/1
+Raphael Dias Belloli (Raphinha) | laliga-202223-barca-15 | RW/A/4 → RW/A/2
+Takefusa Kubo | laliga-202223-sociedad-15 | RW/A/1 → RW/A/3
+Samuel Chukwueze | laliga-202223-villarreal-17 | RW/A/2 → RW/A/4
+Rodri Sánchez | laliga-202223-betis-15 | LW/B+/7 → RW/B+/8
+Erik Lamela | laliga-202223-sevilla-17 | RW/B+/10 → RW/B+/9
+Kike Barja | laliga-202223-osasuna-19 | RW/B/13 → RW/B+/10
+Luiz Henrique | laliga-202223-betis-17 | RW/B+/8 → RW/B/11
+Ferran Torres | laliga-202223-barca-18 | ST/B/12 → RW/B/12
+Suso | laliga-202223-sevilla-18 | RW/B/14 → RW/B/13
+Mohamed-Ali Cho | laliga-202223-sociedad-16 | RW/B-/15 → RW/C+/14
+Karim Benzema | laliga-202223-madrid-17 | ST/A+/3 → ST/S/2
+Antoine Griezmann | laliga-202223-atleti-16 | ST/A+/2 → ST/S/3
+Borja Iglesias | laliga-202223-betis-19 | ST/A-/6 → ST/A/4
+Gerard Moreno | laliga-202223-villarreal-19 | ST/A-/9 → ST/A/6
+Alexander Sørloth | laliga-202223-sociedad-17 | ST/A/4 → ST/A-/7
+Youssef En-Nesyri | laliga-202223-sevilla-19 | ST/A-/7 → ST/A-/9
+Ángel Correa | laliga-202223-atleti-15 | RW/B+/12 → ST/A-/10
+Ante Budimir | laliga-202223-osasuna-20 | ST/B/10 → ST/B+/11
+Rafa Mir | laliga-202223-sevilla-20 | ST/B/11 → ST/B+/12
+Memphis Depay | laliga-202223-atleti-18 | ST/B-/16 → ST/B/13
+Kike García | laliga-202223-osasuna-21 | ST/B-/14 → ST/B/14
+Willian José | laliga-202223-betis-20 | ST/B-/15 → ST/C+/15
+Carlos Fernández | laliga-202223-sociedad-18 | ST/B-/13 → ST/C+/16
+
+포지션 변경:
+laliga-202223-atleti-09 DM→CB: 시즌 3백 중앙·수비 빌드업 역할 중심, DM 병행.
+laliga-202223-madrid-06 LB→DM: 전반기·중앙 교체 및 후반기 피벗, LB 병행; 정확한 슬롯 빈도 미확정, 중앙 수비형 역할로 분류.
+laliga-202223-atleti-14 RW→CM: 우측 중앙 미드필더 및 윙백, 공격 윙으로 보기 어려움.
+laliga-202223-atleti-13 LW→CM: 중앙·좌측 인사이드 미드필더, 측면 수비 보조; 순수 윙 아님.
+laliga-202223-betis-18 RW→LW: 베티스 좌측 공격·중앙 스트라이커 병행, 오른쪽보다 좌측 역할 우선.
+laliga-202223-betis-15 LW→RW: 오른쪽 인버티드 윙/공격형 미드필더 성향, 좌측도 가능.
+laliga-202223-barca-18 ST→RW: 좌우 윙과 중앙 백업을 겸했으나 주 역할은 측면 공격, 좌우 중 우측을 대표 슬롯으로 채택(정확한 경기별 비율 미확인).
+laliga-202223-atleti-15 RW→ST: 세컨드 스트라이커·투톱 교체 중심, 우측도 소화.
+포지션 유의: Gavi는 좌측 좁은 윙/인사이드 CM 혼용으로 원래 LW 슬롯 유지; Molina RB/RWB, Carrasco LW/LWB, Koundé RB/CB, Valverde CM/RW, Brais CM/CAM, Chimy RW/ST, Yeremy LW/RW, Griezmann ST/SS/CAM은 주 역할과 XI 슬롯 구분. 완전한 경기별 다수결을 주장하지 않음.
+
+신규 후보 데이터:
+{"id":"laliga-202223-madrid-18","name":"Nacho Fernández","nameOriginal":"Nacho Fernández","nameKo":"나초 페르난데스","born":"1990-01-18","club":"madrid","clubId":"madrid","clubNameOriginal":"Real Madrid","position":"CB","role":"rotation","leagueStarts":18,"starts":18,"leagueAppearances":27,"leagueGoals":1,"leagueMinutes":1637,"appearanceScope":"2022-23 La Liga","sources":["https://fbref.com/en/squads/53a2f082/2022-2023/c12/Real-Madrid-Stats-La-Liga","https://fbref.com/en/players/2946f9a1/Nacho"],"reason":"18선발, 센터백·양 측면 수비 커버, 이전 두 시즌에도 수비 로테이션 핵심.","tier":"B+","rank":16}
+{"id":"laliga-202223-madrid-19","name":"Dani Ceballos","nameOriginal":"Dani Ceballos","nameKo":"다니 세바요스","born":"1996-08-07","club":"madrid","clubId":"madrid","clubNameOriginal":"Real Madrid","position":"CM","role":"rotation","leagueStarts":19,"starts":19,"leagueAppearances":30,"leagueGoals":0,"leagueMinutes":1564,"appearanceScope":"2022-23 La Liga","sources":["https://fbref.com/en/players/c0617e2b/Dani-Ceballos","https://fbref.com/en/squads/53a2f082/2022-2023/c12/Real-Madrid-Stats-La-Liga"],"reason":"19선발 4도움, 전진 패스와 압박 회피, 두 CM 슬롯 백업. 직전 시즌 출전 제한으로 B+.","tier":"B+","rank":15}
+제외 후보 없음. 팀당 최대 22명 준수(마드리드 19명); 원래 후보는 전원 평가, 기계적 정원 채우지 않음. 기존 겨울 이적 선수는 해당 시즌 적격 팀 출전과 이전 시즌 기여를 인정.
+
+감독 확정: ID | 이름 | 팀 | 지휘 경기 | 기존 티어/순위 → 최종 티어/순위 | 근거
+m-club-db0d7ffbefc1d33a | Imanol Alguacil | sociedad | 38 | A+/2 → S/1 | 71점, 자원 대비 4위, 다이아몬드와 압박·유소년 자원 활용, 핵심 공격수 부상에도 균형.
+m-club-dc08e845475c3ef0 | Xavi | barca | 38 | S/1 → S/2 | 88점, 20실점, 4-3-3의 비대칭 점유·수비 정비; 영입 전력 감안해 2위.
+m-club-e0655b51776f4920 | Jagoba Arrasate | osasuna | 38 | A/3 → A+/3 | 53점 7위, 제한된 자원으로 압박·직선적 전진과 수비 조직; 37득점 한계.
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | 38 | A/4 → A/4 | 77점 3위; 후반기 그리즈만 중심 공격 전환과 3백 활용, 전반기 부진.
+m-club-82d8f70827341e19 | Quique Setién | villarreal | 27 | A-/5 → A-/5 | 46점, 4-3-3 점유와 잭슨 활용, 45득점·33실점으로 변동성.
+m-club-b58012053fbca744 | Manuel Pellegrini | betis | 38 | A-/6 → A-/6 | 60점 6위, 페키르 부상에도 4-2-3-1 유지, 중원 구조와 안정적 운영.
+m-club-4535bc19fef6a434 | José Luis Mendilibar | sevilla | 12 | A-/7 → A-/7 | 21점, 직접적 측면 전개와 압박으로 강등 위험 탈출, 짧은 표본; 유럽 성과 미가산.
+m-club-c00fa57f15411785 | Carlo Ancelotti | madrid | 38 | B+/8 → B+/8 | 78점, 75득점에도 우승 경쟁에서 10점 차, 수비 전환 불안 및 리그 운영 한계.
+m-club-35634173c3db28c9 | Unai Emery | villarreal | 11 | B+/9 → B+/9 | 18점, 7실점으로 수비 구조 양호, 제한된 재임 중 공격 생산성 부족.
+m-fjelstul-370 | Jorge Sampaoli | sevilla | 19 | C+/10 → C+/10 | 23점, 29실점, 가변 3백 및 점유 체제의 불안정한 구현과 기대치 미달.
+감독 제외: m-club-4c0aee128a6cdfaa Julen Lopetegui / sevilla / 7경기, 11경기 미만, 평가값 없음. 경기 기록 보존.
+Best Manager: m-club-db0d7ffbefc1d33a Imanol Alguacil (S, 1위).
+대표 포메이션: 4-3-3 Attacking (적격 8구단 304개 팀-경기 선발 배치에서 124회로 최다, 4-2-3-1 84회; 전체 20팀 모달로 단정하지 않음).
+Best XI (slot | id | name):
+GK | laliga-202223-barca-01 | Marc-André ter Stegen
+RB | laliga-202223-barca-07 | Jules Koundé
+RCB | laliga-202223-madrid-03 | Éder Militão
+LCB | laliga-202223-barca-03 | Ronald Araújo
+LB | laliga-202223-barca-05 | Alejandro Balde
+DM | laliga-202223-sociedad-08 | Martín Zubimendi
+CM | laliga-202223-barca-10 | Frenkie de Jong
+CAM | laliga-202223-atleti-16 | Antoine Griezmann
+RW | laliga-202223-madrid-15 | Rodrygo Goes
+LW | laliga-202223-madrid-14 | Vinícius Júnior
+ST | laliga-202223-barca-17 | Robert Lewandowski
+XI 전술: Zubimendi 6번, De Jong 전진·탈압박, Griezmann 자유 10번(실제 ST/SS, 이 XI에서는 CAM), 양 측면 Vinícius·Rodrygo, Lewandowski 중앙. Koundé 우측 수비 안정, Balde 전진, Militão/Araújo 커버. 포메이션 구현의 허용 위치명은 기존 UI에 맞추되 양 CB의 좌우와 CAM/CM/DM 구분 보존.
+
+Competition Top Class 전체 66명: laliga-202223-barca-01, laliga-202223-madrid-01, laliga-202223-atleti-01, laliga-202223-sociedad-01, laliga-202223-sevilla-01, laliga-202223-madrid-03, laliga-202223-barca-03, laliga-202223-villarreal-03, laliga-202223-sociedad-02, laliga-202223-barca-02, laliga-202223-madrid-04, laliga-202223-osasuna-03, laliga-202223-madrid-05, laliga-202223-villarreal-04, laliga-202223-atleti-03, laliga-202223-atleti-04, laliga-202223-sociedad-03, laliga-202223-barca-05, laliga-202223-betis-07, laliga-202223-sevilla-06, laliga-202223-barca-06, laliga-202223-barca-07, laliga-202223-atleti-07, laliga-202223-villarreal-08, laliga-202223-madrid-08, laliga-202223-sevilla-08, laliga-202223-sociedad-08, laliga-202223-barca-09, laliga-202223-betis-10, laliga-202223-atleti-08, laliga-202223-madrid-10, laliga-202223-madrid-06, laliga-202223-barca-10, laliga-202223-barca-11, laliga-202223-madrid-12, laliga-202223-madrid-11, laliga-202223-villarreal-12, laliga-202223-sociedad-10, laliga-202223-madrid-13, laliga-202223-atleti-10, laliga-202223-sociedad-11, laliga-202223-atleti-14, laliga-202223-villarreal-13, laliga-202223-betis-13, laliga-202223-sociedad-12, laliga-202223-betis-14, laliga-202223-madrid-14, laliga-202223-barca-13, laliga-202223-atleti-12, laliga-202223-sociedad-13, laliga-202223-madrid-15, laliga-202223-barca-15, laliga-202223-sociedad-15, laliga-202223-villarreal-17, laliga-202223-barca-16, laliga-202223-madrid-16, laliga-202223-barca-17, laliga-202223-madrid-17, laliga-202223-atleti-16, laliga-202223-betis-19, laliga-202223-atleti-17, laliga-202223-villarreal-19, laliga-202223-sociedad-17, laliga-202223-villarreal-18, laliga-202223-sevilla-19, laliga-202223-atleti-15
+새 진입 11명: laliga-202223-sevilla-01 Yassine Bounou A-; laliga-202223-sevilla-06 Marcos Acuña A-; laliga-202223-barca-06 Jordi Alba A-; laliga-202223-madrid-08 Dani Carvajal A-; laliga-202223-sevilla-08 Jesús Navas A-; laliga-202223-madrid-06 Eduardo Camavinga A-; laliga-202223-atleti-14 Marcos Llorente A-; laliga-202223-villarreal-13 Álex Baena A-; laliga-202223-betis-14 Nabil Fekir A-; laliga-202223-sociedad-13 Mikel Oyarzabal A-; laliga-202223-atleti-15 Ángel Correa A-
+이탈 0명:
+World Collection: 위 신규 진입은 해당 대회 qualified=true, 이탈은 해당 대회 qualified=false. 다른 대회 적격 기록이 있으면 통합 후보 자체는 유지. 기존 상위 전원 source tier/rank/position 동기화, data/world-index.json meta.pendingCompetitionCandidateSync.laliga-2022-23에 기록하고 기존 identity(이름+생년월일/검증 alias) 연결. 독립 World tier/rank, World Class, World Best XI, Hall of Fame, World Manager 수정 금지. 신규 World ID/평가 임의 생성 금지.
+
+주요 판단 근거:
+GK: ter Stegen의 리그 최고급 선방·출전, Courtois의 직전 2시즌 최고급 기량과 당해 안정성으로 S. Remiro는 안정적인 전개·선방이나 A, Oblak은 2020-21 최고 수준과 당해 회복을 반영. Bounou는 리그 당해 상대적 하락과 직전 폼으로 A-.
+CB: Militão의 대인·공중볼·득점, Araújo의 대인 수비와 넓은 커버가 A+; Pau의 후방 전개, Le Normand의 일관성, Christensen의 위치 선정, Rüdiger·Alaba의 직전 타 팀 포함 경기력, David García의 수비 영향력을 A로 평가. Witsel은 중앙 수비 역할 전환, 부진한 Sevilla 유망 수비수는 B-.
+FB: Koundé의 직전 Sevilla CB 기량과 당해 RB 수비력 A+, Molina의 후반기 활약 A; Balde는 당해 돌파·폭 제공 A, 이전 시즌 표본이 작아 A+ 보류. Alba·Álex Moreno·Acuña는 직전 성과를 반영한 A-.
+DM/CM: Zubimendi의 35선발, 전진 배급·공간 통제 A+, Busquets·Guido·Koke A. Pedri의 전진·창조성, De Jong의 탈압박과 가용성, Kroos의 장기 중원 통제 A+; Valverde의 다기능과 Parejo의 37선발·전개, Merino·Modrić의 역할 A. Brais의 득점과 전진 기여, Baena 창의성과 이전 승격 기여 A-. Tchouaméni·Camavinga는 프랑스/마드리드 이전 시즌 및 당해 적응, 출전과 역할 변동을 반영 A-.
+CAM: Canales와 Silva의 전개·기회 창출, Fekir의 직전 두 시즌 기량과 당해 부상 영향 균형. Oroz는 유망한 당해 기여이나 이전 1부 표본 부족 B+.
+공격: Vinícius는 2021-22 17골 이후 당해 돌파·창출·압박 유도까지 S. Griezmann은 당해 15골 및 도움 리그 최상위, 전체 전개 영향력 S; 직전 저점 고려하여 ST 3위. Benzema 19골/24경기, 직전 27골 및 2020-21 23골, Lewandowski 23골 및 직전 독일 득점력으로 둘 다 S. Rodrygo, Raphinha, Kubo, Chukwueze는 각자 기회 창출과 득점·가용성으로 A. Dembélé는 폭발력 대비 부상 A-. Oyarzabal은 부상 복귀 시즌과 이전 두 시즌 핵심 활약 A-. Gerard Moreno는 2020-21 23골, 당해 부상에도 질적 기여 A. Jackson은 당해 12골과 직전 표본을 고려 A-. Morata·Borja는 득점과 연속성 A. Correa는 9골 및 직전 기량 A-.
+감독: 리그 경기 결과와 전술·기대 대비 성과만 평가; Imanol은 자원 대비 UCL권 진출과 지속 가능한 중원 구조로 Xavi보다 근소 우선. Xavi도 S; Arrasate는 제한 전력 대비 높은 순위. 기존 감독 경기 집계 재확인.
+실제 확인 출처 URL(검색 결과 및 저장소 원본; 원본 내부 BDFutbol 링크는 참고용, 별도 열람 미확인):
+https://www.laliga.com/es-US/noticias/los-premios-team-of-the-season-de-ea-sportstm-y-laliga-revelan-a-los-mejores-15-jugadores-de-la-temporada
+https://www.theguardian.com/football/2023/jun/16/its-the-sids-2023-the-complete-la-liga-season-review
+https://www.theguardian.com/football/blog/2022/jun/04/its-the-sids-2022-the-complete-review-of-la-liga-2021-22-season
+https://www.theguardian.com/football/2021/jun/02/its-the-sids-2021-the-complete-review-of-la-ligas-2020-21-season
+https://fbref.com/en/comps/12/2022-2023/stats/2022-2023-La-Liga-Stats
+https://fbref.com/en/comps/12/2021-2022/stats/2021-2022-La-Liga-Stats
+https://fbref.com/en/comps/12/2022-2023/2022-2023-La-Liga-Stats
+https://www.fotmob.com/topnews/7563-fotmobs-laliga-team-season
+https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/
+https://www.laliga.com/en-GB/match/temporada-2023-2024-europa-conference-league-ca-osasuna-club-brujas-1
+https://fbref.com/en/squads/206d90db/2022-2023/Barcelona-Stats
+https://fbref.com/en/squads/db3b9613/2022-2023/c12/Atletico-Madrid-Stats-La-Liga
+https://fbref.com/en/squads/e31d1cd9/2022-2023/c12/Real-Sociedad-Stats-La-Liga
+https://fbref.com/en/squads/fc536746/2022-2023/Real-Betis-Stats
+https://fbref.com/en/squads/53a2f082/2022-2023/c12/Real-Madrid-Stats-La-Liga
+https://fbref.com/en/players/2946f9a1/Nacho
+https://fbref.com/en/players/c0617e2b/Dani-Ceballos
+https://fbref.com/en/players/7b9c2d84/matchlogs/2022-2023/c12/summary/Eduardo-Camavinga-Match-Logs
+https://fbref.com/en/players/9e1035f8/matchlogs/2022-2023/c12/Ferran-Torres-Match-Logs
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/laliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/managers/laliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/world-index.json
+
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영. 3. 관련 데이터 동기화. 4. 기존 정상 데이터 및 다른 대회 평가 보호. 5. 데이터 정합성, 티어, 연속 순위, Best XI, 감독 검증. 6. 테스트. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영·배포 확인. 평가 재수행 금지. 이 보관 브랜치에서는 서비스 수정/테스트/PR/병합/배포 하지 않음.
