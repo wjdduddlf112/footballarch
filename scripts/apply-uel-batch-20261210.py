@@ -126,7 +126,7 @@ def apply(s,q):
         mid,team=next(iter(removed_mgrs))
         attributed=[m for m in local["matches"] if any(m[side].get("team")==team and mid in m[side].get("managers",[]) for side in ("home","away"))]
         check(len(attributed)==4,"caretaker attribution count")
-        excluded_mgrs.append({"id":mid,"team":team,"matches":4,"category":"caretaker","reason":"Source decision: confirmed caretaker 2010-10-01 to 2010-12, not permanent substantive appointment; preserve four match attributions, remove ranking only.","sources":["https://www.uefa.com/uefaeuropaleague/news/01ec-0e76be570d2f-0330e380d46a-1000--semin-returns-to-dynamo-kyiv-helm/","https://fcdynamo.com/en/news/oleh_luzhnyy_named_caretaker_coach",src]})
+        excluded_mgrs.append({"id":mid,"team":team,"matches":4,"category":"temporary_assignment","reason":"Source decision: confirmed caretaker 2010-10-01 to 2010-12, not permanent substantive appointment; preserve four match attributions, remove ranking only.","sources":["https://www.uefa.com/uefaeuropaleague/news/01ec-0e76be570d2f-0330e380d46a-1000--semin-returns-to-dynamo-kyiv-helm/","https://fcdynamo.com/en/news/oleh_luzhnyy_named_caretaker_coach",src]})
     else:check(not removed_mgrs,"manager eligibility changed; requires exact exclusion/appointment reconciliation")
     for m in mgrs:
         z=copy.deepcopy(olds[key(m)])
