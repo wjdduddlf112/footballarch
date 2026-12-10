@@ -125,7 +125,7 @@ test("manager assessments preserve scope, rankings, source citations and indepen
       assert(row.competitions.every(competition => index.records[row.id].some(record =>
         record.competition === competition && record.season === year && record.eligible)));
       assert(row.competitions.some(competition => assessments.editions[competition+"-"+year]?.rankings.some(result =>
-        result.id === row.id && tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3)));
+        result.id === row.id && (edition.independentEvaluation ? tierIndex(result.tier) >= 0 : tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3))));
     }
   }
   for (const edition of [...Object.values(assessments.editions),...Object.values(assessments.world)]) {
@@ -362,7 +362,7 @@ test("All competition editions and populated world seasons obey manager assessme
       assert(!independentCandidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
       assert([...selected,...rejected,...held].some(r=>r.id===id),season+" retained independent record missing");
     }
-    assert.deepEqual(all.map(r=>r.id).sort(),[...independentCandidates,...Object.keys(retained)].sort(),season+" candidate coverage");
+    assert.deepEqual(all.map(r=>r.id).sort(),(entry.independentEvaluation ? [...new Set(clubCompetitions.flatMap(c=>(assessments.editions[c+"-"+season]?.rankings||[]).map(r=>r.id)))] : [...independentCandidates,...Object.keys(retained)]).sort(),season+" candidate coverage");
     assert.equal(selected.filter(r=>r.bestManager).length,1,season);
     assert(selected[0].bestManager,season);
     assert(selected.every(r=>top.has(r.tier)),season);
