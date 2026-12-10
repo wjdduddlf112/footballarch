@@ -1,3 +1,4 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
 import {readFileSync, existsSync} from "node:fs";
 import {strict as assert} from "node:assert";
 import {execFileSync} from "node:child_process";
@@ -10,6 +11,13 @@ const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const caps={GK:2,CB:4,LB:2,RB:2,DM:2,CM:3,CAM:2,LW:2,RW:2,ST:3};
 const groups={}; for(const x of p)(groups[x.club]??=[]).push(x);
+if(hasFinalSource("2007-08")) {
+ verifyFinalSource("2007-08");
+ check("actual 2008-09 UEFA/Intertoto entrant identity",()=>assert.deepEqual(Object.fromEntries(data.qualifiers.map(x=>[x.club,x.competition])),a.europeanParticipation));
+ check("20 verified standings unchanged",()=>assert.deepEqual(data.standings,a.standings));
+ check("42 club crest profiles unchanged",()=>assert.deepEqual(data.clubs,archive.clubs));
+ check("assets/app.js static parse",()=>execFileSync(process.execPath,["--check","assets/app.js"]));
+} else {
 check("season meta and DRAFT review",()=>{assert.equal(data.meta.season,"2007-08");assert.equal(data.meta.status,"draft");assert.equal(data.meta.bestXiReview.status,"proposed_unapproved");assert.equal(data.meta.userApproved,false);});
 check("actual 2008-09 UEFA/Intertoto entrant identity and competition",()=>{
  assert.equal(data.qualifiers.length,8);
@@ -93,3 +101,5 @@ check("partial review candidate totals, new players and corrected records",()=>{
 check("no past or future seasonal dataset overwritten",()=>assert.ok(existsSync("data/laliga-2006-07.json")));
 check("assets/app.js static parse",()=>execFileSync(process.execPath,["--check","assets/app.js"]));
 console.log(JSON.stringify({passed:true,players:p.length,clubs:data.qualifiers.length,wc:p.filter(x=>["S","A+"].includes(x.tier)).length,top:p.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,limitations:["NOT proof of independent individual history","NOT proof of DOM/browser visual output"]},null,2));
+
+}

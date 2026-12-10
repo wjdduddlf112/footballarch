@@ -1,0 +1,272 @@
+STATUS: COMPLETE
+COMPETITION: laliga | SEASON: 2000-01
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE COMMIT SHA: fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671
+실제 수정 대상: data/laliga-2000-01.json (players, meta, bestXi, positionStatus); data/manager-assessments.json (editions.laliga-2000-01만). data/managers/laliga-2000-01.json 및 data/manager-master.json은 읽기·대조 완료, 경기 기록 변경 없음. data/player-master.json은 신규 후보 신원 연결 확인 및 필요한 정상 파생 동기화용. World Collection 후보 연계는 아래 확정 자격 delta만 동기화; 최종 World Class/Best XI/World Manager/Hall of Fame 불변. 파생 World 파일 정확 경로는 확인되지 않아 수정 GPT가 기존 빌드 구조에서 확인하되 평가를 바꾸지 말 것.
+선수 전체 평가 대상 131 (기존 130+신규 1), 완료 131, 유지 61, 변경 69, 추가 1, 제외 0, 미평가 0. 감독 적격 7, 완료 7, 유지 6, 변경 1, 신규 0, 평가 범위 제외 2 (11경기 미만), 미평가 0.
+적격 구단: madrid, deportivo, mallorca, barca (UCL); valencia, celta, zaragoza (UEFA Cup; Zaragoza Copa 우승). 2001 Intertoto 스페인 참가 포기로 추가 없음. 2001-02 경기력은 반영하지 않음.
+평가 기준: 2000-01 60%, 1999-00 30%, 1998-99 10% 정성 적용; 실제 리그 출전/득점, 역할, 동시대 평가, 이전 경기력 근거로 전 후보 비교. 이전 두 시즌 전원 개별 경기별 평점 및 좌우 출전 비율은 미확보, 기존 시즌기록과 알려진 경력 맥락 이용; 가짜 점수 없음. 팀 성적을 개인 티어에 직접 가산하지 않음. 순위는 최종 주 포지션 내 순위, 동티어 순위 분리.
+전체 확정 선수 평가 (ID | 이름 | 주 포지션 | 티어 | 순위; 신규 포함):
+laliga-2000-valencia-001 | Santiago Cañizares | GK | A+ | 1
+laliga-2000-madrid-001 | Iker Casillas | GK | A | 2
+laliga-2000-deportivo-001 | José Francisco Molina | GK | A | 3
+laliga-2000-mallorca-001 | Leo Franco | GK | B+ | 4
+laliga-2000-celta-001 | Pablo Cavallero | GK | B+ | 5
+laliga-2000-deportivo-002 | Jacques Songo'o | GK | B+ | 6
+laliga-2000-zaragoza-001 | Juan Miguel García Inglés | GK | B | 7
+laliga-2000-barca-001 | Pepe Reina | GK | B | 8
+laliga-2000-celta-002 | José Manuel Pinto | GK | B | 9
+laliga-2000-barca-002 | Richard Dutruel | GK | B | 10
+laliga-2000-madrid-002 | César Sánchez | GK | B- | 11
+laliga-2000-mallorca-002 | Miki Garro | GK | C+ | 12
+laliga-2000-valencia-018 | Andrés Palop | GK | C+ | 13
+laliga-2000-zaragoza-002 | César Láinez | GK | C+ | 14
+laliga-2000-valencia-003 | Roberto Ayala | CB | A+ | 1
+laliga-2000-madrid-004 | Fernando Hierro | CB | A+ | 2
+laliga-2000-deportivo-004 | Noureddine Naybet | CB | A | 3
+laliga-2000-barca-003 | Frank de Boer | CB | A | 4
+laliga-2000-celta-003 | Fernando Cáceres | CB | A | 5
+laliga-2000-mallorca-003 | Miguel Ángel Nadal | CB | A | 6
+laliga-2000-valencia-002 | Miroslav Đukić | CB | A- | 7
+laliga-2000-deportivo-003 | Donato Gama da Silva | CB | A- | 8
+laliga-2000-valencia-004 | Mauricio Pellegrino | CB | A- | 9
+laliga-2000-zaragoza-003 | Francisco Jémez | CB | B+ | 10
+laliga-2000-madrid-003 | Aitor Karanka | CB | B+ | 11
+laliga-2000-mallorca-004 | Fernando Niño | CB | B+ | 12
+laliga-2000-celta-005 | Eduardo Berizzo | CB | B+ | 13
+laliga-2000-barca-004 | Abelardo Fernández | CB | B+ | 14
+laliga-2000-zaragoza-004 | Xavier Aguado | CB | B | 15
+laliga-2000-celta-004 | Goran Đorović | CB | B | 16
+laliga-2000-deportivo-005 | Hélder Cristóvão | CB | B | 17
+laliga-2000-zaragoza-008 | Gary Sundgren | CB | B | 18
+laliga-2000-mallorca-005 | Gustavo Siviero | CB | B- | 19
+laliga-2000-madrid-018 | Iván Campo | CB | B- | 20
+laliga-2000-madrid-007 | Roberto Carlos | LB | S | 1
+laliga-2000-mallorca-006 | Miquel Soler | LB | A- | 2
+laliga-2000-deportivo-008 | Enrique Romero | LB | A- | 3
+laliga-2000-valencia-005 | Amedeo Carboni | LB | A- | 4
+laliga-2000-barca-007 | Sergi Barjuán | LB | B+ | 5
+laliga-2000-celta-006 | Juanfran García | LB | B+ | 6
+laliga-2000-zaragoza-006 | Marco Lanna | LB | B | 7
+laliga-2000-deportivo-009 | Joan Capdevila | LB | B | 8
+laliga-2000-mallorca-007 | Lluís Carreras | LB | B | 9
+laliga-2000-valencia-006 | Fábio Aurélio | LB | B- | 10
+laliga-2000-celta-019 | Manolo Sánchez | LB | C+ | 11
+laliga-2000-deportivo-006 | Manuel Pablo García Díaz | RB | A+ | 1
+laliga-2000-valencia-007 | Jocelyn Angloma | RB | A+ | 2
+laliga-2000-madrid-005 | Míchel Salgado | RB | A | 3
+laliga-2000-mallorca-008 | Javier Olaizola | RB | A- | 4
+laliga-2000-barca-006 | Carles Puyol | RB | A- | 5
+laliga-2000-celta-007 | Juan Velasco | RB | B+ | 6
+laliga-2000-barca-005 | Michael Reiziger | RB | B+ | 7
+laliga-2000-deportivo-007 | Lionel Scaloni | RB | B+ | 8
+laliga-2000-madrid-006 | Geremi Njitap | RB | B | 9
+laliga-2000-zaragoza-007 | Pablo Javier Díaz Stalla | RB | B | 10
+laliga-2000-zaragoza-016 | Luis Carlos Cuartero | RB | B- | 11
+laliga-2000-celta-008 | Pablo Coira | RB | B- | 12
+laliga-2000-mallorca-018 | Armando Álvarez | RB | C+ | 13
+laliga-2000-madrid-008 | Claude Makélélé | DM | A+ | 1
+laliga-2000-deportivo-010 | Mauro Silva | DM | A+ | 2
+laliga-2000-zaragoza-009 | Roberto Acuña | DM | A+ | 3
+laliga-2000-barca-008 | Josep Guardiola | DM | A | 4
+laliga-2000-mallorca-009 | Vicente Engonga | DM | A- | 5
+laliga-2000-celta-009 | Everton Giovanella | DM | B+ | 6
+laliga-2000-valencia-008 | David Albelda | DM | B+ | 7
+laliga-2000-barca-009 | Emmanuel Petit | DM | B | 8
+laliga-2000-celta-010 | Doriva | DM | B | 9
+laliga-2000-madrid-020 | Flávio Conceição | DM | B- | 10
+laliga-2000-deportivo-019 | César Sampaio | DM | B- | 11
+laliga-2000-valencia-009 | Didier Deschamps | DM | B- | 12
+laliga-2000-zaragoza-017 | Santiago Aragón | DM | B- | 13
+laliga-2000-barca-010 | Phillip Cocu | CM | A+ | 1
+laliga-2000-valencia-010 | Rubén Baraja | CM | A | 2
+laliga-2000-madrid-010 | Iván Helguera | CM | A | 3
+laliga-2000-zaragoza-010 | José Ignacio | CM | B+ | 4
+laliga-2000-mallorca-010 | Marcos Martín | CM | B+ | 5
+laliga-2000-barca-gerard-lopez | Gerard López | CM | B+ | 6
+laliga-2000-deportivo-011 | Emerson Moisés Costa | CM | B+ | 7
+laliga-2000-barca-011 | Xavi Hernández | CM | B+ | 8
+laliga-2000-celta-011 | Vágner | CM | B | 9
+laliga-2000-celta-012 | Juan Jayo | CM | B | 10
+laliga-2000-madrid-009 | Albert Celades | CM | B- | 11
+laliga-2000-mallorca-011 | Paco Soler | CM | B- | 12
+laliga-2000-celta-020 | Tomás Hervás | CM | C+ | 13
+laliga-2000-barca-013 | Rivaldo | CAM | S | 1
+laliga-2000-celta-013 | Aleksandr Mostovoi | CAM | A+ | 2
+laliga-2000-deportivo-013 | Djalminha | CAM | A | 3
+laliga-2000-deportivo-012 | Juan Carlos Valerón | CAM | A- | 4
+laliga-2000-valencia-011 | Pablo Aimar | CAM | B+ | 5
+laliga-2000-valencia-zahovic | Zlatko Zahovič | CAM | B+ | 6
+laliga-2000-mallorca-012 | Ariel Ibagaza | LW | A+ | 1
+laliga-2000-barca-014 | Marc Overmars | LW | A | 2
+laliga-2000-celta-014 | Gustavo López | LW | A | 3
+laliga-2000-valencia-013 | Cristian González | LW | A- | 4
+laliga-2000-deportivo-014 | Fran González | LW | A- | 5
+laliga-2000-valencia-012 | Vicente Rodríguez | LW | B+ | 6
+laliga-2000-madrid-012 | Sávio Bortolini | LW | B+ | 7
+laliga-2000-zaragoza-012 | Martín Vellisca | LW | B+ | 8
+laliga-2000-madrid-munitis | Pedro Munitis | LW | B+ | 9
+laliga-2000-celta-015 | Edú Schmidt | LW | B | 10
+laliga-2000-barca-015 | Simão Sabrosa | LW | B | 11
+laliga-2000-mallorca-019 | Jovan Stanković | LW | B- | 12
+laliga-2000-zaragoza-018 | Ander Garitano | LW | C+ | 13
+laliga-2000-madrid-014 | Luís Figo | RW | S | 1
+laliga-2000-valencia-014 | Gaizka Mendieta | RW | S | 2
+laliga-2000-barca-016 | Luis Enrique | RW | A+ | 3
+laliga-2000-celta-016 | Valery Karpin | RW | A | 4
+laliga-2000-deportivo-015 | Víctor Sánchez del Amo | RW | A- | 5
+laliga-2000-mallorca-014 | Finidi George | RW | A- | 6
+laliga-2000-madrid-015 | Steve McManaman | RW | B+ | 7
+laliga-2000-valencia-015 | Miguel Ángel Angulo | RW | B+ | 8
+laliga-2000-barca-017 | Gabri García | RW | B | 9
+laliga-2000-zaragoza-011 | Daniel Montenegro | RW | B | 10
+laliga-2000-mallorca-015 | Álvaro Novo | RW | B | 11
+laliga-2000-celta-017 | Jesuli | RW | B- | 12
+laliga-2000-madrid-016 | Raúl González | ST | S | 1
+laliga-2000-barca-018 | Patrick Kluivert | ST | A+ | 2
+laliga-2000-deportivo-017 | Diego Tristán | ST | A+ | 3
+laliga-2000-deportivo-016 | Roy Makaay | ST | A+ | 4
+laliga-2000-celta-018 | Catanha | ST | A | 5
+laliga-2000-madrid-011 | Guti | ST | A | 6
+laliga-2000-mallorca-016 | Samuel Eto'o | ST | A | 7
+laliga-2000-mallorca-013 | Albert Luque | ST | A | 8
+laliga-2000-zaragoza-014 | Paulo Jamelli | ST | A- | 9
+laliga-2000-valencia-017 | Juan Sánchez | ST | A- | 10
+laliga-2000-valencia-016 | John Carew | ST | B+ | 11
+laliga-2000-zaragoza-015 | Juan Eduardo Esnáider | ST | B+ | 12
+laliga-2000-madrid-017 | Fernando Morientes | ST | B+ | 13
+laliga-2000-zaragoza-013 | Juanele | ST | B+ | 14
+laliga-2000-mallorca-017 | Carlos Domínguez | ST | B- | 15
+laliga-2000-barca-019 | Alfonso Pérez | ST | B- | 16
+변경 선수 (이름 | ID | 기존 position/tier/rank -> 최종 position/tier/rank):
+José Francisco Molina | laliga-2000-deportivo-001 | GK/A-/3 -> GK/A/3
+Jacques Songo'o | laliga-2000-deportivo-002 | GK/B/9 -> GK/B+/6
+Juan Miguel García Inglés | laliga-2000-zaragoza-001 | GK/B/6 -> GK/B/7
+Pepe Reina | laliga-2000-barca-001 | GK/B/7 -> GK/B/8
+José Manuel Pinto | laliga-2000-celta-002 | GK/B/8 -> GK/B/9
+Richard Dutruel | laliga-2000-barca-002 | GK/B-/10 -> GK/B/10
+Andrés Palop | laliga-2000-valencia-018 | GK/C+/14 -> GK/C+/13
+César Láinez | laliga-2000-zaragoza-002 | GK/C+/13 -> GK/C+/14
+Noureddine Naybet | laliga-2000-deportivo-004 | CB/A/4 -> CB/A/3
+Frank de Boer | laliga-2000-barca-003 | CB/A/3 -> CB/A/4
+Fernando Cáceres | laliga-2000-celta-003 | CB/A-/5 -> CB/A/5
+Miguel Ángel Nadal | laliga-2000-mallorca-003 | CB/A-/6 -> CB/A/6
+Abelardo Fernández | laliga-2000-barca-004 | CB/B/15 -> CB/B+/14
+Xavier Aguado | laliga-2000-zaragoza-004 | CB/B/14 -> CB/B/15
+Amedeo Carboni | laliga-2000-valencia-005 | LB/B+/6 -> LB/A-/4
+Sergi Barjuán | laliga-2000-barca-007 | LB/B+/4 -> LB/B+/5
+Juanfran García | laliga-2000-celta-006 | LB/B+/5 -> LB/B+/6
+Joan Capdevila | laliga-2000-deportivo-009 | LB/B/9 -> LB/B/8
+Lluís Carreras | laliga-2000-mallorca-007 | LB/B/8 -> LB/B/9
+Manuel Pablo García Díaz | laliga-2000-deportivo-006 | RB/A+/2 -> RB/A+/1
+Jocelyn Angloma | laliga-2000-valencia-007 | RB/A+/1 -> RB/A+/2
+Carles Puyol | laliga-2000-barca-006 | RB/B+/7 -> RB/A-/5
+Juan Velasco | laliga-2000-celta-007 | RB/B+/5 -> RB/B+/6
+Michael Reiziger | laliga-2000-barca-005 | RB/B+/6 -> RB/B+/7
+Lionel Scaloni | laliga-2000-deportivo-007 | RB/B/10 -> RB/B+/8
+Pablo Javier Díaz Stalla | laliga-2000-zaragoza-007 | RB/B/8 -> RB/B/10
+Claude Makélélé | laliga-2000-madrid-008 | DM/A+/2 -> DM/A+/1
+Mauro Silva | laliga-2000-deportivo-010 | DM/A+/1 -> DM/A+/2
+Roberto Acuña | laliga-2000-zaragoza-009 | DM/B+/4 -> DM/A+/3
+Josep Guardiola | laliga-2000-barca-008 | DM/A-/3 -> DM/A/4
+Vicente Engonga | laliga-2000-mallorca-009 | DM/B+/5 -> DM/A-/5
+Emmanuel Petit | laliga-2000-barca-009 | DM/B-/9 -> DM/B/8
+Doriva | laliga-2000-celta-010 | DM/B/8 -> DM/B/9
+Flávio Conceição | laliga-2000-madrid-020 | DM/B-/11 -> DM/B-/10
+César Sampaio | laliga-2000-deportivo-019 | DM/B-/10 -> DM/B-/11
+Iván Helguera | laliga-2000-madrid-010 | CM/A/4 -> CM/A/3
+José Ignacio | laliga-2000-zaragoza-010 | CM/B+/5 -> CM/B+/4
+Marcos Martín | laliga-2000-mallorca-010 | CM/B+/6 -> CM/B+/5
+Gerard López | laliga-2000-barca-gerard-lopez | CM/B+/8 -> CM/B+/6
+Xavi Hernández | laliga-2000-barca-011 | CM/B/10 -> CM/B+/8
+Juan Jayo | laliga-2000-celta-012 | CM/B/11 -> CM/B/10
+Albert Celades | laliga-2000-madrid-009 | CM/B-/12 -> CM/B-/11
+Paco Soler | laliga-2000-mallorca-011 | CM/B-/13 -> CM/B-/12
+Tomás Hervás | laliga-2000-celta-020 | LW/C+/13 -> CM/C+/13
+Juan Carlos Valerón | laliga-2000-deportivo-012 | CAM/A/4 -> CAM/A-/4
+Ariel Ibagaza | laliga-2000-mallorca-012 | CM/A/3 -> LW/A+/1
+Marc Overmars | laliga-2000-barca-014 | LW/A/1 -> LW/A/2
+Gustavo López | laliga-2000-celta-014 | LW/A-/3 -> LW/A/3
+Fran González | laliga-2000-deportivo-014 | LW/B+/6 -> LW/A-/5
+Vicente Rodríguez | laliga-2000-valencia-012 | LW/B+/7 -> LW/B+/6
+Sávio Bortolini | laliga-2000-madrid-012 | LW/B+/8 -> LW/B+/7
+Martín Vellisca | laliga-2000-zaragoza-012 | LW/B+/5 -> LW/B+/8
+Edú Schmidt | laliga-2000-celta-015 | ST/B/14 -> LW/B/10
+Simão Sabrosa | laliga-2000-barca-015 | LW/B/10 -> LW/B/11
+Jovan Stanković | laliga-2000-mallorca-019 | LW/B-/11 -> LW/B-/12
+Ander Garitano | laliga-2000-zaragoza-018 | LW/C+/12 -> LW/C+/13
+Luis Enrique | laliga-2000-barca-016 | RW/A/3 -> RW/A+/3
+Finidi George | laliga-2000-mallorca-014 | RW/B+/6 -> RW/A-/6
+Gabri García | laliga-2000-barca-017 | RW/B/10 -> RW/B/9
+Daniel Montenegro | laliga-2000-zaragoza-011 | RW/B/9 -> RW/B/10
+Patrick Kluivert | laliga-2000-barca-018 | ST/A+/3 -> ST/A+/2
+Diego Tristán | laliga-2000-deportivo-017 | ST/A+/2 -> ST/A+/3
+Roy Makaay | laliga-2000-deportivo-016 | ST/A/4 -> ST/A+/4
+Samuel Eto'o | laliga-2000-mallorca-016 | ST/A-/9 -> ST/A/7
+Albert Luque | laliga-2000-mallorca-013 | LW/A/2 -> ST/A/8
+Paulo Jamelli | laliga-2000-zaragoza-014 | ST/A-/7 -> ST/A-/9
+Juan Sánchez | laliga-2000-valencia-017 | ST/A-/8 -> ST/A-/10
+John Carew | laliga-2000-valencia-016 | ST/B+/10 -> ST/B+/11
+Juanele | laliga-2000-zaragoza-013 | ST/B+/11 -> ST/B+/14
+포지션 변경 (기존->확정):
+Tomás Hervás laliga-2000-celta-020: LW -> CM
+Ariel Ibagaza laliga-2000-mallorca-012: CM -> LW
+Edú Schmidt laliga-2000-celta-015: ST -> LW
+Albert Luque laliga-2000-mallorca-013: LW -> ST
+포지션 근거: Mallorca의 동시대 4-4-2에서 Ibagaza는 왼쪽 내향 플레이메이커, Engonga–Marcos는 중앙, Luque는 Eto’o와 투톱. Ibagaza가 중앙 10번으로 이동하는 경우도 있지만 본 시즌 기본 슬롯은 LW. Celta의 Edú는 좌우 공격 2선 및 Gustavo 대체 가능, LW로 분류(정확한 전 경기 비율은 미집계); Tomás Hervás는 중앙 미드필더/측면 대체를 수행해 CM 분류. Guti는 Morientes 부상으로 실제 14골을 기록한 공격수이므로 ST 유지. Mendieta는 오른쪽 미드필더 주 포지션 유지, Best XI의 중앙 슬롯은 전술적 배치. Acuña는 Zaragoza의 중원 조율·수비 연결 역할로 DM 유지.
+신규 후보 1: {"id":"laliga-2000-valencia-zahovic","name":"Zlatko Zahovič","nameOriginal":"Zlatko Zahovič","nameKo":"즐라트코 자호비치","born":"1971-02-01","club":"valencia","position":"CAM","role":"backup","starts":8,"leagueAppearances":20,"leagueGoals":3,"leagueMinutes":930,"sources":["https://www.bdfutbol.com/en/t/t2000-0136.html","https://www.zerozero.pt/jogador/zlatko-zahovic/58/epocas","https://futebol365.pt/jogador/8330/"],"tier":"B+","rank":6,"reason":"Valencia 20경기 8선발 3골 930분, Aimar와 함께 공격형 미드필더 슬롯 경쟁; 1999-00 Olympiakos 14경기 7골, 1998-99 Porto 31경기 14골. 현 시즌 제한된 활용 때문에 B+."}
+제외 후보: 없음. Solari 6선발 14경기, Mallorca Roa 4선발 및 Burgos 2선발은 기존 후보보다 명백한 우위 없음. 정원 기계적 채우기 없음. 팀당 22명 이하. 역할 starter/backup은 원칙적으로 기존값 유지; 새 포지션은 실제 슬롯 우선.
+감독 확정 (전체, 100% 해당 시즌 리그; 기존값 비교):
+m-fjelstul-018 | Luis Aragonés | mallorca | 38경기 | S/1 -> S/1 | bestManager=true | 20승 11무 7패 71점, 기존 전력 대비 3위; Engonga–Marcos 안정과 Ibagaza, Finidi, Eto’o, Luque를 활용한 전환 및 폭. 동시대 결산에서도 탁월한 성과로 평가.
+m-fjelstul-094 | Vicente del Bosque | madrid | 38경기 | A+/2 -> A+/2 | bestManager=false | 24승 8무 6패 80점, 리그 최다 81득점; Figo의 폭, Makélélé의 보호, Guti의 공격수 전환을 통한 전력 운용. 우승 자동 1위는 아님.
+m-laliga-javier-irureta | Javier Irureta | deportivo | 38경기 | A+/3 -> A+/3 | bestManager=false | 22승 7무 9패 73점, 73득점. Mauro Silva의 밸런스와 Djalminha–Valerón 및 Tristán–Makaay 공격 경쟁 관리.
+m-fjelstul-088 | Héctor Cúper | valencia | 38경기 | A-/4 -> A/4 | bestManager=false | 18승 9무 11패 63점, 34실점. 수비 구조와 중원 재편은 우수했으나 득점과 승점 생산성이 제한적.
+m-laliga-victor-fernandez | Víctor Fernández | celta | 38경기 | A-/5 -> A-/5 | bestManager=false | 16승 11무 11패 59점. Karpin–Mostovoi–Gustavo López의 기술적 2선과 Catanha 활용, 다만 49실점.
+m-bdfutbol-5851 | Luis Costa | zaragoza | 34경기 | B-/6 -> B-/6 | bestManager=false | 9승 13무 12패. 부진한 출발 이후 잔류를 확보했으나 리그 기대 대비 저조; 컵 우승은 직접 가산하지 않음.
+m-bdfutbol-2818 | Llorenç Serra Ferrer | barca | 31경기 | C+/7 -> C+/7 | bestManager=false | 14승 9무 8패. 공격진의 개인 능력에 비해 수비·운영 일관성이 부족해 교체. 31경기만 평가.
+감독 제외: m-bdfutbol-3936 Carles Rexach barca 7경기; m-bdfutbol-4019 Juanma Lillo zaragoza 4경기. 경기 이력 유지, 평가 티어/순위 없음. Best Manager: m-fjelstul-018 Luis Aragonés.
+대표 포메이션 4-2-3-1: DM Makélélé가 수비 전환을 보호, CM Mendieta가 전진·배급, CAM Rivaldo 자유 역할, Ibagaza 왼쪽 내향 플레이메이커와 Roberto Carlos 오버래핑, Figo 우측 전개, Raúl 마무리. Best XI 전술 슬롯은 주 포지션과 다를 수 있음.
+GK | laliga-2000-valencia-001 | Santiago Cañizares
+CB | laliga-2000-valencia-003 | Roberto Ayala
+CB | laliga-2000-madrid-004 | Fernando Hierro
+LB | laliga-2000-madrid-007 | Roberto Carlos
+RB | laliga-2000-deportivo-006 | Manuel Pablo García Díaz
+DM | laliga-2000-madrid-008 | Claude Makélélé
+CM | laliga-2000-valencia-014 | Gaizka Mendieta
+CAM | laliga-2000-barca-013 | Rivaldo
+LW | laliga-2000-mallorca-012 | Ariel Ibagaza
+RW | laliga-2000-madrid-014 | Luís Figo
+ST | laliga-2000-madrid-016 | Raúl González
+Competition Top Class / World Collection 후보 자격 (A- 이상):
+이전 48, 확정 54. 신규 진입: laliga-2000-valencia-005 Amedeo Carboni A-; laliga-2000-barca-006 Carles Puyol A-; laliga-2000-zaragoza-009 Roberto Acuña A+; laliga-2000-mallorca-009 Vicente Engonga A-; laliga-2000-deportivo-014 Fran González A-; laliga-2000-mallorca-014 Finidi George A-. 이탈: 없음. 기존 다른 대회의 자격은 유지. 이 대회 근거만 추가/제거, 이미 다른 대회로 적격인 통합 선수는 전체 World 후보에서 제거하지 않음.
+확정 Top Class 전체 IDs: laliga-2000-valencia-001, laliga-2000-madrid-001, laliga-2000-deportivo-001, laliga-2000-valencia-003, laliga-2000-madrid-004, laliga-2000-deportivo-004, laliga-2000-barca-003, laliga-2000-celta-003, laliga-2000-mallorca-003, laliga-2000-valencia-002, laliga-2000-deportivo-003, laliga-2000-valencia-004, laliga-2000-madrid-007, laliga-2000-mallorca-006, laliga-2000-deportivo-008, laliga-2000-valencia-005, laliga-2000-deportivo-006, laliga-2000-valencia-007, laliga-2000-madrid-005, laliga-2000-mallorca-008, laliga-2000-barca-006, laliga-2000-madrid-008, laliga-2000-deportivo-010, laliga-2000-zaragoza-009, laliga-2000-barca-008, laliga-2000-mallorca-009, laliga-2000-barca-010, laliga-2000-valencia-010, laliga-2000-madrid-010, laliga-2000-barca-013, laliga-2000-celta-013, laliga-2000-deportivo-013, laliga-2000-deportivo-012, laliga-2000-mallorca-012, laliga-2000-barca-014, laliga-2000-celta-014, laliga-2000-valencia-013, laliga-2000-deportivo-014, laliga-2000-madrid-014, laliga-2000-valencia-014, laliga-2000-barca-016, laliga-2000-celta-016, laliga-2000-deportivo-015, laliga-2000-mallorca-014, laliga-2000-madrid-016, laliga-2000-barca-018, laliga-2000-deportivo-017, laliga-2000-deportivo-016, laliga-2000-celta-018, laliga-2000-madrid-011, laliga-2000-mallorca-016, laliga-2000-mallorca-013, laliga-2000-zaragoza-014, laliga-2000-valencia-017
+주요 근거: Raúl 24골 득점왕 및 Don Balón 국내 선수상, Figo 외국인 선수상; Rivaldo 23골과 전개 영향력, Roberto Carlos의 폭과 득점 생산성, Mendieta의 우측 플레이메이킹과 두 이전 시즌 연속성으로 S. Cañizares는 37선발 및 Zamora, 동시대 높은 평가로 GK 1위 A+. Ayala와 Hierro는 중앙 수비의 대인·커버와 후방 전개 중심. Manuel Pablo 37선발 및 안정적 공수 전환으로 Angloma보다 우선; Puyol은 신인상과 실제 수비 경쟁력으로 A-이나 15선발로 과대평가 금지. Acuña와 Ibagaza는 EFE 평가 최상위(당시 시즌 중 경쟁 보도 및 최종 순위)로 A+; 34/33선발, 각 4/10골과 조율·전개 기여. Makélélé와 Mauro Silva는 수비형 미드필더의 볼 회수 및 전환 안전성, 우열 근소. Kluivert는 18골과 연계 및 이전 지속성, Tristán은 19골 및 이전 Mallorca 성과, Makaay는 16골과 이전 22골 수준의 지속성으로 모두 A+. Eto’o와 Luque는 당시 공격 역할로 A, 이후 커리어 가산 없음. Guti 14골 및 공격수 전환 성공으로 A. Guardiola와 Gerard, Petit, Flávio, Deschamps, Morientes 등의 이전 성과는 반영하되 현재 역할·가용성이 제한되면 상위 자동 배정하지 않음. 하위 후보는 실제 출장·당시 역할·이전 주전 경험을 중심으로 비교했고 자료 부족만으로 D를 부여하지 않음.
+확인 출처 URL (공통 및 주요 쟁점; 구단별 기존 main의 리그 기록도 사용):
+https://www.bdfutbol.com/en/t/t2000-01.html
+https://www.bdfutbol.com/en/t/t1999-00.html
+https://www.rsssf.org/tabless/span01.html
+https://rsssf.org/tablesu/uic01.html
+https://rsssf.org/miscellaneous/spanpoy.html
+https://www.theguardian.com/football/2001/jun/27/europeanfootball.sport
+https://www.bdfutbol.com/en/t/t2000-012.html
+https://www.bdfutbol.com/en/t/t2000-0113.html
+https://www.bdfutbol.com/en/t/t2000-0124.html
+https://www.bdfutbol.com/en/t/t2000-011.html
+https://www.bdfutbol.com/en/t/t2000-0136.html
+https://www.bdfutbol.com/en/t/t2000-0111.html
+https://www.bdfutbol.com/en/t/t2000-0139.html
+https://fbref.com/en/comps/12/2000-2001/2000-2001-La-Liga-Stats
+https://fbref.com/en/squads/53a2f082/2000-2001/Real-Madrid-Stats
+https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2000-01
+https://elpais.com/diario/2001/03/03/deportes/983607714_850215.html
+https://elpais.com/deportes/2001/03/03/actualidad/983607714_850215.html?outputType=amp
+https://elpais.com/diario/2000/12/04/deportes/975884411_850215.html
+https://elpais.com/diario/2001/04/01/deportes/986076012_850215.html
+https://elpais.com/diario/2000/10/22/deportes/972165610_850215.html?outputType=amp
+https://elpais.com/diario/2000/05/02/deportes/957218405_850215.html
+https://elpais.com/diario/2001/04/17/deportes/987458405_850215.html
+https://as.com/masdeporte/2002/02/10/polideportivo/1013318096_850215.html
+https://caracol.com.co/radio/2001/03/12/deportes/0984380400_060476.html
+https://www.zerozero.pt/jogador/zlatko-zahovic/58/epocas
+https://futebol365.pt/jogador/8330/
+수정 전담 GPT 실행 지시: 1. 최신 main과 기준 커밋 및 확정 수정사항 대조. 2. 확정 평가값만 반영. 3. 관련 데이터, player master 및 후보 연계 규칙 동기화. 4. 다른 대회 및 정상 데이터 보호, World 최종 평가 불변. 5. 데이터 정합성·티어·포지션별 연속 순위·Best XI 및 감독 검증. 6. 테스트. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 검증. 이 평가 브랜치에는 별도 서비스 변경 금지.

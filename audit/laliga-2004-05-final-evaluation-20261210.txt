@@ -1,0 +1,406 @@
+STATUS: COMPLETE
+Competition: laliga | Season: 2004-05
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671
+실제 수정 대상: data/laliga-2004-05.json (players, bestXi, meta, candidate counts); data/managers/laliga-2004-05.json (evaluations); data/manager-assessments.json (editions.laliga-2004-05만); data/world-index.json (source candidate records 및 qualified만 기존 규칙으로 동기화); data/players/ 파생 색인 scripts/build-player-directory.mjs로 동기화. data/manager-master.json 조회만. World 통합 티어·순위·XI·Hall of Fame·World Manager는 불변.
+적격 팀 10: barca,madrid,villarreal,betis (UCL); espanyol,sevilla,osasuna (UEFA Cup; Osasuna는 컵 준우승 승계); valencia,deportivo,athletic (Intertoto; Athletic 대체 참가).
+기존 선수 186명 전수 검토; 제외 1명 평가(후보 정리), 최종 적격 185/185명 평가 완료. 유지(티어/순위/포지션/역할 모두 동일) 55, 변경 130, 추가 0, 제외 1, 미평가 0. 감독 적격 12/12, 미평가 0, 신규 로컬 evaluations 12, 통합 기존 2 변경 / 10 유지, 단기 제외 1.
+티어 분포 {"A+":8,"A":17,"A-":24,"B+":39,"B":50,"B-":25,"C":4,"C+":12,"S":6}; Competition Top Class 55명. 기존 meta 숫자가 실제 배열과 다를 때 실제 배열 기준으로 갱신.
+평가 방식: 2004-05 60%, 2003-04 30%, 2002-03 10%의 정성적 상대평가. 출전/선발/득점/수비 역할·연속성·동시대 평가 중심. 공통 구단자료와 기존 원본 통계만 참고하고 기존 티어·순위는 비교에만 사용. 과거 리그/구단 경력은 당시 알려진 실제 활약 범위로 반영, 이후 명성 제외. 일부 과거 시즌 개별 출전기록 및 경기별 평점 미확보; 임의 수치 없음. 경기별 전체 포지션 빈도 조사 미실시; 다기능 선수는 당시 전술과 근거로 대표 주 포지션 판단. 팀 순위 직접 가점 금지. 자료가 불완전한 후보도 정성적 기준으로 확정.
+
+[FINAL PLAYER VALUES: position|rank|tier|id|name|role]
+GK|1|A+|laliga-200405-madrid-01|Iker Casillas|starter
+GK|2|A|laliga-200405-barca-01|Víctor Valdés|starter
+GK|3|A|laliga-200405-valencia-01|Santiago Cañizares|starter
+GK|4|A|laliga-200405-villarreal-01|José Manuel Reina|starter
+GK|5|A-|laliga-200405-espanyol-01|Carlos Kameni|starter
+GK|6|B+|laliga-200405-betis-01|Antonio Doblas|starter
+GK|7|B+|laliga-200405-sevilla-01|Esteban Suárez|starter
+GK|8|B+|laliga-200405-athletic-01|Daniel Aranzubia|starter
+GK|9|B|laliga-200405-deportivo-01|José Molina|starter
+GK|10|B|laliga-200405-valencia-02|Andrés Palop|backup
+GK|11|B|laliga-200405-osasuna-01|Juan Elía|starter
+GK|12|B-|laliga-200405-osasuna-02|Ricardo Sanzol|backup
+GK|13|B-|laliga-200405-deportivo-02|Gustavo Munúa|backup
+GK|14|B-|laliga-200405-betis-02|Toni Prats|backup
+GK|15|B-|laliga-200405-sevilla-02|Antonio Notario|backup
+GK|16|C|laliga-200405-barca-02|Albert Jorquera|backup
+GK|17|C|laliga-200405-madrid-02|César Sánchez|backup
+CB|1|A+|laliga-200405-barca-03|Carles Puyol|starter
+CB|2|A|laliga-200405-deportivo-03|Jorge Andrade|starter
+CB|3|A|laliga-200405-valencia-05|Roberto Ayala|backup
+CB|4|A-|laliga-200405-valencia-03|Carlos Marchena|starter
+CB|5|A-|laliga-200405-betis-03|Juanito|starter
+CB|6|A-|laliga-200405-villarreal-02|Gonzalo Rodríguez|starter
+CB|7|A-|laliga-200405-madrid-04|Walter Samuel|starter
+CB|8|A-|laliga-200405-sevilla-03|Sergio Ramos|starter
+CB|9|A-|laliga-200405-sevilla-04|Javi Navarro|starter
+CB|10|B+|laliga-200405-madrid-03|Iván Helguera|starter
+CB|11|B+|laliga-200405-espanyol-02|Alberto Lopo|starter
+CB|12|B+|laliga-200405-betis-04|David Rivas|starter
+CB|13|B+|laliga-200405-barca-04|Oleguer Presas|starter
+CB|14|B+|laliga-200405-villarreal-03|Quique Álvarez|starter
+CB|15|B+|laliga-200405-espanyol-03|Mauricio Pochettino|starter
+CB|16|B+|laliga-200405-sevilla-05|Pablo Alfaro|backup
+CB|17|B+|laliga-200405-deportivo-04|Fabricio Coloccini|starter
+CB|18|B+|laliga-200405-athletic-03|Luis Prieto|starter
+CB|19|B|laliga-200405-valencia-04|David Navarro|starter
+CB|20|B|laliga-200405-villarreal-04|Juan Manuel Peña|backup
+CB|21|B|laliga-200405-athletic-02|Ander Murillo|starter
+CB|22|B|laliga-200405-osasuna-03|César Cruchaga|starter
+CB|23|B|laliga-200405-osasuna-04|Josetxo|starter
+CB|24|B|laliga-200405-espanyol-04|Daniel Jarque|backup
+CB|25|B|laliga-200405-sevilla-ocio-fresh|Aitor Ocio|backup
+CB|26|B-|laliga-200405-athletic-04|Jesús María Lacruz Gómez|backup
+CB|27|B-|laliga-200405-osasuna-05|Carlos Cuéllar|backup
+CB|28|B-|laliga-200405-espanyol-soldevilla-fresh|Antoni Soldevilla|backup
+CB|29|B-|laliga-200405-deportivo-05|César Martín|backup
+CB|30|B-|laliga-200405-madrid-05|Francisco Pavón|backup
+CB|31|B-|laliga-200405-barca-05|Edmílson|backup
+CB|32|C+|laliga-200405-betis-05|Daniel Lembo|backup
+LB|1|A+|laliga-200405-madrid-06|Roberto Carlos|starter
+LB|2|A|laliga-200405-athletic-05|Asier del Horno|starter
+LB|3|A-|laliga-200405-barca-06|Giovanni van Bronckhorst|starter
+LB|4|B+|laliga-200405-sevilla-06|David Castedo|starter
+LB|5|B+|laliga-200405-valencia-06|Amedeo Carboni|starter
+LB|6|B+|laliga-200405-villarreal-05|Rodolfo Arruabarrena|starter
+LB|7|B+|laliga-200405-espanyol-05|David García|starter
+LB|8|B+|laliga-200405-deportivo-07|Joan Capdevila|backup
+LB|9|B|laliga-200405-deportivo-06|Enrique Romero|starter
+LB|10|B|laliga-200405-valencia-07|Fábio Aurélio|backup
+LB|11|B|laliga-200405-osasuna-06|Enrique Corrales|starter
+LB|12|B|laliga-200405-betis-06|Luis Fernández|starter
+LB|13|B|laliga-200405-barca-07|Sylvinho|backup
+LB|14|B-|laliga-200405-athletic-06|Javier Casas|backup
+LB|15|B-|laliga-200405-madrid-07|Raúl Bravo|backup
+LB|16|B-|laliga-200405-osasuna-07|Rafael Clavero|backup
+LB|17|C+|laliga-200405-espanyol-06|Didier Domi|backup
+LB|18|C+|laliga-200405-betis-07|Paolo Castellini|backup
+RB|1|A|laliga-200405-madrid-08|Míchel Salgado|starter
+RB|2|A-|laliga-200405-sevilla-08|Dani Alves|starter
+RB|3|A-|laliga-200405-barca-08|Juliano Belletti|starter
+RB|4|A-|laliga-200405-athletic-07|Andoni Iraola|starter
+RB|5|B+|laliga-200405-villarreal-06|Javi Venta|starter
+RB|6|B+|laliga-200405-espanyol-07|Hugo Ibarra|starter
+RB|7|B+|laliga-200405-deportivo-08|Manuel Pablo|starter
+RB|8|B|laliga-200405-betis-08|Melli|starter
+RB|9|B|laliga-200405-deportivo-09|Lionel Scaloni|backup
+RB|10|B|laliga-200405-valencia-08|Curro Torres|starter
+RB|11|B|laliga-200405-valencia-09|Marco Caneira|backup
+RB|12|B|laliga-200405-villarreal-07|Armando Sá|backup
+RB|13|B|laliga-200405-betis-09|Fernando Varela|backup
+RB|14|B|laliga-200405-osasuna-08|Unai Expósito|starter
+RB|15|B-|laliga-200405-osasuna-09|José Izquierdo|backup
+RB|16|C+|laliga-200405-athletic-08|Javi González|backup
+RB|17|C+|laliga-200405-barca-09|Damià Abella|backup
+RB|18|C|laliga-200405-espanyol-08|Óscar Miñambres|backup
+DM|1|A|laliga-200405-barca-10|Rafael Márquez|starter
+DM|2|A|laliga-200405-valencia-10|David Albelda|starter
+DM|3|A|laliga-200405-betis-10|Marcos Assunção|starter
+DM|4|A-|laliga-200405-osasuna-10|Pablo García|starter
+DM|5|A-|laliga-200405-villarreal-08|Marcos Senna|starter
+DM|6|A-|laliga-200405-athletic-09|Pablo Orbaiz|starter
+DM|7|B+|laliga-200405-madrid-09|Thomas Gravesen|starter
+DM|8|B+|laliga-200405-sevilla-09|José Luis Martí|starter
+DM|9|B+|laliga-200405-espanyol-09|Ito|starter
+DM|10|B+|laliga-200405-villarreal-10|Josico|starter
+DM|11|B|laliga-200405-deportivo-10|Aldo Duscher|starter
+DM|12|B|laliga-200405-deportivo-11|Mauro Silva|backup
+DM|13|B|laliga-200405-betis-11|Juan José Cañas|backup
+DM|14|B|laliga-200405-valencia-11|Mohamed Sissoko|backup
+DM|15|B|laliga-200405-osasuna-11|Iñaki Muñoz|backup
+DM|16|B|laliga-200405-espanyol-10|Fredson|backup
+DM|17|B-|laliga-200405-villarreal-09|Sebastián Battaglia|backup
+DM|18|B-|laliga-200405-madrid-10|Albert Celades|backup
+DM|19|C+|laliga-200405-barca-11|Thiago Motta|backup
+CM|1|S|laliga-200405-barca-13|Deco|starter
+CM|2|S|laliga-200405-barca-12|Xavi Hernández|starter
+CM|3|A|laliga-200405-valencia-12|Rubén Baraja|starter
+CM|4|A|laliga-200405-espanyol-11|Iván de la Peña|starter
+CM|5|A-|laliga-200405-madrid-11|David Beckham|starter
+CM|6|B+|laliga-200405-deportivo-12|Sergio González|starter
+CM|7|B+|laliga-200405-athletic-10|Carlos Gurpegui|starter
+CM|8|B+|laliga-200405-osasuna-12|Patxi Puñal|starter
+CM|9|B+|laliga-200405-sevilla-10|Renato|starter
+CM|10|B+|laliga-200405-madrid-12|Guti|backup
+CM|11|B+|laliga-200405-athletic-11|Tiko|backup
+CM|12|B+|laliga-200405-barca-14|Andrés Iniesta|backup
+CM|13|B|laliga-200405-betis-12|Arzu|starter
+CM|14|B|laliga-200405-villarreal-11|Héctor Font|backup
+CM|15|B-|laliga-200405-espanyol-12|Àlex Fernández|backup
+CM|16|B-|laliga-200405-betis-13|Benjamín Zarandona|backup
+CM|17|B-|laliga-200405-sevilla-11|Jordi López|backup
+CM|18|C+|laliga-200405-osasuna-13|David López|backup
+CAM|1|S|laliga-200405-villarreal-12|Juan Román Riquelme|starter
+CAM|2|A+|laliga-200405-sevilla-12|Júlio Baptista|starter
+CAM|3|A|laliga-200405-deportivo-13|Juan Carlos Valerón|starter
+CAM|4|A-|laliga-200405-valencia-13|Pablo Aimar|starter
+CAM|5|B+|laliga-200405-betis-14|Fernando Fernández|starter
+CAM|6|B|laliga-200405-valencia-14|Stefano Fiore|backup
+CAM|7|C+|laliga-200405-betis-15|Capi|backup
+LW|1|S|laliga-200405-barca-15|Ronaldinho|starter
+LW|2|A+|laliga-200405-madrid-13|Zinedine Zidane|starter
+LW|3|A|laliga-200405-deportivo-14|Albert Luque|starter
+LW|4|A|laliga-200405-betis-16|Edú|starter
+LW|5|A-|laliga-200405-athletic-12|Francisco Yeste|starter
+LW|6|A-|laliga-200405-valencia-15|Vicente Rodríguez|starter
+LW|7|A-|laliga-200405-villarreal-13|Juan Pablo Sorín|starter
+LW|8|B|laliga-200405-sevilla-07|Adriano Correia|starter
+LW|9|B|laliga-200405-espanyol-13|Òscar Serrano|starter
+LW|10|B|laliga-200405-villarreal-14|Antonio Guayre|backup
+LW|11|B|laliga-200405-madrid-solari-fresh|Santiago Solari|backup
+LW|12|B|laliga-200405-osasuna-14|Moha|starter
+LW|13|B|laliga-200405-osasuna-15|Ludovic Delporte|backup
+LW|14|B-|laliga-200405-deportivo-15|Fran González|backup
+LW|15|B-|laliga-200405-espanyol-14|José Amavisca|backup
+LW|16|B-|laliga-200405-sevilla-13|Jesuli|backup
+LW|17|C|laliga-200405-betis-17|Denílson|backup
+RW|1|A+|laliga-200405-betis-18|Joaquín Sánchez|starter
+RW|2|A|laliga-200405-espanyol-15|Maxi Rodríguez|starter
+RW|3|A|laliga-200405-madrid-14|Luís Figo|starter
+RW|4|A-|laliga-200405-barca-16|Ludovic Giuly|starter
+RW|5|B+|laliga-200405-athletic-13|Joseba Etxeberria|starter
+RW|6|B+|laliga-200405-valencia-17|Miguel Ángel Angulo|backup
+RW|7|B+|laliga-200405-deportivo-17|Víctor Sánchez|backup
+RW|8|B|laliga-200405-valencia-16|Francisco Rufete|starter
+RW|9|B|laliga-200405-deportivo-16|Pedro Munitis|starter
+RW|10|B|laliga-200405-osasuna-16|Valdo|starter
+RW|11|B|laliga-200405-villarreal-15|José Mari|starter
+RW|12|B|laliga-200405-sevilla-15|Jesús Navas|starter
+RW|13|B|laliga-200405-villarreal-16|Santi Cazorla|backup
+RW|14|B-|laliga-200405-sevilla-16|Fernando Sales|backup
+RW|15|B-|laliga-200405-osasuna-17|Juanma Ortiz|backup
+ST|1|S|laliga-200405-madrid-15|Ronaldo|starter
+ST|2|S|laliga-200405-barca-17|Samuel Eto'o|starter
+ST|3|A+|laliga-200405-villarreal-17|Diego Forlán|starter
+ST|4|A+|laliga-200405-betis-19|Ricardo Oliveira|starter
+ST|5|A-|laliga-200405-madrid-17|Michael Owen|backup
+ST|6|A-|laliga-200405-espanyol-16|Raúl Tamudo|starter
+ST|7|A-|laliga-200405-madrid-16|Raúl González|starter
+ST|8|A-|laliga-200405-athletic-14|Santiago Ezquerro|starter
+ST|9|B+|laliga-200405-athletic-15|Ismael Urzaiz|starter
+ST|10|B+|laliga-200405-valencia-18|Marco Di Vaio|starter
+ST|11|B+|laliga-200405-valencia-19|Mista|backup
+ST|12|B+|laliga-200405-deportivo-19|Walter Pandiani|backup
+ST|13|B|laliga-200405-deportivo-18|Diego Tristán|starter
+ST|14|B|laliga-200405-osasuna-20|Savo Milošević|backup
+ST|15|B|laliga-200405-osasuna-19|Richard Morales|starter
+ST|16|B|laliga-200405-osasuna-18|Pierre Webó|starter
+ST|17|B|laliga-200405-espanyol-17|Dani García|starter
+ST|18|B|laliga-200405-osasuna-aloisi-fresh|John Aloisi|backup
+ST|19|B|laliga-200405-barca-18|Henrik Larsson|backup
+ST|20|B-|laliga-200405-sevilla-17|Darío Silva|starter
+ST|21|C+|laliga-200405-sevilla-18|Carlos Aranda|backup
+ST|22|C+|laliga-200405-villarreal-18|Luciano Figueroa|backup
+ST|23|C+|laliga-200405-athletic-16|Fernando Llorente|backup
+ST|24|C+|laliga-200405-espanyol-18|Ferran Corominas|backup
+
+[CHANGES: id|name|old position/tier/rank/role -> new]
+laliga-200405-villarreal-01|José Manuel Reina|GK/A-/4/starter -> GK/A/4/starter
+laliga-200405-espanyol-01|Carlos Kameni|GK/B+/5/starter -> GK/A-/5/starter
+laliga-200405-betis-01|Antonio Doblas|GK/B+/7/starter -> GK/B+/6/starter
+laliga-200405-sevilla-01|Esteban Suárez|GK/B+/8/starter -> GK/B+/7/starter
+laliga-200405-athletic-01|Daniel Aranzubia|GK/B+/6/starter -> GK/B+/8/starter
+laliga-200405-osasuna-01|Juan Elía|GK/B-/11/starter -> GK/B/11/starter
+laliga-200405-osasuna-02|Ricardo Sanzol|GK/B-/13/backup -> GK/B-/12/backup
+laliga-200405-deportivo-02|Gustavo Munúa|GK/B-/12/backup -> GK/B-/13/backup
+laliga-200405-betis-02|Toni Prats|GK/B-/15/backup -> GK/B-/14/backup
+laliga-200405-sevilla-02|Antonio Notario|GK/B-/14/backup -> GK/B-/15/backup
+laliga-200405-valencia-05|Roberto Ayala|CB/A-/7/backup -> CB/A/3/backup
+laliga-200405-valencia-03|Carlos Marchena|CB/A-/5/starter -> CB/A-/4/starter
+laliga-200405-betis-03|Juanito|CB/A-/4/starter -> CB/A-/5/starter
+laliga-200405-villarreal-02|Gonzalo Rodríguez|CB/A-/3/starter -> CB/A-/6/starter
+laliga-200405-madrid-04|Walter Samuel|CB/B+/12/starter -> CB/A-/7/starter
+laliga-200405-sevilla-03|Sergio Ramos|CB/A-/6/starter -> CB/A-/8/starter
+laliga-200405-sevilla-04|Javi Navarro|CB/B+/17/starter -> CB/A-/9/starter
+laliga-200405-madrid-03|Iván Helguera|CB/B+/9/starter -> CB/B+/10/starter
+laliga-200405-espanyol-02|Alberto Lopo|CB/B+/8/starter -> CB/B+/11/starter
+laliga-200405-betis-04|David Rivas|CB/B+/11/starter -> CB/B+/12/starter
+laliga-200405-barca-04|Oleguer Presas|CB/B+/10/starter -> CB/B+/13/starter
+laliga-200405-villarreal-03|Quique Álvarez|CB/B+/19/starter -> CB/B+/14/starter
+laliga-200405-espanyol-03|Mauricio Pochettino|CB/B+/18/starter -> CB/B+/15/starter
+laliga-200405-sevilla-05|Pablo Alfaro|CB/B/23/backup -> CB/B+/16/backup
+laliga-200405-deportivo-04|Fabricio Coloccini|CB/B/24/starter -> CB/B+/17/starter
+laliga-200405-athletic-03|Luis Prieto|CB/B+/16/starter -> CB/B+/18/starter
+laliga-200405-valencia-04|David Navarro|CB/B+/20/starter -> CB/B/19/starter
+laliga-200405-villarreal-04|Juan Manuel Peña|CB/B+/21/backup -> CB/B/20/backup
+laliga-200405-athletic-02|Ander Murillo|CB/B+/14/starter -> CB/B/21/starter
+laliga-200405-osasuna-03|César Cruchaga|CB/B+/13/starter -> CB/B/22/starter
+laliga-200405-osasuna-04|Josetxo|CB/B+/15/starter -> CB/B/23/starter
+laliga-200405-espanyol-04|Daniel Jarque|CB/B/22/backup -> CB/B/24/backup
+laliga-200405-sevilla-ocio-fresh|Aitor Ocio|CB/B-/27/backup -> CB/B/25/backup
+laliga-200405-athletic-04|Jesús María Lacruz Gómez|CB/B/25/backup -> CB/B-/26/backup
+laliga-200405-osasuna-05|Carlos Cuéllar|CB/B/26/backup -> CB/B-/27/backup
+laliga-200405-barca-05|Edmílson|CB/C+/32/backup -> CB/B-/31/backup
+laliga-200405-betis-05|Daniel Lembo|CB/C+/31/backup -> CB/C+/32/backup
+laliga-200405-barca-06|Giovanni van Bronckhorst|LB/B+/5/starter -> LB/A-/3/starter
+laliga-200405-sevilla-06|David Castedo|LB/B+/3/starter -> LB/B+/4/starter
+laliga-200405-valencia-06|Amedeo Carboni|LB/B+/6/starter -> LB/B+/5/starter
+laliga-200405-villarreal-05|Rodolfo Arruabarrena|LB/B+/7/starter -> LB/B+/6/starter
+laliga-200405-espanyol-05|David García|LB/B+/4/starter -> LB/B+/7/starter
+laliga-200405-deportivo-07|Joan Capdevila|LB/B/13/backup -> LB/B+/8/backup
+laliga-200405-valencia-07|Fábio Aurélio|LB/B/12/backup -> LB/B/10/backup
+laliga-200405-osasuna-06|Enrique Corrales|LB/B/8/starter -> LB/B/11/starter
+laliga-200405-betis-06|Luis Fernández|LB/B/10/starter -> LB/B/12/starter
+laliga-200405-barca-07|Sylvinho|LB/B/14/backup -> LB/B/13/backup
+laliga-200405-athletic-06|Javier Casas|LB/B-/15/backup -> LB/B-/14/backup
+laliga-200405-madrid-07|Raúl Bravo|LB/B-/16/backup -> LB/B-/15/backup
+laliga-200405-osasuna-07|Rafael Clavero|LB/B-/17/backup -> LB/B-/16/backup
+laliga-200405-espanyol-06|Didier Domi|LB/C+/19/backup -> LB/C+/17/backup
+laliga-200405-sevilla-08|Dani Alves|RB/A-/3/starter -> RB/A-/2/starter
+laliga-200405-barca-08|Juliano Belletti|RB/A-/2/starter -> RB/A-/3/starter
+laliga-200405-athletic-07|Andoni Iraola|RB/B+/5/starter -> RB/A-/4/starter
+laliga-200405-villarreal-06|Javi Venta|RB/B+/4/starter -> RB/B+/5/starter
+laliga-200405-betis-08|Melli|RB/B+/8/starter -> RB/B/8/starter
+laliga-200405-valencia-08|Curro Torres|RB/B/11/starter -> RB/B/10/starter
+laliga-200405-valencia-09|Marco Caneira|RB/B/10/backup -> RB/B/11/backup
+laliga-200405-villarreal-07|Armando Sá|RB/B/14/backup -> RB/B/12/backup
+laliga-200405-betis-09|Fernando Varela|RB/B/15/backup -> RB/B/13/backup
+laliga-200405-osasuna-08|Unai Expósito|RB/B/13/starter -> RB/B/14/starter
+laliga-200405-osasuna-09|José Izquierdo|RB/B/12/backup -> RB/B-/15/backup
+laliga-200405-betis-10|Marcos Assunção|DM/A-/3/starter -> DM/A/3/starter
+laliga-200405-osasuna-10|Pablo García|DM/A-/5/starter -> DM/A-/4/starter
+laliga-200405-villarreal-08|Marcos Senna|DM/A-/4/starter -> DM/A-/5/starter
+laliga-200405-athletic-09|Pablo Orbaiz|DM/B+/6/starter -> DM/A-/6/starter
+laliga-200405-madrid-09|Thomas Gravesen|DM/B+/10/starter -> DM/B+/7/starter
+laliga-200405-espanyol-09|Ito|DM/B+/7/starter -> DM/B+/9/starter
+laliga-200405-villarreal-10|Josico|CM/B+/10/starter -> DM/B+/10/starter
+laliga-200405-deportivo-10|Aldo Duscher|DM/B+/9/starter -> DM/B/11/starter
+laliga-200405-deportivo-11|Mauro Silva|DM/B/14/backup -> DM/B/12/backup
+laliga-200405-betis-11|Juan José Cañas|DM/B/11/backup -> DM/B/13/backup
+laliga-200405-valencia-11|Mohamed Sissoko|DM/B/13/backup -> DM/B/14/backup
+laliga-200405-osasuna-11|Iñaki Muñoz|DM/B/12/backup -> DM/B/15/backup
+laliga-200405-espanyol-10|Fredson|DM/B-/15/backup -> DM/B/16/backup
+laliga-200405-villarreal-09|Sebastián Battaglia|DM/B-/16/backup -> DM/B-/17/backup
+laliga-200405-madrid-10|Albert Celades|DM/B-/17/backup -> DM/B-/18/backup
+laliga-200405-barca-11|Thiago Motta|DM/C+/18/backup -> DM/C+/19/backup
+laliga-200405-barca-12|Xavi Hernández|CM/A+/2/starter -> CM/S/2/starter
+laliga-200405-espanyol-11|Iván de la Peña|CM/A-/5/starter -> CM/A/4/starter
+laliga-200405-madrid-11|David Beckham|CM/A-/4/starter -> CM/A-/5/starter
+laliga-200405-deportivo-12|Sergio González|CM/B+/8/starter -> CM/B+/6/starter
+laliga-200405-athletic-10|Carlos Gurpegui|CM/B+/6/starter -> CM/B+/7/starter
+laliga-200405-osasuna-12|Patxi Puñal|CM/B+/7/starter -> CM/B+/8/starter
+laliga-200405-madrid-12|Guti|CM/B+/13/backup -> CM/B+/10/backup
+laliga-200405-athletic-11|Tiko|CM/B+/12/backup -> CM/B+/11/backup
+laliga-200405-barca-14|Andrés Iniesta|CM/B/15/backup -> CM/B+/12/backup
+laliga-200405-betis-12|Arzu|CM/B+/11/starter -> CM/B/13/starter
+laliga-200405-espanyol-12|Àlex Fernández|CM/B-/16/backup -> CM/B-/15/backup
+laliga-200405-betis-13|Benjamín Zarandona|CM/B-/18/backup -> CM/B-/16/backup
+laliga-200405-osasuna-13|David López|CM/C+/19/backup -> CM/C+/18/backup
+laliga-200405-villarreal-12|Juan Román Riquelme|CAM/A+/1/starter -> CAM/S/1/starter
+laliga-200405-valencia-14|Stefano Fiore|CAM/B-/6/backup -> CAM/B/6/backup
+laliga-200405-madrid-13|Zinedine Zidane|LW/A/2/starter -> LW/A+/2/starter
+laliga-200405-deportivo-14|Albert Luque|LW/A-/4/starter -> LW/A/3/starter
+laliga-200405-betis-16|Edú|LW/A-/3/starter -> LW/A/4/starter
+laliga-200405-valencia-15|Vicente Rodríguez|LW/A-/7/starter -> LW/A-/6/starter
+laliga-200405-villarreal-13|Juan Pablo Sorín|LW/A-/6/starter -> LW/A-/7/starter
+laliga-200405-sevilla-07|Adriano Correia|LB/B/11/backup -> LW/B/8/starter
+laliga-200405-villarreal-14|Antonio Guayre|LW/B/12/backup -> LW/B/10/backup
+laliga-200405-madrid-solari-fresh|Santiago Solari|LW/B/10/backup -> LW/B/11/backup
+laliga-200405-osasuna-14|Moha|LW/B/8/starter -> LW/B/12/starter
+laliga-200405-osasuna-15|Ludovic Delporte|LW/B/11/backup -> LW/B/13/backup
+laliga-200405-espanyol-14|José Amavisca|LW/B-/13/backup -> LW/B-/15/backup
+laliga-200405-sevilla-13|Jesuli|LW/B-/15/starter -> LW/B-/16/backup
+laliga-200405-madrid-14|Luís Figo|RW/A-/4/starter -> RW/A/3/starter
+laliga-200405-barca-16|Ludovic Giuly|RW/A-/3/starter -> RW/A-/4/starter
+laliga-200405-deportivo-17|Víctor Sánchez|RW/B/10/backup -> RW/B+/7/backup
+laliga-200405-valencia-16|Francisco Rufete|RW/B/9/starter -> RW/B/8/starter
+laliga-200405-deportivo-16|Pedro Munitis|RW/B/8/starter -> RW/B/9/starter
+laliga-200405-osasuna-16|Valdo|RW/B/7/starter -> RW/B/10/starter
+laliga-200405-sevilla-16|Fernando Sales|RW/B-/15/backup -> RW/B-/14/backup
+laliga-200405-osasuna-17|Juanma Ortiz|RW/B-/14/backup -> RW/B-/15/backup
+laliga-200405-barca-17|Samuel Eto'o|ST/A+/2/starter -> ST/S/2/starter
+laliga-200405-villarreal-17|Diego Forlán|ST/A+/4/starter -> ST/A+/3/starter
+laliga-200405-betis-19|Ricardo Oliveira|ST/A+/3/starter -> ST/A+/4/starter
+laliga-200405-athletic-15|Ismael Urzaiz|ST/B+/10/starter -> ST/B+/9/starter
+laliga-200405-valencia-18|Marco Di Vaio|ST/B+/9/starter -> ST/B+/10/starter
+laliga-200405-valencia-19|Mista|ST/B/16/backup -> ST/B+/11/backup
+laliga-200405-deportivo-19|Walter Pandiani|ST/B/17/backup -> ST/B+/12/backup
+laliga-200405-deportivo-18|Diego Tristán|ST/B/15/starter -> ST/B/13/starter
+laliga-200405-osasuna-20|Savo Milošević|ST/B+/11/backup -> ST/B/14/backup
+laliga-200405-osasuna-19|Richard Morales|ST/B/14/starter -> ST/B/15/starter
+laliga-200405-osasuna-18|Pierre Webó|ST/B/13/starter -> ST/B/16/starter
+laliga-200405-espanyol-17|Dani García|ST/B/12/starter -> ST/B/17/starter
+laliga-200405-osasuna-aloisi-fresh|John Aloisi|ST/B/19/backup -> ST/B/18/backup
+laliga-200405-barca-18|Henrik Larsson|ST/B/18/backup -> ST/B/19/backup
+laliga-200405-sevilla-18|Carlos Aranda|ST/B-/21/backup -> ST/C+/21/backup
+laliga-200405-villarreal-18|Luciano Figueroa|ST/C+/23/backup -> ST/C+/22/backup
+laliga-200405-athletic-16|Fernando Llorente|ST/C+/22/backup -> ST/C+/23/backup
+
+[POSITION AND CANDIDATE CHANGES]
+Josico laliga-200405-villarreal-10 CM→DM: 센나와 더블 피벗, 수비 밸런스(AS 2005-07-18). Adriano Correia laliga-200405-sevilla-07 LB→LW, starter: 카스테도 37선발과 동시 좌측 전진 역할, 1월 합류 16선발. Jesuli laliga-200405-sevilla-13 starter→backup. Sergio Ramos는 우측과 중앙 병행, 시즌 중 중앙 전환을 확인하여 CB 유지; UEFA 시즌 XI의 RB는 전술 슬롯으로 해석. Sorín LW 유지(아루아바레나와 좌측 분업).
+신규 후보 없음. 기존 로테이션과 비교해 Gerard(13경기 제한), Roger(1경기), Sevilla Antoñito(9선발)는 명백한 누락으로 판단하지 않음.
+제외 laliga-200405-sevilla-14|Antonio López|기존 LW B- rank 16; 아드리아누 주 포지션을 좌측 전진으로 수정함에 따라 단일 좌측 공격 슬롯의 주전/후보(Adriano, Jesuli)보다 낮은 우선순위. 기존 신원·역사적 기록 삭제 금지, 이 시즌 평가 후보에서만 제외.
+
+[MANAGER FINAL: rank|tier|id|team|name|matches|old tier/rank|reason]
+1|A+|m-club-b58012053fbca744|villarreal|Manuel Pellegrini|38|A+/1|69득점/65점 3위, 제한된 전력에서 리켈메의 중앙 자유도와 포를란의 침투, 센나·호시코의 균형을 결합.
+2|A+|m-bdfutbol-3179|barca|Frank Rijkaard|38|A+/2|84점, 4-3-3과 중원 압박·볼 순환, 장기 부상자에도 마르케스의 수미 전환으로 일관성 확보.
+3|A+|m-bdfutbol-3817|espanyol|Miguel Ángel Lotina|38|A+/4|61점 5위, 직전 잔류 경쟁 전력에서 데라페냐-타무도 및 막시의 공격 효율과 카메니 기용으로 크게 반등.
+4|A+|m-bdfutbol-2818|betis|Llorenç Serra Ferrer|38|A+/3|62점 4위, 호아킨과 에두의 측면, 아순상의 킥, 올리베이라의 침투를 결합. 리그만 평가.
+5|A|m-club-34fba14154090280|sevilla|Joaquín Caparrós|38|A/5|60점 6위, 라모스·알베스·나바스 활용, 바프티스타 공격 역할 극대화. 득점 편중과 후반 변동은 감점.
+6|A|m-bdfutbol-6491|madrid|Vanderlei Luxemburgo|21|A/6|21경기 15승 3무 3패, 중원 균형 개선과 추격. 선수 자원 및 부분 시즌 고려.
+7|B+|m-club-5df32d8787b852d4|athletic|Ernesto Valverde|38|B+/7|51점 9위, 제한된 영입 자원에서 공격적 전개와 젊은 선수 기용. 실점 및 기복.
+8|B|m-fjelstul-006|osasuna|Javier Aguirre|38|B/8|46점 15위, 제한된 선수단에서 잔류 및 실리적 운영. 리그 성적·수비 안정성 제한; 컵 결승 가산 금지.
+9|B|m-bdfutbol-3659|madrid|Mariano García Remón|14|B/9|14경기 8승 2무 4패, 단기 안정화는 일부 성공했으나 우승 후보 기대에 미달.
+10|B-|m-bdfutbol-3545|valencia|Antonio López Habas|14|B-/10|14경기 4승 8무 2패, 패배 억제에도 승점 전환과 반등 부족.
+11|C+|m-laliga-javier-irureta|deportivo|Javier Irureta|38|C+/11|51점 8위, 기존 상위권 전력 대비 하락, 공격력 및 전환 대응 부족.
+12|C+|m-club-c5c7e10942082e2b|valencia|Claudio Ranieri|24|C+/12|24경기 10승 8무 6패, 디펜딩 챔피언 전력에서 전술적 일관성과 선수 활용 부족으로 중도 교체.
+제외 m-fjelstul-069 José Antonio Camacho (madrid) 3경기, 평가 하한 11 미달. 경기 기록 보존.
+Best Manager: m-club-b58012053fbca744 (Manuel Pellegrini), A+ rank 1. World Manager 불변.
+
+[BEST XI] formation 4-2-3-1
+GK|laliga-200405-madrid-01|Iker Casillas
+LB|laliga-200405-madrid-06|Roberto Carlos
+LCB|laliga-200405-deportivo-03|Jorge Andrade
+RCB|laliga-200405-barca-03|Carles Puyol
+RB|laliga-200405-madrid-08|Míchel Salgado
+DM|laliga-200405-barca-10|Rafael Márquez
+CM|laliga-200405-barca-13|Deco
+LW|laliga-200405-barca-15|Ronaldinho
+CAM|laliga-200405-villarreal-12|Juan Román Riquelme
+RW|laliga-200405-betis-18|Joaquín Sánchez
+ST|laliga-200405-barca-17|Samuel Eto'o
+LCB/RCB는 CB 전술 슬롯(왼쪽 Andrade, 오른쪽 Puyol); 저장 포지션 enum CB 두 번, 필요시 slot 보조 표기. 마르케스가 후방 균형, 데쿠가 전진 연결, 리켈메가 10번, 양 측면 호나우지뉴와 호아킨, 에투가 압박·뒷공간 침투. Ronaldo ST 1위이나 전술 조합상 Eto'o 선정. Xavi S이지만 동일 중원 슬롯 경쟁에서 Deco 선택. Salgado는 장기 일관성, Roberto Carlos는 이전 2시즌과 현 시즌 공격 전환을 포함해 우선. Casillas는 당시 UEFA 선정과 높은 개인 방어 기여.
+
+[TOP CLASS & WORLD CANDIDATE DELTAS]
+추가 qualified=true: laliga-200405-espanyol-01 Carlos Kameni B+→A-; laliga-200405-madrid-04 Walter Samuel B+→A-; laliga-200405-sevilla-04 Javi Navarro B+→A-; laliga-200405-barca-06 Giovanni van Bronckhorst B+→A-; laliga-200405-athletic-07 Andoni Iraola B+→A-; laliga-200405-athletic-09 Pablo Orbaiz B+→A-
+제외 qualified=false:
+최종 Top Class 전체: laliga-200405-madrid-01:A+, laliga-200405-barca-01:A, laliga-200405-valencia-01:A, laliga-200405-villarreal-01:A, laliga-200405-espanyol-01:A-, laliga-200405-barca-03:A+, laliga-200405-deportivo-03:A, laliga-200405-valencia-05:A, laliga-200405-valencia-03:A-, laliga-200405-betis-03:A-, laliga-200405-villarreal-02:A-, laliga-200405-madrid-04:A-, laliga-200405-sevilla-03:A-, laliga-200405-sevilla-04:A-, laliga-200405-madrid-06:A+, laliga-200405-athletic-05:A, laliga-200405-barca-06:A-, laliga-200405-madrid-08:A, laliga-200405-sevilla-08:A-, laliga-200405-barca-08:A-, laliga-200405-athletic-07:A-, laliga-200405-barca-10:A, laliga-200405-valencia-10:A, laliga-200405-betis-10:A, laliga-200405-osasuna-10:A-, laliga-200405-villarreal-08:A-, laliga-200405-athletic-09:A-, laliga-200405-barca-13:S, laliga-200405-barca-12:S, laliga-200405-valencia-12:A, laliga-200405-espanyol-11:A, laliga-200405-madrid-11:A-, laliga-200405-villarreal-12:S, laliga-200405-sevilla-12:A+, laliga-200405-deportivo-13:A, laliga-200405-valencia-13:A-, laliga-200405-barca-15:S, laliga-200405-madrid-13:A+, laliga-200405-deportivo-14:A, laliga-200405-betis-16:A, laliga-200405-athletic-12:A-, laliga-200405-valencia-15:A-, laliga-200405-villarreal-13:A-, laliga-200405-betis-18:A+, laliga-200405-espanyol-15:A, laliga-200405-madrid-14:A, laliga-200405-barca-16:A-, laliga-200405-madrid-15:S, laliga-200405-barca-17:S, laliga-200405-villarreal-17:A+, laliga-200405-betis-19:A+, laliga-200405-madrid-17:A-, laliga-200405-espanyol-16:A-, laliga-200405-madrid-16:A-, laliga-200405-athletic-14:A-
+World source records의 tier/position/rank 및 qualified를 기존 소스 연결 규칙대로 업데이트. 다른 대회에 qualified가 남아있는 선수의 통합 후보 유지. 최종 World 평가, World Best XI, Hall of Fame 수정 금지; 새로운 World 점수 추정 금지.
+
+[KEY JUDGMENTS]
+Ronaldinho: 2003-04 14골과 2004-05 9골, 왼쪽 창조성·운반·기회 생산의 연속성. Deco: Porto 시절 창조/압박과 35선발의 연결 역할, UEFA 당대 시즌 XI. Xavi: 36선발, Don Balón 스페인 최우수, 템포 조절과 전진 패스의 높은 연속성. Riquelme: 35선발 15골, UEFA 15도움 기록, Don Balón 외국인 최우수. Ronaldo: 21골 및 이전 23·24골의 3시즌 지속성. Eto'o: 37선발 및 득점·압박·침투, Mallorca 시절 활약 포함. 2004-05 Eto'o 득점은 UEFA/FBref 24, BDFutbol 25로 출처 차이(귀속 차이); 기존 기록 25를 무단 정정하지 않으며 티어에는 차이 없음. Forlán: 25골 득점왕·유럽 골든슈, Manchester United 시절 불규칙한 선발을 반영해 A+; Oliveira 22골과 직전 Valencia 기여. Baptista: 18골, 직전 20골, 2선과 공격수 사이 역할. Joaquín: UEFA 당시 16도움; Maxi 15골 및 측면 침투. Zidane·Figo는 이전 두 시즌 개인 수준을 반영하되 해당 시즌 기복으로 S 제외. Ayala·Vicente는 지난 시즌 개인 활약을 반영하되 현 시즌 부상과 출전 제한으로 각각 A/A-. Edmílson·Larsson·Motta는 부상 및 제한된 표본, 이전 소속 기여 차등 반영. Reina의 전 시즌부터 꾸준한 선방/출전, Kameni의 첫 풀시즌 영향력 상향. Valdés Zamora와 개인 안정성 반영. Javi Navarro는 수비 리더십·연속성, Dani Alves/Iraola는 측면 전진·꾸준함으로 A-; 향후 경력 가산 없음. 각 클럽 나머지 선수는 실제 선발 비중, 포지션별 역할, 당시 개인 기록 및 이전 시즌 정성적 연속성을 그룹별 비교해 확정. 감독은 리그 실제 성과만 반영, Betis 컵 우승 및 Osasuna 컵 결승은 가산하지 않음.
+
+[SOURCES: actual checked URLs]
+https://es.uefa.com/news-media/news/025e-0f909c049dab-09e3a6474de5-1000--el-equipo-de-la-liga/
+https://www.bdfutbol.com/en/t/t2004-05.html
+https://fbref.com/en/comps/12/2004-2005/stats/2004-2005-La-Liga-Stats
+https://en.wikipedia.org/wiki/2004%E2%80%9305_La_Liga
+https://www.athletic-club.eus/en/news/2005/06/07/uefa-intertoto-cup/
+https://www.uefa.com/news-media/news/01ab-0f8476b4a1d2-5d7c36729917-1000--summer-competition-hots-up/
+https://www.rsssf.org/tablesu/uic05.html
+https://fbref.com/en/comps/19/2005-2006/schedule/2005-2006-Europa-League-Scores-and-Fixtures
+https://www.bdfutbol.com/en/t/t2004-051.html
+https://www.bdfutbol.com/en/t/t2004-052.html
+https://www.bdfutbol.com/en/t/t2004-0538.html
+https://www.bdfutbol.com/en/t/t2004-058.html
+https://www.bdfutbol.com/en/t/t2004-0514.html
+https://www.bdfutbol.com/en/t/t2004-0533.html
+https://www.bdfutbol.com/en/t/t2004-0536.html
+https://www.bdfutbol.com/en/t/t2004-0513.html
+https://www.bdfutbol.com/en/t/t2004-056.html
+https://www.bdfutbol.com/en/t/t2004-0527.html
+https://elpais.com/diario/2005/01/26/deportes/1106694001_850215.html
+https://as.com/futbol/2005/07/18/mas_futbol/1121668046_850215.html?outputType=amp
+https://www.uefa.com/uefachampionsleague/news/01ad-0e6cffd0f2e2-838ac93246e6-1000--ramos-ready-to-rock-madrid/
+https://es.uefa.com/news-media/news/01a5-0ea6cf09e179-8b5d01c09b35-1000--el-sevilla-ficha-a-adriano-correia/
+https://www.bdfutbol.com/es/j/j2444.html?manager=1
+https://fbref.com/en/squads/206d90db/2004-2005/c12/Barcelona-Stats
+https://github.com/wjdduddlf112/footballarch/blob/fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671/data/laliga-2003-04.json
+https://github.com/wjdduddlf112/footballarch/blob/fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671/data/laliga-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671/data/laliga-2004-05.json
+https://github.com/wjdduddlf112/footballarch/blob/fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671/data/managers/laliga-2004-05.json
+https://github.com/wjdduddlf112/footballarch/blob/fcf8fe4f2f6992762bf3f83ae86a1ad86daa2671/data/manager-assessments.json
+
+[APPLIER INSTRUCTIONS]
+1. 최신 main과 확정 수정사항 대조. 2. 위 최종값만 반영. 3. 해당 대회·시즌 관련 파생 데이터 동기화. 4. 기존 정상 데이터 및 다른 대회·시즌 평가 보호. 5. ID·데이터 정합성·티어·연속 순위·Best XI·감독·Top Class/World source 자격 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 결과 확인. 평가 전담 GPT는 서비스 데이터 수정·PR·병합·테스트·배포하지 않음.
