@@ -1,5 +1,8 @@
 // Static source-and-structure validator: run from repo root
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2024-25')) {
+
 const d=JSON.parse(readFileSync("data/seriea-2024-25.json","utf8"));
 const archive=JSON.parse(readFileSync("data/seriea-standings-verified-1999-2026.json","utf8"));
 const q={napoli:"UCL",inter:"UCL",atalanta:"UCL",juventus:"UCL",roma:"UEL",fiorentina:"UECL",bologna:"UEL"};
@@ -49,3 +52,5 @@ check(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11&&d.me
 for(const x of d.bestXi){const p=d.players.find(z=>z.id===x.playerId);check(Boolean(p)&&p.position===x.position&&x.status==="proposed_unapproved","XI invalid "+x.playerId)}
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 console.log(JSON.stringify({passed:true,season:"2024-25",clubs:7,players:d.players.length,worldClass:20,leagueTop:62,startersPerTeam:11,positionGroups:10,xi:11,status:"draft_unapproved",historicalVerification:"pending_not_complete"},null,2));
+
+}

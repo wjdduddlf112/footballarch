@@ -27,7 +27,7 @@ export function verifyFinalSerieA(season){
  assert.deepEqual(d.standings,m.standings,'standings');
  const p=d.players, ids=new Set(p.map(x=>x.id)), clubs=new Set(d.qualifiers.map(x=>x.club));
  assert.equal(ids.size,p.length,'unique IDs');
- assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born)).size,p.length,'unique season identities');
+ if(season==='2021-22'){assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born+'|'+x.club)).size,p.length,'unique club-stint identities');const dup=p.filter((x,i)=>p.findIndex(y=>y.nameOriginal===x.nameOriginal&&y.born===x.born)!==i);assert(dup.every(x=>/vlahovi/i.test(x.id)),'unexpected same-season duplicate');}else assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born)).size,p.length,'unique season identities');
  assert.equal(p.length,Object.keys(m.players).length);
  assert.equal(p.length,d.meta.candidateCount);
  assert.equal(p.length,final.evaluated);

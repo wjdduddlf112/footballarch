@@ -1,0 +1,422 @@
+STATUS: COMPLETE
+
+Competition: seriea | Season: 2025-26
+
+Repository: https://github.com/wjdduddlf112/footballarch
+
+Base main SHA: 616aebc746038357c6b7006ae29c95d01087fc8d
+
+수정 대상: data/seriea-2025-26.json (players/meta/bestXi), data/managers/seriea-2025-26.json (evaluations), data/manager-assessments.json (editions.seriea-2025-26), data/world-index.json (source eligibility/pendingCompetitionCandidateSync만), 기존 생성 스크립트 scripts/build-player-directory.mjs에 따른 파생 색인 및 data/player-master.json의 신원 연결 필요 시. World 최종 티어/랭크/Best XI/HOF/World Manager는 불변.
+
+적격 팀: inter, napoli, roma, como(UCL), milan, juventus(UEL), atalanta(UECL). UEFA 실제 2026-27 참가 확인. 기존 130명 전원 검토(129명 적격 유지 + 1명 제외); 추가 4명, 최종 133명 평가 완료; 미평가 0. 유지(포지션·티어·순위 모두 동일) 20; 변경 109; 추가 4; 제외 1. 감독 10명 재임 기록 확인, 8명 적격/8명 완료, 2명 단기 제외, 미평가 0. manager file evaluations 8 신규, integrated 8 갱신.
+
+최종 구단별 인원: {"inter":19,"napoli":22,"roma":18,"como":18,"milan":18,"juventus":20,"atalanta":18}
+
+방법: 기존 2025-26 BDFutbol 출전/선발/분/득점 및 2023-24, 2024-25 연결 기록 전수 검토, 실제 시즌 공통 보도·수상·FotMob 공개 구단 평점 및 포지션을 비교. 60/30/10 가중은 정성 적용; 확인되지 않은 이전 리그 수치, 평가요소별 평점을 생성하지 않음. 이전 시즌 연결 자료는 전체 독립 검증되지 않았고 일부 이전 시즌 수치 결측; 해당 선수의 알려진 당시 경기력·역할로 보완. 결과는 독립 정성판단이며 팀 우승 자체 가산 없음.
+
+전체 최종 결과 (ID | 이름 | 포지션 | 티어 | 해당 포지션 1-based 연속 순위)
+seriea-2025-26-roma-milesvilar | Mile Svilar | GK | S | 1
+seriea-2025-26-atalanta-marcocarnesecchi | Marco Carnesecchi | GK | A+ | 2
+seriea-2025-26-milan-mikemaignan | Mike Maignan | GK | A+ | 3
+seriea-2025-26-napoli-vanjamilinkovicsavic | Vanja Milinković-Savić | GK | A | 4
+seriea-2025-26-como-jeanbutez | Jean Butez | GK | A | 5
+seriea-2025-26-juventus-micheledigregorio | Michele Di Gregorio | GK | A | 6
+seriea-2025-26-inter-yannsommer | Yann Sommer | GK | A- | 7
+seriea-2025-26-napoli-alexmeret | Alex Meret | GK | A- | 8
+seriea-2025-26-juventus-mattiaperin | Mattia Perin | GK | B | 9
+seriea-2025-26-inter-josepmartinez | Josep Martínez | GK | B | 10
+seriea-2025-26-atalanta-marcosportiello | Marco Sportiello | GK | C | 11
+seriea-2025-26-milan-pietroterracciano | Pietro Terracciano | GK | C | 12
+seriea-2025-26-inter-alessandrobastoni | Alessandro Bastoni | CB | A+ | 1
+seriea-2025-26-juventus-bremer | Bremer | CB | A+ | 2
+seriea-2025-26-roma-gianlucamancini | Gianluca Mancini | CB | A+ | 3
+seriea-2025-26-inter-manuelakanji | Manuel Akanji | CB | A+ | 4
+seriea-2025-26-roma-evanndicka | Evan Ndicka | CB | A+ | 5
+seriea-2025-26-como-jacoboramon | Jacobo Ramón | CB | A | 6
+seriea-2025-26-milan-strahinjapavlovic | Strahinja Pavlović | CB | A | 7
+seriea-2025-26-napoli-alessandrobuongiorno | Alessandro Buongiorno | CB | A | 8
+seriea-2025-26-napoli-amirrrahmani | Amir Rrahmani | CB | A | 9
+seriea-2025-26-juventus-lloydkelly | Lloyd Kelly | CB | A- | 10
+seriea-2025-26-inter-yannbisseck | Yann Bisseck | CB | A- | 11
+seriea-2025-26-milan-fikayotomori | Fikayo Tomori | CB | A- | 12
+seriea-2025-26-atalanta-beratdjimsiti | Berat Djimsiti | CB | A- | 13
+seriea-2025-26-roma-mariohermoso | Mario Hermoso | CB | A- | 14
+seriea-2025-26-atalanta-giorgioscalvini | Giorgio Scalvini | CB | A- | 15
+seriea-2025-26-milan-matteogabbia | Matteo Gabbia | CB | A- | 16
+seriea-2025-26-como-marcoliverkempf | Marc-Oliver Kempf | CB | A- | 17
+seriea-2025-26-atalanta-isakhien | Isak Hien | CB | B+ | 18
+seriea-2025-26-napoli-sambeukema | Sam Beukema | CB | B+ | 19
+seriea-2025-26-milan-konidewinter | Koni De Winter | CB | B+ | 20
+seriea-2025-26-como-diegocarlos | Diego Carlos | CB | B+ | 21
+seriea-2025-26-inter-francescoacerbi | Francesco Acerbi | CB | B+ | 22
+seriea-2025-26-juventus-federicogatti | Federico Gatti | CB | B+ | 23
+seriea-2025-26-napoli-juanjesus | Juan Jesus | CB | B+ | 24
+seriea-2025-26-atalanta-honestahanor | Honest Ahanor | CB | B | 25
+seriea-2025-26-roma-danieleghilardi | Daniele Ghilardi | CB | B | 26
+seriea-2025-26-inter-federicodimarco | Federico Dimarco | LB | S | 1
+seriea-2025-26-juventus-andreacambiaso | Andrea Cambiaso | LB | A | 2
+seriea-2025-26-roma-wesleyfranca | Wesley França | LB | A | 3
+seriea-2025-26-napoli-leonardospinazzola | Leonardo Spinazzola | LB | A- | 4
+seriea-2025-26-como-alexvalle | Álex Valle | LB | A- | 5
+seriea-2025-26-milan-davidebartesaghi | Davide Bartesaghi | LB | A- | 6
+seriea-2025-26-inter-carlosaugusto | Carlos Augusto | LB | B+ | 7
+seriea-2025-26-atalanta-nicolazalewski | Nicola Zalewski | LB | B+ | 8
+seriea-2025-26-napoli-mathiasolivera | Mathías Olivera | LB | B+ | 9
+seriea-2025-26-napoli-miguelgutierrez | Miguel Gutiérrez | LB | B+ | 10
+seriea-2025-26-como-albertomoreno | Alberto Moreno | LB | B | 11
+seriea-2025-26-milan-pervisestupinan | Pervis Estupiñán | LB | B | 12
+seriea-2025-26-atalanta-lorenzobernasconi | Lorenzo Bernasconi | LB | B | 13
+seriea-2025-26-roma-kostastsimikas | Kostas Tsimikas | LB | B- | 14
+seriea-2025-26-juventus-juancabal | Juan Cabal | LB | C+ | 15
+seriea-2025-26-juventus-pierrekalulu | Pierre Kalulu | RB | A | 1
+seriea-2025-26-milan-alexissaelemaekers | Alexis Saelemaekers | RB | A | 2
+seriea-2025-26-napoli-giovannidilorenzo | Giovanni Di Lorenzo | RB | A | 3
+seriea-2025-26-atalanta-davidezappacosta | Davide Zappacosta | RB | A- | 4
+seriea-2025-26-inter-denzeldumfries | Denzel Dumfries | RB | A- | 5
+seriea-2025-26-roma-zekicelik | Zeki Çelik | RB | A- | 6
+seriea-2025-26-atalanta-raoulbellanova | Raoul Bellanova | RB | B+ | 7
+seriea-2025-26-inter-luishenrique | Luis Henrique | RB | B+ | 8
+seriea-2025-26-como-ivansmolcic | Ivan Smolčić | RB | B+ | 9
+seriea-2025-26-como-mergimvojvoda | Mërgim Vojvoda | RB | B+ | 10
+seriea-2025-26-roma-devynerensch | Devyne Rensch | RB | B | 11
+seriea-2025-26-milan-zacharyathekame | Zachary Athekame | RB | B | 12
+seriea-2025-26-juventus-joaomario | João Mário | RB | C+ | 13
+seriea-2025-26-inter-hakancalhanoglu | Hakan Çalhanoğlu | DM | A+ | 1
+seriea-2025-26-juventus-manuellocatelli | Manuel Locatelli | DM | A+ | 2
+seriea-2025-26-napoli-stanislavlobotka | Stanislav Lobotka | DM | A+ | 3
+seriea-2025-26-milan-lukamodric | Luka Modrić | DM | A+ | 4
+seriea-2025-26-atalanta-martenderoon | Marten de Roon | DM | A | 5
+seriea-2025-26-como-maximoperrone | Máximo Perrone | DM | A | 6
+seriea-2025-26-roma-bryancristante | Bryan Cristante | DM | A | 7
+seriea-2025-26-milan-samuelericci | Samuele Ricci | DM | B+ | 8
+seriea-2025-26-juventus-teunkoopmeiners | Teun Koopmeiners | DM | B+ | 9
+seriea-2025-26-napoli-billygilmour | Billy Gilmour | DM | B | 10
+seriea-2025-26-roma-neilelaynaoui | Neil El Aynaoui | DM | B | 11
+seriea-2025-26-napoli-scottmctominay | Scott McTominay | CM | S | 1
+seriea-2025-26-inter-nicolobarella | Nicolò Barella | CM | A+ | 2
+seriea-2025-26-milan-adrienrabiot | Adrien Rabiot | CM | A+ | 3
+seriea-2025-26-roma-manukone | Manu Koné | CM | A | 4
+seriea-2025-26-juventus-khephrenthuram | Khéphren Thuram | CM | A | 5
+seriea-2025-26-atalanta-ederson | Éderson | CM | A | 6
+seriea-2025-26-como-lucasdacunha | Lucas Da Cunha | CM | A | 7
+seriea-2025-26-inter-piotrzielinski | Piotr Zieliński | CM | A- | 8
+seriea-2025-26-napoli-andrefrankzamboanguissa | André-Frank Zambo Anguissa | CM | A- | 9
+seriea-2025-26-inter-henrikhmkhitaryan | Henrikh Mkhitaryan | CM | A- | 10
+seriea-2025-26-milan-youssouffofana | Youssouf Fofana | CM | B+ | 11
+seriea-2025-26-inter-petarsucic | Petar Sučić | CM | B+ | 12
+seriea-2025-26-como-maxencecaqueret | Maxence Caqueret | CM | B+ | 13
+seriea-2025-26-napoli-eljifelmas | Eljif Elmas | CM | B+ | 14
+seriea-2025-26-roma-niccolopisilli | Niccolò Pisilli | CM | B | 15
+seriea-2025-26-milan-rubenloftuscheek | Ruben Loftus-Cheek | CM | B | 16
+seriea-2025-26-juventus-fabiomiretti | Fabio Miretti | CM | B | 17
+seriea-2025-26-como-nicopaz | Nico Paz | CAM | A+ | 1
+seriea-2025-26-juventus-westonmckennie | Weston McKennie | CAM | A | 2
+seriea-2025-26-atalanta-charlesdeketelaere | Charles De Ketelaere | CAM | A | 3
+seriea-2025-26-roma-matiassoule | Matías Soulé | CAM | A- | 4
+seriea-2025-26-napoli-kevindebruyne | Kevin De Bruyne | CAM | A- | 5
+seriea-2025-26-roma-paulodybala | Paulo Dybala | CAM | A- | 6
+seriea-2025-26-como-martinbaturina | Martin Baturina | CAM | A- | 7
+seriea-2025-26-roma-lorenzopellegrini | Lorenzo Pellegrini | CAM | B+ | 8
+seriea-2025-26-atalanta-mariopasalic | Mario Pašalić | CAM | B+ | 9
+seriea-2025-26-atalanta-lazarsamardzic | Lazar Samardžić | CAM | B | 10
+seriea-2025-26-juventus-kenanyldz | Kenan Yıldız | LW | A+ | 1
+seriea-2025-26-atalanta-ademolalookman | Ademola Lookman | LW | A- | 2
+seriea-2025-26-como-jesusrodriguez | Jesús Rodríguez | LW | B+ | 3
+seriea-2025-26-napoli-davidneres | David Neres | LW | B+ | 4
+seriea-2025-26-juventus-jeremieboga | Jérémie Boga | LW | B+ | 5
+seriea-2025-26-napoli-alissonsantos | Alisson Santos | LW | B | 6
+seriea-2025-26-napoli-matteopolitano | Matteo Politano | RW | A- | 1
+seriea-2025-26-juventus-franciscoconceicao | Francisco Conceição | RW | A- | 2
+seriea-2025-26-como-assanediao | Assane Diao | RW | B+ | 3
+seriea-2025-26-como-jaydenaddai | Jayden Addai | RW | B | 4
+seriea-2025-26-napoli-antoniovergara | Antonio Vergara | RW | B- | 5
+seriea-2025-26-juventus-edonzhegrova | Edon Zhegrova | RW | C+ | 6
+seriea-2025-26-inter-lautaromartinez | Lautaro Martínez | ST | S | 1
+seriea-2025-26-inter-marcusthuram | Marcus Thuram | ST | A+ | 2
+seriea-2025-26-roma-donyellmalen | Donyell Malen | ST | A+ | 3
+seriea-2025-26-milan-christianpulisic | Christian Pulisic | ST | A | 4
+seriea-2025-26-milan-rafaelleao | Rafael Leão | ST | A | 5
+seriea-2025-26-napoli-rasmushjlund | Rasmus Højlund | ST | A | 6
+seriea-2025-26-como-anastasiosdouvikas | Anastasios Douvikas | ST | A- | 7
+seriea-2025-26-juventus-dusanvlahovic | Dušan Vlahović | ST | A- | 8
+seriea-2025-26-atalanta-nikolakrstovic | Nikola Krstović | ST | A- | 9
+seriea-2025-26-atalanta-gianlucascamacca | Gianluca Scamacca | ST | A- | 10
+seriea-2025-26-juventus-jonathandavid | Jonathan David | ST | B+ | 11
+seriea-2025-26-inter-francescopioesposito | Francesco Pio Esposito | ST | B+ | 12
+seriea-2025-26-milan-christophernkunku | Christopher Nkunku | ST | B+ | 13
+seriea-2025-26-inter-angeyoanbonny | Ange-Yoan Bonny | ST | B+ | 14
+seriea-2025-26-napoli-lorenzolucca | Lorenzo Lucca | ST | B | 15
+seriea-2025-26-roma-evanferguson | Evan Ferguson | ST | B- | 16
+seriea-2025-26-como-alvaromorata | Álvaro Morata | ST | B- | 17
+
+기존값 -> 확정값 변경 명세 (ID | 이름 | 기존 position/tier/rank -> 최종 position/tier/rank)
+seriea-2025-26-atalanta-marcocarnesecchi | Marco Carnesecchi | GK/A+/4 -> GK/A+/2
+seriea-2025-26-napoli-vanjamilinkovicsavic | Vanja Milinković-Savić | GK/A+/5 -> GK/A/4
+seriea-2025-26-como-jeanbutez | Jean Butez | GK/A+/2 -> GK/A/5
+seriea-2025-26-juventus-micheledigregorio | Michele Di Gregorio | GK/A-/7 -> GK/A/6
+seriea-2025-26-inter-yannsommer | Yann Sommer | GK/A-/6 -> GK/A-/7
+seriea-2025-26-napoli-alexmeret | Alex Meret | GK/B+/8 -> GK/A-/8
+seriea-2025-26-inter-josepmartinez | Josep Martínez | GK/B-/10 -> GK/B/10
+seriea-2025-26-atalanta-marcosportiello | Marco Sportiello | GK/C+/12 -> GK/C/11
+seriea-2025-26-milan-pietroterracciano | Pietro Terracciano | GK/C+/11 -> GK/C/12
+seriea-2025-26-juventus-bremer | Bremer | CB/A+/5 -> CB/A+/2
+seriea-2025-26-roma-gianlucamancini | Gianluca Mancini | CB/A+/4 -> CB/A+/3
+seriea-2025-26-inter-manuelakanji | Manuel Akanji | CB/A+/2 -> CB/A+/4
+seriea-2025-26-roma-evanndicka | Evan Ndicka | CB/A+/3 -> CB/A+/5
+seriea-2025-26-como-jacoboramon | Jacobo Ramón | CB/A/7 -> CB/A/6
+seriea-2025-26-milan-strahinjapavlovic | Strahinja Pavlović | CB/A/6 -> CB/A/7
+seriea-2025-26-napoli-amirrrahmani | Amir Rrahmani | CB/A-/16 -> CB/A/9
+seriea-2025-26-juventus-lloydkelly | Lloyd Kelly | CB/A-/9 -> CB/A-/10
+seriea-2025-26-inter-yannbisseck | Yann Bisseck | CB/A-/15 -> CB/A-/11
+seriea-2025-26-milan-fikayotomori | Fikayo Tomori | CB/A-/10 -> CB/A-/12
+seriea-2025-26-atalanta-beratdjimsiti | Berat Djimsiti | CB/A-/11 -> CB/A-/13
+seriea-2025-26-roma-mariohermoso | Mario Hermoso | CB/A-/13 -> CB/A-/14
+seriea-2025-26-atalanta-giorgioscalvini | Giorgio Scalvini | CB/A-/14 -> CB/A-/15
+seriea-2025-26-milan-matteogabbia | Matteo Gabbia | CB/B+/17 -> CB/A-/16
+seriea-2025-26-como-marcoliverkempf | Marc-Oliver Kempf | CB/A-/12 -> CB/A-/17
+seriea-2025-26-atalanta-isakhien | Isak Hien | CB/B+/19 -> CB/B+/18
+seriea-2025-26-napoli-sambeukema | Sam Beukema | CB/B+/21 -> CB/B+/19
+seriea-2025-26-como-diegocarlos | Diego Carlos | CB/B+/18 -> CB/B+/21
+seriea-2025-26-inter-francescoacerbi | Francesco Acerbi | CB/B/23 -> CB/B+/22
+seriea-2025-26-juventus-federicogatti | Federico Gatti | CB/B/24 -> CB/B+/23
+seriea-2025-26-atalanta-honestahanor | Honest Ahanor | CB/B+/22 -> CB/B/25
+seriea-2025-26-roma-danieleghilardi | Daniele Ghilardi | CB/B/25 -> CB/B/26
+seriea-2025-26-juventus-andreacambiaso | Andrea Cambiaso | LB/A/3 -> LB/A/2
+seriea-2025-26-roma-wesleyfranca | Wesley França | LB/A+/2 -> LB/A/3
+seriea-2025-26-napoli-leonardospinazzola | Leonardo Spinazzola | LB/A-/6 -> LB/A-/4
+seriea-2025-26-milan-davidebartesaghi | Davide Bartesaghi | LB/A-/4 -> LB/A-/6
+seriea-2025-26-inter-carlosaugusto | Carlos Augusto | LB/B+/8 -> LB/B+/7
+seriea-2025-26-atalanta-nicolazalewski | Nicola Zalewski | LB/B+/7 -> LB/B+/8
+seriea-2025-26-napoli-miguelgutierrez | Miguel Gutiérrez | LB/B+/9 -> LB/B+/10
+seriea-2025-26-atalanta-lorenzobernasconi | Lorenzo Bernasconi | LB/B/10 -> LB/B/13
+seriea-2025-26-roma-kostastsimikas | Kostas Tsimikas | LB/B-/13 -> LB/B-/14
+seriea-2025-26-juventus-juancabal | Juan Cabal | LB/B-/14 -> LB/C+/15
+seriea-2025-26-juventus-pierrekalulu | Pierre Kalulu | RB/A+/2 -> RB/A/1
+seriea-2025-26-milan-alexissaelemaekers | Alexis Saelemaekers | RB/A+/1 -> RB/A/2
+seriea-2025-26-atalanta-davidezappacosta | Davide Zappacosta | RB/A-/5 -> RB/A-/4
+seriea-2025-26-inter-denzeldumfries | Denzel Dumfries | RB/A-/6 -> RB/A-/5
+seriea-2025-26-roma-zekicelik | Zeki Çelik | RB/A-/4 -> RB/A-/6
+seriea-2025-26-atalanta-raoulbellanova | Raoul Bellanova | RB/B+/10 -> RB/B+/7
+seriea-2025-26-inter-luishenrique | Luis Henrique | RB/B+/9 -> RB/B+/8
+seriea-2025-26-como-ivansmolcic | Ivan Smolčić | RB/B+/7 -> RB/B+/9
+seriea-2025-26-como-mergimvojvoda | Mërgim Vojvoda | RB/B+/8 -> RB/B+/10
+seriea-2025-26-juventus-joaomario | João Mário | RB/B-/14 -> RB/C+/13
+seriea-2025-26-juventus-manuellocatelli | Manuel Locatelli | DM/A+/4 -> DM/A+/2
+seriea-2025-26-napoli-stanislavlobotka | Stanislav Lobotka | DM/A+/2 -> DM/A+/3
+seriea-2025-26-milan-lukamodric | Luka Modrić | DM/A+/3 -> DM/A+/4
+seriea-2025-26-atalanta-martenderoon | Marten de Roon | DM/A/7 -> DM/A/5
+seriea-2025-26-como-maximoperrone | Máximo Perrone | DM/A+/5 -> DM/A/6
+seriea-2025-26-roma-bryancristante | Bryan Cristante | DM/A/6 -> DM/A/7
+seriea-2025-26-milan-samuelericci | Samuele Ricci | DM/B+/9 -> DM/B+/8
+seriea-2025-26-juventus-teunkoopmeiners | Teun Koopmeiners | DM/B+/8 -> DM/B+/9
+seriea-2025-26-napoli-billygilmour | Billy Gilmour | DM/B/11 -> DM/B/10
+seriea-2025-26-roma-neilelaynaoui | Neil El Aynaoui | DM/B/10 -> DM/B/11
+seriea-2025-26-napoli-scottmctominay | Scott McTominay | CM/A+/1 -> CM/S/1
+seriea-2025-26-inter-nicolobarella | Nicolò Barella | CM/A+/3 -> CM/A+/2
+seriea-2025-26-milan-adrienrabiot | Adrien Rabiot | CM/A+/2 -> CM/A+/3
+seriea-2025-26-roma-manukone | Manu Koné | CM/A+/4 -> CM/A/4
+seriea-2025-26-juventus-khephrenthuram | Khéphren Thuram | CM/A/6 -> CM/A/5
+seriea-2025-26-atalanta-ederson | Éderson | CM/A/7 -> CM/A/6
+seriea-2025-26-como-lucasdacunha | Lucas Da Cunha | CM/A/5 -> CM/A/7
+seriea-2025-26-inter-piotrzielinski | Piotr Zieliński | CM/A-/9 -> CM/A-/8
+seriea-2025-26-napoli-andrefrankzamboanguissa | André-Frank Zambo Anguissa | CM/B+/13 -> CM/A-/9
+seriea-2025-26-milan-youssouffofana | Youssouf Fofana | CM/A-/8 -> CM/B+/11
+seriea-2025-26-inter-petarsucic | Petar Sučić | CM/B+/10 -> CM/B+/12
+seriea-2025-26-como-maxencecaqueret | Maxence Caqueret | CM/B+/12 -> CM/B+/13
+seriea-2025-26-napoli-eljifelmas | Eljif Elmas | CM/B+/11 -> CM/B+/14
+seriea-2025-26-roma-niccolopisilli | Niccolò Pisilli | CM/B+/14 -> CM/B/15
+seriea-2025-26-milan-rubenloftuscheek | Ruben Loftus-Cheek | CM/B/15 -> CM/B/16
+seriea-2025-26-juventus-fabiomiretti | Fabio Miretti | CM/B/16 -> CM/B/17
+seriea-2025-26-juventus-westonmckennie | Weston McKennie | CAM/A-/4 -> CAM/A/2
+seriea-2025-26-atalanta-charlesdeketelaere | Charles De Ketelaere | RW/A-/3 -> CAM/A/3
+seriea-2025-26-roma-matiassoule | Matías Soulé | RW/A-/1 -> CAM/A-/4
+seriea-2025-26-roma-paulodybala | Paulo Dybala | CAM/A-/2 -> CAM/A-/6
+seriea-2025-26-como-martinbaturina | Martin Baturina | CAM/A-/3 -> CAM/A-/7
+seriea-2025-26-roma-lorenzopellegrini | Lorenzo Pellegrini | CAM/B+/7 -> CAM/B+/8
+seriea-2025-26-atalanta-mariopasalic | Mario Pašalić | CAM/B+/6 -> CAM/B+/9
+seriea-2025-26-atalanta-lazarsamardzic | Lazar Samardžić | CAM/B/8 -> CAM/B/10
+seriea-2025-26-atalanta-ademolalookman | Ademola Lookman | LW/B/6 -> LW/A-/2
+seriea-2025-26-como-jesusrodriguez | Jesús Rodríguez | LW/B+/2 -> LW/B+/3
+seriea-2025-26-napoli-davidneres | David Neres | LW/B+/3 -> LW/B+/4
+seriea-2025-26-juventus-jeremieboga | Jérémie Boga | LW/B+/4 -> LW/B+/5
+seriea-2025-26-napoli-alissonsantos | Alisson Santos | LW/B/5 -> LW/B/6
+seriea-2025-26-napoli-matteopolitano | Matteo Politano | RW/A-/2 -> RW/A-/1
+seriea-2025-26-juventus-franciscoconceicao | Francisco Conceição | RW/B+/4 -> RW/A-/2
+seriea-2025-26-como-assanediao | Assane Diao | RW/B+/5 -> RW/B+/3
+seriea-2025-26-como-jaydenaddai | Jayden Addai | RW/B/6 -> RW/B/4
+seriea-2025-26-napoli-antoniovergara | Antonio Vergara | RW/B-/7 -> RW/B-/5
+seriea-2025-26-juventus-edonzhegrova | Edon Zhegrova | RW/C+/8 -> RW/C+/6
+seriea-2025-26-milan-christianpulisic | Christian Pulisic | ST/A/7 -> ST/A/4
+seriea-2025-26-milan-rafaelleao | Rafael Leão | ST/A+/6 -> ST/A/5
+seriea-2025-26-napoli-rasmushjlund | Rasmus Højlund | ST/A+/4 -> ST/A/6
+seriea-2025-26-como-anastasiosdouvikas | Anastasios Douvikas | ST/A+/5 -> ST/A-/7
+seriea-2025-26-juventus-dusanvlahovic | Dušan Vlahović | ST/B+/13 -> ST/A-/8
+seriea-2025-26-atalanta-nikolakrstovic | Nikola Krstović | ST/B+/9 -> ST/A-/9
+seriea-2025-26-atalanta-gianlucascamacca | Gianluca Scamacca | ST/B+/10 -> ST/A-/10
+seriea-2025-26-juventus-jonathandavid | Jonathan David | ST/B+/8 -> ST/B+/11
+seriea-2025-26-inter-francescopioesposito | Francesco Pio Esposito | ST/B+/11 -> ST/B+/12
+seriea-2025-26-milan-christophernkunku | Christopher Nkunku | ST/B+/12 -> ST/B+/13
+seriea-2025-26-napoli-lorenzolucca | Lorenzo Lucca | ST/B-/16 -> ST/B/15
+seriea-2025-26-roma-evanferguson | Evan Ferguson | ST/B-/14 -> ST/B-/16
+seriea-2025-26-como-alvaromorata | Álvaro Morata | ST/B-/15 -> ST/B-/17
+
+포지션 수정: seriea-2025-26-atalanta-charlesdeketelaere: RW->CAM; originalTacticalRole=RAM (3-4-2-1 안쪽 오른쪽 공격형 미드필더; 터치라인 윙어 아님); seriea-2025-26-roma-matiassoule: RW->CAM; originalTacticalRole=RAM (3-4-2-1 안쪽 오른쪽 공격형 미드필더; 터치라인 윙어 아님). Milan Leão/Pulisic은 Allegri 3-5-2의 투톱 실제 슬롯(ST) 유지, Modrić는 레지스타(DM), McKennie는 공격형 중원(CAM), Wesley 좌측 윙백(LB), Saelemaekers 우측 윙백(RB), Kalulu RB/RCB 혼용 중 RB 유지. Koopmeiners 일부 LCB 기용이나 전체 시즌 중앙/수비형 중원 혼용으로 DM 유지. Napoli Politano 우측 공격/윙백 혼용 RW 유지. Lookman 좌측 인사이드 포워드 LW 유지.
+
+신규 후보 (기존 schema에 맞춰 생성; source stats 차이 보존, rank/tier 정확히 반영)
+{"club":"inter","slug":"henrikhmkhitaryan","name":"Henrikh Mkhitaryan","nameKo":"헨리크 미키타리안","born":"1989-01-21","position":"CM","originalTacticalRole":"LCM","role":"backup","leagueAppearances":30,"leagueStarts":16,"leagueMinutes":1556,"leagueGoals":4,"leagueAssists":1,"sources":["https://www.bdfutbol.com/en/t/t2025-263008.html","https://fbref.com/en/squads/d609edc0/2025-2026/Internazionale-Stats"],"id":"seriea-2025-26-inter-henrikhmkhitaryan","nameOriginal":"Henrikh Mkhitaryan","originalName":"Henrikh Mkhitaryan","clubId":"inter","clubNameOriginal":"FC Internazionale Milano","clubName":"FC Internazionale Milano","starts":16,"statsScope":"2025-26 Serie A; BDFutbol or named source above; assists FBref where available","tier":"A-","displayTier":"A-","rank":10}
+{"club":"inter","slug":"angeyoanbonny","name":"Ange-Yoan Bonny","nameKo":"앙주요안 보니","born":"2003-10-25","position":"ST","originalTacticalRole":"ST","role":"backup","leagueAppearances":33,"leagueStarts":10,"leagueMinutes":1127,"leagueGoals":5,"leagueAssists":4,"sources":["https://www.bdfutbol.com/en/t/t2025-263008.html","https://fbref.com/en/squads/d609edc0/2025-2026/Internazionale-Stats","https://www.inter.it/en/news/ange-yoan-bonny-joins-inter"],"id":"seriea-2025-26-inter-angeyoanbonny","nameOriginal":"Ange-Yoan Bonny","originalName":"Ange-Yoan Bonny","clubId":"inter","clubNameOriginal":"FC Internazionale Milano","clubName":"FC Internazionale Milano","starts":10,"statsScope":"2025-26 Serie A; BDFutbol or named source above; assists FBref where available","tier":"B+","displayTier":"B+","rank":14}
+{"club":"napoli","slug":"juanjesus","name":"Juan Jesus","nameKo":"주앙 제주스","born":"1991-06-10","position":"CB","originalTacticalRole":"LCB","role":"backup","leagueAppearances":24,"leagueStarts":19,"leagueMinutes":1676,"leagueGoals":0,"leagueAssists":0,"sources":["https://ballnomics.com/en/players/juan-jesus/stats","https://theanalyst.com/players/4853/juan-jesus/career","https://fbref.com/en/squads/d48ad4ff/2025-2026/Napoli-Stats"],"id":"seriea-2025-26-napoli-juanjesus","nameOriginal":"Juan Jesus","originalName":"Juan Jesus","clubId":"napoli","clubNameOriginal":"SSC Napoli","clubName":"SSC Napoli","starts":19,"statsScope":"2025-26 Serie A; BDFutbol or named source above; assists FBref where available","tier":"B+","displayTier":"B+","rank":24}
+{"club":"napoli","slug":"mathiasolivera","name":"Mathías Olivera","nameKo":"마티아스 올리베라","born":"1997-10-31","position":"LB","originalTacticalRole":"LWB/LB","role":"backup","leagueAppearances":25,"leagueStarts":15,"leagueMinutes":1369,"leagueGoals":0,"leagueAssists":0,"sources":["https://www.bdfutbol.com/es/t/t2025-263003.html","https://fbref.com/en/squads/d48ad4ff/2025-2026/Napoli-Stats"],"id":"seriea-2025-26-napoli-mathiasolivera","nameOriginal":"Mathías Olivera","originalName":"Mathías Olivera","clubId":"napoli","clubNameOriginal":"SSC Napoli","clubName":"SSC Napoli","starts":15,"statsScope":"2025-26 Serie A; BDFutbol or named source above; assists FBref where available","tier":"B+","displayTier":"B+","rank":9}
+
+제외: seriea-2025-26-napoli-pasqualemazzocchi | Pasquale Mazzocchi | 기존 RB/B-/13 | 2선발 304분, Napoli 측면은 Di Lorenzo 및 Politano 우측 윙백 혼용으로 커버; 실제 3백/윙백의 19선발 Juan Jesus와 15선발 Olivera 우선, 최대 22명. 역사적 경기 기록은 삭제하지 말고 후보에서 제외.
+
+감독 확정 (id/team/name/tier/rank/reason; rank1 bestManager=true; 나머지 false)
+m-club-fcf22c16a40c820f | como | Cesc Fàbregas | S | 1 | 38경기 20승11무7패 71점, 65-29. 투자 전력도 감안하되 승격 2년 차 4위, 4-2-3-1 볼 소유·압박·Paz와 젊은 선수 성장, 리그 최고 수준의 공수 균형.
+m-club-083aa8724bac6ca2 | inter | Cristian Chivu | A+ | 2 | 38경기 27승6무5패 87점, 89-35. 기존 3-5-2의 장점을 유지하면서 전방 교대·중원 관리와 재정비 성공. 가장 강한 선수단 보유를 고려해 2위.
+m-club-dfc38fc8841161f6 | roma | Gian Piero Gasperini | A+ | 3 | 38경기 23승4무11패 73점, 59-31. 3-4-2-1 압박, 윙백 전진, 후반기 Malen 활용 및 7년 만의 UCL 복귀. 시즌 중 부침 감안.
+m-club-4770499b6bde5b87 | napoli | Antonio Conte | A | 4 | 38경기 23승7무8패 76점, 58-36. 장기 부상 속 3-4-2-1 전환과 중원 득점 루트 유지, 2위. 공격 생산성 하락.
+m-club-77d65880ec332c35 | juventus | Luciano Spalletti | A- | 5 | 29경기 15승9무5패 54점, 49-25. 중도 부임 후 유동적 3-4-2-1/4-2-3-1, McKennie 등 역할 재정의. 막판 UCL 실패와 무승부 감안.
+m-club-5f099aa04d24b865 | milan | Massimiliano Allegri | B+ | 6 | 38경기 20승10무8패 70점, 53-35. 3-5-2 수비 조직과 Modric 중심 전개 개선. 유럽 일정 없었음에도 막판 5위, 공격 창출 제한.
+m-club-2baa6af5cb25731a | atalanta | Raffaele Palladino | B+ | 7 | 27경기 13승7무7패 46점, 38-25. 3-4-2-1 회복, 앞선 감독 대비 승점 효율 개선. 기존 전력 대비 7위 한계.
+m-club-41b08c46f444e92f | atalanta | Ivan Juric | C+ | 8 | 11경기 2승7무2패 13점, 13-11. 3-4-2-1에서 무승부 다수, 공격 전환·승리 창출 부족. 최소 11경기 충족.
+
+감독 제외: m-club-f1a6587075c56d2c Igor Tudor juventus 8경기, m-club-ff1a1b48e97d9310 Massimo Brambilla juventus 1경기. 경기 기록 유지. 기존 통합 평가와 비교: Fabregas S1 유지; Chivu S2->A+2; Gasperini A+3 유지; Conte A4 유지; Spalletti A6->A-5; Allegri A5->B+6; Palladino B+7 유지; Juric C+8 유지. 두 파일 동일 평가 반영.
+
+대표 포메이션 3-4-1-2 (Inter/Milan 3-5-2와 Roma/Atalanta/나폴리 후반 3-4-2-1 계열의 공통 3백, 두 중앙 미드필더와 CAM을 명확히 구분; The Guardian 시즌 XI도 동일 배치). 리그 전체 380경기의 최빈 배치라고 주장하지 않음.
+
+최종 Best XI (전술 슬롯 | playerId)
+GK | seriea-2025-26-roma-milesvilar
+RCB | seriea-2025-26-roma-gianlucamancini
+CB | seriea-2025-26-juventus-bremer
+LCB | seriea-2025-26-inter-alessandrobastoni
+RWB | seriea-2025-26-milan-alexissaelemaekers
+RCM | seriea-2025-26-juventus-manuellocatelli
+LCM | seriea-2025-26-napoli-scottmctominay
+LWB | seriea-2025-26-inter-federicodimarco
+CAM | seriea-2025-26-como-nicopaz
+RST | seriea-2025-26-inter-lautaromartinez
+LST | seriea-2025-26-inter-marcusthuram
+
+Best Manager: m-club-fcf22c16a40c820f Cesc Fàbregas (Como, S, 1).
+
+Competition Top Class: 기존 67 -> 최종 75명. 전체 확정 대상 S/A+/A/A-:
+seriea-2025-26-roma-milesvilar | Mile Svilar | GK | S | 1
+seriea-2025-26-atalanta-marcocarnesecchi | Marco Carnesecchi | GK | A+ | 2
+seriea-2025-26-milan-mikemaignan | Mike Maignan | GK | A+ | 3
+seriea-2025-26-napoli-vanjamilinkovicsavic | Vanja Milinković-Savić | GK | A | 4
+seriea-2025-26-como-jeanbutez | Jean Butez | GK | A | 5
+seriea-2025-26-juventus-micheledigregorio | Michele Di Gregorio | GK | A | 6
+seriea-2025-26-inter-yannsommer | Yann Sommer | GK | A- | 7
+seriea-2025-26-napoli-alexmeret | Alex Meret | GK | A- | 8
+seriea-2025-26-inter-alessandrobastoni | Alessandro Bastoni | CB | A+ | 1
+seriea-2025-26-juventus-bremer | Bremer | CB | A+ | 2
+seriea-2025-26-roma-gianlucamancini | Gianluca Mancini | CB | A+ | 3
+seriea-2025-26-inter-manuelakanji | Manuel Akanji | CB | A+ | 4
+seriea-2025-26-roma-evanndicka | Evan Ndicka | CB | A+ | 5
+seriea-2025-26-como-jacoboramon | Jacobo Ramón | CB | A | 6
+seriea-2025-26-milan-strahinjapavlovic | Strahinja Pavlović | CB | A | 7
+seriea-2025-26-napoli-alessandrobuongiorno | Alessandro Buongiorno | CB | A | 8
+seriea-2025-26-napoli-amirrrahmani | Amir Rrahmani | CB | A | 9
+seriea-2025-26-juventus-lloydkelly | Lloyd Kelly | CB | A- | 10
+seriea-2025-26-inter-yannbisseck | Yann Bisseck | CB | A- | 11
+seriea-2025-26-milan-fikayotomori | Fikayo Tomori | CB | A- | 12
+seriea-2025-26-atalanta-beratdjimsiti | Berat Djimsiti | CB | A- | 13
+seriea-2025-26-roma-mariohermoso | Mario Hermoso | CB | A- | 14
+seriea-2025-26-atalanta-giorgioscalvini | Giorgio Scalvini | CB | A- | 15
+seriea-2025-26-milan-matteogabbia | Matteo Gabbia | CB | A- | 16
+seriea-2025-26-como-marcoliverkempf | Marc-Oliver Kempf | CB | A- | 17
+seriea-2025-26-inter-federicodimarco | Federico Dimarco | LB | S | 1
+seriea-2025-26-juventus-andreacambiaso | Andrea Cambiaso | LB | A | 2
+seriea-2025-26-roma-wesleyfranca | Wesley França | LB | A | 3
+seriea-2025-26-napoli-leonardospinazzola | Leonardo Spinazzola | LB | A- | 4
+seriea-2025-26-como-alexvalle | Álex Valle | LB | A- | 5
+seriea-2025-26-milan-davidebartesaghi | Davide Bartesaghi | LB | A- | 6
+seriea-2025-26-juventus-pierrekalulu | Pierre Kalulu | RB | A | 1
+seriea-2025-26-milan-alexissaelemaekers | Alexis Saelemaekers | RB | A | 2
+seriea-2025-26-napoli-giovannidilorenzo | Giovanni Di Lorenzo | RB | A | 3
+seriea-2025-26-atalanta-davidezappacosta | Davide Zappacosta | RB | A- | 4
+seriea-2025-26-inter-denzeldumfries | Denzel Dumfries | RB | A- | 5
+seriea-2025-26-roma-zekicelik | Zeki Çelik | RB | A- | 6
+seriea-2025-26-inter-hakancalhanoglu | Hakan Çalhanoğlu | DM | A+ | 1
+seriea-2025-26-juventus-manuellocatelli | Manuel Locatelli | DM | A+ | 2
+seriea-2025-26-napoli-stanislavlobotka | Stanislav Lobotka | DM | A+ | 3
+seriea-2025-26-milan-lukamodric | Luka Modrić | DM | A+ | 4
+seriea-2025-26-atalanta-martenderoon | Marten de Roon | DM | A | 5
+seriea-2025-26-como-maximoperrone | Máximo Perrone | DM | A | 6
+seriea-2025-26-roma-bryancristante | Bryan Cristante | DM | A | 7
+seriea-2025-26-napoli-scottmctominay | Scott McTominay | CM | S | 1
+seriea-2025-26-inter-nicolobarella | Nicolò Barella | CM | A+ | 2
+seriea-2025-26-milan-adrienrabiot | Adrien Rabiot | CM | A+ | 3
+seriea-2025-26-roma-manukone | Manu Koné | CM | A | 4
+seriea-2025-26-juventus-khephrenthuram | Khéphren Thuram | CM | A | 5
+seriea-2025-26-atalanta-ederson | Éderson | CM | A | 6
+seriea-2025-26-como-lucasdacunha | Lucas Da Cunha | CM | A | 7
+seriea-2025-26-inter-piotrzielinski | Piotr Zieliński | CM | A- | 8
+seriea-2025-26-napoli-andrefrankzamboanguissa | André-Frank Zambo Anguissa | CM | A- | 9
+seriea-2025-26-inter-henrikhmkhitaryan | Henrikh Mkhitaryan | CM | A- | 10
+seriea-2025-26-como-nicopaz | Nico Paz | CAM | A+ | 1
+seriea-2025-26-juventus-westonmckennie | Weston McKennie | CAM | A | 2
+seriea-2025-26-atalanta-charlesdeketelaere | Charles De Ketelaere | CAM | A | 3
+seriea-2025-26-roma-matiassoule | Matías Soulé | CAM | A- | 4
+seriea-2025-26-napoli-kevindebruyne | Kevin De Bruyne | CAM | A- | 5
+seriea-2025-26-roma-paulodybala | Paulo Dybala | CAM | A- | 6
+seriea-2025-26-como-martinbaturina | Martin Baturina | CAM | A- | 7
+seriea-2025-26-juventus-kenanyldz | Kenan Yıldız | LW | A+ | 1
+seriea-2025-26-atalanta-ademolalookman | Ademola Lookman | LW | A- | 2
+seriea-2025-26-napoli-matteopolitano | Matteo Politano | RW | A- | 1
+seriea-2025-26-juventus-franciscoconceicao | Francisco Conceição | RW | A- | 2
+seriea-2025-26-inter-lautaromartinez | Lautaro Martínez | ST | S | 1
+seriea-2025-26-inter-marcusthuram | Marcus Thuram | ST | A+ | 2
+seriea-2025-26-roma-donyellmalen | Donyell Malen | ST | A+ | 3
+seriea-2025-26-milan-christianpulisic | Christian Pulisic | ST | A | 4
+seriea-2025-26-milan-rafaelleao | Rafael Leão | ST | A | 5
+seriea-2025-26-napoli-rasmushjlund | Rasmus Højlund | ST | A | 6
+seriea-2025-26-como-anastasiosdouvikas | Anastasios Douvikas | ST | A- | 7
+seriea-2025-26-juventus-dusanvlahovic | Dušan Vlahović | ST | A- | 8
+seriea-2025-26-atalanta-nikolakrstovic | Nikola Krstović | ST | A- | 9
+seriea-2025-26-atalanta-gianlucascamacca | Gianluca Scamacca | ST | A- | 10
+
+Top Class / World Collection source eligibility 신규: seriea-2025-26-napoli-alexmeret | Alex Meret | GK | A- | 8; seriea-2025-26-milan-matteogabbia | Matteo Gabbia | CB | A- | 16; seriea-2025-26-napoli-andrefrankzamboanguissa | André-Frank Zambo Anguissa | CM | A- | 9; seriea-2025-26-inter-henrikhmkhitaryan | Henrikh Mkhitaryan | CM | A- | 10; seriea-2025-26-atalanta-ademolalookman | Ademola Lookman | LW | A- | 2; seriea-2025-26-juventus-franciscoconceicao | Francisco Conceição | RW | A- | 2; seriea-2025-26-juventus-dusanvlahovic | Dušan Vlahović | ST | A- | 8; seriea-2025-26-atalanta-nikolakrstovic | Nikola Krstović | ST | A- | 9; seriea-2025-26-atalanta-gianlucascamacca | Gianluca Scamacca | ST | A- | 10
+자격 해제: seriea-2025-26-milan-youssouffofana | Youssouf Fofana | CM | B+ | 11
+World source eligibility는 위 전체 목록의 sourceId/club/position/tier/rank를 기준으로 기존 World 신원에 원어명+생년월일 매칭, pendingCompetitionCandidateSync 및 sourceEligibilityByCompetition 관련 필드만 동기화. 다른 대회 경로가 남은 선수의 통합 후보 자체는 제거하지 말 것. 독립 World 등급·World Class·Best XI·Hall of Fame·World Manager는 변경하지 않음.
+
+주요 판단: Dimarco는 공식 MVP(7골·도움 18 Guardian 집계)와 전술적 희소성, Lautaro는 득점왕 17골과 3시즌 지속성, McTominay는 직전 MVP와 현 시즌 10골·장기 부상 동료의 공백을 메운 박스 침투로 S. Svilar는 공식 GK와 두 시즌 선방, 38선발로 S. Nico Paz 공식 MF·35경기 12골과 2시즌 성장으로 A+, Yildiz U23 수상 및 연속 성장 A+. Carnesecchi/Maignan의 지속성을 Butez의 훌륭한 시즌보다 우선. Bastoni 전진 빌드업 및 Bremer 박스 수비, Mancini 36선발 수비·세트피스, Akanji 후방 조율; Ndicka와 Jacobo도 A+~A. Kalulu는 37선발과 RB 수비·전진, Saelemaekers는 33선발과 실제 RWB 양방향 기여로 Best XI. Locatelli 36선발과 배급/수비 균형으로 CAM과 박스 침투형 McTominay를 보완; Calhanoglu의 높은 평점·9골을 인정하되 20선발로 XI 제외. Thuram은 3시즌 13/14/13골, 연결과 전진, Malen의 18경기 14골보다 지속성 우위. Modric 32선발과 중원 제어 A+, Rabiot 28선발 6골 A+, Barella 전환과 압박 A+. Anguissa·Dybala·De Bruyne는 결장 및 낮은 시즌 가동률 반영하되 이전 수준 고려 A-. Hojlund 32선발 12골 A, Douvikas 25선발 14골 A- (이전 시즌 지속성 차이). Leão/Pulisic 이전 2시즌과 현재 득점 생산성 고려 A, 현 시즌 출전 제한으로 A+ 이하. Bisseck·Gabbia·Rrahmani·Scalvini는 공수 역할 및 출전 가동률 비교. Conceicao 27선발 및 경기 영향력 A-. Mkhitaryan 16선발·4골과 지난 두 시즌 핵심 중원 기여 A-; Bonny 10선발·5골 및 2톱 교대 기여 B+. Olivera/Jesus는 실질적 경쟁 후보. Morata 0골 및 9선발, Zhegrova 0선발 및 363분 등은 제한적 역할로 평가(부진 단정 아님). 낮은 출전 골키퍼는 후보로 평가, 자료 결측 자체 감점하지 않음. 이전 시즌 타리그 세부 수치가 비어 있는 사례(Akanji, Modric, De Bruyne, Hojlund, Malen, Bonny 등)는 당시 확인 가능한 역할과 경기력 정성 판단.
+
+실제 확인 자료 URL:
+https://en.legaseriea.it/serie-a/news/the-mvps-of-serie-a-2025-2026
+https://en.legaseriea.it/serie-a/news/federico-dimarco-mvp-best-overall-for-serie-a-2025-2026
+https://en.legaseriea.it/serie-a/news/midfield-maestros-the-men-who-dictated-play
+https://www.theguardian.com/football/2026/may/28/serie-a-2025-26-awards-our-goals-team-and-culinary-scandal-of-the-season
+https://football-italia.net/gran-gala-del-calcio-2026-dimarco-fabregas/
+https://fbref.com/en/comps/11/2025-2026/2025-2026-Serie-A-Stats
+https://www.fotmob.com/leagues/55/stats/season/27044/players/rating/team/8636/inter
+https://www.fotmob.com/leagues/55/stats/season/27044/players/rating/team/8686/roma
+https://www.fotmob.com/leagues/55/stats/season/27044/players/rating/team/9885/juventus
+https://www.fotmob.com/en-GB/leagues/55/stats/season/27044/players/rating/team/8564/milan
+https://www.fotmob.com/en-GB/leagues/55/stats/season/27044/players/rating/team/8524/atalanta
+https://www.fotmob.com/en-GB/leagues/55/stats/season/27044/players/rating/team/9875/napoliplayersteamsteamsteamsplayersteams-players
+https://www.fotmob.com/es/leagues/55/stats/season/27044/players/rating/team/10171/como
+https://www.bdfutbol.com/en/t/t2025-263008.html
+https://www.bdfutbol.com/en/t/t2025-263003.html
+https://www.gazzetta.it/calcio/fantanews/18-04-2026/roma-atalanta-formazioni-ufficiali-tutti-i-titolari.shtml
+https://en.atalanta.it/news/roma-v-atalanta-the-line-ups-2025-26-serie-a-enilive-md33?appview=true
+https://football-italia.net/spalletti-explains-new-juventus-koopmeiners/
+https://www.uefa.com/uefachampionsleague/clubs/
+https://www.uefa.com/uefaeuropaleague/news/02a8-217364fd42e6-7e49801d8daf-1000--2026-27-europa-league-who-has-qualified-for-the-league-phase/
+https://www.uefa.com/uefaconferenceleague/clubs/
+https://fbref.com/en/squads/d609edc0/2025-2026/Internazionale-Stats
+https://www.inter.it/en/news/ange-yoan-bonny-joins-inter
+https://ballnomics.com/en/players/juan-jesus/stats
+https://theanalyst.com/players/4853/juan-jesus/career
+https://fbref.com/en/squads/d48ad4ff/2025-2026/Napoli-Stats
+https://www.bdfutbol.com/es/t/t2025-263003.html
+기준 저장소 파일 출처 및 기존 시즌별 BDFutbol 링크:
+https://www.bdfutbol.com/en/t/t2025-263008.html
+https://www.bdfutbol.com/en/t/t2025-263003.html
+https://www.bdfutbol.com/en/t/t2025-263009.html
+https://www.bdfutbol.com/en/t/t2025-263023.html
+https://www.bdfutbol.com/en/t/t2025-263015.html
+https://www.bdfutbol.com/en/t/t2025-263004.html
+https://www.bdfutbol.com/en/t/t2025-263017.html
+
+수정 전담 GPT 실행 지시: 1 최신 main과 확정 수정사항 대조. 2 확정된 평가값만 반영. 3 관련 데이터를 동기화(선수 tier/displayTier/rank/position, meta 상태/후보수, bestXi 전술 슬롯의 기존 schema 및 평가 배열/통합 감독 정책, World 후보 경로). 4 다른 대회/정상 데이터/최종 World 평가 보호. 5 데이터 정합성, 티어, 연속 순위, XI 11명 및 감독 검증. 6 테스트. 7 커밋·PR. 8 main 병합. 9 기존 GitHub Pages 방식 배포. 10 실제 반영 및 배포 확인. 재평가 금지. 이 평가 브랜치에서는 해당 JSON만 저장.

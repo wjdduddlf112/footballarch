@@ -1,0 +1,272 @@
+STATUS: COMPLETE
+대상: Serie A 2017-18 (seriea)
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: 616aebc746038357c6b7006ae29c95d01087fc8d
+실제 수정 대상: data/seriea-2017-18.json; data/managers/seriea-2017-18.json; data/manager-assessments.json (editions.seriea-2017-18 및 해당 평가 참조만); data/world-index.json (seasons.2017-18 경쟁대회 후보 참조만); data/world-candidate-ratings.json.gz (기존 해당 대회 후보 연결 규칙에 따라 소스 자격 동기화 필요 시). 선수/감독 master ID 및 통합 선정값 변경 없음.
+자격: Juventus, Napoli, Roma, Inter(UCL); Lazio, Milan, Atalanta(UEL, Atalanta 예선 참가). Milan CAS 인용으로 복귀. 2018-19는 참가 확인에만 사용.
+선수 기존 대상 123 / 평가 완료 123; 유지 37, 변경 86, 추가 0, 제외 0, 미평가 0. 유지/변경은 tier·rank·position·role 기준. 기존 선수 전체 평가.
+감독 대상 8 / 완료 8; 유지 0, 변경 0, 신규평가 8, 제외 0, 미평가 0. 각 감독 실제 11경기 이상. 기존 시즌 evaluations 빈 배열.
+평가 기준: 사용자 지정 60/30/10 시즌 가중, 경기력30/기록25/전술20/언론15/출전10 정성 적용. 감독 2017-18 국내 리그만 100%. 기존 원본 기록 및 실제 공통 동시대 자료와 축구 전문 지식 사용. 개별 경기 평점 및 타 리그 이전 시즌 세부 기록 전수 독립 검증은 하지 않았으며 공백은 0으로 보지 않았다. 가상 점수 미부여. 팀 우승 자체 선수 가산 없음. 실제 후보 정책은 구단별 대표 XI와 club+site position별 최대 백업 1명; 빈 포지션 기계적 충원 금지.
+전수 확정 선수 목록 (position | rank | tier | ID | name | role):
+GK | 1 | A+ | seriea-2017-18-roma-alissonbecker | Alisson Becker | starter
+GK | 2 | A+ | seriea-2017-18-inter-samirhandanovic | Samir Handanović | starter
+GK | 3 | A+ | seriea-2017-18-juventus-gianluigibuffon | Gianluigi Buffon | starter
+GK | 4 | A | seriea-2017-18-juventus-wojciechszczesny | Wojciech Szczęsny | backup
+GK | 5 | A | seriea-2017-18-milan-gianluigidonnarumma | Gianluigi Donnarumma | starter
+GK | 6 | A- | seriea-2017-18-napoli-pepereina | Pepe Reina | starter
+GK | 7 | B+ | seriea-2017-18-lazio-thomasstrakosha | Thomas Strakosha | starter
+GK | 8 | B+ | seriea-2017-18-atalanta-etritberisha | Etrit Berisha | starter
+GK | 9 | B | seriea-2017-18-roma-ukaszskorupski | Łukasz Skorupski | backup
+GK | 10 | C+ | seriea-2017-18-atalanta-pierluigigollini | Pierluigi Gollini | backup
+GK | 11 | C | seriea-2017-18-napoli-luigisepe | Luigi Sepe | backup
+CB | 1 | A+ | seriea-2017-18-napoli-kalidoukoulibaly | Kalidou Koulibaly | starter
+CB | 2 | A+ | seriea-2017-18-juventus-giorgiochiellini | Giorgio Chiellini | starter
+CB | 3 | A+ | seriea-2017-18-inter-milanskriniar | Milan Škriniar | starter
+CB | 4 | A+ | seriea-2017-18-lazio-stefandevrij | Stefan de Vrij | starter
+CB | 5 | A | seriea-2017-18-milan-leonardobonucci | Leonardo Bonucci | starter
+CB | 6 | A | seriea-2017-18-roma-kostasmanolas | Kostas Manolas | starter
+CB | 7 | A | seriea-2017-18-napoli-raulalbiol | Raúl Albiol | starter
+CB | 8 | A | seriea-2017-18-juventus-medhibenatia | Medhi Benatia | starter
+CB | 9 | A | seriea-2017-18-roma-federicofazio | Federico Fazio | starter
+CB | 10 | A | seriea-2017-18-inter-joaomiranda | João Miranda | starter
+CB | 11 | A- | seriea-2017-18-atalanta-andreamasiello | Andrea Masiello | starter
+CB | 12 | A- | seriea-2017-18-atalanta-mattiacaldara | Mattia Caldara | starter
+CB | 13 | A- | seriea-2017-18-atalanta-rafaeltoloi | Rafael Tolói | starter
+CB | 14 | A- | seriea-2017-18-milan-alessioromagnoli | Alessio Romagnoli | starter
+CB | 15 | B+ | seriea-2017-18-lazio-stefanradu | Ștefan Radu | starter
+CB | 16 | B+ | seriea-2017-18-juventus-danielerugani | Daniele Rugani | backup
+CB | 17 | B+ | seriea-2017-18-atalanta-joseluispalomino | José Luis Palomino | backup
+CB | 18 | B+ | seriea-2017-18-lazio-bastosquissanga | Bastos Quissanga | starter
+CB | 19 | B | seriea-2017-18-roma-juanjesus | Juan Jesus | backup
+CB | 20 | B | seriea-2017-18-inter-andrearanocchia | Andrea Ranocchia | backup
+CB | 21 | B | seriea-2017-18-milan-mateomusacchio | Mateo Musacchio | backup
+CB | 22 | B | seriea-2017-18-lazio-luizfelipe | Luiz Felipe | backup
+CB | 23 | B- | seriea-2017-18-napoli-vladchiriches | Vlad Chiricheș | backup
+LB | 1 | A+ | seriea-2017-18-roma-aleksandarkolarov | Aleksandar Kolarov | starter
+LB | 2 | A | seriea-2017-18-juventus-alexsandro | Alex Sandro | starter
+LB | 3 | A- | seriea-2017-18-napoli-faouzighoulam | Faouzi Ghoulam | backup
+LB | 4 | A- | seriea-2017-18-lazio-senadlulic | Senad Lulić | starter
+LB | 5 | B+ | seriea-2017-18-inter-danilodambrosio | Danilo D'Ambrosio | starter
+LB | 6 | B+ | seriea-2017-18-milan-ricardorodriguez | Ricardo Rodríguez | starter
+LB | 7 | B+ | seriea-2017-18-juventus-kwadwoasamoah | Kwadwo Asamoah | backup
+LB | 8 | B+ | seriea-2017-18-atalanta-leonardospinazzola | Leonardo Spinazzola | starter
+LB | 9 | B+ | seriea-2017-18-napoli-mariorui | Mário Rui | starter
+LB | 10 | B | seriea-2017-18-atalanta-robingosens | Robin Gosens | backup
+LB | 11 | B- | seriea-2017-18-lazio-jordanlukaku | Jordan Lukaku | backup
+LB | 12 | B- | seriea-2017-18-inter-davidesanton | Davide Santon | backup
+RB | 1 | A | seriea-2017-18-inter-joaocancelo | João Cancelo | starter
+RB | 2 | A- | seriea-2017-18-napoli-elseidhysaj | Elseid Hysaj | starter
+RB | 3 | B+ | seriea-2017-18-roma-alessandroflorenzi | Alessandro Florenzi | starter
+RB | 4 | B+ | seriea-2017-18-juventus-stephanlichtsteiner | Stephan Lichtsteiner | starter
+RB | 5 | B+ | seriea-2017-18-atalanta-hanshateboer | Hans Hateboer | starter
+RB | 6 | B+ | seriea-2017-18-lazio-adammarusic | Adam Marušić | starter
+RB | 7 | B+ | seriea-2017-18-milan-davidecalabria | Davide Calabria | starter
+RB | 8 | B | seriea-2017-18-atalanta-timothycastagne | Timothy Castagne | backup
+RB | 9 | B | seriea-2017-18-juventus-mattiadesciglio | Mattia De Sciglio | backup
+RB | 10 | B | seriea-2017-18-milan-ignazioabate | Ignazio Abate | backup
+RB | 11 | B | seriea-2017-18-roma-brunoperes | Bruno Peres | backup
+RB | 12 | B- | seriea-2017-18-lazio-dusanbasta | Dušan Basta | backup
+RB | 13 | C+ | seriea-2017-18-napoli-christianmaggio | Christian Maggio | backup
+DM | 1 | A+ | seriea-2017-18-juventus-miralempjanic | Miralem Pjanić | starter
+DM | 2 | A+ | seriea-2017-18-napoli-jorginho | Jorginho | starter
+DM | 3 | A | seriea-2017-18-lazio-lucasleiva | Lucas Leiva | starter
+DM | 4 | A- | seriea-2017-18-roma-danielederossi | Daniele De Rossi | starter
+DM | 5 | B+ | seriea-2017-18-milan-lucasbiglia | Lucas Biglia | starter
+DM | 6 | B+ | seriea-2017-18-atalanta-martenderoon | Marten de Roon | starter
+DM | 7 | B+ | seriea-2017-18-inter-matiasvecino | Matías Vecino | starter
+DM | 8 | B | seriea-2017-18-inter-robertogagliardini | Roberto Gagliardini | backup
+DM | 9 | B | seriea-2017-18-juventus-claudiomarchisio | Claudio Marchisio | backup
+DM | 10 | B | seriea-2017-18-milan-riccardomontolivo | Riccardo Montolivo | backup
+DM | 11 | B- | seriea-2017-18-napoli-amadoudiawara | Amadou Diawara | backup
+DM | 12 | B- | seriea-2017-18-roma-maximegonalons | Maxime Gonalons | backup
+CM | 1 | A+ | seriea-2017-18-lazio-sergejmilinkovicsavic | Sergej Milinković-Savić | starter
+CM | 2 | A+ | seriea-2017-18-napoli-allanmarquesloureiro | Allan Marques Loureiro | starter
+CM | 3 | A+ | seriea-2017-18-napoli-marekhamsik | Marek Hamšík | starter
+CM | 4 | A+ | seriea-2017-18-roma-radjanainggolan | Radja Nainggolan | starter
+CM | 5 | A | seriea-2017-18-juventus-samikhedira | Sami Khedira | starter
+CM | 6 | A | seriea-2017-18-milan-giacomobonaventura | Giacomo Bonaventura | starter
+CM | 7 | A | seriea-2017-18-juventus-blaisematuidi | Blaise Matuidi | backup
+CM | 8 | A- | seriea-2017-18-atalanta-remofreuler | Remo Freuler | starter
+CM | 9 | A- | seriea-2017-18-inter-marcelobrozovic | Marcelo Brozović | starter
+CM | 10 | A- | seriea-2017-18-milan-franckkessie | Franck Kessié | starter
+CM | 11 | B+ | seriea-2017-18-napoli-piotrzielinski | Piotr Zieliński | backup
+CM | 12 | B+ | seriea-2017-18-lazio-marcoparolo | Marco Parolo | starter
+CM | 13 | B+ | seriea-2017-18-roma-kevinstrootman | Kevin Strootman | starter
+CM | 14 | B+ | seriea-2017-18-inter-borjavalero | Borja Valero | backup
+CM | 15 | B+ | seriea-2017-18-roma-lorenzopellegrini | Lorenzo Pellegrini | backup
+CM | 16 | C+ | seriea-2017-18-milan-manuellocatelli | Manuel Locatelli | backup
+CM | 17 | C+ | seriea-2017-18-lazio-alessandromurgia | Alessandro Murgia | backup
+CAM | 1 | S | seriea-2017-18-juventus-paulodybala | Paulo Dybala | starter
+CAM | 2 | A+ | seriea-2017-18-lazio-luisalberto | Luis Alberto | starter
+CAM | 3 | A- | seriea-2017-18-atalanta-bryancristante | Bryan Cristante | starter
+CAM | 4 | A- | seriea-2017-18-lazio-felipeanderson | Felipe Anderson | backup
+CAM | 5 | B+ | seriea-2017-18-inter-rafinhaalcantara | Rafinha Alcântara | starter
+LW | 1 | A+ | seriea-2017-18-napoli-lorenzoinsigne | Lorenzo Insigne | starter
+LW | 2 | A+ | seriea-2017-18-inter-ivanperisic | Ivan Perišić | starter
+LW | 3 | A+ | seriea-2017-18-atalanta-alejandrogomez | Alejandro Gómez | starter
+LW | 4 | A | seriea-2017-18-juventus-mariomandzukic | Mario Mandžukić | starter
+LW | 5 | A- | seriea-2017-18-milan-hakancalhanoglu | Hakan Çalhanoğlu | starter
+LW | 6 | B+ | seriea-2017-18-roma-stephanelshaarawy | Stephan El Shaarawy | starter
+LW | 7 | B+ | seriea-2017-18-roma-diegoperotti | Diego Perotti | backup
+LW | 8 | B | seriea-2017-18-milan-fabioborini | Fabio Borini | backup
+RW | 1 | A+ | seriea-2017-18-juventus-douglascosta | Douglas Costa | starter
+RW | 2 | A | seriea-2017-18-atalanta-josipilicic | Josip Iličić | starter
+RW | 3 | A | seriea-2017-18-napoli-josecallejon | José Callejón | starter
+RW | 4 | A | seriea-2017-18-milan-suso | Suso | starter
+RW | 5 | A- | seriea-2017-18-juventus-juancuadrado | Juan Cuadrado | backup
+RW | 6 | B+ | seriea-2017-18-inter-antoniocandreva | Antonio Candreva | starter
+RW | 7 | B+ | seriea-2017-18-roma-cengizunder | Cengiz Ünder | starter
+RW | 8 | B- | seriea-2017-18-roma-patrikschick | Patrik Schick | backup
+RW | 9 | C+ | seriea-2017-18-inter-yannkaramoh | Yann Karamoh | backup
+ST | 1 | S | seriea-2017-18-inter-mauroicardi | Mauro Icardi | starter
+ST | 2 | S | seriea-2017-18-lazio-ciroimmobile | Ciro Immobile | starter
+ST | 3 | A+ | seriea-2017-18-juventus-gonzalohiguain | Gonzalo Higuaín | starter
+ST | 4 | A+ | seriea-2017-18-napoli-driesmertens | Dries Mertens | starter
+ST | 5 | A+ | seriea-2017-18-roma-edindzeko | Edin Džeko | starter
+ST | 6 | B+ | seriea-2017-18-milan-patrickcutrone | Patrick Cutrone | starter
+ST | 7 | B+ | seriea-2017-18-milan-nikolakalinic | Nikola Kalinić | backup
+ST | 8 | B | seriea-2017-18-atalanta-andreapetagna | Andrea Petagna | starter
+ST | 9 | B | seriea-2017-18-napoli-arkadiuszmilik | Arkadiusz Milik | backup
+ST | 10 | B- | seriea-2017-18-inter-edercitadinmartins | Éder Citadin Martins | backup
+ST | 11 | B- | seriea-2017-18-atalanta-andreascornelius | Andreas Cornelius | backup
+ST | 12 | C+ | seriea-2017-18-lazio-felipecaicedo | Felipe Caicedo | backup
+ST | 13 | C+ | seriea-2017-18-roma-gregoiredefrel | Grégoire Defrel | backup
+변경 상세 (ID | name | old position/tier/rank/role -> final position/tier/rank/role):
+seriea-2017-18-roma-alissonbecker | Alisson Becker | GK/S/1/starter -> GK/A+/1/starter
+seriea-2017-18-juventus-gianluigibuffon | Gianluigi Buffon | GK/A+/4/starter -> GK/A+/3/starter
+seriea-2017-18-juventus-wojciechszczesny | Wojciech Szczęsny | GK/A/6/backup -> GK/A/4/backup
+seriea-2017-18-milan-gianluigidonnarumma | Gianluigi Donnarumma | GK/A+/3/starter -> GK/A/5/starter
+seriea-2017-18-napoli-pepereina | Pepe Reina | GK/A/5/starter -> GK/A-/6/starter
+seriea-2017-18-roma-ukaszskorupski | Łukasz Skorupski | GK/C+/10/backup -> GK/B/9/backup
+seriea-2017-18-atalanta-pierluigigollini | Pierluigi Gollini | GK/B/9/backup -> GK/C+/10/backup
+seriea-2017-18-milan-leonardobonucci | Leonardo Bonucci | CB/A/7/starter -> CB/A/5/starter
+seriea-2017-18-napoli-raulalbiol | Raúl Albiol | CB/A/9/starter -> CB/A/7/starter
+seriea-2017-18-juventus-medhibenatia | Medhi Benatia | CB/A/12/backup -> CB/A/8/starter
+seriea-2017-18-roma-federicofazio | Federico Fazio | CB/A/5/starter -> CB/A/9/starter
+seriea-2017-18-inter-joaomiranda | João Miranda | CB/A/11/starter -> CB/A/10/starter
+seriea-2017-18-atalanta-andreamasiello | Andrea Masiello | CB/A/8/starter -> CB/A-/11/starter
+seriea-2017-18-atalanta-mattiacaldara | Mattia Caldara | CB/A-/13/starter -> CB/A-/12/starter
+seriea-2017-18-atalanta-rafaeltoloi | Rafael Tolói | CB/A/10/starter -> CB/A-/13/starter
+seriea-2017-18-milan-alessioromagnoli | Alessio Romagnoli | CB/B+/14/starter -> CB/A-/14/starter
+seriea-2017-18-juventus-danielerugani | Daniele Rugani | CB/B+/17/starter -> CB/B+/16/backup
+seriea-2017-18-atalanta-joseluispalomino | José Luis Palomino | CB/B+/18/backup -> CB/B+/17/backup
+seriea-2017-18-lazio-bastosquissanga | Bastos Quissanga | CB/B+/16/starter -> CB/B+/18/starter
+seriea-2017-18-roma-juanjesus | Juan Jesus | CB/B+/19/backup -> CB/B/19/backup
+seriea-2017-18-milan-mateomusacchio | Mateo Musacchio | CB/B/22/backup -> CB/B/21/backup
+seriea-2017-18-lazio-luizfelipe | Luiz Felipe | CB/B/21/backup -> CB/B/22/backup
+seriea-2017-18-napoli-faouzighoulam | Faouzi Ghoulam | LB/A-/4/backup -> LB/A-/3/backup
+seriea-2017-18-lazio-senadlulic | Senad Lulić | LB/B+/7/starter -> LB/A-/4/starter
+seriea-2017-18-inter-danilodambrosio | Danilo D'Ambrosio | LB/B+/6/starter -> LB/B+/5/starter
+seriea-2017-18-milan-ricardorodriguez | Ricardo Rodríguez | LB/B+/5/starter -> LB/B+/6/starter
+seriea-2017-18-juventus-kwadwoasamoah | Kwadwo Asamoah | LB/B+/9/backup -> LB/B+/7/backup
+seriea-2017-18-atalanta-leonardospinazzola | Leonardo Spinazzola | LB/B+/10/starter -> LB/B+/8/starter
+seriea-2017-18-napoli-mariorui | Mário Rui | LB/A-/3/starter -> LB/B+/9/starter
+seriea-2017-18-atalanta-robingosens | Robin Gosens | LB/B+/8/backup -> LB/B/10/backup
+seriea-2017-18-lazio-jordanlukaku | Jordan Lukaku | LB/B/11/backup -> LB/B-/11/backup
+seriea-2017-18-inter-joaocancelo | João Cancelo | RB/A-/2/starter -> RB/A/1/starter
+seriea-2017-18-napoli-elseidhysaj | Elseid Hysaj | RB/A/1/starter -> RB/A-/2/starter
+seriea-2017-18-roma-alessandroflorenzi | Alessandro Florenzi | RB/B+/4/starter -> RB/B+/3/starter
+seriea-2017-18-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB/B+/7/starter -> RB/B+/4/starter
+seriea-2017-18-atalanta-hanshateboer | Hans Hateboer | RB/B+/6/starter -> RB/B+/5/starter
+seriea-2017-18-lazio-adammarusic | Adam Marušić | RB/B+/5/starter -> RB/B+/6/starter
+seriea-2017-18-milan-davidecalabria | Davide Calabria | RB/B+/3/starter -> RB/B+/7/starter
+seriea-2017-18-atalanta-timothycastagne | Timothy Castagne | RB/B+/8/backup -> RB/B/8/backup
+seriea-2017-18-juventus-mattiadesciglio | Mattia De Sciglio | RB/B/10/backup -> RB/B/9/backup
+seriea-2017-18-milan-ignazioabate | Ignazio Abate | RB/B/9/backup -> RB/B/10/backup
+seriea-2017-18-napoli-christianmaggio | Christian Maggio | RB/B-/13/backup -> RB/C+/13/backup
+seriea-2017-18-juventus-miralempjanic | Miralem Pjanić | DM/A+/3/starter -> DM/A+/1/starter
+seriea-2017-18-napoli-jorginho | Jorginho | DM/A+/1/starter -> DM/A+/2/starter
+seriea-2017-18-lazio-lucasleiva | Lucas Leiva | DM/A+/2/starter -> DM/A/3/starter
+seriea-2017-18-roma-danielederossi | Daniele De Rossi | DM/B+/5/starter -> DM/A-/4/starter
+seriea-2017-18-milan-lucasbiglia | Lucas Biglia | DM/B+/4/starter -> DM/B+/5/starter
+seriea-2017-18-inter-robertogagliardini | Roberto Gagliardini | DM/B+/8/backup -> DM/B/8/backup
+seriea-2017-18-juventus-claudiomarchisio | Claudio Marchisio | DM/B/11/backup -> DM/B/9/backup
+seriea-2017-18-milan-riccardomontolivo | Riccardo Montolivo | DM/B/9/backup -> DM/B/10/backup
+seriea-2017-18-napoli-amadoudiawara | Amadou Diawara | DM/B/12/backup -> DM/B-/11/backup
+seriea-2017-18-roma-maximegonalons | Maxime Gonalons | DM/B/10/backup -> DM/B-/12/backup
+seriea-2017-18-napoli-marekhamsik | Marek Hamšík | CM/A/5/starter -> CM/A+/3/starter
+seriea-2017-18-roma-radjanainggolan | Radja Nainggolan | CM/A/8/starter -> CM/A+/4/starter
+seriea-2017-18-juventus-samikhedira | Sami Khedira | CM/A/7/starter -> CM/A/5/starter
+seriea-2017-18-milan-giacomobonaventura | Giacomo Bonaventura | CM/A/4/starter -> CM/A/6/starter
+seriea-2017-18-juventus-blaisematuidi | Blaise Matuidi | CM/A/9/backup -> CM/A/7/backup
+seriea-2017-18-atalanta-remofreuler | Remo Freuler | CM/A/6/backup -> CM/A-/8/starter
+seriea-2017-18-inter-marcelobrozovic | Marcelo Brozović | CM/A-/11/starter -> CM/A-/9/starter
+seriea-2017-18-napoli-piotrzielinski | Piotr Zieliński | CM/B+/16/backup -> CM/B+/11/backup
+seriea-2017-18-roma-kevinstrootman | Kevin Strootman | CM/B+/15/starter -> CM/B+/13/starter
+seriea-2017-18-inter-borjavalero | Borja Valero | CM/B+/13/backup -> CM/B+/14/backup
+seriea-2017-18-roma-lorenzopellegrini | Lorenzo Pellegrini | CM/B+/14/backup -> CM/B+/15/backup
+seriea-2017-18-milan-manuellocatelli | Manuel Locatelli | CM/B/18/backup -> CM/C+/16/backup
+seriea-2017-18-lazio-alessandromurgia | Alessandro Murgia | CM/B/17/backup -> CM/C+/17/backup
+seriea-2017-18-atalanta-bryancristante | Bryan Cristante | CM/A+/3/starter -> CAM/A-/3/starter
+seriea-2017-18-lazio-felipeanderson | Felipe Anderson | CAM/B+/4/backup -> CAM/A-/4/backup
+seriea-2017-18-inter-rafinhaalcantara | Rafinha Alcântara | CAM/B+/3/starter -> CAM/B+/5/starter
+seriea-2017-18-atalanta-alejandrogomez | Alejandro Gómez | LW/A/3/starter -> LW/A+/3/starter
+seriea-2017-18-atalanta-josipilicic | Josip Iličić | RW/A+/2/starter -> RW/A/2/starter
+seriea-2017-18-juventus-juancuadrado | Juan Cuadrado | RW/B+/7/backup -> RW/A-/5/backup
+seriea-2017-18-roma-cengizunder | Cengiz Ünder | RW/A-/5/starter -> RW/B+/7/starter
+seriea-2017-18-roma-patrikschick | Patrik Schick | RW/B/8/backup -> RW/B-/8/backup
+seriea-2017-18-inter-yannkaramoh | Yann Karamoh | RW/B-/9/backup -> RW/C+/9/backup
+seriea-2017-18-inter-mauroicardi | Mauro Icardi | ST/S/2/starter -> ST/S/1/starter
+seriea-2017-18-lazio-ciroimmobile | Ciro Immobile | ST/S/1/starter -> ST/S/2/starter
+seriea-2017-18-juventus-gonzalohiguain | Gonzalo Higuaín | ST/A+/4/starter -> ST/A+/3/starter
+seriea-2017-18-napoli-driesmertens | Dries Mertens | ST/A+/3/starter -> ST/A+/4/starter
+seriea-2017-18-roma-edindzeko | Edin Džeko | ST/A/5/starter -> ST/A+/5/starter
+seriea-2017-18-milan-nikolakalinic | Nikola Kalinić | ST/B/9/backup -> ST/B+/7/backup
+seriea-2017-18-atalanta-andreapetagna | Andrea Petagna | ST/B+/7/starter -> ST/B/8/starter
+seriea-2017-18-napoli-arkadiuszmilik | Arkadiusz Milik | ST/B+/8/backup -> ST/B/9/backup
+seriea-2017-18-inter-edercitadinmartins | Éder Citadin Martins | ST/B/11/backup -> ST/B-/10/backup
+seriea-2017-18-atalanta-andreascornelius | Andreas Cornelius | ST/B/10/backup -> ST/B-/11/backup
+seriea-2017-18-lazio-felipecaicedo | Felipe Caicedo | ST/B/12/backup -> ST/C+/12/backup
+seriea-2017-18-roma-gregoiredefrel | Grégoire Defrel | ST/B-/13/backup -> ST/C+/13/backup
+포지션 및 역할: Bryan Cristante CM→CAM, originalTacticalRole=CAM / advanced central attacking midfielder and late runner in 3-4-1-2; 실제 아탈란타 3-4-1-2에서 공격형 미드필더·침투 역할, Sky 2017년 분석과 SPAL전 당대 기사 근거. Freuler backup→starter (33선발, 중앙 중원). Juventus Benatia backup→starter, Rugani starter→backup (대표 전술상 주전 조합; 선발수만으로 결정하지 않음). D'Ambrosio LB 및 Cancelo RB는 대표 시즌 후반 주전 배치, 윙백은 좌우 사이트 풀백 슬롯 유지. Brozovic 후반 regista이나 시즌 전반 전진/중앙 역할 감안해 CM 유지. Schick 오른쪽과 중앙 혼용, Roma 후보 RW 유지. Atalanta Gomez/Ilicic은 측면 내부 공격수 슬롯 LW/RW 유지. 기존 후보 누락/부적격 확정 없음: Barzagli 등 추가 CB는 기존 2주전+1백업 규칙에 따라 별도 추가하지 않음.
+신규 후보: 없음. 제외 후보: 없음.
+감독 신규 평가 (id | name | team | rank | tier | bestManager | reason):
+m-club-8a9ae4ae753784b4 | Maurizio Sarri | napoli | 1 | S | true | 38경기 28승7무3패 91점 77:29; 4-3-3의 짧은 빌드업과 조직적 압박, 주전들의 높은 일관성. 부상 및 좁은 로테이션 한계에도 전력 대비 우승 경쟁을 극대화.
+m-club-5f099aa04d24b865 | Massimiliano Allegri | juventus | 2 | A+ | false | 38경기 30승5무3패 95점 86:24; 4-2-3-1과 4-3-3 전환, 경기 운영 및 수비 안정. 가장 강한 선수층의 기대치를 감안해 2위.
+m-club-0efc689b4d5df66a | Simone Inzaghi | lazio | 3 | A+ | false | 38경기 21승9무8패 72점 89:49; 3-5-1-1의 전진 윙백·알베르토와 임모빌레 연결, 밀린코비치사비치 성장. 리그 최다 득점, 마지막 UCL 경쟁 실패와 수비 취약성 감점.
+m-club-77d65880ec332c35 | Luciano Spalletti | inter | 4 | A | false | 38경기 20승12무6패 72점 66:30; 4-2-3-1의 측면 공급과 브로조비치 후방 배치, UCL 복귀. 중반 침체 및 득점 편중 감점.
+m-club-dfc38fc8841161f6 | Gian Piero Gasperini | atalanta | 5 | A | false | 38경기 16승12무10패 60점 57:39; 3-4-1-2/3-4-2-1의 대인 압박, 윙백 전진과 크리스탄테 침투. 핵심 이탈 뒤 제한된 전력으로 경쟁력 유지; 이전 시즌 성적은 점수에 미포함.
+m-club-a70fb23cba2a9126 | Eusebio Di Francesco | roma | 6 | A | false | 38경기 23승8무7패 77점 61:28; 4-3-3의 전방 압박과 풀백 활용으로 3위, 수비 안정. 전력 대비 득점 감소와 중반 기복; 유럽 성과 미가산.
+m-club-e23ca94cadab8089 | Gennaro Gattuso | milan | 7 | A- | false | 24경기 12승8무4패 44점 37:24; 4-3-3 정착, 케시에-비글리아-보나벤투라 중원과 찰하노을루 활용으로 조직 회복. 공격 생산성 및 무승부 한계.
+m-club-0cd8e948df55f6bc | Vincenzo Montella | milan | 8 | B- | false | 14경기 6승2무6패 20점 19:18; 대규모 보강 자원을 3백과 4백 사이에서 효과적으로 통합하지 못해 기대치 크게 미달. 짧은 재임이나 11경기 기준 충족.
+대표 포메이션: 4-3-3 (Napoli/Roma/Milan에서 실제 널리 사용, 공격형 mezzala와 regista 균형).
+최종 Best XI (slot | playerId | name | primary position | tier | rank):
+GK | seriea-2017-18-roma-alissonbecker | Alisson Becker | primary=GK | A+ | rank=1
+RB | seriea-2017-18-inter-joaocancelo | João Cancelo | primary=RB | A | rank=1
+RCB | seriea-2017-18-napoli-kalidoukoulibaly | Kalidou Koulibaly | primary=CB | A+ | rank=1
+LCB | seriea-2017-18-juventus-giorgiochiellini | Giorgio Chiellini | primary=CB | A+ | rank=2
+LB | seriea-2017-18-juventus-alexsandro | Alex Sandro | primary=LB | A | rank=2
+DM | seriea-2017-18-juventus-miralempjanic | Miralem Pjanić | primary=DM | A+ | rank=1
+RCM | seriea-2017-18-napoli-allanmarquesloureiro | Allan Marques Loureiro | primary=CM | A+ | rank=2
+LCM | seriea-2017-18-lazio-sergejmilinkovicsavic | Sergej Milinković-Savić | primary=CM | A+ | rank=1
+RW | seriea-2017-18-juventus-douglascosta | Douglas Costa | primary=RW | A+ | rank=1
+LW | seriea-2017-18-napoli-lorenzoinsigne | Lorenzo Insigne | primary=LW | A+ | rank=1
+ST | seriea-2017-18-inter-mauroicardi | Mauro Icardi | primary=ST | S | rank=1
+최종 Best Manager: m-club-8a9ae4ae753784b4 | Maurizio Sarri | S | rank 1
+Competition Top Class: 기존 56 -> 최종 59 (S/A+/A/A- 전원).
+신규 진입: seriea-2017-18-milan-alessioromagnoli B+→A-; seriea-2017-18-lazio-senadlulic B+→A-; seriea-2017-18-roma-danielederossi B+→A-; seriea-2017-18-lazio-felipeanderson B+→A-; seriea-2017-18-juventus-juancuadrado B+→A-
+이탈: seriea-2017-18-napoli-mariorui A-→B+; seriea-2017-18-roma-cengizunder A-→B+
+World Collection: 위 신규 진입자 해당 대회 후보 source 추가, 이탈자는 해당 대회 source만 제거/비적격 표시. 다른 대회 적격 source가 남으면 세계 후보 자체 보존. 기존 World Class, World Best XI, Hall of Fame, World Manager의 평가값·선정은 그대로 유지. 동일 선수를 canonical ID로 연결; 대회 tier/rank 변경을 해당 source에만 반영. 기존 세계 선정과 충돌 시 선정 보존 및 별도 경고.
+주요 판단: GK Alisson 37선발과 당대 최고 평가, 이전 Roma 리그 출전 제한 때문에 A+; Handanovic 38선발 및 이전 2시즌 안정성, Buffon의 과거 최고 수준과 현재 21선발을 비교. Donnarumma 현재 기복은 전년 강점을 반영해 A. CB Koulibaly/Chiellini/Skriniar/de Vrij는 공중볼·대인·전진수비와 현재 주전 기여가 탁월; Bonucci는 직전 Juventus 활약 반영하되 Milan 적응기 감점. LB Kolarov의 창출력 및 선발 우위로 포지션 1위, Alex Sandro는 3시즌 수준과 전술 균형으로 XI 선택. Ghoulam은 부상으로 현재 11선발, 이전 두 시즌으로 A- 유지. Cancelo는 제한 출전 및 이전 Valencia 시기를 고려 A, Hysaj는 가용성 높지만 창출력 차이. Pjanic/Jorginho 빌드업 축, Lucas Leiva는 Lazio 수비 차단 우수하나 이전 Liverpool 기여 제한. Allan의 지속적인 볼 회수와 전진, Hamsik/Nainggolan의 이전 시즌 탁월성, SMS의 12골과 공중볼·전진 기여를 고려. Cristante 9골 및 공격형 침투는 높게 보되 이전 두 시즌 역할 안정성 감안 A-. Luis Alberto 11골·14도움(당대 Goal 집계), 이전 저출전으로 Dybala와 격차. Dybala 22골과 전년 창출력은 S, 최종 XI는 대표 4-3-3의 밸런스와 실제 RW 전문성을 우선해 Douglas Costa를 선택. Insigne 전 시즌 18골과 현재 창출, Perisic 11골·꾸준함, Gomez 전년 16골과 현재 창출을 높이 평가. Costa 12도움(당대 집계), 제한 선발을 Bayern 이전 기량과 창출로 보완. Ilicic 11골 및 과거 Fiorentina 활약, Callejon의 오프볼과 38선발, Suso의 팀 내 창출력 비교. Under는 좋은 후반기나 15선발 및 이전 리그 수준 차이로 B+. Icardi와 Immobile 공동 29골, Icardi의 24·16골 전년도 기록과 동료 선정 최우수상으로 ST 1위; Immobile 23골 전년도와 현재 기여로 S, Higuain/Mertens/Dzeko 모두 이전 시즌 득점 생산성 및 현재 16~18골 반영 A+. Milik 부상 3선발 및 적은 가용성, Kalinic 이전 두 시즌 생산력과 현재 하락을 차등 반영. 후보는 저출전 자체를 D 부진으로 처리하지 않았다. 자료 불일치(도움 제공자 차이) 시 정량 수치를 덮어쓰지 않음.
+실제 조회/검색 확인 출처 URL:
+https://fbref.com/en/comps/11/2017-2018/stats/2017-2018-Serie-A-Stats
+https://fbref.com/en/comps/11/2017-2018/2017-2018-Serie-A-Stats
+https://fbref.com/en/comps/11/2016-2017/stats/2016-2017-Serie-A-Stats
+https://www.theguardian.com/football/2018/may/28/the-bandinis-2017-an-exhaustive-review-of-the-serie-a-season
+https://www.theguardian.com/football/blog/2017/jun/08/the-bandinis-2017-utterly-exhaustive-review-of-serie-a-season
+https://sport.sky.it/calcio/serie-a/2018/05/21/migliori-giocatori-serie-a-2018-media-voto
+https://football-italia.net/serie-a-team-of-2017-18/
+https://football-italia.net/icardi-is-serie-a-player-of-2017-18/
+https://sport360.com/article/football/serie_a/282971/a-trio-of-juventus-and-inter-milan-players-make-our-201718-serie-a-team-of-the-season
+https://www.sportmediaset.mediaset.it/calcio/calcio/la-top-11-della-serie-a-in-attacco-c-e-dybala-con-icardi-e-immobile-la-regia-va-a-jorginho_1215258-201802a.shtml
+https://www.goal.com/it/notizie/classifica-assist-serie-a-20172018/1gqs22037npcv1dki8l3a20o28
+https://sport.sky.it/calcio/serie-a/2017/12/07/atalanta-analisi-statistica
+https://www.fantacalcio.it/serie-a/calendario/2017-18/spal-atalanta/990/articolo
+https://www.skysports.com/football/news/11443300/ac-milan-win-appeal-to-cas-and-free-to-play-in-europa-league-this-season
+https://www.fantacalcio.it/statistiche-serie-a/2017-18
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/seriea-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/managers/seriea-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/docs/WORLD_ARCHIVE_SCHEMA.md
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 위 확정값만 반영 (rank/tier/displayTier/position/role 및 XI와 감독; 기존 통계·신원 보존). 3. 관련 데이터 동기화. 4. 정상 데이터 및 다른 대회 보호. 5. 데이터 정합성, 티어, 순위, XI, 감독 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 Pages 방식 배포. 10. 실제 반영/배포 확인. 재평가 금지.

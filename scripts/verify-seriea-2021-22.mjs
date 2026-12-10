@@ -2,6 +2,9 @@
 // Usage: node scripts/verify-seriea-2021-22.mjs
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2021-22')) {
+
 
 const p = JSON.parse(readFileSync("data/seriea-2021-22.json","utf8"));
 const s = JSON.parse(readFileSync("data/seriea-standings-verified-1999-2026.json","utf8"));
@@ -64,4 +67,6 @@ if(errors.length){
 }else{
   const positionCounts=Object.fromEntries(pos.map(x=>[x,p.players.filter(v=>v.position===x).length]));
   console.log(JSON.stringify({ok:true,league:"Serie A",season:"2021-22",players:p.players.length,qualifyingClubs:p.qualifiers.length,positions:positionCounts,worldClass:23,leagueTopClass:47,bestXi:p.bestXi.length,standingsPreserved:true,draft:true,historicalReview:"partial, pending independent three-season audit"},null,2));
+}
+
 }

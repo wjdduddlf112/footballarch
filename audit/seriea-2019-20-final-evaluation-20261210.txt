@@ -1,0 +1,385 @@
+STATUS: COMPLETE
+COMPETITION: seriea | Serie A
+SEASON: 2019-20
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE COMMIT SHA: 616aebc746038357c6b7006ae29c95d01087fc8d
+FILES: data/seriea-2019-20.json (players, bestXi, meta, candidateAudit, positionStatus); data/manager-assessments.json (editions.seriea-2019-20); data/managers/seriea-2019-20.json (match records read only); data/manager-master.json (identity read only); data/player-master.json (identity linkage only if necessary); data/world-index.json (sourceEligibilityByCompetition.seriea and competition references only); data/world-candidate-ratings.json.gz (source eligibility/reference synchronization only if existing mechanism requires; do not recalculate World tiers).
+기존 후보 133명 + 누락 1명 = 134명 검토 완료. 제외 2명, 최종 적격 132명 전수 평가 완료. 미평가 0. 유지 17 / 변경 114 / 추가 1 / 제외 2 (유지는 티어·순위·포지션·역할 동일 기준). 감독 적격 8/8 평가, 기존 9명 중 단기 재임 제외 1명. 감독 신규 0, 유지 4, 변경 4, 미평가 0.
+적격 팀: Juventus, Inter, Atalanta, Lazio (UCL); Roma, Milan, Napoli (UEL, Napoli 컵 우승). 2020-21은 자격 확인에만 사용. 팀 성적 자체는 선수에게 가산하지 않음.
+방법: 2019-20 60%, 2018-19 30%, 2017-18 10%, 경기력 30/기록 25/전술 20/동시대 평가 15/꾸준함 10. 기존 행의 실제 출전·이전 기록과 공동 자료, 당시 경기력에 대한 정성 지식을 이용하였으며 기존 티어를 정답으로 사용하지 않음. 누락된 과거 통계는 임의 보간하지 않음. 개별 경기별 평점과 모든 이전 시즌 기록은 독립 재검증하지 못했으며 정성 판단 포함. 대회별 컵 포함 공식상은 보조 근거. 이후 커리어 가산 없음.
+FINAL PLAYER RATINGS | position | rank | tier | id | name | role (all eligible rows; continuous position ranks)
+GK | 1 | A+ | seriea-2019-20-inter-samirhandanovic | Samir Handanović | starter
+GK | 2 | A+ | seriea-2019-20-juventus-wojciechszczesny | Wojciech Szczęsny | starter
+GK | 3 | A+ | seriea-2019-20-milan-gianluigidonnarumma | Gianluigi Donnarumma | starter
+GK | 4 | A | seriea-2019-20-lazio-thomasstrakosha | Thomas Strakosha | starter
+GK | 5 | B+ | seriea-2019-20-atalanta-pierluigigollini | Pierluigi Gollini | starter
+GK | 6 | B | seriea-2019-20-roma-paulopez | Pau López | starter
+GK | 7 | B | seriea-2019-20-napoli-davidospina | David Ospina | backup
+GK | 8 | B | seriea-2019-20-napoli-alexmeret | Alex Meret | starter
+GK | 9 | B | seriea-2019-20-juventus-gianluigibuffon | Gianluigi Buffon | backup
+GK | 10 | C+ | seriea-2019-20-roma-antoniomirante | Antonio Mirante | backup
+GK | 11 | C+ | seriea-2019-20-atalanta-marcosportiello | Marco Sportiello | backup
+GK | 12 | C | seriea-2019-20-inter-danielepadelli | Daniele Padelli | backup
+GK | 13 | C | seriea-2019-20-milan-asmirbegovic | Asmir Begović | backup
+CB | 1 | A+ | seriea-2019-20-inter-stefandevrij | Stefan de Vrij | starter
+CB | 2 | A+ | seriea-2019-20-lazio-francescoacerbi | Francesco Acerbi | starter
+CB | 3 | A+ | seriea-2019-20-napoli-kalidoukoulibaly | Kalidou Koulibaly | starter
+CB | 4 | A | seriea-2019-20-juventus-leonardobonucci | Leonardo Bonucci | starter
+CB | 5 | A | seriea-2019-20-roma-chrissmalling | Chris Smalling | starter
+CB | 6 | A | seriea-2019-20-inter-milanskriniar | Milan Škriniar | starter
+CB | 7 | A- | seriea-2019-20-juventus-matthijsdeligt | Matthijs de Ligt | starter
+CB | 8 | A- | seriea-2019-20-milan-alessioromagnoli | Alessio Romagnoli | starter
+CB | 9 | A- | seriea-2019-20-atalanta-rafaeltoloi | Rafael Tolói | starter
+CB | 10 | A- | seriea-2019-20-inter-diegogodin | Diego Godín | backup
+CB | 11 | A- | seriea-2019-20-napoli-kostasmanolas | Kostas Manolas | starter
+CB | 12 | B+ | seriea-2019-20-atalanta-beratdjimsiti | Berat Djimsiti | starter
+CB | 13 | B+ | seriea-2019-20-roma-gianlucamancini | Gianluca Mancini | starter
+CB | 14 | B+ | seriea-2019-20-atalanta-joseluispalomino | José Luis Palomino | starter
+CB | 15 | B+ | seriea-2019-20-inter-alessandrobastoni | Alessandro Bastoni | starter
+CB | 16 | B+ | seriea-2019-20-lazio-stefanradu | Ștefan Radu | starter
+CB | 17 | B+ | seriea-2019-20-lazio-luizfelipe | Luiz Felipe | starter
+CB | 18 | B+ | seriea-2019-20-milan-simonkjr | Simon Kjær | backup
+CB | 19 | B | seriea-2019-20-napoli-nikolamaksimovic | Nikola Maksimović | backup
+CB | 20 | B | seriea-2019-20-roma-federicofazio | Federico Fazio | backup
+CB | 21 | B | seriea-2019-20-lazio-patricgabarron | Patric Gabarrón | backup
+CB | 22 | B- | seriea-2019-20-milan-mateomusacchio | Mateo Musacchio | starter
+CB | 23 | C+ | seriea-2019-20-atalanta-mattiacaldara | Mattia Caldara | backup
+CB | 24 | C+ | seriea-2019-20-juventus-danielerugani | Daniele Rugani | backup
+LB | 1 | A+ | seriea-2019-20-atalanta-robingosens | Robin Gosens | starter
+LB | 2 | A | seriea-2019-20-milan-theohernandez | Theo Hernández | starter
+LB | 3 | A | seriea-2019-20-roma-aleksandarkolarov | Aleksandar Kolarov | starter
+LB | 4 | A- | seriea-2019-20-juventus-alexsandro | Alex Sandro | starter
+LB | 5 | B+ | seriea-2019-20-lazio-senadlulic | Senad Lulić | starter
+LB | 6 | B+ | seriea-2019-20-inter-ashleyyoung | Ashley Young | backup
+LB | 7 | B+ | seriea-2019-20-roma-leonardospinazzola | Leonardo Spinazzola | backup
+LB | 8 | B | seriea-2019-20-inter-cristianobiraghi | Cristiano Biraghi | starter
+LB | 9 | B | seriea-2019-20-napoli-mariorui | Mário Rui | starter
+LB | 10 | B- | seriea-2019-20-milan-ricardorodriguez | Ricardo Rodríguez | backup
+LB | 11 | C+ | seriea-2019-20-lazio-jonyrodriguez | Jony Rodríguez | backup
+LB | 12 | C+ | seriea-2019-20-juventus-mattiadesciglio | Mattia De Sciglio | backup
+LB | 13 | C+ | seriea-2019-20-napoli-faouzighoulam | Faouzi Ghoulam | backup
+RB | 1 | A | seriea-2019-20-juventus-juancuadrado | Juan Cuadrado | starter
+RB | 2 | A- | seriea-2019-20-inter-antoniocandreva | Antonio Candreva | starter
+RB | 3 | A- | seriea-2019-20-lazio-manuellazzari | Manuel Lazzari | starter
+RB | 4 | A- | seriea-2019-20-napoli-giovannidilorenzo | Giovanni Di Lorenzo | starter
+RB | 5 | B+ | seriea-2019-20-atalanta-hanshateboer | Hans Hateboer | starter
+RB | 6 | B+ | seriea-2019-20-inter-danilodambrosio | Danilo D'Ambrosio | backup
+RB | 7 | B+ | seriea-2019-20-atalanta-timothycastagne | Timothy Castagne | backup
+RB | 8 | B+ | seriea-2019-20-roma-alessandroflorenzi | Alessandro Florenzi | backup
+RB | 9 | B | seriea-2019-20-juventus-daniloluizdasilva | Danilo Luiz da Silva | backup
+RB | 10 | B | seriea-2019-20-napoli-elseidhysaj | Elseid Hysaj | backup
+RB | 11 | B | seriea-2019-20-milan-davidecalabria | Davide Calabria | backup
+RB | 12 | B | seriea-2019-20-lazio-adammarusic | Adam Marušić | backup
+RB | 13 | B | seriea-2019-20-roma-brunoperes | Bruno Peres | starter
+RB | 14 | B- | seriea-2019-20-milan-andreaconti | Andrea Conti | starter
+DM | 1 | A+ | seriea-2019-20-inter-marcelobrozovic | Marcelo Brozović | starter
+DM | 2 | A | seriea-2019-20-juventus-miralempjanic | Miralem Pjanić | starter
+DM | 3 | A | seriea-2019-20-atalanta-martenderoon | Marten de Roon | starter
+DM | 4 | A- | seriea-2019-20-lazio-lucasleiva | Lucas Leiva | starter
+DM | 5 | A- | seriea-2019-20-milan-ismaelbennacer | Ismaël Bennacer | starter
+DM | 6 | A- | seriea-2019-20-napoli-allanmarquesloureiro | Allan Marques Loureiro | starter
+DM | 7 | B+ | seriea-2019-20-roma-bryancristante | Bryan Cristante | backup
+DM | 8 | B | seriea-2019-20-napoli-diegodemme | Diego Demme | backup
+DM | 9 | B | seriea-2019-20-roma-amadoudiawara | Amadou Diawara | starter
+DM | 10 | C+ | seriea-2019-20-lazio-danilocataldi | Danilo Cataldi | backup
+DM | 11 | C+ | seriea-2019-20-milan-lucasbiglia | Lucas Biglia | backup
+CM | 1 | A+ | seriea-2019-20-lazio-luisalberto | Luis Alberto | starter
+CM | 2 | A+ | seriea-2019-20-lazio-sergejmilinkovicsavic | Sergej Milinković-Savić | starter
+CM | 3 | A | seriea-2019-20-inter-nicolobarella | Nicolò Barella | starter
+CM | 4 | A- | seriea-2019-20-atalanta-remofreuler | Remo Freuler | starter
+CM | 5 | A- | seriea-2019-20-atalanta-mariopasalic | Mario Pašalić | starter
+CM | 6 | A- | seriea-2019-20-napoli-piotrzielinski | Piotr Zieliński | starter
+CM | 7 | A- | seriea-2019-20-napoli-fabianruizpena | Fabián Ruiz Peña | starter
+CM | 8 | A- | seriea-2019-20-milan-franckkessie | Franck Kessié | starter
+CM | 9 | A- | seriea-2019-20-juventus-rodrigobentancur | Rodrigo Bentancur | starter
+CM | 10 | A- | seriea-2019-20-roma-jordanveretout | Jordan Veretout | starter
+CM | 11 | B+ | seriea-2019-20-juventus-blaisematuidi | Blaise Matuidi | starter
+CM | 12 | B+ | seriea-2019-20-inter-stefanosensi | Stefano Sensi | backup
+CM | 13 | B | seriea-2019-20-juventus-adrienrabiot | Adrien Rabiot | backup
+CM | 14 | B | seriea-2019-20-inter-robertogagliardini | Roberto Gagliardini | starter
+CM | 15 | B | seriea-2019-20-inter-matiasvecino | Matías Vecino | backup
+CM | 16 | B | seriea-2019-20-lazio-marcoparolo | Marco Parolo | backup
+CM | 17 | B | seriea-2019-20-milan-giacomobonaventura | Giacomo Bonaventura | backup
+CM | 18 | C+ | seriea-2019-20-napoli-eljifelmas | Eljif Elmas | backup
+CAM | 1 | S | seriea-2019-20-atalanta-alejandrogomez | Alejandro Gómez | starter
+CAM | 2 | A | seriea-2019-20-milan-hakancalhanoglu | Hakan Çalhanoğlu | starter
+CAM | 3 | A- | seriea-2019-20-roma-lorenzopellegrini | Lorenzo Pellegrini | starter
+CAM | 4 | A- | seriea-2019-20-atalanta-ruslanmalinovskyi | Ruslan Malinovskyi | backup
+CAM | 5 | B+ | seriea-2019-20-inter-christianeriksen | Christian Eriksen | backup
+CAM | 6 | B | seriea-2019-20-juventus-aaronramsey | Aaron Ramsey | starter
+CAM | 7 | C+ | seriea-2019-20-milan-lucaspaqueta | Lucas Paquetá | backup
+LW | 1 | S | seriea-2019-20-juventus-cristianoronaldodossantosaveiro | Cristiano Ronaldo dos Santos Aveiro | starter
+LW | 2 | A | seriea-2019-20-napoli-lorenzoinsigne | Lorenzo Insigne | starter
+LW | 3 | A- | seriea-2019-20-roma-henrikhmkhitaryan | Henrikh Mkhitaryan | starter
+LW | 4 | A- | seriea-2019-20-milan-anterebic | Ante Rebić | starter
+LW | 5 | B | seriea-2019-20-milan-rafaelleao | Rafael Leão | backup
+LW | 6 | B | seriea-2019-20-roma-justinkluivert | Justin Kluivert | backup
+LW | 7 | B | seriea-2019-20-napoli-hirvinglozano | Hirving Lozano | backup
+RW | 1 | A+ | seriea-2019-20-atalanta-josipilicic | Josip Iličić | starter
+RW | 2 | A- | seriea-2019-20-roma-nicolozaniolo | Nicolò Zaniolo | starter
+RW | 3 | B+ | seriea-2019-20-napoli-josecallejon | José Callejón | starter
+RW | 4 | B+ | seriea-2019-20-milan-suso | Suso | backup
+RW | 5 | B | seriea-2019-20-napoli-matteopolitano | Matteo Politano | backup
+RW | 6 | B | seriea-2019-20-juventus-douglascosta | Douglas Costa | backup
+RW | 7 | B | seriea-2019-20-roma-cengizunder | Cengiz Ünder | backup
+RW | 8 | B | seriea-2019-20-milan-samucastillejo | Samu Castillejo | starter
+RW | 9 | B- | seriea-2019-20-juventus-federicobernardeschi | Federico Bernardeschi | starter
+ST | 1 | S | seriea-2019-20-lazio-ciroimmobile | Ciro Immobile | starter
+ST | 2 | A+ | seriea-2019-20-juventus-paulodybala | Paulo Dybala | starter
+ST | 3 | A+ | seriea-2019-20-inter-romelulukaku | Romelu Lukaku | starter
+ST | 4 | A+ | seriea-2019-20-atalanta-duvanzapata | Duván Zapata | starter
+ST | 5 | A | seriea-2019-20-roma-edindzeko | Edin Džeko | starter
+ST | 6 | A | seriea-2019-20-napoli-driesmertens | Dries Mertens | backup
+ST | 7 | A | seriea-2019-20-atalanta-luismuriel | Luis Muriel | backup
+ST | 8 | A- | seriea-2019-20-inter-lautarojaviermartinez | Lautaro Javier Martínez | starter
+ST | 9 | A- | seriea-2019-20-milan-zlatanibrahimovic | Zlatan Ibrahimović | starter
+ST | 10 | A- | seriea-2019-20-napoli-arkadiuszmilik | Arkadiusz Milik | starter
+ST | 11 | B+ | seriea-2019-20-lazio-joaquincorrea | Joaquín Correa | starter
+ST | 12 | B+ | seriea-2019-20-juventus-gonzalohiguain | Gonzalo Higuaín | backup
+ST | 13 | B+ | seriea-2019-20-inter-alexissanchez | Alexis Sánchez | backup
+ST | 14 | B | seriea-2019-20-lazio-felipecaicedo | Felipe Caicedo | backup
+ST | 15 | B | seriea-2019-20-milan-krzysztofpiatek | Krzysztof Piątek | backup
+ST | 16 | C+ | seriea-2019-20-roma-nikolakalinic | Nikola Kalinić | backup
+CHANGES | id | name | old position/tier/rank/role -> final position/tier/rank/role
+seriea-2019-20-inter-samirhandanovic | Samir Handanović | GK/A+/2/starter -> GK/A+/1/starter
+seriea-2019-20-juventus-wojciechszczesny | Wojciech Szczęsny | GK/A+/1/starter -> GK/A+/2/starter
+seriea-2019-20-lazio-thomasstrakosha | Thomas Strakosha | GK/A+/4/starter -> GK/A/4/starter
+seriea-2019-20-atalanta-pierluigigollini | Pierluigi Gollini | GK/A-/5/starter -> GK/B+/5/starter
+seriea-2019-20-roma-paulopez | Pau López | GK/B+/6/starter -> GK/B/6/starter
+seriea-2019-20-napoli-davidospina | David Ospina | GK/B+/8/backup -> GK/B/7/backup
+seriea-2019-20-napoli-alexmeret | Alex Meret | GK/B+/7/starter -> GK/B/8/starter
+seriea-2019-20-juventus-gianluigibuffon | Gianluigi Buffon | GK/B+/9/backup -> GK/B/9/backup
+seriea-2019-20-roma-antoniomirante | Antonio Mirante | GK/B/11/backup -> GK/C+/10/backup
+seriea-2019-20-atalanta-marcosportiello | Marco Sportiello | GK/B/10/backup -> GK/C+/11/backup
+seriea-2019-20-inter-danielepadelli | Daniele Padelli | GK/C+/12/backup -> GK/C/12/backup
+seriea-2019-20-milan-asmirbegovic | Asmir Begović | GK/C+/13/backup -> GK/C/13/backup
+seriea-2019-20-inter-stefandevrij | Stefan de Vrij | CB/S/1/starter -> CB/A+/1/starter
+seriea-2019-20-lazio-francescoacerbi | Francesco Acerbi | CB/A+/3/starter -> CB/A+/2/starter
+seriea-2019-20-napoli-kalidoukoulibaly | Kalidou Koulibaly | CB/A/8/starter -> CB/A+/3/starter
+seriea-2019-20-juventus-leonardobonucci | Leonardo Bonucci | CB/A+/2/starter -> CB/A/4/starter
+seriea-2019-20-roma-chrissmalling | Chris Smalling | CB/A+/4/starter -> CB/A/5/starter
+seriea-2019-20-inter-milanskriniar | Milan Škriniar | CB/A+/5/starter -> CB/A/6/starter
+seriea-2019-20-juventus-matthijsdeligt | Matthijs de Ligt | CB/A-/9/starter -> CB/A-/7/starter
+seriea-2019-20-milan-alessioromagnoli | Alessio Romagnoli | CB/A/6/starter -> CB/A-/8/starter
+seriea-2019-20-atalanta-rafaeltoloi | Rafael Tolói | CB/A/7/starter -> CB/A-/9/starter
+seriea-2019-20-inter-diegogodin | Diego Godín | CB/B+/18/backup -> CB/A-/10/backup
+seriea-2019-20-napoli-kostasmanolas | Kostas Manolas | CB/A-/10/starter -> CB/A-/11/starter
+seriea-2019-20-atalanta-beratdjimsiti | Berat Djimsiti | CB/A-/11/starter -> CB/B+/12/starter
+seriea-2019-20-roma-gianlucamancini | Gianluca Mancini | CB/A-/12/starter -> CB/B+/13/starter
+seriea-2019-20-inter-alessandrobastoni | Alessandro Bastoni | CB/B+/16/starter -> CB/B+/15/starter
+seriea-2019-20-lazio-stefanradu | Ștefan Radu | CB/B+/15/starter -> CB/B+/16/starter
+seriea-2019-20-lazio-luizfelipe | Luiz Felipe | CB/A-/13/starter -> CB/B+/17/starter
+seriea-2019-20-milan-simonkjr | Simon Kjær | CB/B+/19/backup -> CB/B+/18/backup
+seriea-2019-20-napoli-nikolamaksimovic | Nikola Maksimović | CB/B+/17/backup -> CB/B/19/backup
+seriea-2019-20-roma-federicofazio | Federico Fazio | CB/B/21/backup -> CB/B/20/backup
+seriea-2019-20-lazio-patricgabarron | Patric Gabarrón | CB/B/20/backup -> CB/B/21/backup
+seriea-2019-20-milan-mateomusacchio | Mateo Musacchio | CB/B/22/starter -> CB/B-/22/starter
+seriea-2019-20-atalanta-mattiacaldara | Mattia Caldara | CB/B/23/backup -> CB/C+/23/backup
+seriea-2019-20-juventus-danielerugani | Daniele Rugani | CB/B-/24/backup -> CB/C+/24/backup
+seriea-2019-20-milan-theohernandez | Theo Hernández | LB/A+/2/starter -> LB/A/2/starter
+seriea-2019-20-juventus-alexsandro | Alex Sandro | LB/A/4/starter -> LB/A-/4/starter
+seriea-2019-20-lazio-senadlulic | Senad Lulić | LB/B+/9/starter -> LB/B+/5/starter
+seriea-2019-20-inter-ashleyyoung | Ashley Young | LB/B+/5/backup -> LB/B+/6/backup
+seriea-2019-20-roma-leonardospinazzola | Leonardo Spinazzola | LB/B+/8/backup -> LB/B+/7/backup
+seriea-2019-20-inter-cristianobiraghi | Cristiano Biraghi | LB/B+/6/starter -> LB/B/8/starter
+seriea-2019-20-napoli-mariorui | Mário Rui | LB/B+/7/starter -> LB/B/9/starter
+seriea-2019-20-milan-ricardorodriguez | Ricardo Rodríguez | LB/C+/12/backup -> LB/B-/10/backup
+seriea-2019-20-lazio-jonyrodriguez | Jony Rodríguez | LB/B/10/backup -> LB/C+/11/backup
+seriea-2019-20-juventus-mattiadesciglio | Mattia De Sciglio | LB/B-/11/backup -> LB/C+/12/backup
+seriea-2019-20-juventus-juancuadrado | Juan Cuadrado | RB/A-/3/starter -> RB/A/1/starter
+seriea-2019-20-lazio-manuellazzari | Manuel Lazzari | RB/A-/4/starter -> RB/A-/3/starter
+seriea-2019-20-napoli-giovannidilorenzo | Giovanni Di Lorenzo | RB/A-/1/starter -> RB/A-/4/starter
+seriea-2019-20-atalanta-hanshateboer | Hans Hateboer | RB/B+/6/starter -> RB/B+/5/starter
+seriea-2019-20-inter-danilodambrosio | Danilo D'Ambrosio | RB/B+/5/backup -> RB/B+/6/backup
+seriea-2019-20-atalanta-timothycastagne | Timothy Castagne | RB/B+/8/backup -> RB/B+/7/backup
+seriea-2019-20-juventus-daniloluizdasilva | Danilo Luiz da Silva | RB/B+/7/backup -> RB/B/9/backup
+seriea-2019-20-napoli-elseidhysaj | Elseid Hysaj | RB/B+/9/backup -> RB/B/10/backup
+seriea-2019-20-milan-davidecalabria | Davide Calabria | RB/B/13/backup -> RB/B/11/backup
+seriea-2019-20-lazio-adammarusic | Adam Marušić | RB/B+/11/backup -> RB/B/12/backup
+seriea-2019-20-roma-brunoperes | Bruno Peres | RB/B+/10/starter -> RB/B/13/starter
+seriea-2019-20-milan-andreaconti | Andrea Conti | RB/B/12/starter -> RB/B-/14/starter
+seriea-2019-20-juventus-miralempjanic | Miralem Pjanić | DM/A+/2/starter -> DM/A/2/starter
+seriea-2019-20-atalanta-martenderoon | Marten de Roon | DM/A-/3/starter -> DM/A/3/starter
+seriea-2019-20-lazio-lucasleiva | Lucas Leiva | DM/A-/5/starter -> DM/A-/4/starter
+seriea-2019-20-milan-ismaelbennacer | Ismaël Bennacer | DM/A-/4/starter -> DM/A-/5/starter
+seriea-2019-20-napoli-allanmarquesloureiro | Allan Marques Loureiro | DM/B+/6/starter -> DM/A-/6/starter
+seriea-2019-20-roma-bryancristante | Bryan Cristante | DM/B+/8/backup -> DM/B+/7/backup
+seriea-2019-20-napoli-diegodemme | Diego Demme | DM/B+/9/backup -> DM/B/8/backup
+seriea-2019-20-roma-amadoudiawara | Amadou Diawara | DM/B+/7/starter -> DM/B/9/starter
+seriea-2019-20-lazio-danilocataldi | Danilo Cataldi | DM/B/10/backup -> DM/C+/10/backup
+seriea-2019-20-milan-lucasbiglia | Lucas Biglia | DM/B-/11/backup -> DM/C+/11/backup
+seriea-2019-20-lazio-luisalberto | Luis Alberto | CM/S/1/starter -> CM/A+/1/starter
+seriea-2019-20-inter-nicolobarella | Nicolò Barella | CM/A-/8/starter -> CM/A/3/starter
+seriea-2019-20-atalanta-remofreuler | Remo Freuler | CM/B+/11/starter -> CM/A-/4/starter
+seriea-2019-20-atalanta-mariopasalic | Mario Pašalić | CM/A/3/starter -> CM/A-/5/starter
+seriea-2019-20-napoli-piotrzielinski | Piotr Zieliński | CM/A/5/starter -> CM/A-/6/starter
+seriea-2019-20-napoli-fabianruizpena | Fabián Ruiz Peña | CM/A/4/starter -> CM/A-/7/starter
+seriea-2019-20-milan-franckkessie | Franck Kessié | CM/A-/7/starter -> CM/A-/8/starter
+seriea-2019-20-roma-jordanveretout | Jordan Veretout | CM/A-/6/starter -> CM/A-/10/starter
+seriea-2019-20-juventus-blaisematuidi | Blaise Matuidi | CM/B+/14/starter -> CM/B+/11/starter
+seriea-2019-20-inter-stefanosensi | Stefano Sensi | CAM/B+/7/starter -> CM/B+/12/backup
+seriea-2019-20-juventus-adrienrabiot | Adrien Rabiot | CM/B+/12/backup -> CM/B/13/backup
+seriea-2019-20-inter-robertogagliardini | Roberto Gagliardini | CM/B+/10/starter -> CM/B/14/starter
+seriea-2019-20-inter-matiasvecino | Matías Vecino | CM/B/16/backup -> CM/B/15/backup
+seriea-2019-20-lazio-marcoparolo | Marco Parolo | CM/B+/15/backup -> CM/B/16/backup
+seriea-2019-20-milan-giacomobonaventura | Giacomo Bonaventura | CM/B+/13/backup -> CM/B/17/backup
+seriea-2019-20-napoli-eljifelmas | Eljif Elmas | CM/B/17/backup -> CM/C+/18/backup
+seriea-2019-20-atalanta-alejandrogomez | Alejandro Gómez | CAM/A+/1/starter -> CAM/S/1/starter
+seriea-2019-20-milan-hakancalhanoglu | Hakan Çalhanoğlu | CAM/A+/2/starter -> CAM/A/2/starter
+seriea-2019-20-roma-lorenzopellegrini | Lorenzo Pellegrini | CAM/A-/5/starter -> CAM/A-/3/starter
+seriea-2019-20-atalanta-ruslanmalinovskyi | Ruslan Malinovskyi | CAM/A-/3/backup -> CAM/A-/4/backup
+seriea-2019-20-inter-christianeriksen | Christian Eriksen | CAM/B+/8/backup -> CAM/B+/5/backup
+seriea-2019-20-juventus-aaronramsey | Aaron Ramsey | CAM/B+/6/starter -> CAM/B/6/starter
+seriea-2019-20-milan-lucaspaqueta | Lucas Paquetá | CAM/B/9/backup -> CAM/C+/7/backup
+seriea-2019-20-napoli-lorenzoinsigne | Lorenzo Insigne | LW/A/3/starter -> LW/A/2/starter
+seriea-2019-20-roma-henrikhmkhitaryan | Henrikh Mkhitaryan | LW/A-/4/starter -> LW/A-/3/starter
+seriea-2019-20-milan-anterebic | Ante Rebić | LW/A/2/starter -> LW/A-/4/starter
+seriea-2019-20-milan-rafaelleao | Rafael Leão | LW/B+/5/backup -> LW/B/5/backup
+seriea-2019-20-roma-justinkluivert | Justin Kluivert | LW/B+/6/backup -> LW/B/6/backup
+seriea-2019-20-roma-nicolozaniolo | Nicolò Zaniolo | CAM/A-/4/backup -> RW/A-/2/starter
+seriea-2019-20-napoli-josecallejon | José Callejón | RW/B+/2/starter -> RW/B+/3/starter
+seriea-2019-20-milan-suso | Suso | RW/B/8/backup -> RW/B+/4/backup
+seriea-2019-20-napoli-matteopolitano | Matteo Politano | RW/B/6/backup -> RW/B/5/backup
+seriea-2019-20-juventus-douglascosta | Douglas Costa | RW/B+/4/backup -> RW/B/6/backup
+seriea-2019-20-roma-cengizunder | Cengiz Ünder | RW/B/5/starter -> RW/B/7/backup
+seriea-2019-20-milan-samucastillejo | Samu Castillejo | RW/B+/3/starter -> RW/B/8/starter
+seriea-2019-20-juventus-federicobernardeschi | Federico Bernardeschi | RW/B/7/starter -> RW/B-/9/starter
+seriea-2019-20-roma-edindzeko | Edin Džeko | ST/A+/6/starter -> ST/A/5/starter
+seriea-2019-20-napoli-driesmertens | Dries Mertens | ST/A-/11/backup -> ST/A/6/backup
+seriea-2019-20-atalanta-luismuriel | Luis Muriel | ST/A+/5/backup -> ST/A/7/backup
+seriea-2019-20-inter-lautarojaviermartinez | Lautaro Javier Martínez | ST/A/7/starter -> ST/A-/8/starter
+seriea-2019-20-napoli-arkadiuszmilik | Arkadiusz Milik | ST/A-/8/starter -> ST/A-/10/starter
+seriea-2019-20-lazio-joaquincorrea | Joaquín Correa | ST/A-/10/starter -> ST/B+/11/starter
+seriea-2019-20-juventus-gonzalohiguain | Gonzalo Higuaín | ST/B+/13/backup -> ST/B+/12/backup
+seriea-2019-20-inter-alexissanchez | Alexis Sánchez | ST/B+/14/backup -> ST/B+/13/backup
+seriea-2019-20-lazio-felipecaicedo | Felipe Caicedo | ST/B+/12/backup -> ST/B/14/backup
+seriea-2019-20-milan-krzysztofpiatek | Krzysztof Piątek | ST/B-/16/backup -> ST/B/15/backup
+seriea-2019-20-roma-nikolakalinic | Nikola Kalinić | ST/B/15/backup -> ST/C+/16/backup
+POSITION / ROLE: Zaniolo CAM→RW starter, Cengiz Under RW backup, Sensi CAM→CM backup (Conte mezzala). D'Ambrosio RB 유지(선수 본인이 2020-12-08 전 시즌 윙백 빈도가 더 많았다고 확인), Radu CB 유지, Spinazzola LB 유지(양쪽 가능), Cataldi DM backup 및 Ghoulam LB backup 유지(부상·로테이션, 정원 강제 충원 아님). Dybala ST(세컨드 스트라이커), Ronaldo LW(왼쪽 출발), Ilicic RW(우측 하프스페이스), Gosens LB(윙백 매핑), Gomez CAM(프리롤), Luis Alberto CM(메짤라) 유지.
+NEW CANDIDATE (Alessandro Florenzi):
+{"id":"seriea-2019-20-roma-alessandroflorenzi","name":"Alessandro Florenzi","nameOriginal":"Alessandro Florenzi","originalName":"Alessandro Florenzi","nameKo":"알레산드로 플로렌치","born":"1991-03-11","club":"roma","clubId":"roma","clubName":"Associazione Sportiva Roma","clubNameOriginal":"Associazione Sportiva Roma","position":"RB","originalTacticalRole":"right-back","role":"backup","leagueAppearances":14,"leagueStarts":12,"starts":12,"leagueMinutes":997,"leagueGoals":0,"leagueAssists":1,"tier":"B+","displayTier":"B+","rank":8,"statsScope":"FBref 2019-20 Roma domestic Serie A only; January transfer to Valencia not counted in Roma row","sources":["https://fbref.com/en/squads/cf74a709/2019-2020/c11/Roma-Stats-Serie-A","https://po.statbunker.com/competitions/SeasonAppearances?club_id=178&comp_id=649","https://www.bdfutbol.com/en/t/t2018-193009.html","https://www.bdfutbol.com/en/t/t2017-183009.html"],"priorSeasonContext":"2018-19 Roma 29경기/24선발/3골, 2017-18 Roma 32경기/26선발/1골(기존 출전 기록; 독립 재검증 제한). 2019-20 후반 Valencia 임대는 당해 Roma 개인평가의 직접 통계에 미포함.","tierReason":"상반기 12선발, 측면 전개와 다기능성, 이전 2시즌의 안정적 주전 기여; 출전 반기 제한으로 B+."}
+EXCLUSIONS:
+seriea-2019-20-roma-davidesanton | Davide Santon | B/14 -> EXCLUDED | RB 후보 중 플로렌치(12선발)와 브루노 페레스(12선발)에 밀림; 7선발 및 양쪽 풀백 역할. 개인평가 C+, 후보 자격 제외.
+seriea-2019-20-roma-carlesperez | Carles Pérez | B/9 -> EXCLUDED | 자니올로를 실제 RW로 이동함에 따라 RW 2명(자니올로, 윈데르) 우선; 페레스 5선발 562분. 개인평가 C+, 후보 자격 제외.
+MANAGER FINAL RANKINGS | rank | tier | id | team | name | reason
+1 | S | m-club-dfc38fc8841161f6 | atalanta | Gasperini | 98득점, 78점, 3위. 제한된 자원으로 3-4-1-2/3-4-2-1, 대인 압박 및 윙백 전진, 선수 역할 개선. | old S/1
+2 | A+ | m-club-0efc689b4d5df66a | lazio | Inzaghi | 78점, 4위. 중단 이전 21경기 무패, 중원 조합과 두 공격수의 시너지. 재개 뒤 하락 고려. | old A+/3
+3 | A+ | m-club-4770499b6bde5b87 | inter | Conte | 82점, 2위 및 최소 36실점. 3-5-2로 루카쿠-라우타로 결합, 수비·전환 개선. 전력 투자와 경기 운영 한계도 반영. | old A+/2
+4 | A | m-club-7edca8e137c8c932 | milan | Pioli | 31경기 16승9무6패, 재개 이후 무패. 4-2-3-1과 베나세르·케시에·레비치의 발전; 전반기 부임 후 시행착오 포함. | old A/5
+5 | A- | m-club-8a9ae4ae753784b4 | juventus | Sarri | 83점 우승이나 강한 자원 대비 7패, 43실점 및 불안정한 압박·수비 조직. 디발라 활용은 긍정. | old A/4
+6 | B+ | m-club-8257d4707ee30e16 | roma | Fonseca | 70점, 77득점, 51실점. 4-2-3-1에서 3백 전환, 공격 전개 개선과 수비 일관성 부족. | old B+/6
+7 | B+ | m-club-e23ca94cadab8089 | napoli | Gattuso | 23경기 13승2무8패, 41점. 4-3-3 재정비와 팀 안정화, 리그 성적 변동성. 컵 우승 별도 가점 제외. | old B+/7
+8 | C+ | m-club-c00fa57f15411785 | napoli | Ancelotti | 15경기 5승6무4패, 21점. 기대 대비 저조, 4-4-2 균형 및 선수단 통제 문제. | old C+/8
+MANAGER EXCLUDED: m-club-3128e07fc2c7e6a2 | milan | Marco Giampaolo | 7경기 < 11경기; 순위/티어 없음. 경기 기록 보존.
+BEST MANAGER: m-club-dfc38fc8841161f6 | Gian Piero Gasperini | S | rank 1.
+FORMATION: 3-4-1-2 (실제 당시 인테르·라치오·아탈란타가 널리 사용한 3백 기반 포메이션; 전체 380경기 최빈값을 주장하지 않음).
+BEST XI | tactical slot | archive player ID | primary position | name
+GK | seriea-2019-20-juventus-wojciechszczesny | GK | Wojciech Szczęsny
+RCB | seriea-2019-20-roma-chrissmalling | CB | Chris Smalling
+CB | seriea-2019-20-inter-stefandevrij | CB | Stefan de Vrij
+LCB | seriea-2019-20-lazio-francescoacerbi | CB | Francesco Acerbi
+RWB | seriea-2019-20-juventus-juancuadrado | RB | Juan Cuadrado
+LWB | seriea-2019-20-atalanta-robingosens | LB | Robin Gosens
+DM | seriea-2019-20-inter-marcelobrozovic | DM | Marcelo Brozović
+CM | seriea-2019-20-lazio-luisalberto | CM | Luis Alberto
+CAM | seriea-2019-20-atalanta-alejandrogomez | CAM | Alejandro Gómez
+LS | seriea-2019-20-juventus-cristianoronaldodossantosaveiro | LW | Cristiano Ronaldo dos Santos Aveiro
+RS | seriea-2019-20-lazio-ciroimmobile | ST | Ciro Immobile
+Best XI 구현 시 RCB/CB/LCB는 position CB 3개, RWB는 RB, LWB는 LB, DM/CM은 각 해당 슬롯, CAM, LS/RS는 ST 2개로 매핑하고 tactical slot/좌우를 보존한다. Ronaldo 주 포지션 LW 변경 금지. 3-4-1-2 지원 여부 검증 및 기존 정상 렌더러 보호. Szczesny는 당해 최우수 GK 및 시즌 활약을 반영하여 선정, 3년 일관성 순위에서는 Handanovic이 우위. Smalling은 오른쪽 스토퍼 역할과 당해 시즌 영향력으로 선정, Koulibaly는 이전 2년 강점에도 당해 출전 제한으로 XI 제외.
+COMPETITION TOP CLASS: 59명. 최종 분포 {"S":3,"A+":14,"A":15,"A-":27,"B+":24,"B":31,"B-":4,"C+":12,"C":2,"C-":0,"D":0}
+TOP CLASS ADDED:
+seriea-2019-20-inter-diegogodin | Diego Godín | B+ -> A-
+seriea-2019-20-napoli-allanmarquesloureiro | Allan Marques Loureiro | B+ -> A-
+seriea-2019-20-atalanta-remofreuler | Remo Freuler | B+ -> A-
+TOP CLASS REMOVED:
+seriea-2019-20-atalanta-pierluigigollini | Pierluigi Gollini | A- -> B+
+seriea-2019-20-atalanta-beratdjimsiti | Berat Djimsiti | A- -> B+
+seriea-2019-20-lazio-luizfelipe | Luiz Felipe | A- -> B+
+seriea-2019-20-lazio-joaquincorrea | Joaquín Correa | A- -> B+
+seriea-2019-20-roma-gianlucamancini | Gianluca Mancini | A- -> B+
+FINAL TOP CLASS / WORLD SOURCE ELIGIBILITY (all):
+seriea-2019-20-inter-samirhandanovic | GK | A+ | 1
+seriea-2019-20-juventus-wojciechszczesny | GK | A+ | 2
+seriea-2019-20-milan-gianluigidonnarumma | GK | A+ | 3
+seriea-2019-20-lazio-thomasstrakosha | GK | A | 4
+seriea-2019-20-inter-stefandevrij | CB | A+ | 1
+seriea-2019-20-lazio-francescoacerbi | CB | A+ | 2
+seriea-2019-20-napoli-kalidoukoulibaly | CB | A+ | 3
+seriea-2019-20-juventus-leonardobonucci | CB | A | 4
+seriea-2019-20-roma-chrissmalling | CB | A | 5
+seriea-2019-20-inter-milanskriniar | CB | A | 6
+seriea-2019-20-juventus-matthijsdeligt | CB | A- | 7
+seriea-2019-20-milan-alessioromagnoli | CB | A- | 8
+seriea-2019-20-atalanta-rafaeltoloi | CB | A- | 9
+seriea-2019-20-inter-diegogodin | CB | A- | 10
+seriea-2019-20-napoli-kostasmanolas | CB | A- | 11
+seriea-2019-20-atalanta-robingosens | LB | A+ | 1
+seriea-2019-20-milan-theohernandez | LB | A | 2
+seriea-2019-20-roma-aleksandarkolarov | LB | A | 3
+seriea-2019-20-juventus-alexsandro | LB | A- | 4
+seriea-2019-20-juventus-juancuadrado | RB | A | 1
+seriea-2019-20-inter-antoniocandreva | RB | A- | 2
+seriea-2019-20-lazio-manuellazzari | RB | A- | 3
+seriea-2019-20-napoli-giovannidilorenzo | RB | A- | 4
+seriea-2019-20-inter-marcelobrozovic | DM | A+ | 1
+seriea-2019-20-juventus-miralempjanic | DM | A | 2
+seriea-2019-20-atalanta-martenderoon | DM | A | 3
+seriea-2019-20-lazio-lucasleiva | DM | A- | 4
+seriea-2019-20-milan-ismaelbennacer | DM | A- | 5
+seriea-2019-20-napoli-allanmarquesloureiro | DM | A- | 6
+seriea-2019-20-lazio-luisalberto | CM | A+ | 1
+seriea-2019-20-lazio-sergejmilinkovicsavic | CM | A+ | 2
+seriea-2019-20-inter-nicolobarella | CM | A | 3
+seriea-2019-20-atalanta-remofreuler | CM | A- | 4
+seriea-2019-20-atalanta-mariopasalic | CM | A- | 5
+seriea-2019-20-napoli-piotrzielinski | CM | A- | 6
+seriea-2019-20-napoli-fabianruizpena | CM | A- | 7
+seriea-2019-20-milan-franckkessie | CM | A- | 8
+seriea-2019-20-juventus-rodrigobentancur | CM | A- | 9
+seriea-2019-20-roma-jordanveretout | CM | A- | 10
+seriea-2019-20-atalanta-alejandrogomez | CAM | S | 1
+seriea-2019-20-milan-hakancalhanoglu | CAM | A | 2
+seriea-2019-20-roma-lorenzopellegrini | CAM | A- | 3
+seriea-2019-20-atalanta-ruslanmalinovskyi | CAM | A- | 4
+seriea-2019-20-juventus-cristianoronaldodossantosaveiro | LW | S | 1
+seriea-2019-20-napoli-lorenzoinsigne | LW | A | 2
+seriea-2019-20-roma-henrikhmkhitaryan | LW | A- | 3
+seriea-2019-20-milan-anterebic | LW | A- | 4
+seriea-2019-20-atalanta-josipilicic | RW | A+ | 1
+seriea-2019-20-roma-nicolozaniolo | RW | A- | 2
+seriea-2019-20-lazio-ciroimmobile | ST | S | 1
+seriea-2019-20-juventus-paulodybala | ST | A+ | 2
+seriea-2019-20-inter-romelulukaku | ST | A+ | 3
+seriea-2019-20-atalanta-duvanzapata | ST | A+ | 4
+seriea-2019-20-roma-edindzeko | ST | A | 5
+seriea-2019-20-napoli-driesmertens | ST | A | 6
+seriea-2019-20-atalanta-luismuriel | ST | A | 7
+seriea-2019-20-inter-lautarojaviermartinez | ST | A- | 8
+seriea-2019-20-milan-zlatanibrahimovic | ST | A- | 9
+seriea-2019-20-napoli-arkadiuszmilik | ST | A- | 10
+World Collection: 위 목록은 seriea 2019-20 source eligibility 전부를 대체. 승격/강등은 Serie A source reference에만 적용. 동일 인물이 타 대회 Top Class 자격을 유지하면 World 후보 자체를 삭제하지 말 것. 기존 안정 ID와 DOB로 연결하고 미해결 ID를 추측 생성하지 말 것. World Class, World Best XI, Hall of Fame, World Manager tier/rank/selection 변경 금지.
+주요 판단: Ronaldo 31골 및 앞선 Juventus/Real Madrid 시즌 생산성, Immobile 36골과 2017-18 29골로 S. Papu Gomez 7골 16도움 및 전술적 자유역할, 3시즌 지속성으로 S. Luis Alberto 6골 15도움, 2017-18의 창의성은 탁월하나 2018-19 기복으로 A+. Dybala 당해 공식 MVP와 2017-18 22골을 반영하지만 2018-19 생산성 저하로 A+. Lukaku 23골과 연계·전진, Zapata 18골과 전년 23골; Ilicic 15골과 앞선 연속 두 자릿수 득점. Muriel 18골/10선발은 탁월하나 이전 지속성과 제한된 선발을 반영 A. De Vrij 공식 최우수 수비수, 수비 리딩 및 지속성 A+; S는 세계 최정상급 절대적 대체불가 기준으로 제한. Acerbi의 출전 지속성, Koulibaly의 앞선 2시즌 엘리트 활약을 고려하되 당해 기복 반영. Gosens 9골과 8도움, 윙백 생산성 A+; Theo 6골과 전진력 A(이전 두 시즌의 불안정성). Brozovic의 압박 탈출과 배급 중심성, Pjanic의 하락, De Roon의 공수 균형, Allan의 이전 Napoli 핵심 기여 반영. Bennacer, Kessie, Barella, Bentancur 등 전진·볼 회수·중원 기여와 출전 안정성 평가. Eriksen/Sensi/Ramsey/Paqueta는 해당 시즌 출전 및 전술 적응 제약, 이전 활약으로 차등. 주전보다 후보인 선수는 출전시간·실질 기여 및 이전 시즌에 맞춰 조정; 자료 부족만으로 D 부여 없음.
+추가 후보 검토: Chiellini/Demiral 장기부상 및 제한된 리그 선발, Lazio 백업 GK 출전 부족으로 신규 추가하지 않음. 이적 선수의 해당 구단 실제 리그 출전만 후보 선발에 적용. 전체 팀 정원을 기계적으로 22명까지 채우지 않음.
+SOURCES (실제 확인 URL):
+https://fbref.com/en/comps/11/2019-2020/2019-2020-Serie-A-Stats
+https://fbref.com/en/comps/11/2019-2020/stats/2019-2020-Serie-A-Stats
+https://fbref.com/en/squads/e0652b02/2019-2020/c11/Juventus-Stats-Serie-A
+https://fbref.com/en/squads/922493f3/2019-2020/Atalanta-Stats
+https://fbref.com/en/squads/cf74a709/2019-2020/c11/Roma-Stats-Serie-A
+https://po.statbunker.com/competitions/SeasonAppearances?club_id=178&comp_id=649
+https://www.theguardian.com/football/2020/aug/07/its-the-bandinis-2020-the-complete-review-of-serie-as-2019-20-season
+https://www.theguardian.com/football/blog/2019/jun/05/its-the-bandinis-2019-the-complete-review-of-serie-a-2018-19-season
+https://www.inter.it/it/notizie/2020-08-04-stefan-de-vrij-miglior-difensore-serie-a-2019-2020
+https://sport.sky.it/calcio/serie-a/2020/08/04/serie-a-mvp-migliori-giocatori-2019-2020
+https://sport.sky.it/calcio/serie-a/2019/09/09/roma-smalling-mkhitaryan-sassuolo-news
+https://www.asroma.com/en/news/55628/opinion-analysing-zaniolos-display-against-basaksehir
+https://www.chiesaditotti.com/2019/11/18/20968000/examining-the-varying-roles-of-zaniolo-florenzi-for-italy-and-roma
+https://www.inter.it/en/news/2020-12-08-press-conference-dambrosio-inter-shakhtar
+https://www.uefa.com/uefachampionsleague/history/seasons/2021/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2021/clubs/
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/seriea-2019-20.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/seriea-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/managers/seriea-2019-20.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/616aebc746038357c6b7006ae29c95d01087fc8d/docs/WORLD_ARCHIVE_SCHEMA.md
+수정 전담 GPT 실행 지시: 1 최신 main과 본 확정값 대조. 2 확정값만 반영(레거시 A0/B0/C0 금지, displayTier 동기화). 3 선수·감독·Best XI·통합 source eligibility 동기화. 4 다른 대회 및 기존 World 통합 평가 보호. 5 ID/포지션별 연속 순위/티어/Best XI/감독 검증. 6 테스트. 7 커밋 및 PR. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 반영 및 배포 확인. 본 평가 브랜치에서는 해당 작업 수행하지 않음.

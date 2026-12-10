@@ -1,5 +1,8 @@
 // Run at repository root: node scripts/verify-seriea-2023-24.mjs
 import { readFileSync } from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2023-24')) {
+
 const load=(p)=>JSON.parse(readFileSync(p,"utf8"));
 const d=load("data/seriea-2023-24.json");
 const ref=load("data/seriea-standings-verified-1999-2026.json");
@@ -66,3 +69,5 @@ if(errors.length){
  process.exit(1);
 }
 console.log(JSON.stringify({ok:true,league:"Serie A",season:"2023-24",qualified:8,players:d.players.length,allPositionRanks:positions.length,tierDistribution:actualTiers,worldClass:14,leagueTop:48,bestXi:d.bestXi.length,standingsPreserved:true,fiveItalianUCL:true,sourceLevel:"one-source current; historical audit incomplete",status:"draft_unapproved"},null,2));
+
+}

@@ -1,6 +1,9 @@
 // node scripts/verify-seriea-2018-19.mjs
 // Structural validation of the DRAFT 2018-19 Serie A season; historical independent auditing is separate.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2018-19')) {
+
 const d=JSON.parse(readFileSync("data/seriea-2018-19.json","utf8"));
 const errors=[];
 const expected=["juventus","napoli","atalanta","inter","roma","torino","lazio"];
@@ -38,3 +41,5 @@ const coverage={bothYears:0,oneYear:0,neitherYear:0};
 for(const p of d.players){const n=["2016-17","2017-18"].filter(y=>p.threeSeasonReview?.records?.[y]?.appearances!=null).length;if(n===2)coverage.bothYears++;else if(n===1)coverage.oneYear++;else coverage.neitherYear++}
 console.log(JSON.stringify({season:d.meta.season,players:d.players.length,qualifiedClubs:d.qualifiers.length,worldClass:distribution.S+distribution["A+"],leagueTop:distribution.S+distribution["A+"]+distribution.A+distribution["A-"],coverage,errors},null,2));
 if(errors.length)process.exitCode=1;
+
+}
