@@ -186,6 +186,13 @@ def apply(season,spec):
  newobjs=collections.defaultdict(list)
  for o in objects(p):
   if o.get("id") in added and o.get("born") and o.get("club") and (o.get("sources") or o.get("source")): newobjs[o["id"]].append(o)
+ if season=="2004-05":
+  for line in p.splitlines():
+   c=cols(line)
+   if len(c)==16 and c[0] in added and re.fullmatch(r"\d{4}-\d{2}-\d{2}",c[3]) and c[6] in POSITIONS and c[7] in TIERS:
+    pid,name,ko,born,nat,club,pos,tier,rank,role,apps,starts,mins,goals,source,reason=c
+    def number(v): return None if v=="null" else int(v)
+    newobjs[pid].append(dict(id=pid,name=name,nameOriginal=name,originalName=name,nameKo=ko,born=born,nationality=nat,club=club,clubId=club,position=pos,tier=tier,rank=int(rank),role=role,leagueAppearances=number(apps),leagueStarts=number(starts),starts=number(starts),leagueMinutes=number(mins),leagueGoals=number(goals),leagueAssists=5 if pid=="seriea-2004-05-juventus-marcelozalayeta" else None,statsScope="2004-05 Serie A regular season only",sources=[source],reason=reason))
  oldprofiles=profiles();pnames=profile_names(oldprofiles)
  for rid in removed:
   hits=[(pid,prof,r) for pid,prof in oldprofiles.items() for r in prof.get("records",[]) if r.get("sourceId")==rid and r.get("competition")=="seriea" and r.get("season")==season]
