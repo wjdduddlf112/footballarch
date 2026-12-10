@@ -1,0 +1,420 @@
+STATUS: COMPLETE
+Football Archive — Premier League 2014-15 독립 최종 평가
+repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+competition: premierleague | season: 2014-15
+실제 수정 대상: data/premierleague-2014-15.json; data/managers/premierleague-2014-15.json; data/manager-assessments.json (editions.premierleague-2014-15); data/world-index.json (해당 시즌 competition source eligibility 및 pendingCompetitionCandidateUpdates); 기존 생성 규칙에 따른 data/managers/index.json, data/players/ 파생 색인, audit/world-candidate-evidence-2-1-0.json.gz 및 요약의 해당 시즌 증거만 동기화. data/manager-master.json과 data/player-master.json은 신원 대조 자료로 확인; 기존 ID 보호.
+적격 구단: Chelsea, Manchester City, Arsenal, Manchester United (2015-16 UCL); Tottenham, Liverpool, Southampton, West Ham (UEL, West Ham Fair Play 추가 슬롯; Southampton 컵 승계). Aston Villa 미참가, Intertoto 폐지, UECL 미창설. 기존 8개 구단 유지. 과거 검증기의 2014-15 entrant count 오류는 8개 실제 참가와 대조할 것.
+선수 기존 143명 전수 평가, 추가 1명, 최종 144명/완료 144명; 유지 56명, 변경 87명(티어/포지션/순위 중 하나 이상), 추가 1, 제외 0, 미평가 0. 감독 8/8, 시즌 파일 신규 8, 통합 기존 대비 티어/순위 변경 3, 나머지 유지, 미평가 0. 감독 모두 38경기 실지휘.
+방법: 2014-15 60%, 2013-14 30%, 2012-13 10% 정성적 적용; 실제 경기력/개인 기록/전술 기여/당시 평가/꾸준함 순서로 종합. 팀 성적 선수 직접 가산 없음. 이전 시즌은 당시 역할과 성과의 전문 지식 및 공통 자료 기반이며 모든 개인별 3시즌 경기·평점을 재검증한 것은 아님. 수치 점수 창작 없음. 기존 미확인 통계 및 신원/포지션 전수검증 플래그를 임의 변경하지 말 것. 선수 순위는 포지션 내 연속 순위이며 좌우 별도.
+
+=== 전체 최종 선수 목록 (position | rank | tier | id | name) ===
+GK | 1 | S | pl-2014-15-manutd-01 | David de Gea
+GK | 2 | A+ | pl-2014-15-chelsea-01 | Thibaut Courtois
+GK | 3 | A+ | pl-2014-15-tottenham-01 | Hugo Lloris
+GK | 4 | A | pl-2014-15-mancity-01 | Joe Hart
+GK | 5 | A- | pl-2014-15-chelsea-02 | Petr Čech
+GK | 6 | A- | pl-2014-15-southampton-01 | Fraser Forster
+GK | 7 | B+ | pl-2014-15-westham-01 | Adrián
+GK | 8 | B+ | pl-2014-15-arsenal-01 | David Ospina
+GK | 9 | B | pl-2014-15-arsenal-02 | Wojciech Szczęsny
+GK | 10 | B | pl-2014-15-liverpool-01 | Simon Mignolet
+GK | 11 | C+ | pl-2014-15-mancity-02 | Willy Caballero
+GK | 12 | C+ | pl-2014-15-southampton-02 | Kelvin Davis
+GK | 13 | C | pl-2014-15-liverpool-02 | Brad Jones
+CB | 1 | A+ | pl-2014-15-chelsea-03 | John Terry
+CB | 2 | A+ | pl-2014-15-arsenal-03 | Laurent Koscielny
+CB | 3 | A | pl-2014-15-chelsea-04 | Gary Cahill
+CB | 4 | A | pl-2014-15-southampton-03 | José Fonte
+CB | 5 | A- | pl-2014-15-arsenal-04 | Per Mertesacker
+CB | 6 | A- | pl-2014-15-southampton-04 | Toby Alderweireld
+CB | 7 | A- | pl-2014-15-mancity-04 | Vincent Kompany
+CB | 8 | A- | pl-2014-15-liverpool-03 | Martin Škrtel
+CB | 9 | A- | pl-2014-15-manutd-02 | Chris Smalling
+CB | 10 | A- | pl-2014-15-tottenham-02 | Jan Vertonghen
+CB | 11 | B+ | pl-2014-15-mancity-03 | Martín Demichelis
+CB | 12 | B+ | pl-2014-15-westham-02 | Winston Reid
+CB | 13 | B+ | pl-2014-15-liverpool-04 | Mamadou Sakho
+CB | 14 | B+ | pl-2014-15-liverpool-19 | Emre Can
+CB | 15 | B | pl-2014-15-manutd-03 | Marcos Rojo
+CB | 16 | B | pl-2014-15-southampton-05 | Maya Yoshida
+CB | 17 | B | pl-2014-15-manutd-04 | Phil Jones
+CB | 18 | B | pl-2014-15-westham-04 | James Collins
+CB | 19 | B | pl-2014-15-westham-03 | James Tomkins
+CB | 20 | B | pl-2014-15-tottenham-03 | Federico Fazio
+CB | 21 | B | pl-2014-15-chelsea-05 | Kurt Zouma
+CB | 22 | B- | pl-2014-15-mancity-05 | Eliaquim Mangala
+CB | 23 | B- | pl-2014-15-liverpool-05 | Dejan Lovren
+CB | 24 | C+ | pl-2014-15-tottenham-04 | Younès Kaboul
+LB | 1 | A+ | pl-2014-15-chelsea-06 | César Azpilicueta
+LB | 2 | A | pl-2014-15-southampton-06 | Ryan Bertrand
+LB | 3 | A- | pl-2014-15-arsenal-05 | Nacho Monreal
+LB | 4 | A- | pl-2014-15-westham-05 | Aaron Cresswell
+LB | 5 | A- | pl-2014-15-tottenham-05 | Danny Rose
+LB | 6 | B+ | pl-2014-15-mancity-06 | Gaël Clichy
+LB | 7 | B+ | pl-2014-15-mancity-07 | Aleksandar Kolarov
+LB | 8 | B+ | pl-2014-15-chelsea-07 | Filipe Luís
+LB | 9 | B+ | pl-2014-15-arsenal-06 | Kieran Gibbs
+LB | 10 | B | pl-2014-15-tottenham-06 | Ben Davies
+LB | 11 | B | pl-2014-15-liverpool-06 | Alberto Moreno
+LB | 12 | B- | pl-2014-15-manutd-05 | Luke Shaw
+LB | 13 | C | pl-2014-15-southampton-07 | Matt Targett
+RB | 1 | A+ | pl-2014-15-chelsea-08 | Branislav Ivanović
+RB | 2 | A | pl-2014-15-mancity-08 | Pablo Zabaleta
+RB | 3 | A | pl-2014-15-southampton-08 | Nathaniel Clyne
+RB | 4 | B+ | pl-2014-15-westham-06 | Carl Jenkinson
+RB | 5 | B+ | pl-2014-15-manutd-06 | Antonio Valencia
+RB | 6 | B+ | pl-2014-15-arsenal-07 | Héctor Bellerín
+RB | 7 | B | pl-2014-15-tottenham-07 | Eric Dier
+RB | 8 | B | pl-2014-15-tottenham-08 | Kyle Walker
+RB | 9 | B | pl-2014-15-mancity-09 | Bacary Sagna
+RB | 10 | B | pl-2014-15-arsenal-08 | Mathieu Debuchy
+RB | 11 | B- | pl-2014-15-liverpool-07 | Glen Johnson
+RB | 12 | C+ | pl-2014-15-manutd-07 | Rafael
+RB | 13 | C+ | pl-2014-15-liverpool-08 | Javi Manquillo
+RB | 14 | C | pl-2014-15-westham-07 | Guy Demel
+DM | 1 | A+ | pl-2014-15-chelsea-09 | Nemanja Matić
+DM | 2 | A- | pl-2014-15-southampton-09 | Victor Wanyama
+DM | 3 | A- | pl-2014-15-mancity-10 | Fernandinho
+DM | 4 | A- | pl-2014-15-manutd-09 | Michael Carrick
+DM | 5 | A- | pl-2014-15-liverpool-09 | Steven Gerrard
+DM | 6 | B+ | pl-2014-15-arsenal-09 | Francis Coquelin
+DM | 7 | B+ | pl-2014-15-manutd-08 | Daley Blind
+DM | 8 | B+ | pl-2014-15-westham-08 | Alex Song
+DM | 9 | B+ | pl-2014-15-tottenham-09 | Nabil Bentaleb
+DM | 10 | B | pl-2014-15-liverpool-10 | Lucas Leiva
+DM | 11 | B | pl-2014-15-mancity-11 | Fernando
+DM | 12 | B- | pl-2014-15-chelsea-10 | John Obi Mikel
+DM | 13 | B- | pl-2014-15-arsenal-10 | Mathieu Flamini
+DM | 14 | C+ | pl-2014-15-tottenham-10 | Etienne Capoue
+CM | 1 | A+ | pl-2014-15-chelsea-11 | Cesc Fàbregas
+CM | 2 | A+ | pl-2014-15-arsenal-11 | Santi Cazorla
+CM | 3 | A | pl-2014-15-mancity-12 | Yaya Touré
+CM | 4 | A | pl-2014-15-southampton-10 | Morgan Schneiderlin
+CM | 5 | A | pl-2014-15-liverpool-11 | Jordan Henderson
+CM | 6 | A- | pl-2014-15-arsenal-12 | Aaron Ramsey
+CM | 7 | B+ | pl-2014-15-manutd-10 | Ander Herrera
+CM | 8 | B+ | pl-2014-15-westham-09 | Cheikhou Kouyaté
+CM | 9 | B+ | pl-2014-15-mancity-13 | Frank Lampard
+CM | 10 | B+ | pl-2014-15-southampton-11 | Steven Davis
+CM | 11 | B+ | pl-2014-15-tottenham-12 | Mousa Dembélé
+CM | 12 | B | pl-2014-15-chelsea-12 | Ramires
+CM | 13 | B | pl-2014-15-westham-10 | Mark Noble
+CM | 14 | B | pl-2014-15-tottenham-11 | Ryan Mason
+CM | 15 | B | pl-2014-15-liverpool-12 | Joe Allen
+CM | 16 | B | pl-2014-15-southampton-12 | James Ward-Prowse
+CM | 17 | B- | pl-2014-15-westham-11 | Kevin Nolan
+CAM | 1 | A+ | pl-2014-15-mancity-14 | David Silva
+CAM | 2 | A | pl-2014-15-arsenal-13 | Mesut Özil
+CAM | 3 | A | pl-2014-15-liverpool-13 | Philippe Coutinho
+CAM | 4 | A | pl-2014-15-tottenham-13 | Christian Eriksen
+CAM | 5 | A- | pl-2014-15-chelsea-13 | Oscar
+CAM | 6 | A- | pl-2014-15-westham-12 | Stewart Downing
+CAM | 7 | B+ | pl-2014-15-manutd-11 | Marouane Fellaini
+CAM | 8 | B | pl-2014-15-arsenal-14 | Tomáš Rosický
+CAM | 9 | B- | pl-2014-15-westham-13 | Morgan Amalfitano
+CAM | 10 | C | pl-2014-15-tottenham-14 | Paulinho
+LW | 1 | S | pl-2014-15-chelsea-14 | Eden Hazard
+LW | 2 | A+ | pl-2014-15-arsenal-15 | Alexis Sánchez
+LW | 3 | B+ | pl-2014-15-manutd-13 | Ángel Di María
+LW | 4 | B+ | pl-2014-15-tottenham-15 | Nacer Chadli
+LW | 5 | B+ | pl-2014-15-mancity-15 | James Milner
+LW | 6 | B+ | pl-2014-15-manutd-12 | Ashley Young
+LW | 7 | B+ | pl-2014-15-southampton-13 | Dušan Tadić
+LW | 8 | B+ | pl-2014-15-mancity-16 | Samir Nasri
+LW | 9 | B | pl-2014-15-liverpool-14 | Adam Lallana
+LW | 10 | B- | pl-2014-15-chelsea-15 | André Schürrle
+LW | 11 | C+ | pl-2014-15-southampton-14 | Eljero Elia
+RW | 1 | A- | pl-2014-15-chelsea-16 | Willian
+RW | 2 | A- | pl-2014-15-manutd-14 | Juan Mata
+RW | 3 | A- | pl-2014-15-southampton-15 | Sadio Mané
+RW | 4 | B+ | pl-2014-15-mancity-17 | Jesús Navas
+RW | 5 | B | pl-2014-15-southampton-16 | Shane Long
+RW | 6 | B | pl-2014-15-arsenal-16 | Alex Oxlade-Chamberlain
+RW | 7 | B | pl-2014-15-tottenham-16 | Erik Lamela
+RW | 8 | B | pl-2014-15-arsenal-17 | Theo Walcott
+RW | 9 | C+ | pl-2014-15-liverpool-16 | Jordon Ibe
+RW | 10 | C+ | pl-2014-15-tottenham-17 | Andros Townsend
+RW | 11 | C+ | pl-2014-15-liverpool-15 | Lazar Marković
+RW | 12 | C | pl-2014-15-manutd-15 | Adnan Januzaj
+ST | 1 | S | pl-2014-15-mancity-18 | Sergio Agüero
+ST | 2 | A+ | pl-2014-15-chelsea-17 | Diego Costa
+ST | 3 | A+ | pl-2014-15-tottenham-18 | Harry Kane
+ST | 4 | A | pl-2014-15-manutd-16 | Wayne Rooney
+ST | 5 | A- | pl-2014-15-liverpool-17 | Raheem Sterling
+ST | 6 | A- | pl-2014-15-arsenal-18 | Olivier Giroud
+ST | 7 | B+ | pl-2014-15-southampton-17 | Graziano Pellè
+ST | 8 | B+ | pl-2014-15-liverpool-18 | Daniel Sturridge
+ST | 9 | B+ | pl-2014-15-manutd-17 | Robin van Persie
+ST | 10 | B+ | pl-2014-15-chelsea-18 | Loïc Rémy
+ST | 11 | B+ | pl-2014-15-westham-14 | Diafra Sakho
+ST | 12 | B | pl-2014-15-mancity-19 | Edin Džeko
+ST | 13 | B | pl-2014-15-arsenal-19 | Danny Welbeck
+ST | 14 | B | pl-2014-15-westham-15 | Enner Valencia
+ST | 15 | B- | pl-2014-15-westham-16 | Andy Carroll
+ST | 16 | C | pl-2014-15-tottenham-19 | Roberto Soldado
+
+=== 변경 선수 (id | name | old position/tier/rank -> final position/tier/rank) ===
+pl-2014-15-manutd-01 | David de Gea | GK/A+/1 -> GK/S/1
+pl-2014-15-tottenham-01 | Hugo Lloris | GK/A/3 -> GK/A+/3
+pl-2014-15-chelsea-02 | Petr Čech | GK/A-/6 -> GK/A-/5
+pl-2014-15-southampton-01 | Fraser Forster | GK/A-/5 -> GK/A-/6
+pl-2014-15-westham-01 | Adrián | GK/B+/8 -> GK/B+/7
+pl-2014-15-arsenal-01 | David Ospina | GK/B+/7 -> GK/B+/8
+pl-2014-15-arsenal-02 | Wojciech Szczęsny | GK/B/10 -> GK/B/9
+pl-2014-15-liverpool-01 | Simon Mignolet | GK/B/9 -> GK/B/10
+pl-2014-15-chelsea-04 | Gary Cahill | CB/A-/7 -> CB/A/3
+pl-2014-15-southampton-03 | José Fonte | CB/A-/3 -> CB/A/4
+pl-2014-15-arsenal-04 | Per Mertesacker | CB/A-/6 -> CB/A-/5
+pl-2014-15-southampton-04 | Toby Alderweireld | CB/A-/4 -> CB/A-/6
+pl-2014-15-mancity-04 | Vincent Kompany | CB/A-/8 -> CB/A-/7
+pl-2014-15-liverpool-03 | Martin Škrtel | CB/B+/10 -> CB/A-/8
+pl-2014-15-manutd-02 | Chris Smalling | CB/A-/5 -> CB/A-/9
+pl-2014-15-tottenham-02 | Jan Vertonghen | CB/A-/9 -> CB/A-/10
+pl-2014-15-mancity-03 | Martín Demichelis | CB/B+/12 -> CB/B+/11
+pl-2014-15-westham-02 | Winston Reid | CB/B+/11 -> CB/B+/12
+pl-2014-15-liverpool-04 | Mamadou Sakho | CB/B/13 -> CB/B+/13
+pl-2014-15-manutd-03 | Marcos Rojo | CB/B/16 -> CB/B/15
+pl-2014-15-southampton-05 | Maya Yoshida | CB/B/15 -> CB/B/16
+pl-2014-15-manutd-04 | Phil Jones | CB/B/20 -> CB/B/17
+pl-2014-15-westham-04 | James Collins | CB/B/17 -> CB/B/18
+pl-2014-15-westham-03 | James Tomkins | CB/B/18 -> CB/B/19
+pl-2014-15-tottenham-03 | Federico Fazio | CB/B/19 -> CB/B/20
+pl-2014-15-chelsea-05 | Kurt Zouma | CB/B/14 -> CB/B/21
+pl-2014-15-liverpool-05 | Dejan Lovren | CB/B-/21 -> CB/B-/23
+pl-2014-15-tottenham-04 | Younès Kaboul | CB/B-/23 -> CB/C+/24
+pl-2014-15-southampton-06 | Ryan Bertrand | LB/A+/2 -> LB/A/2
+pl-2014-15-westham-05 | Aaron Cresswell | LB/A-/5 -> LB/A-/4
+pl-2014-15-tottenham-05 | Danny Rose | LB/A-/4 -> LB/A-/5
+pl-2014-15-chelsea-07 | Filipe Luís | LB/B+/9 -> LB/B+/8
+pl-2014-15-arsenal-06 | Kieran Gibbs | LB/B+/8 -> LB/B+/9
+pl-2014-15-southampton-07 | Matt Targett | LB/C+/13 -> LB/C/13
+pl-2014-15-mancity-08 | Pablo Zabaleta | RB/A-/3 -> RB/A/2
+pl-2014-15-southampton-08 | Nathaniel Clyne | RB/A/2 -> RB/A/3
+pl-2014-15-manutd-06 | Antonio Valencia | RB/B+/6 -> RB/B+/5
+pl-2014-15-arsenal-07 | Héctor Bellerín | RB/B+/5 -> RB/B+/6
+pl-2014-15-tottenham-07 | Eric Dier | RB/B/8 -> RB/B/7
+pl-2014-15-tottenham-08 | Kyle Walker | RB/B/9 -> RB/B/8
+pl-2014-15-mancity-09 | Bacary Sagna | RB/B/7 -> RB/B/9
+pl-2014-15-manutd-07 | Rafael | RB/B-/12 -> RB/C+/12
+pl-2014-15-mancity-10 | Fernandinho | DM/A-/4 -> DM/A-/3
+pl-2014-15-manutd-09 | Michael Carrick | DM/A-/5 -> DM/A-/4
+pl-2014-15-liverpool-09 | Steven Gerrard | DM/B+/9 -> DM/A-/5
+pl-2014-15-arsenal-09 | Francis Coquelin | DM/A-/3 -> DM/B+/6
+pl-2014-15-manutd-08 | Daley Blind | DM/B+/8 -> DM/B+/7
+pl-2014-15-westham-08 | Alex Song | DM/B+/6 -> DM/B+/8
+pl-2014-15-tottenham-09 | Nabil Bentaleb | DM/B+/7 -> DM/B+/9
+pl-2014-15-liverpool-10 | Lucas Leiva | DM/B/11 -> DM/B/10
+pl-2014-15-mancity-11 | Fernando | DM/B/10 -> DM/B/11
+pl-2014-15-mancity-12 | Yaya Touré | CM/A-/5 -> CM/A/3
+pl-2014-15-southampton-10 | Morgan Schneiderlin | CM/A/3 -> CM/A/4
+pl-2014-15-liverpool-11 | Jordan Henderson | CM/A-/4 -> CM/A/5
+pl-2014-15-manutd-10 | Ander Herrera | CM/B+/8 -> CM/B+/7
+pl-2014-15-westham-09 | Cheikhou Kouyaté | CM/B+/7 -> CM/B+/8
+pl-2014-15-westham-10 | Mark Noble | CM/B/16 -> CM/B/13
+pl-2014-15-tottenham-11 | Ryan Mason | CM/B/13 -> CM/B/14
+pl-2014-15-southampton-12 | James Ward-Prowse | CM/B/14 -> CM/B/16
+pl-2014-15-liverpool-13 | Philippe Coutinho | CAM/A-/4 -> CAM/A/3
+pl-2014-15-tottenham-13 | Christian Eriksen | CAM/A/3 -> CAM/A/4
+pl-2014-15-tottenham-14 | Paulinho | CAM/C+/10 -> CAM/C/10
+pl-2014-15-manutd-13 | Ángel Di María | LW/B/7 -> LW/B+/3
+pl-2014-15-mancity-15 | James Milner | LW/B+/6 -> LW/B+/5
+pl-2014-15-manutd-12 | Ashley Young | LW/B+/3 -> LW/B+/6
+pl-2014-15-southampton-13 | Dušan Tadić | LW/B+/5 -> LW/B+/7
+pl-2014-15-mancity-16 | Samir Nasri | LW/B/8 -> LW/B+/8
+pl-2014-15-chelsea-16 | Willian | RW/A-/2 -> RW/A-/1
+pl-2014-15-manutd-14 | Juan Mata | RW/A-/3 -> RW/A-/2
+pl-2014-15-southampton-15 | Sadio Mané | RW/A-/1 -> RW/A-/3
+pl-2014-15-mancity-17 | Jesús Navas | RW/B/6 -> RW/B+/4
+pl-2014-15-southampton-16 | Shane Long | RW/B+/5 -> RW/B/5
+pl-2014-15-arsenal-16 | Alex Oxlade-Chamberlain | RW/B+/4 -> RW/B/6
+pl-2014-15-liverpool-16 | Jordon Ibe | RW/B/9 -> RW/C+/9
+pl-2014-15-tottenham-17 | Andros Townsend | RW/B-/11 -> RW/C+/10
+pl-2014-15-liverpool-15 | Lazar Marković | RW/B-/10 -> RW/C+/11
+pl-2014-15-manutd-15 | Adnan Januzaj | RW/C+/12 -> RW/C/12
+pl-2014-15-manutd-16 | Wayne Rooney | ST/A-/6 -> ST/A/4
+pl-2014-15-liverpool-17 | Raheem Sterling | ST/A-/7 -> ST/A-/5
+pl-2014-15-arsenal-18 | Olivier Giroud | ST/A-/4 -> ST/A-/6
+pl-2014-15-southampton-17 | Graziano Pellè | ST/A-/5 -> ST/B+/7
+pl-2014-15-liverpool-18 | Daniel Sturridge | ST/B/11 -> ST/B+/8
+pl-2014-15-manutd-17 | Robin van Persie | ST/B/12 -> ST/B+/9
+pl-2014-15-chelsea-18 | Loïc Rémy | ST/B+/9 -> ST/B+/10
+pl-2014-15-westham-14 | Diafra Sakho | ST/B+/8 -> ST/B+/11
+pl-2014-15-mancity-19 | Edin Džeko | ST/B-/14 -> ST/B/12
+pl-2014-15-westham-15 | Enner Valencia | ST/B/10 -> ST/B/14
+
+=== 포지션 변경 ===
+기존 후보 중 명백하게 확정 가능한 주 포지션 변경 없음. Sterling은 해당 시즌 중앙/false nine 빈번, ST 유지(윙어로서 장기적 커리어를 근거로 변경하지 않음). Mata는 우측 인사이드 역할 RW 유지. Mané는 다기능 측면/중앙 공격수, 기존 RW 유지; 좌우 혼용의 경기별 다수 포지션까지 검증하지 않았음. Di María는 CM/LW 혼용, LW 기존 매핑 유지. Dier는 RB/CB 혼용, 기존 RB 유지. Liverpool wing-back은 기존 수비/공격 슬롯 대응 유지하되 신규 Can은 당해 3백 우측 CB 역할로 기록.
+
+=== 신규 후보 ===
+{
+  "id": "pl-2014-15-liverpool-19",
+  "nameOriginal": "Emre Can",
+  "name": "Emre Can",
+  "nameKo": "엠레 잔",
+  "born": "1994-01-12",
+  "club": "liverpool",
+  "clubNameOriginal": "Liverpool FC",
+  "position": "CB",
+  "role": "starter",
+  "season": "2014-15",
+  "leagueStarts": 23,
+  "leagueAppearances": 27,
+  "leagueGoals": 1,
+  "leagueMinutes": 2063,
+  "leagueAssists": null,
+  "positionMajorityVerified": false,
+  "sources": [
+    "https://fbref.com/en/squads/822bd0ba/2014-2015/c9/Liverpool-Stats-Premier-League",
+    "https://www.11v11.com/players/emre-can-239658/",
+    "https://www.liverpoolfc.com/info/emre-can/",
+    "https://www.itv.com/news/2015-05-10/liverpool-players-ratings-for-2014-15-season"
+  ],
+  "tier": "B+",
+  "rank": 14,
+  "assessmentRationale": "리버풀 3백 우측 센터백 및 수비형 중원 기여, 23선발/27경기; 이전 Leverkusen에서의 다기능 활약 고려. CB B+."
+}
+Can은 기존 CB 세 명에 추가해 3백 로테이션을 반영, 구단 19명으로 상한 이하. 공식 PL 페이지와 일부 기록의 출전 집계 표기 차이가 있을 수 있어 FBref 및 11v11의 27경기/23선발을 기준으로 한다. 어시스트 미확정은 null 유지. 기존 identity 재사용.
+제외 없음. 제한적 출전의 후보 GK, 부상자, 이적 선수는 실제 후보 역할/이전 가중치가 있으므로 자동 제외하지 않음. 정원 기계 충원 없음.
+
+=== 감독 최종 평가 (rank | tier | id | team | name | 기존 tier/rank | reason) ===
+1 | S | m-club-b66b6977e5e3ad7d | chelsea | José Mourinho | S/1 -> S/1 | 87점, 26승 9무 3패, 73득점 32실점. 4-2-3-1에서 마티치의 보호와 파브레가스·코스타·아자르의 역할 조합, 상대별 위험 관리와 후반기 안정성. 우승 자체보다 지속적 성과와 전술적 완성도로 1위.
+2 | A+ | m-club-dab4ccc67276bdd4 | southampton | Ronald Koeman | A+/2 -> A+/2 | 60점, 18승 6무 14패, 54득점 33실점. 주축 이탈 후 베르트랑·알더베이럴트·타디치·펠레 등을 통합, 4-2-3-1/4-3-3 수비 간격과 압박을 유지. 기대치 대비 최고 수준.
+3 | A | m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | A/3 -> A/3 | 75점, 22승 9무 7패, 71득점 36실점. 산체스 통합, 코클랭-카솔라 중원으로 후반기 균형 개선. 초반 부상 및 전술 취약점으로 최상위와 구분.
+4 | A- | m-club-8f6fa5cf54f4eea7 | tottenham | Mauricio Pochettino | B+/5 -> A-/4 | 64점, 19승 7무 12패, 58득점 53실점. 압박 및 유망주 중심 재편, 케인·메이슨·벤탈렙 기용. 수비 조직과 실점의 한계.
+5 | B+ | m-fjelstul-444 | manutd | Louis van Gaal | B+/6 -> B+/5 | 70점, 20승 10무 8패, 62득점 37실점. 4위 회복과 후반기 4-1-4-1 균형, 그러나 큰 투자 대비 공격 전개 지연 및 잦은 초기 포메이션 변경.
+6 | B+ | m-club-b58012053fbca744 | mancity | Manuel Pellegrini | A/4 -> B+/6 | 79점, 24승 7무 7패, 83득점 38실점. 공격 생산성 유지 및 2위, 하지만 디펜딩 챔피언의 전력 대비 중반기 하락, 전환 수비 불균형 및 우승 경쟁 이탈.
+7 | B | m-club-e185d4710d0d18d2 | westham | Sam Allardyce | B/7 -> B/7 | 47점, 12승 11무 15패, 44득점 47실점. 다이아몬드와 다운잉 중심의 초반 공격 개선, 신입 통합. 후반기 16경기 2승으로 지속성과 경기 운영 감점.
+8 | B- | m-club-285c04315bab2933 | liverpool | Brendan Rodgers | B-/8 -> B-/8 | 62점, 18승 8무 12패, 52득점 48실점. 수아레스 이탈·스터리지 부상에 3-4-2-1 전환으로 대응했지만 득점력과 후반기 안정성 저하, 기대 이하.
+시즌 evaluations=[]이므로 8개 신규 생성, 통합 editions.premierleague-2014-15.rankings와 동일 id/team/tier/rank 및 reason을 동기화. 모두 matches=38; bestManager는 1위만 true. 등록 포메이션/tactic의 역사 사실 보존. World Manager 등급/선정 불변. 신규 World Manager 후보 자격은 기존 규칙에 따라 별도 평가 대기만 표시.
+Best Manager: m-club-b66b6977e5e3ad7d | José Mourinho | S | rank 1.
+
+=== 대표 포메이션 및 Best XI ===
+4-2-3-1 (2015-03-13 Opta 집계 기준 당시 최빈 포메이션; 전 시즌 전체 정확 비율로 주장하지 않음). LCB/RCB의 displayPosition은 CB 및 실제 슬롯 구별, 동일 선수 중복 없음.
+GK | pl-2014-15-manutd-01 | David de Gea | actualPosition=GK | tier=S | rank=1
+LCB | pl-2014-15-chelsea-03 | John Terry | actualPosition=CB | tier=A+ | rank=1
+RCB | pl-2014-15-arsenal-03 | Laurent Koscielny | actualPosition=CB | tier=A+ | rank=2
+LB | pl-2014-15-chelsea-06 | César Azpilicueta | actualPosition=LB | tier=A+ | rank=1
+RB | pl-2014-15-chelsea-08 | Branislav Ivanović | actualPosition=RB | tier=A+ | rank=1
+DM | pl-2014-15-chelsea-09 | Nemanja Matić | actualPosition=DM | tier=A+ | rank=1
+CM | pl-2014-15-chelsea-11 | Cesc Fàbregas | actualPosition=CM | tier=A+ | rank=1
+CAM | pl-2014-15-mancity-14 | David Silva | actualPosition=CAM | tier=A+ | rank=1
+LW | pl-2014-15-chelsea-14 | Eden Hazard | actualPosition=LW | tier=S | rank=1
+RW | pl-2014-15-arsenal-15 | Alexis Sánchez | actualPosition=LW | tier=A+ | rank=2
+ST | pl-2014-15-mancity-18 | Sergio Agüero | actualPosition=ST | tier=S | rank=1
+기존 Best XI 대비 RW Mané -> Sánchez. Sánchez는 Arsenal 주 좌측 공격수지만 우측 공격 슬롯도 수행 가능한 양측 공격수이며 Hazard의 왼쪽 1대1과 Silva의 중앙 창출, Agüero의 침투를 보완. Terry는 왼쪽 CB 기용 경험을 살려 LCB, Koscielny는 오른쪽 CB 슬롯에 배치한다. 주 포지션은 모두 CB. PFA 선정 Cahill/Bertrand도 강한 후보이나 3시즌의 Koscielny·Azpilicueta의 역할과 안정성을 우선.
+
+=== Competition Top Class 및 World source qualification ===
+기존 52명 -> 최종 52명. 자격 티어 S/A+/A/A-. 아래 명단은 최종 자격 전체.
+pl-2014-15-manutd-01 | David de Gea | GK/S/1
+pl-2014-15-chelsea-01 | Thibaut Courtois | GK/A+/2
+pl-2014-15-tottenham-01 | Hugo Lloris | GK/A+/3
+pl-2014-15-mancity-01 | Joe Hart | GK/A/4
+pl-2014-15-chelsea-02 | Petr Čech | GK/A-/5
+pl-2014-15-southampton-01 | Fraser Forster | GK/A-/6
+pl-2014-15-chelsea-03 | John Terry | CB/A+/1
+pl-2014-15-arsenal-03 | Laurent Koscielny | CB/A+/2
+pl-2014-15-chelsea-04 | Gary Cahill | CB/A/3
+pl-2014-15-southampton-03 | José Fonte | CB/A/4
+pl-2014-15-arsenal-04 | Per Mertesacker | CB/A-/5
+pl-2014-15-southampton-04 | Toby Alderweireld | CB/A-/6
+pl-2014-15-mancity-04 | Vincent Kompany | CB/A-/7
+pl-2014-15-liverpool-03 | Martin Škrtel | CB/A-/8
+pl-2014-15-manutd-02 | Chris Smalling | CB/A-/9
+pl-2014-15-tottenham-02 | Jan Vertonghen | CB/A-/10
+pl-2014-15-chelsea-06 | César Azpilicueta | LB/A+/1
+pl-2014-15-southampton-06 | Ryan Bertrand | LB/A/2
+pl-2014-15-arsenal-05 | Nacho Monreal | LB/A-/3
+pl-2014-15-westham-05 | Aaron Cresswell | LB/A-/4
+pl-2014-15-tottenham-05 | Danny Rose | LB/A-/5
+pl-2014-15-chelsea-08 | Branislav Ivanović | RB/A+/1
+pl-2014-15-mancity-08 | Pablo Zabaleta | RB/A/2
+pl-2014-15-southampton-08 | Nathaniel Clyne | RB/A/3
+pl-2014-15-chelsea-09 | Nemanja Matić | DM/A+/1
+pl-2014-15-southampton-09 | Victor Wanyama | DM/A-/2
+pl-2014-15-mancity-10 | Fernandinho | DM/A-/3
+pl-2014-15-manutd-09 | Michael Carrick | DM/A-/4
+pl-2014-15-liverpool-09 | Steven Gerrard | DM/A-/5
+pl-2014-15-chelsea-11 | Cesc Fàbregas | CM/A+/1
+pl-2014-15-arsenal-11 | Santi Cazorla | CM/A+/2
+pl-2014-15-mancity-12 | Yaya Touré | CM/A/3
+pl-2014-15-southampton-10 | Morgan Schneiderlin | CM/A/4
+pl-2014-15-liverpool-11 | Jordan Henderson | CM/A/5
+pl-2014-15-arsenal-12 | Aaron Ramsey | CM/A-/6
+pl-2014-15-mancity-14 | David Silva | CAM/A+/1
+pl-2014-15-arsenal-13 | Mesut Özil | CAM/A/2
+pl-2014-15-liverpool-13 | Philippe Coutinho | CAM/A/3
+pl-2014-15-tottenham-13 | Christian Eriksen | CAM/A/4
+pl-2014-15-chelsea-13 | Oscar | CAM/A-/5
+pl-2014-15-westham-12 | Stewart Downing | CAM/A-/6
+pl-2014-15-chelsea-14 | Eden Hazard | LW/S/1
+pl-2014-15-arsenal-15 | Alexis Sánchez | LW/A+/2
+pl-2014-15-chelsea-16 | Willian | RW/A-/1
+pl-2014-15-manutd-14 | Juan Mata | RW/A-/2
+pl-2014-15-southampton-15 | Sadio Mané | RW/A-/3
+pl-2014-15-mancity-18 | Sergio Agüero | ST/S/1
+pl-2014-15-chelsea-17 | Diego Costa | ST/A+/2
+pl-2014-15-tottenham-18 | Harry Kane | ST/A+/3
+pl-2014-15-manutd-16 | Wayne Rooney | ST/A/4
+pl-2014-15-liverpool-17 | Raheem Sterling | ST/A-/5
+pl-2014-15-arsenal-18 | Olivier Giroud | ST/A-/6
+신규 자격 2명:
+pl-2014-15-liverpool-03 | Martin Škrtel | B+ -> A- | pending independent World identity/rating review
+pl-2014-15-liverpool-09 | Steven Gerrard | B+ -> A- | pending independent World identity/rating review
+자격 상실 2명:
+pl-2014-15-arsenal-09 | Francis Coquelin | A- -> B+ | 해당 PL source 자격만 해제, 기존 World/타 대회 자격 보존
+pl-2014-15-southampton-17 | Graziano Pellè | A- -> B+ | 해당 PL source 자격만 해제, 기존 World/타 대회 자격 보존
+자격 유지자의 변경 tier/rank는 위 최종 명단과 일치하도록 source evidence 동기화. 기존 World 후보는 신원/생년월일 일치 확인 시 링크만 갱신; 별도 World 등급 생성/삭제 금지. 타 대회 적격 및 독립 World ratings, World Class, XI, Hall of Fame 보존.
+
+=== 핵심 정성 판단 및 한계 ===
+GK: De Gea의 연속된 2012-13~2014-15 성장과 2014-15 결정적 선방/PFA XI를 S. Courtois의 Atlético 두 시즌과 Chelsea 주전 기여, Lloris의 스위핑·실점 방지 및 세 시즌 안정성 A+. Hart는 골든글러브와 앞선 시즌 기복을 함께 A. Čech의 전 두 시즌 최상급 활약은 반영하되 현재 6선발이라 A-. Forster는 Celtic에서의 기여 및 Southampton 선방·부상으로 A-. Ospina의 후반기 안정 및 Nice 활약, Szczęsny의 직전 골든글러브와 주전 상실, Mignolet의 초반 부진/후반 회복; 나머지 로테이션의 기여 및 이전 역할 반영.
+CB: Terry의 38선발 5골, 수비 라인 통솔과 이전 두 시즌, Koscielny의 커버·대인 수비와 Arsenal 장기 안정성을 A+. Cahill의 PFA XI와 Terry의 파트너 역할 A. Fonte의 수비조직 지휘 A, Alderweireld의 후방 연결/커버와 앞선 출전 가중 A-. Mertesacker·Kompany의 이전 성과는 현재 기복 보정, Skrtel의 2013-14 및 2014-15 수비 안정, Smalling 후반 상승, Vertonghen의 전 시즌 역량 반영. Demichelis와 Reid 안정; Sakho는 3백에서의 빌드업과 부상, Can은 신규 RCB 역할/전진 연결. Rojo/Jones/Yoshida/Collins/Tomkins/Fazio/Zouma의 출전·수비 기여/경험, Mangala 및 Lovren의 적응·실책, Kaboul의 주전 상실을 구분.
+LB/RB: Azpilicueta의 양측 수비력/일대일, Bertrand의 PFA 선정 및 풀백 전진 기여, Monreal의 안정과 Cresswell 전 경기 출전·크로스, Rose의 개선. Clichy/Kolarov는 역할 차이, Filipe Luís의 Atlético 전 시즌과 당해 낮은 출전, Gibbs의 로테이션. Ivanović의 38경기/4골 및 다년간 안정성 A+, Zabaleta의 직전 최고 수준과 당해 공격/수비 기여 A, Clyne의 왕복·지속성 A. Jenkinson, Valencia, Bellerín의 주전 기여와 경험 차이; Dier/Walker/Sagna/Debuchy의 역할·부상·과거 기량, Johnson/Rafael/Manquillo/Demel의 현재 기여 저하 구분.
+DM: Matić의 압박 회피·커버·회수 및 Benfica에서의 전 시즌 활약 A+. Wanyama의 중원 장악, Fernandinho의 이전/현재 전환 기여, Carrick의 적은 출전에도 전개 안정 및 이전 기여, Gerrard는 2014-15 운동성 하락/전술 한계와 2013-14 창출/PFA XI를 결합해 A-. Coquelin은 후반기 효과가 크지만 이전 두 시즌과 반 시즌만의 주전 지위 감안 B+; Blind, Song, Bentaleb의 중원 역할 및 출전 비교. Lucas, Fernando, Mikel, Flamini, Capoue의 역할 안정과 현재 비중.
+CM: Fàbregas의 18도움 및 Barcelona 이전 생산성, Cazorla의 깊은 위치에서의 탈압박/창출과 앞선 시즌을 A+. Yaya Touré는 2013-14 20골, 현재 10골 및 경기 영향력과 수비 전환 약화를 결합해 A. Schneiderlin/Henderson의 활동량, 전진/압박 및 지속성 A. Ramsey는 이전 폭발력과 부상/기복을 A-. Herrera/Kouyaté/Lampard/Steven Davis/Dembélé는 각각 전진 득점/커버/교체 득점/연결/볼 운반, Ramires·Noble·Mason·Allen·Ward-Prowse는 역할과 기여, Nolan은 하락 반영.
+CAM: Silva의 12골·7도움과 3시즌 창출력 A+. Özil의 부상 복귀 및 창출, Coutinho의 PFA XI/진전, Eriksen의 10골 및 결정적 득점 A. Oscar의 양방향 기여 및 기복 A-, Downing의 중앙 역할 전환/후반 하락 A-. Fellaini의 전술적 타깃 및 후반기 활용, Rosický 및 Amalfitano 로테이션, Paulinho 역할 축소.
+LW/RW: Hazard PFA/FWA/PL 수상, 38경기 14골·9도움 및 이전 두 시즌 창출 S. Sánchez의 16골·8도움과 2013-14 Barcelona 19골을 반영 A+. Di María는 Real Madrid 2013-14 활약이 우수하나 당해 후반기 주전 상실 및 10도움의 편차 B+; Chadli의 11골, Milner의 양측 연결·수비, Young의 역할 전환, Tadić의 창출·기복, Nasri의 전 시즌 창출과 당해 하락 B+. Lallana의 기술과 부상/역할 혼합 B, Schürrle의 제한된 선발 및 이전 기여, Elia 로테이션. Willian의 압박/수비와 연결, Mata의 9골 및 다년간 창출, Mané의 10골·Salzburg 득점력과 다기능 역할 A-. Navas 8도움 및 폭 제공 B+, Long·Oxlade-Chamberlain·Lamela·Walcott의 실제 출전과 기여, Ibe·Townsend·Marković·Januzaj의 적은 선발/생산성. 이후 성장 소급 없음.
+ST: Agüero 26골/33경기와 이전 두 시즌 효율성 S; Costa 20골/26경기와 Atlético 이전 27골 A+, Kane 21골 및 PFA 영플레이어, 앞선 시즌 제한 출전 A+. Rooney는 12골 및 중원/공격 오가며 이전 17골 A. Sterling은 당시 중앙 공격·침투/창출과 2013-14 활약 A-. Giroud는 14골/27경기 및 이전 지속성 A-. Pellè의 전술적 타깃·12골과 Eredivisie 이전 생산성은 인정하되 PL 후반 기복 B+. Sturridge의 부상과 전 시즌 21골, Van Persie 이전 26골 및 현재 10골/운동성 하락, Rémy의 교체 득점 및 Newcastle 전 시즌, Sakho의 10골/23경기와 부상 B+. Džeko는 직전 생산성으로 B, Welbeck/Enner Valencia의 연결 및 득점 한계, Carroll 부상과 제공권, Soldado의 지속적 득점 저하 C.
+감독: 기대치 대비 성과와 전술·발전의 차이를 실성적보다 함께 평가, 상기 개별 근거 참조. Pellegrini는 2위 성적 자체가 낮은 것이 아니라 상대 전력과 수비 균형을 고려.
+검증 한계: 전체 후보 정성 평가는 완료했으나 개인별 3시즌 경기별 평점, 포지션별 출전 횟수 전수 검증 미실시. 기존 정확한 선수 통계는 보호하고 출처 충돌/미확인 사실 플래그는 그대로 보존. 시즌 평가와 역사적 사실의 완전한 검증을 구별.
+
+=== 실제 확인한 자료 URL ===
+https://www.premierleague.com/en/news/693677
+https://www.uefa.com/uefaeuropaleague/news/0222-0e911e062c65-1e11b9372b7e-1000--2015-16-uefa-europa-league-list-of-participants/
+https://www.uefa.com/uefachampionsleague/news/0222-0e90d96737ad-d098b34c86da-1000--who-is-in-champions-league-and-europa-league/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2016/clubs/
+https://www.theguardian.com/football/who-scored-blog/2015/may/27/premier-league-team-season-2014-2015
+https://www.theguardian.com/football/blog/2015/may/25/premier-league-2014-15-writers-best-and-worst
+https://www.theguardian.com/football/blog/2015/may/25/premier-league-2014-15-player-of-season
+https://www.skysports.com/football/news/9825960/premier-league-team-of-the-season-according-to-whoscored-com-stats
+https://www.skysports.com/football/news/11662/9864979/premier-league-stats-stars-of-201415
+https://www.fourfourtwo.com/features/stats-zone-premier-league-team-year-201415
+https://www.skysports.com/football/news/9864191/premier-league-season-review-club-by-club-guide-to-201415
+https://www.skysports.com/football/news/9863203/west-ham-premier-league-season-review-2014-15
+https://fbref.com/en/comps/9/2014-2015/2014-2015-Premier-League-Stats
+https://fbref.com/en/comps/9/2013-2014/stats/2013-2014-Premier-League-Stats
+https://www.theguardian.com/football/who-scored-blog/2014/may/14/premier-eague-season-statistics-nuimbers-review
+https://www.theguardian.com/football/blog/2015/mar/13/louis-van-gaal-united-tinker-table-premier-league
+https://www.skysports.com/football/news/15126/10801520/how-has-raheem-sterling-changed-since-his-49m-transfer-from-liverpool-to-manchester-city
+https://fbref.com/en/squads/822bd0ba/2014-2015/c9/Liverpool-Stats-Premier-League
+https://www.11v11.com/players/emre-can-239658/
+https://www.liverpoolfc.com/info/emre-can/
+https://www.itv.com/news/2015-05-10/liverpool-players-ratings-for-2014-15-season
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/premierleague-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/world-index.json
+
+=== 수정 전담 GPT 실행 지시 ===
+1. 최신 main 및 기준 SHA와 확정 수정사항 대조.
+2. 전체 144명 및 8명 확정 평가값만 반영, 재평가 금지. Best XI 최종 LCB Terry / RCB Koscielny.
+3. 시즌, 감독 통합/인덱스, 선수 파생 데이터 및 World source 자격 동기화. 후보 수 144로 갱신.
+4. 기존 정상 데이터, 기존 identity, 다른 시즌/대회, 독립 World 평가·XI·Hall of Fame 보호.
+5. 연속 순위, 허용 티어, 실제 구단 8개, 선수 144/감독 8, XI 11명, Best Manager 및 source qualification 정합성 검증. 기존 역사 검증기 오류와 신규 오류 구분.
+6. 기존 테스트 실행.
+7. 커밋 및 PR 생성.
+8. main 병합.
+9. 기존 GitHub Pages 방식 배포.
+10. 실제 반영 및 배포 확인, 적용 영수증 기록.
+평가 GPT는 결과 JSON 1개 저장 외 main 및 서비스 데이터 수정, 테스트, PR, 병합, 배포 금지.

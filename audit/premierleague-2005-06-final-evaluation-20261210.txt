@@ -1,0 +1,417 @@
+STATUS: COMPLETE
+Competition: premierleague | Season: 2005-06
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+실제 수정 대상: data/premierleague-2005-06.json (players, bestXi, meta); data/managers/premierleague-2005-06.json (evaluations); data/manager-assessments.json (editions.premierleague-2005-06); data/world-index.json (meta.pendingCompetitionCandidateSync.premierleague-2005-06 및 기존 World 후보의 대회 출처 자격 메타데이터만). data/player-master.json은 기존 신원 대조 및 신규 ID 등록이 필요할 때만 변경; 기존 player directory 파생 자료는 저장소의 생성 절차에 따라 동기화. data/world-candidate-ratings.json.gz의 독립 World 평가값, World Class, World Best XI, Hall of Fame, World Manager 변경 금지.
+기준 원본 blob: 선수 b1ae3c4d59f10ddb8106d1b77d9686490a4380fe; 감독 f1ed03e77d2feadf88b02eb8db9c5378a5807bac; 통합감독 c411bc20fefc2e824ec69607c2588e80cdbc9141; world-index 41af86dec1972ed449f12ff6c7998afc831034fd.
+대상 구단: Chelsea, Manchester United, Liverpool, Arsenal(UCL); Tottenham, Blackburn, West Ham(UEFA Cup); Newcastle(Intertoto→UEFA Cup). 리그컵 승계 Blackburn, FA컵 준우승 자격 West Ham. 심봉다(Wigan)는 부적격. 원본 후보 143명(메타 candidateCount 142는 오래된 값; Vidić 포함), 추가 4명, 제외 0명.
+선수 최종 147명 / 평가 완료 147명 / 기존 유지 19명 / 변경 124명 / 추가 4명 / 제외 0 / 미평가 0. 변경은 tier, rank, position 중 하나라도 변경된 경우. 감독 대상 9 / 완료 9 / 미평가 0. 시즌 파일 evaluations는 빈 배열이므로 9건 신규 생성, 통합 기존값은 순위 변경 2건(2↔3), 나머지 7건 유지(상태 확정은 전원).
+평가 방식: 시즌 60/30/10의 정성적 종합, 개인 경기력·포지션 기록·전술·동시대 평가·꾸준함의 지정 비중을 판단 틀로 사용. 팀 우승 가산 및 이후 커리어 배제. 현재/이전 기록은 원본 시즌 통계 및 확인된 공통 자료 참고; 모든 이전 시즌 개별 기록과 경기별 위치를 독립적으로 전수 재검증한 것은 아니며, 누락 데이터는 0으로 처리하지 않았다. 평점 수치 창작 없음. 감독은 대상 리그 시즌만 평가.
+선수 확정 목록: position | rank | tier | id | name (순위는 포지션별, 실제 ID 그대로).
+GK | 1 | S | pl-2005-06-fresh-chelsea-01 | Petr Čech
+GK | 2 | A+ | pl-2005-06-fresh-newcastle-01 | Shay Given
+GK | 3 | A+ | pl-2005-06-fresh-arsenal-01 | Jens Lehmann
+GK | 4 | A+ | pl-2005-06-fresh-manutd-01 | Edwin van der Sar
+GK | 5 | A+ | pl-2005-06-fresh-liverpool-01 | Pepe Reina
+GK | 6 | A | pl-2005-06-fresh-blackburn-01 | Brad Friedel
+GK | 7 | A- | pl-2005-06-fresh-tottenham-01 | Paul Robinson
+GK | 8 | C+ | pl-2005-06-fresh-chelsea-02 | Carlo Cudicini
+GK | 9 | C+ | pl-2005-06-fresh-liverpool-02 | Jerzy Dudek
+GK | 10 | C+ | pl-2005-06-fresh-westham-01 | Roy Carroll
+GK | 11 | C+ | pl-2005-06-fresh-westham-02 | Shaka Hislop
+CB | 1 | S | pl-2005-06-fresh-chelsea-03 | John Terry
+CB | 2 | A+ | pl-2005-06-fresh-liverpool-03 | Jamie Carragher
+CB | 3 | A+ | pl-2005-06-fresh-manutd-02 | Rio Ferdinand
+CB | 4 | A | pl-2005-06-fresh-arsenal-02 | Kolo Touré
+CB | 5 | A | pl-2005-06-fresh-chelsea-04 | Ricardo Carvalho
+CB | 6 | A | pl-2005-06-fresh-liverpool-04 | Sami Hyypiä
+CB | 7 | A | pl-2005-06-fresh-tottenham-02 | Ledley King
+CB | 8 | A- | pl-2005-06-fresh-arsenal-04 | Sol Campbell
+CB | 9 | B+ | pl-2005-06-fresh-blackburn-02 | Ryan Nelsen
+CB | 10 | B+ | pl-2005-06-fresh-tottenham-03 | Michael Dawson
+CB | 11 | B | pl-2005-06-fresh-manutd-03 | Mikaël Silvestre
+CB | 12 | B | pl-2005-06-fresh-manutd-04 | Wes Brown
+CB | 13 | B | pl-2005-06-fresh-westham-03 | Danny Gabbidon
+CB | 14 | B | pl-2005-06-fresh-westham-04 | Anton Ferdinand
+CB | 15 | B | pl-2005-06-fresh-blackburn-04 | Zurab Khizanishvili
+CB | 16 | B | pl-2005-06-fresh-blackburn-03 | Andy Todd
+CB | 17 | B | pl-2005-06-fresh-arsenal-03 | Philippe Senderos
+CB | 18 | B- | pl-2005-06-fresh-newcastle-03 | Titus Bramble
+CB | 19 | B- | pl-2005-06-fresh-newcastle-04 | Steven Taylor
+CB | 20 | B- | pl-2005-06-fresh-tottenham-04 | Anthony Gardner
+CB | 21 | B- | pl-2005-06-fresh-westham-05 | James Collins
+CB | 22 | B- | pl-2005-06-manutd-vidic | Nemanja Vidić
+CB | 23 | C+ | pl-2005-06-fresh-chelsea-05 | Robert Huth
+CB | 24 | C+ | pl-2005-06-fresh-newcastle-02 | Jean-Alain Boumsong
+CB | 25 | C+ | pl-2005-06-fresh-liverpool-05 | Daniel Agger
+LB | 1 | A+ | pl-2005-06-fresh-chelsea-06 | William Gallas
+LB | 2 | A- | pl-2005-06-fresh-arsenal-06 | Ashley Cole
+LB | 3 | A- | pl-2005-06-fresh-liverpool-06 | John Arne Riise
+LB | 4 | B+ | pl-2005-06-fresh-chelsea-07 | Asier del Horno
+LB | 5 | B | pl-2005-06-fresh-tottenham-05 | Lee Young-pyo
+LB | 6 | B | pl-2005-06-fresh-westham-06 | Paul Konchesky
+LB | 7 | B | pl-2005-06-fresh-blackburn-05 | Michael Gray
+LB | 8 | B | pl-2005-06-fresh-manutd-05 | John O'Shea
+LB | 9 | B- | pl-2005-06-fresh-newcastle-05 | Celestine Babayaro
+LB | 10 | B- | pl-2005-06-fresh-manutd-06 | Patrice Evra
+LB | 11 | C+ | pl-2005-06-fresh-liverpool-07 | Stephen Warnock
+LB | 12 | C+ | pl-2005-06-fresh-arsenal-cygan-20 | Pascal Cygan
+LB | 13 | C | pl-2005-06-fresh-newcastle-06 | Robbie Elliott
+LB | 14 | C- | pl-2005-06-fresh-blackburn-06 | Vratislav Greško
+RB | 1 | A | pl-2005-06-fresh-manutd-07 | Gary Neville
+RB | 2 | A | pl-2005-06-fresh-liverpool-08 | Steve Finnan
+RB | 3 | A- | pl-2005-06-fresh-arsenal-07 | Lauren
+RB | 4 | B+ | pl-2005-06-fresh-blackburn-07 | Lucas Neill
+RB | 5 | B+ | pl-2005-06-fresh-chelsea-08 | Paulo Ferreira
+RB | 6 | B | pl-2005-06-fresh-arsenal-08 | Emmanuel Eboué
+RB | 7 | B | pl-2005-06-fresh-tottenham-06 | Paul Stalteri
+RB | 8 | B- | pl-2005-06-fresh-newcastle-08 | Stephen Carr
+RB | 9 | B- | pl-2005-06-fresh-westham-07 | Tomáš Řepka
+RB | 10 | B- | pl-2005-06-fresh-newcastle-07 | Peter Ramage
+RB | 11 | B- | pl-2005-06-fresh-chelsea-09 | Geremi
+RB | 12 | B- | pl-2005-06-fresh-westham-08 | Lionel Scaloni
+RB | 13 | C+ | pl-2005-06-fresh-liverpool-09 | Jan Kromkamp
+RB | 14 | C | pl-2005-06-fresh-tottenham-07 | Stephen Kelly
+RB | 15 | C- | pl-2005-06-fresh-manutd-08 | Phil Bardsley
+DM | 1 | S | pl-2005-06-fresh-chelsea-10 | Claude Makélélé
+DM | 2 | A | pl-2005-06-fresh-liverpool-10 | Xabi Alonso
+DM | 3 | A | pl-2005-06-fresh-tottenham-08 | Michael Carrick
+DM | 4 | A- | pl-2005-06-fresh-arsenal-09 | Gilberto Silva
+DM | 5 | B+ | pl-2005-06-fresh-newcastle-09 | Scott Parker
+DM | 6 | B+ | pl-2005-06-fresh-blackburn-10 | Tugay Kerimoğlu
+DM | 7 | B | pl-2005-06-fresh-westham-09 | Hayden Mullins
+DM | 8 | B | pl-2005-06-fresh-liverpool-11 | Dietmar Hamann
+DM | 9 | B- | pl-2005-06-fresh-manutd-11 | Alan Smith
+DM | 10 | C+ | pl-2005-06-fresh-newcastle-10 | Amdy Faye
+DM | 11 | C+ | pl-2005-06-fresh-westham-fletcher | Carl Fletcher
+DM | 12 | C+ | pl-2005-06-fresh-blackburn-mokoena | Aaron Mokoena
+DM | 13 | C- | pl-2005-06-fresh-chelsea-11 | Lassana Diarra
+CM | 1 | S | pl-2005-06-fresh-chelsea-12 | Frank Lampard
+CM | 2 | A | pl-2005-06-fresh-chelsea-13 | Michael Essien
+CM | 3 | A- | pl-2005-06-fresh-arsenal-10 | Cesc Fàbregas
+CM | 4 | A- | pl-2005-06-fresh-manutd-10 | Paul Scholes
+CM | 5 | B+ | pl-2005-06-fresh-tottenham-09 | Jermaine Jenas
+CM | 6 | B+ | pl-2005-06-fresh-blackburn-09 | Steven Reid
+CM | 7 | B+ | pl-2005-06-fresh-blackburn-08 | Robbie Savage
+CM | 8 | B+ | pl-2005-06-fresh-westham-10 | Nigel Reo-Coker
+CM | 9 | B+ | pl-2005-06-fresh-chelsea-21 | Eiður Guðjohnsen
+CM | 10 | B+ | pl-2005-06-fresh-liverpool-12 | Mohamed Sissoko
+CM | 11 | B | pl-2005-06-fresh-tottenham-10 | Teemu Tainio
+CM | 12 | B | pl-2005-06-fresh-newcastle-11 | Emre Belözoğlu
+CM | 13 | B- | pl-2005-06-fresh-newcastle-12 | Lee Bowyer
+CM | 14 | B- | pl-2005-06-fresh-manutd-09 | Darren Fletcher
+CM | 15 | B- | pl-2005-06-fresh-arsenal-05 | Mathieu Flamini
+CM | 16 | C | pl-2005-06-fresh-chelsea-14 | Maniche
+CM | 17 | C- | pl-2005-06-fresh-westham-11 | Mark Noble
+LW | 1 | A | pl-2005-06-fresh-chelsea-15 | Arjen Robben
+LW | 2 | A | pl-2005-06-fresh-manutd-12 | Ryan Giggs
+LW | 3 | A- | pl-2005-06-fresh-arsenal-12 | Robert Pirès
+LW | 4 | A- | pl-2005-06-fresh-arsenal-13 | José Antonio Reyes
+LW | 5 | A- | pl-2005-06-fresh-blackburn-11 | Morten Gamst Pedersen
+LW | 6 | A- | pl-2005-06-fresh-chelsea-16 | Damien Duff
+LW | 7 | B+ | pl-2005-06-fresh-manutd-13 | Park Ji-sung
+LW | 8 | B+ | pl-2005-06-fresh-newcastle-13 | Charles N'Zogbia
+LW | 9 | B+ | pl-2005-06-fresh-tottenham-11 | Edgar Davids
+LW | 10 | B | pl-2005-06-fresh-westham-12 | Matthew Etherington
+LW | 11 | B | pl-2005-06-fresh-liverpool-14 | Harry Kewell
+LW | 12 | B- | pl-2005-06-fresh-liverpool-13 | Boudewijn Zenden
+LW | 13 | C | pl-2005-06-fresh-tottenham-12 | Andy Reid
+RW | 1 | S | pl-2005-06-fresh-liverpool-16 | Steven Gerrard
+RW | 2 | A+ | pl-2005-06-fresh-manutd-14 | Cristiano Ronaldo
+RW | 3 | A+ | pl-2005-06-fresh-chelsea-17 | Joe Cole
+RW | 4 | B+ | pl-2005-06-fresh-newcastle-14 | Nolberto Solano
+RW | 5 | B+ | pl-2005-06-fresh-westham-13 | Yossi Benayoun
+RW | 6 | B+ | pl-2005-06-fresh-arsenal-14 | Fredrik Ljungberg
+RW | 7 | B+ | pl-2005-06-fresh-liverpool-17 | Luis García
+RW | 8 | B | pl-2005-06-fresh-tottenham-13 | Aaron Lennon
+RW | 9 | B | pl-2005-06-fresh-arsenal-15 | Aliaksandr Hleb
+RW | 10 | B | pl-2005-06-fresh-blackburn-12 | David Bentley
+RW | 11 | B- | pl-2005-06-fresh-chelsea-18 | Shaun Wright-Phillips
+RW | 12 | B- | pl-2005-06-fresh-blackburn-13 | Brett Emerton
+RW | 13 | C+ | pl-2005-06-fresh-newcastle-15 | Kieron Dyer
+RW | 14 | C | pl-2005-06-fresh-westham-14 | Shaun Newton
+ST | 1 | S | pl-2005-06-fresh-arsenal-16 | Thierry Henry
+ST | 2 | A+ | pl-2005-06-fresh-manutd-16 | Wayne Rooney
+ST | 3 | A+ | pl-2005-06-fresh-manutd-17 | Ruud van Nistelrooy
+ST | 4 | A | pl-2005-06-fresh-chelsea-19 | Didier Drogba
+ST | 5 | A- | pl-2005-06-fresh-tottenham-14 | Robbie Keane
+ST | 6 | A- | pl-2005-06-fresh-blackburn-14 | Craig Bellamy
+ST | 7 | A- | pl-2005-06-fresh-chelsea-20 | Hernán Crespo
+ST | 8 | B+ | pl-2005-06-fresh-newcastle-18 | Michael Owen
+ST | 9 | B+ | pl-2005-06-fresh-tottenham-16 | Jermain Defoe
+ST | 10 | B+ | pl-2005-06-fresh-westham-15 | Marlon Harewood
+ST | 11 | B+ | pl-2005-06-fresh-newcastle-16 | Alan Shearer
+ST | 12 | B+ | pl-2005-06-fresh-tottenham-15 | Mido
+ST | 13 | B+ | pl-2005-06-fresh-manutd-18 | Louis Saha
+ST | 14 | B+ | pl-2005-06-fresh-liverpool-18 | Peter Crouch
+ST | 15 | B | pl-2005-06-fresh-liverpool-20 | Djibril Cissé
+ST | 16 | B | pl-2005-06-fresh-newcastle-17 | Shola Ameobi
+ST | 17 | B | pl-2005-06-fresh-arsenal-17 | Robin van Persie
+ST | 18 | B | pl-2005-06-fresh-westham-16 | Bobby Zamora
+ST | 19 | B- | pl-2005-06-fresh-blackburn-15 | Shefki Kuqi
+ST | 20 | B- | pl-2005-06-fresh-arsenal-18 | Emmanuel Adebayor
+ST | 21 | B- | pl-2005-06-fresh-westham-17 | Teddy Sheringham
+ST | 22 | B- | pl-2005-06-fresh-arsenal-bergkamp | Dennis Bergkamp
+ST | 23 | B- | pl-2005-06-fresh-westham-ashton | Dean Ashton
+ST | 24 | B- | pl-2005-06-fresh-blackburn-16 | Paul Dickov
+ST | 25 | B- | pl-2005-06-fresh-liverpool-19 | Fernando Morientes
+변경 상세: name | ID | 기존 position/tier/rank → 확정 position/tier/rank
+Petr Čech | pl-2005-06-fresh-chelsea-01 | GK/S/2 → GK/S/1
+Shay Given | pl-2005-06-fresh-newcastle-01 | GK/S/1 → GK/A+/2
+Jens Lehmann | pl-2005-06-fresh-arsenal-01 | GK/A+/5 → GK/A+/3
+Edwin van der Sar | pl-2005-06-fresh-manutd-01 | GK/A+/3 → GK/A+/4
+Pepe Reina | pl-2005-06-fresh-liverpool-01 | GK/A+/4 → GK/A+/5
+Brad Friedel | pl-2005-06-fresh-blackburn-01 | GK/A/7 → GK/A/6
+Paul Robinson | pl-2005-06-fresh-tottenham-01 | GK/A/6 → GK/A-/7
+Carlo Cudicini | pl-2005-06-fresh-chelsea-02 | GK/B-/10 → GK/C+/8
+Jerzy Dudek | pl-2005-06-fresh-liverpool-02 | GK/C+/11 → GK/C+/9
+Roy Carroll | pl-2005-06-fresh-westham-01 | GK/B/8 → GK/C+/10
+Shaka Hislop | pl-2005-06-fresh-westham-02 | GK/B/9 → GK/C+/11
+Kolo Touré | pl-2005-06-fresh-arsenal-02 | CB/A+/4 → CB/A/4
+Ricardo Carvalho | pl-2005-06-fresh-chelsea-04 | CB/A+/5 → CB/A/5
+Ledley King | pl-2005-06-fresh-tottenham-02 | CB/A-/8 → CB/A/7
+Sol Campbell | pl-2005-06-fresh-arsenal-04 | CB/B+/13 → CB/A-/8
+Ryan Nelsen | pl-2005-06-fresh-blackburn-02 | CB/A-/7 → CB/B+/9
+Michael Dawson | pl-2005-06-fresh-tottenham-03 | CB/B+/11 → CB/B+/10
+Mikaël Silvestre | pl-2005-06-fresh-manutd-03 | CB/B+/12 → CB/B/11
+Wes Brown | pl-2005-06-fresh-manutd-04 | CB/B+/16 → CB/B/12
+Danny Gabbidon | pl-2005-06-fresh-westham-03 | CB/B+/10 → CB/B/13
+Anton Ferdinand | pl-2005-06-fresh-westham-04 | CB/B+/9 → CB/B/14
+Zurab Khizanishvili | pl-2005-06-fresh-blackburn-04 | CB/B/17 → CB/B/15
+Andy Todd | pl-2005-06-fresh-blackburn-03 | CB/B+/15 → CB/B/16
+Philippe Senderos | pl-2005-06-fresh-arsenal-03 | CB/B+/14 → CB/B/17
+Titus Bramble | pl-2005-06-fresh-newcastle-03 | CB/B-/23 → CB/B-/18
+Steven Taylor | pl-2005-06-fresh-newcastle-04 | CB/B/20 → CB/B-/19
+Anthony Gardner | pl-2005-06-fresh-tottenham-04 | CB/B/18 → CB/B-/20
+James Collins | pl-2005-06-fresh-westham-05 | CB/B/19 → CB/B-/21
+Nemanja Vidić | pl-2005-06-manutd-vidic | CB/B/21 → CB/B-/22
+Robert Huth | pl-2005-06-fresh-chelsea-05 | CB/B-/24 → CB/C+/23
+Jean-Alain Boumsong | pl-2005-06-fresh-newcastle-02 | CB/B-/22 → CB/C+/24
+Ashley Cole | pl-2005-06-fresh-arsenal-06 | LB/B+/5 → LB/A-/2
+John Arne Riise | pl-2005-06-fresh-liverpool-06 | LB/B+/4 → LB/A-/3
+Asier del Horno | pl-2005-06-fresh-chelsea-07 | LB/B+/7 → LB/B+/4
+Lee Young-pyo | pl-2005-06-fresh-tottenham-05 | LB/B+/6 → LB/B/5
+Paul Konchesky | pl-2005-06-fresh-westham-06 | LB/B+/8 → LB/B/6
+Michael Gray | pl-2005-06-fresh-blackburn-05 | LB/B+/3 → LB/B/7
+John O'Shea | pl-2005-06-fresh-manutd-05 | LB/B+/2 → LB/B/8
+Celestine Babayaro | pl-2005-06-fresh-newcastle-05 | LB/B/9 → LB/B-/9
+Patrice Evra | pl-2005-06-fresh-manutd-06 | LB/B-/12 → LB/B-/10
+Stephen Warnock | pl-2005-06-fresh-liverpool-07 | LB/B/10 → LB/C+/11
+Pascal Cygan | pl-2005-06-fresh-arsenal-cygan-20 | LB/B-/11 → LB/C+/12
+Robbie Elliott | pl-2005-06-fresh-newcastle-06 | LB/B-/13 → LB/C/13
+Vratislav Greško | pl-2005-06-fresh-blackburn-06 | LB/C+/14 → LB/C-/14
+Lauren | pl-2005-06-fresh-arsenal-07 | RB/B+/7 → RB/A-/3
+Lucas Neill | pl-2005-06-fresh-blackburn-07 | RB/B+/8 → RB/B+/4
+Paulo Ferreira | pl-2005-06-fresh-chelsea-08 | RB/A-/3 → RB/B+/5
+Emmanuel Eboué | pl-2005-06-fresh-arsenal-08 | RB/B+/5 → RB/B/6
+Paul Stalteri | pl-2005-06-fresh-tottenham-06 | RB/B+/4 → RB/B/7
+Stephen Carr | pl-2005-06-fresh-newcastle-08 | RB/B/11 → RB/B-/8
+Tomáš Řepka | pl-2005-06-fresh-westham-07 | RB/B/9 → RB/B-/9
+Peter Ramage | pl-2005-06-fresh-newcastle-07 | RB/B-/12 → RB/B-/10
+Geremi | pl-2005-06-fresh-chelsea-09 | RB/B+/6 → RB/B-/11
+Lionel Scaloni | pl-2005-06-fresh-westham-08 | RB/B/10 → RB/B-/12
+Jan Kromkamp | pl-2005-06-fresh-liverpool-09 | RB/C+/14 → RB/C+/13
+Stephen Kelly | pl-2005-06-fresh-tottenham-07 | RB/B-/13 → RB/C/14
+Phil Bardsley | pl-2005-06-fresh-manutd-08 | RB/C+/15 → RB/C-/15
+Claude Makélélé | pl-2005-06-fresh-chelsea-10 | DM/A+/1 → DM/S/1
+Xabi Alonso | pl-2005-06-fresh-liverpool-10 | DM/A/4 → DM/A/2
+Michael Carrick | pl-2005-06-fresh-tottenham-08 | DM/A+/2 → DM/A/3
+Gilberto Silva | pl-2005-06-fresh-arsenal-09 | DM/A/3 → DM/A-/4
+Scott Parker | pl-2005-06-fresh-newcastle-09 | DM/B+/7 → DM/B+/5
+Tugay Kerimoğlu | pl-2005-06-fresh-blackburn-10 | CM/B+/9 → DM/B+/6
+Hayden Mullins | pl-2005-06-fresh-westham-09 | DM/B+/5 → DM/B/7
+Dietmar Hamann | pl-2005-06-fresh-liverpool-11 | DM/B/9 → DM/B/8
+Alan Smith | pl-2005-06-fresh-manutd-11 | CM/B-/15 → DM/B-/9
+Amdy Faye | pl-2005-06-fresh-newcastle-10 | DM/B-/10 → DM/C+/10
+Lassana Diarra | pl-2005-06-fresh-chelsea-11 | DM/C+/11 → DM/C-/13
+Michael Essien | pl-2005-06-fresh-chelsea-13 | CM/A/3 → CM/A/2
+Cesc Fàbregas | pl-2005-06-fresh-arsenal-10 | CM/A/2 → CM/A-/3
+Jermaine Jenas | pl-2005-06-fresh-tottenham-09 | CM/B+/7 → CM/B+/5
+Robbie Savage | pl-2005-06-fresh-blackburn-08 | DM/B+/6 → CM/B+/7
+Nigel Reo-Coker | pl-2005-06-fresh-westham-10 | CM/B+/5 → CM/B+/8
+Eiður Guðjohnsen | pl-2005-06-fresh-chelsea-21 | CM/B+/8 → CM/B+/9
+Teemu Tainio | pl-2005-06-fresh-tottenham-10 | CM/B/13 → CM/B/11
+Emre Belözoğlu | pl-2005-06-fresh-newcastle-11 | CM/B+/12 → CM/B/12
+Lee Bowyer | pl-2005-06-fresh-newcastle-12 | CM/B/14 → CM/B-/13
+Darren Fletcher | pl-2005-06-fresh-manutd-09 | DM/B+/8 → CM/B-/14
+Mathieu Flamini | pl-2005-06-fresh-arsenal-05 | CM/B+/11 → CM/B-/15
+Maniche | pl-2005-06-fresh-chelsea-14 | CM/C+/17 → CM/C/16
+Mark Noble | pl-2005-06-fresh-westham-11 | CM/C+/18 → CM/C-/17
+Ryan Giggs | pl-2005-06-fresh-manutd-12 | LW/A-/4 → LW/A/2
+Robert Pirès | pl-2005-06-fresh-arsenal-12 | LW/B+/11 → LW/A-/3
+José Antonio Reyes | pl-2005-06-fresh-arsenal-13 | LW/A-/5 → LW/A-/4
+Morten Gamst Pedersen | pl-2005-06-fresh-blackburn-11 | LW/A/2 → LW/A-/5
+Damien Duff | pl-2005-06-fresh-chelsea-16 | LW/A-/3 → LW/A-/6
+Park Ji-sung | pl-2005-06-fresh-manutd-13 | LW/B+/9 → LW/B+/7
+Edgar Davids | pl-2005-06-fresh-tottenham-11 | LW/B+/7 → LW/B+/9
+Matthew Etherington | pl-2005-06-fresh-westham-12 | LW/B+/6 → LW/B/10
+Harry Kewell | pl-2005-06-fresh-liverpool-14 | LW/B+/10 → LW/B/11
+Boudewijn Zenden | pl-2005-06-fresh-liverpool-13 | CM/C+/16 → LW/B-/12
+Andy Reid | pl-2005-06-fresh-tottenham-12 | LW/B-/12 → LW/C/13
+Cristiano Ronaldo | pl-2005-06-fresh-manutd-14 | RW/A+/3 → RW/A+/2
+Joe Cole | pl-2005-06-fresh-chelsea-17 | RW/A+/2 → RW/A+/3
+Nolberto Solano | pl-2005-06-fresh-newcastle-14 | RW/B+/5 → RW/B+/4
+Yossi Benayoun | pl-2005-06-fresh-westham-13 | RW/A-/4 → RW/B+/5
+Fredrik Ljungberg | pl-2005-06-fresh-arsenal-14 | RW/B+/8 → RW/B+/6
+Luis García | pl-2005-06-fresh-liverpool-17 | RW/B+/10 → RW/B+/7
+Aaron Lennon | pl-2005-06-fresh-tottenham-13 | RW/B+/7 → RW/B/8
+Aliaksandr Hleb | pl-2005-06-fresh-arsenal-15 | RW/B+/9 → RW/B/9
+David Bentley | pl-2005-06-fresh-blackburn-12 | RW/B+/6 → RW/B/10
+Shaun Wright-Phillips | pl-2005-06-fresh-chelsea-18 | RW/B-/12 → RW/B-/11
+Brett Emerton | pl-2005-06-fresh-blackburn-13 | RW/B/11 → RW/B-/12
+Kieron Dyer | pl-2005-06-fresh-newcastle-15 | RW/B-/14 → RW/C+/13
+Shaun Newton | pl-2005-06-fresh-westham-14 | RW/B-/13 → RW/C/14
+Robbie Keane | pl-2005-06-fresh-tottenham-14 | ST/A/5 → ST/A-/5
+Craig Bellamy | pl-2005-06-fresh-blackburn-14 | ST/A/6 → ST/A-/6
+Hernán Crespo | pl-2005-06-fresh-chelsea-20 | ST/A-/8 → ST/A-/7
+Michael Owen | pl-2005-06-fresh-newcastle-18 | ST/A-/10 → ST/B+/8
+Jermain Defoe | pl-2005-06-fresh-tottenham-16 | ST/B+/15 → ST/B+/9
+Marlon Harewood | pl-2005-06-fresh-westham-15 | ST/A-/11 → ST/B+/10
+Alan Shearer | pl-2005-06-fresh-newcastle-16 | ST/A-/7 → ST/B+/11
+Mido | pl-2005-06-fresh-tottenham-15 | ST/B+/14 → ST/B+/12
+Louis Saha | pl-2005-06-fresh-manutd-18 | ST/A-/9 → ST/B+/13
+Peter Crouch | pl-2005-06-fresh-liverpool-18 | ST/B+/12 → ST/B+/14
+Djibril Cissé | pl-2005-06-fresh-liverpool-20 | ST/B+/16 → ST/B/15
+Shola Ameobi | pl-2005-06-fresh-newcastle-17 | ST/B+/13 → ST/B/16
+Robin van Persie | pl-2005-06-fresh-arsenal-17 | ST/B+/17 → ST/B/17
+Bobby Zamora | pl-2005-06-fresh-westham-16 | ST/B+/19 → ST/B/18
+Shefki Kuqi | pl-2005-06-fresh-blackburn-15 | ST/B/21 → ST/B-/19
+Emmanuel Adebayor | pl-2005-06-fresh-arsenal-18 | ST/B+/18 → ST/B-/20
+Teddy Sheringham | pl-2005-06-fresh-westham-17 | ST/B/22 → ST/B-/21
+Paul Dickov | pl-2005-06-fresh-blackburn-16 | ST/B/23 → ST/B-/24
+Fernando Morientes | pl-2005-06-fresh-liverpool-19 | ST/B/20 → ST/B-/25
+포지션 변경(실제 해당 리그 시즌 기준):
+Tugay Kerimoğlu (pl-2005-06-fresh-blackburn-10): CM → DM
+Alan Smith (pl-2005-06-fresh-manutd-11): CM → DM
+Robbie Savage (pl-2005-06-fresh-blackburn-08): DM → CM
+Darren Fletcher (pl-2005-06-fresh-manutd-09): DM → CM
+Boudewijn Zenden (pl-2005-06-fresh-liverpool-13): CM → LW
+근거: Fletcher는 중앙의 활동형 미드필더, Smith는 Keane 공백 후 수비형 역할 시도; Tugay는 후방 배급, Savage는 활동형 중앙 파트너. Zenden은 직전 Boro에서 CM이었으나 Liverpool 초반 주로 좌측. Gerrard는 해당 시즌 우측, Gallas는 좌측, Cygan은 부상 공백기 좌측 수비로 유지. O'Shea는 후반기 중원도 수행했으나 시즌 전체 좌측 수비와 멀티 역할을 감안해 LB 유지. 전체 경기별 전술 슬롯의 전수 카운트는 미확인; 모호한 사례는 기존 분류와 당시 역할을 비교한 합리적 추정.
+신규 후보 데이터 (JSON 객체, tier/rank는 최종 목록과 동일):
+{"club":"arsenal","id":"pl-2005-06-fresh-arsenal-bergkamp","name":"Dennis Bergkamp","nameKo":"데니스 베르캄프","born":"1969-05-18","position":"ST","leagueStarts":8,"leagueAppearances":24,"leagueGoals":2,"leagueAssists":1,"sources":["https://www.11v11.com/teams/arsenal/tab/players/season/2006/comp/1//","https://fbref.com/en/players/d8703fda/Dennis-Bergkamp"],"reason":"4-4-2 연결형 공격수 후보. 24경기 8선발, 직전 시즌 리그 8골과 창출 기여. 노쇠 및 제한된 선발 반영.","nameOriginal":"Dennis Bergkamp","clubNameOriginal":"Arsenal FC","season":"2005-06","role":"backup","starts":8,"tier":"B-","rank":22}
+{"club":"westham","id":"pl-2005-06-fresh-westham-ashton","name":"Dean Ashton","nameKo":"딘 애슈턴","born":"1983-11-24","position":"ST","leagueStarts":9,"leagueAppearances":11,"leagueGoals":3,"leagueAssists":0,"sources":["https://fbref.com/en/squads/7c21e445/2005-2006/c9/West-Ham-United-Stats-Premier-League","https://www.11v11.com/players/dean-ashton-9899/","https://fbref.com/en/players/093e333b/Dean-Ashton"],"reason":"겨울 영입 후 11경기 9선발 3골. 2004-05 Norwich 16경기 7골, 2005-06 전반기 Championship 10골은 낮은 리그 수준을 감안. 두 공격 슬롯의 네 번째 후보.","nameOriginal":"Dean Ashton","clubNameOriginal":"West Ham United FC","season":"2005-06","role":"backup","starts":9,"tier":"B-","rank":23}
+{"club":"blackburn","id":"pl-2005-06-fresh-blackburn-mokoena","name":"Aaron Mokoena","nameKo":"아론 모코에나","born":"1980-11-25","position":"DM","leagueStarts":4,"leagueAppearances":22,"leagueGoals":0,"leagueAssists":0,"sources":["https://fbref.com/en/squads/e090f40b/2005-2006/c9/Blackburn-Rovers-Stats-Premier-League","https://www.11v11.com/players/aaron-mokoena-10550/"],"reason":"4선발·22경기. 수비형 중원 교체 자원, 수비도 커버. 교체 출전 빈도와 전술적 역할 때문에 명백한 후보 누락.","nameOriginal":"Aaron Mokoena","clubNameOriginal":"Blackburn Rovers","season":"2005-06","role":"backup","starts":4,"tier":"C+","rank":12}
+{"club":"westham","id":"pl-2005-06-fresh-westham-fletcher","name":"Carl Fletcher","nameKo":"칼 플레처","born":"1980-04-07","position":"DM","leagueStarts":6,"leagueAppearances":12,"leagueGoals":1,"leagueAssists":0,"sources":["https://fbref.com/en/squads/7c21e445/2005-2006/c9/West-Ham-United-Stats-Premier-League","https://www.footballsquads.co.uk/eng/2005-2006/faprem/westham.htm","https://www.westhamstats.info/westham.php?ham=2006&united=Premier_League_2005-06&west=4"],"reason":"12경기 6선발 1골; Mullins의 수비형 중원 백업으로 적격. Reo-Coker/Mark Noble의 CM 슬롯과 구분.","nameOriginal":"Carl Fletcher","clubNameOriginal":"West Ham United FC","season":"2005-06","role":"backup","starts":6,"tier":"C+","rank":11}
+제외 후보: 없음. 기존 낮은 출전의 후보도 실제 등록·출전 및 슬롯 적격이며 정원 초과 없음. 신규 선수는 명확한 교체·백업 슬롯만 보강, 전체 선수단 재구축하지 않음. 신규 ID는 시즌 스코프 안정 ID로 제안·확정하며 기존 전역 신원 연결 시 이름+생년월일을 확인하고 중복 프로필 금지.
+감독 확정 목록(팀/ID/이름/순위/티어, 실제 지휘 경기 및 정성 근거):
+chelsea | m-club-b66b6977e5e3ad7d | José Mourinho | 1 | S | 38경기 29승 4무 5패 91점 72득점 22실점 | 4-3-3, Makélélé 축의 균형과 측면 압박; 개막 9연승, 91점, 22실점. 투자 규모와 높은 기대치에도 시즌 전체 지배력과 운영 우수. | old integrated S/1 | bestManager=true
+blackburn | m-club-630b206aa0acfe91 | Mark Hughes | 2 | A+ | 38경기 19승 6무 13패 63점 51득점 42실점 | 이전 시즌 강등권 경쟁 전력에서 63점 6위. 제한된 자원으로 Bellamy·Pedersen 중심 공격, 강한 중원 조직·선수 관리. 기대 대비 탁월. | old integrated A+/3 | bestManager=false
+liverpool | m-club-3c642ee6594eb715 | Rafael Benítez | 3 | A+ | 38경기 25승 7무 6패 82점 57득점 25실점 | 전년 58점에서 82점, 25실점. Reina·Sissoko 활용 및 Gerrard 우측 배치로 구조 개선; 우승권 경쟁에 근접. | old integrated A+/2 | bestManager=false
+tottenham | m-club-1da07c9719411df2 | Martin Jol | 4 | A | 38경기 18승 11무 9패 65점 53득점 38실점 | 65점 5위, 최종일까지 4위 경쟁. Carrick, Lennon, Dawson 등 성장과 균형 잡힌 4-4-2. | old integrated A/4 | bestManager=false
+manutd | m-club-f42203d1c64eb984 | Alex Ferguson | 5 | A | 38경기 25승 8무 5패 83점 72득점 34실점 | 83점·72득점, Rooney와 Ronaldo의 성장 및 후반기 반등. 중원 공백과 전반기 기복, 우승 기대 미달. | old integrated A/5 | bestManager=false
+westham | m-club-71b023adcd1233fb | Alan Pardew | 6 | A | 38경기 16승 7무 15패 55점 52득점 55실점 | 승격팀 55점·9위, Benayoun·Reo-Coker·Harewood 등의 기용과 공격적 접근. 수비 55실점 한계. | old integrated A/6 | bestManager=false
+newcastle | m-club-ebb702a5820a661e | Glenn Roeder | 7 | A | 15경기 10승 2무 3패 32점 27득점 14실점 | 15경기 32점, 15위에서 7위로 반등. 선수단 안정과 결과 개선; 단기 표본 제한. 국내 11경기 하한 충족. | old integrated A/7 | bestManager=false
+arsenal | m-club-2ef183724fd883c1 | Arsène Wenger | 8 | B+ | 38경기 20승 7무 11패 67점 68득점 31실점 | Vieira 이탈·수비 부상 속 67점 4위. Fàbregas 육성과 공격 생산성은 인정, 원정 및 리그 꾸준함 부족. | old integrated B+/8 | bestManager=false
+newcastle | m-club-31ce9acaa54e2076 | Graeme Souness | 9 | C- | 23경기 7승 5무 11패 26점 20득점 28실점 | 23경기 26점, 20득점 28실점. Owen 부상 등 감안해도 투자 대비 경기력·공격조직 부진 및 15위 경질. | old integrated C-/9 | bestManager=false
+감독 적용: evaluations 및 manager-assessments edition rankings 모두 9명 동기화, 각 id/team/rank/tier/status/reason/tactic/sources/bestManager 기록. tactic은 각 위 근거에 명시된 확인 가능한 전술 내용만 사용, 없는 경우 미확인 표기. 감독 match attribution 원본은 그대로 보존. 국내 11경기 이상 기준: Roeder 15, Souness 23, 나머지 38. Alan Shearer는 보조 역할로 별도 지휘 평가 추가하지 않음.
+대표 포메이션 4-4-2 (일반적 리그 전술 대표형, 시즌 전체 사용 빈도 정량 검증 없음). Best XI(전술 슬롯 | 선수 ID | 이름):
+GK | pl-2005-06-fresh-chelsea-01 | Petr Čech
+CB | pl-2005-06-fresh-chelsea-03 | John Terry
+CB | pl-2005-06-fresh-liverpool-03 | Jamie Carragher
+LB | pl-2005-06-fresh-chelsea-06 | William Gallas
+RB | pl-2005-06-fresh-manutd-07 | Gary Neville
+DM | pl-2005-06-fresh-chelsea-10 | Claude Makélélé
+CM | pl-2005-06-fresh-chelsea-12 | Frank Lampard
+LW | pl-2005-06-fresh-chelsea-17 | Joe Cole
+RW | pl-2005-06-fresh-liverpool-16 | Steven Gerrard
+ST | pl-2005-06-fresh-arsenal-16 | Thierry Henry
+ST | pl-2005-06-fresh-manutd-16 | Wayne Rooney
+Best Manager: José Mourinho | m-club-b66b6977e5e3ad7d | S | rank 1.
+Competition Top Class 45명: S/A+/A/A- 전원. 신규 자격 5, 자격 상실 7. 모든 최종 상위 선수의 대회 출처 자격 확정 목록:
+pl-2005-06-fresh-chelsea-01 | Petr Čech | 1982-05-20 | GK | S | 1
+pl-2005-06-fresh-newcastle-01 | Shay Given | 1976-04-20 | GK | A+ | 2
+pl-2005-06-fresh-arsenal-01 | Jens Lehmann | 1969-11-10 | GK | A+ | 3
+pl-2005-06-fresh-manutd-01 | Edwin van der Sar | 1970-10-29 | GK | A+ | 4
+pl-2005-06-fresh-liverpool-01 | Pepe Reina | 1982-08-31 | GK | A+ | 5
+pl-2005-06-fresh-blackburn-01 | Brad Friedel | 1971-05-18 | GK | A | 6
+pl-2005-06-fresh-tottenham-01 | Paul Robinson | 1979-10-15 | GK | A- | 7
+pl-2005-06-fresh-chelsea-03 | John Terry | 1980-12-07 | CB | S | 1
+pl-2005-06-fresh-liverpool-03 | Jamie Carragher | 1978-01-28 | CB | A+ | 2
+pl-2005-06-fresh-manutd-02 | Rio Ferdinand | 1978-11-07 | CB | A+ | 3
+pl-2005-06-fresh-arsenal-02 | Kolo Touré | 1981-03-19 | CB | A | 4
+pl-2005-06-fresh-chelsea-04 | Ricardo Carvalho | 1978-05-18 | CB | A | 5
+pl-2005-06-fresh-liverpool-04 | Sami Hyypiä | 1973-10-07 | CB | A | 6
+pl-2005-06-fresh-tottenham-02 | Ledley King | 1980-10-12 | CB | A | 7
+pl-2005-06-fresh-arsenal-04 | Sol Campbell | 1974-09-18 | CB | A- | 8
+pl-2005-06-fresh-chelsea-06 | William Gallas | 1977-08-17 | LB | A+ | 1
+pl-2005-06-fresh-arsenal-06 | Ashley Cole | 1980-12-20 | LB | A- | 2
+pl-2005-06-fresh-liverpool-06 | John Arne Riise | 1980-09-24 | LB | A- | 3
+pl-2005-06-fresh-manutd-07 | Gary Neville | 1975-02-18 | RB | A | 1
+pl-2005-06-fresh-liverpool-08 | Steve Finnan | 1976-04-24 | RB | A | 2
+pl-2005-06-fresh-arsenal-07 | Lauren | 1977-01-19 | RB | A- | 3
+pl-2005-06-fresh-chelsea-10 | Claude Makélélé | 1973-02-18 | DM | S | 1
+pl-2005-06-fresh-liverpool-10 | Xabi Alonso | 1981-11-25 | DM | A | 2
+pl-2005-06-fresh-tottenham-08 | Michael Carrick | 1981-07-28 | DM | A | 3
+pl-2005-06-fresh-arsenal-09 | Gilberto Silva | 1976-10-07 | DM | A- | 4
+pl-2005-06-fresh-chelsea-12 | Frank Lampard | 1978-06-20 | CM | S | 1
+pl-2005-06-fresh-chelsea-13 | Michael Essien | 1982-12-03 | CM | A | 2
+pl-2005-06-fresh-arsenal-10 | Cesc Fàbregas | 1987-05-04 | CM | A- | 3
+pl-2005-06-fresh-manutd-10 | Paul Scholes | 1974-11-16 | CM | A- | 4
+pl-2005-06-fresh-chelsea-15 | Arjen Robben | 1984-01-23 | LW | A | 1
+pl-2005-06-fresh-manutd-12 | Ryan Giggs | 1973-11-29 | LW | A | 2
+pl-2005-06-fresh-arsenal-12 | Robert Pirès | 1973-10-29 | LW | A- | 3
+pl-2005-06-fresh-arsenal-13 | José Antonio Reyes | 1983-09-01 | LW | A- | 4
+pl-2005-06-fresh-blackburn-11 | Morten Gamst Pedersen | 1981-09-08 | LW | A- | 5
+pl-2005-06-fresh-chelsea-16 | Damien Duff | 1979-03-02 | LW | A- | 6
+pl-2005-06-fresh-liverpool-16 | Steven Gerrard | 1980-05-30 | RW | S | 1
+pl-2005-06-fresh-manutd-14 | Cristiano Ronaldo | 1985-02-05 | RW | A+ | 2
+pl-2005-06-fresh-chelsea-17 | Joe Cole | 1981-11-08 | RW | A+ | 3
+pl-2005-06-fresh-arsenal-16 | Thierry Henry | 1977-08-17 | ST | S | 1
+pl-2005-06-fresh-manutd-16 | Wayne Rooney | 1985-10-24 | ST | A+ | 2
+pl-2005-06-fresh-manutd-17 | Ruud van Nistelrooy | 1976-07-01 | ST | A+ | 3
+pl-2005-06-fresh-chelsea-19 | Didier Drogba | 1978-03-11 | ST | A | 4
+pl-2005-06-fresh-tottenham-14 | Robbie Keane | 1980-07-08 | ST | A- | 5
+pl-2005-06-fresh-blackburn-14 | Craig Bellamy | 1979-07-13 | ST | A- | 6
+pl-2005-06-fresh-chelsea-20 | Hernán Crespo | 1975-07-05 | ST | A- | 7
+World 후보 대회 출처 자격 신규 진입:
+pl-2005-06-fresh-arsenal-04 | Sol Campbell | 1974-09-18 | CB | A- | 8
+pl-2005-06-fresh-arsenal-06 | Ashley Cole | 1980-12-20 | LB | A- | 2
+pl-2005-06-fresh-liverpool-06 | John Arne Riise | 1980-09-24 | LB | A- | 3
+pl-2005-06-fresh-arsenal-07 | Lauren | 1977-01-19 | RB | A- | 3
+pl-2005-06-fresh-arsenal-12 | Robert Pirès | 1973-10-29 | LW | A- | 3
+World 후보 대회 출처 자격 상실(다른 대회 자격 및 독립 World 평가 보존):
+pl-2005-06-fresh-blackburn-02 | Ryan Nelsen | 1977-10-18 | CB | B+ | 9
+pl-2005-06-fresh-chelsea-08 | Paulo Ferreira | 1979-01-18 | RB | B+ | 5
+pl-2005-06-fresh-westham-13 | Yossi Benayoun | 1980-05-05 | RW | B+ | 5
+pl-2005-06-fresh-newcastle-18 | Michael Owen | 1979-12-14 | ST | B+ | 8
+pl-2005-06-fresh-westham-15 | Marlon Harewood | 1979-08-25 | ST | B+ | 10
+pl-2005-06-fresh-newcastle-16 | Alan Shearer | 1970-08-13 | ST | B+ | 11
+pl-2005-06-fresh-manutd-18 | Louis Saha | 1978-08-08 | ST | B+ | 13
+World 연계 규칙: world-index의 2005-06 공개 World 후보/선정 배열과 meta의 기존 대회 동기화 패턴 확인. 모든 위 상위 선수의 sourceId/name/born/position/competitionTier/competitionRank/qualified를 반영하고, 동일 시즌의 독립 World grade가 존재하는 경우 기존 ID로 연결; 없는 경우 pending_independent_world_rating 또는 pending_world_identity_or_rating_review로 기록. 압축 World 전체 등급은 여기서 직접 해제해 대조하지 않았으므로 등급 유무 추정·신규 등급 발급 금지. 자격 상실은 이번 대회 source만 qualified=false로 기록하며 다른 대회 및 독립 World 선정은 유지. 기존 World 등급, 순위, Best XI, Hall of Fame 및 감독 통합값을 수정하지 말 것.
+주요 판단: Čech는 2004-05 24클린시트와 2005-06의 상위 개인 수준을 가중하여 Given(PFA 2005-06 선정)보다 근소 우위. Reina는 20클린시트 공식 골든글러브 및 직전 Villarreal 활약으로 A+. Lehmann은 38경기 안정성, Van der Sar는 Fulham 이력까지 반영. Terry는 2004-05 및 2005-06 최고의 수비수, Carragher는 당해 PFA와 압박·수비 조율을 Rio보다 근소 우위로 보되 Rio도 A+. Ashley Cole은 이전 2시즌 고점에도 당해 9선발로 A-; Gallas는 실전 좌측 역할과 PFA 선정. Neville은 Finnan보다 직전 두 시즌의 높은 평가 및 공격 조율을 근소 우선. Makelele의 포지션 수행은 세계 최상급(S); Alonso와 Carrick은 창출·템포 제어의 A. Lampard 16골·8도움과 3시즌 안정성, Gerrard PFA 올해의 선수 및 우측 영향력, Henry 27골 득점왕·FWA 수상은 S. Ronaldo와 Joe Cole은 동시대 PFA로 A+, 양 측면 가능한 Cole을 LW 슬롯에 두어 Gerrard RW와 Makelele-Lampard 조합 유지. Rooney는 16골·9도움 및 PFA 영플레이어로 A+, Van Nistelrooy 21골 역시 A+이나 Henry와의 전술 궁합·연계로 Rooney XI. Drogba 12골·11도움 A, Keane/Bellamy/Crespo A-; Owen은 10선발 및 Shearer의 당해 생산력 감소, Saha의 제한 출전, Harewood의 상위 비교를 반영해 B+. Pedersen은 9골·5도움 및 동시대 평가 A-; Pirès와 Reyes는 전년 생산성과 당해 창출 반영 A-. 감독 Hughes의 저자원 6위는 탁월하나 Mourinho의 절대적 경기 수준과 지속성 우선. Benítez의 24점 개선 A+; Roeder의 반등 A이나 15경기 표본; Souness는 투입 자원 및 23경기 결과 대비 C-.
+실제 확인한 공통 출처 URL:
+2005-06 PL 공식 시즌 결산: https://www.premierleague.com/en/news/693633
+2005-06 PFA 올해의 선수·베스트팀 동시대 보도: https://www.theguardian.com/football/2006/apr/24/newsstory.premierleague200506
+PL 2005-06 선수 통계: https://fbref.com/en/comps/9/2005-2006/stats/2005-2006-Premier-League-Stats
+2005-06 순위 및 경기 결과: https://www.rsssf.org/tablese/eng06.html
+UEFA 2006-07 실제 UEFA Cup 참가 및 Intertoto 승계: https://www.uefa.com/uefaeuropaleague/news/01b7-0e6d93937c58-f3f60397be3c-1000--titans-primed-for-uefa-cup-action/
+2006-07 잉글랜드 유럽 대항전 실제 참가: https://coeffarchive.com/country/england/2006-2007/
+2004-05 PL 선수 기록: https://fbref.com/en/comps/9/2004-2005/stats/2004-2005-Premier-League-Stats
+2003-04 및 2004-05 PFA 선정 참고: https://en.wikipedia.org/wiki/PFA_Team_of_the_Year_%282000s%29
+골든글러브 공식 기록: https://www.premierleague.com/en/news/1206130/1000
+Blackburn Hughes 동시대 평가: https://www.theguardian.com/football/2006/apr/15/sport.comment3
+Pedersen 동시대 평가: https://www.theguardian.com/football/2006/jan/02/match.sport5
+Newcastle Souness 경질: https://www.uefa.com/news-media/news/01b2-0f8484c28e96-7c5c7fd7501b-1000--newcastle-sack-souness/
+Roeder의 당시 재임 및 반등: https://www.newcastleunited.com/en/news/glenn-roeder-1955-2021
+West Ham Pardew 구단 기록: https://www.whufc.com/en/the-club/history/managers/alan-pardew
+Gerrard 우측 배치 2005년 동시대 기사: https://www.irishtimes.com/sport/benitez-believes-gerrard-is-the-right-man-for-job-1.513363
+Manchester United O'Shea 후반기 중원 기용: https://www.irishtimes.com/sport/soccer/o-shea-keen-for-midfield-role-1.1187292
+Smith 및 Fletcher 중원 전술: https://www.theguardian.com/football/2005/oct/31/sport.comment
+Zenden 직전 시즌과 Liverpool 초기 역할: https://en.wikipedia.org/wiki/Boudewijn_Zenden
+Arsenal Cygan 등의 선발과 주 포지션 참고: https://11footy.com/teams/arsenal?season=2005&tab=squad
+Arsenal 시즌별 선발 명세: https://www.11v11.com/teams/arsenal/tab/players/season/2006/comp/1//
+Chelsea/United 동시대 선발 명세: https://www.bounder.friardale.co.uk/Results/2005.htm
+West Ham 2005-06 선수 통계: https://fbref.com/en/squads/7c21e445/2005-2006/c9/West-Ham-United-Stats-Premier-League
+Blackburn 2005-06 선수 통계: https://fbref.com/en/squads/e090f40b/2005-2006/c9/Blackburn-Rovers-Stats-Premier-League
+Arsenal 2005-06 선수 통계: https://fbref.com/en/squads/18bb7c10/2005-2006/c9/Arsenal-Stats-Premier-League
+Dennis Bergkamp: https://www.11v11.com/teams/arsenal/tab/players/season/2006/comp/1//
+Dennis Bergkamp: https://fbref.com/en/players/d8703fda/Dennis-Bergkamp
+Dean Ashton: https://fbref.com/en/squads/7c21e445/2005-2006/c9/West-Ham-United-Stats-Premier-League
+Dean Ashton: https://www.11v11.com/players/dean-ashton-9899/
+Dean Ashton: https://fbref.com/en/players/093e333b/Dean-Ashton
+Aaron Mokoena: https://fbref.com/en/squads/e090f40b/2005-2006/c9/Blackburn-Rovers-Stats-Premier-League
+Aaron Mokoena: https://www.11v11.com/players/aaron-mokoena-10550/
+Carl Fletcher: https://fbref.com/en/squads/7c21e445/2005-2006/c9/West-Ham-United-Stats-Premier-League
+Carl Fletcher: https://www.footballsquads.co.uk/eng/2005-2006/faprem/westham.htm
+Carl Fletcher: https://www.westhamstats.info/westham.php?ham=2006&united=Premier_League_2005-06&west=4
+수정 전담 GPT 지시: 1. 최신 main과 본 확정 변경 대조. 2. 위 전체 확정 선수 tier/rank/position 및 감독 값만 반영, 재평가 금지. 3. 후보 메타 count 및 Best XI, 관리자 edition rankings와 파생 선수 디렉터리·World 출처 자격 메타데이터 동기화. 4. 기존 정상 데이터·다른 시즌·다른 대회 및 독립 World 평가 보호. 5. ID/티어/연속 포지션 순위/팀당 최대 22명/Best XI 11명 중복 없음/감독 자격 및 정합성 검증. 6. 저장소 테스트. 7. 커밋과 PR. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 main과 배포 결과, 영수증 sourceBlobSha 대조. 이 결과 보관 작업 자체는 main 변경, 테스트, PR, 병합, 배포를 하지 않는다.
