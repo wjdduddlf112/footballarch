@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Mark only the checked-out repository as safe for container Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install pinned browser test dependency outside repository
         run: npm install --prefix /tmp/football-archive-browser --no-save --no-package-lock playwright@1.56.1
       - name: Start local site
