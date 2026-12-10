@@ -1,0 +1,379 @@
+STATUS: COMPLETE
+대회: Bundesliga (bundesliga)
+시즌: 2024-25
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+실제 수정 대상: data/bundesliga-2024-25.json (players, meta, bestXi), data/managers/bundesliga-2024-25.json (evaluations), data/manager-assessments.json (editions["bundesliga-2024-25"]만), data/world-index.json (meta.pendingCompetitionCandidateSync["bundesliga-2024-25"] 및 필요한 competition source 자격 메타데이터만). data/player-master.json, data/manager-master.json은 신원 보호·조회용; World 독립 평가 및 world-candidate-ratings.json.gz의 통합 worldTier는 변경 금지. 파생 데이터는 기존 생성·동기화 규칙에 따라 처리.
+선수 전체 136, 평가 완료 136, 유지 40, 변경 96, 추가 0, 제외 0, 미평가 0. 티어 변경 39, 순위 변경 86, 주포지션 변경 0. 감독 적격 8/8 완료, 기존 통합 초안 대비 유지 3, 변경 5, 시즌 파일 최초 평가 8, 제외 1(적격 대상 밖), 미평가 0.
+구단별 선수: {"mainz":16,"dortmund":20,"leverkusen":19,"stuttgart":21,"bayern":20,"freiburg":20,"frankfurt":20}.
+티어 분포: {"A":14,"A-":29,"B+":31,"B":23,"B-":16,"C+":7,"C":3,"A+":10,"S":3}.
+평가 방법: 2024-25 개인 경기력 및 기록 60%, 2023-24 30%, 2022-23 10%의 정성적 상대 비교. 현 시즌의 포지션별 역할·출전·득점·창출·수비·전술 기여와 공식/Opta/동료 투표, 이전 시즌의 실제 기록 및 역할을 함께 고려했다. 기록 없는 이전 시즌을 0점 처리하지 않았고 허구의 수치 평점을 부여하지 않았다. 2025-26 경기력은 사용하지 않았다. 모든 선수를 개별로 3시즌 경기별 자료까지 교차 검증하지는 않았으며, 저장소의 출전 기록은 원자료 링크가 있는 참고 초안으로 사용하였다. 순위는 동일 포지션 내 연속 정수(티어 우선, 경기력·역할·지속성으로 동률 해소).
+대상 구단: Bayern, Leverkusen, Frankfurt, Dortmund (UCL), Freiburg와 Stuttgart (UEL; Stuttgart는 DFB-Pokal 경로), Mainz (UECL). Leipzig/Bremen 등 비적격.
+후보/포지션: 기존 136명 유지. 팀별 최대 22명 및 시즌 중 주전 교체·전술 슬롯별 백업 허용을 적용. Mainz의 LW/RW 미충원 유지(3-4-2-1), Stuttgart의 GK 백업 무출전자는 추가하지 않음. Marmoush/Malen/Rouault 등 겨울 이적 선수는 실제 해당 시즌 적격 구단에서 유의미하게 출전했으므로 유지; 이적 후 경기력은 해당 대회 시즌 직접 기여로 합산하지 않음. Nkounkou, Matanovic, Reyna, Manzambi, Widmer, Hong, Keitel, Bruun Larsen, Touré는 낮은 선발 횟수에도 슬롯별 실출전 백업으로 유지. Grimaldo/Mwene/Frimpong/Caci 등 윙백은 기존 LB/RB 플랫폼 분류 유지(실제 전술 역할 LWB/RWB). Guerreiro는 다기능 풀백, Mukiele는 백3 우측 CB, Theate는 왼쪽 CB, Hendriks는 좌측 수비 로테이션, Sano는 DM, Kimmich는 더블 피벗의 빌드업 CM, Emre Can은 해당 시즌 CB 역할 기준. 포지션 변경 없음. 신규 데이터 없음, 후보 제외 없음.
+[전체 확정 선수: position | rank | tier | id | name]
+GK | 1 | A | bundesliga-2024-mainz-robinzentner | Robin Zentner
+GK | 2 | A | bundesliga-2024-dortmund-gregorkobel | Gregor Kobel
+GK | 3 | A- | bundesliga-2024-leverkusen-lukashradecky | Lukáš Hrádecký
+GK | 4 | A- | bundesliga-2024-stuttgart-alexandernubel | Alexander Nübel
+GK | 5 | A- | bundesliga-2024-bayern-manuelneuer | Manuel Neuer
+GK | 6 | A- | bundesliga-2024-freiburg-noahatubolu | Noah Atubolu
+GK | 7 | B+ | bundesliga-2024-frankfurt-kevintrapp | Kevin Trapp
+GK | 8 | B | bundesliga-2024-frankfurt-kauasantos | Kauã Santos
+GK | 9 | B- | bundesliga-2024-bayern-jonasurbig | Jonas Urbig
+GK | 10 | B- | bundesliga-2024-leverkusen-matejkovar | Matěj Kovář
+GK | 11 | B- | bundesliga-2024-freiburg-florianmuller | Florian Müller
+GK | 12 | C+ | bundesliga-2024-dortmund-alexandermeyer | Alexander Meyer
+GK | 13 | C | bundesliga-2024-mainz-lasserie | Lasse Rieß
+CB | 1 | A+ | bundesliga-2024-leverkusen-jonathantah | Jonathan Tah
+CB | 2 | A+ | bundesliga-2024-bayern-dayotupamecano | Dayot Upamecano
+CB | 3 | A+ | bundesliga-2024-dortmund-nicoschlotterbeck | Nico Schlotterbeck
+CB | 4 | A | bundesliga-2024-leverkusen-pierohincapie | Piero Hincapié
+CB | 5 | A- | bundesliga-2024-leverkusen-edmondtapsoba | Edmond Tapsoba
+CB | 6 | A- | bundesliga-2024-bayern-kimminjae | Kim Min-jae
+CB | 7 | A- | bundesliga-2024-frankfurt-robinkoch | Robin Koch
+CB | 8 | A- | bundesliga-2024-frankfurt-arthurtheate | Arthur Theate
+CB | 9 | A- | bundesliga-2024-freiburg-philipplienhart | Philipp Lienhart
+CB | 10 | A- | bundesliga-2024-freiburg-matthiasginter | Matthias Ginter
+CB | 11 | A- | bundesliga-2024-dortmund-waldemaranton | Waldemar Anton
+CB | 12 | B+ | bundesliga-2024-frankfurt-tuta | Tuta
+CB | 13 | B+ | bundesliga-2024-stuttgart-julianchabot | Julian Chabot
+CB | 14 | B+ | bundesliga-2024-mainz-dominikkohr | Dominik Kohr
+CB | 15 | B+ | bundesliga-2024-dortmund-emrecan | Emre Can
+CB | 16 | B+ | bundesliga-2024-mainz-dannydacosta | Danny da Costa
+CB | 17 | B+ | bundesliga-2024-bayern-ericdier | Eric Dier
+CB | 18 | B | bundesliga-2024-mainz-moritzjenz | Moritz Jenz
+CB | 19 | B | bundesliga-2024-stuttgart-anthonyrouault | Anthony Rouault
+CB | 20 | B | bundesliga-2024-frankfurt-nnamdicollins | Nnamdi Collins
+CB | 21 | B | bundesliga-2024-mainz-stefanbell | Stefan Bell
+CB | 22 | B | bundesliga-2024-freiburg-maxrosenfelder | Max Rosenfelder
+CB | 23 | B | bundesliga-2024-dortmund-niklassule | Niklas Süle
+CB | 24 | B | bundesliga-2024-leverkusen-nordimukiele | Nordi Mukiele
+CB | 25 | B- | bundesliga-2024-stuttgart-finnjeltsch | Finn Jeltsch
+CB | 26 | B- | bundesliga-2024-stuttgart-anriechase | Anrie Chase
+LB | 1 | A+ | bundesliga-2024-leverkusen-alejandrogrimaldo | Alejandro Grimaldo
+LB | 2 | A | bundesliga-2024-stuttgart-maximilianmittelstadt | Maximilian Mittelstädt
+LB | 3 | A | bundesliga-2024-bayern-alphonsodavies | Alphonso Davies
+LB | 4 | A- | bundesliga-2024-frankfurt-nathanielbrown | Nathaniel Brown
+LB | 5 | A- | bundesliga-2024-mainz-phillippmwene | Phillipp Mwene
+LB | 6 | B+ | bundesliga-2024-dortmund-ramybensebaini | Ramy Bensebaini
+LB | 7 | B+ | bundesliga-2024-bayern-raphaelguerreiro | Raphaël Guerreiro
+LB | 8 | B+ | bundesliga-2024-freiburg-christiangunter | Christian Günter
+LB | 9 | B | bundesliga-2024-dortmund-danielsvensson | Daniel Svensson
+LB | 10 | B | bundesliga-2024-stuttgart-ramonhendriks | Ramon Hendriks
+LB | 11 | B- | bundesliga-2024-frankfurt-nielsnkounkou | Niels Nkounkou
+LB | 12 | B- | bundesliga-2024-freiburg-jordymakengo | Jordy Makengo
+RB | 1 | A+ | bundesliga-2024-leverkusen-jeremiefrimpong | Jeremie Frimpong
+RB | 2 | A- | bundesliga-2024-mainz-anthonycaci | Anthony Caci
+RB | 3 | A- | bundesliga-2024-dortmund-julianryerson | Julian Ryerson
+RB | 4 | A- | bundesliga-2024-frankfurt-rasmuskristensen | Rasmus Kristensen
+RB | 5 | B+ | bundesliga-2024-bayern-konradlaimer | Konrad Laimer
+RB | 6 | B+ | bundesliga-2024-freiburg-lukaskubler | Lukas Kübler
+RB | 7 | B | bundesliga-2024-bayern-josipstanisic | Josip Stanišić
+RB | 8 | B | bundesliga-2024-stuttgart-joshavagnoman | Josha Vagnoman
+RB | 9 | B | bundesliga-2024-freiburg-kiliannsildillia | Kiliann Sildillia
+RB | 10 | B- | bundesliga-2024-stuttgart-leonidasstergiou | Leonidas Stergiou
+RB | 11 | B- | bundesliga-2024-mainz-silvanwidmer | Silvan Widmer
+RB | 12 | B- | bundesliga-2024-dortmund-yancouto | Yan Couto
+RB | 13 | B- | bundesliga-2024-leverkusen-arthur | Arthur
+DM | 1 | A+ | bundesliga-2024-leverkusen-granitxhaka | Granit Xhaka
+DM | 2 | A- | bundesliga-2024-mainz-kaishusano | Kaishu Sano
+DM | 3 | A- | bundesliga-2024-freiburg-maximilianeggestein | Maximilian Eggestein
+DM | 4 | B+ | bundesliga-2024-stuttgart-atakankarazor | Atakan Karazor
+DM | 5 | B+ | bundesliga-2024-frankfurt-ellyesskhiri | Ellyes Skhiri
+DM | 6 | B+ | bundesliga-2024-dortmund-felixnmecha | Felix Nmecha
+DM | 7 | B+ | bundesliga-2024-bayern-aleksandarpavlovic | Aleksandar Pavlović
+DM | 8 | B | bundesliga-2024-bayern-joaopalhinha | João Palhinha
+DM | 9 | B | bundesliga-2024-freiburg-nicolashofler | Nicolas Höfler
+DM | 10 | C+ | bundesliga-2024-stuttgart-yannikkeitel | Yannik Keitel
+CM | 1 | S | bundesliga-2024-bayern-joshuakimmich | Joshua Kimmich
+CM | 2 | A | bundesliga-2024-mainz-nadiemamiri | Nadiem Amiri
+CM | 3 | A | bundesliga-2024-stuttgart-angelostiller | Angelo Stiller
+CM | 4 | A- | bundesliga-2024-dortmund-pascalgro | Pascal Groß
+CM | 5 | A- | bundesliga-2024-frankfurt-hugolarsson | Hugo Larsson
+CM | 6 | A- | bundesliga-2024-leverkusen-exequielpalacios | Exequiel Palacios
+CM | 7 | B+ | bundesliga-2024-leverkusen-robertandrich | Robert Andrich
+CM | 8 | B+ | bundesliga-2024-leverkusen-aleixgarcia | Aleix García
+CM | 9 | B+ | bundesliga-2024-bayern-leongoretzka | Leon Goretzka
+CM | 10 | B+ | bundesliga-2024-dortmund-marcelsabitzer | Marcel Sabitzer
+CM | 11 | B+ | bundesliga-2024-freiburg-patrickosterhage | Patrick Osterhage
+CM | 12 | C+ | bundesliga-2024-frankfurt-oscarhjlund | Oscar Højlund
+CM | 13 | C+ | bundesliga-2024-freiburg-johanmanzambi | Johan Manzambi
+CAM | 1 | S | bundesliga-2024-leverkusen-florianwirtz | Florian Wirtz
+CAM | 2 | A+ | bundesliga-2024-bayern-jamalmusiala | Jamal Musiala
+CAM | 3 | A | bundesliga-2024-dortmund-julianbrandt | Julian Brandt
+CAM | 4 | A- | bundesliga-2024-mainz-leejaesung | Lee Jae-sung
+CAM | 5 | A- | bundesliga-2024-mainz-paulnebel | Paul Nebel
+CAM | 6 | A- | bundesliga-2024-stuttgart-enzomillot | Enzo Millot
+CAM | 7 | B+ | bundesliga-2024-frankfurt-mariogotze | Mario Götze
+CAM | 8 | B+ | bundesliga-2024-bayern-thomasmuller | Thomas Müller
+CAM | 9 | B | bundesliga-2024-leverkusen-amineadli | Amine Adli
+CAM | 10 | B | bundesliga-2024-frankfurt-canuzun | Can Uzun
+CAM | 11 | B- | bundesliga-2024-freiburg-merlinrohl | Merlin Röhl
+CAM | 12 | B- | bundesliga-2024-stuttgart-fabianrieder | Fabian Rieder
+CAM | 13 | C+ | bundesliga-2024-mainz-honghyunseok | Hong Hyun-seok
+CAM | 14 | C | bundesliga-2024-dortmund-giovannireyna | Giovanni Reyna
+LW | 1 | A | bundesliga-2024-freiburg-vincenzogrifo | Vincenzo Grifo
+LW | 2 | A- | bundesliga-2024-bayern-leroysane | Leroy Sané
+LW | 3 | B+ | bundesliga-2024-bayern-kingsleycoman | Kingsley Coman
+LW | 4 | B+ | bundesliga-2024-dortmund-jamiegittens | Jamie Gittens
+LW | 5 | B+ | bundesliga-2024-stuttgart-chrisfuhrich | Chris Führich
+LW | 6 | B | bundesliga-2024-frankfurt-fareschaibi | Farès Chaïbi
+LW | 7 | B | bundesliga-2024-frankfurt-jeanmatteobahoya | Jean-Mattéo Bahoya
+LW | 8 | B- | bundesliga-2024-leverkusen-martinterrier | Martin Terrier
+RW | 1 | A+ | bundesliga-2024-bayern-michaelolise | Michael Olise
+RW | 2 | A | bundesliga-2024-freiburg-ritsudoan | Ritsu Dōan
+RW | 3 | A- | bundesliga-2024-dortmund-karimadeyemi | Karim Adeyemi
+RW | 4 | B+ | bundesliga-2024-dortmund-donyellmalen | Donyell Malen
+RW | 5 | B+ | bundesliga-2024-bayern-sergegnabry | Serge Gnabry
+RW | 6 | B+ | bundesliga-2024-frankfurt-ansgarknauff | Ansgar Knauff
+RW | 7 | B+ | bundesliga-2024-stuttgart-jamieleweling | Jamie Leweling
+RW | 8 | B | bundesliga-2024-leverkusen-nathantella | Nathan Tella
+RW | 9 | B | bundesliga-2024-freiburg-erendinkci | Eren Dinkçi
+RW | 10 | B- | bundesliga-2024-stuttgart-jacobbruunlarsen | Jacob Bruun Larsen
+ST | 1 | S | bundesliga-2024-bayern-harrykane | Harry Kane
+ST | 2 | A+ | bundesliga-2024-dortmund-serhouguirassy | Serhou Guirassy
+ST | 3 | A+ | bundesliga-2024-frankfurt-omarmarmoush | Omar Marmoush
+ST | 4 | A | bundesliga-2024-frankfurt-hugoekitike | Hugo Ekitiké
+ST | 5 | A | bundesliga-2024-leverkusen-patrikschick | Patrik Schick
+ST | 6 | A | bundesliga-2024-mainz-jonathanburkardt | Jonathan Burkardt
+ST | 7 | A | bundesliga-2024-stuttgart-ermedindemirovic | Ermedin Demirović
+ST | 8 | A- | bundesliga-2024-stuttgart-denizundav | Deniz Undav
+ST | 9 | A- | bundesliga-2024-leverkusen-victorboniface | Victor Boniface
+ST | 10 | A- | bundesliga-2024-stuttgart-nickwoltemade | Nick Woltemade
+ST | 11 | B+ | bundesliga-2024-dortmund-maximilianbeier | Maximilian Beier
+ST | 12 | B | bundesliga-2024-freiburg-lucasholer | Lucas Höler
+ST | 13 | B | bundesliga-2024-freiburg-michaelgregoritsch | Michael Gregoritsch
+ST | 14 | B- | bundesliga-2024-freiburg-junioradamu | Junior Adamu
+ST | 15 | C+ | bundesliga-2024-mainz-armindosieb | Armindo Sieb
+ST | 16 | C+ | bundesliga-2024-stuttgart-elbilaltoure | El Bilal Touré
+ST | 17 | C | bundesliga-2024-frankfurt-igormatanovic | Igor Matanović
+[변경 선수: name | id | old position/tier/rank -> new position/tier/rank]
+Robin Zentner | bundesliga-2024-mainz-robinzentner | GK/A/2 -> GK/A/1
+Gregor Kobel | bundesliga-2024-dortmund-gregorkobel | GK/A+/1 -> GK/A/2
+Lukáš Hrádecký | bundesliga-2024-leverkusen-lukashradecky | GK/A-/4 -> GK/A-/3
+Alexander Nübel | bundesliga-2024-stuttgart-alexandernubel | GK/A-/3 -> GK/A-/4
+Manuel Neuer | bundesliga-2024-bayern-manuelneuer | GK/A-/7 -> GK/A-/5
+Noah Atubolu | bundesliga-2024-freiburg-noahatubolu | GK/A-/5 -> GK/A-/6
+Kevin Trapp | bundesliga-2024-frankfurt-kevintrapp | GK/A-/6 -> GK/B+/7
+Jonas Urbig | bundesliga-2024-bayern-jonasurbig | GK/B-/10 -> GK/B-/9
+Matěj Kovář | bundesliga-2024-leverkusen-matejkovar | GK/B-/11 -> GK/B-/10
+Florian Müller | bundesliga-2024-freiburg-florianmuller | GK/B-/9 -> GK/B-/11
+Lasse Rieß | bundesliga-2024-mainz-lasserie | GK/C+/13 -> GK/C/13
+Dayot Upamecano | bundesliga-2024-bayern-dayotupamecano | CB/A/3 -> CB/A+/2
+Nico Schlotterbeck | bundesliga-2024-dortmund-nicoschlotterbeck | CB/A/2 -> CB/A+/3
+Piero Hincapié | bundesliga-2024-leverkusen-pierohincapie | CB/A-/8 -> CB/A/4
+Edmond Tapsoba | bundesliga-2024-leverkusen-edmondtapsoba | CB/A-/7 -> CB/A-/5
+Kim Min-jae | bundesliga-2024-bayern-kimminjae | CB/A-/10 -> CB/A-/6
+Robin Koch | bundesliga-2024-frankfurt-robinkoch | CB/A-/6 -> CB/A-/7
+Arthur Theate | bundesliga-2024-frankfurt-arthurtheate | CB/A-/5 -> CB/A-/8
+Philipp Lienhart | bundesliga-2024-freiburg-philipplienhart | CB/A-/4 -> CB/A-/9
+Matthias Ginter | bundesliga-2024-freiburg-matthiasginter | CB/A-/9 -> CB/A-/10
+Waldemar Anton | bundesliga-2024-dortmund-waldemaranton | CB/B+/16 -> CB/A-/11
+Tuta | bundesliga-2024-frankfurt-tuta | CB/B+/13 -> CB/B+/12
+Julian Chabot | bundesliga-2024-stuttgart-julianchabot | CB/B+/12 -> CB/B+/13
+Dominik Kohr | bundesliga-2024-mainz-dominikkohr | CB/B+/11 -> CB/B+/14
+Danny da Costa | bundesliga-2024-mainz-dannydacosta | CB/B+/14 -> CB/B+/16
+Eric Dier | bundesliga-2024-bayern-ericdier | CB/B/19 -> CB/B+/17
+Moritz Jenz | bundesliga-2024-mainz-moritzjenz | CB/B+/17 -> CB/B/18
+Anthony Rouault | bundesliga-2024-stuttgart-anthonyrouault | CB/B+/18 -> CB/B/19
+Finn Jeltsch | bundesliga-2024-stuttgart-finnjeltsch | CB/B/25 -> CB/B-/25
+Alphonso Davies | bundesliga-2024-bayern-alphonsodavies | LB/A-/5 -> LB/A/3
+Phillipp Mwene | bundesliga-2024-mainz-phillippmwene | LB/A-/3 -> LB/A-/5
+Ramy Bensebaini | bundesliga-2024-dortmund-ramybensebaini | LB/B+/7 -> LB/B+/6
+Raphaël Guerreiro | bundesliga-2024-bayern-raphaelguerreiro | LB/B+/8 -> LB/B+/7
+Christian Günter | bundesliga-2024-freiburg-christiangunter | LB/B+/6 -> LB/B+/8
+Daniel Svensson | bundesliga-2024-dortmund-danielsvensson | LB/B/10 -> LB/B/9
+Ramon Hendriks | bundesliga-2024-stuttgart-ramonhendriks | LB/B/9 -> LB/B/10
+Niels Nkounkou | bundesliga-2024-frankfurt-nielsnkounkou | LB/B-/12 -> LB/B-/11
+Jordy Makengo | bundesliga-2024-freiburg-jordymakengo | LB/B-/11 -> LB/B-/12
+Julian Ryerson | bundesliga-2024-dortmund-julianryerson | RB/A-/4 -> RB/A-/3
+Rasmus Kristensen | bundesliga-2024-frankfurt-rasmuskristensen | RB/A-/3 -> RB/A-/4
+Konrad Laimer | bundesliga-2024-bayern-konradlaimer | RB/B+/6 -> RB/B+/5
+Lukas Kübler | bundesliga-2024-freiburg-lukaskubler | RB/B+/5 -> RB/B+/6
+Josip Stanišić | bundesliga-2024-bayern-josipstanisic | RB/B/9 -> RB/B/7
+Josha Vagnoman | bundesliga-2024-stuttgart-joshavagnoman | RB/B/7 -> RB/B/8
+Kiliann Sildillia | bundesliga-2024-freiburg-kiliannsildillia | RB/B/10 -> RB/B/9
+Leonidas Stergiou | bundesliga-2024-stuttgart-leonidasstergiou | RB/B/8 -> RB/B-/10
+Silvan Widmer | bundesliga-2024-mainz-silvanwidmer | RB/B-/13 -> RB/B-/11
+Yan Couto | bundesliga-2024-dortmund-yancouto | RB/B-/11 -> RB/B-/12
+Arthur | bundesliga-2024-leverkusen-arthur | RB/B-/12 -> RB/B-/13
+João Palhinha | bundesliga-2024-bayern-joaopalhinha | DM/B-/9 -> DM/B/8
+Nicolas Höfler | bundesliga-2024-freiburg-nicolashofler | DM/B/8 -> DM/B/9
+Joshua Kimmich | bundesliga-2024-bayern-joshuakimmich | CM/A+/1 -> CM/S/1
+Nadiem Amiri | bundesliga-2024-mainz-nadiemamiri | CM/A/3 -> CM/A/2
+Angelo Stiller | bundesliga-2024-stuttgart-angelostiller | CM/A/2 -> CM/A/3
+Pascal Groß | bundesliga-2024-dortmund-pascalgro | CM/A-/5 -> CM/A-/4
+Hugo Larsson | bundesliga-2024-frankfurt-hugolarsson | CM/A-/4 -> CM/A-/5
+Exequiel Palacios | bundesliga-2024-leverkusen-exequielpalacios | CM/B/11 -> CM/A-/6
+Aleix García | bundesliga-2024-leverkusen-aleixgarcia | CM/B+/9 -> CM/B+/8
+Leon Goretzka | bundesliga-2024-bayern-leongoretzka | CM/B/10 -> CM/B+/9
+Marcel Sabitzer | bundesliga-2024-dortmund-marcelsabitzer | CM/B+/8 -> CM/B+/10
+Patrick Osterhage | bundesliga-2024-freiburg-patrickosterhage | CM/B+/6 -> CM/B+/11
+Oscar Højlund | bundesliga-2024-frankfurt-oscarhjlund | CM/B-/12 -> CM/C+/12
+Johan Manzambi | bundesliga-2024-freiburg-johanmanzambi | CM/B-/13 -> CM/C+/13
+Julian Brandt | bundesliga-2024-dortmund-julianbrandt | CAM/A-/4 -> CAM/A/3
+Lee Jae-sung | bundesliga-2024-mainz-leejaesung | CAM/A-/3 -> CAM/A-/4
+Thomas Müller | bundesliga-2024-bayern-thomasmuller | CAM/B/9 -> CAM/B+/8
+Amine Adli | bundesliga-2024-leverkusen-amineadli | CAM/B/12 -> CAM/B/9
+Can Uzun | bundesliga-2024-frankfurt-canuzun | CAM/B+/8 -> CAM/B/10
+Merlin Röhl | bundesliga-2024-freiburg-merlinrohl | CAM/B/10 -> CAM/B-/11
+Fabian Rieder | bundesliga-2024-stuttgart-fabianrieder | CAM/B/11 -> CAM/B-/12
+Hong Hyun-seok | bundesliga-2024-mainz-honghyunseok | CAM/B-/13 -> CAM/C+/13
+Giovanni Reyna | bundesliga-2024-dortmund-giovannireyna | CAM/C+/14 -> CAM/C/14
+Kingsley Coman | bundesliga-2024-bayern-kingsleycoman | LW/B+/5 -> LW/B+/3
+Chris Führich | bundesliga-2024-stuttgart-chrisfuhrich | LW/B+/3 -> LW/B+/5
+Karim Adeyemi | bundesliga-2024-dortmund-karimadeyemi | RW/B+/5 -> RW/A-/3
+Donyell Malen | bundesliga-2024-dortmund-donyellmalen | RW/B/9 -> RW/B+/4
+Serge Gnabry | bundesliga-2024-bayern-sergegnabry | RW/B/7 -> RW/B+/5
+Ansgar Knauff | bundesliga-2024-frankfurt-ansgarknauff | RW/B+/4 -> RW/B+/6
+Jamie Leweling | bundesliga-2024-stuttgart-jamieleweling | RW/B+/3 -> RW/B+/7
+Nathan Tella | bundesliga-2024-leverkusen-nathantella | RW/B/6 -> RW/B/8
+Eren Dinkçi | bundesliga-2024-freiburg-erendinkci | RW/B/8 -> RW/B/9
+Serhou Guirassy | bundesliga-2024-dortmund-serhouguirassy | ST/A+/3 -> ST/A+/2
+Omar Marmoush | bundesliga-2024-frankfurt-omarmarmoush | ST/A+/4 -> ST/A+/3
+Hugo Ekitiké | bundesliga-2024-frankfurt-hugoekitike | ST/A+/2 -> ST/A/4
+Patrik Schick | bundesliga-2024-leverkusen-patrikschick | ST/A/6 -> ST/A/5
+Jonathan Burkardt | bundesliga-2024-mainz-jonathanburkardt | ST/A/5 -> ST/A/6
+Ermedin Demirović | bundesliga-2024-stuttgart-ermedindemirovic | ST/A-/7 -> ST/A/7
+Deniz Undav | bundesliga-2024-stuttgart-denizundav | ST/B+/10 -> ST/A-/8
+Victor Boniface | bundesliga-2024-leverkusen-victorboniface | ST/B+/12 -> ST/A-/9
+Nick Woltemade | bundesliga-2024-stuttgart-nickwoltemade | ST/A-/8 -> ST/A-/10
+Lucas Höler | bundesliga-2024-freiburg-lucasholer | ST/B+/9 -> ST/B/12
+Michael Gregoritsch | bundesliga-2024-freiburg-michaelgregoritsch | ST/B-/15 -> ST/B/13
+Junior Adamu | bundesliga-2024-freiburg-junioradamu | ST/B/13 -> ST/B-/14
+Armindo Sieb | bundesliga-2024-mainz-armindosieb | ST/B/14 -> ST/C+/15
+El Bilal Touré | bundesliga-2024-stuttgart-elbilaltoure | ST/B-/16 -> ST/C+/16
+Igor Matanović | bundesliga-2024-frankfurt-igormatanovic | ST/C+/17 -> ST/C/17
+[감독 확정: rank | tier | id | club | name | 기존 통합 tier/rank | 근거]
+1 | A+ | m-club-ff1297600ac205ab | mainz | Bo Henriksen | A+/2 | 34경기 14승10무10패, 52점·55:43. 직전 강등권 수준 전력을 6위로 끌어올림. 3-4-2-1의 높은 압박, 아미리-사노 조합, 이재성·네벨의 하프스페이스 및 부르카르트 활용. +12 득실과 안정적 구조로 근소 우위.
+2 | A+ | m-club-f918c7cdb4f5804f | freiburg | Julian Schuster | A+/1 | 34경기 16승7무11패, 55점·49:53. 슈트라이히 후임 첫 시즌 5위, 제한적 스쿼드의 조직화·그리포와 도안 활용. 득실 -4로 마인츠보다 경기 지배의 일관성은 낮다고 판단. Guardian의 시즌 감독 선정도 반영.
+3 | A+ | m-club-fee06e31273c15d9 | bayern | Vincent Kompany | A+/3 | 34경기 25승7무2패, 82점·99:32. 4-2-3-1 높은 점유와 압박·올리세의 활용, 리그 지배력 회복. 우수한 선수단 기대치 감안.
+4 | A+ | m-club-caf75e03aca9e462 | frankfurt | Dino Toppmöller | A+/4 | 34경기 17승9무8패, 60점·68:46. 3위, 마르무시 겨울 이적 뒤 에키티케 중심 공격 유지, 브라운·라르손 성장 및 전술 유연성.
+5 | A | m-club-01201c06b31254ec | leverkusen | Xabi Alonso | A/6 | 34경기 19승12무3패, 69점·72:43. 후방 빌드업과 윙백·비르츠 활용 지속, 다만 12무 및 경기 통제·리드 유지의 후퇴.
+6 | A | m-fjelstul-206 | dortmund | Niko Kovač | A/5 | 14경기 9승1무4패, 28점·35:17. 부임 초기 부진 이후 백3와 측면 역할 개선, 4위 회복. 짧은 표본 및 강한 전력 감안.
+7 | B+ | m-club-a5ffe19fc68a3022 | stuttgart | Sebastian Hoeneß | B/7 | 34경기 14승8무12패, 50점·64:53. 핵심 이탈 후 슈틸러·볼테마데 중심 공격 재편, 리그 수비 불안 및 9위. 컵 우승 미반영.
+8 | C+ | m-club-0e5a8c163c112b5b | dortmund | Nuri Şahin | C+/8 | 18경기 7승4무7패, 25점·32:31. 강한 전력 대비 원정·전환 수비 부진, 전술 균형 부족으로 중도 경질.
+감독 파일 evaluations 최초 8행; manager-assessments의 해당 edition rankings와 위 ID/team/tier/rank 동기화. Best Manager 플래그는 1위만 true. 기존 match 기록과 감독 master 신원 유지. Mike Tullberg m-club-66dd45840b3d6c81, Dortmund 2경기 임시 지휘로 excluded 유지(티어/순위 없음).
+Best Manager: Bo Henriksen | m-club-ff1297600ac205ab | Mainz | A+ | 1.
+대표 포메이션: 4-2-3-1 (다수 적격 구단의 실제 대표 선발 배치, 더블 피벗).
+[최종 Best XI: tactical slot | primary position | id | name]
+GK | GK | bundesliga-2024-mainz-robinzentner | Robin Zentner
+CB | CB | bundesliga-2024-leverkusen-jonathantah | Jonathan Tah
+CB | CB | bundesliga-2024-bayern-dayotupamecano | Dayot Upamecano
+LB | LB | bundesliga-2024-leverkusen-alejandrogrimaldo | Alejandro Grimaldo
+RB | RB | bundesliga-2024-leverkusen-jeremiefrimpong | Jeremie Frimpong
+DM | DM | bundesliga-2024-leverkusen-granitxhaka | Granit Xhaka
+CM | CM | bundesliga-2024-bayern-joshuakimmich | Joshua Kimmich
+CAM | CAM | bundesliga-2024-leverkusen-florianwirtz | Florian Wirtz
+LW | CAM | bundesliga-2024-bayern-jamalmusiala | Jamal Musiala
+RW | RW | bundesliga-2024-bayern-michaelolise | Michael Olise
+ST | ST | bundesliga-2024-bayern-harrykane | Harry Kane
+Best XI 변경: GK Kobel→Zentner, CB Schlotterbeck→Upamecano, LW Grifo→Musiala. 다른 8개 슬롯 유지. Musiala는 주포지션 CAM 유지하고 왼쪽 하프스페이스 공격수로 배치, Wirtz 중앙 10번과 Grimaldo의 오버랩이 폭 확보; Frimpong의 높은 위치에는 Xhaka/Kimmich의 커버.
+[Competition Top Class 및 World Collection 소스 후보 자격]
+기존 52 -> 확정 56; 신규 진입 5, 이탈 1. 최종 World Class, World XI, Hall of Fame, World Manager는 그대로 유지. 다른 대회에서 자격을 얻은 동일 선수의 World 후보 자격까지 제거하지 말 것. source 자격만 기록한다.
+진입: bundesliga-2024-dortmund-waldemaranton (B+→A-, pending_world_identity_or_rating_review); bundesliga-2024-leverkusen-exequielpalacios (B→A-, pending_world_identity_or_rating_review); bundesliga-2024-dortmund-karimadeyemi (B+→A-, pending_world_identity_or_rating_review); bundesliga-2024-stuttgart-denizundav (B+→A-, pending_world_identity_or_rating_review); bundesliga-2024-leverkusen-victorboniface (B+→A-, pending_world_identity_or_rating_review)
+이탈: bundesliga-2024-frankfurt-kevintrapp (A-→B+, pending_world_identity_or_rating_review)
+최종 자격 소스 전체 (ID | 이름 | DOB | position | tier | rank | World identity link):
+bundesliga-2024-mainz-robinzentner | Robin Zentner | 1994-10-28 | GK | A | 1 | pending_world_identity_or_rating_review
+bundesliga-2024-dortmund-gregorkobel | Gregor Kobel | 1997-12-06 | GK | A | 2 | world-gregorkobel-1997-12-06 (신원 일치, 후보 연결 검토)
+bundesliga-2024-leverkusen-lukashradecky | Lukáš Hrádecký | 1989-11-24 | GK | A- | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-alexandernubel | Alexander Nübel | 1996-09-30 | GK | A- | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-manuelneuer | Manuel Neuer | 1986-03-27 | GK | A- | 5 | world-manuelneuer-1986-03-27 (신원 일치, 후보 연결 검토)
+bundesliga-2024-freiburg-noahatubolu | Noah Atubolu | 2002-05-25 | GK | A- | 6 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-jonathantah | Jonathan Tah | 1996-02-11 | CB | A+ | 1 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-dayotupamecano | Dayot Upamecano | 1998-10-27 | CB | A+ | 2 | world-dayotupamecano-1998-10-27 (신원 일치, 후보 연결 검토)
+bundesliga-2024-dortmund-nicoschlotterbeck | Nico Schlotterbeck | 1999-12-01 | CB | A+ | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-pierohincapie | Piero Hincapié | 2002-01-09 | CB | A | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-edmondtapsoba | Edmond Tapsoba | 1999-02-02 | CB | A- | 5 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-kimminjae | Kim Min-jae | 1996-11-15 | CB | A- | 6 | world-kimminjae-1996-11-15 (신원 일치, 후보 연결 검토)
+bundesliga-2024-frankfurt-robinkoch | Robin Koch | 1996-07-17 | CB | A- | 7 | pending_world_identity_or_rating_review
+bundesliga-2024-frankfurt-arthurtheate | Arthur Theate | 2000-05-25 | CB | A- | 8 | pending_world_identity_or_rating_review
+bundesliga-2024-freiburg-philipplienhart | Philipp Lienhart | 1996-07-11 | CB | A- | 9 | pending_world_identity_or_rating_review
+bundesliga-2024-freiburg-matthiasginter | Matthias Ginter | 1994-01-19 | CB | A- | 10 | pending_world_identity_or_rating_review
+bundesliga-2024-dortmund-waldemaranton | Waldemar Anton | 1996-07-20 | CB | A- | 11 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-alejandrogrimaldo | Alejandro Grimaldo | 1995-09-20 | LB | A+ | 1 | world-alejandrogrimaldo-1995-09-20 (신원 일치, 후보 연결 검토)
+bundesliga-2024-stuttgart-maximilianmittelstadt | Maximilian Mittelstädt | 1997-03-18 | LB | A | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-alphonsodavies | Alphonso Davies | 2000-11-02 | LB | A | 3 | world-alphonsodavies-2000-11-02 (신원 일치, 후보 연결 검토)
+bundesliga-2024-frankfurt-nathanielbrown | Nathaniel Brown | 2003-06-16 | LB | A- | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-mainz-phillippmwene | Phillipp Mwene | 1994-01-29 | LB | A- | 5 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-jeremiefrimpong | Jeremie Frimpong | 2000-12-10 | RB | A+ | 1 | world-jeremiefrimpong-2000-12-10 (신원 일치, 후보 연결 검토)
+bundesliga-2024-mainz-anthonycaci | Anthony Caci | 1997-07-01 | RB | A- | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-dortmund-julianryerson | Julian Ryerson | 1997-11-17 | RB | A- | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-frankfurt-rasmuskristensen | Rasmus Kristensen | 1997-07-11 | RB | A- | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-granitxhaka | Granit Xhaka | 1992-09-27 | DM | A+ | 1 | world-granitxhaka-1992-09-27 (신원 일치, 후보 연결 검토)
+bundesliga-2024-mainz-kaishusano | Kaishu Sano | 2000-12-30 | DM | A- | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-freiburg-maximilianeggestein | Maximilian Eggestein | 1996-12-08 | DM | A- | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-joshuakimmich | Joshua Kimmich | 1995-02-08 | CM | S | 1 | world-joshuakimmich-1995-02-08 (기존 후보)
+bundesliga-2024-mainz-nadiemamiri | Nadiem Amiri | 1996-10-27 | CM | A | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-angelostiller | Angelo Stiller | 2001-04-04 | CM | A | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-dortmund-pascalgro | Pascal Groß | 1991-06-15 | CM | A- | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-frankfurt-hugolarsson | Hugo Larsson | 2004-06-27 | CM | A- | 5 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-exequielpalacios | Exequiel Palacios | 1998-10-05 | CM | A- | 6 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-florianwirtz | Florian Wirtz | 2003-05-03 | CAM | S | 1 | world-florianwirtz-2003-05-03 (기존 후보)
+bundesliga-2024-bayern-jamalmusiala | Jamal Musiala | 2003-02-26 | CAM | A+ | 2 | world-jamalmusiala-2003-02-26 (신원 일치, 후보 연결 검토)
+bundesliga-2024-dortmund-julianbrandt | Julian Brandt | 1996-05-02 | CAM | A | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-mainz-leejaesung | Lee Jae-sung | 1992-08-10 | CAM | A- | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-mainz-paulnebel | Paul Nebel | 2002-10-10 | CAM | A- | 5 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-enzomillot | Enzo Millot | 2002-07-17 | CAM | A- | 6 | pending_world_identity_or_rating_review
+bundesliga-2024-freiburg-vincenzogrifo | Vincenzo Grifo | 1993-04-07 | LW | A | 1 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-leroysane | Leroy Sané | 1996-01-11 | LW | A- | 2 | world-leroysane-1996-01-11 (신원 일치, 후보 연결 검토)
+bundesliga-2024-bayern-michaelolise | Michael Olise | 2001-12-12 | RW | A+ | 1 | world-michaelolise-2001-12-12 (기존 후보)
+bundesliga-2024-freiburg-ritsudoan | Ritsu Dōan | 1998-06-16 | RW | A | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-dortmund-karimadeyemi | Karim Adeyemi | 2002-01-18 | RW | A- | 3 | pending_world_identity_or_rating_review
+bundesliga-2024-bayern-harrykane | Harry Kane | 1993-07-28 | ST | S | 1 | world-harrykane-1993-07-28 (기존 후보)
+bundesliga-2024-dortmund-serhouguirassy | Serhou Guirassy | 1996-03-12 | ST | A+ | 2 | pending_world_identity_or_rating_review
+bundesliga-2024-frankfurt-omarmarmoush | Omar Marmoush | 1999-02-07 | ST | A+ | 3 | world-omarmarmoush-1999-02-07 (기존 후보)
+bundesliga-2024-frankfurt-hugoekitike | Hugo Ekitiké | 2002-06-20 | ST | A | 4 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-patrikschick | Patrik Schick | 1996-01-24 | ST | A | 5 | pending_world_identity_or_rating_review
+bundesliga-2024-mainz-jonathanburkardt | Jonathan Burkardt | 2000-07-11 | ST | A | 6 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-ermedindemirovic | Ermedin Demirović | 1998-03-25 | ST | A | 7 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-denizundav | Deniz Undav | 1996-07-19 | ST | A- | 8 | pending_world_identity_or_rating_review
+bundesliga-2024-leverkusen-victorboniface | Victor Boniface | 2000-12-23 | ST | A- | 9 | pending_world_identity_or_rating_review
+bundesliga-2024-stuttgart-nickwoltemade | Nick Woltemade | 2002-02-14 | ST | A- | 10 | pending_world_identity_or_rating_review
+주의: world-index의 World tier A0 레거시는 독립 월드 평가의 기존 저장값으로 보존하되 이번 Bundesliga 확정 티어는 A만 사용. 신원 매칭은 생년월일+정규화 원어명 일치만 확정, 미일치는 pending으로 유지. world 후보 등급/통합 선정은 재평가하지 않는다.
+[주요 판단 근거]
+GK: Zentner의 32경기, 2024-25 공식 TOTS 및 마인츠의 위기 대응에서 근소 1위; Kobel은 이전 두 시즌 최상위 선방력을 반영해 같은 A, 다만 현 시즌 리그 기복으로 A+ 하향. Hradecky의 안정성, Nübel의 전 경기 지휘, Neuer의 여전한 발밑 및 출전 제한, Atubolu의 성장, Trapp의 주전 경쟁을 반영. 백업은 실제 표본과 이전 수준을 분리 평가.
+CB: Tah의 33선발과 2시즌 연속 패스·수비 안정성, Upamecano의 전진수비·94.1% 패스 성공·대인 및 Opta TOTS, Schlotterbeck의 전진 패스·수비 지역 볼 회수와 이전 시즌 기량을 A+로 구분. Hincapié는 왼쪽 커버와 전진 수비, Tapsoba/Kim/Koch/Theate/Lienhart/Ginter는 높은 선발 기여를 반영. Anton은 Stuttgart에서의 2023-24 탑급 기량 반영, Dortmund에서의 적응 손실은 제한. Dier의 후반기 안정적 커버 상향. Mainz의 백3는 주전과 로테이션 구분, Stuttgart CB의 시즌 중 이적과 성장도 반영.
+LB/RB: Grimaldo는 2023-24 두 자릿수 득점 및 창출과 현 시즌 기회 창출, Mittelstädt는 현 시즌 Opta XI(7도움·대인 수비), Davies는 전진 운반의 질과 부상으로 제한된 출전. Brown의 전진 기여 및 제한된 이전 최상위 표본, Mwene의 지속성. Frimpong의 3시즌 침투/공격 생산성은 독보적이나 순수 4백 수비 평가는 별도. Caci/Ryerson/Kristensen은 각 팀 측면의 전술 기여, Laimer/Kübler는 공격·압박 및 수비 안정성, 백업들은 선발 빈도와 실제 역할 차이.
+DM/CM: Xhaka는 두 시즌 동안 빌드업·조율의 핵심(Arsenal 2022-23의 높은 역할도 반영); Sano 34선발 3044분의 커버 및 압박 저항, Eggestein의 3시즌 안정성. Palhinha는 Fulham에서의 높은 볼 회수력을 반영하되 Bayern의 6선발 및 전술 부적합 때문에 B. Kimmich는 Opta 2024-25 최다 터치 3933, 찬스 창출 83, xA 10.5와 3년간 창출·조율의 대체 불가성으로 S. Amiri는 7골·세트피스·전개, Stiller는 8도움 및 두 시즌 빌드업, Groß는 Brighton 시절의 생산성과 Dortmund 10도움, Larsson의 성장, Palacios의 2023-24 및 2022-23 질적 기여를 반영. Andrich, Goretzka, Sabitzer, Aleix Garcia는 각기 좋은 이전 시즌과 현 시즌 제한/기복을 반영.
+CAM: Wirtz는 2023-24 공식 시즌 MVP 및 2024-25 동료선수 투표 MVP, 10골12도움과 하프스페이스 창출로 S. Musiala는 12골 및 밀집수비 돌파, 부상에 따른 출전 제한으로 A+. Brandt는 이전 두 시즌 생산성으로 A; Lee의 3시즌 득점 지속성과 압박/연결, Nebel 10골·공간 침투, Millot의 2시즌 창출. Götze/Müller는 이전 수준과 현재 영향력 구분, Adli/Röhl 등의 부상 및 후보 표본은 부진으로 단정하지 않음.
+LW/RW: Grifo 8골11도움과 이전 8/15골, Sané 11골 및 이전 시즌 기여, Coman/Führich/Gittens의 효율·시간·일관성 구분. Olise 12골15도움·Opta XI 및 Crystal Palace 2023-24 19경기 10골6도움, 2022-23의 창출력을 반영하여 A+. Doan 10골7도움과 두 시즌 꾸준함. Adeyemi의 7골6도움·속도/압박과 출전 제한. Malen의 이전 13/9골, Gnabry의 7골 및 이전 활약을 반영해 B+; Knauff/Leweling의 넓은 역할, Tella 등 후보들의 로테이션 역할 구분.
+ST: Kane 26골8도움 및 2023-24 36골, Tottenham 2022-23 30골의 최상위 지속성과 연계로 S. Guirassy 21골/직전 28골로 A+ 2위, Marmoush의 전반기 15골9도움 및 직전 12골로 A+ 3위(이적 후 PL 실적 가산 없음). Ekitiké 15골8도움의 활약은 탁월하지만 이전 시즌 표본·완성도에서 A. Schick 21골/19선발의 효율성(Guardian 시즌 선수), 이전 두 시즌 낮은 가동률 고려. Burkardt 18골, Demirović 두 시즌 15골의 지속성 및 압박. Undav의 2023-24 18골과 이번 시즌 9골, Boniface의 2023-24 14골과 현 시즌 8골/부상, Woltemade의 12골 및 늦은 주전 확립으로 A-. Beier의 직전 Hoffenheim 16골과 현재 다역할, Freiburg 공격수의 연계/압박과 득점 감소, Sieb/Touré/Matanovic의 제한 표본 반영.
+[실제 확인한 공통 출처 URL]
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2024-25.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2024-25.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+https://www.bundesliga.com/en/bundesliga/news/race-for-europe-2025-dortmund-leipzig-frankfurt-stuttgart-gladbach-bremen-30254
+https://www.uefa.com/uefaconferenceleague/news/029c-1e9829b53e51-119e69b956ee-1000--2025-26-conference-league-meet-the-league-phase-teams/
+https://report.bundesliga.de/2425/en/economic-report/german-licensed-football/overview/the-2024-25-season-at-a-glance.html
+https://www.bundesliga.com/en/bundesliga/stats/players/2024-2025
+https://datencenter.dfb.de/datencenter/ranglisten/bundesliga/2024-25
+https://theanalyst.com/articles/bundesliga-team-of-the-season-2024-25-opta
+https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2024-25-voting-best-players-ea-fc25-easports-31723
+https://www.bundesliga.com/en/bundesliga/news/harry-kane-bundesliga-player-of-the-season-2024-25-32339
+https://www.bundesliga.com/en/bundesliga/news/vote-now-for-the-bundesliga-team-of-the-season-2023-24-with-ea-fc-24-26961
+https://www.bundesliga.com/en/bundesliga/news/florian-wirtz-player-of-the-season-2023-24-ea-sports-27424/
+https://www.theguardian.com/football/2025/jun/04/the-brassells-2025-the-complete-bundesliga-season-review-german-football
+https://fcbayern.com/en/news/2025/10/six-bayern-players-receive-players-union-awards
+https://www.premierleague.com/en/news/4046572
+https://bulinews.com/best-bundesliga-goalkeepers-2025-far
+https://bulinews.com/best-bundesliga-goalkeepers-the-2024/25-season-far
+https://www.fotmob.com/leagues/54/stats/bundesliga/players?season=2024-2025
+https://fbref.com/en/comps/20/2024-2025/stats/2024-2025-Bundesliga-Stats
+https://www.rsssf.org/tablesd/duit2025.html
+저장소의 구단별 BDF/DFB 참조 URL은 원본 행에 보존한다. 별도 개인별 직접 검증 완료라는 표현은 사용하지 않는다.
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다.
+2. 확정된 평가값만 반영한다.
+3. 관련 데이터를 동기화한다.
+4. 기존 정상 데이터와 다른 대회의 평가를 보호한다.
+5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다.
+6. 테스트를 수행한다.
+7. 커밋 및 PR을 생성한다.
+8. main에 병합한다.
+9. 기존 GitHub Pages 배포 방식을 통해 배포한다.
+10. 실제 반영 및 배포 결과를 확인한다.
+이 평가 브랜치의 작업은 JSON 결과 저장만 수행한다.

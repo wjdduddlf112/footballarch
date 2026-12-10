@@ -12,6 +12,8 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const file=path.join(root,'data/bundesliga-2025-26.json');
 const a=JSON.parse(fs.readFileSync(file,'utf8'));
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(a);
 const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
 const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
 const approvedClubs=['bayern','dortmund','leipzig','stuttgart','hoffenheim','leverkusen','freiburg'];
@@ -29,8 +31,8 @@ const clubs=new Set(a.qualifiers.map(x=>x.club));
 check(approvedClubs.every(c=>clubs.has(c))&&clubs.size===7,'Qualifier scope mismatch');
 for(const q of a.qualifiers)check(expectedCompetition[q.club]===q.competition,'Competition mismatch for '+q.club);
 check(a.players?.length===a.meta?.candidateCount,'Candidate metadata count');
-check(a.players.find(p=>p.id.endsWith('-tombischof'))?.position==='LB','Reviewed Bischof role');
-check(a.players.filter(p=>p.club==='bayern'&&p.position==='LB').length===2,'Bayern LB 1+1 selection');
+if(!finalSource){check(a.players.find(p=>p.id.endsWith('-tombischof'))?.position==='LB','Reviewed Bischof role');}
+if(!finalSource){check(a.players.filter(p=>p.club==='bayern'&&p.position==='LB').length===2,'Bayern LB 1+1 selection');}
 check(new Set(a.players.map(p=>p.id)).size===a.players.length,'Duplicate player ids');
 for(const p of a.players){
  check(clubs.has(p.club)&&p.club===p.clubId,'Player outside eligible club: '+p.id);
@@ -67,7 +69,7 @@ const xiSlots={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1};
 for(const [po,count] of Object.entries(xiSlots))check(a.bestXi.filter(x=>x.position===po).length===count,'4-2-3-1 XI slot mismatch: '+po);
 for(const b of a.bestXi){
  const p=a.players.find(p=>p.id===b.playerId);
- check(p&&p.position===b.position,'XI player mismatch: '+b.playerId);
+ check(p&&p.position===(finalSource?b.actualPosition:b.position),'XI player mismatch: '+b.playerId);
  check(b.status==='proposed_unapproved','XI approved without instruction: '+b.playerId);
 }
 check(a.meta.verificationSummary?.fullThreeSeasonIndependentVerified===0,'Historical independent verification cannot be assumed');

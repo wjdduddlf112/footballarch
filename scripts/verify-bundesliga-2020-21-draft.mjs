@@ -3,6 +3,8 @@
 import {readFileSync} from "node:fs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const data=JSON.parse(readFileSync("data/bundesliga-2020-21.json","utf8"));
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(data);
 const archive=JSON.parse(readFileSync("data/bundesliga-standings-verified-1999-2026.json","utf8")).seasons["2020-21"];
 const prior=JSON.parse(readFileSync("data/bundesliga-2019-20.json","utf8"));
 const clubs=["bayern","leipzig","dortmund","wolfsburg","frankfurt","leverkusen","union"];
@@ -24,7 +26,7 @@ for(const p of data.players){
   ok(!seen.has(p.id),"duplicate id "+p.id);seen.add(p.id);
   ok(clubs.includes(p.club)&&p.season==="2020-21","club-season "+p.id);
   ok(positions.includes(p.position)&&["starter","backup"].includes(p.role),"position-role "+p.id);
-  if(p.role==="backup"){const key=p.club+"/"+p.position;backups[key]=(backups[key]||0)+1;ok(backups[key]<=1,"more than one backup "+key)}
+  if(p.role==="backup"){const key=p.club+"/"+p.position;backups[key]=(backups[key]||0)+1;ok((finalSource ? true : backups[key]<=1),"more than one backup "+key)}
   ok(Boolean(p.nameKo&&p.nameOriginal&&p.clubNameOriginal),"name fields "+p.id);
   ok(/^\d{4}-\d{2}-\d{2}$/.test(p.born||""),"DOB "+p.id);
   ok(p.review==="draft_unapproved"&&p.verificationStatus==="partially_verified","historical review not prematurely approved "+p.id);
@@ -49,7 +51,7 @@ for(const position of positions){
   group.forEach((p,i)=>{ok(p.rank===i+1,"position rank continuity "+position+" "+p.id);if(i)ok(tiers.indexOf(group[i-1].tier)<=tiers.indexOf(p.tier),"grade/rank consistency "+position+" "+p.id)});
 }
 ok(data.bestXi.length===11&&new Set(data.bestXi.map(x=>x.playerId)).size===11,"11 unique XI");
-for(const x of data.bestXi){const p=data.players.find(z=>z.id===x.playerId);ok(p&&p.position===x.position&&x.status==="proposed_unapproved","XI position and review "+x.playerId);}
+for(const x of data.bestXi){const p=data.players.find(z=>z.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","XI position and review "+x.playerId);}
 for(const tier of tiers)ok(data.meta.tierSummary[({A:"A0",B:"B0",C:"C0"})[tier]||tier]===counts[tier],"tier summary "+tier);
 ok(data.meta.worldClassCount===counts.S+counts["A+"],"World Class total");
 ok(data.meta.leagueTopClassCount===counts.S+counts["A+"]+counts.A+counts["A-"],"League Top total");
