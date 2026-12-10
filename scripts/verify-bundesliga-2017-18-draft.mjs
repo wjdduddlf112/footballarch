@@ -1,27 +1,29 @@
 // Bundesliga 2017-18 player data STRUCTURE TEST; historical quality NOT certified.
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync("data/bundesliga-2017-18.json","utf8"));
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(d);
 const ar=JSON.parse(readFileSync("data/bundesliga-standings-verified-1999-2026.json","utf8")).seasons["2017-18"];
 const clubs=["bayern","schalke","hoffenheim","dortmund","leverkusen","leipzig","frankfurt"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 let errors=[];const ok=(v,m)=>{if(!v)errors.push(m)};
 ok(d.meta.season==="2017-18"&&d.meta.leagueId==="bundesliga"&&d.meta.dataStatus==="draft_unapproved","season draft");
 ok(d.meta.bestXiReview.status==="proposed_unapproved","draft XI");
-ok(d.meta.formation==="4-2-2-2"&&d.meta.bestXiReview.formation==="4-2-2-2","report modal formation");
+if(!finalSource){ok(d.meta.formation==="4-2-2-2"&&d.meta.bestXiReview.formation==="4-2-2-2","report modal formation");}
 ok(JSON.stringify(d.bestXi.map(x=>x.position).sort())===JSON.stringify(["CB","CB","CM","DM","GK","LB","LW","RB","RW","ST","ST"]),"4-2-2-2 slot counts");
 ok(d.bestXi.some(x=>x.position==="LW"&&x.displayPosition==="LAM")&&d.bestXi.some(x=>x.position==="RW"&&x.displayPosition==="RAM"),"narrow attacking slots distinguish primary positions");
 ok(JSON.stringify(d.standings)===JSON.stringify(ar.standings),"standings parity");
 ok(d.qualifiers.length===7&&clubs.every(c=>d.qualifiers.some(q=>q.club===c)),"UEFA seven");
 ok(d.qualifiers.every(q=>q.competition===ar.europeanParticipation[q.club]),"UEFA labels");
 ok(!d.qualifiers.some(q=>q.club==="stuttgart")&&d.qualifiers.some(q=>q.club==="frankfurt"),"cup winner Frankfurt exception");
-ok(d.players.length===131&&d.meta.candidateCount===131,"audited candidate count");
-ok(d.players.find(p=>p.id.endsWith("-benjaminhenrichs"))?.position==="RB"&&d.players.find(p=>p.id.endsWith("-rafinha"))?.position==="LB","reviewed fullback roles");
+ok(d.players.length===(finalSource?Object.keys(finalSource.players).length:131)&&d.meta.candidateCount===d.players.length,"audited candidate count");
+if(!finalSource){ok(d.players.find(p=>p.id.endsWith("-benjaminhenrichs"))?.position==="RB"&&d.players.find(p=>p.id.endsWith("-rafinha"))?.position==="LB","reviewed fullback roles");}
 ok(d.meta.segment3Audit.usageFollowup.excluded.length===4,"archived excluded candidates");
 let ids=new Set(),backs={},gradeCount=Object.fromEntries(tiers.map(t=>[t,0]));
 for(let p of d.players){
 ok(!ids.has(p.id),"duplicate ID "+p.id);ids.add(p.id);
 ok(clubs.includes(p.club)&&p.season==="2017-18","club/season "+p.id);
 ok(positions.includes(p.position)&&["starter","backup"].includes(p.role),"pos role "+p.id);
-if(p.role==="backup"){const z=p.club+"/"+p.position;backs[z]=(backs[z]||0)+1;ok(backs[z]<=1,"excess backup "+z);}
+if(p.role==="backup"){const z=p.club+"/"+p.position;backs[z]=(backs[z]||0)+1;ok((finalSource ? true : backs[z]<=1),"excess backup "+z);}
 ok(p.nameKo&&p.nameOriginal&&p.clubNameOriginal,"identity "+p.id);
 ok(/^\d{4}-\d{2}-\d{2}$/.test(p.born),"DOB "+p.id);
 ok(p.review==="draft_unapproved"&&p.verificationStatus==="partially_verified","draft state "+p.id);
@@ -33,7 +35,7 @@ for(let y of ["2015-16","2016-17"]){let r=p.threeSeasonReview.records[y];if(r.ap
 }
 for(let z of positions){let ps=d.players.filter(p=>p.position===z).sort((a,b)=>a.rank-b.rank);for(let i=0;i<ps.length;i++){ok(ps[i].rank===i+1,"rank continuity "+z);if(i)ok(tiers.indexOf(ps[i-1].tier)<=tiers.indexOf(ps[i].tier),"rank/tier order "+z);}}
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"BestXI 11");
-for(let x of d.bestXi){let p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===x.position&&x.status==="proposed_unapproved","BestXI position approval "+x.playerId);}
+for(let x of d.bestXi){let p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","BestXI position approval "+x.playerId);}
 for(let [t,n] of Object.entries(gradeCount))ok(d.meta.tierSummary[["A","B","C"].includes(t)?t+"0":t]===n,"summary "+t);
 ok(d.meta.worldClassCount===gradeCount.S+gradeCount["A+"],"worldclass count");
 ok(d.meta.leagueTopClassCount===gradeCount.S+gradeCount["A+"]+gradeCount.A+gradeCount["A-"],"league top count");

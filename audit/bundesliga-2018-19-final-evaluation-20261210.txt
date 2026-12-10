@@ -1,0 +1,389 @@
+STATUS: COMPLETE
+COMPETITION: bundesliga (Bundesliga)
+SEASON: 2018-19
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+대상: 실제 2019-20 UEFA 참가 Bayern, Dortmund, Leipzig, Leverkusen (UCL); Gladbach, Wolfsburg, Frankfurt (UEL). DFB-Pokal 우승 Bayern의 UCL 자격 중복으로 Frankfurt 예선 참가권 승계. 2019-20 실적은 자격 확인 외 사용하지 않음.
+수정 경로: data/bundesliga-2018-19.json (players, bestXi, meta, candidateAudit 및 관련 집계); data/managers/bundesliga-2018-19.json (evaluations); data/manager-assessments.json (editions.bundesliga-2018-19); data/world-index.json 및 실제 연동 candidate-source 집계(해당 시즌 Bundesliga 출처만). data/manager-master.json은 ID 확인만; 신원 신규 생성 없음. 세계 평가값 및 다른 대회 파일은 불변.
+선수 대상 133명 / 완료 133명 / 유지 32명 / 변경 101명(포지션·티어·순위 중 하나 이상) / 추가 0 / 제외 0 / 미평가 0. 감독 대상 8명 / 완료 8명 / 대회 evaluations 신규 8명 / 통합 기존 초안 유지 3명·변경 5명(등급·순위 기준) / 제외 0 / 미평가 0. 감독 8명 모두 최종 상태로 갱신. Top Class 55명. 포지션 변경 2명.
+평가 방법: 해당 시즌 60%, 직전 30%, 2년 전 10%; 경기력·평점 30, 기록 25, 전술 20, 동시대 평가 15, 꾸준함 10을 정성적으로 적용. main의 133명 경기 시간·선발·득점 및 3개 시즌 기록, 동료 선정 VDV 3년, FotMob 당시 시즌 집계, DFB 기록과 동시대 결산 및 전술 자료를 함께 활용하여 전체 후보의 포지션별 상대 순위를 결정했다. 앞선 시즌 외국 리그 데이터와 전 경기 평점·주 포지션 빈도를 전원 독립 재전사한 것은 아니며 누락 기록은 0으로 처리하지 않았다. 가상 점수 없음. 이후 명성과 팀 성적 직접 가산 없음. 원본 후보 예외 규칙(복수 실제 주전 허용)을 유지; 명백한 누락·부적격을 확정할 근거가 없는 상황에서 새 후보를 기계적으로 추가·제외하지 않음.
+티어 분포: S 2, A+ 11, A 17, A- 25, B+ 31, B 22, B- 10, C+ 12, C 3, C- 0, D 0.
+
+[FINAL PLAYER EVALUATIONS — id | primaryPosition | tier | positionRank]
+bundesliga-2018-leipzig-petergulacsi | GK | A+ | 1
+bundesliga-2018-gladbach-yannsommer | GK | A+ | 2
+bundesliga-2018-wolfsburg-koencasteels | GK | A | 3
+bundesliga-2018-dortmund-romanburki | GK | A | 4
+bundesliga-2018-frankfurt-kevintrapp | GK | A- | 5
+bundesliga-2018-leverkusen-lukashradecky | GK | A- | 6
+bundesliga-2018-bayern-manuelneuer | GK | A- | 7
+bundesliga-2018-bayern-svenulreich | GK | B+ | 8
+bundesliga-2018-dortmund-marwinhitz | GK | B | 9
+bundesliga-2018-wolfsburg-pavaopervan | GK | C+ | 10
+bundesliga-2018-leverkusen-ramazanozcan | GK | C | 11
+bundesliga-2018-leipzig-yvonmvogo | GK | C | 12
+bundesliga-2018-frankfurt-frederikrnnow | GK | C | 13
+bundesliga-2018-bayern-matshummels | CB | A+ | 1
+bundesliga-2018-bayern-niklassule | CB | A+ | 2
+bundesliga-2018-leipzig-williorban | CB | A | 3
+bundesliga-2018-frankfurt-makotohasebe | CB | A | 4
+bundesliga-2018-leipzig-ibrahimakonate | CB | A | 5
+bundesliga-2018-leverkusen-jonathantah | CB | A- | 6
+bundesliga-2018-gladbach-matthiasginter | CB | A- | 7
+bundesliga-2018-frankfurt-martinhinteregger | CB | A- | 8
+bundesliga-2018-bayern-jeromeboateng | CB | A- | 9
+bundesliga-2018-gladbach-nicoelvedi | CB | B+ | 10
+bundesliga-2018-dortmund-manuelakanji | CB | B+ | 11
+bundesliga-2018-dortmund-abdoudiallo | CB | B+ | 12
+bundesliga-2018-leipzig-dayotupamecano | CB | B+ | 13
+bundesliga-2018-leverkusen-svenbender | CB | B+ | 14
+bundesliga-2018-wolfsburg-robinknoche | CB | B+ | 15
+bundesliga-2018-wolfsburg-johnanthonybrooks | CB | B+ | 16
+bundesliga-2018-frankfurt-evanndicka | CB | B+ | 17
+bundesliga-2018-frankfurt-davidabraham | CB | B | 18
+bundesliga-2018-dortmund-julianweigl | CB | B | 19
+bundesliga-2018-dortmund-danaxelzagadou | CB | B | 20
+bundesliga-2018-leverkusen-aleksandardragovic | CB | B | 21
+bundesliga-2018-gladbach-tonyjantschke | CB | B- | 22
+bundesliga-2018-wolfsburg-marceltisserand | CB | B- | 23
+bundesliga-2018-frankfurt-simonfalette | CB | C+ | 24
+bundesliga-2018-bayern-davidalaba | LB | A+ | 1
+bundesliga-2018-leipzig-marcelhalstenberg | LB | A | 2
+bundesliga-2018-frankfurt-filipkostic | LB | A | 3
+bundesliga-2018-wolfsburg-jeromeroussillon | LB | A- | 4
+bundesliga-2018-dortmund-achrafhakimi | LB | A- | 5
+bundesliga-2018-leverkusen-wendell | LB | B+ | 6
+bundesliga-2018-gladbach-oscarwendt | LB | B+ | 7
+bundesliga-2018-leverkusen-tinjedvaj | LB | B | 8
+bundesliga-2018-frankfurt-jetrowillems | LB | B- | 9
+bundesliga-2018-leipzig-marcelosaracchi | LB | C+ | 10
+bundesliga-2018-dortmund-marcelschmelzer | LB | C+ | 11
+bundesliga-2018-bayern-joshuakimmich | RB | S | 1
+bundesliga-2018-dortmund-ukaszpiszczek | RB | A | 2
+bundesliga-2018-frankfurt-dannydacosta | RB | A- | 3
+bundesliga-2018-leipzig-lukasklostermann | RB | A- | 4
+bundesliga-2018-wolfsburg-william | RB | B+ | 5
+bundesliga-2018-leverkusen-larsbender | RB | B+ | 6
+bundesliga-2018-leverkusen-mitchellweiser | RB | B | 7
+bundesliga-2018-leipzig-nordimukiele | RB | B | 8
+bundesliga-2018-bayern-rafinha | RB | B | 9
+bundesliga-2018-gladbach-michaellang | RB | B- | 10
+bundesliga-2018-dortmund-mariuswolf | RB | B- | 11
+bundesliga-2018-gladbach-louisbeyer | RB | C+ | 12
+bundesliga-2018-dortmund-axelwitsel | DM | A+ | 1
+bundesliga-2018-bayern-javimartinez | DM | A- | 2
+bundesliga-2018-leipzig-diegodemme | DM | A- | 3
+bundesliga-2018-wolfsburg-josuhaguilavogui | DM | A- | 4
+bundesliga-2018-gladbach-tobiasstrobl | DM | B+ | 5
+bundesliga-2018-leverkusen-julianbaumgartlinger | DM | B+ | 6
+bundesliga-2018-gladbach-christophkramer | DM | B+ | 7
+bundesliga-2018-frankfurt-gelsonfernandes | DM | B | 8
+bundesliga-2018-leipzig-tyleradams | DM | B | 9
+bundesliga-2018-leverkusen-dominikkohr | DM | B | 10
+bundesliga-2018-leipzig-stefanilsanker | DM | B | 11
+bundesliga-2018-wolfsburg-ignaciocamacho | DM | C+ | 12
+bundesliga-2018-frankfurt-lucastorro | DM | C+ | 13
+bundesliga-2018-bayern-thiagoalcantara | CM | A+ | 1
+bundesliga-2018-leverkusen-julianbrandt | CM | A | 2
+bundesliga-2018-bayern-leongoretzka | CM | A | 3
+bundesliga-2018-leverkusen-charlesaranguiz | CM | A- | 4
+bundesliga-2018-leipzig-kevinkampl | CM | A- | 5
+bundesliga-2018-dortmund-thomasdelaney | CM | A- | 6
+bundesliga-2018-wolfsburg-maximilianarnold | CM | A- | 7
+bundesliga-2018-gladbach-jonashofmann | CM | B+ | 8
+bundesliga-2018-gladbach-florianneuhaus | CM | B+ | 9
+bundesliga-2018-gladbach-deniszakaria | CM | B+ | 10
+bundesliga-2018-leipzig-konradlaimer | CM | B+ | 11
+bundesliga-2018-wolfsburg-yannickgerhardt | CM | B+ | 12
+bundesliga-2018-frankfurt-jonathandeguzman | CM | B | 13
+bundesliga-2018-frankfurt-sebastianrode | CM | B | 14
+bundesliga-2018-dortmund-mahmouddahoud | CM | B- | 15
+bundesliga-2018-wolfsburg-elvisrexhbecaj | CM | B- | 16
+bundesliga-2018-dortmund-marcoreus | CAM | A+ | 1
+bundesliga-2018-leverkusen-kaihavertz | CAM | A+ | 2
+bundesliga-2018-bayern-thomasmuller | CAM | A | 3
+bundesliga-2018-bayern-jamesrodriguez | CAM | A- | 4
+bundesliga-2018-leipzig-emilforsberg | CAM | A- | 5
+bundesliga-2018-gladbach-larsstindl | CAM | B+ | 6
+bundesliga-2018-wolfsburg-admirmehmedi | CAM | B+ | 7
+bundesliga-2018-frankfurt-mijatgacinovic | CAM | B | 8
+bundesliga-2018-wolfsburg-yunusmall | CAM | C+ | 9
+bundesliga-2018-gladbach-thorganhazard | LW | A | 1
+bundesliga-2018-bayern-kingsleycoman | LW | A- | 2
+bundesliga-2018-leverkusen-leonbailey | LW | A- | 3
+bundesliga-2018-dortmund-raphaelguerreiro | LW | B+ | 4
+bundesliga-2018-bayern-franckribery | LW | B+ | 5
+bundesliga-2018-wolfsburg-josipbrekalo | LW | B | 6
+bundesliga-2018-dortmund-jacobbruunlarsen | LW | B | 7
+bundesliga-2018-dortmund-jadonsancho | RW | A+ | 1
+bundesliga-2018-bayern-sergegnabry | RW | A | 2
+bundesliga-2018-leipzig-marcelsabitzer | RW | B+ | 3
+bundesliga-2018-bayern-arjenrobben | RW | B+ | 4
+bundesliga-2018-leverkusen-karimbellarabi | RW | B+ | 5
+bundesliga-2018-dortmund-christianpulisic | RW | B | 6
+bundesliga-2018-wolfsburg-renatosteffen | RW | B | 7
+bundesliga-2018-gladbach-patrickherrmann | RW | B- | 8
+bundesliga-2018-gladbach-fabianjohnson | RW | B- | 9
+bundesliga-2018-gladbach-ibrahimatraore | RW | C+ | 10
+bundesliga-2018-wolfsburg-felixklaus | RW | C+ | 11
+bundesliga-2018-bayern-robertlewandowski | ST | S | 1
+bundesliga-2018-leipzig-timowerner | ST | A+ | 2
+bundesliga-2018-wolfsburg-woutweghorst | ST | A | 3
+bundesliga-2018-leverkusen-kevinvolland | ST | A | 4
+bundesliga-2018-frankfurt-sebastienhaller | ST | A | 5
+bundesliga-2018-frankfurt-lukajovic | ST | A | 6
+bundesliga-2018-leipzig-yussufpoulsen | ST | A- | 7
+bundesliga-2018-gladbach-alassaneplea | ST | A- | 8
+bundesliga-2018-dortmund-pacoalcacer | ST | A- | 9
+bundesliga-2018-frankfurt-anterebic | ST | B+ | 10
+bundesliga-2018-dortmund-mariogotze | ST | B+ | 11
+bundesliga-2018-leverkusen-lucasalario | ST | B+ | 12
+bundesliga-2018-wolfsburg-danielginczek | ST | B | 13
+bundesliga-2018-gladbach-raffael | ST | B | 14
+bundesliga-2018-dortmund-maximilianphilipp | ST | B- | 15
+bundesliga-2018-leipzig-matheuscunha | ST | C+ | 16
+bundesliga-2018-frankfurt-goncalopaciencia | ST | C+ | 17
+
+[CHANGES — name | id | old position/tier/rank -> final position/tier/rank]
+Yann Sommer | bundesliga-2018-gladbach-yannsommer | GK/A/2 -> GK/A+/2
+Koen Casteels | bundesliga-2018-wolfsburg-koencasteels | GK/B+/7 -> GK/A/3
+Kevin Trapp | bundesliga-2018-frankfurt-kevintrapp | GK/A/3 -> GK/A-/5
+Manuel Neuer | bundesliga-2018-bayern-manuelneuer | GK/A/5 -> GK/A-/7
+Sven Ulreich | bundesliga-2018-bayern-svenulreich | GK/B/9 -> GK/B+/8
+Marwin Hitz | bundesliga-2018-dortmund-marwinhitz | GK/C+/10 -> GK/B/9
+Pavao Pervan | bundesliga-2018-wolfsburg-pavaopervan | GK/B/8 -> GK/C+/10
+Ramazan Özcan | bundesliga-2018-leverkusen-ramazanozcan | GK/C+/11 -> GK/C/11
+Yvon Mvogo | bundesliga-2018-leipzig-yvonmvogo | GK/C+/12 -> GK/C/12
+Frederik Rønnow | bundesliga-2018-frankfurt-frederikrnnow | GK/C+/13 -> GK/C/13
+Mats Hummels | bundesliga-2018-bayern-matshummels | CB/A/5 -> CB/A+/1
+Niklas Süle | bundesliga-2018-bayern-niklassule | CB/A+/1 -> CB/A+/2
+Willi Orbán | bundesliga-2018-leipzig-williorban | CB/A/4 -> CB/A/3
+Makoto Hasebe | bundesliga-2018-frankfurt-makotohasebe | CB/A/2 -> CB/A/4
+Ibrahima Konaté | bundesliga-2018-leipzig-ibrahimakonate | CB/A/3 -> CB/A/5
+Jérôme Boateng | bundesliga-2018-bayern-jeromeboateng | CB/B+/16 -> CB/A-/9
+Manuel Akanji | bundesliga-2018-dortmund-manuelakanji | CB/B+/14 -> CB/B+/11
+Dayot Upamecano | bundesliga-2018-leipzig-dayotupamecano | CB/B+/18 -> CB/B+/13
+Sven Bender | bundesliga-2018-leverkusen-svenbender | CB/B+/15 -> CB/B+/14
+Robin Knoche | bundesliga-2018-wolfsburg-robinknoche | CB/B+/9 -> CB/B+/15
+John Anthony Brooks | bundesliga-2018-wolfsburg-johnanthonybrooks | CB/B+/11 -> CB/B+/16
+Evan Ndicka | bundesliga-2018-frankfurt-evanndicka | CB/B+/13 -> CB/B+/17
+David Abraham | bundesliga-2018-frankfurt-davidabraham | CB/B+/17 -> CB/B/18
+Dan-Axel Zagadou | bundesliga-2018-dortmund-danaxelzagadou | CB/B/21 -> CB/B/20
+Aleksandar Dragović | bundesliga-2018-leverkusen-aleksandardragovic | CB/B/20 -> CB/B/21
+Tony Jantschke | bundesliga-2018-gladbach-tonyjantschke | CB/B/22 -> CB/B-/22
+Marcel Tisserand | bundesliga-2018-wolfsburg-marceltisserand | CB/B/23 -> CB/B-/23
+Simon Falette | bundesliga-2018-frankfurt-simonfalette | CB/B-/24 -> CB/C+/24
+David Alaba | bundesliga-2018-bayern-davidalaba | LB/A/2 -> LB/A+/1
+Marcel Halstenberg | bundesliga-2018-leipzig-marcelhalstenberg | LB/A/3 -> LB/A/2
+Filip Kostić | bundesliga-2018-frankfurt-filipkostic | LB/A/1 -> LB/A/3
+Achraf Hakimi | bundesliga-2018-dortmund-achrafhakimi | LB/B+/7 -> LB/A-/5
+Oscar Wendt | bundesliga-2018-gladbach-oscarwendt | LB/B+/5 -> LB/B+/7
+Jetro Willems | bundesliga-2018-frankfurt-jetrowillems | LB/B/9 -> LB/B-/9
+Marcelo Saracchi | bundesliga-2018-leipzig-marcelosaracchi | LB/B-/10 -> LB/C+/10
+Marcel Schmelzer | bundesliga-2018-dortmund-marcelschmelzer | LB/B-/11 -> LB/C+/11
+Joshua Kimmich | bundesliga-2018-bayern-joshuakimmich | RB/A+/1 -> RB/S/1
+Łukasz Piszczek | bundesliga-2018-dortmund-ukaszpiszczek | RB/B+/6 -> RB/A/2
+Danny da Costa | bundesliga-2018-frankfurt-dannydacosta | RB/A/2 -> RB/A-/3
+Lukas Klostermann | bundesliga-2018-leipzig-lukasklostermann | RB/A-/3 -> RB/A-/4
+William | bundesliga-2018-wolfsburg-william | RB/B+/4 -> RB/B+/5
+Lars Bender | bundesliga-2018-leverkusen-larsbender | RB/B+/7 -> RB/B+/6
+Mitchell Weiser | bundesliga-2018-leverkusen-mitchellweiser | RB/B+/5 -> RB/B/7
+Nordi Mukiele | bundesliga-2018-leipzig-nordimukiele | RB/B/9 -> RB/B/8
+Rafinha | bundesliga-2018-bayern-rafinha | RB/B/10 -> RB/B/9
+Michael Lang | bundesliga-2018-gladbach-michaellang | RB/B/8 -> RB/B-/10
+Marius Wolf | bundesliga-2018-dortmund-mariuswolf | RB/B/11 -> RB/B-/11
+Javi Martínez | bundesliga-2018-bayern-javimartinez | DM/B+/7 -> DM/A-/2
+Diego Demme | bundesliga-2018-leipzig-diegodemme | DM/B+/4 -> DM/A-/3
+Josuha Guilavogui | bundesliga-2018-wolfsburg-josuhaguilavogui | DM/B+/5 -> DM/A-/4
+Tobias Strobl | bundesliga-2018-gladbach-tobiasstrobl | DM/B+/2 -> DM/B+/5
+Christoph Kramer | bundesliga-2018-gladbach-christophkramer | DM/B/8 -> DM/B+/7
+Gelson Fernandes | bundesliga-2018-frankfurt-gelsonfernandes | DM/B+/3 -> DM/B/8
+Tyler Adams | bundesliga-2018-leipzig-tyleradams | DM/B/11 -> DM/B/9
+Dominik Kohr | bundesliga-2018-leverkusen-dominikkohr | DM/B/9 -> DM/B/10
+Stefan Ilsanker | bundesliga-2018-leipzig-stefanilsanker | DM/B/10 -> DM/B/11
+Ignacio Camacho | bundesliga-2018-wolfsburg-ignaciocamacho | DM/B-/13 -> DM/C+/12
+Lucas Torró | bundesliga-2018-frankfurt-lucastorro | DM/B/12 -> DM/C+/13
+Charles Aránguiz | bundesliga-2018-leverkusen-charlesaranguiz | CM/A-/6 -> CM/A-/4
+Thomas Delaney | bundesliga-2018-dortmund-thomasdelaney | CM/B+/8 -> CM/A-/6
+Maximilian Arnold | bundesliga-2018-wolfsburg-maximilianarnold | CM/A-/4 -> CM/A-/7
+Jonas Hofmann | bundesliga-2018-gladbach-jonashofmann | RW/B+/4 -> CM/B+/8
+Yannick Gerhardt | bundesliga-2018-wolfsburg-yannickgerhardt | CM/B+/7 -> CM/B+/12
+Jonathan de Guzmán | bundesliga-2018-frankfurt-jonathandeguzman | CM/B+/12 -> CM/B/13
+Sebastian Rode | bundesliga-2018-frankfurt-sebastianrode | CM/B+/13 -> CM/B/14
+Mahmoud Dahoud | bundesliga-2018-dortmund-mahmouddahoud | CM/B/15 -> CM/B-/15
+Elvis Rexhbeçaj | bundesliga-2018-wolfsburg-elvisrexhbecaj | CM/B/14 -> CM/B-/16
+Marco Reus | bundesliga-2018-dortmund-marcoreus | CAM/S/1 -> CAM/A+/1
+Thomas Müller | bundesliga-2018-bayern-thomasmuller | CAM/A-/3 -> CAM/A/3
+Emil Forsberg | bundesliga-2018-leipzig-emilforsberg | CAM/B+/7 -> CAM/A-/5
+Admir Mehmedi | bundesliga-2018-wolfsburg-admirmehmedi | ST/B+/11 -> CAM/B+/7
+Mijat Gaćinović | bundesliga-2018-frankfurt-mijatgacinovic | CAM/B+/5 -> CAM/B/8
+Yunus Mallı | bundesliga-2018-wolfsburg-yunusmall | CAM/B-/8 -> CAM/C+/9
+Kingsley Coman | bundesliga-2018-bayern-kingsleycoman | LW/B+/4 -> LW/A-/2
+Leon Bailey | bundesliga-2018-leverkusen-leonbailey | LW/B+/2 -> LW/A-/3
+Raphaël Guerreiro | bundesliga-2018-dortmund-raphaelguerreiro | LW/B+/3 -> LW/B+/4
+Franck Ribéry | bundesliga-2018-bayern-franckribery | LW/B/7 -> LW/B+/5
+Josip Brekalo | bundesliga-2018-wolfsburg-josipbrekalo | LW/B/5 -> LW/B/6
+Jacob Bruun Larsen | bundesliga-2018-dortmund-jacobbruunlarsen | LW/B/6 -> LW/B/7
+Serge Gnabry | bundesliga-2018-bayern-sergegnabry | RW/A-/2 -> RW/A/2
+Arjen Robben | bundesliga-2018-bayern-arjenrobben | RW/B-/10 -> RW/B+/4
+Karim Bellarabi | bundesliga-2018-leverkusen-karimbellarabi | RW/B+/6 -> RW/B+/5
+Christian Pulisic | bundesliga-2018-dortmund-christianpulisic | RW/B/9 -> RW/B/6
+Renato Steffen | bundesliga-2018-wolfsburg-renatosteffen | RW/B+/5 -> RW/B/7
+Patrick Herrmann | bundesliga-2018-gladbach-patrickherrmann | RW/B/7 -> RW/B-/8
+Fabian Johnson | bundesliga-2018-gladbach-fabianjohnson | RW/B/8 -> RW/B-/9
+Ibrahima Traoré | bundesliga-2018-gladbach-ibrahimatraore | RW/B-/11 -> RW/C+/10
+Felix Klaus | bundesliga-2018-wolfsburg-felixklaus | RW/B-/12 -> RW/C+/11
+Timo Werner | bundesliga-2018-leipzig-timowerner | ST/A/5 -> ST/A+/2
+Sébastien Haller | bundesliga-2018-frankfurt-sebastienhaller | ST/A/7 -> ST/A/5
+Luka Jović | bundesliga-2018-frankfurt-lukajovic | ST/A+/2 -> ST/A/6
+Yussuf Poulsen | bundesliga-2018-leipzig-yussufpoulsen | ST/A/6 -> ST/A-/7
+Paco Alcácer | bundesliga-2018-dortmund-pacoalcacer | ST/A-/10 -> ST/A-/9
+Ante Rebić | bundesliga-2018-frankfurt-anterebic | ST/A-/9 -> ST/B+/10
+Mario Götze | bundesliga-2018-dortmund-mariogotze | ST/B+/12 -> ST/B+/11
+Lucas Alario | bundesliga-2018-leverkusen-lucasalario | ST/B+/14 -> ST/B+/12
+Daniel Ginczek | bundesliga-2018-wolfsburg-danielginczek | ST/B+/13 -> ST/B/13
+Raffael | bundesliga-2018-gladbach-raffael | ST/B-/17 -> ST/B/14
+Maximilian Philipp | bundesliga-2018-dortmund-maximilianphilipp | ST/B-/16 -> ST/B-/15
+Matheus Cunha | bundesliga-2018-leipzig-matheuscunha | ST/B/15 -> ST/C+/16
+Gonçalo Paciência | bundesliga-2018-frankfurt-goncalopaciencia | ST/C+/18 -> ST/C+/17
+
+[POSITION CHANGES]
+Jonas Hofmann | bundesliga-2018-gladbach-jonashofmann | RW -> CM | Hecking의 4-3-3 중앙 8번 전환, 2018-11-04 동시대 Tagesspiegel 보도.
+Admir Mehmedi | bundesliga-2018-wolfsburg-admirmehmedi | ST -> CAM | Labbadia의 공격형 미드필더/좌측 하프스페이스 역할. Weghorst와 Ginczek의 중앙 공격수 슬롯과 구분. 2019-04-30 전술 분석.
+유지하되 세부 역할 명시: Kostić LB=LWB, da Costa RB=RWB, Hasebe CB=중앙 리베로, Rebić ST=세컨드 스트라이커/10번 겸임, Sabitzer RW=우측 하프스페이스, Guerreiro LW=좌측 공격/풀백 겸임. 실제 양쪽 풀백 겸임 Hakimi는 2018-19 Dortmund의 좌측 기용을 기준으로 LB 유지. Jedvaj는 이 시즌 왼쪽 풀백 대체 기용을 포함하므로 명확한 시즌 전체 빈도 근거 없이 기존 LB를 바꾸지 않음. Weigl은 CB 대체 기용 실적을 반영해 CB 유지. 역할과 주 포지션 구분.
+[ADDITIONS] NONE
+[EXCLUSIONS] NONE
+[UNEVALUATED] NONE
+
+[FINAL MANAGER EVALUATIONS — id | club | tier | rank | matches | name | old -> new | reason]
+m-club-5cc8ebb751fe7021 | leipzig | A+ | 1 | 34 | Ralf Rangnick | A+/2 -> A+/1 | 34경기 66점, 63득점 29실점. 4-4-2/4-2-2-2 압박과 좁은 중앙 간격, 수비 안정, 젊은 센터백 기용과 베르너-포울센 조합의 효율 개선. 3위 자체보다 구조적 성과와 기대치 대비 질을 우선.
+m-club-ea5fbca044ac442a | wolfsburg | A+ | 2 | 34 | Bruno Labbadia | A+/1 -> A+/2 | 34경기 55점 62득점. 직전 시즌 강등 플레이오프 수준의 전력을 유럽권으로 끌어올리고 4-3-3/다이아몬드 전환, 베호르스트의 타깃 역할과 중원 압박을 정착. 수비 50실점과 경기력의 변동을 감안해 2위.
+m-club-91e2357a52b07bf3 | dortmund | A+ | 3 | 34 | Lucien Favre | A+/4 -> A+/3 | 34경기 76점 81득점. 4-2-3-1에서 비첼-델라니의 균형, 로이스의 중앙 침투, 산초의 측면 전개를 구축; 후반기 선두 상실과 실점 관리 감점.
+m-fjelstul-206 | bayern | A | 4 | 34 | Niko Kovač | A+/3 -> A/4 | 34경기 78점 88득점 32실점. 초반 전술적 불안 이후 4-2-3-1 재정착, 공격수와 측면 세대교체 기용, 후반기 회복. 선수층 우위와 초반 경기 운영 불안 고려.
+m-club-f6efe36b0d827a62 | leverkusen | A | 5 | 17 | Peter Bosz | A/5 -> A/5 | 17경기 34점 43득점. 브란트의 중앙 이동과 하베르츠의 공격적 역할, 높은 위치의 압박으로 전반기 9위에서 4위로 개선; 5패와 전환수비 불안은 감점.
+m-club-04bbfb8af3106c7e | frankfurt | A | 6 | 34 | Adi Hütter | A/6 -> A/6 | 34경기 54점 60득점. 3-4-1-2의 윙백 폭과 세 공격 자원의 유기적 역할 확립, 주요 선수의 발전; 마지막 리그 경기들에서 승점 손실. 유럽대항전 성적 자체는 제외.
+m-club-44dffe94e134bb51 | gladbach | B+ | 7 | 34 | Dieter Hecking | B+/7 -> B+/7 | 34경기 55점 55득점 42실점. 4-3-3과 호프만·노이하우스의 8번 활용, 아자르·플레아의 공격 결합. 후반기 지속성 부족.
+m-club-3bbf642ca4171e56 | leverkusen | B- | 8 | 17 | Heiko Herrlich | C+/8 -> B-/8 | 17경기 24점 26득점 29실점. 재능 있는 선수층에도 불구하고 전반기 수비 불안과 결과 부진. 일부 공격 성과는 인정하되 교체 시점의 기대 미달 반영.
+감독 평가 방식: 해당 리그 시즌 100%, 기대 대비 30, 실제 성적 25, 전술 20, 발전 15, 운영 10. 경기 기록에서 34경기 감독 6명 및 17경기 감독 2명 확인, 최소 11경기 충족. manager-master 신원 확인 완료. 컵/유럽 성적 및 이전 업적은 직접 가산 없음. 통합 초안은 비교 자료일 뿐 최종 순위는 독립 판정.
+BEST MANAGER: m-club-5cc8ebb751fe7021 | Ralf Rangnick | leipzig | A+ | 1
+
+[BEST XI]
+FORMATION: 4-2-3-1
+GK | bundesliga-2018-leipzig-petergulacsi | Péter Gulácsi | primary GK | A+ | 1
+RB | bundesliga-2018-bayern-joshuakimmich | Joshua Kimmich | primary RB | S | 1
+RCB | bundesliga-2018-bayern-niklassule | Niklas Süle | primary CB | A+ | 2
+LCB | bundesliga-2018-bayern-matshummels | Mats Hummels | primary CB | A+ | 1
+LB | bundesliga-2018-bayern-davidalaba | David Alaba | primary LB | A+ | 1
+DM | bundesliga-2018-dortmund-axelwitsel | Axel Witsel | primary DM | A+ | 1
+CM | bundesliga-2018-bayern-thiagoalcantara | Thiago Alcântara | primary CM | A+ | 1
+RW | bundesliga-2018-dortmund-jadonsancho | Jadon Sancho | primary RW | A+ | 1
+CAM | bundesliga-2018-dortmund-marcoreus | Marco Reus | primary CAM | A+ | 1
+LW | bundesliga-2018-gladbach-thorganhazard | Thorgan Hazard | primary LW | A | 1
+ST | bundesliga-2018-bayern-robertlewandowski | Robert Lewandowski | primary ST | S | 1
+대표 포메이션은 실제 널리 사용된 4-2-3-1로 확정. Dortmund 31경기, Bayern 19경기 선발 배치 기록 등에서 확인. 기존 4-1-2-3 모달 보고와 별개로 10번 Reus와 Thiago-Witsel 더블 피벗을 배치하고 양측 윙어 및 정통 풀백을 유지해 상위 선수의 실제 역할을 조화. RCB/LCB는 전술 슬롯, 데이터 position/displayPosition은 각각 CB로 동기화하고 중복 금지. 더블 피벗은 DM+CM. Havertz는 동일 포지션 Reus와 경쟁; 좌측 Hazard는 최근 두 시즌 생산성 및 실제 폭 제공으로 선택. Halstenberg의 당해 강한 활약에도 Alaba의 3시즌 지속성과 정통 LB 역할을 우선; Süle의 현재 출전 안정성·VDV 선정과 Hummels의 후반기 및 이전 2년의 높은 경기력을 결합. Orban과 Hasebe는 근소 차이 대안.
+
+[KEY REASONS]
+Lewandowski: 22골 및 직전 29·30골, 지속적인 골 생산과 연결 플레이로 S. Kimmich: 34경기 전경기 선발·13어시스트(원본 provider 기준), 2017-18 및 2018-19 VDV 선발과 빌드업·크로스의 차별성으로 S. Reus: VDV 시즌 최우수, 17골, 중앙 영향력이 매우 높지만 최근 두 시즌 부상 가용성을 반영하여 A+. Thiago: 경기 템포·탈압박, FotMob 최상위 평가와 2016-17 동료 선정, A+.
+Gulácsi와 Sommer는 리그 선방·가용성·동시대 평가로 A+. Casteels는 직전 시즌 안정성 및 현재 선방을 포함 A. Neuer는 2016-17 최고 수준에도 2017-18 장기 결장 및 2018-19 회복기 경기력 고려 A-. Ulreich는 직전 VDV 선정의 가중치 반영하되 당해 대체 출전으로 B+. Hitz는 Augsburg 직전 시즌 주전 경험을 반영해 B.
+중앙 수비: Hummels의 당해 후반기 및 2017-18 VDV, Süle의 2018-19 VDV와 가용성으로 A+. Orban·Konaté·Hasebe는 서로 다른 리더십·경합·빌드업 강점으로 A. Boateng은 당해 기복에도 과거 2시즌 수준을 감안 A-. Tah·Ginter·Hinteregger는 주전 지속성 및 당해 역할로 A-. 여타 주전과 후보는 출전 및 전술 기여에 따라 B대.
+Halstenberg는 FotMob 상위권, Goal 시즌 XI 및 찬스 창출로 A, Kostić은 윙백에서 공격 기여가 뛰어나 A. Piszczek은 당해 선발 20경기와 높은 경기 평가 및 과거 주전 기록을 반영해 A. Hakimi는 첫 리그 시즌 공격적 전진과 기복·가용성 반영 A-. Da Costa·Klostermann A-.
+Witsel은 VDV 선정과 32선발, 안정적 중앙 조율로 A+; 중국 리그 이력은 이전 시즌 맥락으로만 정성 반영. Javi Martínez는 2017-18 VDV와 제한된 현 시즌 선발을 함께 A-. Demme·Guilavogui는 압박·수비 균형의 지속성으로 A-. Brandt와 Goretzka는 창출·침투 및 2년 기록으로 A. Aránguiz·Kampl·Delaney·Arnold는 전개·전환·꾸준함 A-. Hofmann은 8번 역할 개선이 돋보이나 후반기·이전 기록을 감안 B+.
+Havertz 17골 및 VDV 선정, 이전 두 시즌 실전 발전을 반영 A+. Müller는 득점 이외 공간 창출, 2017-18 VDV 및 꾸준한 선발로 A; James는 2017-18 VDV와 현재 제한된 출전으로 A-. Forsberg는 2016-17 최고 창출과 2018-19 부상·출전 제한의 균형 A-. Hazard는 10골과 창출·직전 10골 A. Coman은 경기당 위협이 크나 부상과 제한된 가용성 A-. Bailey는 2017-18 VDV 대비 당해 하락을 반영 A-. Sancho는 현 시즌 폭발적 생산·동료 선정 및 신인상으로 A+, 전 시즌 비중을 고려 S 미부여. Gnabry는 세 시즌 두 자릿수 리그 득점 지속성 A. Robben은 이전 두 시즌 수준을 인정하되 현 시즌 7선발로 B+.
+Werner는 21→13→16골, 전환과 창출의 지속성으로 A+. Weghorst는 17골과 AZ 직전 18골, Volland는 14골 두 시즌, Haller는 연결과 공중볼·15골, Jović는 17골과 VDV 선정이지만 이전 두 시즌 주전 지속성 상대 부족으로 각각 A. Poulsen은 당해 15골, 이전 생산성 차이로 A-. Pléa는 12골 및 Nice 시기 공격 기여, Alcácer는 18골과 출전 시간·Barcelona 제한된 이전 역할을 함께 A-. Rebić은 세컨드 스트라이커의 전술 기여에도 당해 기복을 반영 B+. 다른 후보는 실제 선발·로테이션 역할과 이전 실적을 결합, 단순 적은 출전만으로 D 부여하지 않음.
+
+[COMPETITION TOP CLASS — complete source list]
+bundesliga-2018-leipzig-petergulacsi | GK | A+ | 1
+bundesliga-2018-gladbach-yannsommer | GK | A+ | 2
+bundesliga-2018-wolfsburg-koencasteels | GK | A | 3
+bundesliga-2018-dortmund-romanburki | GK | A | 4
+bundesliga-2018-frankfurt-kevintrapp | GK | A- | 5
+bundesliga-2018-leverkusen-lukashradecky | GK | A- | 6
+bundesliga-2018-bayern-manuelneuer | GK | A- | 7
+bundesliga-2018-bayern-matshummels | CB | A+ | 1
+bundesliga-2018-bayern-niklassule | CB | A+ | 2
+bundesliga-2018-leipzig-williorban | CB | A | 3
+bundesliga-2018-frankfurt-makotohasebe | CB | A | 4
+bundesliga-2018-leipzig-ibrahimakonate | CB | A | 5
+bundesliga-2018-leverkusen-jonathantah | CB | A- | 6
+bundesliga-2018-gladbach-matthiasginter | CB | A- | 7
+bundesliga-2018-frankfurt-martinhinteregger | CB | A- | 8
+bundesliga-2018-bayern-jeromeboateng | CB | A- | 9
+bundesliga-2018-bayern-davidalaba | LB | A+ | 1
+bundesliga-2018-leipzig-marcelhalstenberg | LB | A | 2
+bundesliga-2018-frankfurt-filipkostic | LB | A | 3
+bundesliga-2018-wolfsburg-jeromeroussillon | LB | A- | 4
+bundesliga-2018-dortmund-achrafhakimi | LB | A- | 5
+bundesliga-2018-bayern-joshuakimmich | RB | S | 1
+bundesliga-2018-dortmund-ukaszpiszczek | RB | A | 2
+bundesliga-2018-frankfurt-dannydacosta | RB | A- | 3
+bundesliga-2018-leipzig-lukasklostermann | RB | A- | 4
+bundesliga-2018-dortmund-axelwitsel | DM | A+ | 1
+bundesliga-2018-bayern-javimartinez | DM | A- | 2
+bundesliga-2018-leipzig-diegodemme | DM | A- | 3
+bundesliga-2018-wolfsburg-josuhaguilavogui | DM | A- | 4
+bundesliga-2018-bayern-thiagoalcantara | CM | A+ | 1
+bundesliga-2018-leverkusen-julianbrandt | CM | A | 2
+bundesliga-2018-bayern-leongoretzka | CM | A | 3
+bundesliga-2018-leverkusen-charlesaranguiz | CM | A- | 4
+bundesliga-2018-leipzig-kevinkampl | CM | A- | 5
+bundesliga-2018-dortmund-thomasdelaney | CM | A- | 6
+bundesliga-2018-wolfsburg-maximilianarnold | CM | A- | 7
+bundesliga-2018-dortmund-marcoreus | CAM | A+ | 1
+bundesliga-2018-leverkusen-kaihavertz | CAM | A+ | 2
+bundesliga-2018-bayern-thomasmuller | CAM | A | 3
+bundesliga-2018-bayern-jamesrodriguez | CAM | A- | 4
+bundesliga-2018-leipzig-emilforsberg | CAM | A- | 5
+bundesliga-2018-gladbach-thorganhazard | LW | A | 1
+bundesliga-2018-bayern-kingsleycoman | LW | A- | 2
+bundesliga-2018-leverkusen-leonbailey | LW | A- | 3
+bundesliga-2018-dortmund-jadonsancho | RW | A+ | 1
+bundesliga-2018-bayern-sergegnabry | RW | A | 2
+bundesliga-2018-bayern-robertlewandowski | ST | S | 1
+bundesliga-2018-leipzig-timowerner | ST | A+ | 2
+bundesliga-2018-wolfsburg-woutweghorst | ST | A | 3
+bundesliga-2018-leverkusen-kevinvolland | ST | A | 4
+bundesliga-2018-frankfurt-sebastienhaller | ST | A | 5
+bundesliga-2018-frankfurt-lukajovic | ST | A | 6
+bundesliga-2018-leipzig-yussufpoulsen | ST | A- | 7
+bundesliga-2018-gladbach-alassaneplea | ST | A- | 8
+bundesliga-2018-dortmund-pacoalcacer | ST | A- | 9
+신규 자격 (11): bundesliga-2018-wolfsburg-koencasteels, bundesliga-2018-bayern-jeromeboateng, bundesliga-2018-dortmund-achrafhakimi, bundesliga-2018-dortmund-ukaszpiszczek, bundesliga-2018-bayern-javimartinez, bundesliga-2018-leipzig-diegodemme, bundesliga-2018-wolfsburg-josuhaguilavogui, bundesliga-2018-dortmund-thomasdelaney, bundesliga-2018-leipzig-emilforsberg, bundesliga-2018-bayern-kingsleycoman, bundesliga-2018-leverkusen-leonbailey
+상실 자격 (1): bundesliga-2018-frankfurt-anterebic
+World Collection: 위 Top Class 전체를 해당 시즌 Bundesliga source reference로 동기화. 신규 자격은 신원 일치 기존 worldId에 연결 또는 pending candidate 등록; 상실은 이 대회 source만 해제, 타 대회 자격은 유지. S/A+/A/A- 자격이며 A0/B0/C0 표기 금지. 확정 World Class·World tier/rank·World Best XI·Hall of Fame·World Manager 통합값 변경 금지. 새 세계 평가 금지.
+
+[ACTUALLY CONSULTED SOURCES]
+https://www.uefa.com/uefachampionsleague/news/0252-0e99b1ba8256-75c5df655c1a-1000--2019-20-champions-league-group-stage/
+https://www.uefa.com/uefaeuropaleague/news/0254-0e99e0d921ba-f399043b5c7e-1000--2019-20-europa-league-group-stage/
+https://www.rsssf.org/tablesd/duit2019.html
+https://www.spielergewerkschaft.de/de/vdv11/archiv/116/VDV%2011%2020182019%20Marco%20Reus%20zum%20VDV-Spieler%20der%20Saison%20gewhlt.htm
+https://www.spielergewerkschaft.de/de/vdv11/archiv/117/VDV%2011%2020172018%20Marco%20Reus%20zum%20VDV-Spieler%20der%20Saison%20gewhlt.htm
+https://www.spielergewerkschaft.de/de/vdv11/archiv/118/VDV%2011%2020162017%20Profis%20whlen%20Lewandowski%20Dembl%20und%20Nagelsmann.htm
+https://www.fotmob.com/leagues/54/stats/season/12876/players/rating/bundesliga
+https://datencenter.dfb.de/ranglisten/bundesliga/2018-19
+https://datencenter.dfb.de/datencenter/ranglisten/bundesliga/2017-18
+https://www.goal.com/en-gb/lists/bundesliga-team-of-the-season-reus-and-sancho-almost-end-bayern-dominance/17vohtfqkmwbf1qwoees252qh7
+https://www.srf.ch/sport/fussball/internationale-ligen/schweizer-in-der-bundesliga-der-kicker-kuert-sommer-zum-besten-keeper-der-liga
+https://dewiki.de/Lexikon/Rangliste_des_deutschen_Fu%C3%9Fballs%2F2010er
+https://www.bayer04.de/de-de/news/bayer04/kicker-rangliste-havertz-und-bellarabi-in-den-top-drei
+https://www.tagesspiegel.de/sport/jonas-hofmann-ist-plotzlich-unantastbar-6876082.html
+https://footballbh.net/2019/04/30/bundesliga-hoffenheim-wolfsburg-tactical-analysis/
+https://footballbh.net/2019/03/29/bruno-labbadia-wolfsburg-bundesliga-tactical-analysis/
+https://totalfootballanalysis.com/head-coach-analysis/eintracht-frankfurt-adi-hutter-tactical-analysis-statistics
+https://www.leftbackfootball.com/home/2019/3/15/adi-hutters-hyper-pressing-eintracht-frankfurt-machine
+https://totalfootballanalysis.com/match-analysis/bayer-leverkusen-frankfurt-bundesliga-tactical-analysis
+https://welsch-kb.de/saisonuebersicht/2018-19
+https://www.bayer04.de/en-us/competition/201819-season/bundesliga
+https://www.xgtables.io/history/bundesliga/2018/index.html
+https://fbref.com/en/players/c4e87b8b/all_comps/Wout-Weghorst-Stats---All-Competitions
+https://www.bvb.de/de/en/news/news-overview/news.html/eng/News/Overview/Axel-Witsel-arrives-at-the-BVB-training-camp.html
+https://en.eintracht.de/news/trapp-joins-eintracht-on-loan-67023/
+https://www.statmuse.com/fc/player/kevin-trapp-28169/career-stats?seasonYear=2019
+https://www.bundesliga.com/de/bundesliga/spieltag/2018-2019/12/bayer-04-leverkusen-vs-vfb-stuttgart/liveticker
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/docs/WORLD_ARCHIVE_SCHEMA.md
+
+[IMPLEMENTATION INSTRUCTIONS FOR MODIFICATION GPT]
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다. 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회의 평가를 보호한다. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다. 6. 테스트를 수행한다. 7. 커밋 및 PR을 생성한다. 8. main에 병합한다. 9. 기존 GitHub Pages 배포 방식으로 배포한다. 10. 실제 반영 및 배포 결과를 확인한다. 독립 재평가 금지; 유지·변경 모두 위 전체 final 목록이 authoritative. 원본 경기 및 신원 기록 보존, 실제 스키마에 맞춰 최종 상태·집계 동기화.

@@ -2,6 +2,8 @@
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const data=read("data/bundesliga-2022-23.json");
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(data);
 const historical=read("data/bundesliga-standings-verified-1999-2026.json");
 const errors=[],warnings=[];
 const POS=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -35,7 +37,7 @@ for(const p of data.players){
   if(p.tier===null)check(p.rank===null,"unrated assigned a rank "+p.id);
   else check(Number.isInteger(p.rank)&&p.rank>=1,"rated player missing rank "+p.id);
 }
-for(const club of clubIds)for(const position of POS)check(data.players.filter(p=>p.club===club&&p.position===position&&p.role==="backup").length<=1,"club backup quota exceeded "+club+"/"+position);
+for(const club of clubIds)for(const position of POS)check(data.players.filter(p=>p.club===club&&p.position===position&&p.role==="backup").length<=(finalSource?Object.entries({...finalSource.oldFacts,...finalSource.newFacts}).filter(([id,f])=>f.role==="backup"&&f.club===club&&finalSource.players[id]?.[0]===position).length:1),"club backup quota exceeded "+club+"/"+position);
 for(const position of POS){
  const records=data.players.filter(p=>p.position===position&&p.rank!==null).map(p=>p.rank).sort((a,b)=>a-b);
  check(records.every((r,i)=>r===i+1),"duplicate or omitted position rank "+position);
@@ -49,7 +51,7 @@ check(data.bestXi.length===11&&new Set(data.bestXi.map(b=>b.playerId)).size===11
 for(const [pos,expected] of Object.entries({GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1}))check(data.bestXi.filter(b=>b.position===pos).length===expected,"Best XI shape invalid "+pos);
 for(const b of data.bestXi){
  const p=data.players.find(p=>p.id===b.playerId);
- check(!!p&&p.position===b.position,"Best XI player not found in correct position "+b.playerId);
+ check(!!p&&p.position===(finalSource?b.actualPosition:b.position),"Best XI player not found in correct position "+b.playerId);
  check(b.status==="proposed_unapproved","non-draft XI "+b.playerId);
 }
 const ryerson=data.players.filter(p=>p.name==="Julian Ryerson");

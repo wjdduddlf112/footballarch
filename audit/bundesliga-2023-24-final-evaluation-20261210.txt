@@ -1,0 +1,334 @@
+STATUS: COMPLETE
+Bundesliga 2023-24 | 독립 최종 평가
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+수정 대상: data/bundesliga-2023-24.json (players tier/rank/position, bestXi, meta); data/managers/bundesliga-2023-24.json (evaluations 동기화, matches 보존); data/manager-assessments.json (editions.bundesliga-2023-24만); data/world-index.json (seasons.2023-24.sourceEligibilityByCompetition.bundesliga 및 실제 기존 연계 규칙에 따른 source qualification만). 파생 선수 디렉터리 data/players/search.json 및 프로필 shard, coverage는 scripts/build-player-directory.mjs의 정상 경로로 필요한 경우 동기화. data/manager-master.json, data/player-master.json은 신원 대조용이며 변경 불필요. world-candidate-ratings.json.gz, 최종 World Class/Best XI/Hall of Fame/World Manager 통합 성적 불변.
+선수 기존 150명 / 최종 150명 / 완료 150명 / 유지(티어·포지션·순위 동일) 20명 / 변경 130명 / 추가 0 / 제외 0 / 미평가 0.
+감독 적격 8명 / 완료 8명 / 기존 draft 티어·순위 유지 8명(독립 확정 상태와 근거 갱신) / 티어·순위 변경 0 / 신규 최초 경기 파일 evaluations 8명 동기화 / 미평가 0. 비적격 대행 1명 제외.
+티어 분포 {"S":2,"A+":11,"A":24,"A-":31,"B+":37,"B":28,"B-":6,"C+":9,"C":2,"C-":0,"D":0}; Competition Top Class 59 -> 68; S+A+ 13; 신규 자격 15 / 자격 해제 6.
+적격 팀: Leverkusen, Stuttgart, Bayern, Leipzig, Dortmund (UCL), Frankfurt, Hoffenheim (UEL), Heidenheim (UECL). 2024-25 실제 참가 확인; 2024-25 개인 경기력 배제. 모든 기존 후보 150명 포함, 주전급 다수 허용 및 기존 8개 구단별 22명 이내, 저출전 백업을 임의 삭제하지 않음. Kovář 등 백업 실제 리그 출전 확인, 시즌중 이적자(예: Vogt)는 해당 적격 구단에서 의미 있는 출전으로 포함. 명백한 누락 추가 없음. 개인 활약에 팀 순위·트로피 가산 없음. 기존 기록 및 공동 소스와 전문적 정성 판단으로 60/30/10, 30/25/20/15/10 기준 적용; 전체 개별 경기 평점/이전 외국리그 모든 출전 기록 독립 재검증은 미수행, 불명값 0 처리하지 않음. 현 시즌 독일 리그 경기만 평가, 이전 2시즌 당시 해당 리그 활약 반영. 정량 점수 창작 없음.
+전수 확정표 (ID | 이름 | 기존 position/tier/rank | 최종 position/tier/rank | 변경 여부). rank는 동일 position 내 1부터 연속; 변경 없더라도 모든 행 독립 확정.
+
+[GK]
+bundesliga-2023-dortmund-gregorkobel | Gregor Kobel | GK/A/4 | GK/A+/1 | CHANGE
+bundesliga-2023-leverkusen-lukashradecky | Lukáš Hrádecký | GK/A/2 | GK/A/2 | KEEP
+bundesliga-2023-hoffenheim-oliverbaumann | Oliver Baumann | GK/A/1 | GK/A/3 | CHANGE
+bundesliga-2023-bayern-manuelneuer | Manuel Neuer | GK/A-/6 | GK/A/4 | CHANGE
+bundesliga-2023-stuttgart-alexandernubel | Alexander Nübel | GK/A/3 | GK/A-/5 | CHANGE
+bundesliga-2023-frankfurt-kevintrapp | Kevin Trapp | GK/A-/5 | GK/A-/6 | CHANGE
+bundesliga-2023-heidenheim-kevinmuller | Kevin Müller | GK/B+/7 | GK/B+/7 | KEEP
+bundesliga-2023-leipzig-petergulacsi | Péter Gulácsi | GK/B+/9 | GK/B+/8 | CHANGE
+bundesliga-2023-leipzig-janisblaswich | Janis Blaswich | GK/B+/8 | GK/B+/9 | CHANGE
+bundesliga-2023-dortmund-alexandermeyer | Alexander Meyer | GK/B/11 | GK/B/10 | CHANGE
+bundesliga-2023-bayern-svenulreich | Sven Ulreich | GK/B/10 | GK/B/11 | CHANGE
+bundesliga-2023-stuttgart-fabianbredlow | Fabian Bredlow | GK/C+/12 | GK/C+/12 | KEEP
+bundesliga-2023-leverkusen-matejkovar | Matěj Kovář | GK/C+/14 | GK/C+/13 | CHANGE
+bundesliga-2023-frankfurt-jensgrahl | Jens Grahl | GK/C+/13 | GK/C/14 | CHANGE
+
+[CB]
+bundesliga-2023-leverkusen-jonathantah | Jonathan Tah | CB/A+/2 | CB/A+/1 | CHANGE
+bundesliga-2023-dortmund-nicoschlotterbeck | Nico Schlotterbeck | CB/A+/1 | CB/A/2 | CHANGE
+bundesliga-2023-leverkusen-edmondtapsoba | Edmond Tapsoba | CB/A/5 | CB/A/3 | CHANGE
+bundesliga-2023-leipzig-williorban | Willi Orbán | CB/B+/21 | CB/A/4 | CHANGE
+bundesliga-2023-stuttgart-waldemaranton | Waldemar Anton | CB/A/4 | CB/A/5 | CHANGE
+bundesliga-2023-bayern-minjaekim | Min-Jae Kim | CB/A-/11 | CB/A/6 | CHANGE
+bundesliga-2023-stuttgart-hirokiito | Hiroki Ito | CB/A-/9 | CB/A-/7 | CHANGE
+bundesliga-2023-bayern-matthijsdeligt | Matthijs de Ligt | CB/A-/14 | CB/A-/8 | CHANGE
+bundesliga-2023-dortmund-matshummels | Mats Hummels | CB/A/6 | CB/A-/9 | CHANGE
+bundesliga-2023-frankfurt-willianpacho | Willian Pacho | CB/A/3 | CB/A-/10 | CHANGE
+bundesliga-2023-leipzig-mohamedsimakan | Mohamed Simakan | CB/B+/19 | CB/B+/11 | CHANGE
+bundesliga-2023-bayern-dayotupamecano | Dayot Upamecano | CB/B+/20 | CB/B+/12 | CHANGE
+bundesliga-2023-leipzig-castellolukeba | Castello Lukeba | CB/A-/10 | CB/B+/13 | CHANGE
+bundesliga-2023-frankfurt-robinkoch | Robin Koch | CB/A-/7 | CB/B+/14 | CHANGE
+bundesliga-2023-leverkusen-pierohincapie | Piero Hincapié | CB/A-/13 | CB/B+/15 | CHANGE
+bundesliga-2023-leverkusen-odilonkossounou | Odilon Kossounou | CB/A-/12 | CB/B+/16 | CHANGE
+bundesliga-2023-heidenheim-patrickmainka | Patrick Mainka | CB/B+/16 | CB/B+/17 | CHANGE
+bundesliga-2023-leverkusen-josipstanisic | Josip Stanišić | CB/A-/15 | CB/B+/18 | CHANGE
+bundesliga-2023-bayern-ericdier | Eric Dier | CB/B+/25 | CB/B/19 | CHANGE
+bundesliga-2023-stuttgart-danaxelzagadou | Dan-Axel Zagadou | CB/B+/22 | CB/B/20 | CHANGE
+bundesliga-2023-dortmund-niklassule | Niklas Süle | CB/B+/24 | CB/B/21 | CHANGE
+bundesliga-2023-hoffenheim-ozankabak | Ozan Kabak | CB/A-/8 | CB/B/22 | CHANGE
+bundesliga-2023-frankfurt-tuta | Tuta | CB/B+/17 | CB/B/23 | CHANGE
+bundesliga-2023-leipzig-lukasklostermann | Lukas Klostermann | CB/B+/23 | CB/B/24 | CHANGE
+bundesliga-2023-hoffenheim-kevinvogt | Kevin Vogt | CB/B/28 | CB/B/25 | CHANGE
+bundesliga-2023-heidenheim-patrickgimber | Benedikt Gimber | CB/B+/18 | CB/B/26 | CHANGE
+bundesliga-2023-hoffenheim-johnanthonybrooks | John Anthony Brooks | CB/B/27 | CB/B-/27 | CHANGE
+bundesliga-2023-hoffenheim-kevinakpoguma | Kevin Akpoguma | CB/B/29 | CB/B-/28 | CHANGE
+bundesliga-2023-stuttgart-anthonyrouault | Anthony Rouault | CB/B+/26 | CB/B-/29 | CHANGE
+bundesliga-2023-heidenheim-timsiersleben | Tim Siersleben | CB/B/30 | CB/C+/30 | CHANGE
+bundesliga-2023-frankfurt-hrvojesmolcic | Hrvoje Smolčić | CB/B-/31 | CB/C/31 | CHANGE
+
+[LB]
+bundesliga-2023-leverkusen-alejandrogrimaldo | Alejandro Grimaldo | LB/A+/1 | LB/A+/1 | KEEP
+bundesliga-2023-bayern-alphonsodavies | Alphonso Davies | LB/A-/4 | LB/A/2 | CHANGE
+bundesliga-2023-leipzig-davidraum | David Raum | LB/A/2 | LB/A/3 | CHANGE
+bundesliga-2023-stuttgart-maximilianmittelstadt | Maximilian Mittelstädt | LB/A/3 | LB/A/4 | CHANGE
+bundesliga-2023-bayern-raphaelguerreiro | Raphaël Guerreiro | LB/B+/9 | LB/A-/5 | CHANGE
+bundesliga-2023-dortmund-ianmaatsen | Ian Maatsen | LB/A-/5 | LB/A-/6 | CHANGE
+bundesliga-2023-heidenheim-jonasfohrenbach | Jonas Föhrenbach | LB/B+/6 | LB/B+/7 | CHANGE
+bundesliga-2023-frankfurt-nielsnkounkou | Niels Nkounkou | LB/B+/8 | LB/B+/8 | KEEP
+bundesliga-2023-hoffenheim-robertskov | Robert Skov | LB/B+/7 | LB/B+/9 | CHANGE
+bundesliga-2023-hoffenheim-mariusbulter | Marius Bülter | LW/B/8 | LB/B+/10 | CHANGE
+bundesliga-2023-frankfurt-philippmax | Philipp Max | LB/B/10 | LB/B/11 | CHANGE
+bundesliga-2023-dortmund-ramybensebaini | Ramy Bensebaini | LB/B/11 | LB/B/12 | CHANGE
+bundesliga-2023-hoffenheim-davidjurasek | David Jurásek | LB/B-/12 | LB/C+/13 | CHANGE
+
+[RB]
+bundesliga-2023-leverkusen-jeremiefrimpong | Jeremie Frimpong | RB/A+/1 | RB/A+/1 | KEEP
+bundesliga-2023-leipzig-benjaminhenrichs | Benjamin Henrichs | RB/A-/3 | RB/A-/2 | CHANGE
+bundesliga-2023-hoffenheim-pavelkaderabek | Pavel Kadeřábek | RB/B+/5 | RB/A-/3 | CHANGE
+bundesliga-2023-dortmund-julianryerson | Julian Ryerson | RB/B+/8 | RB/A-/4 | CHANGE
+bundesliga-2023-bayern-noussairmazraoui | Noussair Mazraoui | RB/B+/11 | RB/B+/5 | CHANGE
+bundesliga-2023-frankfurt-ericjuniordinaebimbe | Eric Junior Dina Ebimbe | RB/B+/6 | RB/B+/6 | KEEP
+bundesliga-2023-heidenheim-omartraore | Omar Traoré | RB/B+/4 | RB/B+/7 | CHANGE
+bundesliga-2023-stuttgart-joshavagnoman | Josha Vagnoman | RB/B+/13 | RB/B+/8 | CHANGE
+bundesliga-2023-frankfurt-aureliobuta | Aurélio Buta | RB/B+/9 | RB/B/9 | CHANGE
+bundesliga-2023-dortmund-mariuswolf | Marius Wolf | RB/B/14 | RB/B/10 | CHANGE
+bundesliga-2023-stuttgart-pascalstenzel | Pascal Stenzel | RB/B+/12 | RB/B/11 | CHANGE
+bundesliga-2023-stuttgart-leonidasstergiou | Leonidas Stergiou | RB/B/15 | RB/C+/12 | CHANGE
+
+[DM]
+bundesliga-2023-leverkusen-granitxhaka | Granit Xhaka | DM/A+/1 | DM/A+/1 | KEEP
+bundesliga-2023-bayern-joshuakimmich | Joshua Kimmich | RB/A/2 | DM/A+/2 | CHANGE
+bundesliga-2023-leipzig-xaverschlager | Xaver Schlager | DM/A-/2 | DM/A/3 | CHANGE
+bundesliga-2023-leverkusen-robertandrich | Robert Andrich | DM/A-/3 | DM/A-/4 | CHANGE
+bundesliga-2023-frankfurt-ellyesskhiri | Ellyes Skhiri | DM/B+/7 | DM/A-/5 | CHANGE
+bundesliga-2023-stuttgart-atakankarazor | Atakan Karazor | DM/B+/4 | DM/A-/6 | CHANGE
+bundesliga-2023-hoffenheim-antonstach | Anton Stach | CM/A-/3 | DM/A-/7 | CHANGE
+bundesliga-2023-dortmund-emrecan | Emre Can | DM/B+/8 | DM/B+/8 | KEEP
+bundesliga-2023-hoffenheim-floriangrillitsch | Florian Grillitsch | DM/B+/6 | DM/B+/9 | CHANGE
+bundesliga-2023-bayern-aleksandarpavlovic | Aleksandar Pavlović | DM/B+/9 | DM/B+/10 | CHANGE
+bundesliga-2023-heidenheim-lennardmaloney | Lennard Maloney | DM/B+/5 | DM/B+/11 | CHANGE
+bundesliga-2023-dortmund-salihozcan | Salih Özcan | DM/B/11 | DM/B/12 | CHANGE
+bundesliga-2023-leipzig-nicolasseiwald | Nicolas Seiwald | DM/B/12 | DM/B/13 | CHANGE
+bundesliga-2023-heidenheim-normantheuerkauf | Norman Theuerkauf | DM/B/10 | DM/B-/14 | CHANGE
+
+[CM]
+bundesliga-2023-stuttgart-angelostiller | Angelo Stiller | CM/A/1 | CM/A/1 | KEEP
+bundesliga-2023-bayern-leongoretzka | Leon Goretzka | CM/B+/6 | CM/A/2 | CHANGE
+bundesliga-2023-leverkusen-exequielpalacios | Exequiel Palacios | CM/A/2 | CM/A/3 | CHANGE
+bundesliga-2023-dortmund-marcelsabitzer | Marcel Sabitzer | CM/A-/4 | CM/A-/4 | KEEP
+bundesliga-2023-bayern-konradlaimer | Konrad Laimer | RB/B+/10 | CM/A-/5 | CHANGE
+bundesliga-2023-leipzig-amadouhaidara | Amadou Haidara | CM/B+/9 | CM/B+/6 | CHANGE
+bundesliga-2023-frankfurt-hugolarsson | Hugo Larsson | CM/B+/8 | CM/B+/7 | CHANGE
+bundesliga-2023-hoffenheim-grischapromel | Grischa Prömel | CM/B+/5 | CM/B+/8 | CHANGE
+bundesliga-2023-heidenheim-janschoppner | Jan Schöppner | CM/B+/7 | CM/B+/9 | CHANGE
+bundesliga-2023-leipzig-kevinkampl | Kevin Kampl | CM/B+/10 | CM/B/10 | CHANGE
+bundesliga-2023-dortmund-felixnmecha | Felix Nmecha | CM/B/12 | CM/B/11 | CHANGE
+bundesliga-2023-hoffenheim-umuttohumcu | Umut Tohumcu | CM/B/11 | CM/C+/12 | CHANGE
+
+[CAM]
+bundesliga-2023-leverkusen-florianwirtz | Florian Wirtz | CAM/S/1 | CAM/S/1 | KEEP
+bundesliga-2023-bayern-jamalmusiala | Jamal Musiala | CAM/A/4 | CAM/A+/2 | CHANGE
+bundesliga-2023-dortmund-julianbrandt | Julian Brandt | CAM/A/2 | CAM/A/3 | CHANGE
+bundesliga-2023-hoffenheim-andrejkramaric | Andrej Kramarić | CAM/A/3 | CAM/A/4 | CHANGE
+bundesliga-2023-leipzig-daniolmo | Dani Olmo | CAM/A-/7 | CAM/A/5 | CHANGE
+bundesliga-2023-bayern-thomasmuller | Thomas Müller | CAM/A-/6 | CAM/A-/6 | KEEP
+bundesliga-2023-stuttgart-enzomillot | Enzo Millot | CAM/A-/5 | CAM/A-/7 | CHANGE
+bundesliga-2023-dortmund-marcoreus | Marco Reus | CAM/B+/10 | CAM/A-/8 | CHANGE
+bundesliga-2023-frankfurt-mariogotze | Mario Götze | CAM/B+/8 | CAM/A-/9 | CHANGE
+bundesliga-2023-leipzig-christophbaumgartner | Christoph Baumgartner | CAM/B+/11 | CAM/A-/10 | CHANGE
+bundesliga-2023-frankfurt-fareschaibi | Farès Chaïbi | CAM/B+/9 | CAM/B+/11 | CHANGE
+bundesliga-2023-leipzig-emilforsberg | Emil Forsberg | CAM/B-/16 | CAM/B/12 | CHANGE
+bundesliga-2023-heidenheim-kevinsessa | Kevin Sessa | CAM/B/13 | CAM/B/13 | KEEP
+bundesliga-2023-stuttgart-jeongwooyeong | Jeong Woo-yeong | CAM/B-/14 | CAM/B-/14 | KEEP
+bundesliga-2023-heidenheim-adrianbeck | Adrian Beck | CAM/B/12 | CAM/B-/15 | CHANGE
+bundesliga-2023-hoffenheim-finnolebecker | Finn Ole Becker | CAM/B-/15 | CAM/C+/16 | CHANGE
+
+[LW]
+bundesliga-2023-leipzig-xavisimons | Xavi Simons | LW/A+/1 | LW/A+/1 | KEEP
+bundesliga-2023-stuttgart-chrisfuhrich | Chris Führich | LW/A/2 | LW/A-/2 | CHANGE
+bundesliga-2023-heidenheim-janniklasbeste | Jan-Niklas Beste | LW/A/3 | LW/A-/3 | CHANGE
+bundesliga-2023-bayern-kingsleycoman | Kingsley Coman | LW/B+/4 | LW/A-/4 | CHANGE
+bundesliga-2023-dortmund-karimadeyemi | Karim Adeyemi | LW/B/9 | LW/B+/5 | CHANGE
+bundesliga-2023-bayern-mathystel | Mathys Tel | LW/B+/7 | LW/B+/6 | CHANGE
+bundesliga-2023-leverkusen-amineadli | Amine Adli | LW/B+/6 | LW/B+/7 | CHANGE
+bundesliga-2023-dortmund-jamiebynoegittens | Jamie Bynoe-Gittens | LW/B+/5 | LW/B/8 | CHANGE
+
+[RW]
+bundesliga-2023-bayern-leroysane | Leroy Sané | RW/A/1 | RW/A+/1 | CHANGE
+bundesliga-2023-leverkusen-jonashofmann | Jonas Hofmann | RW/A-/3 | RW/A/2 | CHANGE
+bundesliga-2023-dortmund-donyellmalen | Donyell Malen | RW/A-/4 | RW/A/3 | CHANGE
+bundesliga-2023-heidenheim-erendinkci | Eren Dinkçi | RW/A-/2 | RW/A-/4 | CHANGE
+bundesliga-2023-bayern-sergegnabry | Serge Gnabry | RW/B-/9 | RW/A-/5 | CHANGE
+bundesliga-2023-frankfurt-ansgarknauff | Ansgar Knauff | RB/B+/7 | RW/B+/6 | CHANGE
+bundesliga-2023-dortmund-jadonsancho | Jadon Sancho | RW/B+/6 | RW/B+/7 | CHANGE
+bundesliga-2023-stuttgart-jamieleweling | Jamie Leweling | RW/B+/5 | RW/B+/8 | CHANGE
+bundesliga-2023-stuttgart-silaskatompamvumpa | Silas Katompa Mvumpa | RW/B+/7 | RW/B/9 | CHANGE
+bundesliga-2023-leverkusen-nathantella | Nathan Tella | RW/B+/8 | RW/B/10 | CHANGE
+
+[ST]
+bundesliga-2023-bayern-harrykane | Harry Kane | ST/S/1 | ST/S/1 | KEEP
+bundesliga-2023-stuttgart-serhouguirassy | Serhou Guirassy | ST/A+/3 | ST/A+/2 | CHANGE
+bundesliga-2023-leipzig-loisopenda | Loïs Openda | ST/A+/2 | ST/A+/3 | CHANGE
+bundesliga-2023-leverkusen-victorboniface | Victor Boniface | ST/A/6 | ST/A/4 | CHANGE
+bundesliga-2023-stuttgart-denizundav | Deniz Undav | ST/A+/4 | ST/A/5 | CHANGE
+bundesliga-2023-dortmund-niclasfullkrug | Niclas Füllkrug | ST/A-/9 | ST/A/6 | CHANGE
+bundesliga-2023-frankfurt-omarmarmoush | Omar Marmoush | ST/A-/8 | ST/A/7 | CHANGE
+bundesliga-2023-leverkusen-patrikschick | Patrik Schick | ST/B+/15 | ST/A-/8 | CHANGE
+bundesliga-2023-hoffenheim-maximilianbeier | Maximilian Beier | ST/A/5 | ST/A-/9 | CHANGE
+bundesliga-2023-heidenheim-timkleindienst | Tim Kleindienst | ST/B+/10 | ST/A-/10 | CHANGE
+bundesliga-2023-leipzig-benjaminsesko | Benjamin Šeško | ST/A/7 | ST/A-/11 | CHANGE
+bundesliga-2023-hoffenheim-woutweghorst | Wout Weghorst | ST/B+/11 | ST/B+/12 | CHANGE
+bundesliga-2023-hoffenheim-ihlasbebou | Ihlas Bebou | ST/B+/13 | ST/B+/13 | KEEP
+bundesliga-2023-leipzig-yussufpoulsen | Yussuf Poulsen | ST/B+/14 | ST/B+/14 | KEEP
+bundesliga-2023-bayern-ericmaximchoupomoting | Eric Maxim Choupo-Moting | ST/B-/17 | ST/B/15 | CHANGE
+bundesliga-2023-frankfurt-hugoekitike | Hugo Ekitiké | ST/B/16 | ST/B/16 | KEEP
+bundesliga-2023-dortmund-youssoufamoukoko | Youssoufa Moukoko | ST/B-/20 | ST/B/17 | CHANGE
+bundesliga-2023-heidenheim-marvinpieringer | Marvin Pieringer | ST/B+/12 | ST/B/18 | CHANGE
+bundesliga-2023-leverkusen-adamhlozek | Adam Hložek | ST/B-/19 | ST/C+/19 | CHANGE
+bundesliga-2023-heidenheim-nikoladovedan | Nikola Dovedan | ST/B-/18 | ST/C+/20 | CHANGE
+
+[포지션 수정]
+bundesliga-2023-hoffenheim-mariusbulter | LW -> LB | 호펜하임 3백의 왼쪽 폭을 담당하는 LWB/LM, 공격수 병행; LB로 분류.
+bundesliga-2023-bayern-joshuakimmich | RB -> DM | 전반기 주로 6번, 2월 이후 RB; 시즌 전체 기준 DM, Best XI에서는 CM 슬롯(더블 피벗의 우측 배급자).
+bundesliga-2023-hoffenheim-antonstach | CM -> DM | 6번 역할 및 볼 회수·전개, CM 병행; DM으로 분류.
+bundesliga-2023-bayern-konradlaimer | RB -> CM | 중앙 미드필더/압박·커버 중심, 부상 대응 RB 병행; CM을 주 분류로.
+bundesliga-2023-frankfurt-ansgarknauff | RB -> RW | 우측 공격 측면과 윙백 병행, 공격형 폭/침투가 주요 역할; RW로 분류.
+Grimaldo LB=LWB, Frimpong RB=RWB, Xavi Simons LW=좌측 공격형 미드필더/하프스페이스, Hofmann RW=우측 공격형 미드필더; 좌우 유지. Stanišić는 우측 CB/RWB 겸임으로 CB 유지. Ito 왼쪽 CB/LB 겸임, CB 유지. 기존 선수 ID, 생년월일, 출전통계, role 및 source metadata 보존. 신규 추가 없음; 제외 없음.
+
+[대표 포메이션 및 최종 Best XI]
+4-2-3-1. 여러 적격 팀에서 반복된 포메이션이며 리그 전체 모드의 엄밀한 횟수를 새로 산출하지 않음. 프림퐁/그리말도의 전진은 자카·키미히 더블 피벗 및 센터백 커버로 균형; 시몬스 좌측 하프스페이스, 비르츠 중앙, 사네 우측 폭, 케인 연계와 마무리.
+GK | bundesliga-2023-dortmund-gregorkobel | Gregor Kobel | primary=GK | A+ #1
+CB | bundesliga-2023-leverkusen-jonathantah | Jonathan Tah | primary=CB | A+ #1
+CB | bundesliga-2023-dortmund-nicoschlotterbeck | Nico Schlotterbeck | primary=CB | A #2
+LB | bundesliga-2023-leverkusen-alejandrogrimaldo | Alejandro Grimaldo | primary=LB | A+ #1
+RB | bundesliga-2023-leverkusen-jeremiefrimpong | Jeremie Frimpong | primary=RB | A+ #1
+DM | bundesliga-2023-leverkusen-granitxhaka | Granit Xhaka | primary=DM | A+ #1
+CM | bundesliga-2023-bayern-joshuakimmich | Joshua Kimmich | primary=DM | A+ #2
+CAM | bundesliga-2023-leverkusen-florianwirtz | Florian Wirtz | primary=CAM | S #1
+LW | bundesliga-2023-leipzig-xavisimons | Xavi Simons | primary=LW | A+ #1
+RW | bundesliga-2023-bayern-leroysane | Leroy Sané | primary=RW | A+ #1
+ST | bundesliga-2023-bayern-harrykane | Harry Kane | primary=ST | S #1
+기존 XI 교체: Baumann→Kobel, Raum→Grimaldo, Kimmich(RB)→Frimpong, Stiller(CM)→Kimmich. 기존 Tah, Schlotterbeck, Xhaka, Wirtz, Simons, Sané, Kane 유지. XI의 slot과 primary position은 별개; 두 CB는 RCB Tah, LCB Schlotterbeck.
+
+[감독 확정: 국내 11경기 하한, 시즌 100%, 기존 평가와 대조]
+m-club-01201c06b31254ec | Xabi Alonso | leverkusen | old=S/1 -> final=S/1 | status=approved | bestManager=true | 3-4-2-1: 윙백의 높이와 자카의 전개, 두 공격형 미드필더의 하프스페이스 점유를 통합. 34경기 28승 6무, 90점, 89득점 24실점. 기대 초과와 전술·개인 발전 모두 독보적.
+m-club-a5ffe19fc68a3022 | Sebastian Hoeneß | stuttgart | old=S/2 -> final=S/2 | status=approved | bestManager=false | 4-2-3-1/4-4-2: 점유 시 3-3-4, 유동적 풀백과 투톱 연계, 스틸러·기라시 발전. 강등 플레이오프 팀을 73점 2위로 끌어올림.
+m-club-085599edfc110992 | Frank Schmidt | heidenheim | old=A+/3 -> final=A+/3 | status=approved | bestManager=false | 4-2-3-1/4-1-4-1: 직접 전개, 세트피스, 베스테·클라인딘스트·딩치의 공간 활용. 33경기 39점, 승격팀 기대 대폭 상회. 최종전 대행 기록 별도 보존.
+m-club-624347429d2cb61e | Marco Rose | leipzig | old=A/4 -> final=A/4 | status=approved | bestManager=false | 4-4-2/4-2-2-2: 압박·빠른 전환, 시몬스와 오펜다 신규 공격축 정착. 65점, 77득점 39실점. 상위권 기대 충족.
+m-club-c4b82ed812edc3a4 | Pellegrino Matarazzo | hoffenheim | old=B+/5 -> final=B+/5 | status=approved | bestManager=false | 3-1-4-2/3-4-1-2: 전환과 윙백 폭, 크라마리치·바이어 공격 생산성. 46점과 66득점, 66실점으로 수비 개선 한계.
+m-club-caf75e03aca9e462 | Dino Toppmöller | frankfurt | old=B+/6 -> final=B+/6 | status=approved | bestManager=false | 3-4-2-1: 스키리·라르손 중원, 마르무시와 파초 정착. 47점, 14무, 공격 전개 기복으로 상위권 기대 대비 제한.
+m-club-5e569be97bd3caa3 | Edin Terzic | dortmund | old=B/7 -> final=B/7 | status=approved | bestManager=false | 4-2-3-1/4-3-3: 전환 및 측면 기용, 63점 5위. 리그에서 점유·수비 균형 불안, UCL 결승 성과 가산하지 않음.
+m-club-f6caba19defa53ee | Thomas Tuchel | bayern | old=B-/8 -> final=B-/8 | status=approved | bestManager=false | 4-2-3-1: 케인 활용으로 94득점이나 중원·수비 전환 불안, 72점 3위와 8패는 우승 기대 대비 크게 미달.
+Best Manager: m-club-01201c06b31254ec Xabi Alonso S #1. Bernhard Raab (m-club-62055ff6e96c906c, heidenheim, 1경기) 평가 제외, matches와 excluded 유지. Schmidt의 대행 경기 소급 귀속 금지. 실제 경기 파일 matches 유지; manager-master 신원 확인. 감독 배열 8명 모두 승인 동기화하고 기존 World Manager 불변.
+
+[Competition Top Class / World Collection source eligibility]
+S/A+/A/A- 전수 68명. 신규 자격: bundesliga-2023-leipzig-williorban B+; bundesliga-2023-bayern-raphaelguerreiro B+; bundesliga-2023-hoffenheim-pavelkaderabek B+; bundesliga-2023-dortmund-julianryerson B+; bundesliga-2023-frankfurt-ellyesskhiri B+; bundesliga-2023-stuttgart-atakankarazor B+; bundesliga-2023-bayern-leongoretzka B+; bundesliga-2023-bayern-konradlaimer B+; bundesliga-2023-dortmund-marcoreus B+; bundesliga-2023-frankfurt-mariogotze B+; bundesliga-2023-leipzig-christophbaumgartner B+; bundesliga-2023-bayern-kingsleycoman B+; bundesliga-2023-bayern-sergegnabry B-; bundesliga-2023-leverkusen-patrikschick B+; bundesliga-2023-heidenheim-timkleindienst B+
+해제: bundesliga-2023-leipzig-castellolukeba A-; bundesliga-2023-frankfurt-robinkoch A-; bundesliga-2023-leverkusen-pierohincapie A-; bundesliga-2023-leverkusen-odilonkossounou A-; bundesliga-2023-leverkusen-josipstanisic A-; bundesliga-2023-hoffenheim-ozankabak A-
+world-index의 이미 존재하는 sourceEligibilityByCompetition 구조에 Bundesliga source snapshot을 추가/갱신. 최종 World 통합 순위와 압축 등급은 변경하지 않는다. 아래 profileId는 기존 검색 디렉터리의 원어명/별칭과 생년월일이 유일하게 일치한 경우만 제공; null이면 기존 프로필 연결 규칙으로 sourceId를 해소하며 새 신원 창작 금지. sourceId·clubId·position·tier·rank는 확정값.
+{"profileId":null,"sourceId":"bundesliga-2023-dortmund-gregorkobel","clubId":"dortmund","position":"GK","tier":"A+","rank":1,"qualified":true}
+{"profileId":"p-3396142584a1fc732947","sourceId":"bundesliga-2023-leverkusen-lukashradecky","clubId":"leverkusen","position":"GK","tier":"A","rank":2,"qualified":true}
+{"profileId":"p-da927095aa5443c1b3e2","sourceId":"bundesliga-2023-hoffenheim-oliverbaumann","clubId":"hoffenheim","position":"GK","tier":"A","rank":3,"qualified":true}
+{"profileId":"world-manuelneuer-1986-03-27","sourceId":"bundesliga-2023-bayern-manuelneuer","clubId":"bayern","position":"GK","tier":"A","rank":4,"qualified":true}
+{"profileId":"p-92c6166e4526251a2cb0","sourceId":"bundesliga-2023-stuttgart-alexandernubel","clubId":"stuttgart","position":"GK","tier":"A-","rank":5,"qualified":true}
+{"profileId":"p-41267f000f734e45c138","sourceId":"bundesliga-2023-frankfurt-kevintrapp","clubId":"frankfurt","position":"GK","tier":"A-","rank":6,"qualified":true}
+{"profileId":null,"sourceId":"bundesliga-2023-leverkusen-jonathantah","clubId":"leverkusen","position":"CB","tier":"A+","rank":1,"qualified":true}
+{"profileId":"p-b779dd91e552d4760cce","sourceId":"bundesliga-2023-dortmund-nicoschlotterbeck","clubId":"dortmund","position":"CB","tier":"A","rank":2,"qualified":true}
+{"profileId":"p-0fc8a7596d11f3812d4d","sourceId":"bundesliga-2023-leverkusen-edmondtapsoba","clubId":"leverkusen","position":"CB","tier":"A","rank":3,"qualified":true}
+{"profileId":"p-1fdf95a13729c2387d8b","sourceId":"bundesliga-2023-leipzig-williorban","clubId":"leipzig","position":"CB","tier":"A","rank":4,"qualified":true}
+{"profileId":"p-41e60abb595832f7e2c7","sourceId":"bundesliga-2023-stuttgart-waldemaranton","clubId":"stuttgart","position":"CB","tier":"A","rank":5,"qualified":true}
+{"profileId":"world-kimminjae-1996-11-15","sourceId":"bundesliga-2023-bayern-minjaekim","clubId":"bayern","position":"CB","tier":"A","rank":6,"qualified":true}
+{"profileId":"p-27d108f15cde78e1a6d5","sourceId":"bundesliga-2023-stuttgart-hirokiito","clubId":"stuttgart","position":"CB","tier":"A-","rank":7,"qualified":true}
+{"profileId":"world-matthijsdeligt-1999-08-12","sourceId":"bundesliga-2023-bayern-matthijsdeligt","clubId":"bayern","position":"CB","tier":"A-","rank":8,"qualified":true}
+{"profileId":"world-matshummels-1988-12-16","sourceId":"bundesliga-2023-dortmund-matshummels","clubId":"dortmund","position":"CB","tier":"A-","rank":9,"qualified":true}
+{"profileId":"p-364b5a0711c014b9fc38","sourceId":"bundesliga-2023-frankfurt-willianpacho","clubId":"frankfurt","position":"CB","tier":"A-","rank":10,"qualified":true}
+{"profileId":"world-alejandrogrimaldo-1995-09-20","sourceId":"bundesliga-2023-leverkusen-alejandrogrimaldo","clubId":"leverkusen","position":"LB","tier":"A+","rank":1,"qualified":true}
+{"profileId":"world-alphonsodavies-2000-11-02","sourceId":"bundesliga-2023-bayern-alphonsodavies","clubId":"bayern","position":"LB","tier":"A","rank":2,"qualified":true}
+{"profileId":"p-79d179a3bab094217d8f","sourceId":"bundesliga-2023-leipzig-davidraum","clubId":"leipzig","position":"LB","tier":"A","rank":3,"qualified":true}
+{"profileId":null,"sourceId":"bundesliga-2023-stuttgart-maximilianmittelstadt","clubId":"stuttgart","position":"LB","tier":"A","rank":4,"qualified":true}
+{"profileId":null,"sourceId":"bundesliga-2023-bayern-raphaelguerreiro","clubId":"bayern","position":"LB","tier":"A-","rank":5,"qualified":true}
+{"profileId":"p-5bcef1e5e0cf858a5f91","sourceId":"bundesliga-2023-dortmund-ianmaatsen","clubId":"dortmund","position":"LB","tier":"A-","rank":6,"qualified":true}
+{"profileId":"world-jeremiefrimpong-2000-12-10","sourceId":"bundesliga-2023-leverkusen-jeremiefrimpong","clubId":"leverkusen","position":"RB","tier":"A+","rank":1,"qualified":true}
+{"profileId":"p-52d97f5a6c19e2249b2d","sourceId":"bundesliga-2023-leipzig-benjaminhenrichs","clubId":"leipzig","position":"RB","tier":"A-","rank":2,"qualified":true}
+{"profileId":"p-54b6b6e1267dbcd353c2","sourceId":"bundesliga-2023-hoffenheim-pavelkaderabek","clubId":"hoffenheim","position":"RB","tier":"A-","rank":3,"qualified":true}
+{"profileId":"p-de15f35c8df59632c73b","sourceId":"bundesliga-2023-dortmund-julianryerson","clubId":"dortmund","position":"RB","tier":"A-","rank":4,"qualified":true}
+{"profileId":"world-granitxhaka-1992-09-27","sourceId":"bundesliga-2023-leverkusen-granitxhaka","clubId":"leverkusen","position":"DM","tier":"A+","rank":1,"qualified":true}
+{"profileId":"world-joshuakimmich-1995-02-08","sourceId":"bundesliga-2023-bayern-joshuakimmich","clubId":"bayern","position":"DM","tier":"A+","rank":2,"qualified":true}
+{"profileId":"p-69b09f5aa33ca79bceec","sourceId":"bundesliga-2023-leipzig-xaverschlager","clubId":"leipzig","position":"DM","tier":"A","rank":3,"qualified":true}
+{"profileId":"p-ee44fa186b1218d91773","sourceId":"bundesliga-2023-leverkusen-robertandrich","clubId":"leverkusen","position":"DM","tier":"A-","rank":4,"qualified":true}
+{"profileId":"p-7b0d8189ac1af54303a6","sourceId":"bundesliga-2023-frankfurt-ellyesskhiri","clubId":"frankfurt","position":"DM","tier":"A-","rank":5,"qualified":true}
+{"profileId":"p-46fa0fbf72221cd0b1db","sourceId":"bundesliga-2023-stuttgart-atakankarazor","clubId":"stuttgart","position":"DM","tier":"A-","rank":6,"qualified":true}
+{"profileId":"p-2700c44ba2f8c1165e85","sourceId":"bundesliga-2023-hoffenheim-antonstach","clubId":"hoffenheim","position":"DM","tier":"A-","rank":7,"qualified":true}
+{"profileId":"p-9c011ac17e7d0006452f","sourceId":"bundesliga-2023-stuttgart-angelostiller","clubId":"stuttgart","position":"CM","tier":"A","rank":1,"qualified":true}
+{"profileId":null,"sourceId":"bundesliga-2023-bayern-leongoretzka","clubId":"bayern","position":"CM","tier":"A","rank":2,"qualified":true}
+{"profileId":"p-3011515eb5d8d851ef84","sourceId":"bundesliga-2023-leverkusen-exequielpalacios","clubId":"leverkusen","position":"CM","tier":"A","rank":3,"qualified":true}
+{"profileId":null,"sourceId":"bundesliga-2023-dortmund-marcelsabitzer","clubId":"dortmund","position":"CM","tier":"A-","rank":4,"qualified":true}
+{"profileId":"p-47c153e3bdcdc12e6bee","sourceId":"bundesliga-2023-bayern-konradlaimer","clubId":"bayern","position":"CM","tier":"A-","rank":5,"qualified":true}
+{"profileId":"world-florianwirtz-2003-05-03","sourceId":"bundesliga-2023-leverkusen-florianwirtz","clubId":"leverkusen","position":"CAM","tier":"S","rank":1,"qualified":true}
+{"profileId":"world-jamalmusiala-2003-02-26","sourceId":"bundesliga-2023-bayern-jamalmusiala","clubId":"bayern","position":"CAM","tier":"A+","rank":2,"qualified":true}
+{"profileId":"p-5c74ce157f82269e546a","sourceId":"bundesliga-2023-dortmund-julianbrandt","clubId":"dortmund","position":"CAM","tier":"A","rank":3,"qualified":true}
+{"profileId":"p-a515b034021fe954b113","sourceId":"bundesliga-2023-hoffenheim-andrejkramaric","clubId":"hoffenheim","position":"CAM","tier":"A","rank":4,"qualified":true}
+{"profileId":"p-e2ac18074b2ab670b70f","sourceId":"bundesliga-2023-leipzig-daniolmo","clubId":"leipzig","position":"CAM","tier":"A","rank":5,"qualified":true}
+{"profileId":"world-thomasmuller-1989-09-13","sourceId":"bundesliga-2023-bayern-thomasmuller","clubId":"bayern","position":"CAM","tier":"A-","rank":6,"qualified":true}
+{"profileId":"p-01d4deb867c99ebc8306","sourceId":"bundesliga-2023-stuttgart-enzomillot","clubId":"stuttgart","position":"CAM","tier":"A-","rank":7,"qualified":true}
+{"profileId":"world-marcoreus-1989-05-31","sourceId":"bundesliga-2023-dortmund-marcoreus","clubId":"dortmund","position":"CAM","tier":"A-","rank":8,"qualified":true}
+{"profileId":"p-1e0e364a87be450aa291","sourceId":"bundesliga-2023-frankfurt-mariogotze","clubId":"frankfurt","position":"CAM","tier":"A-","rank":9,"qualified":true}
+{"profileId":"p-271df179f866e72870d4","sourceId":"bundesliga-2023-leipzig-christophbaumgartner","clubId":"leipzig","position":"CAM","tier":"A-","rank":10,"qualified":true}
+{"profileId":"p-3d6360cb0695e765943d","sourceId":"bundesliga-2023-leipzig-xavisimons","clubId":"leipzig","position":"LW","tier":"A+","rank":1,"qualified":true}
+{"profileId":"p-a88587d33121058bf450","sourceId":"bundesliga-2023-stuttgart-chrisfuhrich","clubId":"stuttgart","position":"LW","tier":"A-","rank":2,"qualified":true}
+{"profileId":"p-48b72e6d22c5ce30c67e","sourceId":"bundesliga-2023-heidenheim-janniklasbeste","clubId":"heidenheim","position":"LW","tier":"A-","rank":3,"qualified":true}
+{"profileId":"p-b23bc9d11a3feaee3dcc","sourceId":"bundesliga-2023-bayern-kingsleycoman","clubId":"bayern","position":"LW","tier":"A-","rank":4,"qualified":true}
+{"profileId":"world-leroysane-1996-01-11","sourceId":"bundesliga-2023-bayern-leroysane","clubId":"bayern","position":"RW","tier":"A+","rank":1,"qualified":true}
+{"profileId":"p-29ea382966660d9d7c86","sourceId":"bundesliga-2023-leverkusen-jonashofmann","clubId":"leverkusen","position":"RW","tier":"A","rank":2,"qualified":true}
+{"profileId":"p-3836f475c512282e259e","sourceId":"bundesliga-2023-dortmund-donyellmalen","clubId":"dortmund","position":"RW","tier":"A","rank":3,"qualified":true}
+{"profileId":"p-1376dbb7867b6ab04698","sourceId":"bundesliga-2023-heidenheim-erendinkci","clubId":"heidenheim","position":"RW","tier":"A-","rank":4,"qualified":true}
+{"profileId":"world-sergegnabry-1995-07-14","sourceId":"bundesliga-2023-bayern-sergegnabry","clubId":"bayern","position":"RW","tier":"A-","rank":5,"qualified":true}
+{"profileId":"world-harrykane-1993-07-28","sourceId":"bundesliga-2023-bayern-harrykane","clubId":"bayern","position":"ST","tier":"S","rank":1,"qualified":true}
+{"profileId":"p-394bab6ddb527e7e8c43","sourceId":"bundesliga-2023-stuttgart-serhouguirassy","clubId":"stuttgart","position":"ST","tier":"A+","rank":2,"qualified":true}
+{"profileId":"p-38e07b0369f4fdbe04e9","sourceId":"bundesliga-2023-leipzig-loisopenda","clubId":"leipzig","position":"ST","tier":"A+","rank":3,"qualified":true}
+{"profileId":"p-541f0793986cec618f23","sourceId":"bundesliga-2023-leverkusen-victorboniface","clubId":"leverkusen","position":"ST","tier":"A","rank":4,"qualified":true}
+{"profileId":"p-fe8008049a93cd2d58e5","sourceId":"bundesliga-2023-stuttgart-denizundav","clubId":"stuttgart","position":"ST","tier":"A","rank":5,"qualified":true}
+{"profileId":"p-8b3ef99d12fb4d391939","sourceId":"bundesliga-2023-dortmund-niclasfullkrug","clubId":"dortmund","position":"ST","tier":"A","rank":6,"qualified":true}
+{"profileId":"world-omarmarmoush-1999-02-07","sourceId":"bundesliga-2023-frankfurt-omarmarmoush","clubId":"frankfurt","position":"ST","tier":"A","rank":7,"qualified":true}
+{"profileId":"p-f35e0587693df55e80e5","sourceId":"bundesliga-2023-leverkusen-patrikschick","clubId":"leverkusen","position":"ST","tier":"A-","rank":8,"qualified":true}
+{"profileId":"p-365ee0f73dfeb0212cf6","sourceId":"bundesliga-2023-hoffenheim-maximilianbeier","clubId":"hoffenheim","position":"ST","tier":"A-","rank":9,"qualified":true}
+{"profileId":"p-b0078571c0c320ac6e9f","sourceId":"bundesliga-2023-heidenheim-timkleindienst","clubId":"heidenheim","position":"ST","tier":"A-","rank":10,"qualified":true}
+{"profileId":"p-30a3094322bf9f7dc583","sourceId":"bundesliga-2023-leipzig-benjaminsesko","clubId":"leipzig","position":"ST","tier":"A-","rank":11,"qualified":true}
+
+[주요 평가 근거]
+Kane S: 현재 36골 및 이전 Tottenham 30골/17골, 연계·창출도 뛰어남. Wirtz S: 11골 11도움, 공식 시즌 최우수 선수, 2021-22의 창출력과 부상 복귀 시즌을 분리 반영. Grimaldo A+: 10골 13도움, Benfica에서의 이전 공격형 풀백 활약을 함께 고려. Frimpong A+: 9골, 이전 8골·7도움, 전진과 공간 침투 지속. Xhaka A+: 92.72% 오픈플레이 패스 성공, 터치·전개 중심, Arsenal 2022-23의 전술 역할. Kimmich A+: 2023-24 역할 변경과 기복은 감점, 2022-23/2021-22 창출·배급 및 연속성이 상쇄.
+Kobel A+: 2022-23과 2023-24 공식/동시대 베스트팀·개인 선방, 부상으로 결장한 부분 감안해 Hrádecký·Baumann·Neuer보다 근소 우위. Hrádecký의 안정성, Baumann의 선방 부담과 꾸준함, Neuer의 복귀 이후 질을 각각 반영. Nübel은 Monaco 선발 경험과 Stuttgart 전개를 반영. Trapp은 지난 2시즌 수준 대비 기복.
+Tah A+: 30선발과 공식 패스 효율 96.47%, 수비 조직과 전진 배급. Schlotterbeck은 2021-22 Freiburg, 2022-23 Dortmund, 현재 32선발을 종합. Tapsoba와 Orbán의 다년간 안정성, Anton의 수비 주도 및 Ito의 전진성, Pacho의 33선발과 빌드업, Kim의 Napoli 2022-23 최상급 활약을 반영. Hummels는 UCL 별도이며 리그 20선발·기복과 이전 시즌을 고려해 A-. De Ligt 출전 제한; Lukeba의 잠재력 대신 Lyon 이전 주전·현재 실제 수비 기여만 평가.
+LB: Grimaldo의 우위 명확, Davies와 Raum은 이전 2시즌 및 당해 출전과 공격 전개, Mittelstädt는 현 시즌 발전과 kicker 평가를 반영하되 이전 Hertha 제한을 고려. Maatsen은 겨울 합류 후 활약과 Burnley 승격 시즌, Guerreiro는 Dortmund 시절 창출·Bayern 가용성. RB: Frimpong 우위, Henrichs/Kadeřábek/Ryerson은 양방향 안정성과 출전, Mazraoui는 출전 제한.
+중원: Stiller의 배급·지속 출전, Palacios의 압박 저항 및 전진 패스와 출전 제약, Goretzka의 양방향 침투, Schlager의 압박·회수, Andrich/Skhiri/Karazor/Stach의 6번 역할을 반영. Pavlović는 데뷔 시즌 14선발의 높은 질에도 이전 두 시즌 성인 기록 부족으로 B+. Larsson의 Malmö 시절 성장 및 현 시즌 가용성, Laimer의 Leipzig 중원 활동 반영. Seiwald는 Salzburg 주전 경험 있으나 Leipzig 적응과 제한된 선발.
+CAM: Musiala는 직전 시즌의 12골 및 현재 드리블·10골로 A+, Brandt의 7골 11도움과 이전 시즌 활약, Kramarić의 15골 및 다년 생산성, Olmo의 기술·부상 제약. Müller의 9도움 및 이전 활약, Millot의 연계, Reus/Götze/Baumgartner의 경험과 이전 시즌 실제 역할을 가중. 잠재력이나 이후 커리어 미반영.
+측면: Simons의 8골 11도움과 2022-23 PSV 19골 시즌, Sané의 8골 11도움 및 전반기 지배력(후반기 기복 반영). Hofmann은 Gladbach의 2시즌 연속 12골과 현재 창출; Malen 13골과 이전 상승. Beste 8골 11도움, 세트피스 및 승격 시즌 실제 기여; Dinkçi 10골과 폭·전환, 이전 출전 부족. Führich 33선발 8골과 발전. Gnabry는 직전 두 시즌 14골씩의 생산성에 현 시즌 5선발·부상으로 A-; Coman도 가용성 감점. Tel은 7골과 조커 역할, Sancho는 2023-24 겨울 합류 후 리그 2골 및 이전 Manchester United 기복을 반영.
+ST: Guirassy 28골과 이전 11골; Openda 24골 및 Lens 2022-23 21골로 동급 최상위이나 Guirassy의 당해 득점 효율 우위. Boniface 14골 및 9도움, 출전 제약과 Union SG 당시 활약. Undav 18골·연계 및 Union SG 득점왕 시즌, Brighton 제한 출전; Füllkrug 12골과 직전 16골, Marmoush 12골 및 전환 기여. Schick 2021-22 24골을 10%로 반영하고 최근 부상/로테이션 감점. Beier·Šeško 당해 득점과 이전 성장 리그, Kleindienst 12골·압박·공중볼 및 2부 시절. 기타 후보는 리그 역할, 출전·선발 및 과거 성인 활약의 일관성으로 비교.
+근거 범위: 공식 현재 및 이전 시즌 종합 기록, 동시대 시즌 결산·kicker 인용, 실제 main 선수별 당해 출전·이전 시즌 연결 기록. 일부 해외 이전 시즌 및 실제 주포지션 분 단위는 불완전하여 전문가 정성 판단으로 확정(출처에서 확인되지 않은 수치나 평점은 생성하지 않음). 기존 팀/출전 기록 오기 가능성은 이번 평가값 외 수정하지 않음.
+
+[실제 열람한 출처 URL]
+https://www.bundesliga.com/en/bundesliga/stats/overview/2023-2024
+https://www.bundesliga.com/en/bundesliga/stats/players/2023-2024
+https://www.bundesliga.com/en/bundesliga/news/vote-now-for-the-bundesliga-team-of-the-season-2023-24-with-ea-fc-24-26961
+https://www.bundesliga.com/en/bundesliga/news/florian-wirtz-player-of-the-season-2023-24-ea-sports-27424/
+https://datencenter.dfb.de/en/data-center/rankings/bundesliga/2023-24
+https://www.vfb.de/de/vfb/aktuell/neues/profis/2324/kicker-rangliste-sommer-2024/
+https://www.vfb.de/de/vfb/aktuell/neues/profis/2324/kicker-rangliste-winter-23-24/
+https://www.theguardian.com/football/article/2024/jun/04/bundesliga-season-review-historic-bayer-leverkusen-usurp-prolific-harry-kane-bayern-munich
+https://report.bundesliga.de/2324/en/economic-report/german-licensed-football/overview/the-2023-24-season-at-a-glance.html
+https://theanalyst.com/articles/stuttgart-transformation-from-relegation-battle-to-title-challenge
+https://www.bundesliga.com/en/bundesliga/news/2024-25-champions-league-europa-draw-fixtures-results-bayern-dortmund-leverkusen-28553/
+https://www.bundesliga.com/en/bundesliga/stats/overview/2022-2023
+https://www.bundesliga.com/en/bundesliga/stats/overview/2021-2022
+https://bulinews.com/news/17584/bundesliga-2022-team-season
+https://www.bundesliga.com/de/bundesliga/news/fc-bayern-munchen-kimmich-palhinha-pavlovic-goretzka-laimer-guerreiro-sechserposition-kandidaten-28959
+https://fbref.com/en/players/c1b7847c/matchlogs/2023-2024/c20/summary/Konrad-Laimer-Match-Logs
+https://fbref.com/en/squads/033ea6b8/2023-2024/Hoffenheim-Stats
+https://www.transfermarkt.com/eintracht-frankfurt/startseite/verein/24/saison_id/2023/sort/trikotNumber.desc
+https://www.transfermarkt.com/tsg-1899-hoffenheim/kader/verein/533/saison_id/2023
+https://www.ligainsider.de/bundesliga/noten/saison-2023-2024/
+https://profis.eintracht.de/news/omar-marmoush-internationale-klasse-155885/
+https://fbref.com/en/squads/18d9d2a7/2023-2024/c20/Heidenheim-Stats-Bundesliga
+https://fbref.com/en/squads/054efa67/2023-2024/c20/Bayern-Munich-Stats-Bundesliga
+https://www.bundesliga.com/en/bundesliga/stats/players/assists/2023-2024
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2023-24.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/scripts/build-player-directory.mjs
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main 및 확정값과 대조(이 시즌 원본 선수/감독/ID 동일성 확인, 관련 없는 새 main 커밋만으로 HOLD하지 않음). 2. 본 전수표의 확정 tier/rank/position 및 Best XI와 감독 평가만 반영. 3. 관련 대회 meta 티어 집계, 선수 디렉터리 및 World source eligibility, 감독 배열 동기화. 4. 기존 정상 데이터, 다른 대회/시즌, World 최종 통합 평가 보호. 5. 후보 수, ID 유일성, 포지션별 연속 rank, 허용 tier, XI 11명/슬롯, 적격 감독과 Best Manager 검증. 6. 저장소 기존 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식으로 배포. 10. 실제 반영 및 배포 결과 확인. 평가 전담 GPT는 main/서비스 변경, 테스트, PR, 배포를 수행하지 않음.

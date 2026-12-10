@@ -2,6 +2,8 @@
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const data=read("data/bundesliga-2021-22.json");
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
+const finalSource=verifyFinalSource(data);
 const standingsArchive=read("data/bundesliga-standings-verified-1999-2026.json");
 const errors=[],warnings=[];
 const P=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -57,7 +59,7 @@ for(const [slot,n] of Object.entries(shape))assert(count(data.bestXi,b=>b.positi
 for(const x of data.bestXi){
  const player=data.players.find(p=>p.id===x.playerId);
  assert(!!player,"Unknown Best XI player "+x.playerId);
- if(player)assert(player.position===x.position,"Best XI player's registered position mismatch: "+player.id);
+ if(player)assert(player.position===(finalSource?x.actualPosition:x.position),"Best XI player's registered position mismatch: "+player.id);
  assert(x.status==="proposed_unapproved","Best XI not marked draft: "+x.playerId);
 }
 assert(data.meta.verificationSummary.fullThreeSeasonIndependentVerified===0,"Full historical audit incorrectly claimed");

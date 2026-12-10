@@ -1,0 +1,378 @@
+STATUS: COMPLETE
+대회: bundesliga / Bundesliga 2017-18
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+수정 대상: data/bundesliga-2017-18.json (기준 blob 8e8c529668fd284313f74090a81865d325b118b9); data/managers/bundesliga-2017-18.json (기준 blob 79ddff431aab2ee2f272125f069bcf1bf826fec9); data/manager-assessments.json (editions.bundesliga-2017-18만; 기준 blob 6208bc8264dbc21350afd3cd66057d0240406df5); data/world-index.json (해당 대회 후보 자격 연계만; 기준 blob 6ae0f31dd6e6eb8bcccbb36e27d29368d9c1d24e). data/player-master.json, data/manager-master.json 신원 연결은 기존값 보존. 필요한 파생 인덱스는 기존 생성 방식에 따라 해당 시즌만 동기화.
+기존 선수 후보 131개 구단별 등록행 전수 검토 (130명 실인원, Sandro Wagner 두 구단 등록행); 최종 적격 130행/129명, 완료 130행/129명, 제외 1행, 추가 0, 미평가 0. 유지 22, 변경 108 (티어/순위/포지션 중 하나 이상), 최종 구단별 {"frankfurt":18,"bayern":20,"leipzig":19,"hoffenheim":17,"schalke":17,"leverkusen":17,"dortmund":22}. 감독 실제 적격 8명/8명 평가 완료, 3명 단기 지휘 제외. 시즌 감독 파일 평가 배열 8건 신규 생성, 중앙 기존 draft 8건 확정 (티어/순위 유지 3, 변경 5), 미평가 0.
+적격 구단: UCL Bayern, Schalke, Hoffenheim, Dortmund; UEL Leverkusen, Leipzig(예선 포함), Frankfurt(DFB-Pokal 우승 자격, 7위 Stuttgart 제외). 다음 시즌은 자격 확인에만 사용.
+평가: 2017-18 60%, 2016-17 30%, 2015-16 10%의 정성적 가중 판단. 저장소의 실제 3시즌 기록을 후보별로 읽고, BDFutbol 구단 기록 및 동시대 VDV/kicker 반기 평가와 비교했다. 일부 과거 기록은 기존 초안/누락으로 독립 검증되지 않았으며 자료 부족은 부진이나 0점으로 처리하지 않았다. 개별 경기 평점 전체를 확보하지 않았으며 허구 수치 없음. Kicker 반기 평가는 재록 자료로 참조하고 VDV 제목과 본문 표기 불일치 때문에 개인상 수상자는 단정하지 않고 XI 투표만 참고. 팀 성적 자체를 선수 티어에 가산하지 않았다.
+[전체 확정값: ID | 이름 | 주포지션 | 티어 | 포지션 순위]
+bundesliga-2017-frankfurt-lukashradecky | Lukáš Hrádecký | GK | A | 1
+bundesliga-2017-bayern-svenulreich | Sven Ulreich | GK | A | 2
+bundesliga-2017-leipzig-petergulacsi | Péter Gulácsi | GK | A | 3
+bundesliga-2017-hoffenheim-oliverbaumann | Oliver Baumann | GK | A- | 4
+bundesliga-2017-schalke-ralffahrmann | Ralf Fährmann | GK | A- | 5
+bundesliga-2017-leverkusen-berndleno | Bernd Leno | GK | A- | 6
+bundesliga-2017-dortmund-romanburki | Roman Bürki | GK | B+ | 7
+bundesliga-2017-bayern-manuelneuer | Manuel Neuer | GK | B+ | 8
+bundesliga-2017-dortmund-romanweidenfeller | Roman Weidenfeller | GK | C | 9
+bundesliga-2017-bayern-matshummels | Mats Hummels | CB | A+ | 1
+bundesliga-2017-schalke-naldo | Naldo | CB | A+ | 2
+bundesliga-2017-bayern-jeromeboateng | Jérôme Boateng | CB | A | 3
+bundesliga-2017-bayern-niklassule | Niklas Süle | CB | A | 4
+bundesliga-2017-hoffenheim-benjaminhubner | Benjamin Hübner | CB | A- | 5
+bundesliga-2017-hoffenheim-kevinvogt | Kevin Vogt | CB | A- | 6
+bundesliga-2017-leverkusen-jonathantah | Jonathan Tah | CB | A- | 7
+bundesliga-2017-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB | A- | 8
+bundesliga-2017-frankfurt-davidabraham | David Abraham | CB | A- | 9
+bundesliga-2017-frankfurt-makotohasebe | Makoto Hasebe | CB | B+ | 10
+bundesliga-2017-leverkusen-svenbender | Sven Bender | CB | B+ | 11
+bundesliga-2017-schalke-thilokehrer | Thilo Kehrer | CB | B+ | 12
+bundesliga-2017-schalke-matijanastasic | Matija Nastasić | CB | B+ | 13
+bundesliga-2017-leipzig-dayotupamecano | Dayot Upamecano | CB | B+ | 14
+bundesliga-2017-leipzig-williorban | Willi Orban | CB | B+ | 15
+bundesliga-2017-schalke-benjaminstambouli | Benjamin Stambouli | CB | B+ | 16
+bundesliga-2017-dortmund-omertoprak | Ömer Toprak | CB | B+ | 17
+bundesliga-2017-frankfurt-carlossalcedo | Carlos Salcedo | CB | B | 18
+bundesliga-2017-frankfurt-simonfalette | Simon Falette | CB | B | 19
+bundesliga-2017-leverkusen-panagiotisretsos | Panagiotis Retsos | CB | B | 20
+bundesliga-2017-dortmund-manuelakanji | Manuel Akanji | CB | B | 21
+bundesliga-2017-hoffenheim-kevinakpoguma | Kevin Akpoguma | CB | B | 22
+bundesliga-2017-leipzig-ibrahimakonate | Ibrahima Konaté | CB | B- | 23
+bundesliga-2017-frankfurt-marcoruss | Marco Russ | CB | B- | 24
+bundesliga-2017-bayern-davidalaba | David Alaba | LB | A | 1
+bundesliga-2017-hoffenheim-nicoschulz | Nico Schulz | LB | A- | 2
+bundesliga-2017-schalke-bastianoczipka | Bastian Oczipka | LB | B+ | 3
+bundesliga-2017-leverkusen-wendell | Wendell | LB | B+ | 4
+bundesliga-2017-frankfurt-timothychandler | Timothy Chandler | LB | B+ | 5
+bundesliga-2017-bayern-rafinha | Rafinha | LB | B+ | 6
+bundesliga-2017-leipzig-marcelhalstenberg | Marcel Halstenberg | LB | B+ | 7
+bundesliga-2017-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB | B+ | 8
+bundesliga-2017-dortmund-marcelschmelzer | Marcel Schmelzer | LB | B | 9
+bundesliga-2017-hoffenheim-stevenzuber | Steven Zuber | LB | B | 10
+bundesliga-2017-frankfurt-jetrowillems | Jetro Willems | LB | B | 11
+bundesliga-2017-leipzig-bernardo | Bernardo | LB | B | 12
+bundesliga-2017-bayern-joshuakimmich | Joshua Kimmich | RB | A+ | 1
+bundesliga-2017-schalke-danielcaligiuri | Daniel Caligiuri | RB | A | 2
+bundesliga-2017-dortmund-ukaszpiszczek | Łukasz Piszczek | RB | A- | 3
+bundesliga-2017-leverkusen-larsbender | Lars Bender | RB | A- | 4
+bundesliga-2017-hoffenheim-pavelkaderabek | Pavel Kadeřábek | RB | B+ | 5
+bundesliga-2017-leipzig-lukasklostermann | Lukas Klostermann | RB | B+ | 6
+bundesliga-2017-frankfurt-dannydacosta | Danny da Costa | RB | B | 7
+bundesliga-2017-leverkusen-benjaminhenrichs | Benjamin Henrichs | RB | B | 8
+bundesliga-2017-dortmund-jeremytoljan | Jeremy Toljan | RB | B | 9
+bundesliga-2017-bayern-javimartinez | Javi Martínez | DM | A | 1
+bundesliga-2017-schalke-maxmeyer | Max Meyer | DM | A- | 2
+bundesliga-2017-leipzig-diegodemme | Diego Demme | DM | B+ | 3
+bundesliga-2017-hoffenheim-floriangrillitsch | Florian Grillitsch | DM | B+ | 4
+bundesliga-2017-dortmund-julianweigl | Julian Weigl | DM | B+ | 5
+bundesliga-2017-bayern-sebastianrudy | Sebastian Rudy | DM | B+ | 6
+bundesliga-2017-leverkusen-julianbaumgartlinger | Julian Baumgartlinger | DM | B | 7
+bundesliga-2017-leverkusen-dominikkohr | Dominik Kohr | DM | B | 8
+bundesliga-2017-frankfurt-omarmascarell | Omar Mascarell | DM | B | 9
+bundesliga-2017-schalke-nabilbentaleb | Nabil Bentaleb | DM | B | 10
+bundesliga-2017-leipzig-stefanilsanker | Stefan Ilsanker | DM | B | 11
+bundesliga-2017-dortmund-nurisahin | Nuri Şahin | DM | B- | 12
+bundesliga-2017-frankfurt-gelsonfernandes | Gelson Fernandes | DM | B- | 13
+bundesliga-2017-leipzig-nabykeita | Naby Keïta | CM | A+ | 1
+bundesliga-2017-bayern-thiagoalcantara | Thiago Alcântara | CM | A | 2
+bundesliga-2017-bayern-arturovidal | Arturo Vidal | CM | A | 3
+bundesliga-2017-schalke-leongoretzka | Leon Goretzka | CM | A | 4
+bundesliga-2017-leverkusen-charlesaranguiz | Charles Aránguiz | CM | A- | 5
+bundesliga-2017-frankfurt-kevinprinceboateng | Kevin-Prince Boateng | CM | A- | 6
+bundesliga-2017-leipzig-kevinkampl | Kevin Kampl | CM | B+ | 7
+bundesliga-2017-bayern-corentintolisso | Corentin Tolisso | CM | B+ | 8
+bundesliga-2017-hoffenheim-nadiemamiri | Nadiem Amiri | CM | B+ | 9
+bundesliga-2017-dortmund-mahmouddahoud | Mahmoud Dahoud | CM | B | 10
+bundesliga-2017-hoffenheim-dennisgeiger | Dennis Geiger | CM | B | 11
+bundesliga-2017-dortmund-gonzalocastro | Gonzalo Castro | CM | B | 12
+bundesliga-2017-leipzig-konradlaimer | Konrad Laimer | CM | B | 13
+bundesliga-2017-hoffenheim-lukasrupp | Lukas Rupp | CM | B- | 14
+bundesliga-2017-frankfurt-jonathandeguzman | Jonathan de Guzmán | CM | B- | 15
+bundesliga-2017-schalke-westonmckennie | Weston McKennie | CM | B- | 16
+bundesliga-2017-bayern-jamesrodriguez | James Rodríguez | CAM | A+ | 1
+bundesliga-2017-dortmund-marcoreus | Marco Reus | CAM | A | 2
+bundesliga-2017-leipzig-emilforsberg | Emil Forsberg | CAM | A- | 3
+bundesliga-2017-leverkusen-kaihavertz | Kai Havertz | CAM | A- | 4
+bundesliga-2017-hoffenheim-keremdemirbay | Kerem Demirbay | CAM | B+ | 5
+bundesliga-2017-schalke-amineharit | Amine Harit | CAM | B+ | 6
+bundesliga-2017-dortmund-shinjikagawa | Shinji Kagawa | CAM | B+ | 7
+bundesliga-2017-dortmund-mariogotze | Mario Götze | CAM | B | 8
+bundesliga-2017-frankfurt-mijatgacinovic | Mijat Gaćinović | CAM | B | 9
+bundesliga-2017-leverkusen-leonbailey | Leon Bailey | LW | A | 1
+bundesliga-2017-bayern-franckribery | Franck Ribéry | LW | A- | 2
+bundesliga-2017-bayern-kingsleycoman | Kingsley Coman | LW | B+ | 3
+bundesliga-2017-dortmund-maximilianphilipp | Maximilian Philipp | LW | B+ | 4
+bundesliga-2017-schalke-yevhenkonoplyanka | Yevhen Konoplyanka | LW | B | 5
+bundesliga-2017-leipzig-bruma | Bruma | LW | B | 6
+bundesliga-2017-leipzig-ademolalookman | Ademola Lookman | LW | B | 7
+bundesliga-2017-leverkusen-admirmehmedi | Admir Mehmedi | LW | B- | 8
+bundesliga-2017-dortmund-andreschurrle | André Schürrle | LW | B- | 9
+bundesliga-2017-bayern-thomasmuller | Thomas Müller | RW | A+ | 1
+bundesliga-2017-bayern-arjenrobben | Arjen Robben | RW | A | 2
+bundesliga-2017-leverkusen-julianbrandt | Julian Brandt | RW | A- | 3
+bundesliga-2017-leipzig-marcelsabitzer | Marcel Sabitzer | RW | A- | 4
+bundesliga-2017-frankfurt-mariuswolf | Marius Wolf | RW | A- | 5
+bundesliga-2017-dortmund-christianpulisic | Christian Pulisic | RW | B+ | 6
+bundesliga-2017-dortmund-andriyyarmolenko | Andriy Yarmolenko | RW | B+ | 7
+bundesliga-2017-leverkusen-karimbellarabi | Karim Bellarabi | RW | B | 8
+bundesliga-2017-schalke-alessandroschopf | Alessandro Schöpf | RW | B | 9
+bundesliga-2017-bayern-robertlewandowski | Robert Lewandowski | ST | S | 1
+bundesliga-2017-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST | A+ | 2
+bundesliga-2017-hoffenheim-andrejkramaric | Andrej Kramarić | ST | A | 3
+bundesliga-2017-leipzig-timowerner | Timo Werner | ST | A | 4
+bundesliga-2017-hoffenheim-markuth | Mark Uth | ST | A- | 5
+bundesliga-2017-leverkusen-kevinvolland | Kevin Volland | ST | A- | 6
+bundesliga-2017-hoffenheim-sergegnabry | Serge Gnabry | ST | A- | 7
+bundesliga-2017-schalke-guidoburgstaller | Guido Burgstaller | ST | B+ | 8
+bundesliga-2017-frankfurt-anterebic | Ante Rebić | ST | B+ | 9
+bundesliga-2017-frankfurt-sebastienhaller | Sébastien Haller | ST | B+ | 10
+bundesliga-2017-bayern-sandrowagner | Sandro Wagner | ST | B+ | 11
+bundesliga-2017-hoffenheim-sandrowagner | Sandro Wagner | ST | B+ | 12
+bundesliga-2017-dortmund-michybatshuayi | Michy Batshuayi | ST | B+ | 13
+bundesliga-2017-leverkusen-lucasalario | Lucas Alario | ST | B+ | 14
+bundesliga-2017-frankfurt-lukajovic | Luka Jović | ST | B+ | 15
+bundesliga-2017-leipzig-jeankevinaugustin | Jean-Kévin Augustin | ST | B | 16
+bundesliga-2017-leipzig-yussufpoulsen | Yussuf Poulsen | ST | B | 17
+bundesliga-2017-hoffenheim-adamszalai | Ádám Szalai | ST | B | 18
+bundesliga-2017-schalke-breelembolo | Breel Embolo | ST | B- | 19
+bundesliga-2017-schalke-francodisanto | Franco Di Santo | ST | B- | 20
+[변경 상세: ID | 이름 | 기존 position/tier/rank → 확정 position/tier/rank]
+bundesliga-2017-frankfurt-lukashradecky | Lukáš Hrádecký | GK/A-/5 → GK/A/1
+bundesliga-2017-bayern-svenulreich | Sven Ulreich | GK/A+/1 → GK/A/2
+bundesliga-2017-leipzig-petergulacsi | Péter Gulácsi | GK/B+/7 → GK/A/3
+bundesliga-2017-hoffenheim-oliverbaumann | Oliver Baumann | GK/A-/2 → GK/A-/4
+bundesliga-2017-schalke-ralffahrmann | Ralf Fährmann | GK/A-/3 → GK/A-/5
+bundesliga-2017-leverkusen-berndleno | Bernd Leno | GK/A-/4 → GK/A-/6
+bundesliga-2017-dortmund-romanburki | Roman Bürki | GK/B+/6 → GK/B+/7
+bundesliga-2017-bayern-manuelneuer | Manuel Neuer | GK/B-/8 → GK/B+/8
+bundesliga-2017-dortmund-romanweidenfeller | Roman Weidenfeller | GK/C+/9 → GK/C/9
+bundesliga-2017-bayern-matshummels | Mats Hummels | CB/A+/2 → CB/A+/1
+bundesliga-2017-schalke-naldo | Naldo | CB/A+/1 → CB/A+/2
+bundesliga-2017-bayern-jeromeboateng | Jérôme Boateng | CB/A-/9 → CB/A/3
+bundesliga-2017-bayern-niklassule | Niklas Süle | CB/A-/7 → CB/A/4
+bundesliga-2017-hoffenheim-benjaminhubner | Benjamin Hübner | CB/B+/11 → CB/A-/5
+bundesliga-2017-hoffenheim-kevinvogt | Kevin Vogt | CB/A-/3 → CB/A-/6
+bundesliga-2017-leverkusen-jonathantah | Jonathan Tah | CB/A-/6 → CB/A-/7
+bundesliga-2017-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB/B+/10 → CB/A-/8
+bundesliga-2017-frankfurt-davidabraham | David Abraham | CB/B+/14 → CB/A-/9
+bundesliga-2017-frankfurt-makotohasebe | Makoto Hasebe | CB/A-/8 → CB/B+/10
+bundesliga-2017-leverkusen-svenbender | Sven Bender | CB/A-/4 → CB/B+/11
+bundesliga-2017-schalke-thilokehrer | Thilo Kehrer | CB/A-/5 → CB/B+/12
+bundesliga-2017-schalke-matijanastasic | Matija Nastasić | CB/B+/18 → CB/B+/13
+bundesliga-2017-leipzig-dayotupamecano | Dayot Upamecano | CB/B+/12 → CB/B+/14
+bundesliga-2017-leipzig-williorban | Willi Orban | CB/B+/13 → CB/B+/15
+bundesliga-2017-frankfurt-carlossalcedo | Carlos Salcedo | CB/B+/21 → CB/B/18
+bundesliga-2017-frankfurt-simonfalette | Simon Falette | CB/B+/15 → CB/B/19
+bundesliga-2017-leverkusen-panagiotisretsos | Panagiotis Retsos | CB/B+/19 → CB/B/20
+bundesliga-2017-dortmund-manuelakanji | Manuel Akanji | CB/B+/23 → CB/B/21
+bundesliga-2017-hoffenheim-kevinakpoguma | Kevin Akpoguma | CB/B+/20 → CB/B/22
+bundesliga-2017-leipzig-ibrahimakonate | Ibrahima Konaté | CB/B+/22 → CB/B-/23
+bundesliga-2017-frankfurt-marcoruss | Marco Russ | CB/B/24 → CB/B-/24
+bundesliga-2017-bayern-davidalaba | David Alaba | LB/A-/1 → LB/A/1
+bundesliga-2017-hoffenheim-nicoschulz | Nico Schulz | LB/B+/6 → LB/A-/2
+bundesliga-2017-leverkusen-wendell | Wendell | LB/B+/2 → LB/B+/4
+bundesliga-2017-frankfurt-timothychandler | Timothy Chandler | RB/B+/6 → LB/B+/5
+bundesliga-2017-bayern-rafinha | Rafinha | LB/B+/4 → LB/B+/6
+bundesliga-2017-leipzig-marcelhalstenberg | Marcel Halstenberg | LB/B/10 → LB/B+/7
+bundesliga-2017-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB/B/11 → LB/B+/8
+bundesliga-2017-dortmund-marcelschmelzer | Marcel Schmelzer | LB/B+/5 → LB/B/9
+bundesliga-2017-hoffenheim-stevenzuber | Steven Zuber | LB/B+/7 → LB/B/10
+bundesliga-2017-frankfurt-jetrowillems | Jetro Willems | LB/B/8 → LB/B/11
+bundesliga-2017-leipzig-bernardo | Bernardo | LB/B/9 → LB/B/12
+bundesliga-2017-leverkusen-larsbender | Lars Bender | RB/B+/7 → RB/A-/4
+bundesliga-2017-hoffenheim-pavelkaderabek | Pavel Kadeřábek | RB/B+/4 → RB/B+/5
+bundesliga-2017-leipzig-lukasklostermann | Lukas Klostermann | RB/B+/5 → RB/B+/6
+bundesliga-2017-frankfurt-dannydacosta | Danny da Costa | RB/B+/8 → RB/B/7
+bundesliga-2017-leverkusen-benjaminhenrichs | Benjamin Henrichs | RB/B/9 → RB/B/8
+bundesliga-2017-dortmund-jeremytoljan | Jeremy Toljan | RB/B/10 → RB/B/9
+bundesliga-2017-leipzig-diegodemme | Diego Demme | DM/B+/4 → DM/B+/3
+bundesliga-2017-hoffenheim-floriangrillitsch | Florian Grillitsch | DM/A-/3 → DM/B+/4
+bundesliga-2017-leverkusen-julianbaumgartlinger | Julian Baumgartlinger | DM/B+/8 → DM/B/7
+bundesliga-2017-leverkusen-dominikkohr | Dominik Kohr | DM/B+/7 → DM/B/8
+bundesliga-2017-frankfurt-omarmascarell | Omar Mascarell | DM/B/13 → DM/B/9
+bundesliga-2017-schalke-nabilbentaleb | Nabil Bentaleb | DM/B/11 → DM/B/10
+bundesliga-2017-leipzig-stefanilsanker | Stefan Ilsanker | DM/B/10 → DM/B/11
+bundesliga-2017-dortmund-nurisahin | Nuri Şahin | DM/B+/9 → DM/B-/12
+bundesliga-2017-frankfurt-gelsonfernandes | Gelson Fernandes | DM/B/12 → DM/B-/13
+bundesliga-2017-leipzig-nabykeita | Naby Keïta | CM/A/1 → CM/A+/1
+bundesliga-2017-bayern-thiagoalcantara | Thiago Alcântara | CM/A-/6 → CM/A/2
+bundesliga-2017-bayern-arturovidal | Arturo Vidal | CM/A-/5 → CM/A/3
+bundesliga-2017-schalke-leongoretzka | Leon Goretzka | CM/A-/2 → CM/A/4
+bundesliga-2017-leverkusen-charlesaranguiz | Charles Aránguiz | CM/A-/4 → CM/A-/5
+bundesliga-2017-frankfurt-kevinprinceboateng | Kevin-Prince Boateng | CM/A-/3 → CM/A-/6
+bundesliga-2017-bayern-corentintolisso | Corentin Tolisso | CM/B+/10 → CM/B+/8
+bundesliga-2017-hoffenheim-nadiemamiri | Nadiem Amiri | CM/B+/8 → CM/B+/9
+bundesliga-2017-dortmund-mahmouddahoud | Mahmoud Dahoud | CM/B+/13 → CM/B/10
+bundesliga-2017-hoffenheim-dennisgeiger | Dennis Geiger | CM/B+/9 → CM/B/11
+bundesliga-2017-dortmund-gonzalocastro | Gonzalo Castro | CM/B+/11 → CM/B/12
+bundesliga-2017-leipzig-konradlaimer | Konrad Laimer | CM/B/15 → CM/B/13
+bundesliga-2017-hoffenheim-lukasrupp | Lukas Rupp | CM/B/14 → CM/B-/14
+bundesliga-2017-frankfurt-jonathandeguzman | Jonathan de Guzmán | CM/B/16 → CM/B-/15
+bundesliga-2017-schalke-westonmckennie | Weston McKennie | CM/B+/12 → CM/B-/16
+bundesliga-2017-dortmund-marcoreus | Marco Reus | LW/A-/2 → CAM/A/2
+bundesliga-2017-leverkusen-kaihavertz | Kai Havertz | CAM/A-/2 → CAM/A-/4
+bundesliga-2017-hoffenheim-keremdemirbay | Kerem Demirbay | CAM/B+/8 → CAM/B+/5
+bundesliga-2017-schalke-amineharit | Amine Harit | CAM/B+/4 → CAM/B+/6
+bundesliga-2017-dortmund-mariogotze | Mario Götze | CAM/B+/5 → CAM/B/8
+bundesliga-2017-frankfurt-mijatgacinovic | Mijat Gaćinović | CAM/B+/6 → CAM/B/9
+bundesliga-2017-leverkusen-leonbailey | Leon Bailey | LW/A+/1 → LW/A/1
+bundesliga-2017-bayern-franckribery | Franck Ribéry | LW/B+/5 → LW/A-/2
+bundesliga-2017-bayern-kingsleycoman | Kingsley Coman | LW/B+/8 → LW/B+/3
+bundesliga-2017-schalke-yevhenkonoplyanka | Yevhen Konoplyanka | LW/B+/6 → LW/B/5
+bundesliga-2017-leipzig-bruma | Bruma | LW/B+/7 → LW/B/6
+bundesliga-2017-leipzig-ademolalookman | Ademola Lookman | LW/B+/9 → LW/B/7
+bundesliga-2017-leverkusen-admirmehmedi | Admir Mehmedi | LW/B/10 → LW/B-/8
+bundesliga-2017-dortmund-andreschurrle | André Schürrle | LW/B-/11 → LW/B-/9
+bundesliga-2017-bayern-thomasmuller | Thomas Müller | RW/A/1 → RW/A+/1
+bundesliga-2017-bayern-arjenrobben | Arjen Robben | RW/A-/5 → RW/A/2
+bundesliga-2017-leverkusen-julianbrandt | Julian Brandt | RW/A-/2 → RW/A-/3
+bundesliga-2017-leipzig-marcelsabitzer | Marcel Sabitzer | RW/B+/6 → RW/A-/4
+bundesliga-2017-frankfurt-mariuswolf | Marius Wolf | RW/A-/3 → RW/A-/5
+bundesliga-2017-dortmund-christianpulisic | Christian Pulisic | RW/A-/4 → RW/B+/6
+bundesliga-2017-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST/A/5 → ST/A+/2
+bundesliga-2017-hoffenheim-andrejkramaric | Andrej Kramarić | ST/A/2 → ST/A/3
+bundesliga-2017-leipzig-timowerner | Timo Werner | ST/A-/6 → ST/A/4
+bundesliga-2017-hoffenheim-markuth | Mark Uth | ST/A/3 → ST/A-/5
+bundesliga-2017-leverkusen-kevinvolland | Kevin Volland | ST/A/4 → ST/A-/6
+bundesliga-2017-frankfurt-anterebic | Ante Rebić | LW/B+/3 → ST/B+/9
+bundesliga-2017-frankfurt-sebastienhaller | Sébastien Haller | ST/B+/9 → ST/B+/10
+bundesliga-2017-bayern-sandrowagner | Sandro Wagner | ST/B+/12 → ST/B+/11
+bundesliga-2017-hoffenheim-sandrowagner | Sandro Wagner | ST/B/17 → ST/B+/12
+bundesliga-2017-dortmund-michybatshuayi | Michy Batshuayi | ST/B+/14 → ST/B+/13
+bundesliga-2017-leverkusen-lucasalario | Lucas Alario | ST/B+/10 → ST/B+/14
+bundesliga-2017-frankfurt-lukajovic | Luka Jović | ST/B+/13 → ST/B+/15
+bundesliga-2017-leipzig-jeankevinaugustin | Jean-Kévin Augustin | ST/B+/11 → ST/B/16
+bundesliga-2017-leipzig-yussufpoulsen | Yussuf Poulsen | ST/B/16 → ST/B/17
+bundesliga-2017-schalke-breelembolo | Breel Embolo | ST/B/19 → ST/B-/19
+bundesliga-2017-schalke-francodisanto | Franco Di Santo | ST/B/15 → ST/B-/20
+[포지션 변경]
+Marco Reus LW→CAM: 해당 시즌 Transfermarkt 리그 기록상 공격형 미드필더, 복귀 후 중앙 역할 및 kicker 후반기 공격형 미드필더 평가. Timothy Chandler RB→LB: 오른쪽 수비수 출신이나 해당 시즌 da Costa와 함께 뛸 때 왼쪽 윙백 기여를 반영; 양쪽 소화 인정. Ante Rebić LW→ST: Kovač의 3-5-2/3-4-1-2에서 좌측 세컨드 스트라이커, kicker 후반기 공격수 분류. Müller는 RW 유지하되 Best XI SS; James CAM 유지하되 RAM. Gnabry ST 유지, Hasebe CB/libero, Meyer DM, Caligiuri RB/RWB. Rafinha LB 유지(기존 DFB 11 LB/8 RB 선발 근거). 경기별 모든 선수의 위치를 새로 계수하지 않았으므로 복수 역할은 인정하되 확정한 주포지션을 적용.
+[추가/제외]
+추가 없음. 제외 bundesliga-2017-dortmund-marcbartra | Marc Bartra | 기존 CB/B/25 | 12경기 9선발 806분, 겨울 이적, Sokratis/Toprak/Akanji 대비 역할과 표본이 작고 도르트문트 23→22명 정원 및 CB 백업 경쟁에서 제외. 이는 경기력 D 판정이 아니다. Aubameyang/Batshuayi는 각 반기 주요 선발로 보존. Wagner 두 구단 기록은 기존 구단별 출전 및 후보행 보존, 동일인 신원은 통합에서 중복 금지. 명확한 후보 누락 없음, 후보 정원 기계적 충원 없음.
+[감독 최종: ID | 이름 | 팀 | 중앙 기존 tier/rank → 최종 tier/rank | 이유]
+m-club-8c65ae6da8243559 | Domenico Tedesco | schalke | S/1 → A+/1 | 34경기 18승9무7패 63점. 전력 대비 2위, 37실점, 3백 및 Meyer의 후방 배치, Caligiuri의 윙백 전환. kicker 설문 1위 및 DW 동시대 평가.
+m-club-4ed5b9af43f601d9 | Jupp Heynckes | bayern | S/2 → A+/2 | 26경기 22승1무3패 67점. 높은 기존 전력을 고려하되 중도 부임 뒤 구조 복원, James의 중원 활용, 지속적인 승률을 높게 평가. Hermann 대행 1경기 별도 원기록 보존.
+m-club-a76a38e8110aec5a | Julian Nagelsmann | hoffenheim | A+/3 → A/3 | 34경기 15승10무9패 55점. 핵심 선수 이탈에도 66득점과 3위, 유동적인 3백과 전방 교대.
+m-fjelstul-206 | Niko Kovač | frankfurt | A-/5 → A-/4 | 34경기 14승7무13패 49점. 제한적 전력, 3백 전환 및 조직력 개선. 리그 후반 부진으로 상위권 실패; 컵 성과 불가산.
+m-club-3bbf642ca4171e56 | Heiko Herrlich | leverkusen | A/4 → A-/5 | 34경기 15승10무9패 55점. 젊은 공격진 활용과 반등, 수비 및 성적 일관성 부족.
+m-club-9de34a0fd9976dbe | Peter Stöger | dortmund | B+/6 → B+/6 | 19경기 9승6무4패 33점. 중도 부임 이후 안정화와 4위 유지, 공격 구조 및 수비 개선 한계.
+m-club-9021afdac7aa0edf | Ralph Hasenhüttl | leipzig | B/7 → B/7 | 34경기 15승8무11패 53점. 압박 중심 체계의 장점에도 53실점, 기복 및 상위권 기대 미달.
+m-club-f6efe36b0d827a62 | Peter Bosz | dortmund | C+/8 → C+/8 | 15경기 6승4무5패 22점. 초반 공격 성과 뒤 높은 수비선과 전환 대응의 문제, 장기 무승 및 교체.
+감독 파일 evaluations 기존 []이므로 전원 신규 기록. 감독 중앙 정책 seasonWeights 100/0/0 및 실제 리그 지휘 기록 적용. 제외: m-club-c00fa57f15411785 Carlo Ancelotti 6경기, m-club-9f6179830f365c04 Willy Sagnol 1경기, m-club-0af20365172b4836 Peter Hermann 1경기; 실제 경기 기록 보존, 티어/순위 없음. 최종 Best Manager: m-club-8c65ae6da8243559 Domenico Tedesco A+ 1위.
+[대표 포메이션 및 Best XI]
+4-2-2-2. 기존 DFB 기반 리그 포메이션 감사의 최빈 배치(기존 보고상 134/612)를 유지하며 Leipzig 등의 실제 사용 전술에 부합. 포메이션 전수 독립 재계수는 하지 않음. 아래 SS는 두 번째 ST 전술 슬롯이며 source position은 RW; LAM/RAM은 주포지션과 구분.
+GK | bundesliga-2017-frankfurt-lukashradecky | Lukáš Hrádecký | primary=GK | A/1
+LB | bundesliga-2017-bayern-davidalaba | David Alaba | primary=LB | A/1
+LCB | bundesliga-2017-bayern-matshummels | Mats Hummels | primary=CB | A+/1
+RCB | bundesliga-2017-schalke-naldo | Naldo | primary=CB | A+/2
+RB | bundesliga-2017-bayern-joshuakimmich | Joshua Kimmich | primary=RB | A+/1
+DM | bundesliga-2017-bayern-javimartinez | Javi Martínez | primary=DM | A/1
+CM | bundesliga-2017-leipzig-nabykeita | Naby Keïta | primary=CM | A+/1
+LAM | bundesliga-2017-leverkusen-leonbailey | Leon Bailey | primary=LW | A/1
+RAM | bundesliga-2017-bayern-jamesrodriguez | James Rodríguez | primary=CAM | A+/1
+SS | bundesliga-2017-bayern-thomasmuller | Thomas Müller | primary=RW | A+/1
+ST | bundesliga-2017-bayern-robertlewandowski | Robert Lewandowski | primary=ST | S/1
+Best XI 판단: Hrádecký의 3시즌 지속성과 Frankfurt 수비 기여를 Ulreich의 시즌 단기 우위보다 높게 평가. Hummels의 빌드업 및 수비와 Naldo의 커버/공중볼, Alaba/Kimmich 양쪽 전개, Javi의 차단 및 Keïta의 운반. Bailey 왼쪽 폭/침투, James 오른쪽 안쪽 플레이메이킹, Müller의 공간 침투·연계와 Lewandowski의 마무리. Aubameyang의 이전 득점력은 높게 반영했으나 현 시즌 부분 출전과 전술 균형 때문에 XI에서는 Müller를 선택.
+[Competition Top Class / World Collection 후보 자격]
+기존 44행 → 최종 47행. 자격 S/A+/A/A-. A0은 기존값 대조에만 사용. World 최종 평가는 변경하지 않는다.
+신규 자격 8:
+bundesliga-2017-leipzig-petergulacsi | Péter Gulácsi | A/3 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-hoffenheim-benjaminhubner | Benjamin Hübner | A-/5 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | A-/8 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-frankfurt-davidabraham | David Abraham | A-/9 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-hoffenheim-nicoschulz | Nico Schulz | A-/2 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-leverkusen-larsbender | Lars Bender | A-/4 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-bayern-franckribery | Franck Ribéry | A-/2 | world-franckribery-1983-04-07
+bundesliga-2017-leipzig-marcelsabitzer | Marcel Sabitzer | A-/4 | world-marcelsabitzer-1994-03-17
+자격 해제 5:
+bundesliga-2017-frankfurt-makotohasebe | Makoto Hasebe | B+/10 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-leverkusen-svenbender | Sven Bender | B+/11 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-schalke-thilokehrer | Thilo Kehrer | B+/12 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-hoffenheim-floriangrillitsch | Florian Grillitsch | B+/4 | identity link not established; match by name/DOB in master without inventing ID
+bundesliga-2017-dortmund-christianpulisic | Christian Pulisic | B+/6 | identity link not established; match by name/DOB in master without inventing ID
+전체 확정 자격 ID:
+bundesliga-2017-frankfurt-lukashradecky | A/1 | GK
+bundesliga-2017-bayern-svenulreich | A/2 | GK
+bundesliga-2017-leipzig-petergulacsi | A/3 | GK
+bundesliga-2017-hoffenheim-oliverbaumann | A-/4 | GK
+bundesliga-2017-schalke-ralffahrmann | A-/5 | GK
+bundesliga-2017-leverkusen-berndleno | A-/6 | GK
+bundesliga-2017-bayern-matshummels | A+/1 | CB
+bundesliga-2017-schalke-naldo | A+/2 | CB
+bundesliga-2017-bayern-jeromeboateng | A/3 | CB
+bundesliga-2017-bayern-niklassule | A/4 | CB
+bundesliga-2017-hoffenheim-benjaminhubner | A-/5 | CB
+bundesliga-2017-hoffenheim-kevinvogt | A-/6 | CB
+bundesliga-2017-leverkusen-jonathantah | A-/7 | CB
+bundesliga-2017-dortmund-sokratispapastathopoulos | A-/8 | CB
+bundesliga-2017-frankfurt-davidabraham | A-/9 | CB
+bundesliga-2017-bayern-davidalaba | A/1 | LB
+bundesliga-2017-hoffenheim-nicoschulz | A-/2 | LB
+bundesliga-2017-bayern-joshuakimmich | A+/1 | RB
+bundesliga-2017-schalke-danielcaligiuri | A/2 | RB
+bundesliga-2017-dortmund-ukaszpiszczek | A-/3 | RB
+bundesliga-2017-leverkusen-larsbender | A-/4 | RB
+bundesliga-2017-bayern-javimartinez | A/1 | DM
+bundesliga-2017-schalke-maxmeyer | A-/2 | DM
+bundesliga-2017-leipzig-nabykeita | A+/1 | CM
+bundesliga-2017-bayern-thiagoalcantara | A/2 | CM
+bundesliga-2017-bayern-arturovidal | A/3 | CM
+bundesliga-2017-schalke-leongoretzka | A/4 | CM
+bundesliga-2017-leverkusen-charlesaranguiz | A-/5 | CM
+bundesliga-2017-frankfurt-kevinprinceboateng | A-/6 | CM
+bundesliga-2017-bayern-jamesrodriguez | A+/1 | CAM
+bundesliga-2017-dortmund-marcoreus | A/2 | CAM
+bundesliga-2017-leipzig-emilforsberg | A-/3 | CAM
+bundesliga-2017-leverkusen-kaihavertz | A-/4 | CAM
+bundesliga-2017-leverkusen-leonbailey | A/1 | LW
+bundesliga-2017-bayern-franckribery | A-/2 | LW
+bundesliga-2017-bayern-thomasmuller | A+/1 | RW
+bundesliga-2017-bayern-arjenrobben | A/2 | RW
+bundesliga-2017-leverkusen-julianbrandt | A-/3 | RW
+bundesliga-2017-leipzig-marcelsabitzer | A-/4 | RW
+bundesliga-2017-frankfurt-mariuswolf | A-/5 | RW
+bundesliga-2017-bayern-robertlewandowski | S/1 | ST
+bundesliga-2017-dortmund-pierreemerickaubameyang | A+/2 | ST
+bundesliga-2017-hoffenheim-andrejkramaric | A/3 | ST
+bundesliga-2017-leipzig-timowerner | A/4 | ST
+bundesliga-2017-hoffenheim-markuth | A-/5 | ST
+bundesliga-2017-leverkusen-kevinvolland | A-/6 | ST
+bundesliga-2017-hoffenheim-sergegnabry | A-/7 | ST
+자격 해제는 Bundesliga 출처 자격만 해제. 다른 대회 자격 및 기존 World Class/World Best XI/Hall of Fame/World Manager 및 world-candidate-ratings 통합 평가값 보존. 이름/DOB 연결 불명확 시 기존 master를 대조하거나 pending 연결로 남기고 새 World 평가 생성 금지.
+[주요 판단 근거]
+GK: Hrádecký 34경기 전부 선발 및 이전 두 시즌 33/34경기, kicker 전반기 상위; Ulreich VDV XI와 양 반기 전문가 상위권이나 전년 5경기·전전년 1경기로 A. Gulácsi 전반기 kicker 최상위와 이전 시즌 선발 지속성, Baumann·Fährmann·Leno 장기 안정성. Neuer 3경기만 출전하였으나 이전 세계 정상 경기력 때문에 B+ 유지 가능한 후보로 평가, Weidenfeller 제한된 기여 C.
+CB: Hummels 양 반기 전문가 국제급 및 전 2년 우수, Naldo 34선발 7득점과 동료 평가 최고권. Boateng/Süle 과거·현재 질을 반영, Hübner/Tah/Vogt 역할 및 꾸준함, Abraham 장기 안정, Sokratis 전년 활약 반영. Kehrer의 발전은 인정하지만 아직 3시즌 상위급 증거 부족; 다수 로테이션은 B 이하.
+풀백: Alaba의 이전 두 시즌 기여와 공격·수비 양면, Schulz 후반기 kicker 최상위와 윙백 전진, Kimmich 동시대 최상위 창출, Caligiuri 6골 6도움 및 Piszczek 이전 시즌의 지속성, Lars Bender 후반기 상위 평가.
+중원: Javi Martínez VDV XI 및 수비 구조, Meyer 역할 전환, Demme/Grillitsch의 조직적 기여, Weigl/Rudy 과거 활약. Keïta 2016-17 8골 및 이번 6골 5도움, 운반과 압박 VDV XI; Thiago/Vidal 현재 부상·출전 제한에도 전 두 시즌 국제적 기량 반영. Goretzka의 전진성과 이전 시즌, Aránguiz/Boateng의 실제 전술 기여, James 7골 11도움·동시대 최상위 및 Real Madrid 시절 기여. Reus 11선발 7골과 과거 기량, Forsberg 이전 8골·창출 및 현 시즌 기복, Havertz 창의성과 8도움.
+공격: Bailey 9골과 전반기 동시대 평가, 과거 벨기에 활약을 감안하되 아직 A; Ribéry/Robben 이전 시즌과 후반기 평가, Müller 8골과 다수 도움 및 전전년 20골, Brandt/Sabitzer 장기 생산성과 Wolf의 이번 시즌 창출. Lewandowski 29/30/30골, Aubameyang 13/31/25골(현 시즌 독일 구간), Kramarić 13/15골과 연계, Werner 13/21골과 전방 침투, Uth/Volland 각 14골 및 역할, Gnabry 10골과 전년 11골. Batshuayi 9선발 7골은 우수하지만 부분 표본, Jović/Alario/Agustin은 현 시점 후보 경쟁력으로 평가; 이후 커리어 불가산.
+감독: 전력 대비 성적 및 전술과 선수 발전을 정성적으로 판단; Tedesco가 기대 대비 최대 성과, Heynckes 압도적 회복, Nagelsmann 전술적 성과. 수치 없는 평가 요소는 정성 판단, 임의 점수 없음.
+[실제 열람한 자료 URL]
+https://www.uefa.com/uefachampionsleague/history/seasons/2019/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2019/clubs/
+https://www.rsssf.org/tablesd/duit2018.html
+https://www.rsssf.org/tablesd/duit-ec85.html
+https://www.spielergewerkschaft.de/de/vdv11/archiv/117/VDV%2011%2020172018%20Marco%20Reus%20zum%20VDV-Spieler%20der%20Saison%20gewhlt.htm
+https://dewiki.de/Lexikon/Rangliste_des_deutschen_Fu%C3%9Fballs%2F2010er
+https://schalke04.de/en/bundesliga-en/naldo-crowned-player-season-tedesco-voted-best-coach/
+https://www.footballcritic.com/season-reviews/heynckes-returns-to-save-bayern-the-bundesliga-in-2017-18/115
+https://amp.dw.com/en/opinion-domenico-tedescos-salvage-job-with-schalke-makes-him-coach-of-the-season/a-43396121
+https://www.thescore.com/bund/news/1543582/tops-and-flops-of-the-2017-18-bundesliga-season
+https://fcbayern.com/en/club/honours/german-championship/season-2017-2018
+https://www.getfootballnewsgermany.com/2018/feature-bundesliga-201718-mid-season-review/
+https://m-api.allfootballapp.com/article/679966
+https://www.transfermarkt.com/borussia-dortmund/leistungsdaten/verein/16/reldata/L1%262017/plus/1/sort/vorlagen.desc/session_trace/aggregate
+https://fbref.com/en/players/36a3ff67/matchlogs/2017-2018/c20/summary/Marco-Reus-Match-Logs
+https://en.eintracht.de/2019-2020/kader/timothy-chandler/
+https://fbref.com/en/players/b3b7f5a6/matchlogs/2017-2018/summary/Timothy-Chandler-Match-Logs
+https://fbref.com/en/players/3c6089ab/matchlogs/2017-2018/c20/summary/Thomas-Muller-Match-Logs
+https://www.bdfutbol.com/en/t/t2017-181016.html
+https://www.bdfutbol.com/en/t/t2017-181006.html
+https://www.bdfutbol.com/en/t/t2017-181015.html
+https://www.bdfutbol.com/en/t/t2017-181003.html
+https://www.bdfutbol.com/en/t/t2017-181014.html
+https://www.bdfutbol.com/en/t/t2017-181049.html
+https://www.bdfutbol.com/en/t/t2017-181010.html
+기준 원본 선수/감독/통합 자료: https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2017-18.json ; https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2017-18.json ; https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json ; https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json ; https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조한다. 2. 위 확정 평가값만 반영한다. 3. 관련 데이터 동기화(선수 포지션·티어·순위, 최종 XI, 감독 파일 evaluations 및 중앙 edition, 해당 출처 World 후보 자격). 4. 기존 정상 데이터와 다른 대회 및 World 통합 평가 보호. 5. 정합성, 티어, 포지션별 연속 순위, Best XI 중복 없음, 구단 최대22, 감독 정합성 검증. 6. 기존 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포 방식으로 배포. 10. 실제 반영 및 배포 결과 확인. 평가 재수행 금지.

@@ -1,0 +1,381 @@
+STATUS: COMPLETE
+COMPETITION: bundesliga / Bundesliga
+SEASON: 2022-23
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: a50b082c4c936d9863eb90c9e95d34bd5ee6d85d
+실제 수정 경로: data/bundesliga-2022-23.json (선수/포메이션/Best XI/메타); data/manager-assessments.json (editions.bundesliga-2022-23만); data/world-index.json (해당 시즌 sourceEligibilityByCompetition 및 기존 방식의 pendingCompetitionCandidateSync 키만); data/players/ 파생 검색 색인 (scripts/build-player-directory.mjs 필요 시). data/managers/bundesliga-2022-23.json 및 data/manager-master.json은 조회 근거이며 수정 금지. data/player-master.json 신원 변경 없음. World 등급 gzip/World Class/World Best XI/Hall of Fame/World Manager 값 변경 금지.
+선수 대상 140건(구단-선수 ID 단위; Ryerson 두 구단 기록 별도, 실제 인물 139명), 평가 완료 140, 유지 24, 변경 116(티어 변경 71, 포지션 변경 5, 중복 포함), 추가 0, 제외 0, 미평가 0.
+감독 대상 7명, 평가 완료 7, 유지 6, 변경 1, 신규 0, 비적격 제외 5, 미평가 0.
+후보 구단: Bayern, Dortmund, Leipzig, Union (UCL); Freiburg, Leverkusen (UEL); Frankfurt (UECL). 2023-24 실제 참가 확인. 기존 후보 전수 평가. Bayern 23건은 시즌 메타의 대회 전용 starter-equivalent 규칙 우선: Neuer/Sommer 부상·이적 교체, Ulreich 단일 저출전 GK 후보; Sabitzer/Gravenberch도 시즌 전환과 단일 저출전 후보 구분. 타 구단 로테이션 후보는 기계적 정원 충족 없이 유지. Union Haraguchi(6선발·498분)와 Seguin(4선발·691분)은 기존 중앙 미드필더군 대비 명백한 누락으로 보지 않음. Ryerson 두 구단 기간은 원본 ID별 유지, 동일 선수 XI 및 World 중복 금지. 이적 전 동일 시즌 리그 활약도 개인 판단에 반영. 신규 후보 추가 없음. 제외 후보 없음.
+방법: 2022-23/2021-22/2020-21의 60/30/10 비중을 정성 비교에 사용. 현재 및 이전 시즌 보유 출전·득점 자료, 동시대 전문가 평가, 포지션별 기능 및 실제 영향력 종합. 세부 배점 30/25/20/15/10을 판단 기준으로 사용하되 수치 평점 생성 금지. 팀 순위·트로피 선수 직접 가산 없음. 이전 시즌 원본 기록 일부 누락·미검증은 정성적 지식으로 보완, 개별 전 경기 평점 및 생년월일 재검증을 완료했다고 주장하지 않음. 동일 포지션 내 순위 1부터 연속, 티어 내 순서는 영향력·지속성·과거 활약 기준.
+최종 티어 집계: {"S":3,"A+":11,"A":10,"A-":30,"B+":32,"B":29,"B-":8,"C+":15,"C":2,"C-":0,"D":0}
+전체 선수 최종값(포지션별 rank | tier | playerId | 이름 | club; 그대로 반영):
+
+[GK]
+1 | A+ | bundesliga-2022-dortmund-gregorkobel | Gregor Kobel | dortmund
+2 | A | bundesliga-2022-union-frederikrnnow | Frederik Rønnow | union
+3 | A | bundesliga-2022-freiburg-markflekken | Mark Flekken | freiburg
+4 | A- | bundesliga-2022-frankfurt-kevintrapp | Kevin Trapp | frankfurt
+5 | A- | bundesliga-2022-bayern-yannsommer | Yann Sommer | bayern
+6 | A- | bundesliga-2022-bayern-manuelneuer | Manuel Neuer | bayern
+7 | B+ | bundesliga-2022-leipzig-janisblaswich | Janis Blaswich | leipzig
+8 | B+ | bundesliga-2022-leipzig-petergulacsi | Péter Gulácsi | leipzig
+9 | B+ | bundesliga-2022-leverkusen-lukashradecky | Lukáš Hrádecký | leverkusen
+10 | C+ | bundesliga-2022-dortmund-alexandermeyer | Alexander Meyer | dortmund
+11 | C+ | bundesliga-2022-union-lennartgrill | Lennart Grill | union
+12 | C | bundesliga-2022-bayern-svenulreich | Sven Ulreich | bayern
+
+[CB]
+1 | A+ | bundesliga-2022-bayern-matthijsdeligt | Matthijs de Ligt | bayern
+2 | A+ | bundesliga-2022-dortmund-nicoschlotterbeck | Nico Schlotterbeck | dortmund
+3 | A+ | bundesliga-2022-bayern-benjaminpavard | Benjamin Pavard | bayern
+4 | A | bundesliga-2022-leipzig-williorban | Willi Orbán | leipzig
+5 | A | bundesliga-2022-freiburg-matthiasginter | Matthias Ginter | freiburg
+6 | A | bundesliga-2022-leipzig-joskogvardiol | Joško Gvardiol | leipzig
+7 | A | bundesliga-2022-bayern-dayotupamecano | Dayot Upamecano | bayern
+8 | A- | bundesliga-2022-dortmund-matshummels | Mats Hummels | dortmund
+9 | A- | bundesliga-2022-dortmund-niklassule | Niklas Süle | dortmund
+10 | A- | bundesliga-2022-union-robinknoche | Robin Knoche | union
+11 | A- | bundesliga-2022-freiburg-philipplienhart | Philipp Lienhart | freiburg
+12 | A- | bundesliga-2022-leverkusen-edmondtapsoba | Edmond Tapsoba | leverkusen
+13 | A- | bundesliga-2022-union-danilhodoekhi | Danilho Doekhi | union
+14 | A- | bundesliga-2022-frankfurt-evanndicka | Evan N'Dicka | frankfurt
+15 | B+ | bundesliga-2022-leverkusen-jonathantah | Jonathan Tah | leverkusen
+16 | B+ | bundesliga-2022-leverkusen-pierohincapie | Piero Hincapié | leverkusen
+17 | B+ | bundesliga-2022-union-diogoleite | Diogo Leite | union
+18 | B+ | bundesliga-2022-leipzig-mohamedsimakan | Mohamed Simakan | leipzig
+19 | B | bundesliga-2022-frankfurt-tuta | Tuta | frankfurt
+20 | B | bundesliga-2022-leverkusen-odilonkossounou | Odilon Kossounou | leverkusen
+21 | B | bundesliga-2022-frankfurt-makotohasebe | Makoto Hasebe | frankfurt
+22 | B | bundesliga-2022-union-pauljaeckel | Paul Jaeckel | union
+23 | B | bundesliga-2022-bayern-lucashernandez | Lucas Hernández | bayern
+24 | C+ | bundesliga-2022-freiburg-manuelgulde | Manuel Gulde | freiburg
+25 | C+ | bundesliga-2022-frankfurt-hrvojesmolcic | Hrvoje Smolčić | frankfurt
+
+[LB]
+1 | A+ | bundesliga-2022-dortmund-raphaelguerreiro | Raphaël Guerreiro | dortmund
+2 | A | bundesliga-2022-bayern-alphonsodavies | Alphonso Davies | bayern
+3 | A- | bundesliga-2022-freiburg-christiangunter | Christian Günter | freiburg
+4 | A- | bundesliga-2022-bayern-joaocancelo | João Cancelo | bayern
+5 | B+ | bundesliga-2022-leipzig-davidraum | David Raum | leipzig
+6 | B | bundesliga-2022-leipzig-marcelhalstenberg | Marcel Halstenberg | leipzig
+7 | B | bundesliga-2022-leverkusen-mitchelbakker | Mitchel Bakker | leverkusen
+8 | B | bundesliga-2022-union-nikogieelmann | Niko Gießelmann | union
+9 | B | bundesliga-2022-union-jeromeroussillon | Jérôme Roussillon | union
+10 | B- | bundesliga-2022-frankfurt-christopherlenz | Christopher Lenz | frankfurt
+11 | B- | bundesliga-2022-frankfurt-philippmax | Philipp Max | frankfurt
+12 | C+ | bundesliga-2022-frankfurt-lucapellegrini | Luca Pellegrini | frankfurt
+
+[RB]
+1 | A+ | bundesliga-2022-leverkusen-jeremiefrimpong | Jeremie Frimpong | leverkusen
+2 | B+ | bundesliga-2022-leipzig-benjaminhenrichs | Benjamin Henrichs | leipzig
+3 | B+ | bundesliga-2022-dortmund-julianryerson | Julian Ryerson | dortmund
+4 | B+ | bundesliga-2022-union-julianryerson | Julian Ryerson | union
+5 | B+ | bundesliga-2022-union-christophertrimmel | Christopher Trimmel | union
+6 | B+ | bundesliga-2022-freiburg-kiliannsildillia | Kiliann Sildillia | freiburg
+7 | B+ | bundesliga-2022-freiburg-lukaskubler | Lukas Kübler | freiburg
+8 | B+ | bundesliga-2022-dortmund-mariuswolf | Marius Wolf | dortmund
+9 | B+ | bundesliga-2022-bayern-noussairmazraoui | Noussair Mazraoui | bayern
+10 | B | bundesliga-2022-union-josipjuranovic | Josip Juranović | union
+11 | B | bundesliga-2022-frankfurt-aureliobuta | Aurélio Buta | frankfurt
+12 | B | bundesliga-2022-frankfurt-ansgarknauff | Ansgar Knauff | frankfurt
+13 | B | bundesliga-2022-frankfurt-ericjuniordinaebimbe | Eric Junior Dina Ebimbe | frankfurt
+14 | B | bundesliga-2022-leipzig-lukasklostermann | Lukas Klostermann | leipzig
+15 | B- | bundesliga-2022-dortmund-thomasmeunier | Thomas Meunier | dortmund
+16 | C+ | bundesliga-2022-bayern-josipstanisic | Josip Stanišić | bayern
+
+[DM]
+1 | S | bundesliga-2022-bayern-joshuakimmich | Joshua Kimmich | bayern
+2 | A- | bundesliga-2022-union-ranikhedira | Rani Khedira | union
+3 | A- | bundesliga-2022-freiburg-nicolashofler | Nicolas Höfler | freiburg
+4 | A- | bundesliga-2022-dortmund-emrecan | Emre Can | dortmund
+5 | A- | bundesliga-2022-leverkusen-robertandrich | Robert Andrich | leverkusen
+6 | B+ | bundesliga-2022-leipzig-xaverschlager | Xaver Schlager | leipzig
+7 | B+ | bundesliga-2022-leipzig-kevinkampl | Kevin Kampl | leipzig
+8 | B+ | bundesliga-2022-dortmund-salihozcan | Salih Özcan | dortmund
+9 | B | bundesliga-2022-frankfurt-sebastianrode | Sebastian Rode | frankfurt
+10 | B | bundesliga-2022-frankfurt-kristijanjakic | Kristijan Jakić | frankfurt
+11 | C+ | bundesliga-2022-freiburg-yannikkeitel | Yannik Keitel | freiburg
+
+[CM]
+1 | S | bundesliga-2022-dortmund-judebellingham | Jude Bellingham | dortmund
+2 | A- | bundesliga-2022-leipzig-konradlaimer | Konrad Laimer | leipzig
+3 | A- | bundesliga-2022-bayern-leongoretzka | Leon Goretzka | bayern
+4 | A- | bundesliga-2022-frankfurt-djibrilsow | Djibril Sow | frankfurt
+5 | B+ | bundesliga-2022-freiburg-maximilianeggestein | Maximilian Eggestein | freiburg
+6 | B+ | bundesliga-2022-union-janikhaberer | Janik Haberer | union
+7 | B+ | bundesliga-2022-leverkusen-exequielpalacios | Exequiel Palacios | leverkusen
+8 | B+ | bundesliga-2022-leipzig-amadouhaidara | Amadou Haidara | leipzig
+9 | B | bundesliga-2022-leverkusen-keremdemirbay | Kerem Demirbay | leverkusen
+10 | B | bundesliga-2022-union-aissalaidouni | Aïssa Laïdouni | union
+11 | B | bundesliga-2022-bayern-marcelsabitzer | Marcel Sabitzer | bayern
+12 | B- | bundesliga-2022-union-andrasschafer | András Schäfer | union
+13 | B- | bundesliga-2022-union-mortenthorsby | Morten Thorsby | union
+14 | B- | bundesliga-2022-leverkusen-charlesaranguiz | Charles Aránguiz | leverkusen
+15 | C+ | bundesliga-2022-dortmund-mahmouddahoud | Mahmoud Dahoud | dortmund
+16 | C+ | bundesliga-2022-bayern-ryangravenberch | Ryan Gravenberch | bayern
+
+[CAM]
+1 | A+ | bundesliga-2022-bayern-jamalmusiala | Jamal Musiala | bayern
+2 | A | bundesliga-2022-dortmund-julianbrandt | Julian Brandt | dortmund
+3 | A | bundesliga-2022-bayern-thomasmuller | Thomas Müller | bayern
+4 | A- | bundesliga-2022-leverkusen-florianwirtz | Florian Wirtz | leverkusen
+5 | A- | bundesliga-2022-frankfurt-mariogotze | Mario Götze | frankfurt
+6 | A- | bundesliga-2022-frankfurt-daichikamada | Daichi Kamada | frankfurt
+7 | A- | bundesliga-2022-dortmund-marcoreus | Marco Reus | dortmund
+8 | B+ | bundesliga-2022-leipzig-emilforsberg | Emil Forsberg | leipzig
+9 | B+ | bundesliga-2022-leipzig-daniolmo | Dani Olmo | leipzig
+10 | B+ | bundesliga-2022-frankfurt-jesperlindstrm | Jesper Lindstrøm | frankfurt
+11 | B | bundesliga-2022-dortmund-giovannireyna | Giovanni Reyna | dortmund
+12 | B | bundesliga-2022-leverkusen-nadiemamiri | Nadiem Amiri | leverkusen
+13 | C+ | bundesliga-2022-freiburg-danielkofikyereh | Daniel-Kofi Kyereh | freiburg
+14 | C+ | bundesliga-2022-freiburg-jeongwooyeong | Jeong Woo-yeong | freiburg
+
+[LW]
+1 | A+ | bundesliga-2022-freiburg-vincenzogrifo | Vincenzo Grifo | freiburg
+2 | A- | bundesliga-2022-bayern-kingsleycoman | Kingsley Coman | bayern
+3 | A- | bundesliga-2022-bayern-sadiomane | Sadio Mané | bayern
+4 | B+ | bundesliga-2022-dortmund-karimadeyemi | Karim Adeyemi | dortmund
+5 | B | bundesliga-2022-leverkusen-amineadli | Amine Adli | leverkusen
+6 | C+ | bundesliga-2022-dortmund-jamiebynoegittens | Jamie Bynoe-Gittens | dortmund
+7 | C | bundesliga-2022-freiburg-noahweihaupt | Noah Weißhaupt | freiburg
+
+[RW]
+1 | A+ | bundesliga-2022-leverkusen-moussadiaby | Moussa Diaby | leverkusen
+2 | A+ | bundesliga-2022-leipzig-dominikszoboszlai | Dominik Szoboszlai | leipzig
+3 | A | bundesliga-2022-bayern-sergegnabry | Serge Gnabry | bayern
+4 | A- | bundesliga-2022-bayern-leroysane | Leroy Sané | bayern
+5 | A- | bundesliga-2022-freiburg-ritsudoan | Ritsu Dōan | freiburg
+6 | B+ | bundesliga-2022-dortmund-donyellmalen | Donyell Malen | dortmund
+7 | B | bundesliga-2022-freiburg-rolandsallai | Roland Sallai | freiburg
+
+[ST]
+1 | S | bundesliga-2022-leipzig-christophernkunku | Christopher Nkunku | leipzig
+2 | A+ | bundesliga-2022-frankfurt-randalkolomuani | Randal Kolo Muani | frankfurt
+3 | A- | bundesliga-2022-union-sheraldobecker | Sheraldo Becker | union
+4 | A- | bundesliga-2022-dortmund-sebastienhaller | Sébastien Haller | dortmund
+5 | A- | bundesliga-2022-leverkusen-patrikschick | Patrik Schick | leverkusen
+6 | B+ | bundesliga-2022-freiburg-michaelgregoritsch | Michael Gregoritsch | freiburg
+7 | B+ | bundesliga-2022-leipzig-timowerner | Timo Werner | leipzig
+8 | B+ | bundesliga-2022-union-kevinbehrens | Kevin Behrens | union
+9 | B+ | bundesliga-2022-bayern-ericmaximchoupomoting | Eric Maxim Choupo-Moting | bayern
+10 | B | bundesliga-2022-dortmund-youssoufamoukoko | Youssoufa Moukoko | dortmund
+11 | B | bundesliga-2022-leipzig-andresilva | André Silva | leipzig
+12 | B | bundesliga-2022-freiburg-lucasholer | Lucas Höler | freiburg
+13 | B | bundesliga-2022-frankfurt-rafaelborre | Rafael Borré | frankfurt
+14 | B | bundesliga-2022-leverkusen-adamhlozek | Adam Hložek | leverkusen
+15 | B | bundesliga-2022-union-jordansiebatcheu | Jordan Siebatcheu | union
+16 | B- | bundesliga-2022-dortmund-anthonymodeste | Anthony Modeste | dortmund
+17 | B- | bundesliga-2022-leverkusen-sardarazmoun | Sardar Azmoun | leverkusen
+18 | C+ | bundesliga-2022-bayern-mathystel | Mathys Tel | bayern
+19 | C+ | bundesliga-2022-leipzig-yussufpoulsen | Yussuf Poulsen | leipzig
+20 | C+ | bundesliga-2022-union-svenmichel | Sven Michel | union
+
+변경 선수 명단(이름 | ID | 기존 position/tier/rank → 확정 position/tier/rank):
+Mark Flekken | bundesliga-2022-freiburg-markflekken | GK/A-/3 → GK/A/3
+Yann Sommer | bundesliga-2022-bayern-yannsommer | GK/B+/8 → GK/A-/5
+Janis Blaswich | bundesliga-2022-leipzig-janisblaswich | GK/A-/5 → GK/B+/7
+Péter Gulácsi | bundesliga-2022-leipzig-petergulacsi | GK/B-/10 → GK/B+/8
+Lukáš Hrádecký | bundesliga-2022-leverkusen-lukashradecky | GK/B+/7 → GK/B+/9
+Alexander Meyer | bundesliga-2022-dortmund-alexandermeyer | GK/B/9 → GK/C+/10
+Lennart Grill | bundesliga-2022-union-lennartgrill | GK/B-/11 → GK/C+/11
+Sven Ulreich | bundesliga-2022-bayern-svenulreich | GK/C+/12 → GK/C/12
+Nico Schlotterbeck | bundesliga-2022-dortmund-nicoschlotterbeck | CB/A/7 → CB/A+/2
+Benjamin Pavard | bundesliga-2022-bayern-benjaminpavard | RB/A/2 → CB/A+/3
+Matthias Ginter | bundesliga-2022-freiburg-matthiasginter | CB/A/3 → CB/A/5
+Joško Gvardiol | bundesliga-2022-leipzig-joskogvardiol | CB/A+/2 → CB/A/6
+Dayot Upamecano | bundesliga-2022-bayern-dayotupamecano | CB/A/6 → CB/A/7
+Mats Hummels | bundesliga-2022-dortmund-matshummels | CB/A-/11 → CB/A-/8
+Niklas Süle | bundesliga-2022-dortmund-niklassule | CB/A-/12 → CB/A-/9
+Robin Knoche | bundesliga-2022-union-robinknoche | CB/A-/8 → CB/A-/10
+Philipp Lienhart | bundesliga-2022-freiburg-philipplienhart | CB/B+/15 → CB/A-/11
+Edmond Tapsoba | bundesliga-2022-leverkusen-edmondtapsoba | CB/A/5 → CB/A-/12
+Danilho Doekhi | bundesliga-2022-union-danilhodoekhi | CB/A-/10 → CB/A-/13
+Evan N'Dicka | bundesliga-2022-frankfurt-evanndicka | CB/A-/9 → CB/A-/14
+Jonathan Tah | bundesliga-2022-leverkusen-jonathantah | CB/B+/14 → CB/B+/15
+Tuta | bundesliga-2022-frankfurt-tuta | CB/B+/13 → CB/B/19
+Odilon Kossounou | bundesliga-2022-leverkusen-odilonkossounou | CB/B+/19 → CB/B/20
+Makoto Hasebe | bundesliga-2022-frankfurt-makotohasebe | CB/B+/20 → CB/B/21
+Paul Jaeckel | bundesliga-2022-union-pauljaeckel | CB/B/21 → CB/B/22
+Lucas Hernández | bundesliga-2022-bayern-lucashernandez | CB/B-/23 → CB/B/23
+Manuel Gulde | bundesliga-2022-freiburg-manuelgulde | CB/B/22 → CB/C+/24
+Hrvoje Smolčić | bundesliga-2022-frankfurt-hrvojesmolcic | CB/B-/24 → CB/C+/25
+Raphaël Guerreiro | bundesliga-2022-dortmund-raphaelguerreiro | LB/A/1 → LB/A+/1
+João Cancelo | bundesliga-2022-bayern-joaocancelo | LB/B+/7 → LB/A-/4
+David Raum | bundesliga-2022-leipzig-davidraum | LB/B+/4 → LB/B+/5
+Marcel Halstenberg | bundesliga-2022-leipzig-marcelhalstenberg | LB/B+/6 → LB/B/6
+Mitchel Bakker | bundesliga-2022-leverkusen-mitchelbakker | LB/B+/5 → LB/B/7
+Jérôme Roussillon | bundesliga-2022-union-jeromeroussillon | LB/B/10 → LB/B/9
+Christopher Lenz | bundesliga-2022-frankfurt-christopherlenz | LB/B/9 → LB/B-/10
+Philipp Max | bundesliga-2022-frankfurt-philippmax | LB/B/11 → LB/B-/11
+Luca Pellegrini | bundesliga-2022-frankfurt-lucapellegrini | LB/B-/12 → LB/C+/12
+Benjamin Henrichs | bundesliga-2022-leipzig-benjaminhenrichs | RB/B+/3 → RB/B+/2
+Julian Ryerson | bundesliga-2022-dortmund-julianryerson | RB/B+/8 → RB/B+/3
+Julian Ryerson | bundesliga-2022-union-julianryerson | RB/B+/11 → RB/B+/4
+Kiliann Sildillia | bundesliga-2022-freiburg-kiliannsildillia | RB/B+/4 → RB/B+/6
+Lukas Kübler | bundesliga-2022-freiburg-lukaskubler | RB/B+/6 → RB/B+/7
+Marius Wolf | bundesliga-2022-dortmund-mariuswolf | RB/B+/7 → RB/B+/8
+Noussair Mazraoui | bundesliga-2022-bayern-noussairmazraoui | RB/B+/12 → RB/B+/9
+Josip Juranović | bundesliga-2022-union-josipjuranovic | RB/B+/14 → RB/B/10
+Aurélio Buta | bundesliga-2022-frankfurt-aureliobuta | RB/B+/9 → RB/B/11
+Ansgar Knauff | bundesliga-2022-frankfurt-ansgarknauff | RB/B+/10 → RB/B/12
+Eric Junior Dina Ebimbe | bundesliga-2022-frankfurt-ericjuniordinaebimbe | RB/B+/13 → RB/B/13
+Lukas Klostermann | bundesliga-2022-leipzig-lukasklostermann | RB/B/15 → RB/B/14
+Thomas Meunier | bundesliga-2022-dortmund-thomasmeunier | RB/B-/16 → RB/B-/15
+Josip Stanišić | bundesliga-2022-bayern-josipstanisic | RB/B-/17 → RB/C+/16
+Joshua Kimmich | bundesliga-2022-bayern-joshuakimmich | DM/A+/1 → DM/S/1
+Emre Can | bundesliga-2022-dortmund-emrecan | DM/B+/5 → DM/A-/4
+Robert Andrich | bundesliga-2022-leverkusen-robertandrich | DM/A-/4 → DM/A-/5
+Xaver Schlager | bundesliga-2022-leipzig-xaverschlager | DM/B+/9 → DM/B+/6
+Kevin Kampl | bundesliga-2022-leipzig-kevinkampl | DM/B+/10 → DM/B+/7
+Salih Özcan | bundesliga-2022-dortmund-salihozcan | DM/B+/7 → DM/B+/8
+Sebastian Rode | bundesliga-2022-frankfurt-sebastianrode | DM/B+/6 → DM/B/9
+Kristijan Jakić | bundesliga-2022-frankfurt-kristijanjakic | DM/B+/8 → DM/B/10
+Yannik Keitel | bundesliga-2022-freiburg-yannikkeitel | DM/B/11 → DM/C+/11
+Konrad Laimer | bundesliga-2022-leipzig-konradlaimer | CM/B+/8 → CM/A-/2
+Leon Goretzka | bundesliga-2022-bayern-leongoretzka | CM/B+/5 → CM/A-/3
+Djibril Sow | bundesliga-2022-frankfurt-djibrilsow | CM/A-/2 → CM/A-/4
+Maximilian Eggestein | bundesliga-2022-freiburg-maximilianeggestein | CM/B+/4 → CM/B+/5
+Janik Haberer | bundesliga-2022-union-janikhaberer | CM/B+/3 → CM/B+/6
+Exequiel Palacios | bundesliga-2022-leverkusen-exequielpalacios | CM/B+/6 → CM/B+/7
+Amadou Haidara | bundesliga-2022-leipzig-amadouhaidara | CM/B+/9 → CM/B+/8
+Kerem Demirbay | bundesliga-2022-leverkusen-keremdemirbay | CM/B+/7 → CM/B/9
+Aïssa Laïdouni | bundesliga-2022-union-aissalaidouni | CM/B+/10 → CM/B/10
+Marcel Sabitzer | bundesliga-2022-bayern-marcelsabitzer | CM/B-/13 → CM/B/11
+András Schäfer | bundesliga-2022-union-andrasschafer | CM/B/11 → CM/B-/12
+Morten Thorsby | bundesliga-2022-union-mortenthorsby | CM/B/12 → CM/B-/13
+Mahmoud Dahoud | bundesliga-2022-dortmund-mahmouddahoud | CM/B-/15 → CM/C+/15
+Ryan Gravenberch | bundesliga-2022-bayern-ryangravenberch | CM/B-/16 → CM/C+/16
+Florian Wirtz | bundesliga-2022-leverkusen-florianwirtz | CAM/B+/10 → CAM/A-/4
+Mario Götze | bundesliga-2022-frankfurt-mariogotze | CAM/A-/4 → CAM/A-/5
+Daichi Kamada | bundesliga-2022-frankfurt-daichikamada | CAM/A-/5 → CAM/A-/6
+Marco Reus | bundesliga-2022-dortmund-marcoreus | CAM/B+/9 → CAM/A-/7
+Emil Forsberg | bundesliga-2022-leipzig-emilforsberg | CAM/B+/7 → CAM/B+/8
+Dani Olmo | bundesliga-2022-leipzig-daniolmo | CAM/B+/8 → CAM/B+/9
+Jesper Lindstrøm | bundesliga-2022-frankfurt-jesperlindstrm | CAM/B+/6 → CAM/B+/10
+Giovanni Reyna | bundesliga-2022-dortmund-giovannireyna | RW/B+/7 → CAM/B/11
+Nadiem Amiri | bundesliga-2022-leverkusen-nadiemamiri | CAM/B/11 → CAM/B/12
+Daniel-Kofi Kyereh | bundesliga-2022-freiburg-danielkofikyereh | CAM/B-/12 → CAM/C+/13
+Jeong Woo-yeong | bundesliga-2022-freiburg-jeongwooyeong | CAM/B-/13 → CAM/C+/14
+Vincenzo Grifo | bundesliga-2022-freiburg-vincenzogrifo | LW/A/1 → LW/A+/1
+Kingsley Coman | bundesliga-2022-bayern-kingsleycoman | RW/A-/6 → LW/A-/2
+Sadio Mané | bundesliga-2022-bayern-sadiomane | LW/B+/4 → LW/A-/3
+Karim Adeyemi | bundesliga-2022-dortmund-karimadeyemi | LW/B+/3 → LW/B+/4
+Amine Adli | bundesliga-2022-leverkusen-amineadli | LW/B+/5 → LW/B/5
+Jamie Bynoe-Gittens | bundesliga-2022-dortmund-jamiebynoegittens | LW/B/7 → LW/C+/6
+Noah Weißhaupt | bundesliga-2022-freiburg-noahweihaupt | LW/B-/8 → LW/C/7
+Moussa Diaby | bundesliga-2022-leverkusen-moussadiaby | RW/A/1 → RW/A+/1
+Dominik Szoboszlai | bundesliga-2022-leipzig-dominikszoboszlai | RW/A/2 → RW/A+/2
+Serge Gnabry | bundesliga-2022-bayern-sergegnabry | RW/A-/4 → RW/A/3
+Leroy Sané | bundesliga-2022-bayern-leroysane | LW/A-/2 → RW/A-/4
+Ritsu Dōan | bundesliga-2022-freiburg-ritsudoan | RW/A-/3 → RW/A-/5
+Donyell Malen | bundesliga-2022-dortmund-donyellmalen | RW/A-/5 → RW/B+/6
+Roland Sallai | bundesliga-2022-freiburg-rolandsallai | RW/B/8 → RW/B/7
+Christopher Nkunku | bundesliga-2022-leipzig-christophernkunku | ST/A+/2 → ST/S/1
+Randal Kolo Muani | bundesliga-2022-frankfurt-randalkolomuani | ST/A+/1 → ST/A+/2
+Sheraldo Becker | bundesliga-2022-union-sheraldobecker | ST/A/3 → ST/A-/3
+Sébastien Haller | bundesliga-2022-dortmund-sebastienhaller | ST/B+/8 → ST/A-/4
+Patrik Schick | bundesliga-2022-leverkusen-patrikschick | ST/B-/16 → ST/A-/5
+Michael Gregoritsch | bundesliga-2022-freiburg-michaelgregoritsch | ST/A-/4 → ST/B+/6
+Timo Werner | bundesliga-2022-leipzig-timowerner | ST/A-/5 → ST/B+/7
+Kevin Behrens | bundesliga-2022-union-kevinbehrens | ST/B+/6 → ST/B+/8
+Youssoufa Moukoko | bundesliga-2022-dortmund-youssoufamoukoko | ST/B+/10 → ST/B/10
+Lucas Höler | bundesliga-2022-freiburg-lucasholer | ST/B+/7 → ST/B/12
+Adam Hložek | bundesliga-2022-leverkusen-adamhlozek | LW/B+/6 → ST/B/14
+Jordan Siebatcheu | bundesliga-2022-union-jordansiebatcheu | ST/B/12 → ST/B/15
+Anthony Modeste | bundesliga-2022-dortmund-anthonymodeste | ST/B-/17 → ST/B-/16
+Sardar Azmoun | bundesliga-2022-leverkusen-sardarazmoun | ST/B/14 → ST/B-/17
+Mathys Tel | bundesliga-2022-bayern-mathystel | ST/B/15 → ST/C+/18
+Yussuf Poulsen | bundesliga-2022-leipzig-yussufpoulsen | ST/B-/18 → ST/C+/19
+Sven Michel | bundesliga-2022-union-svenmichel | ST/B-/19 → ST/C+/20
+
+포지션 변경:
+bundesliga-2022-bayern-benjaminpavard | RB → CB | 후반기 우측 센터백 및 3백 우측 역할 비중, 전진 패스·대인 방어·4득점. RB 역할도 수행.
+bundesliga-2022-dortmund-giovannireyna | RW → CAM | 중앙 공격형 미드필더/하프스페이스 조커. 선발 부족에도 리그 7골.
+bundesliga-2022-bayern-kingsleycoman | RW → LW | 양쪽 윙/윙백 기용 중 왼쪽 폭과 돌파 역할을 대표 슬롯으로 선택.
+bundesliga-2022-bayern-leroysane | LW → RW | 좌우 및 중앙 모두 소화하나 오른쪽 인버티드 공격수 역할을 대표 슬롯으로 선택.
+bundesliga-2022-leverkusen-adamhlozek | LW → ST | 중앙 세컨드 스트라이커·센터포워드, 측면도 가능하나 주된 중앙 역할로 분류.
+추가/제외 선수: 없음. 기존 후보 ID, 신원, 경기 통계, club 및 타 대회 보존. position 변경 시 originalTacticalRole은 과거 원자료로 보존하되 현재 position·검수 설명·전술판 일치.
+
+감독 최종 평가(해당 시즌 리그 실제 지휘 기간만 100%; 기존→최종):
+1 | S | m-club-1e1ea74c74297664 | Urs Fischer | union | S/1 → S/1 | 34경기 62점, 4위. 제한 전력과 주요 공격수 이탈에도 3-5-2 블록·세트피스·직선적 전환과 공격수 역할 재설계. 기대치 대비 최고.
+2 | A+ | m-club-e3c370dfaccc0993 | Christian Streich | freiburg | A+/2 → A+/2 | 직접 기록 32경기 55점, 구단 최종 59점 5위. 안정된 블록과 세트피스, 유연한 4백/3백, 그리포·긴터 활용.
+3 | A+ | m-club-5e569be97bd3caa3 | Edin Terzic | dortmund | A+/3 → A+/3 | 34경기 71점, 후반기 강한 반등, 벨링엄·브란트·찬 활용. 마지막 경기 운영과 전반기 변동성 감점.
+4 | A+ | m-club-624347429d2cb61e | Marco Rose | leipzig | A+/4 → A+/4 | 29경기 61점. 중도 부임 뒤 압박과 좁은 간격, 은쿤쿠·소보슬러이 활용, 3위 회복.
+5 | A | m-club-01201c06b31254ec | Xabi Alonso | leverkusen | A/5 → A/5 | 26경기 45점. 하위권에서 6위 회복, 3백과 윙백 전진, 디아비·프림퐁 전환 공격.
+6 | A- | m-club-a76a38e8110aec5a | Julian Nagelsmann | bayern | A-/6 → A-/6 | 25경기 52점 72득점. 유동적 공격과 무시알라 성장, 압도적 전력에 비해 반복된 무승부와 경기 통제 불안.
+7 | B+ | m-club-38f06f4436f8e325 | Oliver Glasner | frankfurt | B/7 → B+/7 | 34경기 50점 7위. 콜로 무아니·괴체·카마다 공격 연결 성과, 수비와 후반기 일관성 부족. 컵·유럽 결과 배제.
+Best Manager: m-club-1e1ea74c74297664 | Urs Fischer | S | 1. 해당 항목 bestManager=true, 나머지 false/필드 제거(기존 형식).
+비적격 감독(기록 보존·티어/순위 없음):
+m-club-f6caba19defa53ee | bayern | 9경기 | 11경기 미만. 기존 기록 보존.
+m-dfb-larsvossler-1976-03-09 | freiburg | 2경기 | 11경기 미만. 기존 기록 보존.
+m-club-f918c7cdb4f5804f | freiburg | 1경기 | 11경기 미만. 기존 기록 보존.
+m-club-8c65ae6da8243559 | leipzig | 5경기 | 11경기 미만. 기존 기록 보존.
+m-club-1ea3747672cd52f0 | leverkusen | 8경기 | 11경기 미만. 기존 기록 보존.
+
+대표 포메이션: 4-2-3-1. Bayern/Dortmund/Freiburg에서 반복 사용된 대표 체계. 3백과 4-2-2-2도 병행. 기존 bestXi position 키 RB/CB/CB/LB 등 형식 유지, displayPosition 또는 전술 슬롯은 아래 확정값.
+Best XI(slot | playerId | name | primaryPosition | tier | rank):
+GK | bundesliga-2022-dortmund-gregorkobel | Gregor Kobel | GK | A+ | 1
+RB | bundesliga-2022-leverkusen-jeremiefrimpong | Jeremie Frimpong | RB | A+ | 1
+RCB | bundesliga-2022-bayern-matthijsdeligt | Matthijs de Ligt | CB | A+ | 1
+LCB | bundesliga-2022-dortmund-nicoschlotterbeck | Nico Schlotterbeck | CB | A+ | 2
+LB | bundesliga-2022-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB | A+ | 1
+DM | bundesliga-2022-bayern-joshuakimmich | Joshua Kimmich | DM | S | 1
+CM | bundesliga-2022-dortmund-judebellingham | Jude Bellingham | CM | S | 1
+RW | bundesliga-2022-leverkusen-moussadiaby | Moussa Diaby | RW | A+ | 1
+CAM | bundesliga-2022-bayern-jamalmusiala | Jamal Musiala | CAM | A+ | 1
+LW | bundesliga-2022-freiburg-vincenzogrifo | Vincenzo Grifo | LW | A+ | 1
+ST | bundesliga-2022-leipzig-christophernkunku | Christopher Nkunku | ST | S | 1
+전술 설명: Kimmich 후방 배급, Bellingham 전진·압박, Musiala 중앙 침투, Grifo 왼쪽 세트피스/플레이메이킹, Diaby 오른쪽 전환, Nkunku 유동적 최전방. Kobel 2년 지속성과 동료 투표 우선, Rønnow 당해 샷스톱 우세 인정. de Ligt와 왼발 Schlotterbeck 조합은 전진 빌드업과 좌우 균형. Pavard/Ginter/Gvardiol 대안. Kolo Muani는 당해 생산성 최고권이나 21-22/22-23 합산에서 Nkunku 우세. Szoboszlai도 A+이나 Diaby 3시즌 생산성과 오른쪽 공격수 적합성 우선. Davies는 Guerreiro의 창조성과 지속 생산성에 밀림. 기존 XI 변경: CB Gvardiol→Schlotterbeck, ST Kolo Muani→Nkunku.
+
+Competition Top Class: 기존 47건 → 최종 54건. 신규 진입 11건, 이탈 4건.
+신규 진입: bundesliga-2022-bayern-yannsommer (Yann Sommer B+→A-); bundesliga-2022-freiburg-philipplienhart (Philipp Lienhart B+→A-); bundesliga-2022-bayern-joaocancelo (João Cancelo B+→A-); bundesliga-2022-dortmund-emrecan (Emre Can B+→A-); bundesliga-2022-leipzig-konradlaimer (Konrad Laimer B+→A-); bundesliga-2022-bayern-leongoretzka (Leon Goretzka B+→A-); bundesliga-2022-leverkusen-florianwirtz (Florian Wirtz B+→A-); bundesliga-2022-dortmund-marcoreus (Marco Reus B+→A-); bundesliga-2022-bayern-sadiomane (Sadio Mané B+→A-); bundesliga-2022-dortmund-sebastienhaller (Sébastien Haller B+→A-); bundesliga-2022-leverkusen-patrikschick (Patrik Schick B-→A-)
+이탈: bundesliga-2022-leipzig-janisblaswich (Janis Blaswich A-→B+); bundesliga-2022-dortmund-donyellmalen (Donyell Malen A-→B+); bundesliga-2022-freiburg-michaelgregoritsch (Michael Gregoritsch A-→B+); bundesliga-2022-leipzig-timowerner (Timo Werner A-→B+)
+최종 Top Class 전체 source ID: bundesliga-2022-dortmund-gregorkobel, bundesliga-2022-union-frederikrnnow, bundesliga-2022-freiburg-markflekken, bundesliga-2022-frankfurt-kevintrapp, bundesliga-2022-bayern-yannsommer, bundesliga-2022-bayern-manuelneuer, bundesliga-2022-bayern-matthijsdeligt, bundesliga-2022-dortmund-nicoschlotterbeck, bundesliga-2022-bayern-benjaminpavard, bundesliga-2022-leipzig-williorban, bundesliga-2022-freiburg-matthiasginter, bundesliga-2022-leipzig-joskogvardiol, bundesliga-2022-bayern-dayotupamecano, bundesliga-2022-dortmund-matshummels, bundesliga-2022-dortmund-niklassule, bundesliga-2022-union-robinknoche, bundesliga-2022-freiburg-philipplienhart, bundesliga-2022-leverkusen-edmondtapsoba, bundesliga-2022-union-danilhodoekhi, bundesliga-2022-frankfurt-evanndicka, bundesliga-2022-dortmund-raphaelguerreiro, bundesliga-2022-bayern-alphonsodavies, bundesliga-2022-freiburg-christiangunter, bundesliga-2022-bayern-joaocancelo, bundesliga-2022-leverkusen-jeremiefrimpong, bundesliga-2022-bayern-joshuakimmich, bundesliga-2022-union-ranikhedira, bundesliga-2022-freiburg-nicolashofler, bundesliga-2022-dortmund-emrecan, bundesliga-2022-leverkusen-robertandrich, bundesliga-2022-dortmund-judebellingham, bundesliga-2022-leipzig-konradlaimer, bundesliga-2022-bayern-leongoretzka, bundesliga-2022-frankfurt-djibrilsow, bundesliga-2022-bayern-jamalmusiala, bundesliga-2022-dortmund-julianbrandt, bundesliga-2022-bayern-thomasmuller, bundesliga-2022-leverkusen-florianwirtz, bundesliga-2022-frankfurt-mariogotze, bundesliga-2022-frankfurt-daichikamada, bundesliga-2022-dortmund-marcoreus, bundesliga-2022-freiburg-vincenzogrifo, bundesliga-2022-bayern-kingsleycoman, bundesliga-2022-bayern-sadiomane, bundesliga-2022-leverkusen-moussadiaby, bundesliga-2022-leipzig-dominikszoboszlai, bundesliga-2022-bayern-sergegnabry, bundesliga-2022-bayern-leroysane, bundesliga-2022-freiburg-ritsudoan, bundesliga-2022-leipzig-christophernkunku, bundesliga-2022-frankfurt-randalkolomuani, bundesliga-2022-union-sheraldobecker, bundesliga-2022-dortmund-sebastienhaller, bundesliga-2022-leverkusen-patrikschick
+World Collection: sourceEligibilityByCompetition의 Bundesliga 자격을 최종 Top Class로 동기화. 타 대회 자격 보존. 아래 객체는 기존 pendingCompetitionCandidateSync 방식에 따른 확정 source 자격 메타. World ID는 이름+생년월일로 기존 world.players에서 정확히 일치할 경우만 연결. 미일치/평가 미존재는 pending, 최종 World 평가 변경 또는 신원 추측 금지. 구단 이동자 통합 시 인물 중복 방지.
+{"source":"data/bundesliga-2022-23.json","baselineCommit":"a50b082c4c936d9863eb90c9e95d34bd5ee6d85d","season":"2022-23","eligibleSourcePlayers":54,"newlyEligibleSourcePlayers":11,"removedEligibleSourcePlayers":4,"existingCandidateIdentityMatches":20,"linked":[{"sourceId":"bundesliga-2022-dortmund-gregorkobel","nameOriginal":"Gregor Kobel","born":"1997-12-06","club":"dortmund","position":"GK","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-gregorkobel-1997-12-06","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-yannsommer","nameOriginal":"Yann Sommer","born":"1988-12-17","club":"bayern","position":"GK","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"worldId":"world-yannsommer-1988-12-17","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-manuelneuer","nameOriginal":"Manuel Neuer","born":"1986-03-27","club":"bayern","position":"GK","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"worldId":"world-manuelneuer-1986-03-27","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-matthijsdeligt","nameOriginal":"Matthijs de Ligt","born":"1999-08-12","club":"bayern","position":"CB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-matthijsdeligt-1999-08-12","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-dayotupamecano","nameOriginal":"Dayot Upamecano","born":"1998-10-27","club":"bayern","position":"CB","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"worldId":"world-dayotupamecano-1998-10-27","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-dortmund-matshummels","nameOriginal":"Mats Hummels","born":"1988-12-16","club":"dortmund","position":"CB","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"worldId":"world-matshummels-1988-12-16","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-alphonsodavies","nameOriginal":"Alphonso Davies","born":"2000-11-02","club":"bayern","position":"LB","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-alphonsodavies-2000-11-02","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-joaocancelo","nameOriginal":"João Cancelo","born":"1994-05-27","club":"bayern","position":"LB","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"worldId":"world-joaocancelo-1994-05-27","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-leverkusen-jeremiefrimpong","nameOriginal":"Jeremie Frimpong","born":"2000-12-10","club":"leverkusen","position":"RB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-jeremiefrimpong-2000-12-10","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-joshuakimmich","nameOriginal":"Joshua Kimmich","born":"1995-02-08","club":"bayern","position":"DM","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-joshuakimmich-1995-02-08","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-dortmund-judebellingham","nameOriginal":"Jude Bellingham","born":"2003-06-29","club":"dortmund","position":"CM","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-judebellingham-2003-06-29","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-jamalmusiala","nameOriginal":"Jamal Musiala","born":"2003-02-26","club":"bayern","position":"CAM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-jamalmusiala-2003-02-26","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-thomasmuller","nameOriginal":"Thomas Müller","born":"1989-09-13","club":"bayern","position":"CAM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-thomasmuller-1989-09-13","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-leverkusen-florianwirtz","nameOriginal":"Florian Wirtz","born":"2003-05-03","club":"leverkusen","position":"CAM","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"worldId":"world-florianwirtz-2003-05-03","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-dortmund-marcoreus","nameOriginal":"Marco Reus","born":"1989-05-31","club":"dortmund","position":"CAM","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":true,"worldId":"world-marcoreus-1989-05-31","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-sadiomane","nameOriginal":"Sadio Mané","born":"1992-04-10","club":"bayern","position":"LW","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":true,"worldId":"world-sadiomane-1992-04-10","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-leverkusen-moussadiaby","nameOriginal":"Moussa Diaby","born":"1999-07-07","club":"leverkusen","position":"RW","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-moussadiaby-1999-07-07","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-sergegnabry","nameOriginal":"Serge Gnabry","born":"1995-07-14","club":"bayern","position":"RW","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-sergegnabry-1995-07-14","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-bayern-leroysane","nameOriginal":"Leroy Sané","born":"1996-01-11","club":"bayern","position":"RW","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"worldId":"world-leroysane-1996-01-11","status":"linked_existing_world_rating_unchanged"},{"sourceId":"bundesliga-2022-leipzig-christophernkunku","nameOriginal":"Christopher Nkunku","born":"1997-11-14","club":"leipzig","position":"ST","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-christophernkunku-1997-11-14","status":"linked_existing_world_rating_unchanged"}],"pending":[{"sourceId":"bundesliga-2022-union-frederikrnnow","nameOriginal":"Frederik Rønnow","born":"1992-08-04","club":"union","position":"GK","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-markflekken","nameOriginal":"Mark Flekken","born":"1993-06-13","club":"freiburg","position":"GK","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-kevintrapp","nameOriginal":"Kevin Trapp","born":"1990-07-08","club":"frankfurt","position":"GK","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-nicoschlotterbeck","nameOriginal":"Nico Schlotterbeck","born":"1999-12-01","club":"dortmund","position":"CB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-bayern-benjaminpavard","nameOriginal":"Benjamin Pavard","born":"1996-03-28","club":"bayern","position":"CB","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leipzig-williorban","nameOriginal":"Willi Orbán","born":"1992-11-03","club":"leipzig","position":"CB","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-matthiasginter","nameOriginal":"Matthias Ginter","born":"1994-01-19","club":"freiburg","position":"CB","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leipzig-joskogvardiol","nameOriginal":"Joško Gvardiol","born":"2002-01-23","club":"leipzig","position":"CB","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-niklassule","nameOriginal":"Niklas Süle","born":"1995-09-03","club":"dortmund","position":"CB","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-union-robinknoche","nameOriginal":"Robin Knoche","born":"1992-05-22","club":"union","position":"CB","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-philipplienhart","nameOriginal":"Philipp Lienhart","born":"1996-07-11","club":"freiburg","position":"CB","competitionTier":"A-","competitionRank":11,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leverkusen-edmondtapsoba","nameOriginal":"Edmond Tapsoba","born":"1999-02-02","club":"leverkusen","position":"CB","competitionTier":"A-","competitionRank":12,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-union-danilhodoekhi","nameOriginal":"Danilho Doekhi","born":"1998-06-30","club":"union","position":"CB","competitionTier":"A-","competitionRank":13,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-evanndicka","nameOriginal":"Evan N'Dicka","born":"1999-08-20","club":"frankfurt","position":"CB","competitionTier":"A-","competitionRank":14,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-raphaelguerreiro","nameOriginal":"Raphaël Guerreiro","born":"1993-12-22","club":"dortmund","position":"LB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-christiangunter","nameOriginal":"Christian Günter","born":"1993-02-28","club":"freiburg","position":"LB","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-union-ranikhedira","nameOriginal":"Rani Khedira","born":"1994-01-27","club":"union","position":"DM","competitionTier":"A-","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-nicolashofler","nameOriginal":"Nicolas Höfler","born":"1990-03-09","club":"freiburg","position":"DM","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-emrecan","nameOriginal":"Emre Can","born":"1994-01-12","club":"dortmund","position":"DM","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leverkusen-robertandrich","nameOriginal":"Robert Andrich","born":"1994-09-22","club":"leverkusen","position":"DM","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leipzig-konradlaimer","nameOriginal":"Konrad Laimer","born":"1997-05-27","club":"leipzig","position":"CM","competitionTier":"A-","competitionRank":2,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-bayern-leongoretzka","nameOriginal":"Leon Goretzka","born":"1995-02-06","club":"bayern","position":"CM","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-djibrilsow","nameOriginal":"Djibril Sow","born":"1997-02-06","club":"frankfurt","position":"CM","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-julianbrandt","nameOriginal":"Julian Brandt","born":"1996-05-02","club":"dortmund","position":"CAM","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-mariogotze","nameOriginal":"Mario Götze","born":"1992-06-03","club":"frankfurt","position":"CAM","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-daichikamada","nameOriginal":"Daichi Kamada","born":"1996-08-05","club":"frankfurt","position":"CAM","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-vincenzogrifo","nameOriginal":"Vincenzo Grifo","born":"1993-04-07","club":"freiburg","position":"LW","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-bayern-kingsleycoman","nameOriginal":"Kingsley Coman","born":"1996-06-13","club":"bayern","position":"LW","competitionTier":"A-","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leipzig-dominikszoboszlai","nameOriginal":"Dominik Szoboszlai","born":"2000-10-25","club":"leipzig","position":"RW","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-freiburg-ritsudoan","nameOriginal":"Ritsu Dōan","born":"1998-06-16","club":"freiburg","position":"RW","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-frankfurt-randalkolomuani","nameOriginal":"Randal Kolo Muani","born":"1998-12-05","club":"frankfurt","position":"ST","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-union-sheraldobecker","nameOriginal":"Sheraldo Becker","born":"1995-02-09","club":"union","position":"ST","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-dortmund-sebastienhaller","nameOriginal":"Sébastien Haller","born":"1994-06-22","club":"dortmund","position":"ST","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"},{"sourceId":"bundesliga-2022-leverkusen-patrikschick","nameOriginal":"Patrik Schick","born":"1996-01-24","club":"leverkusen","position":"ST","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}],"removed":[{"sourceId":"bundesliga-2022-leipzig-janisblaswich","nameOriginal":"Janis Blaswich","born":"1991-05-02","club":"leipzig","position":"GK","competitionTier":"B+","competitionRank":7,"qualified":false},{"sourceId":"bundesliga-2022-dortmund-donyellmalen","nameOriginal":"Donyell Malen","born":"1999-01-19","club":"dortmund","position":"RW","competitionTier":"B+","competitionRank":6,"qualified":false},{"sourceId":"bundesliga-2022-freiburg-michaelgregoritsch","nameOriginal":"Michael Gregoritsch","born":"1994-04-18","club":"freiburg","position":"ST","competitionTier":"B+","competitionRank":6,"qualified":false},{"sourceId":"bundesliga-2022-leipzig-timowerner","nameOriginal":"Timo Werner","born":"1996-03-06","club":"leipzig","position":"ST","competitionTier":"B+","competitionRank":7,"qualified":false}],"note":"Only competition source qualification metadata changed; independent World ratings, selections and Hall of Fame preserved."}
+
+주요 판단 근거: Bellingham DFL 및 동료 투표 시즌 최우수, 3시즌 발전과 22-23 지속적 전진·경합·8골. Kimmich 이전 두 시즌과 당해 후방 배급·세트피스·전술 핵심성을 결합 S. Nkunku 21-22 20골 13도움·시즌 최우수, 22-23 부상에도 16골 공동 득점왕. Kolo Muani 15골 11도움과 전환·창조성 A+. Musiala 12골 및 두 자릿수 도움·창조성 A+. Grifo 15골 및 이전 두 시즌 지속 창조성, Guerreiro 4골과 Opta 기준 12도움, Frimpong 8골 및 윙백 영향. 수비는 de Ligt 동료 투표·대인 수비, Schlotterbeck의 21-22 Freiburg부터 빌드업과 22-23 전진 기여, Pavard 다역할·27선발 4골, Orbán/Ginter 33/34선발과 안정성. Gvardiol은 국제 명성이 아닌 리그 내 역할·가용성으로 A. Rønnow Opta 샷스톱 +8.5골, Kobel +4.0; 3시즌 비중으로 Kobel 1위. Flekken 2시즌 연속 안정성. Neuer/Gulácsi/Hernández/Wirtz/Schick/Haller는 부상·가용성과 이전 시즌 기량 분리. Wirtz/Schick/Haller A-는 이전 시즌 두드러진 기여와 당해 가용성 균형. Hernández B. Mané 이전 Liverpool 16골 및 당해 7골이나 경기력 하락으로 A- 경계, Cancelo City 시절 전진·창조성 반영 A-. Gnabry 14골과 이전 14골, Diaby 이전 시즌 13골 12도움, Szoboszlai 당해 6골·기회 창출·압박을 반영. Laimer/Goretzka 이전 시즌 전진·압박 및 당해 역할 A-. Khedira/Höfler/Andrich/Can 수비 차단·연결 A-. Lienhart 3시즌 지속성, Doekhi 25선발·5골·박스 수비 A-. Choupo-Moting 14선발 10골 효율에도 이전 출전량 반영 B+. Hložek Sparta Prague 21-22 9골 14도움, 당해 제한적 Bundesliga 기여 B. Borré는 이전 시즌 안정적 주전이었으나 이번 시즌 콜로 무아니에 밀린 역할을 반영 B. 일반 후보는 선발/교체 역할과 질을 함께 고려했으며 D를 부여할 현저한 개인 부진 근거 없음.
+실제 확인한 공통 자료 URL (저장소 3시즌 records는 통계 참고, 외부 선수별 전수 독립 검증 미실시):
+https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/
+https://www.bundesliga.com/en/bundesliga/news/2023-24-champions-league-europa-draw-fixtures-results-bayern-dortmund-leipzig-union-berlin-24561/
+https://www.rsssf.org/tablesd/duit-ec85.html
+https://www.bundesliga.com/en/bundesliga/stats/overview/2022-2023
+https://datencenter.dfb.de/en/data-center/rankings/bundesliga/2022-23
+https://www.spielergewerkschaft.de/de/vdv11/archiv/291/VDV%2011%2020222023%20%20Jude%20Bellingham%20ist%20VDV-Spieler%20der%20Saison.htm
+https://www.bayer04.de/en-us/news/bayer04/diaby-and-frimpong-in-202223-team-of-the-season
+https://theanalyst.com/articles/bundesliga-team-of-the-season-optafranz-2022-23
+https://fbref.com/en/comps/20/2022-2023/2022-2023-Bundesliga-Stats
+https://fbref.com/en/squads/054efa67/2022-2023/Bayern-Munich-Stats
+https://fbref.com/en/squads/7a41008f/2022-2023/Union-Berlin-Stats
+https://www.bdfutbol.com/en/t/t2022-231016.html
+https://www.bdfutbol.com/en/t/t2022-231003.html
+https://www.bdfutbol.com/en/t/t2022-231056.html
+https://www.bdfutbol.com/en/t/t2022-231007.html
+https://www.bdfutbol.com/en/t/t2022-231014.html
+https://www.bdfutbol.com/en/t/t2022-231010.html
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2022-23/teams/rb-leipzig
+https://www.bundesliga.com/en/bundesliga/stats/players/2021-2022
+https://www.bundesliga.com/en/bundesliga/news/christopher-nkunku-chelsea-forward-made-in-the-bundesliga-rb-leipzig-france-psg-23771
+https://www.fifa.com/en/articles/nkunku-beats-haaland-lewandowski-to-bundesliga-award
+https://www.bundesliga.com/en/bundesliga/matchday/2022-2023/19/vfl-wolfsburg-vs-fc-bayern-munich/liveticker
+https://11footy.com/teams/bayern-munich?season=2022&tab=squad
+https://11footy.com/teams/borussia-dortmund?season=2022
+https://www.bayer04.de/de-de/news/bayer04/bayer-04-verpflichtet-tschechisches-sturm-talent-adam-hlozek
+https://www.bundesliga.com/en/bundesliga/news/coaches-2023-24-bayern-dortmund-leipzig-tuchel-terzic-rose-alonso-manager-23997/
+https://www.bayer04.de/de-de/page/historie/saisons/saison-2022-2023
+https://fbref.com/en/players/c0b3669f/
+https://en.wikipedia.org/wiki/2021%E2%80%9322_AFC_Ajax_season
+https://www.statmuse.com/fc/ask?q=Mane+21%2F22
+기준 저장소 자료:
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/bundesliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/managers/bundesliga-2022-23.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/README.md
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/docs/FOOTBALL_ARCHIVE_2.md
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/a50b082c4c936d9863eb90c9e95d34bd5ee6d85d/scripts/build-player-directory.mjs
+
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조 및 ID 단위 충돌 검토. 2. 확정값만 반영(재평가 금지). 3. 관련 데이터·메타·World source 자격·파생 선수 디렉터리 동기화. 4. 정상 데이터와 타 대회/시즌 및 독립 World Class/Best XI/HOF/Manager 평가 보호. 5. 선수/감독 ID, 티어, 순위, XI, 대상 수, 구단별 후보 규칙, 소스 자격, 상태 정합성 검증. 6. 테스트 수행. 7. 수정 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 결과 확인. 이 평가 GPT는 서비스 파일 수정·PR·main 병합·테스트·배포 미실행.
