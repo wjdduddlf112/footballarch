@@ -1,0 +1,471 @@
+STATUS: COMPLETE
+Competition: laliga / La Liga 2016-17
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit SHA: 788d42c6007acde4d3281f6fbe3a122484cc122f
+실제 수정 대상: data/laliga-2016-17.json (players, bestXi, meta); data/managers/laliga-2016-17.json (evaluations); data/manager-assessments.json (editions.laliga-2016-17만); data/world-index.json (meta.pendingCompetitionCandidateSync의 해당 source 자격 메타만); scripts/build-player-directory.mjs의 기존 방식으로 data/players/ 파생 인덱스 재생성. data/manager-master.json 및 data/player-master.json은 신원 참조용이며 수정 불필요. World Class/World Best XI/Hall of Fame/World Manager, 압축 World 독립 평가값 변경 금지.
+대상 구단: Real Madrid, Barcelona, Atlético Madrid, Sevilla(UCL); Villarreal, Real Sociedad, Athletic(UEL). Barcelona 컵 우승으로 Athletic 7위 승계. 다음 시즌 성적 미반영.
+기존 선수 135명 평가 완료; 신규 1명 포함 최종 136/136명. 유지(포지션·티어·순위 전부 동일) 32, 변경 103, 추가 1, 제외 0, 미평가 0. 티어별 {"S":7,"A+":13,"A":20,"A-":21,"B+":32,"B":20,"B-":6,"C+":12,"C":4,"C-":1,"D":0}. 감독 7/7 평가 완료(시즌 파일 신규 7, 통합 기존 7 비교; 미평가 0).
+평가 방법: 2016-17 리그 활약 60%, 2015-16 30%, 2014-15 10%의 정성 가중 비교. 현 시즌 BDFutbol 기반 선발·출전·득점·시간, 당시 결산, 역할과 이전 시즌 경기력을 활용. 개인 경기별 평점 전수 확보하지 않았고 누락된 과거 기록을 0점으로 처리하지 않음. 타 리그 이전 시즌은 알려진 동시대 역할과 기록을 정성 반영. 우승 자체 개인 가산 없음. 수치 점수 창작 없음. 순위는 최종 주 포지션 내 연속 정수.
+## 전체 선수 확정값 (ID | 이름 | 클럽 | 주 포지션 | 티어 | 포지션 순위)
+laliga-201617-atleti-01 | Jan Oblak | atleti | GK | S | 1
+laliga-201617-barca-01 | Marc-André ter Stegen | barca | GK | A+ | 2
+laliga-201617-madrid-01 | Keylor Navas | madrid | GK | A | 3
+laliga-201617-villarreal-01 | Sergio Asenjo | villarreal | GK | A | 4
+laliga-201617-sevilla-01 | Sergio Rico | sevilla | GK | A- | 5
+laliga-201617-sociedad-01 | Gerónimo Rulli | sociedad | GK | B+ | 6
+laliga-201617-athletic-02 | Gorka Iraizoz | athletic | GK | B+ | 7
+laliga-201617-athletic-01 | Kepa Arrizabalaga | athletic | GK | B+ | 8
+laliga-201617-villarreal-02 | Andrés Fernández | villarreal | GK | B | 9
+laliga-201617-madrid-02 | Kiko Casilla | madrid | GK | B | 10
+laliga-201617-atleti-02 | Miguel Ángel Moyá | atleti | GK | B | 11
+laliga-201617-barca-02 | Jasper Cillessen | barca | GK | C+ | 12
+laliga-201617-sevilla-02 | Salvatore Sirigu | sevilla | GK | C | 13
+laliga-201617-madrid-03 | Sergio Ramos | madrid | CB | A+ | 1
+laliga-201617-atleti-03 | Diego Godín | atleti | CB | A+ | 2
+laliga-201617-barca-03 | Gerard Piqué | barca | CB | A+ | 3
+laliga-201617-athletic-03 | Aymeric Laporte | athletic | CB | A | 4
+laliga-201617-barca-04 | Samuel Umtiti | barca | CB | A | 5
+laliga-201617-madrid-04 | Raphaël Varane | madrid | CB | A | 6
+laliga-201617-atleti-04 | Stefan Savić | atleti | CB | A | 7
+laliga-201617-sociedad-02 | Iñigo Martínez | sociedad | CB | A- | 8
+laliga-201617-barca-05 | Javier Mascherano | barca | CB | A- | 9
+laliga-201617-madrid-05 | Nacho Fernández | madrid | CB | A- | 10
+laliga-201617-villarreal-04 | Mateo Musacchio | villarreal | CB | A- | 11
+laliga-201617-villarreal-03 | Víctor Ruiz | villarreal | CB | B+ | 12
+laliga-201617-atleti-05 | José María Giménez | atleti | CB | B+ | 13
+laliga-201617-sevilla-04 | Gabriel Mercado | sevilla | CB | B+ | 14
+laliga-201617-sevilla-05 | Adil Rami | sevilla | CB | B+ | 15
+laliga-201617-sevilla-03 | Nicolás Pareja | sevilla | CB | B+ | 16
+laliga-201617-athletic-04 | Yeray Álvarez | athletic | CB | B+ | 17
+laliga-201617-sociedad-03 | Raúl Navas | sociedad | CB | B+ | 18
+laliga-201617-villarreal-05 | Álvaro González | villarreal | CB | B | 19
+laliga-201617-atleti-07 | Lucas Hernández | atleti | CB | B | 20
+laliga-201617-athletic-05 | Xabier Etxeita | athletic | CB | B- | 21
+laliga-201617-sociedad-04 | Mikel González | sociedad | CB | C+ | 22
+laliga-201617-madrid-06 | Marcelo | madrid | LB | S | 1
+laliga-201617-atleti-06 | Filipe Luís | atleti | LB | A+ | 2
+laliga-201617-barca-06 | Jordi Alba | barca | LB | A | 3
+laliga-201617-sociedad-05 | Yuri Berchiche | sociedad | LB | A- | 4
+laliga-201617-villarreal-06 | Jaume Costa | villarreal | LB | B+ | 5
+laliga-201617-sevilla-06 | Sergio Escudero | sevilla | LB | B+ | 6
+laliga-201617-athletic-06 | Mikel Balenziaga | athletic | LB | B+ | 7
+laliga-201617-barca-07 | Lucas Digne | barca | LB | B | 8
+laliga-201617-villarreal-07 | José Ángel Valdés | villarreal | LB | C+ | 9
+laliga-201617-athletic-07 | Enric Saborit | athletic | LB | C+ | 10
+laliga-201617-sociedad-06 | Héctor Hernández | sociedad | LB | C | 11
+laliga-201617-madrid-07 | Fábio Coentrão | madrid | LB | C- | 12
+laliga-201617-madrid-08 | Dani Carvajal | madrid | RB | A+ | 1
+laliga-201617-villarreal-08 | Mario Gaspar | villarreal | RB | A | 2
+laliga-201617-atleti-08 | Juanfran | atleti | RB | A- | 3
+laliga-201617-athletic-08 | Óscar de Marcos | athletic | RB | A- | 4
+laliga-201617-sevilla-08 | Mariano Ferreira | sevilla | RB | B+ | 5
+laliga-201617-barca-08 | Sergi Roberto | barca | RB | B+ | 6
+laliga-201617-sociedad-07 | Álvaro Odriozola | sociedad | RB | B+ | 7
+laliga-201617-madrid-09 | Danilo | madrid | RB | B | 8
+laliga-201617-athletic-09 | Eneko Bóveda | athletic | RB | B | 9
+laliga-201617-sociedad-08 | Joseba Zaldúa | sociedad | RB | B | 10
+laliga-201617-atleti-09 | Šime Vrsaljko | atleti | RB | B | 11
+laliga-201617-barca-09 | Aleix Vidal | barca | RB | C+ | 12
+laliga-201617-villarreal-09 | Antonio Rukavina | villarreal | RB | C+ | 13
+laliga-201617-barca-10 | Sergio Busquets | barca | DM | A+ | 1
+laliga-201617-sevilla-09 | Steven Nzonzi | sevilla | DM | A+ | 2
+laliga-201617-sociedad-09 | Asier Illarramendi | sociedad | DM | A | 3
+laliga-201617-villarreal-10 | Bruno Soriano | villarreal | DM | A | 4
+laliga-201617-madrid-10 | Casemiro | madrid | DM | A | 5
+laliga-201617-atleti-10 | Gabi | atleti | DM | A- | 6
+laliga-201617-athletic-10 | Mikel San José | athletic | DM | B+ | 7
+laliga-201617-athletic-11 | Ander Iturraspe | athletic | DM | B | 8
+laliga-201617-sevilla-10 | Matías Kranevitter | sevilla | DM | B- | 9
+laliga-201617-villarreal-11 | Rodri | villarreal | DM | B- | 10
+laliga-201617-atleti-11 | Thomas Partey | atleti | DM | C+ | 11
+laliga-201617-sociedad-10 | Markel Bergara | sociedad | DM | C | 12
+laliga-201617-madrid-11 | Toni Kroos | madrid | CM | A+ | 1
+laliga-201617-madrid-12 | Luka Modrić | madrid | CM | A+ | 2
+laliga-201617-atleti-12 | Koke | atleti | CM | A+ | 3
+laliga-201617-barca-11 | Ivan Rakitić | barca | CM | A | 4
+laliga-201617-barca-13 | Andrés Iniesta | barca | CM | A | 5
+laliga-201617-atleti-16 | Saúl Ñíguez | atleti | CM | A | 6
+laliga-201617-villarreal-12 | Manu Trigueros | villarreal | CM | A | 7
+laliga-201617-athletic-12 | Beñat Etxebarria | athletic | CM | A- | 8
+laliga-201617-sociedad-11 | Xabi Prieto | sociedad | CM | A- | 9
+laliga-201617-sociedad-12 | David Zurutuza | sociedad | CM | B+ | 10
+laliga-201617-sevilla-11 | Samir Nasri | sevilla | CM | B+ | 11
+laliga-201617-sevilla-12 | Vicente Iborra | sevilla | CM | B+ | 12
+laliga-201617-madrid-13 | Mateo Kovačić | madrid | CM | B+ | 13
+laliga-201617-villarreal-13 | Jonathan dos Santos | villarreal | CM | B+ | 14
+laliga-201617-barca-12 | André Gomes | barca | CM | B | 15
+laliga-201617-sociedad-13 | Esteban Granero | sociedad | CM | B- | 16
+laliga-201617-atleti-13 | Tiago Mendes | atleti | CM | C+ | 17
+laliga-201617-athletic-13 | Mikel Rico | athletic | CM | C+ | 18
+laliga-201617-madrid-14 | Isco | madrid | CAM | A+ | 1
+laliga-201617-madrid-21 | James Rodríguez | madrid | CAM | A | 2
+laliga-201617-athletic-14 | Raúl García | athletic | CAM | A | 3
+laliga-201617-sevilla-13 | Franco Vázquez | sevilla | CAM | A- | 4
+laliga-201617-sociedad-16 | Sergio Canales | sociedad | CAM | B- | 5
+laliga-201617-sevilla-14 | Ganso | sevilla | CAM | C+ | 6
+laliga-201617-athletic-15 | Javier Eraso | athletic | CAM | C | 7
+laliga-201617-madrid-15 | Cristiano Ronaldo | madrid | LW | S | 1
+laliga-201617-barca-14 | Neymar | barca | LW | S | 2
+laliga-201617-sevilla-15 | Vitolo | sevilla | LW | A | 3
+laliga-201617-atleti-14 | Yannick Carrasco | atleti | LW | A- | 4
+laliga-201617-athletic-16 | Iker Muniain | athletic | LW | A- | 5
+laliga-201617-villarreal-14 | Roberto Soriano | villarreal | LW | A- | 6
+laliga-201617-sociedad-14 | Mikel Oyarzabal | sociedad | LW | B+ | 7
+laliga-201617-madrid-16 | Marco Asensio | madrid | LW | B+ | 8
+laliga-201617-sevilla-16 | Joaquín Correa | sevilla | LW | B | 9
+laliga-201617-barca-15 | Arda Turan | barca | LW | B | 10
+laliga-201617-atleti-15 | Nicolás Gaitán | atleti | LW | B | 11
+laliga-201617-athletic-17 | Iñigo Lekue | athletic | LW | B | 12
+laliga-201617-villarreal-16 | Denis Cheryshev | villarreal | LW | C+ | 13
+laliga-201617-barca-16 | Lionel Messi | barca | RW | S | 1
+laliga-201617-madrid-17 | Gareth Bale | madrid | RW | A | 2
+laliga-201617-sevilla-17 | Pablo Sarabia | sevilla | RW | A- | 3
+laliga-201617-sociedad-15 | Carlos Vela | sociedad | RW | A- | 4
+laliga-201617-athletic-18 | Iñaki Williams | athletic | RW | B+ | 5
+laliga-201617-villarreal-17 | Samu Castillejo | villarreal | RW | B+ | 6
+laliga-201617-madrid-18 | Lucas Vázquez | madrid | RW | B+ | 7
+laliga-201617-barca-17 | Rafinha Alcântara | barca | RW | B+ | 8
+laliga-201617-atleti-17 | Ángel Correa | atleti | RW | B | 9
+laliga-201617-athletic-19 | Markel Susaeta | athletic | RW | B | 10
+laliga-201617-barca-18 | Luis Suárez | barca | ST | S | 1
+laliga-201617-atleti-18 | Antoine Griezmann | atleti | ST | S | 2
+laliga-201617-athletic-20 | Aritz Aduriz | athletic | ST | A+ | 3
+laliga-201617-madrid-19 | Karim Benzema | madrid | ST | A | 4
+laliga-201617-madrid-20 | Álvaro Morata | madrid | ST | A- | 5
+laliga-201617-atleti-19 | Kévin Gameiro | atleti | ST | A- | 6
+laliga-201617-villarreal-18 | Cédric Bakambu | villarreal | ST | A- | 7
+laliga-201617-sevilla-18 | Wissam Ben Yedder | sevilla | ST | A- | 8
+laliga-201617-sociedad-17 | Willian José | sociedad | ST | B+ | 9
+laliga-201617-villarreal-15 | Nicola Sansone | villarreal | ST | B+ | 10
+laliga-201617-sociedad-18 | Juanmi | sociedad | ST | B+ | 11
+laliga-201617-atleti-20 | Fernando Torres | atleti | ST | B+ | 12
+laliga-201617-sevilla-19 | Stevan Jovetić | sevilla | ST | B | 13
+laliga-201617-villarreal-19 | Roberto Soldado | villarreal | ST | B | 14
+laliga-201617-barca-19 | Paco Alcácer | barca | ST | B- | 15
+laliga-201617-athletic-21 | Sabin Merino | athletic | ST | C+ | 16
+## 변경 선수 (이름 | ID | 기존 주포지션/티어/순위 -> 확정 주포지션/티어/순위)
+Jan Oblak | laliga-201617-atleti-01 | GK/A+/2 -> GK/S/1
+Marc-André ter Stegen | laliga-201617-barca-01 | GK/A+/1 -> GK/A+/2
+Keylor Navas | laliga-201617-madrid-01 | GK/A+/3 -> GK/A/3
+Sergio Asenjo | laliga-201617-villarreal-01 | GK/A-/4 -> GK/A/4
+Sergio Rico | laliga-201617-sevilla-01 | GK/B+/6 -> GK/A-/5
+Gerónimo Rulli | laliga-201617-sociedad-01 | GK/B+/5 -> GK/B+/6
+Gorka Iraizoz | laliga-201617-athletic-02 | GK/B/8 -> GK/B+/7
+Kepa Arrizabalaga | laliga-201617-athletic-01 | GK/B+/7 -> GK/B+/8
+Miguel Ángel Moyá | laliga-201617-atleti-02 | GK/B-/11 -> GK/B/11
+Jasper Cillessen | laliga-201617-barca-02 | GK/C+/13 -> GK/C+/12
+Salvatore Sirigu | laliga-201617-sevilla-02 | GK/C+/12 -> GK/C/13
+Sergio Ramos | laliga-201617-madrid-03 | CB/A+/2 -> CB/A+/1
+Diego Godín | laliga-201617-atleti-03 | CB/A+/1 -> CB/A+/2
+Aymeric Laporte | laliga-201617-athletic-03 | CB/A-/8 -> CB/A/4
+Stefan Savić | laliga-201617-atleti-04 | CB/A/4 -> CB/A/7
+Iñigo Martínez | laliga-201617-sociedad-02 | CB/A-/7 -> CB/A-/8
+Javier Mascherano | laliga-201617-barca-05 | CB/B+/17 -> CB/A-/9
+Nacho Fernández | laliga-201617-madrid-05 | CB/B+/14 -> CB/A-/10
+Mateo Musacchio | laliga-201617-villarreal-04 | CB/B+/15 -> CB/A-/11
+Víctor Ruiz | laliga-201617-villarreal-03 | CB/B+/10 -> CB/B+/12
+José María Giménez | laliga-201617-atleti-05 | CB/B+/19 -> CB/B+/13
+Gabriel Mercado | laliga-201617-sevilla-04 | CB/B+/12 -> CB/B+/14
+Adil Rami | laliga-201617-sevilla-05 | CB/B+/16 -> CB/B+/15
+Nicolás Pareja | laliga-201617-sevilla-03 | CB/B+/11 -> CB/B+/16
+Yeray Álvarez | laliga-201617-athletic-04 | CB/B+/13 -> CB/B+/17
+Raúl Navas | laliga-201617-sociedad-03 | CB/B+/9 -> CB/B+/18
+Álvaro González | laliga-201617-villarreal-05 | CB/B+/18 -> CB/B/19
+Lucas Hernández | laliga-201617-atleti-07 | LB/B/9 -> CB/B/20
+Xabier Etxeita | laliga-201617-athletic-05 | CB/C+/21 -> CB/B-/21
+Mikel González | laliga-201617-sociedad-04 | CB/C+/20 -> CB/C+/22
+Marcelo | laliga-201617-madrid-06 | LB/A+/2 -> LB/S/1
+Filipe Luís | laliga-201617-atleti-06 | LB/A+/1 -> LB/A+/2
+Jaume Costa | laliga-201617-villarreal-06 | LB/B+/6 -> LB/B+/5
+Sergio Escudero | laliga-201617-sevilla-06 | LB/B+/7 -> LB/B+/6
+Mikel Balenziaga | laliga-201617-athletic-06 | LB/B+/5 -> LB/B+/7
+José Ángel Valdés | laliga-201617-villarreal-07 | LB/C+/10 -> LB/C+/9
+Enric Saborit | laliga-201617-athletic-07 | LB/C+/11 -> LB/C+/10
+Héctor Hernández | laliga-201617-sociedad-06 | LB/C+/12 -> LB/C/11
+Fábio Coentrão | laliga-201617-madrid-07 | LB/C/13 -> LB/C-/12
+Dani Carvajal | laliga-201617-madrid-08 | RB/A/1 -> RB/A+/1
+Mario Gaspar | laliga-201617-villarreal-08 | RB/A-/2 -> RB/A/2
+Juanfran | laliga-201617-atleti-08 | RB/A-/4 -> RB/A-/3
+Óscar de Marcos | laliga-201617-athletic-08 | RB/A-/3 -> RB/A-/4
+Danilo | laliga-201617-madrid-09 | RB/B/9 -> RB/B/8
+Eneko Bóveda | laliga-201617-athletic-09 | RB/B/8 -> RB/B/9
+Steven Nzonzi | laliga-201617-sevilla-09 | DM/A-/4 -> DM/A+/2
+Asier Illarramendi | laliga-201617-sociedad-09 | DM/A-/6 -> DM/A/3
+Bruno Soriano | laliga-201617-villarreal-10 | DM/A-/5 -> DM/A/4
+Casemiro | laliga-201617-madrid-10 | DM/A/3 -> DM/A/5
+Gabi | laliga-201617-atleti-10 | DM/A/2 -> DM/A-/6
+Thomas Partey | laliga-201617-atleti-11 | DM/B-/11 -> DM/C+/11
+Markel Bergara | laliga-201617-sociedad-10 | DM/C+/12 -> DM/C/12
+Toni Kroos | laliga-201617-madrid-11 | CM/A+/2 -> CM/A+/1
+Luka Modrić | laliga-201617-madrid-12 | CM/A+/3 -> CM/A+/2
+Koke | laliga-201617-atleti-12 | CM/A+/1 -> CM/A+/3
+Andrés Iniesta | laliga-201617-barca-13 | CM/A-/6 -> CM/A/5
+Saúl Ñíguez | laliga-201617-atleti-16 | RW/A/2 -> CM/A/6
+Manu Trigueros | laliga-201617-villarreal-12 | CM/A-/5 -> CM/A/7
+Beñat Etxebarria | laliga-201617-athletic-12 | CM/B+/9 -> CM/A-/8
+Xabi Prieto | laliga-201617-sociedad-11 | CM/B+/7 -> CM/A-/9
+David Zurutuza | laliga-201617-sociedad-12 | CM/B+/8 -> CM/B+/10
+Vicente Iborra | laliga-201617-sevilla-12 | CM/B+/13 -> CM/B+/12
+Mateo Kovačić | laliga-201617-madrid-13 | CM/B+/12 -> CM/B+/13
+Jonathan dos Santos | laliga-201617-villarreal-13 | CM/B+/10 -> CM/B+/14
+André Gomes | laliga-201617-barca-12 | CM/B/14 -> CM/B/15
+Esteban Granero | laliga-201617-sociedad-13 | CM/B-/15 -> CM/B-/16
+Tiago Mendes | laliga-201617-atleti-13 | CM/B-/16 -> CM/C+/17
+Mikel Rico | laliga-201617-athletic-13 | CM/C+/17 -> CM/C+/18
+Isco | laliga-201617-madrid-14 | CAM/A/1 -> CAM/A+/1
+Raúl García | laliga-201617-athletic-14 | CAM/A-/2 -> CAM/A/3
+Franco Vázquez | laliga-201617-sevilla-13 | CAM/A-/3 -> CAM/A-/4
+Sergio Canales | laliga-201617-sociedad-16 | RW/B-/12 -> CAM/B-/5
+Ganso | laliga-201617-sevilla-14 | CAM/C+/5 -> CAM/C+/6
+Javier Eraso | laliga-201617-athletic-15 | CAM/C+/6 -> CAM/C/7
+Neymar | laliga-201617-barca-14 | LW/A+/2 -> LW/S/2
+Vitolo | laliga-201617-sevilla-15 | LW/A-/4 -> LW/A/3
+Yannick Carrasco | laliga-201617-atleti-14 | LW/A-/3 -> LW/A-/4
+Iker Muniain | laliga-201617-athletic-16 | LW/B+/6 -> LW/A-/5
+Roberto Soriano | laliga-201617-villarreal-14 | CAM/B+/4 -> LW/A-/6
+Mikel Oyarzabal | laliga-201617-sociedad-14 | LW/B+/5 -> LW/B+/7
+Joaquín Correa | laliga-201617-sevilla-16 | LW/B/10 -> LW/B/9
+Arda Turan | laliga-201617-barca-15 | LW/B/11 -> LW/B/10
+Nicolás Gaitán | laliga-201617-atleti-15 | LW/B/12 -> LW/B/11
+Iñigo Lekue | laliga-201617-athletic-17 | LW/B/9 -> LW/B/12
+Gareth Bale | laliga-201617-madrid-17 | RW/A-/3 -> RW/A/2
+Pablo Sarabia | laliga-201617-sevilla-17 | RW/B+/7 -> RW/A-/3
+Carlos Vela | laliga-201617-sociedad-15 | RW/B+/5 -> RW/A-/4
+Iñaki Williams | laliga-201617-athletic-18 | RW/B+/4 -> RW/B+/5
+Lucas Vázquez | laliga-201617-madrid-18 | RW/B+/8 -> RW/B+/7
+Rafinha Alcântara | laliga-201617-barca-17 | RW/B/9 -> RW/B+/8
+Ángel Correa | laliga-201617-atleti-17 | RW/B/11 -> RW/B/9
+Antoine Griezmann | laliga-201617-atleti-18 | ST/A+/2 -> ST/S/2
+Aritz Aduriz | laliga-201617-athletic-20 | ST/A/3 -> ST/A+/3
+Álvaro Morata | laliga-201617-madrid-20 | ST/A-/8 -> ST/A-/5
+Wissam Ben Yedder | laliga-201617-sevilla-18 | ST/B+/9 -> ST/A-/8
+Willian José | laliga-201617-sociedad-17 | ST/A-/5 -> ST/B+/9
+Nicola Sansone | laliga-201617-villarreal-15 | LW/B+/7 -> ST/B+/10
+Juanmi | laliga-201617-sociedad-18 | ST/B+/10 -> ST/B+/11
+Fernando Torres | laliga-201617-atleti-20 | ST/B+/11 -> ST/B+/12
+Stevan Jovetić | laliga-201617-sevilla-19 | ST/B/12 -> ST/B/13
+Roberto Soldado | laliga-201617-villarreal-19 | ST/B/13 -> ST/B/14
+Paco Alcácer | laliga-201617-barca-19 | ST/B-/14 -> ST/B-/15
+Sabin Merino | laliga-201617-athletic-21 | ST/C+/15 -> ST/C+/16
+## 포지션 변경
+Lucas Hernández | laliga-201617-atleti-07 | LB/B/9 -> CB/B/20
+Saúl Ñíguez | laliga-201617-atleti-16 | RW/A/2 -> CM/A/6
+Sergio Canales | laliga-201617-sociedad-16 | RW/B-/12 -> CAM/B-/5
+Roberto Soriano | laliga-201617-villarreal-14 | CAM/B+/4 -> LW/A-/6
+Nicola Sansone | laliga-201617-villarreal-15 | LW/B+/7 -> ST/B+/10
+Lucas Hernández: CB 주포지션, LB 백업 슬롯 겸임. 기존 CB 후보를 버리지 않고 실제 2개 CB 슬롯과 LB 대체 역할을 반영. Saúl: CM 중심의 양방향 미드필더, RM 겸임; RW 공격수로 분류하지 않음. Roberto Soriano: 4-4-2 LM을 LW로 정규화, 중앙 공격형 역할 겸임. Sansone: 4-4-2 투톱 FW, ST 정규화; LW 겸임. Canales: 중앙 창조적 미드필더/CAM, RW 겸임. Lekue: 당시 왼쪽 공격 배치도 실제 확인되어 LW 유지, RB/RW 겸임. Rafinha: 오른쪽 공격 및 인테리어 겸임, RW 유지. 대표 주 포지션은 역할 기반 판단으로 모든 경기의 정확한 위치 빈도 전수 산출은 아님.
+## 신규 후보
+{"id":"laliga-201617-madrid-21","name":"James Rodríguez","nameOriginal":"James Rodríguez","nameKo":"하메스 로드리게스","born":"1991-07-12","club":"madrid","clubId":"madrid","clubNameOriginal":"Real Madrid","position":"CAM","role":"backup","leagueStarts":13,"starts":13,"leagueAppearances":22,"leagueGoals":8,"leagueMinutes":1181,"appearanceScope":"2016-17 La Liga","sources":["https://fbref.com/en/squads/53a2f082/2016-2017/Real-Madrid-Stats","https://fbref.com/en/players/715bf047/James-Rodriguez"],"tier":"A","rank":2,"evaluationStatus":"independently_evaluated","review":"final_assessment_pending_application"}
+하메스: 13선발 22출전 8골 6도움, 1181분(FBref), 2014-15 창조성과 2015-16 제한된 선발 속 생산성까지 반영. Madrid 21명으로 22명 제한 이내. CAM 이스코와 별개 후보. 나머지 기존 후보 유지, 기계적 추가 없음; 제외 없음. 비야레알 Bakambu 기존 leagueGoals 10은 FBref 11과 차이 확인: 평가 시 11 사용, 수치 정정은 11로 확정(출처 FBref, 다른 필드 불변).
+## 감독 확정 (전원 38경기, 11경기 기준 충족; 기존 시즌 evaluations=[])
+m-club-3398cf8449646112 | Zinédine Zidane | madrid | S/1 -> S/1 | bestManager=true | 93점, 29승 6무 3패, 106득점. 4-3-3과 이스코 다이아몬드, 로테이션으로 공격 생산성과 시즌 지속성 확보.
+m-fjelstul-370 | Jorge Sampaoli | sevilla | A+/2 -> A+/2 | bestManager=false | 72점, 21승 9무 8패. 3백과 4백을 오가며 점유·압박 및 은존지 중심 구조로 전력 대비 우수, 후반기 하락 감점.
+m-club-8be99c6173a82004 | Eusebio Sacristán | sociedad | A/6 -> A+/3 | bestManager=false | 64점, 19승 7무 12패. 일라라멘디 중심 후방 전개, 프리에토·오야르사발 등 활용, 4-3-3/4-2-3-1 점유 축구로 기대 이상의 6위.
+m-club-40ff305c6bc461de | Fran Escribá | villarreal | A/5 -> A/4 | bestManager=false | 67점, 19승 10무 9패, 33실점. 시즌 직전 감독 교체와 아센호 부상에도 4-4-2 수비 조직, 전환과 5위 유지.
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | A/4 -> A/5 | bestManager=false | 78점, 23승 9무 6패, 27실점. 리그 최고 수준 수비와 후반 반등, 그러나 초반 부진과 기대 대비 우승 경쟁 약화.
+m-fjelstul-116 | Luis Enrique | barca | A+/3 -> A/6 | bestManager=false | 90점, 28승 6무 4패, 116득점. MSN 활용과 3-4-3 변형은 강점이나 중원 통제 및 수비 전환 불안, 높은 기대치 고려.
+m-club-5df32d8787b852d4 | Ernesto Valverde | athletic | B+/7 -> A-/7 | bestManager=false | 63점, 19승 6무 13패. 4-2-3-1 압박과 아두리스 활용, 제한적 선수 수급 속 안정적 성과이나 원정 및 일관성 한계.
+감독 시즌 evaluations 및 통합 edition rankings에 동일 id/team/tier/rank/bestManager/reason 적용; source/formation/matches 원본 보존, status는 기존 시스템의 확정 평가 표준을 적용. 감독 World 통합 변경 금지.
+## 대표 포메이션 4-3-3 / Best XI
+GK | Jan Oblak | laliga-201617-atleti-01 | 저장 position=GK
+LCB | Diego Godín | laliga-201617-atleti-03 | 저장 position=CB
+RCB | Sergio Ramos | laliga-201617-madrid-03 | 저장 position=CB
+LB | Marcelo | laliga-201617-madrid-06 | 저장 position=LB
+RB | Dani Carvajal | laliga-201617-madrid-08 | 저장 position=RB
+DM | Sergio Busquets | laliga-201617-barca-10 | 저장 position=DM
+LCM | Toni Kroos | laliga-201617-madrid-11 | 저장 position=CM
+RCM | Luka Modrić | laliga-201617-madrid-12 | 저장 position=CM
+LW | Cristiano Ronaldo | laliga-201617-madrid-15 | 저장 position=LW
+RW | Lionel Messi | laliga-201617-barca-16 | 저장 position=RW
+ST | Luis Suárez | laliga-201617-barca-18 | 저장 position=ST
+Best XI 등록 형식: [{"playerId":"laliga-201617-atleti-01","position":"GK"},{"playerId":"laliga-201617-atleti-03","position":"CB"},{"playerId":"laliga-201617-madrid-03","position":"CB"},{"playerId":"laliga-201617-madrid-06","position":"LB"},{"playerId":"laliga-201617-madrid-08","position":"RB"},{"playerId":"laliga-201617-barca-10","position":"DM"},{"playerId":"laliga-201617-madrid-11","position":"CM"},{"playerId":"laliga-201617-madrid-12","position":"CM"},{"playerId":"laliga-201617-madrid-15","position":"LW"},{"playerId":"laliga-201617-barca-16","position":"RW"},{"playerId":"laliga-201617-barca-18","position":"ST"}]
+Best Manager: Zinédine Zidane | m-club-3398cf8449646112 | madrid | S | 1
+## Competition Top Class: 61명, 기존 50명; 신규 진입 12, 이탈 1.
+laliga-201617-atleti-01 | Jan Oblak | GK S 1
+laliga-201617-barca-01 | Marc-André ter Stegen | GK A+ 2
+laliga-201617-madrid-01 | Keylor Navas | GK A 3
+laliga-201617-villarreal-01 | Sergio Asenjo | GK A 4
+laliga-201617-sevilla-01 | Sergio Rico | GK A- 5
+laliga-201617-madrid-03 | Sergio Ramos | CB A+ 1
+laliga-201617-atleti-03 | Diego Godín | CB A+ 2
+laliga-201617-barca-03 | Gerard Piqué | CB A+ 3
+laliga-201617-athletic-03 | Aymeric Laporte | CB A 4
+laliga-201617-barca-04 | Samuel Umtiti | CB A 5
+laliga-201617-madrid-04 | Raphaël Varane | CB A 6
+laliga-201617-atleti-04 | Stefan Savić | CB A 7
+laliga-201617-sociedad-02 | Iñigo Martínez | CB A- 8
+laliga-201617-barca-05 | Javier Mascherano | CB A- 9
+laliga-201617-madrid-05 | Nacho Fernández | CB A- 10
+laliga-201617-villarreal-04 | Mateo Musacchio | CB A- 11
+laliga-201617-madrid-06 | Marcelo | LB S 1
+laliga-201617-atleti-06 | Filipe Luís | LB A+ 2
+laliga-201617-barca-06 | Jordi Alba | LB A 3
+laliga-201617-sociedad-05 | Yuri Berchiche | LB A- 4
+laliga-201617-madrid-08 | Dani Carvajal | RB A+ 1
+laliga-201617-villarreal-08 | Mario Gaspar | RB A 2
+laliga-201617-atleti-08 | Juanfran | RB A- 3
+laliga-201617-athletic-08 | Óscar de Marcos | RB A- 4
+laliga-201617-barca-10 | Sergio Busquets | DM A+ 1
+laliga-201617-sevilla-09 | Steven Nzonzi | DM A+ 2
+laliga-201617-sociedad-09 | Asier Illarramendi | DM A 3
+laliga-201617-villarreal-10 | Bruno Soriano | DM A 4
+laliga-201617-madrid-10 | Casemiro | DM A 5
+laliga-201617-atleti-10 | Gabi | DM A- 6
+laliga-201617-madrid-11 | Toni Kroos | CM A+ 1
+laliga-201617-madrid-12 | Luka Modrić | CM A+ 2
+laliga-201617-atleti-12 | Koke | CM A+ 3
+laliga-201617-barca-11 | Ivan Rakitić | CM A 4
+laliga-201617-barca-13 | Andrés Iniesta | CM A 5
+laliga-201617-atleti-16 | Saúl Ñíguez | CM A 6
+laliga-201617-villarreal-12 | Manu Trigueros | CM A 7
+laliga-201617-athletic-12 | Beñat Etxebarria | CM A- 8
+laliga-201617-sociedad-11 | Xabi Prieto | CM A- 9
+laliga-201617-madrid-14 | Isco | CAM A+ 1
+laliga-201617-madrid-21 | James Rodríguez | CAM A 2
+laliga-201617-athletic-14 | Raúl García | CAM A 3
+laliga-201617-sevilla-13 | Franco Vázquez | CAM A- 4
+laliga-201617-madrid-15 | Cristiano Ronaldo | LW S 1
+laliga-201617-barca-14 | Neymar | LW S 2
+laliga-201617-sevilla-15 | Vitolo | LW A 3
+laliga-201617-atleti-14 | Yannick Carrasco | LW A- 4
+laliga-201617-athletic-16 | Iker Muniain | LW A- 5
+laliga-201617-villarreal-14 | Roberto Soriano | LW A- 6
+laliga-201617-barca-16 | Lionel Messi | RW S 1
+laliga-201617-madrid-17 | Gareth Bale | RW A 2
+laliga-201617-sevilla-17 | Pablo Sarabia | RW A- 3
+laliga-201617-sociedad-15 | Carlos Vela | RW A- 4
+laliga-201617-barca-18 | Luis Suárez | ST S 1
+laliga-201617-atleti-18 | Antoine Griezmann | ST S 2
+laliga-201617-athletic-20 | Aritz Aduriz | ST A+ 3
+laliga-201617-madrid-19 | Karim Benzema | ST A 4
+laliga-201617-madrid-20 | Álvaro Morata | ST A- 5
+laliga-201617-atleti-19 | Kévin Gameiro | ST A- 6
+laliga-201617-villarreal-18 | Cédric Bakambu | ST A- 7
+laliga-201617-sevilla-18 | Wissam Ben Yedder | ST A- 8
+진입:
+Sergio Rico | laliga-201617-sevilla-01 | GK/B+/6 -> GK/A-/5
+Javier Mascherano | laliga-201617-barca-05 | CB/B+/17 -> CB/A-/9
+Nacho Fernández | laliga-201617-madrid-05 | CB/B+/14 -> CB/A-/10
+Mateo Musacchio | laliga-201617-villarreal-04 | CB/B+/15 -> CB/A-/11
+Beñat Etxebarria | laliga-201617-athletic-12 | CM/B+/9 -> CM/A-/8
+Xabi Prieto | laliga-201617-sociedad-11 | CM/B+/7 -> CM/A-/9
+James Rodríguez | laliga-201617-madrid-21 | NEW -> CAM/A/2
+Iker Muniain | laliga-201617-athletic-16 | LW/B+/6 -> LW/A-/5
+Roberto Soriano | laliga-201617-villarreal-14 | CAM/B+/4 -> LW/A-/6
+Pablo Sarabia | laliga-201617-sevilla-17 | RW/B+/7 -> RW/A-/3
+Carlos Vela | laliga-201617-sociedad-15 | RW/B+/5 -> RW/A-/4
+Wissam Ben Yedder | laliga-201617-sevilla-18 | ST/B+/9 -> ST/A-/8
+이탈:
+Willian José | laliga-201617-sociedad-17 | ST/A-/5 -> ST/B+/9
+## World Collection 후보 연계 (독립 World 평가 변경 금지)
+data/world-index.json meta.pendingCompetitionCandidateSync['laliga-2016-17']에 다음 source qualification 행을 반영. qualified는 S/A+/A/A-; 같은 선수 다른 대회의 qualified source가 있으면 전체 World 후보 자격 유지. 기존 World 시즌 후보 ID 및 독립 등급/순위/Best XI/HOF 보존. name+DOB 실제 일치하는 후보는 연결, 미일치는 pending_world_identity_or_rating_review로 표기하고 World 점수 생성 금지. 다른 대회 출처를 삭제하지 않음. 다음 source 행의 qualified·position·competitionTier·competitionRank는 확정값.
+{"sourceId":"laliga-201617-atleti-01","nameOriginal":"Jan Oblak","born":"1993-01-07","club":"atleti","position":"GK","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-janoblak-1993-01-07"]}
+{"sourceId":"laliga-201617-barca-01","nameOriginal":"Marc-André ter Stegen","born":"1992-04-30","club":"barca","position":"GK","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-01","nameOriginal":"Keylor Navas","born":"1986-12-15","club":"madrid","position":"GK","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-01","nameOriginal":"Sergio Asenjo","born":"1989-06-28","club":"villarreal","position":"GK","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sevilla-01","nameOriginal":"Sergio Rico","born":"1993-09-01","club":"sevilla","position":"GK","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-03","nameOriginal":"Sergio Ramos","born":"1986-03-30","club":"madrid","position":"CB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-sergioramos-1986-03-30"]}
+{"sourceId":"laliga-201617-atleti-03","nameOriginal":"Diego Godín","born":"1986-02-16","club":"atleti","position":"CB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-diegogodin-1986-02-16"]}
+{"sourceId":"laliga-201617-barca-03","nameOriginal":"Gerard Piqué","born":"1987-02-02","club":"barca","position":"CB","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-athletic-03","nameOriginal":"Aymeric Laporte","born":"1994-05-27","club":"athletic","position":"CB","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-04","nameOriginal":"Samuel Umtiti","born":"1993-11-14","club":"barca","position":"CB","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-04","nameOriginal":"Raphaël Varane","born":"1993-04-25","club":"madrid","position":"CB","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-atleti-04","nameOriginal":"Stefan Savić","born":"1991-01-08","club":"atleti","position":"CB","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sociedad-02","nameOriginal":"Iñigo Martínez","born":"1991-05-17","club":"sociedad","position":"CB","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-05","nameOriginal":"Javier Mascherano","born":"1984-06-08","club":"barca","position":"CB","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-05","nameOriginal":"Nacho Fernández","born":"1990-01-18","club":"madrid","position":"CB","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-04","nameOriginal":"Mateo Musacchio","born":"1990-08-26","club":"villarreal","position":"CB","competitionTier":"A-","competitionRank":11,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-06","nameOriginal":"Marcelo","born":"1988-05-12","club":"madrid","position":"LB","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-marcelo-1988-05-12"]}
+{"sourceId":"laliga-201617-atleti-06","nameOriginal":"Filipe Luís","born":"1985-08-09","club":"atleti","position":"LB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-06","nameOriginal":"Jordi Alba","born":"1989-03-21","club":"barca","position":"LB","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sociedad-05","nameOriginal":"Yuri Berchiche","born":"1990-02-10","club":"sociedad","position":"LB","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-08","nameOriginal":"Dani Carvajal","born":"1992-01-11","club":"madrid","position":"RB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-danicarvajal-1992-01-11"]}
+{"sourceId":"laliga-201617-villarreal-08","nameOriginal":"Mario Gaspar","born":"1990-11-24","club":"villarreal","position":"RB","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-atleti-08","nameOriginal":"Juanfran","born":"1985-01-09","club":"atleti","position":"RB","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-athletic-08","nameOriginal":"Óscar de Marcos","born":"1989-04-14","club":"athletic","position":"RB","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-10","nameOriginal":"Sergio Busquets","born":"1988-07-16","club":"barca","position":"DM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sevilla-09","nameOriginal":"Steven Nzonzi","born":"1988-12-15","club":"sevilla","position":"DM","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sociedad-09","nameOriginal":"Asier Illarramendi","born":"1990-03-08","club":"sociedad","position":"DM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-10","nameOriginal":"Bruno Soriano","born":"1984-06-12","club":"villarreal","position":"DM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-10","nameOriginal":"Casemiro","born":"1992-02-23","club":"madrid","position":"DM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-casemiro-1992-02-23"]}
+{"sourceId":"laliga-201617-atleti-10","nameOriginal":"Gabi","born":"1983-07-10","club":"atleti","position":"DM","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-11","nameOriginal":"Toni Kroos","born":"1990-01-04","club":"madrid","position":"CM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-tonikroos-1990-01-04"]}
+{"sourceId":"laliga-201617-madrid-12","nameOriginal":"Luka Modrić","born":"1985-09-09","club":"madrid","position":"CM","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-lukamodric-1985-09-09"]}
+{"sourceId":"laliga-201617-atleti-12","nameOriginal":"Koke","born":"1992-01-08","club":"atleti","position":"CM","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-11","nameOriginal":"Ivan Rakitić","born":"1988-03-10","club":"barca","position":"CM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-13","nameOriginal":"Andrés Iniesta","born":"1984-05-11","club":"barca","position":"CM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-atleti-16","nameOriginal":"Saúl Ñíguez","born":"1994-11-21","club":"atleti","position":"CM","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-12","nameOriginal":"Manu Trigueros","born":"1991-10-17","club":"villarreal","position":"CM","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-athletic-12","nameOriginal":"Beñat Etxebarria","born":"1987-02-19","club":"athletic","position":"CM","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sociedad-11","nameOriginal":"Xabi Prieto","born":"1983-08-29","club":"sociedad","position":"CM","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-14","nameOriginal":"Isco","born":"1992-04-21","club":"madrid","position":"CAM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-21","nameOriginal":"James Rodríguez","born":"1991-07-12","club":"madrid","position":"CAM","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-athletic-14","nameOriginal":"Raúl García","born":"1986-07-11","club":"athletic","position":"CAM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sevilla-13","nameOriginal":"Franco Vázquez","born":"1989-02-22","club":"sevilla","position":"CAM","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-15","nameOriginal":"Cristiano Ronaldo","born":"1985-02-05","club":"madrid","position":"LW","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-cristianoronaldo-1985-02-05"]}
+{"sourceId":"laliga-201617-barca-14","nameOriginal":"Neymar","born":"1992-02-05","club":"barca","position":"LW","competitionTier":"S","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-neymar-1992-02-05"]}
+{"sourceId":"laliga-201617-sevilla-15","nameOriginal":"Vitolo","born":"1989-11-02","club":"sevilla","position":"LW","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-atleti-14","nameOriginal":"Yannick Carrasco","born":"1993-09-04","club":"atleti","position":"LW","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-athletic-16","nameOriginal":"Iker Muniain","born":"1992-12-19","club":"athletic","position":"LW","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-14","nameOriginal":"Roberto Soriano","born":"1991-02-08","club":"villarreal","position":"LW","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-16","nameOriginal":"Lionel Messi","born":"1987-06-24","club":"barca","position":"RW","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-lionelmessi-1987-06-24"]}
+{"sourceId":"laliga-201617-madrid-17","nameOriginal":"Gareth Bale","born":"1989-07-16","club":"madrid","position":"RW","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sevilla-17","nameOriginal":"Pablo Sarabia","born":"1992-05-11","club":"sevilla","position":"RW","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sociedad-15","nameOriginal":"Carlos Vela","born":"1989-03-01","club":"sociedad","position":"RW","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-barca-18","nameOriginal":"Luis Suárez","born":"1987-01-24","club":"barca","position":"ST","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-luissuarez-1987-01-24"]}
+{"sourceId":"laliga-201617-atleti-18","nameOriginal":"Antoine Griezmann","born":"1991-03-21","club":"atleti","position":"ST","competitionTier":"S","competitionRank":2,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":["world-antoinegriezmann-1991-03-21"]}
+{"sourceId":"laliga-201617-athletic-20","nameOriginal":"Aritz Aduriz","born":"1981-02-11","club":"athletic","position":"ST","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-19","nameOriginal":"Karim Benzema","born":"1987-12-19","club":"madrid","position":"ST","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-madrid-20","nameOriginal":"Álvaro Morata","born":"1992-10-23","club":"madrid","position":"ST","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-atleti-19","nameOriginal":"Kévin Gameiro","born":"1987-05-09","club":"atleti","position":"ST","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-villarreal-18","nameOriginal":"Cédric Bakambu","born":"1991-04-11","club":"villarreal","position":"ST","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"existingWorldCandidateIds":[]}
+{"sourceId":"laliga-201617-sevilla-18","nameOriginal":"Wissam Ben Yedder","born":"1990-08-12","club":"sevilla","position":"ST","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":true,"existingWorldCandidateIds":[]}
+이탈 source 행(다른 대회 자격에 영향 없음):
+{"sourceId":"laliga-201617-sociedad-17","nameOriginal":"Willian José","born":"1991-11-23","club":"sociedad","position":"ST","competitionTier":"B+","competitionRank":9,"qualified":false,"existingWorldCandidateIds":[]}
+## 주요 판단 근거
+GK: Oblak은 지난 시즌 및 현 시즌 수비 선방 지속성, ter Stegen은 첫 리그 주전 시즌의 빌드업과 선방, Navas는 2015-16의 높은 수준에도 현 시즌 기복. Asenjo 부상 전 선방은 상위권, 24경기와 이전 시즌 부상 감안. Cillessen은 Ajax 두 시즌 주전이었지만 현 리그 1경기여서 C+; Sirigu PSG 이전 주전성과 현재 제한적 기여 반영.
+CB/LB/RB: Ramos의 득점과 전진 수비, Godín의 안정적 리딩과 이전 두 시즌, Piqué의 수비 및 빌드업, Laporte의 지속적 주전성과 배급, Umtiti의 적응을 반영. Marcelo의 창조성과 전개를 S로, Filipe Luís는 수비 및 전진 기여로 A+. Carvajal의 공수 영향력과 Mario Gaspar의 풀시즌 안정성을 상위 평가. Nacho는 24선발과 멀티 수비로 A-.
+DM/CM: Busquets는 전개 축, N'Zonzi는 Sevilla 빌드업 핵심, Illarramendi는 Sociedad 전개와 수비 회수의 축. Bruno의 꾸준함 및 Casemiro의 보호 역할도 A. Kroos와 Modrić의 전개/압박 탈출, Koke의 36선발과 전술 연결, Iniesta의 제한된 시간과 이전 시즌 영향력을 함께 반영. Trigueros의 풀시즌 전환 기여 A. Beñat와 Xabi Prieto는 창조성 및 출전 안정성 A-. Nasri 전반기 고점은 인정하되 후반기 하락 및 이전 시즌 제한 반영.
+CAM/LW/RW/ST: Isco의 10골·창조적 로테이션, James의 제한된 시간 대비 산출, Raúl García의 두 시즌 이상의 생산성 및 압박. Messi 37골, Ronaldo 25골과 앞선 48/35골, Suárez 28골과 앞선 40골, Neymar의 볼 전진·창조와 지난 시즌 24골, Griezmann의 16골과 앞선 연속 22골 및 연결 기여로 S. Bale의 전년 고점 대비 현 부상, Sarabia의 생산성과 Vela의 안정적 득점·창조를 반영. Aduriz의 16/20/18골 지속성 A+. Morata 14골과 제한 선발, Ben Yedder의 Toulouse 시절 생산성과 리그 11골, Gameiro의 Sevilla 시절과 12골. Willian José의 12골과 이전 Las Palmas 시절, 1시즌 고점을 고려해 B+. Oyarzabal은 아직 득점 생산성이 제한적이나 주전 영향으로 B+. Roberto Soriano는 Sampdoria 및 Villarreal 두 시즌 공격 기여, Muniain은 7골과 창조적 측면 기여로 A-. 후보 선수는 출전과 지난 2년 역할을 함께 고려; Gaitán의 Benfica, Kovačić의 Inter, Sansone의 Sassuolo, Franco Vázquez의 Palermo, Morata의 Juventus 등 이적 전 활약을 정성 반영. 부상과 출전 한계는 실제 기여 관점이며 근거 없이 D를 부여하지 않음.
+Best XI: Oblak; Carvajal, Ramos, Godín, Marcelo; Busquets, Modrić, Kroos; Messi, Suárez, Ronaldo. 4-3-3의 6번+2인 인테리어와 양측 공격, CB 리딩 및 커버를 우선한다. Neymar·Griezmann·Isco·Koke는 상위 경쟁자이나 해당 구조 및 3년 가중 상대평가에서 제외.
+감독: 7개 구단 전원 실제 38경기 확인. 지단의 로테이션·균형을 최상위, 삼파올리와 에우세비오의 전력 대비 성과를 우선. 시즌 직전 교체와 수비 조직 유지의 에스크리바, 수비 재정비의 시메오네, 높은 기대치 대비 중앙 제어가 약화된 엔리케, 발베르데 순.
+자료 범위/제약: 아래 실제 확인된 공통 자료 및 저장소의 BDFutbol 기반 기록을 이용. Madrid/Barcelona BDFutbol 직접 페이지 접근 실패로 FBref/기존 source 기록과 당시 결산 이용. 모든 선수의 과거 해외리그 기록과 포지션별 경기 로그를 개별 전수 교차 검증한 것은 아니며 정성 판단 포함. 주 포지션 정규화와 신규 ID는 이번 평가 확정 결정. 경기별 원시 데이터 변경 없음(Bakambu 득점 정정 예외).
+## 실제 확인 출처 URL
+https://www.uefa.com/uefachampionsleague/history/seasons/2018/clubs/
+https://rfef.es/es/noticias/athletic-villarreal-y-real-sociedad-ya-conocen-sus-rivales-en-la-uefa-europa-league
+https://www.laliga.com/en-GB/news/the-four-laliga-teams-have-their-opponents-in-the-champions-league-group-stage
+https://www.bdfutbol.com/es/t/t2016-17.html
+https://www.bdfutbol.com/en/t/t2016-177.html
+https://www.bdfutbol.com/en/t/t2016-1733.html
+https://www.bdfutbol.com/en/t/t2016-1738.html
+https://www.bdfutbol.com/en/t/t2016-1730.html
+https://www.bdfutbol.com/en/t/t2016-176.html
+https://fbref.com/en/comps/12/2016-2017/stats/2016-2017-La-Liga-Stats
+https://fbref.com/en/comps/12/2015-2016/stats/2015-2016-La-Liga-Stats
+https://fbref.com/en/comps/12/2014-2015/stats/2014-2015-La-Liga-Stats
+https://www.theguardian.com/football/blog/2017/jun/16/the-sids-2017-complete-review-2016-17-la-liga-season
+https://www.theguardian.com/football/2016/jun/06/its-the-sids-2016-the-complete-review-of-the-2015-16-la-liga-season
+https://www.skysports.com/football/news/11827/10888938/la-liga-team-of-the-season-revista-panel-make-their-selections
+https://www.beinsports.com/en-us/articles/laliga-file-the-best-of-the-201617-season
+https://fbref.com/en/squads/53a2f082/2016-2017/Real-Madrid-Stats
+https://fbref.com/en/players/715bf047/James-Rodriguez
+https://fbref.com/en/squads/2a8183b3/2016-2017/Villarreal-Stats
+https://www.atleticodemadrid.com/jugadores/saul-niguez-esclapez-2016-2017
+https://fbref.com/en/players/c3ee18ef/matchlogs/2016-2017/c12/summary/Lucas-Hernandez-Match-Logs
+https://fbref.com/en/players/7eb97a8e/matchlogs/2016-2017/c12/summary/Nicola-Sansone-Match-Logs
+https://fbref.com/en/players/9d4c45d6/matchlogs/2016-2017/c12/summary/Roberto-Soriano-Match-Logs
+https://fbref.com/en/players/a6de370d/matchlogs/2016-2017/summary/Sergio-Canales-Match-Logs
+https://www.mundodeportivo.com/futbol/athletic-bilbao/20170304/42524045194/athletic-lekue-valverde-polivalencia.html
+기준 데이터: https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/laliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/managers/laliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/788d42c6007acde4d3281f6fbe3a122484cc122f/data/world-index.json
+## 수정 전담 GPT 실행 지시
+1. 최신 main과 본 확정 수정사항 대조. 충돌 시 타 시즌 보호, 평가 재수행 금지.
+2. 모든 확정 평가값만 반영. 신규 후보와 position/rank/Best XI 및 Bakambu 11골 반영.
+3. 관련 데이터 동기화: 시즌 meta 후보 수·티어 집계·검수 상태, 감독 시즌 및 통합, World 후보 자격 메타 및 기존 선수 디렉터리 빌드.
+4. 기존 정상 데이터와 다른 대회 평가 및 독립 World 통합 평가 보호.
+5. 데이터 정합성, 티어, 연속 순위, Best XI 11명·중복 없음, 감독 7명 검증.
+6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 결과 확인.
+평가 GPT는 main/서비스 데이터/다른 브랜치 수정, PR·병합·배포·서비스 테스트를 수행하지 않는다.
