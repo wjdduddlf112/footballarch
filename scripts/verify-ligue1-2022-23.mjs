@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {verifyFinalLigue1Season} from './verify-ligue1-final.mjs';
+if(verifyFinalLigue1Season('2022-23'))process.exit(0);
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2022-23.json",import.meta.url)));
