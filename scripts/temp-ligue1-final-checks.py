@@ -107,11 +107,13 @@ else await import('./{draft.name}');
 """)
   else:
    bp.write_text(re.sub(r'(verifyLigue1Season\("'+s+r'",)\d+',r'\g<1>'+str(n),old))
- wf=Path(".github/workflows/verify-ligue1-"+s+".yml")
- if wf.exists():
-  v=wf.read_text();wf.write_text(re.sub(r"EXPECTED_PLAYERS: '\d+'",f"EXPECTED_PLAYERS: '{n}'",v).replace("DRAFT (structure","evaluation (structure").replace("draft (structure","evaluation (structure").replace("DRAFT —","evaluation —"))
 # Wait for exact season payload on Pages, not just shared HTML/JS, to avoid a deploy race.
 p=Path("scripts/verify-ligue1-live.mjs");s=p.read_text()
+s=s.replace('  assert.equal(roster.length,Number(process.env.EXPECTED_PLAYERS || players));','''  if(data.meta.status==='approved') {
+    const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/ligue1-"+season+".json",import.meta.url)));
+    assert.equal(roster.length,Object.keys(manifest.players).length);
+    assert.equal(roster.length,players);
+  } else assert.equal(roster.length,Number(process.env.EXPECTED_PLAYERS || players));''')
 s=s.replace('  await verifyLiveSeason("ligue1",season);','''  if(data.meta.status==='approved' && (process.env.SITE_URL||'').startsWith('https://')) {
     const url=new URL("data/ligue1-"+season+".json",process.env.SITE_URL);
     const deadline=Date.now()+180000;
