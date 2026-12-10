@@ -13,7 +13,7 @@ const read=(cwd,file)=>JSON.parse(fs.readFileSync(path.join(cwd,"data",file),"ut
 const norm=r=>({quarter_finals:"quarter_final",semi_finals:"semi_final",knockout_play_off:"knockout_playoffs"}[r]??r);
 const key=m=>m.id??[m.round,m.date,m.home,m.away].join("|");
 const pk=x=>Array.isArray(x)?x:[x.home,x.away];
-const cwd=process.cwd(),summary=[];
+const cwd=process.cwd(),summary=[];let finalPlayerDelta=0;
 function table(rows,ms,size){
  assert.equal(rows.length,size);assert.equal(new Set(rows.map(x=>x.club)).size,size);
  assert.deepEqual(rows.map(x=>x.rank),Array.from({length:size},(_,i)=>i+1));
@@ -27,8 +27,20 @@ function table(rows,ms,size){
 }
 for(const [i,s] of seasons.entries()){
  const d=read(cwd,"uel-"+s+".json"),a=d.audit.uelHistoricalPatch,y=+s.slice(0,4),ms=d.matches,ps=d.players,xi=d.bestXi;
- assert.equal(d.meta.season,s);assert.equal(d.meta.status,"draft_unapproved");
- assert.equal(ms.length,matchCounts[i]);assert.equal(ps.length,playerCounts[i]);assert.equal(new Set(ms.map(key)).size,ms.length);
+ assert.equal(d.meta.season,s);
+ if(d.meta.status==="approved"){
+  const f=JSON.parse(fs.readFileSync(path.join(cwd,"audit/evaluation-verified-source","uel-"+s+".json"),"utf8"));
+  assert.equal(f.schema,"football-archive-verified-source-v1");assert.equal(d.meta.independentFinalEvaluation.sourceBlobSha,f.sourceBlobSha);
+  assert.equal(f.historicalPlayerCount,playerCounts[i]);assert.equal(ps.length,playerCounts[i]+f.added.length);
+  const active=ps.filter(p=>!/^(not_eligible|ineligible)/.test(p.eligibilityStatus||""));
+  assert.deepEqual(active.map(p=>p.id).sort(),Object.keys(f.players).sort());
+  assert.deepEqual(ps.filter(p=>!active.includes(p)).map(p=>p.id).sort(),[...f.excluded].sort());
+  for(const p of active){assert.deepEqual([p.position,p.tier,p.rank],f.players[p.id]);assert.equal(p.displayTier,p.tier);assert.equal(p.review,"approved");}
+  assert.equal(d.meta.formation,f.formation);assert.deepEqual(xi.map(x=>[x.tacticalSlot,x.playerId]),f.xi);
+  assert.deepEqual([...d.competitionTopClass].sort(),active.filter(p=>["S","A+","A","A-"].includes(p.tier)).map(p=>p.id).sort());
+  finalPlayerDelta+=f.added.length;
+ }else {assert.equal(d.meta.status,"draft_unapproved");assert.equal(ps.length,playerCounts[i]);}
+ assert.equal(ms.length,matchCounts[i]);assert.equal(new Set(ms.map(key)).size,ms.length);
  assert(ms.every(m=>Number.isInteger(m.homeGoals)&&m.homeGoals>=0&&Number.isInteger(m.awayGoals)&&m.awayGoals>=0));
  assert.equal(new Set(ps.map(p=>p.id)).size,ps.length);assert(ps.every(p=>p.starts==null||p.appearances==null||p.starts<=p.appearances));
  assert(ps.every(p=>["goals","goalsConceded","assists","minutes","starts","appearances"].every(k=>p[k]==null||typeof p[k]==="number"&&p[k]>=0)));
@@ -75,7 +87,7 @@ for(const [i,s] of seasons.entries()){
  summary.push({season:s,matches:ms.length,players:ps.length,ready:a.readyChanges,held:a.held.length,penalties});
 }
 const sum=k=>summary.reduce((n,x)=>n+x[k],0);
-assert.deepEqual([sum("matches"),sum("players"),sum("ready"),sum("held")],[1611,1268,4745,186]);
+assert.deepEqual([sum("matches"),sum("players"),sum("ready"),sum("held")],[1611,1268+finalPlayerDelta,4745,186]);
 console.log(JSON.stringify({passed:true,summary,matchRows:sum("matches"),players:sum("players"),ready:sum("ready"),held:sum("held"),penaltyShootouts:sum("penalties")},null,2));
 if(process.argv[2]==="--baseline"){
  const base=path.resolve(process.argv[3]);
@@ -136,7 +148,11 @@ if(process.argv[2]==="--baseline"){
    const evaluationFields=new Set(["position","tier","displayTier","rank","review","assessmentStatus","rankStatus","evaluationStatus","candidateStatus","finalEvaluationSource","role","eligibilityStatus","exclusionReason","proposedTier"]);
    for(const p of after.players){
     const original=before.players.find(x=>x.id===p.id);
-    if(original)for(const k of new Set([...Object.keys(original),...Object.keys(p)]))if(!evaluationFields.has(k))assert.deepEqual(p[k],original[k],p.id+" preserved "+k);
+    if(original)for(const k of new Set([...Object.keys(original),...Object.keys(p)]))if(!evaluationFields.has(k)){
+     const correction=(m.factChanges??[]).find(x=>x.id===p.id&&x.field===k);
+     if(correction){assert.equal(eid,"uel-2015-16");assert.equal(p.id,"uel-2015-16-sparta-tiemokokonate");assert.equal(k,"goals");assert.equal(correction.old,0);assert.equal(correction.new,3);assert(correction.reason.includes("UEFA 기술보고서"));assert.equal(original[k],correction.old);assert.equal(p[k],correction.new);}
+     else assert.deepEqual(p[k],original[k],p.id+" preserved "+k);
+    }
     if(m.players[p.id]){assert.deepEqual([p.position,p.tier,p.rank],m.players[p.id],p.id);assert.equal(p.review,"approved");assert.equal(p.displayTier,p.tier);assert(after.evaluatedClubs.includes(p.club));}
    }
    assert.equal(after.meta.formation,m.formation);

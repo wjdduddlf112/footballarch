@@ -18,18 +18,22 @@ for(const [i,s] of seasons.entries()){
  assert.equal(a.baselineCommit,"f8e339ce94330f38e6f245e90322fec68f06821a");
  assert.equal(a.recordsStatus,"verified_ready_fields");
  assert.equal(a.status,"draft_unapproved");
+ let finalExcluded=excluded[i],facts=[];
  if(d.meta.status==="approved"){
   const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/uel-"+s+".json","utf8"));
   assert.equal(d.meta.independentFinalEvaluation.sourceBlobSha,f.sourceBlobSha);
   assert.equal(d.players.length,f.historicalPlayerCount+f.added.length);
   const active=d.players.filter(p=>!/^(not_eligible|ineligible)/.test(String(p.eligibilityStatus||"")));
   assert.equal(active.length,Object.keys(f.players).length);
+  assert.deepEqual(d.players.filter(p=>!active.includes(p)).map(p=>p.id).sort(),[...f.excluded].sort());
+  finalExcluded=f.excluded.length;facts=f.factChanges??[];
+  for(const x of facts)assert.equal(d.players.find(p=>p.id===x.id)?.[x.field],x.new);
   for(const p of active)assert.deepEqual([p.position,p.tier,p.rank],f.players[p.id]);
   assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),f.xi);
   finalRowDelta+=d.players.length-f.historicalPlayerCount;finalActiveDelta+=active.length-f.historicalActiveCount;
  }
  assert.equal(a.readyChanges,ready[i]);assert.equal(a.applied+a.already,ready[i]);assert.equal(a.held.length,held[i]);
- assert.equal(new Set(a.confirmedChangeIds).size,ready[i]);assert.equal(a.excludedCandidateIds.length,excluded[i]);assert.equal(v.excluded,excluded[i]);
+ assert.equal(new Set(a.confirmedChangeIds).size,ready[i]);assert.equal(a.excludedCandidateIds.length,excluded[i]);assert.equal(v.excluded,finalExcluded);
  const sourceFields=Object.values(a.fieldSources).flatMap(x=>Object.values(x));
  assert.equal(sourceFields.length,ready[i]+(a.supplementalChanges?.length||0));
  assert(sourceFields.every(refs=>refs.length&&refs.every(id=>a.sources[id]?.url)),s+" field source references");
@@ -59,7 +63,9 @@ for(const [i,s] of seasons.entries()){
  if(s==="2015-16"){
   const m=fixture("uel-2015-16-175"),p=d.players.find(p=>p.id==="uel-2015-16-sparta-tiemokokonate");
   assert(m.extraTime);assert.deepEqual(m.scoreAtRegulation,[1,0]);assert.deepEqual([m.homeGoals,m.awayGoals],[1,2]);
-  assert.equal(p.goals,0);assert.equal(p.assists,3);assert(p.assistsProvider);
+  const correction=facts.find(x=>x.id===p.id&&x.field==="goals");
+  if(correction){assert.equal(correction.old,0);assert.equal(correction.new,3);assert.equal(p.goals,3);assert(correction.reason.includes("UEFA 기술보고서"));}else assert.equal(p.goals,0);
+  assert.equal(p.assists,3);assert(p.assistsProvider);
  }
  if(s==="2016-17"){
   const m=fixture("uel-2016-17-172"),p=d.players.find(p=>p.id==="uel-2016-17-manutd-chrissmalling");

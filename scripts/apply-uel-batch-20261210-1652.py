@@ -1,4 +1,4 @@
-import copy, json, pathlib, re, subprocess, unicodedata, collections
+import copy, json, pathlib, re, subprocess, unicodedata, collections, os
 from pathlib import Path
 def git(*a): return subprocess.check_output(["git",*a],text=True).strip()
 def run(*a): subprocess.run(a,check=True)
@@ -19,7 +19,9 @@ def read_source(ref,k):
     check(q["competition"]+"-"+q["season"]==k,"identity")
     check(q["status"]=="COMPLETE" and re.search(r"(?im)^STATUS:\s*COMPLETE\b",q["patch"]),"completion")
     return q,blob(ref,p)
-root=load("audit/uel-batch-pinned-input-20261210-1652.json")
+root=load("audit/uel-batch-pinned-input-20261210-1652-remaining.json")
+selected=os.environ["EVAL_SEASON"]
+root["seasons"]={selected:root["seasons"][selected]}
 main=root["main"]
 check(git("rev-parse","origin/main")==main,"main advanced; rebase/revalidate required")
 report={"main":main,"existing":{},"applied":{},"held":{}}
@@ -43,8 +45,8 @@ master=load("data/manager-master.json")
 player_master=load("data/player-master.json")
 tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"]
 top_tiers=set(tiers[:4])
-slots={"CB1":"CB","CB2":"CB","CB-L":"CB","CB-R":"CB","RCB":"CB","LCB":"CB","RM":"RW","LM":"LW","ST1":"ST","ST2":"ST","RST":"ST","LST":"ST","RCM":"CM","LCM":"CM"}
-expected={"4-4-2":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":1,"RW":1,"LW":1,"ST":2},"4-2-3-1":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":1,"CAM":1,"RW":1,"LW":1,"ST":1},"4-3-1-2":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":2,"CAM":1,"ST":2},"4-3-3":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":2,"RW":1,"LW":1,"ST":1}}
+slots={"RWB":"RB","LWB":"LB","CB1":"CB","CB2":"CB","CB-L":"CB","CB-R":"CB","RCB":"CB","LCB":"CB","RM":"RW","LM":"LW","ST1":"ST","ST2":"ST","RST":"ST","LST":"ST","RCM":"CM","LCM":"CM"}
+expected={"3-4-3":{"GK":1,"CB":3,"RB":1,"LB":1,"DM":1,"CM":1,"LW":1,"RW":1,"ST":1},"4-4-2":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":1,"RW":1,"LW":1,"ST":2},"4-2-3-1":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":1,"CAM":1,"RW":1,"LW":1,"ST":1},"4-3-1-2":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":2,"CAM":1,"ST":2},"4-3-3":{"GK":1,"RB":1,"CB":2,"LB":1,"DM":1,"CM":2,"RW":1,"LW":1,"ST":1}}
 def apply(s,q):
     k="uel-"+s; path="data/"+k+".json"; mp="data/managers/"+k+".json"
     raw,sha=read_source(q["sourceCommitSha"],k)
@@ -62,14 +64,14 @@ def apply(s,q):
     check(len(final)==len(q["players"]) and len(adds)==len(q["additions"]),"duplicate source IDs")
     check(set(final)-set(oldids)==set(adds),"missing/extra addition")
     excludes=set(oldids)-set(final)
-    check(excludes==({"uel-2004-05-sporting-cp-mariusniculae"} if s=="2004-05" else {"uel-2010-11-spartak-moskva-nicolaspareja"} if s=="2010-11" else set()),"unexpected exclusions")
+    check(excludes==set(q["exclusions"]),"unexpected exclusions "+str(excludes^set(q["exclusions"])))
     clubmap={c["id"]:c for c in d["clubs"]}
     src="https://github.com/wjdduddlf112/footballarch/blob/"+q["sourceCommitSha"]+"/audit/evaluation-inbox/"+k+".json"
     players=copy.deepcopy(d["players"])
     for p in q["additions"]:
         z=copy.deepcopy(p)
         z.setdefault("nameOriginal",z["name"])
-        z.setdefault("nameKo",z["nameOriginal"])
+        z.setdefault("nameKo",None)
         z.setdefault("clubNameOriginal",clubmap[z["club"]].get("nameOriginal",clubmap[z["club"]].get("name",z["club"])))
         z.setdefault("sources",[src])
         z.setdefault("eligibilityStatus","confirmed_candidate")
@@ -80,8 +82,9 @@ def apply(s,q):
     roles={r["id"]:r for r in q["roles"]}
     for pid,p in pd.items():
         if pid in excludes:
-            if s=="2004-05":
-                p.update({"tier":None,"displayTier":None,"rank":None,"review":"excluded","candidateStatus":"excluded","eligibilityStatus":"not_eligible_final_candidate_slot","finalEvaluationSource":src,"exclusionReason":"Source decision: ST C, no final candidate rank; preserve factual appearances and identity."})
+            if eligible(p):
+                p.update({"tier":None,"displayTier":None,"rank":None,"review":"excluded","candidateStatus":"excluded","eligibilityStatus":"not_eligible_final_candidate_slot","finalEvaluationSource":src,"exclusionReason":q["exclusions"][pid]})
+                if "proposedTier" in p:p["proposedTier"]=None
             continue
         f=final[pid]
         check(p["club"] in d["evaluatedClubs"],"outside eligible club "+pid)
@@ -90,10 +93,13 @@ def apply(s,q):
         if norm(f.get("name")) not in {norm(p.get("name")),norm(p.get("nameOriginal")),norm(p.get("nameKo"))}:
             check(pid in oldids and p.get("born")==oldids[pid].get("born"),"identity mismatch "+pid)
         if pid in roles:
-            check(p.get("role")==roles[pid]["old"],"role conflict "+pid)
+            if pid in oldids: check(p.get("role")==oldids[pid].get("role"),"role conflict "+pid)
+            else: check(p.get("role")==roles[pid]["new"],"addition role conflict "+pid)
             p["role"]=roles[pid]["new"]
         p.update(position=f["position"],tier=f["tier"],displayTier=f["tier"],rank=f["rank"],review="approved",assessmentStatus="final_evaluated",evaluationStatus="approved",rankStatus="independent_final_editorial_order",candidateStatus="approved",finalEvaluationSource=src)
         if "proposedTier" in p:p["proposedTier"]=f["tier"]
+    for fact in q.get("facts",[]):
+        p=pd[fact["id"]];check(p.get(fact["field"])==fact["old"],"fact change conflict");p[fact["field"]]=fact["new"]
     check({p["id"] for p in players if eligible(p)}==set(final),"active candidate set")
     for pos in set(x["position"] for x in final.values()):
         a=sorted([p for p in final.values() if p["position"]==pos],key=lambda p:p["rank"])
@@ -101,7 +107,7 @@ def apply(s,q):
         check(all(p["tier"] in tiers for p in a) and [tiers.index(p["tier"]) for p in a]==sorted(tiers.index(p["tier"]) for p in a),"tier/rank inversion "+pos)
     xi=[]
     for row in q["xi"]:
-        pid=row["id"]; p=pd[pid]; slot=row["slot"]; pos=slots.get(slot,slot)
+        pid=row["id"]; p=pd[pid]; slot=row["slot"]; pos=row.get("position",slots.get(slot,slot))
         if slot=="CM1":pos="DM"
         if slot=="CM2":pos="CM"
         if slot in ("ST-L","ST-R"):pos="ST"
@@ -137,25 +143,34 @@ def apply(s,q):
     for p in players:
         if p["id"] in final:check(fields(p)==fields(final[p["id"]]),"final value mismatch")
     d["players"]=players;d["bestXi"]=xi;d["competitionTopClass"]=q["topClass"]
-    if "legacy" in q: d["worldClass"]=q["legacy"]
+    if "legacy" in q:
+        before_proxy={p["id"] for p in old["players"] if p.get("tier") in ("S","A+")}
+        check(set(d.get("worldClass",[]))==before_proxy,"legacy is not confirmed local S/A+ proxy")
+        d["worldClass"]=q["legacy"]
     if s in ("2004-05","2007-08"):d["worldClass"]=[f["id"] for f in q["players"] if f["tier"] in ("S","A+")]
     if s=="2010-11":
         for row in d["clubFormations"]:
             if row["club"]=="spartak-moskva":row["starters"]=["uel-2010-11-spartak-moskva-marcosrojo" if x=="uel-2010-11-spartak-moskva-nicolaspareja" else x for x in row["starters"]]
     d["meta"].update(status="approved",formation=q["formation"],bestXiNote="Independent final representative formation and Best XI; not an exhaustive modal formation audit.",bestXiReview={"status":"approved","source":src},independentFinalEvaluation={"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"]})
     d["meta"].setdefault("verification",{}).update(finalEvaluatedCandidates=len(final),rankedFinalCandidates=len(final),playerCandidateCount=len(final),bestXiCount=11,approvedPlayerTiers=len(final))
-    d.setdefault("audit",{})["independentFinalEvaluation"]={"status":"approved","source":src,"sourceBlobSha":sha,"activeCandidates":len(final),"excludedCandidates":sorted(excludes)}
+    d.setdefault("audit",{})["independentFinalEvaluation"]={"status":"approved","source":src,"sourceBlobSha":sha,"activeCandidates":len(final),"excludedCandidates":sorted(excludes),"factChanges":q.get("facts",[])}
+    if s=="2017-18":
+        # Restored source candidate is no longer excluded by the provisional candidate audit.
+        a=d.get("audit",{}).get("excludedCandidates")
+        if isinstance(a,list):
+            restored=set(adds)
+            d["audit"]["excludedCandidates"]=[x for x in a if (x if isinstance(x,str) else x.get("id",x.get("playerId"))) not in restored]
     for f in ("matches","clubs","participants","groups","leaguePhase","knockout","qualifiers","evaluatedClubs"):check(d.get(f)==old.get(f),"historical data mutation "+f)
     comps=["premierleague","laliga","seriea","bundesliga","ligue1","ucl","uel","uecl"]
     other={r["id"] for c in comps if c!="uel" for r in central["editions"].get(c+"-"+s,{}).get("rankings",[]) if r["tier"] in top_tiers}
     old_m=other|{r["id"] for r in cur["rankings"] if r["tier"] in top_tiers}
     new_m=other|{r["id"] for r in mrows if r["tier"] in top_tiers}
-    mf={"schema":"football-archive-verified-source-v1","season":s,"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"players":{pid:fields(f) for pid,f in final.items()},"added":sorted(adds),"excluded":sorted(excludes),"historicalPlayerCount":len(old["players"]),"historicalActiveCount":len([p for p in old["players"] if eligible(p)]),"formation":q["formation"],"xi":[[x["tacticalSlot"],x["playerId"]] for x in xi],"managers":[{"id":r["id"],"team":r["team"],"tier":r["tier"],"rank":r["rank"]} for r in mrows],"historicalManagerRankings":cur["rankings"],"managerSourceEligibility":{"status":"pending_independent_world_review","newlyQualified":sorted(new_m-old_m),"formerlyQualified":sorted(old_m-new_m)}}
+    mf={"schema":"football-archive-verified-source-v1","season":s,"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"players":{pid:fields(f) for pid,f in final.items()},"added":sorted(adds),"excluded":sorted(excludes),"historicalPlayerCount":len(old["players"]),"historicalActiveCount":len([p for p in old["players"] if eligible(p)]),"formation":q["formation"],"xi":[[x["tacticalSlot"],x["playerId"]] for x in xi],"managers":[{"id":r["id"],"team":r["team"],"tier":r["tier"],"rank":r["rank"]} for r in mrows],"historicalManagerRankings":cur["rankings"],"factChanges":q.get("facts",[]),"managerSourceEligibility":{"status":"pending_independent_world_review","newlyQualified":sorted(new_m-old_m),"formerlyQualified":sorted(old_m-new_m)}}
     save("audit/evaluation-verified-source/"+k+".json",mf)
     save(path,d)
     central["editions"][k]=dict(cur,status="approved",rankings=mrows)
     if excluded_mgrs:central["editions"][k]["excluded"]=excluded_mgrs
-    if True:
+    if q["localManager"]:
         local["evaluations"]=mrows;save(mp,local)
     report["applied"][k]={"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"players":len(final),"managers":len(mrows),"bestXi":11,"topClass":len(top),"bestManager":mrows[0]["id"]}
     return d,old
@@ -197,13 +212,13 @@ run("node","scripts/build-player-directory.mjs")
 run("node","scripts/build-manager-directory.mjs")
 run("node","scripts/audit-world-candidate-evidence.mjs")
 save("/tmp/uel-batch-application-report-1652.json",report)
-print("PRETEST REPORT",json.dumps(report,ensure_ascii=False),flush=True)
+print("PRETEST REPORT",json.dumps({"existing":len(report["existing"]),"applied":report["applied"],"held":report["held"]},ensure_ascii=False),flush=True)
 run("node","--test","scripts/test-archive-2.mjs","scripts/test-hall-of-fame.mjs","scripts/test-manager-archive.mjs")
-for f in ["audit-global-player-structure","verify-held-same-date-groups","verify-world-integration","verify-uefa-best-xi-completeness","verify-uel-2008-09-2016-17-audit"]:run("node","scripts/"+f+".mjs")
+for f in ["audit-global-player-structure","verify-held-same-date-groups","verify-world-integration","verify-uefa-best-xi-completeness","verify-uel-2008-09-2016-17-audit","verify-uel-2017-18-2025-26-audit"]:run("node","scripts/"+f+".mjs")
 changed=git("diff","--name-only").splitlines()
 for k in changes:
     s=k[4:];q=root["seasons"][s]
     relevant=[p for p in changed if p in ("data/"+k+".json","data/managers/"+k+".json","data/manager-assessments.json","data/world-index.json","data/managers/index.json") or p.startswith("data/players/") or p.startswith("audit/world-candidate-evidence") or p in ("scripts/test-manager-archive.mjs","scripts/uel-historical-patch-core.mjs","scripts/verify-uel-2008-09-2016-17-audit.mjs")] + ["audit/evaluation-verified-source/"+k+".json"]
     rec={"schema":"football-archive-applied-v1","competition":"uel","season":s,"sourceBranch":q["sourceBranch"],"sourcePath":"audit/evaluation-inbox/"+k+".json","sourceBlobSha":q["sourceBlobSha"],"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"status":"APPLIED","changedPaths":relevant,"verificationSummary":dict(report["applied"][k],exactSourceValues=True,rankContinuity=True,eligibleWorldSource=True,existingTests="passed")}
     save("audit/evaluation-applied/"+k+".json",rec)
-print("PASS: actual source changes, existing tests and receipts",json.dumps(report,ensure_ascii=False),flush=True)
+print("PASS: actual source changes, existing tests and receipts",json.dumps(report["applied"],ensure_ascii=False),flush=True)
