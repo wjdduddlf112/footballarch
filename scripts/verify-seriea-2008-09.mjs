@@ -2,6 +2,8 @@
 // node scripts/verify-seriea-2008-09.mjs
 // Passing proves only data constraints, NOT full historical 3-season subjective personal-form verification or live Pages UI.
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2008-09')) {
 const d=JSON.parse(readFileSync("data/seriea-2008-09.json","utf8"));
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -35,3 +37,5 @@ if(d.candidateAudit.leagueTop!==d.players.filter(p=>["S","A+","A0","A-"].include
 const result={pass:errors.length===0,errors,candidateCount:d.players.length,clubCount:clubs.size,currentAppearances:d.players.filter(p=>p.leagueAppearances!==null).length,currentStarts:d.players.filter(p=>p.leagueStarts!==null).length,currentMinutes:d.players.filter(p=>p.leagueMinutes!==null).length,priorBothNumeric:d.players.filter(p=>["2006-07","2007-08"].every(y=>p.threeSeasonReview.records[y].appearances!==null)).length,notes:"Standalone Node check cannot certify 3-year qualitative assessment or actual Pages browser deployment"};
 console.log(JSON.stringify(result,null,2));
 if(errors.length)process.exitCode=1;
+
+}

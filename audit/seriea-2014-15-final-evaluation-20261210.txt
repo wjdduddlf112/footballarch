@@ -1,0 +1,288 @@
+STATUS: COMPLETE
+Football Archive — Serie A 2014-15 독립 최종 평가
+repository: https://github.com/wjdduddlf112/footballarch
+competition: seriea
+season: 2014-15
+baseCommitSha: 082e3dd7f5edc2baf64b464006184e0a726ddecc
+수정 대상: data/seriea-2014-15.json (players, bestXi, meta, positionStatus, candidateAudit); data/managers/seriea-2014-15.json (evaluations); data/manager-assessments.json (editions.seriea-2014-15); data/player-master.json (신규 후보 기존 신원 연결), data/world-index.json (대회 후보 출처만), 관련 파생 인덱스. data/manager-master.json 신원 참조만.
+선수 기존 115/115 평가 완료; 최종 116/116; 유지 33, 변경 82, 추가 1, 제외 0, 미평가 0. 변경 기준 tier/displayTier/rank/position. 감독 6/6; 시즌 evaluations 신규 6, 통합 기존 순위·티어 유지 4, 변경 2, 제외 0, 미평가 0. 각 38경기.
+적격 구단: Juventus, Roma, Lazio (UCL 플레이오프 후 UEL), Fiorentina, Napoli, Sampdoria (Genoa 라이선스 탈락 승계). 2015-16 성적 미반영. 당시 UECL/Intertoto 없음.
+방법: 원본 115명 당해 리그 출전·선발·득점과 확보된 이전 2시즌 기록, 동시대 평가 및 역할을 검토하여 60/30/10 정성 상대평가. 경기력 30/기록 25/전술 20/전문가 15/안정성 10. 누락된 타 리그 이전 시즌 자료 및 전 경기별 포지션 집계는 전수 검증하지 못했으며 수치 발명 없음. 팀 성적 가산 없음. 원본 stats는 별도 검증 없이 변경하지 않음. 명백한 누락 Barzagli만 추가; Maicon은 RB 후보 두 명(Florenzi, Torosidis)과 당해 14경기/11선발 비교 후 정원 밖 유지. Asamoah 장기 부상, Evra와 Padoin의 해당 시즌 역할 및 가용성 우선. 구단 최대 22명, 기존 role 보존. Fiorentina의 RW 3명은 전후반기 Cuadrado/Salah 교체와 별도 3-5-2 오른쪽 윙백 Joaquín 역할 반영(주포지션은 RW로 정규화). 감독 시즌 100%, 국내 기록만 사용.
+전원 확정 평가 (id | name | club | primaryPosition | tier | positionalRank | role):
+seriea-2014-15-juventus-gianluigibuffon | Gianluigi Buffon | juventus | GK | A+ | 1 | starter
+seriea-2014-15-lazio-federicomarchetti | Federico Marchetti | lazio | GK | A- | 2 | starter
+seriea-2014-15-roma-morgandesanctis | Morgan De Sanctis | roma | GK | A- | 3 | starter
+seriea-2014-15-fiorentina-norbertomuraraneto | Norberto Murara Neto | fiorentina | GK | B+ | 4 | starter
+seriea-2014-15-sampdoria-emilianoviviano | Emiliano Viviano | sampdoria | GK | B+ | 5 | starter
+seriea-2014-15-napoli-marianoandujar | Mariano Andújar | napoli | GK | B- | 6 | backup
+seriea-2014-15-napoli-rafaelcabral | Rafael Cabral | napoli | GK | B- | 7 | starter
+seriea-2014-15-sampdoria-sergioromero | Sergio Romero | sampdoria | GK | B- | 8 | backup
+seriea-2014-15-fiorentina-cipriantatarusanu | Ciprian Tătărușanu | fiorentina | GK | C+ | 9 | backup
+seriea-2014-15-lazio-etritberisha | Etrit Berisha | lazio | GK | C+ | 10 | backup
+seriea-2014-15-juventus-marcostorari | Marco Storari | juventus | GK | C+ | 11 | backup
+seriea-2014-15-roma-ukaszskorupski | Łukasz Skorupski | roma | GK | C | 12 | backup
+seriea-2014-15-juventus-leonardobonucci | Leonardo Bonucci | juventus | CB | A+ | 1 | starter
+seriea-2014-15-juventus-giorgiochiellini | Giorgio Chiellini | juventus | CB | A+ | 2 | starter
+seriea-2014-15-lazio-stefandevrij | Stefan de Vrij | lazio | CB | A | 3 | starter
+seriea-2014-15-fiorentina-gonzalorodriguez | Gonzalo Rodríguez | fiorentina | CB | A | 4 | starter
+seriea-2014-15-roma-kostasmanolas | Kostas Manolas | roma | CB | A | 5 | starter
+seriea-2014-15-fiorentina-stefansavic | Stefan Savić | fiorentina | CB | A- | 6 | starter
+seriea-2014-15-juventus-andreabarzagli | Andrea Barzagli | juventus | CB | A- | 7 | backup
+seriea-2014-15-sampdoria-alessioromagnoli | Alessio Romagnoli | sampdoria | CB | B+ | 8 | starter
+seriea-2014-15-napoli-raulalbiol | Raúl Albiol | napoli | CB | B+ | 9 | starter
+seriea-2014-15-roma-davideastori | Davide Astori | roma | CB | B+ | 10 | backup
+seriea-2014-15-fiorentina-josemariabasanta | José María Basanta | fiorentina | CB | B+ | 11 | backup
+seriea-2014-15-sampdoria-matiassilvestre | Matías Silvestre | sampdoria | CB | B+ | 12 | starter
+seriea-2014-15-roma-mapouyangambiwa | Mapou Yanga-Mbiwa | roma | CB | B+ | 13 | starter
+seriea-2014-15-napoli-kalidoukoulibaly | Kalidou Koulibaly | napoli | CB | B | 14 | starter
+seriea-2014-15-juventus-angeloogbonna | Angelo Ogbonna | juventus | CB | B | 15 | backup
+seriea-2014-15-sampdoria-danielegastaldello | Daniele Gastaldello | sampdoria | CB | B | 16 | backup
+seriea-2014-15-napoli-miguelbritos | Miguel Britos | napoli | CB | B | 17 | backup
+seriea-2014-15-lazio-mauriciodossantosnascimento | Maurício dos Santos Nascimento | lazio | CB | B- | 18 | backup
+seriea-2014-15-lazio-lorikcana | Lorik Cana | lazio | CB | B- | 19 | starter
+seriea-2014-15-juventus-patriceevra | Patrice Evra | juventus | LB | A- | 1 | starter
+seriea-2014-15-napoli-faouzighoulam | Faouzi Ghoulam | napoli | LB | B+ | 2 | starter
+seriea-2014-15-fiorentina-manuelpasqual | Manuel Pasqual | fiorentina | LB | B+ | 3 | backup
+seriea-2014-15-lazio-stefanradu | Ștefan Radu | lazio | LB | B+ | 4 | starter
+seriea-2014-15-fiorentina-marcosalonso | Marcos Alonso | fiorentina | LB | B+ | 5 | starter
+seriea-2014-15-roma-joseholebas | José Holebas | roma | LB | B | 6 | starter
+seriea-2014-15-sampdoria-vascoregini | Vasco Regini | sampdoria | LB | B | 7 | starter
+seriea-2014-15-juventus-simonepadoin | Simone Padoin | juventus | LB | B- | 8 | backup
+seriea-2014-15-lazio-edsonbraafheid | Edson Braafheid | lazio | LB | B- | 9 | backup
+seriea-2014-15-napoli-ivanstrinic | Ivan Strinić | napoli | LB | C+ | 10 | backup
+seriea-2014-15-sampdoria-djamelmesbah | Djamel Mesbah | sampdoria | LB | C+ | 11 | backup
+seriea-2014-15-roma-ashleycole | Ashley Cole | roma | LB | C+ | 12 | backup
+seriea-2014-15-juventus-stephanlichtsteiner | Stephan Lichtsteiner | juventus | RB | A | 1 | starter
+seriea-2014-15-roma-alessandroflorenzi | Alessandro Florenzi | roma | RB | A- | 2 | starter
+seriea-2014-15-lazio-dusanbasta | Dušan Basta | lazio | RB | A- | 3 | starter
+seriea-2014-15-sampdoria-lorenzodesilvestri | Lorenzo De Silvestri | sampdoria | RB | B+ | 4 | starter
+seriea-2014-15-napoli-christianmaggio | Christian Maggio | napoli | RB | B+ | 5 | starter
+seriea-2014-15-roma-vasilistorosidis | Vasilis Torosidis | roma | RB | B | 6 | backup
+seriea-2014-15-fiorentina-nenadtomovic | Nenad Tomović | fiorentina | RB | B | 7 | backup
+seriea-2014-15-juventus-martincaceres | Martín Cáceres | juventus | RB | B | 8 | backup
+seriea-2014-15-lazio-luispedrocavanda | Luis Pedro Cavanda | lazio | RB | B- | 9 | backup
+seriea-2014-15-napoli-juancamilozuniga | Juan Camilo Zúñiga | napoli | RB | C+ | 10 | backup
+seriea-2014-15-sampdoria-fabriziocacciatore | Fabrizio Cacciatore | sampdoria | RB | C+ | 11 | backup
+seriea-2014-15-juventus-claudiomarchisio | Claudio Marchisio | juventus | DM | A+ | 1 | starter
+seriea-2014-15-juventus-andreapirlo | Andrea Pirlo | juventus | DM | A | 2 | backup
+seriea-2014-15-lazio-lucasbiglia | Lucas Biglia | lazio | DM | A | 3 | starter
+seriea-2014-15-roma-danielederossi | Daniele De Rossi | roma | DM | A- | 4 | starter
+seriea-2014-15-fiorentina-davidpizarro | David Pizarro | fiorentina | DM | A- | 5 | starter
+seriea-2014-15-sampdoria-angelopalombo | Angelo Palombo | sampdoria | DM | B+ | 6 | starter
+seriea-2014-15-roma-seydoukeita | Seydou Keita | roma | DM | B+ | 7 | backup
+seriea-2014-15-napoli-davidlopezsilva | David López Silva | napoli | DM | B+ | 8 | starter
+seriea-2014-15-napoli-gokhaninler | Gökhan İnler | napoli | DM | B+ | 9 | backup
+seriea-2014-15-fiorentina-milanbadelj | Milan Badelj | fiorentina | DM | B | 10 | backup
+seriea-2014-15-napoli-jorginho | Jorginho | napoli | DM | B | 11 | starter
+seriea-2014-15-lazio-cristianledesma | Cristian Ledesma | lazio | DM | B- | 12 | backup
+seriea-2014-15-juventus-paulpogba | Paul Pogba | juventus | CM | A+ | 1 | starter
+seriea-2014-15-roma-radjanainggolan | Radja Nainggolan | roma | CM | A+ | 2 | starter
+seriea-2014-15-juventus-arturovidal | Arturo Vidal | juventus | CM | A+ | 3 | starter
+seriea-2014-15-lazio-marcoparolo | Marco Parolo | lazio | CM | A | 4 | starter
+seriea-2014-15-roma-miralempjanic | Miralem Pjanić | roma | CM | A | 5 | starter
+seriea-2014-15-fiorentina-borjavalero | Borja Valero | fiorentina | CM | A | 6 | starter
+seriea-2014-15-fiorentina-matiasfernandez | Matías Fernández | fiorentina | CM | A- | 7 | starter
+seriea-2014-15-sampdoria-pedroobiang | Pedro Obiang | sampdoria | CM | B+ | 8 | starter
+seriea-2014-15-lazio-senadlulic | Senad Lulić | lazio | CM | B+ | 9 | starter
+seriea-2014-15-fiorentina-albertoaquilani | Alberto Aquilani | fiorentina | CM | B+ | 10 | backup
+seriea-2014-15-napoli-jonathandeguzman | Jonathan de Guzmán | napoli | CM | B | 11 | backup
+seriea-2014-15-sampdoria-alfredduncan | Alfred Duncan | sampdoria | CM | B | 12 | starter
+seriea-2014-15-sampdoria-afriyieacquah | Afriyie Acquah | sampdoria | CM | B | 13 | backup
+seriea-2014-15-lazio-danilocataldi | Danilo Cataldi | lazio | CM | B- | 14 | backup
+seriea-2014-15-juventus-stefanosturaro | Stefano Sturaro | juventus | CM | B- | 15 | backup
+seriea-2014-15-sampdoria-lucarizzo | Luca Rizzo | sampdoria | CM | C+ | 16 | backup
+seriea-2014-15-napoli-marekhamsik | Marek Hamšík | napoli | CAM | A | 1 | starter
+seriea-2014-15-fiorentina-josipilicic | Josip Iličić | fiorentina | CAM | A- | 2 | backup
+seriea-2014-15-lazio-stefanomauri | Stefano Mauri | lazio | CAM | A- | 3 | backup
+seriea-2014-15-juventus-robertopereyra | Roberto Pereyra | juventus | CAM | B+ | 4 | starter
+seriea-2014-15-sampdoria-robertosoriano | Roberto Soriano | sampdoria | CAM | B+ | 5 | starter
+seriea-2014-15-lazio-felipeanderson | Felipe Anderson | lazio | LW | A | 1 | starter
+seriea-2014-15-napoli-driesmertens | Dries Mertens | napoli | LW | A- | 2 | starter
+seriea-2014-15-roma-ademljajic | Adem Ljajić | roma | LW | B+ | 3 | starter
+seriea-2014-15-roma-gervinho | Gervinho | roma | LW | B+ | 4 | backup
+seriea-2014-15-napoli-lorenzoinsigne | Lorenzo Insigne | napoli | LW | B+ | 5 | backup
+seriea-2014-15-lazio-keitabalde | Keita Baldé | lazio | LW | B- | 6 | backup
+seriea-2014-15-fiorentina-juanmanuelvargas | Juan Manuel Vargas | fiorentina | LW | B- | 7 | starter
+seriea-2014-15-lazio-antoniocandreva | Antonio Candreva | lazio | RW | A+ | 1 | starter
+seriea-2014-15-napoli-josecallejon | José Callejón | napoli | RW | A | 2 | starter
+seriea-2014-15-fiorentina-juancuadrado | Juan Cuadrado | fiorentina | RW | A | 3 | starter
+seriea-2014-15-napoli-manologabbiadini | Manolo Gabbiadini | napoli | RW | A- | 4 | backup
+seriea-2014-15-fiorentina-mohamedsalah | Mohamed Salah | fiorentina | RW | B+ | 5 | backup
+seriea-2014-15-fiorentina-joaquinsanchez | Joaquín Sánchez | fiorentina | RW | B+ | 6 | starter
+seriea-2014-15-roma-juanmanueliturbe | Juan Manuel Iturbe | roma | RW | B- | 7 | starter
+seriea-2014-15-roma-victoribarbo | Víctor Ibarbo | roma | RW | C+ | 8 | backup
+seriea-2014-15-juventus-carlostevez | Carlos Tevez | juventus | ST | S | 1 | starter
+seriea-2014-15-napoli-gonzalohiguain | Gonzalo Higuaín | napoli | ST | A+ | 2 | starter
+seriea-2014-15-lazio-miroslavklose | Miroslav Klose | lazio | ST | A | 3 | starter
+seriea-2014-15-roma-francescototti | Francesco Totti | roma | ST | A- | 4 | starter
+seriea-2014-15-sampdoria-edercitadinmartins | Éder Citadin Martins | sampdoria | ST | A- | 5 | starter
+seriea-2014-15-juventus-fernandollorente | Fernando Llorente | juventus | ST | B+ | 6 | starter
+seriea-2014-15-juventus-alvaromorata | Álvaro Morata | juventus | ST | B+ | 7 | backup
+seriea-2014-15-lazio-filiporevic | Filip Đorđević | lazio | ST | B+ | 8 | backup
+seriea-2014-15-fiorentina-khoumababacar | Khouma Babacar | fiorentina | ST | B | 9 | backup
+seriea-2014-15-roma-mattiadestro | Mattia Destro | roma | ST | B | 10 | backup
+seriea-2014-15-napoli-duvanzapata | Duván Zapata | napoli | ST | B | 11 | backup
+seriea-2014-15-sampdoria-luismuriel | Luis Muriel | sampdoria | ST | B | 12 | backup
+seriea-2014-15-sampdoria-stefanookaka | Stefano Okaka | sampdoria | ST | B | 13 | starter
+seriea-2014-15-fiorentina-mariogomez | Mario Gómez | fiorentina | ST | B- | 14 | starter
+변경 목록 (id | name | old position/tier/displayTier/rank -> new position/tier/displayTier/rank):
+seriea-2014-15-roma-morgandesanctis | Morgan De Sanctis | GK/B+/B+/3 -> GK/A-/A-/3
+seriea-2014-15-napoli-marianoandujar | Mariano Andújar | GK/B/B0/7 -> GK/B-/B-/6
+seriea-2014-15-napoli-rafaelcabral | Rafael Cabral | GK/B/B0/6 -> GK/B-/B-/7
+seriea-2014-15-sampdoria-sergioromero | Sergio Romero | GK/B/B0/8 -> GK/B-/B-/8
+seriea-2014-15-fiorentina-cipriantatarusanu | Ciprian Tătărușanu | GK/B/B0/9 -> GK/C+/C+/9
+seriea-2014-15-lazio-etritberisha | Etrit Berisha | GK/B-/B-/10 -> GK/C+/C+/10
+seriea-2014-15-juventus-marcostorari | Marco Storari | GK/B-/B-/11 -> GK/C+/C+/11
+seriea-2014-15-roma-ukaszskorupski | Łukasz Skorupski | GK/C/C0/12 -> GK/C/C/12
+seriea-2014-15-lazio-stefandevrij | Stefan de Vrij | CB/A/A0/3 -> CB/A/A/3
+seriea-2014-15-fiorentina-gonzalorodriguez | Gonzalo Rodríguez | CB/A/A0/4 -> CB/A/A/4
+seriea-2014-15-roma-kostasmanolas | Kostas Manolas | CB/A/A0/5 -> CB/A/A/5
+seriea-2014-15-fiorentina-stefansavic | Stefan Savić | CB/A/A0/6 -> CB/A-/A-/6
+seriea-2014-15-sampdoria-alessioromagnoli | Alessio Romagnoli | CB/A-/A-/7 -> CB/B+/B+/8
+seriea-2014-15-napoli-raulalbiol | Raúl Albiol | CB/B+/B+/8 -> CB/B+/B+/9
+seriea-2014-15-roma-davideastori | Davide Astori | CB/B+/B+/13 -> CB/B+/B+/10
+seriea-2014-15-fiorentina-josemariabasanta | José María Basanta | CB/B+/B+/10 -> CB/B+/B+/11
+seriea-2014-15-sampdoria-matiassilvestre | Matías Silvestre | CB/B+/B+/11 -> CB/B+/B+/12
+seriea-2014-15-roma-mapouyangambiwa | Mapou Yanga-Mbiwa | CB/B+/B+/12 -> CB/B+/B+/13
+seriea-2014-15-napoli-kalidoukoulibaly | Kalidou Koulibaly | CB/B+/B+/9 -> CB/B/B/14
+seriea-2014-15-juventus-angeloogbonna | Angelo Ogbonna | CB/B/B0/15 -> CB/B/B/15
+seriea-2014-15-sampdoria-danielegastaldello | Daniele Gastaldello | CB/B/B0/16 -> CB/B/B/16
+seriea-2014-15-napoli-miguelbritos | Miguel Britos | CB/B/B0/14 -> CB/B/B/17
+seriea-2014-15-lazio-mauriciodossantosnascimento | Maurício dos Santos Nascimento | CB/B/B0/18 -> CB/B-/B-/18
+seriea-2014-15-lazio-lorikcana | Lorik Cana | CB/B/B0/17 -> CB/B-/B-/19
+seriea-2014-15-napoli-faouzighoulam | Faouzi Ghoulam | LB/B+/B+/5 -> LB/B+/B+/2
+seriea-2014-15-lazio-stefanradu | Ștefan Radu | LB/B+/B+/2 -> LB/B+/B+/4
+seriea-2014-15-fiorentina-marcosalonso | Marcos Alonso | LB/B+/B+/4 -> LB/B+/B+/5
+seriea-2014-15-roma-joseholebas | José Holebas | LB/B/B0/6 -> LB/B/B/6
+seriea-2014-15-sampdoria-vascoregini | Vasco Regini | LB/B/B0/7 -> LB/B/B/7
+seriea-2014-15-juventus-simonepadoin | Simone Padoin | LB/B/B0/8 -> LB/B-/B-/8
+seriea-2014-15-napoli-ivanstrinic | Ivan Strinić | LB/B-/B-/12 -> LB/C+/C+/10
+seriea-2014-15-sampdoria-djamelmesbah | Djamel Mesbah | LB/B-/B-/10 -> LB/C+/C+/11
+seriea-2014-15-roma-ashleycole | Ashley Cole | LB/B-/B-/11 -> LB/C+/C+/12
+seriea-2014-15-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB/A/A0/1 -> RB/A/A/1
+seriea-2014-15-lazio-dusanbasta | Dušan Basta | RB/B+/B+/3 -> RB/A-/A-/3
+seriea-2014-15-roma-vasilistorosidis | Vasilis Torosidis | RB/B/B0/8 -> RB/B/B/6
+seriea-2014-15-fiorentina-nenadtomovic | Nenad Tomović | RB/B/B0/7 -> RB/B/B/7
+seriea-2014-15-juventus-martincaceres | Martín Cáceres | RB/B/B0/9 -> RB/B/B/8
+seriea-2014-15-lazio-luispedrocavanda | Luis Pedro Cavanda | RB/B-/B-/10 -> RB/B-/B-/9
+seriea-2014-15-napoli-juancamilozuniga | Juan Camilo Zúñiga | RB/B-/B-/12 -> RB/C+/C+/10
+seriea-2014-15-sampdoria-fabriziocacciatore | Fabrizio Cacciatore | RB/B-/B-/11 -> RB/C+/C+/11
+seriea-2014-15-juventus-andreapirlo | Andrea Pirlo | DM/A/A0/3 -> DM/A/A/2
+seriea-2014-15-lazio-lucasbiglia | Lucas Biglia | DM/A/A0/2 -> DM/A/A/3
+seriea-2014-15-roma-seydoukeita | Seydou Keita | DM/B+/B+/8 -> DM/B+/B+/7
+seriea-2014-15-napoli-davidlopezsilva | David López Silva | DM/B+/B+/7 -> DM/B+/B+/8
+seriea-2014-15-napoli-gokhaninler | Gökhan İnler | DM/B/B0/10 -> DM/B+/B+/9
+seriea-2014-15-fiorentina-milanbadelj | Milan Badelj | DM/B+/B+/9 -> DM/B/B/10
+seriea-2014-15-napoli-jorginho | Jorginho | CM/B+/B+/11 -> DM/B/B/11
+seriea-2014-15-lazio-cristianledesma | Cristian Ledesma | DM/B/B0/12 -> DM/B-/B-/12
+seriea-2014-15-juventus-arturovidal | Arturo Vidal | CM/A/A0/3 -> CM/A+/A+/3
+seriea-2014-15-lazio-marcoparolo | Marco Parolo | CM/A/A0/4 -> CM/A/A/4
+seriea-2014-15-roma-miralempjanic | Miralem Pjanić | CM/A/A0/5 -> CM/A/A/5
+seriea-2014-15-fiorentina-borjavalero | Borja Valero | CM/A/A0/6 -> CM/A/A/6
+seriea-2014-15-fiorentina-matiasfernandez | Matías Fernández | CM/B+/B+/9 -> CM/A-/A-/7
+seriea-2014-15-sampdoria-pedroobiang | Pedro Obiang | CM/B+/B+/7 -> CM/B+/B+/8
+seriea-2014-15-lazio-senadlulic | Senad Lulić | CM/B+/B+/8 -> CM/B+/B+/9
+seriea-2014-15-napoli-jonathandeguzman | Jonathan de Guzmán | CM/B/B0/12 -> CM/B/B/11
+seriea-2014-15-sampdoria-alfredduncan | Alfred Duncan | CM/B/B0/13 -> CM/B/B/12
+seriea-2014-15-sampdoria-afriyieacquah | Afriyie Acquah | DM/B/B0/11 -> CM/B/B/13
+seriea-2014-15-lazio-danilocataldi | Danilo Cataldi | CM/B/B0/15 -> CM/B-/B-/14
+seriea-2014-15-juventus-stefanosturaro | Stefano Sturaro | CM/B/B0/16 -> CM/B-/B-/15
+seriea-2014-15-sampdoria-lucarizzo | Luca Rizzo | CM/B/B0/14 -> CM/C+/C+/16
+seriea-2014-15-napoli-marekhamsik | Marek Hamšík | CAM/A/A0/1 -> CAM/A/A/1
+seriea-2014-15-juventus-robertopereyra | Roberto Pereyra | CAM/B+/B+/5 -> CAM/B+/B+/4
+seriea-2014-15-sampdoria-robertosoriano | Roberto Soriano | CAM/B+/B+/4 -> CAM/B+/B+/5
+seriea-2014-15-lazio-felipeanderson | Felipe Anderson | LW/A+/A+/1 -> LW/A/A/1
+seriea-2014-15-napoli-josecallejon | José Callejón | RW/A/A0/2 -> RW/A/A/2
+seriea-2014-15-fiorentina-juancuadrado | Juan Cuadrado | RW/A-/A-/3 -> RW/A/A/3
+seriea-2014-15-napoli-manologabbiadini | Manolo Gabbiadini | RW/B+/B+/5 -> RW/A-/A-/4
+seriea-2014-15-fiorentina-mohamedsalah | Mohamed Salah | RW/A-/A-/4 -> RW/B+/B+/5
+seriea-2014-15-fiorentina-joaquinsanchez | Joaquín Sánchez | RB/B+/B+/6 -> RW/B+/B+/6
+seriea-2014-15-roma-juanmanueliturbe | Juan Manuel Iturbe | RW/B-/B-/6 -> RW/B-/B-/7
+seriea-2014-15-roma-victoribarbo | Víctor Ibarbo | RW/C+/C+/7 -> RW/C+/C+/8
+seriea-2014-15-lazio-miroslavklose | Miroslav Klose | ST/A-/A-/3 -> ST/A/A/3
+seriea-2014-15-sampdoria-edercitadinmartins | Éder Citadin Martins | ST/A-/A-/6 -> ST/A-/A-/5
+seriea-2014-15-juventus-fernandollorente | Fernando Llorente | ST/B+/B+/7 -> ST/B+/B+/6
+seriea-2014-15-juventus-alvaromorata | Álvaro Morata | ST/A-/A-/5 -> ST/B+/B+/7
+seriea-2014-15-fiorentina-khoumababacar | Khouma Babacar | ST/B+/B+/9 -> ST/B/B/9
+seriea-2014-15-roma-mattiadestro | Mattia Destro | ST/B/B0/12 -> ST/B/B/10
+seriea-2014-15-napoli-duvanzapata | Duván Zapata | ST/B/B0/11 -> ST/B/B/11
+seriea-2014-15-sampdoria-luismuriel | Luis Muriel | ST/B/B0/13 -> ST/B/B/12
+seriea-2014-15-sampdoria-stefanookaka | Stefano Okaka | ST/B/B0/10 -> ST/B/B/13
+포지션 변경 및 역할:
+seriea-2014-15-napoli-jorginho: CM -> DM
+seriea-2014-15-sampdoria-afriyieacquah: DM -> CM
+seriea-2014-15-fiorentina-joaquinsanchez: RB -> RW
+Joaquín: 오른쪽 측면 공격/3-5-2 RWB, 왼쪽도 소화; 일반적인 RB 아님. Jorginho: double pivot의 깊은 배급 담당 DM. Acquah: 역동적인 중앙 미드필더 CM. Florenzi는 시즌 후반 RB 전환 및 다기능 인정; Éder는 다이아몬드 투톱/왼쪽 이동 ST 유지.
+추가 후보 데이터: {"id":"seriea-2014-15-juventus-andreabarzagli","name":"Andrea Barzagli","nameKo":"안드레아 바르찰리","nameOriginal":"Andrea Barzagli","originalName":"Andrea Barzagli","born":"1981-05-08","club":"juventus","clubId":"juventus","clubName":"Juventus Football Club","clubNameOriginal":"Juventus Football Club","position":"CB","originalTacticalRole":"right centre-back","role":"backup","leagueAppearances":10,"leagueStarts":9,"starts":9,"leagueMinutes":768,"leagueGoals":0,"leagueAssists":0,"statsScope":"2014-15 Serie A domestic league; StatMuse minutes convention","sources":["https://www.statmuse.com/fc/ask/barzagli-appearences-in-serie-a","https://fbref.com/en/players/7c0000fd/Andrea-Barzagli","https://www.calciotel.it/calciatore/barzagli-andrea/11392/2014"],"tier":"A-","displayTier":"A-","rank":7,"review":"approved","threeSeasonReview":{"assessmentSeasons":["2012-13","2013-14","2014-15"],"records":{"2012-13":{"club":"Juventus Football Club","appearances":34,"goals":0},"2013-14":{"club":"Juventus Football Club","appearances":26,"goals":0},"2014-15":{"club":"Juventus Football Club","appearances":10,"starts":9,"minutes":768,"goals":0}}}}
+기존 신원 seriea-2013-14-juventus-andreabarzagli와 연결. 제외 없음.
+감독 확정 (id | name | team | rank | tier | matches | bestManager | tactic | reason):
+m-club-7edca8e137c8c932 | Stefano Pioli | lazio | 1 | S | 38 | true | 4-3-3 Attacking 24, 4-2-3-1 9, 4-1-4-1 3, 4-3-1-2 1, 3-4-3 1 | 전년 9위 수준 전력에서 69점·71득점 3위. Biglia 중심 배급, Parolo의 박스 침투, Candreva/Anderson의 폭과 압박으로 기대치를 크게 초과.
+m-club-5f099aa04d24b865 | Massimiliano Allegri | juventus | 2 | S | 38 | false | 4-3-1-2 19, 3-5-2 flat 15, 3-4-1-2 1, 3-5-2 1, 4-3-2-1 1, 4-3-3 Attacking 1 | 87점·72득점·24실점, 17점 차. Conte 체제의 안정성을 유지하면서 3백과 4-3-1-2를 유연하게 운용; Marchisio의 깊은 역할과 Pereyra 활용. 전력 우위를 감안해 Pioli 다음.
+m-club-289cb3de6a67f0c3 | Siniša Mihajlović | sampdoria | 3 | A+ | 38 | false | 4-3-3 Attacking 17, 4-3-1-2 15, 4-2-3-1 3, 4-4-2 Diamond 2, 3-4-1-2 1 | 56점 7위, 13승 17무 8패. 제한된 자원, 조직적 압박과 빠른 전환, Gabbiadini 이적 이후 공격 조정. 무승부 과다와 후반기 하락으로 상위 둘과 구분.
+m-club-0cd8e948df55f6bc | Vincenzo Montella | fiorentina | 4 | A | 38 | false | 3-5-2 flat 15, 4-3-3 Attacking 12, 4-3-1-2 4, 4-3-2-1 3, 4-4-2 Diamond 1, 3-5-2 1, 3-4-2-1 1, 4-1-4-1 1 | 64점 4위. Rossi 부재·Gomez 부상 및 Cuadrado 이탈에도 3백/4백 전환, 측면 재배치와 Salah 적응. 수비 기복 존재.
+m-club-09ed24bf1978051d | Rudi Garcia | roma | 5 | B+ | 38 | false | 4-3-3 Attacking 32, 4-1-4-1 3, 4-2-3-1 2, 4-3-1-2 1 | 70점 2위, 31실점. 전반기 압박과 수비 안정성은 좋았으나 후반 공격 정체, 13무 및 54득점으로 전력 대비 우승 경쟁력 부족.
+m-club-3c642ee6594eb715 | Rafael Benítez | napoli | 6 | B | 38 | false | 4-2-3-1 37, 4-4-1-1 1 | 63점 5위. 4-2-3-1의 공격 전개로 70득점, 그러나 54실점·11패 및 수비 전환 관리 미흡으로 기대한 UCL권 실패.
+기존 통합 감독 변경: m-club-7edca8e137c8c932 2/S/false -> 1/S/true; m-club-5f099aa04d24b865 1/S/true -> 2/S/false. 시즌 evaluations 6명과 edition rankings 동일한 확정값; status approved, finalDecision true. World Manager 변경 금지.
+대표 포메이션: 4-3-3 (적격팀 경기별 228팀 출전 중 4-3-3 Attacking 86회로 최빈, 4-2-3-1 51회, 4-3-1-2 40회).
+Best XI (slot | playerId | name | actual primaryPosition):
+GK | seriea-2014-15-juventus-gianluigibuffon | Gianluigi Buffon | GK
+CB-R | seriea-2014-15-juventus-leonardobonucci | Leonardo Bonucci | CB
+CB-L | seriea-2014-15-juventus-giorgiochiellini | Giorgio Chiellini | CB
+LB | seriea-2014-15-juventus-patriceevra | Patrice Evra | LB
+RB | seriea-2014-15-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB
+DM | seriea-2014-15-juventus-claudiomarchisio | Claudio Marchisio | DM
+CM-L | seriea-2014-15-juventus-paulpogba | Paul Pogba | CM
+CM-R | seriea-2014-15-roma-radjanainggolan | Radja Nainggolan | CM
+LW | seriea-2014-15-lazio-felipeanderson | Felipe Anderson | LW
+RW | seriea-2014-15-lazio-antoniocandreva | Antonio Candreva | RW
+ST | seriea-2014-15-juventus-carlostevez | Carlos Tevez | ST
+Best XI 중원 Marchisio 단독 DM, Pogba 좌측 및 Nainggolan 우측 CM; 서비스 슬롯이 DM/CM/CAM이면 Nainggolan을 전술상 우측 CM에 해당하는 레이아웃 슬롯에 배치하되 primaryPosition CM 보존. Bonucci 우측·Chiellini 좌측 CB. Best Manager: m-club-7edca8e137c8c932 | Stefano Pioli.
+Competition Top Class 38 -> 40; 최종 S/A+/A/A- 전원 후보.
+Top Class/World Collection 대회 출처 신규 편입:
+seriea-2014-15-roma-morgandesanctis | Morgan De Sanctis | B+ -> A-
+seriea-2014-15-juventus-andreabarzagli | Andrea Barzagli | NEW -> A-
+seriea-2014-15-lazio-dusanbasta | Dušan Basta | B+ -> A-
+seriea-2014-15-fiorentina-matiasfernandez | Matías Fernández | B+ -> A-
+seriea-2014-15-napoli-manologabbiadini | Manolo Gabbiadini | B+ -> A-
+Top Class/World Collection 이 대회 출처 자격 해제:
+seriea-2014-15-sampdoria-alessioromagnoli | Alessio Romagnoli | A- -> B+
+seriea-2014-15-fiorentina-mohamedsalah | Mohamed Salah | A- -> B+
+seriea-2014-15-juventus-alvaromorata | Álvaro Morata | A- -> B+
+World 후보 자격은 이 대회 출처 기준으로만 갱신; 다른 대회 자격 보존, 기존 World 평가/World Best XI/Hall of Fame/World Manager 독립 확정값 수정 금지. 대회 티어는 A/B/C로 표준화하고 독립 worldTier 저장 방식은 변경하지 않음.
+핵심 판단: Buffon은 3시즌 꾸준한 위치선정·박스 지배와 동료 선정 최우수 GK로 A+; De Sanctis 직전 두 시즌의 안정성과 Marchetti 현 시즌 선방을 A-로. Bonucci의 후방 배급과 수비 가용성 최우선, Chiellini의 대인·커버 및 이전 시즌 안정성, de Vrij의 Lazio 수비 개선과 네덜란드 리그 맥락 고려 A. Barzagli는 장기 부상으로 10경기였지만 복귀 경기력과 직전 26/34경기 핵심 CB 기여를 반영 A-. Romagnoli는 한 시즌 급성장에도 이전 표본 작아 B+. Evra는 직전 Manchester United 주전 경험 및 안정적 측면 수비로 A-; Ghoulam/Alonso는 성장 단계. Basta는 Udinese에서의 안정성과 Lazio 측면 역할을 A-로 상향. Marchisio 35경기와 전술 중심성 A+, Pirlo 20경기 및 직전 두 시즌 최고급 조율 A; Biglia의 안정적 보호 및 전개 A, De Rossi 당해 기복으로 A-. Pogba 26경기 8골과 이전 36경기 7골, Nainggolan 35경기 압박/전진과 동시대 평가, Vidal 28경기 7골 및 이전 두 시즌 11/10골의 양방향 기여를 A+. Parolo 34경기 10골, 이전 Parma 36경기 8골 A. Pjanic의 리그 공동 최다 도움 10개와 기복 A. Mati Fernandez 동시대 평점 및 창조성 A-. Hamšík 35경기 7골과 직전 두 시즌 기여 A, Mauri 9골 및 Ilicic 8골 A-. Felipe Anderson 10골 돌파와 창조성은 탁월하지만 직전 시즌 13경기 무득점 및 당해 23선발을 고려 A; Candreva 10골/공동 최다 도움 10개, 이전 시즌 12/6골 A+. Callejon 38경기 11골/직전 15골 A. Cuadrado 17경기 4골, 이전 32경기 11골과 36경기 5골 A; Gabbiadini 이적 전 13경기 7골 포함 전체 33경기 15골 A-. Salah 반시즌 16경기 6골, Chelsea 출전 제한을 반영 B+ (이후 경력 미사용). Tevez 32경기 20골 및 직전 34경기 19골, 압박·연계·결정력 S. Higuain 37경기 18골 및 직전 17골 A+. Klose 13골과 박스 움직임 A, Totti의 창조 및 이전 8/12골 A-. Morata 11선발 8골, 이전 Real Madrid 로테이션, 유럽 경기 미가산 B+. Llorente 25선발 7골과 직전 16골, 연계 B+. Gomez 4골과 부상 이전 Bayern 활약을 감안 B-; Okaka의 전방 경합과 낮은 득점 B. 감독 Pioli는 자원 대비 성장과 공격 전술 우위로 Allegri보다 근소하게 앞섬; AIC는 Allegri를 선정했으나 독립 평가의 기대치 요소 반영.
+실제 확인한 공동 자료 URL:
+https://www.ansa.it/english/news/2015/06/18/soccer-uefa-okays-europe-licences-for-lazio-sampdoria_caf2623d-867a-46f2-83c8-b82c7e0c0e31.html
+https://www.rsssf.org/tablesi/ital2015.html
+https://www.uefa.com/news-media/news/0222-0e911a56873f-7c485bfbeae0-1000--season-review-italy/
+https://www.theguardian.com/football/blog/2015/jun/10/the-bandinis-2015-an-utterly-exhaustive-review-of-the-serie-a-season
+https://www.worldsoccer.com/world-soccer-latest/italy-2014-15-review-of-the-season-363261
+https://www.eurosport.it/calcio/serie-a/2015-2016/serie-a-top-11-2014-15-votata-dai-giocatori-dominio-della-juventus_sto5028838/story.shtml
+https://thehardtackle.com/2015/serie-a-team-of-the-season/
+https://www.gazzetta.it/calcio/fantanews/24-12-2014/i-migliori-10-serie-a-anno-dopo-l-unica-conferma-tevez-fantacalcio-magic-100309745052.shtml
+https://www.gazzetta.it/calcio/fantanews/27-05-2015/fantacalcio-ecco-oscar-serie-a-vota-qui-nomination-magic-tevez-toni-buffon-bidone-110999604969.shtml
+https://www.gazzetta.it/calcio/fantanews/24-12-2014/fantacalcio-serie-a-nuovi-media-voto-vincono-sportiello-keita-magic-100310850577.shtml
+https://fbref.com/en/comps/11/2014-2015/stats/2014-2015-Serie-A-Stats
+https://fbref.com/en/comps/11/2013-2014/stats/2013-2014-Serie-A-Stats
+https://fbref.com/en/comps/11/2012-2013/stats/2012-2013-Serie-A-Stats
+https://fbref.com/en/squads/cf74a709/2014-2015/Roma-Stats
+https://fbref.com/en/squads/421387cf/2014-2015/c11/Fiorentina-Stats-Serie-A
+https://fbref.com/en/squads/e0652b02/2014-2015/c11/Juventus-Stats-Serie-A
+https://www.gazzetta.it/Calcio/Serie-A/Fiorentina/18-12-2014/fiorentina-montella-da-fiducia-basanta-c-cuadrado-joaquin-100261805882.shtml
+https://firenze.repubblica.it/sport/2015/01/16/news/fiorentina_verso_il_terzo_posto_con_il_chievo_si_chiede_continuit-105064870/
+https://calcio.fanpage.it/juventus-fiorentina-diretta-live-33a-giornata-serie-a-2014-2015/
+https://www.chiesaditotti.com/2016/8/29/12506898/where-will-alessandro-florenzi-play-this-season
+https://bleacherreport.com/articles/2313307-complete-report-card-for-as-roma-in-2014
+https://www.football-napoli.net/Fixtures-and-Results/Napoli/2014-15/Serie-A/
+https://www.sampdoria.it/en/match/serie-a-tim-20142015-sampdoria-sassuolo/
+https://www.statmuse.com/fc/ask/barzagli-appearences-in-serie-a
+https://fbref.com/en/players/7c0000fd/Andrea-Barzagli
+https://www.calciotel.it/calciatore/barzagli-andrea/11392/2014
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/seriea-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/seriea-2013-14.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/managers/seriea-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/docs/FOOTBALL_ARCHIVE_2.md
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영. 3. 관련 데이터 동기화. 4. 기존 정상 데이터와 다른 대회 평가 보호. 5. 데이터 정합성·티어·순위·Best XI·감독 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 확인. 재평가 금지.

@@ -1,6 +1,8 @@
 // Structural integrity only. Not proof of independent 3-season performance or fixture-modal positions.
 import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from 'node:fs';
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2016-17')) {
 const d=JSON.parse(readFileSync('data/seriea-2016-17.json','utf8'));
 const players=d.players||[],err=[],ok=(v,m)=>{if(!v)err.push(m)};
 const clubs=['juventus','roma','napoli','atalanta','lazio','milan'];
@@ -72,3 +74,5 @@ for(const [z,count] of Object.entries(expectedFormation.napoli))ok(xi.filter(x=>
 ok(!players.some(x=>x.nameOriginal==='Alisson'), 'Roma GK Alisson 0 league games must be excluded');
 if(err.length){console.error('FAILED: '+err.join('\n'));process.exit(1)}
 console.log('PASS: 2016-17 Serie A, 6 actual UEFA clubs, 106 players, 66 starter slots, 40 backups, dates and current-year numeric fields, 10 position rank groups, 50 individualized top evaluations, 11 unique 4-3-3 Best XI. Qualitative independent three-season audit not claimed.');
+
+}

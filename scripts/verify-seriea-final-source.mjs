@@ -1,0 +1,58 @@
+// Independent final editorial evaluations are verified against the pinned source manifest,
+// not the obsolete draft nominations. Approval state is intentionally separate.
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {strict as assert} from 'node:assert';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const ordered=x=>Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b)));
+export function verifyFinalSerieA(season){
+ const eid='seriea-'+season;
+ const d=read('data/'+eid+'.json'), path='audit/evaluation-verified-source/'+eid+'.json';
+ const final=d.meta?.independentFinalEvaluation;
+ if(!final && !existsSync(path))return false;
+ assert.equal(final?.status,'complete_independent_review',eid+' missing final marker');
+ const m=read(path);
+ assert.equal(m.schema,'football-archive-final-source-verification-v1');
+ assert.equal(m.season,season);
+ assert.match(m.sourceBlobSha,/^[0-9a-f]{40}$/);
+ assert.match(m.sourceCommitSha,/^[0-9a-f]{40}$/);
+ assert.equal(final.sourceBlobSha,m.sourceBlobSha);
+ assert.equal(m.sourceAudit,'audit/'+eid+'-final-evaluation-20261210.txt');
+ assert.equal(hash(m.sourceAudit),m.auditSha256,'source audit digest');
+ assert.equal(d.meta.leagueId,'seriea');
+ assert.equal(d.meta.season,season);
+ assert.equal(d.meta.formation,m.formation);
+ assert.deepEqual(d.qualifiers,m.qualifiers,'UEFA qualification');
+ assert.deepEqual(d.standings,m.standings,'standings');
+ const p=d.players, ids=new Set(p.map(x=>x.id)), clubs=new Set(d.qualifiers.map(x=>x.club));
+ assert.equal(ids.size,p.length,'unique IDs');
+ assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born)).size,p.length,'unique season identities');
+ assert.equal(p.length,Object.keys(m.players).length);
+ assert.equal(p.length,d.meta.candidateCount);
+ assert.equal(p.length,final.evaluated);
+ assert.equal(final.added,m.added.length);assert.equal(final.excluded,m.removed.length);
+ assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
+ const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
+ const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
+ for(const x of p){
+  assert(clubs.has(x.club),x.id+' eligible club');assert(positions.includes(x.position),x.id+' position');
+  assert(tiers.includes(x.tier),x.id+' tier');assert.equal(x.proposedTier,x.tier);
+  assert(Number.isInteger(x.rank)&&x.rank>0,x.id+' rank');
+  assert(x.nameOriginal&&x.nameKo&&/^\d{4}-\d{2}-\d{2}$/.test(x.born),x.id+' identity');
+  const facts=m.newFacts[x.id]??m.oldFacts[x.id];assert(facts,x.id+' missing source facts');
+  for(const [k,v] of Object.entries(facts))assert.deepEqual(x[k]??null,v??null,x.id+' '+k);
+ }
+ for(const pos of positions){const ranks=p.filter(x=>x.position===pos).map(x=>x.rank).sort((a,b)=>a-b);assert.deepEqual(ranks,ranks.map((_,i)=>i+1),pos+' sequential ranks');}
+ for(const id of m.added)assert(ids.has(id),id+' missing addition');
+ for(const id of m.removed)assert(!ids.has(id),id+' excluded candidate');
+ assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
+ assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi,'exact Best XI');
+ for(const x of d.bestXi){assert(ids.has(x.playerId));assert.equal(x.displayPosition,m.xiDisplay[x.playerId]);assert.equal(x.actualPosition,p.find(y=>y.id===x.playerId).position);}
+ const managers=read('data/managers/'+eid+'.json'), e=managers.evaluations;
+ assert.deepEqual(e.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),m.managers,'exact managers and Best Manager');
+ assert.equal(e.filter(x=>x.bestManager).length,1);
+ assert.deepEqual(read('data/manager-assessments.json').editions[eid].rankings,e,'manager archive parity');
+ console.log('PASS '+eid+' independent final source: '+p.length+' players, '+e.length+' managers, 11 XI; approval unchanged.');
+ return true;
+}

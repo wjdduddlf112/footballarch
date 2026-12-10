@@ -1,0 +1,251 @@
+STATUS: COMPLETE
+Competition: seriea | Season: 2012-13 | Repository: https://github.com/wjdduddlf112/footballarch | Base main: 082e3dd7f5edc2baf64b464006184e0a726ddecc
+실제 수정 대상: data/seriea-2012-13.json; data/managers/seriea-2012-13.json (evaluations만 신규, matches 보존); data/manager-assessments.json (editions['seriea-2012-13']만 대체); data/player-master.json 및 data/club-careers.json (신규 ID와 관련 연결만 기존 규칙에 따라 동기화); data/world-index.json 및 data/world-candidate-ratings.json.gz (Competition 자격/연계 메타데이터만, 통합 평가값 불변). data/manager-master.json 신원 대조만.
+범위: UCL Juventus Napoli Milan; UEL Fiorentina Udinese Lazio. Lazio는 Coppa Italia 우승으로 자격 취득, Roma 제외. Udinese는 예선 탈락했으나 실제 참가. 당시 Intertoto/UECL 없음.
+선수 기존 102/102명 평가 완료, 신규 2명 포함 최종 104/104명. 유지 30명, 변경 72명, 추가 2명, 제외 0명, 미평가 0명. 감독 적격 6/6명, 기존 시즌 평가 배열 신규 6명, 통합 초안 유지/변경 여부는 아래 기존값 대조, 단기 대행 제외 2명, 미평가 0명.
+최종 티어 분포: {"A+":10,"A":15,"A-":10,"B+":23,"C+":9,"C":5,"B":18,"B-":9,"S":5}.
+방법/한계: 2012-13/2011-12/2010-11 60/30/10 정성 가중. 기준 파일의 세 시즌 출전·선발·득점 및 당시 역할 전수 검토, 당대 Sky/Guardian 결산·AIC 선정·공통 기록과 축구 지식으로 포지션 상대 순위 결정. 원자료의 과거 시즌 일부 공란 및 일부 공급자 차이가 존재하며 개별 모든 경기 평점·포지션 모드를 재검증하지 않았다. 출전 기록의 명백한 오류가 아닌 한 원자료 자체 수정하지 않음. 당시 유럽 진출과 팀 성적 선수 티어 직접 가산 없음. 데이터 부족 자체를 개인 부진으로 처리하지 않았으며 합성 수치 없음. 순위는 주포지션 내부 연속 순위.
+전체 최종 평가 (ID | 이름 | 주포지션 | 티어 | 순위)
+seriea-2012-13-juventus-gianluigibuffon | Gianluigi Buffon | GK | A+ | 1
+seriea-2012-13-lazio-federicomarchetti | Federico Marchetti | GK | A+ | 2
+seriea-2012-13-napoli-morgandesanctis | Morgan De Sanctis | GK | A | 3
+seriea-2012-13-milan-christianabbiati | Christian Abbiati | GK | A- | 4
+seriea-2012-13-udinese-zeljkobrkic | Željko Brkić | GK | B+ | 5
+seriea-2012-13-fiorentina-emilianoviviano | Emiliano Viviano | GK | B+ | 6
+seriea-2012-13-juventus-marcostorari | Marco Storari | GK | C+ | 7
+seriea-2012-13-milan-marcoamelia | Marco Amelia | GK | C+ | 8
+seriea-2012-13-udinese-danielepadelli | Daniele Padelli | GK | C | 9
+seriea-2012-13-fiorentina-neto | Neto | GK | C | 10
+seriea-2012-13-lazio-albanobizzarri | Albano Bizzarri | GK | C | 11
+seriea-2012-13-napoli-antoniorosati | Antonio Rosati | GK | C | 12
+seriea-2012-13-juventus-andreabarzagli | Andrea Barzagli | CB | A+ | 1
+seriea-2012-13-juventus-giorgiochiellini | Giorgio Chiellini | CB | A+ | 2
+seriea-2012-13-juventus-leonardobonucci | Leonardo Bonucci | CB | A | 3
+seriea-2012-13-napoli-hugocampagnaro | Hugo Campagnaro | CB | A | 4
+seriea-2012-13-fiorentina-gonzalorodriguez | Gonzalo Rodríguez | CB | A | 5
+seriea-2012-13-udinese-medhibenatia | Medhi Benatia | CB | A- | 6
+seriea-2012-13-udinese-danilo | Danilo | CB | A- | 7
+seriea-2012-13-udinese-mauriziodomizzi | Maurizio Domizzi | CB | B+ | 8
+seriea-2012-13-napoli-paolocannavaro | Paolo Cannavaro | CB | B+ | 9
+seriea-2012-13-fiorentina-stefansavic | Stefan Savić | CB | B+ | 10
+seriea-2012-13-lazio-giuseppebiava | Giuseppe Biava | CB | B+ | 11
+seriea-2012-13-milan-philippemexes | Philippe Mexès | CB | B+ | 12
+seriea-2012-13-milan-cristianzapata | Cristián Zapata | CB | B+ | 13
+seriea-2012-13-napoli-alessandrogamberini | Alessandro Gamberini | CB | B | 14
+seriea-2012-13-fiorentina-facundoroncaglia | Facundo Roncaglia | CB | B | 15
+seriea-2012-13-fiorentina-nenadtomovic | Nenad Tomović | CB | B | 16
+seriea-2012-13-napoli-miguelbritos | Miguel Britos | CB | B | 17
+seriea-2012-13-lazio-andredias | André Dias | CB | B | 18
+seriea-2012-13-juventus-martincaceres | Martín Cáceres | CB | B | 19
+seriea-2012-13-lazio-michaelciani | Michaël Ciani | CB | B- | 20
+seriea-2012-13-udinese-thomasheurtaux | Thomas Heurtaux | CB | B- | 21
+seriea-2012-13-milan-marioyepes | Mario Yepes | CB | C+ | 22
+seriea-2012-13-juventus-kwadwoasamoah | Kwadwo Asamoah | LB | A | 1
+seriea-2012-13-fiorentina-manuelpasqual | Manuel Pasqual | LB | A | 2
+seriea-2012-13-napoli-juancamilozuniga | Juan Camilo Zúñiga | LB | A- | 3
+seriea-2012-13-napoli-pabloarmero | Pablo Armero | LB | B+ | 4
+seriea-2012-13-lazio-stefanradu | Ștefan Radu | LB | B+ | 5
+seriea-2012-13-milan-kevinconstant | Kevin Constant | LB | B | 6
+seriea-2012-13-udinese-giovannipasquale | Giovanni Pasquale | LB | B- | 7
+seriea-2012-13-udinese-gabrielsilva | Gabriel Silva | LB | B- | 8
+seriea-2012-13-juventus-paolodeceglie | Paolo De Ceglie | LB | C+ | 9
+seriea-2012-13-fiorentina-juancuadrado | Juan Cuadrado | RB | A+ | 1
+seriea-2012-13-napoli-christianmaggio | Christian Maggio | RB | A | 2
+seriea-2012-13-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB | A | 3
+seriea-2012-13-udinese-dusanbasta | Dušan Basta | RB | A- | 4
+seriea-2012-13-milan-ignazioabate | Ignazio Abate | RB | B+ | 5
+seriea-2012-13-milan-mattiadesciglio | Mattia De Sciglio | RB | B+ | 6
+seriea-2012-13-juventus-mauricioisla | Mauricio Isla | RB | B | 7
+seriea-2012-13-lazio-abdoulaykonko | Abdoulay Konko | RB | B | 8
+seriea-2012-13-napoli-giandomenicomesto | Giandomenico Mesto | RB | B- | 9
+seriea-2012-13-fiorentina-romulo | Rômulo | RB | C+ | 10
+seriea-2012-13-lazio-luispedrocavanda | Luis Pedro Cavanda | RB | C+ | 11
+seriea-2012-13-udinese-marcodavidefaraoni | Marco Davide Faraoni | RB | C | 12
+seriea-2012-13-juventus-andreapirlo | Andrea Pirlo | DM | S | 1
+seriea-2012-13-fiorentina-davidpizarro | David Pizarro | DM | A+ | 2
+seriea-2012-13-milan-riccardomontolivo | Riccardo Montolivo | DM | A | 3
+seriea-2012-13-napoli-valonbehrami | Valon Behrami | DM | A | 4
+seriea-2012-13-lazio-cristianledesma | Cristian Ledesma | DM | A- | 5
+seriea-2012-13-udinese-allan | Allan | DM | B+ | 6
+seriea-2012-13-milan-massimoambrosini | Massimo Ambrosini | DM | B | 7
+seriea-2012-13-udinese-emmanuelagyemangbadu | Emmanuel Agyemang-Badu | DM | B- | 8
+seriea-2012-13-lazio-ogenyionazi | Ogenyi Onazi | DM | C+ | 9
+seriea-2012-13-juventus-arturovidal | Arturo Vidal | CM | S | 1
+seriea-2012-13-fiorentina-borjavalero | Borja Valero | CM | A+ | 2
+seriea-2012-13-juventus-claudiomarchisio | Claudio Marchisio | CM | A+ | 3
+seriea-2012-13-napoli-gokhaninler | Gökhan Inler | CM | A | 4
+seriea-2012-13-fiorentina-albertoaquilani | Alberto Aquilani | CM | A- | 5
+seriea-2012-13-napoli-blerimdzemaili | Blerim Džemaili | CM | B+ | 6
+seriea-2012-13-udinese-robertopereyra | Roberto Pereyra | CM | B+ | 7
+seriea-2012-13-juventus-paulpogba | Paul Pogba | CM | B+ | 8
+seriea-2012-13-lazio-alvarogonzalez | Álvaro González | CM | B+ | 9
+seriea-2012-13-udinese-giampieropinzi | Giampiero Pinzi | CM | B | 10
+seriea-2012-13-milan-antonionocerino | Antonio Nocerino | CM | B | 11
+seriea-2012-13-udinese-andrealazzari | Andrea Lazzari | CM | B | 12
+seriea-2012-13-milan-mathieuflamini | Mathieu Flamini | CM | B- | 13
+seriea-2012-13-fiorentina-giuliomigliaccio | Giulio Migliaccio | CM | B- | 14
+seriea-2012-13-milan-sulleymuntari | Sulley Muntari | CM | B- | 15
+seriea-2012-13-napoli-marekhamsik | Marek Hamšík | CAM | S | 1
+seriea-2012-13-lazio-hernanes | Hernanes | CAM | A+ | 2
+seriea-2012-13-lazio-stefanomauri | Stefano Mauri | CAM | B+ | 3
+seriea-2012-13-milan-stephanelshaarawy | Stephan El Shaarawy | LW | A | 1
+seriea-2012-13-lazio-senadlulic | Senad Lulić | LW | B+ | 2
+seriea-2012-13-milan-robinho | Robinho | LW | B | 3
+seriea-2012-13-lazio-antoniocandreva | Antonio Candreva | RW | A | 1
+seriea-2012-13-milan-kevinprinceboateng | Kevin-Prince Boateng | RW | B+ | 2
+seriea-2012-13-milan-mbayeniang | M'Baye Niang | RW | C+ | 3
+seriea-2012-13-napoli-edinsoncavani | Edinson Cavani | ST | S | 1
+seriea-2012-13-udinese-antoniodinatale | Antonio Di Natale | ST | S | 2
+seriea-2012-13-lazio-miroslavklose | Miroslav Klose | ST | A+ | 3
+seriea-2012-13-fiorentina-stevanjovetic | Stevan Jovetić | ST | A | 4
+seriea-2012-13-milan-mariobalotelli | Mario Balotelli | ST | A | 5
+seriea-2012-13-milan-giampaolopazzini | Giampaolo Pazzini | ST | A- | 6
+seriea-2012-13-fiorentina-ademljajic | Adem Ljajić | ST | A- | 7
+seriea-2012-13-udinese-luismuriel | Luis Muriel | ST | A- | 8
+seriea-2012-13-juventus-mirkovucinic | Mirko Vučinić | ST | B+ | 9
+seriea-2012-13-juventus-sebastiangiovinco | Sebastian Giovinco | ST | B+ | 10
+seriea-2012-13-napoli-goranpandev | Goran Pandev | ST | B+ | 11
+seriea-2012-13-juventus-fabioquagliarella | Fabio Quagliarella | ST | B | 12
+seriea-2012-13-napoli-lorenzoinsigne | Lorenzo Insigne | ST | B | 13
+seriea-2012-13-fiorentina-lucatoni | Luca Toni | ST | B | 14
+seriea-2012-13-lazio-sergiofloccari | Sergio Floccari | ST | B | 15
+seriea-2012-13-udinese-maicosuel | Maicosuel | ST | C+ | 16
+
+변경 선수 (ID | 이름 | 기존 position/tier/rank -> 확정 position/tier/rank)
+seriea-2012-13-lazio-federicomarchetti | Federico Marchetti | GK/A/2 -> GK/A+/2
+seriea-2012-13-napoli-morgandesanctis | Morgan De Sanctis | GK/A/4 -> GK/A/3
+seriea-2012-13-milan-christianabbiati | Christian Abbiati | GK/A/3 -> GK/A-/4
+seriea-2012-13-juventus-marcostorari | Marco Storari | GK/B/9 -> GK/C+/7
+seriea-2012-13-milan-marcoamelia | Marco Amelia | GK/B/7 -> GK/C+/8
+seriea-2012-13-udinese-danielepadelli | Daniele Padelli | GK/B/8 -> GK/C/9
+seriea-2012-13-fiorentina-neto | Neto | GK/B-/10 -> GK/C/10
+seriea-2012-13-lazio-albanobizzarri | Albano Bizzarri | GK/B-/11 -> GK/C/11
+seriea-2012-13-napoli-antoniorosati | Antonio Rosati | GK/B-/12 -> GK/C/12
+seriea-2012-13-juventus-leonardobonucci | Leonardo Bonucci | CB/A+/4 -> CB/A/3
+seriea-2012-13-napoli-hugocampagnaro | Hugo Campagnaro | CB/B+/13 -> CB/A/4
+seriea-2012-13-fiorentina-gonzalorodriguez | Gonzalo Rodríguez | CB/A+/3 -> CB/A/5
+seriea-2012-13-udinese-danilo | Danilo | CB/A/5 -> CB/A-/7
+seriea-2012-13-udinese-mauriziodomizzi | Maurizio Domizzi | CB/B+/12 -> CB/B+/8
+seriea-2012-13-napoli-paolocannavaro | Paolo Cannavaro | CB/B+/8 -> CB/B+/9
+seriea-2012-13-fiorentina-stefansavic | Stefan Savić | CB/B+/7 -> CB/B+/10
+seriea-2012-13-milan-philippemexes | Philippe Mexès | CB/B+/9 -> CB/B+/12
+seriea-2012-13-milan-cristianzapata | Cristián Zapata | CB/B+/10 -> CB/B+/13
+seriea-2012-13-napoli-alessandrogamberini | Alessandro Gamberini | CB/B+/15 -> CB/B/14
+seriea-2012-13-fiorentina-facundoroncaglia | Facundo Roncaglia | CB/B+/14 -> CB/B/15
+seriea-2012-13-fiorentina-nenadtomovic | Nenad Tomović | CB/B+/16 -> CB/B/16
+seriea-2012-13-napoli-miguelbritos | Miguel Britos | CB/B/19 -> CB/B/17
+seriea-2012-13-juventus-martincaceres | Martín Cáceres | CB/B+/17 -> CB/B/19
+seriea-2012-13-lazio-michaelciani | Michaël Ciani | CB/B/21 -> CB/B-/20
+seriea-2012-13-udinese-thomasheurtaux | Thomas Heurtaux | CB/B/22 -> CB/B-/21
+seriea-2012-13-milan-marioyepes | Mario Yepes | CB/B/20 -> CB/C+/22
+seriea-2012-13-juventus-kwadwoasamoah | Kwadwo Asamoah | LB/A/2 -> LB/A/1
+seriea-2012-13-fiorentina-manuelpasqual | Manuel Pasqual | LB/A+/1 -> LB/A/2
+seriea-2012-13-napoli-juancamilozuniga | Juan Camilo Zúñiga | LB/A/3 -> LB/A-/3
+seriea-2012-13-milan-kevinconstant | Kevin Constant | LB/B+/4 -> LB/B/6
+seriea-2012-13-udinese-giovannipasquale | Giovanni Pasquale | LB/B/6 -> LB/B-/7
+seriea-2012-13-udinese-gabrielsilva | Gabriel Silva | LB/B/7 -> LB/B-/8
+seriea-2012-13-juventus-paolodeceglie | Paolo De Ceglie | LB/B-/8 -> LB/C+/9
+seriea-2012-13-udinese-dusanbasta | Dušan Basta | RB/A-/5 -> RB/A-/4
+seriea-2012-13-milan-ignazioabate | Ignazio Abate | RB/B+/7 -> RB/B+/5
+seriea-2012-13-milan-mattiadesciglio | Mattia De Sciglio | RB/A/4 -> RB/B+/6
+seriea-2012-13-juventus-mauricioisla | Mauricio Isla | RB/B/9 -> RB/B/7
+seriea-2012-13-lazio-abdoulaykonko | Abdoulay Konko | RB/B+/6 -> RB/B/8
+seriea-2012-13-napoli-giandomenicomesto | Giandomenico Mesto | RB/B/10 -> RB/B-/9
+seriea-2012-13-fiorentina-romulo | Rômulo | RB/B+/8 -> RB/C+/10
+seriea-2012-13-lazio-luispedrocavanda | Luis Pedro Cavanda | RB/B-/11 -> RB/C+/11
+seriea-2012-13-udinese-marcodavidefaraoni | Marco Davide Faraoni | RB/B-/12 -> RB/C/12
+seriea-2012-13-fiorentina-davidpizarro | David Pizarro | DM/A/2 -> DM/A+/2
+seriea-2012-13-milan-riccardomontolivo | Riccardo Montolivo | DM/A/4 -> DM/A/3
+seriea-2012-13-napoli-valonbehrami | Valon Behrami | DM/A/3 -> DM/A/4
+seriea-2012-13-lazio-cristianledesma | Cristian Ledesma | DM/A-/6 -> DM/A-/5
+seriea-2012-13-udinese-allan | Allan | DM/A/5 -> DM/B+/6
+seriea-2012-13-udinese-emmanuelagyemangbadu | Emmanuel Agyemang-Badu | DM/B/8 -> DM/B-/8
+seriea-2012-13-lazio-ogenyionazi | Ogenyi Onazi | DM/B/9 -> DM/C+/9
+seriea-2012-13-fiorentina-albertoaquilani | Alberto Aquilani | CM/B+/6 -> CM/A-/5
+seriea-2012-13-napoli-blerimdzemaili | Blerim Džemaili | CM/B+/8 -> CM/B+/6
+seriea-2012-13-udinese-robertopereyra | Roberto Pereyra | CM/A/5 -> CM/B+/7
+seriea-2012-13-juventus-paulpogba | Paul Pogba | CM/B+/9 -> CM/B+/8
+seriea-2012-13-lazio-alvarogonzalez | Álvaro González | CM/B+/7 -> CM/B+/9
+seriea-2012-13-udinese-giampieropinzi | Giampiero Pinzi | CM/B/13 -> CM/B/10
+seriea-2012-13-milan-antonionocerino | Antonio Nocerino | CM/B/12 -> CM/B/11
+seriea-2012-13-udinese-andrealazzari | Andrea Lazzari | CM/B/11 -> CM/B/12
+seriea-2012-13-milan-mathieuflamini | Mathieu Flamini | CM/B+/10 -> CM/B-/13
+seriea-2012-13-fiorentina-giuliomigliaccio | Giulio Migliaccio | CM/B/15 -> CM/B-/14
+seriea-2012-13-milan-sulleymuntari | Sulley Muntari | CM/B/14 -> CM/B-/15
+seriea-2012-13-lazio-stefanomauri | Stefano Mauri | CAM/B+/4 -> CAM/B+/3
+seriea-2012-13-napoli-edinsoncavani | Edinson Cavani | ST/S/2 -> ST/S/1
+seriea-2012-13-udinese-antoniodinatale | Antonio Di Natale | ST/S/1 -> ST/S/2
+seriea-2012-13-milan-giampaolopazzini | Giampaolo Pazzini | ST/A/6 -> ST/A-/6
+seriea-2012-13-fiorentina-ademljajic | Adem Ljajić | ST/A/7 -> ST/A-/7
+seriea-2012-13-udinese-luismuriel | Luis Muriel | ST/A/8 -> ST/A-/8
+seriea-2012-13-napoli-goranpandev | Goran Pandev | CAM/B+/3 -> ST/B+/11
+seriea-2012-13-juventus-fabioquagliarella | Fabio Quagliarella | ST/B+/12 -> ST/B/12
+seriea-2012-13-napoli-lorenzoinsigne | Lorenzo Insigne | CAM/B+/5 -> ST/B/13
+seriea-2012-13-fiorentina-lucatoni | Luca Toni | ST/B+/11 -> ST/B/14
+seriea-2012-13-lazio-sergiofloccari | Sergio Floccari | ST/B/14 -> ST/B/15
+seriea-2012-13-udinese-maicosuel | Maicosuel | ST/B/13 -> ST/C+/16
+포지션 변경: Pandev와 Insigne CAM -> ST. Napoli의 3-4-1-2/3-5-1-1에서 Pandev와 Insigne는 Cavani 옆 또는 뒤의 지원 공격수로 경쟁; Hamsik이 주 공격형 미드필더. Pandev starter, Insigne backup 유지; role description은 second/support striker로 변경. De Sciglio는 좌우 모두 출전했으며 자연스러운 우측과 기록상 기존 RB를 유지(모달 좌우 불확실). Asamoah는 현재 LWB, Cuadrado는 현재 RWB; 이전 시즌 다른 포지션은 평가 근거이지 현재 주포지션 변경 이유가 아님. Boateng의 우측 공격수/중앙 혼용과 Maicosuel의 지원 공격수는 기존 분류 유지. Napoli 대표 전술은 3-4-1-2 (두 ST 중 지원 ST 1명, CAM Hamsik, LWB/RWB), 시즌 전체 포메이션 3-5-2 유지.
+신규 후보 데이터 (각각 해당 등록 ID로 생성; 기존 선수마스터에 동일 이름/생년월일이면 연결, 별도 중복 인물 생성 금지; 통계 FBref 기준)
+{"id":"seriea-2012-13-napoli-pabloarmero","name":"Pablo Armero","nameOriginal":"Pablo Armero","nameKo":"파블로 아르메로","born":"1986-11-02","club":"napoli","clubId":"napoli","clubName":"SSC Napoli","position":"LB","originalTacticalRole":"left wing-back deputy","role":"backup","leagueAppearances":15,"leagueStarts":4,"leagueMinutes":584,"leagueGoals":0,"leagueAssists":3,"sources":["https://fbref.com/en/squads/d48ad4ff/2012-2013/c11/Napoli-Stats-Serie-A","https://www.bdfutbol.com/en/j/j97629.html","https://fbref.com/en/players/afabf74e/"],"tier":"B+","displayTier":"B+","rank":4,"statsScope":"2012-13 Serie A club-specific FBref","review":"approved"}
+{"id":"seriea-2012-13-milan-mbayeniang","name":"M'Baye Niang","nameOriginal":"M'Baye Niang","nameKo":"음바예 니앙","born":"1994-12-19","club":"milan","clubId":"milan","clubName":"AC Milan","position":"RW","originalTacticalRole":"right forward / alternative centre-forward","role":"backup","leagueAppearances":20,"leagueStarts":9,"leagueMinutes":873,"leagueGoals":0,"leagueAssists":null,"sources":["https://fbref.com/en/players/2054d037/","https://www.corriere.it/sport/speciali/2012/campionato/seriea/risultati_classifiche/giocatori/giocatore_m%27baye_niang_19941219.shtml","https://www.repubblica.it/sport/calcio/serie-a/milan/2013/01/21/news/metamorfosi_tattica-50986367/"],"tier":"C+","displayTier":"C+","rank":3,"statsScope":"2012-13 Serie A club-specific FBref","review":"approved"}
+Armero: 겨울 Napoli 합류 15경기 4선발, 3도움, Udinese 전반기 10경기 및 2010-12 Udinese의 LWB 활약 반영. Napoli의 비어 있는 Zuniga 백업 슬롯. BDFutbol 569분과 FBref 584분 차이는 공급자 차이, 신규 row는 FBref 기준. Udinese 후보 LB 두 명은 이미 등록되어 있으므로 이 시즌 Armero 이중 추가 금지. Niang: 20경기 9선발, 무득점, Caen의 이전 제한적 표본을 반영; Milan 우측 공격수 로테이션 명백 누락, 자연스러운 중앙 공격수 겸임. 부적격 기존 후보 없음. 정원 채우기 위한 신규 선수단 전수 구축 없음.
+
+감독 최종 평가 (ID | club | 이름 | 티어 | 순위 | 리그 직접 배정 경기 | 근거)
+m-club-0cd8e948df55f6bc | fiorentina | Vincenzo Montella | S | 1 | 38 | 21승 7무 10패, 70점 4위, 전년 13위에서 재편. Pizarro–Valero–Aquilani 기술형 중원과 스리백/4-3-3의 유연성으로 기대치 대비 가장 탁월. Sky·Guardian 동시대 감독 선정.
+m-club-4770499b6bde5b87 | juventus | Antonio Conte | A+ | 2 | 23 | 시즌 총괄 감독; 전체 87점 71득점 24실점. 스리백과 압박, Pirlo 중심 빌드업, 우수한 전력 운용. 직접 벤치 23경기 16승 4무 3패; 징계 중 대행 15경기 별도 기록 보존.
+m-club-4bdb73a378d56441 | udinese | Francesco Guidolin | A+ | 3 | 38 | 18승 12무 8패, 66점 5위. Handanovic·Asamoah·Isla 이탈 후 3-5-1-1 재구축, Di Natale 중심과 젊은 선수 성장, 마지막 8연승. 자원 대비 높게 평가.
+m-club-81d7c7f080359fd8 | napoli | Walter Mazzarri | A+ | 4 | 38 | 23승 9무 6패, 78점 2위, 73득점. Lavezzi 이탈에도 3-4-1-2/3-5-1-1 전환과 Hamsik·Cavani 역할 확립, 측면 폭과 빠른 전환. 우수한 성과.
+m-club-5f099aa04d24b865 | milan | Massimiliano Allegri | A | 5 | 38 | 21승 9무 8패, 72점 3위. Ibrahimovic·Thiago Silva 이탈, 초반 부진 후 4-3-3 정착 및 El Shaarawy·Balotelli 활용으로 회복. 초반 시행착오 반영.
+m-fjelstul-319 | lazio | Vladimir Petković | B+ | 6 | 38 | 18승 7무 13패, 61점 7위. 4-1-4-1/4-2-3-1, Hernanes·Candreva 활용, 전반기 경쟁력에도 후반기 하락. Coppa Italia 우승은 자격 확인에만 사용하고 리그 성과에 가산하지 않음.
+감독 통합 기존 -> 최종: Montella A+/2 -> S/1; Conte S/1 -> A+/2; Guidolin A/4 -> A+/3; Mazzarri A+/3 -> A+/4; Allegri A/5 유지; Petković B+/6 유지. 시즌 evaluations 배열 6명 신규, 통합 rankings 4명 변경 2명 유지, bestManager 플래그 Montella만 true. 제외: m-club-aab6ba38987c1a7b Massimo Carrera Juventus 7경기, m-club-c70cbd2b010cadb1 Angelo Alessio Juventus 8경기. 단기 대행 및 11경기 미달, match attribution 유지. World Manager 평가 변경 금지.
+
+대표 포메이션: 3-5-2 (공격형 왼쪽 mezzala 포함, 이탈리아의 실제 스리백·윙백 구조).
+최종 Best XI (position | tactical slot | ID | 이름 | primary)
+GK | GK | seriea-2012-13-juventus-gianluigibuffon | Gianluigi Buffon | primary=GK
+CB | RCB | seriea-2012-13-juventus-andreabarzagli | Andrea Barzagli | primary=CB
+CB | CB | seriea-2012-13-juventus-leonardobonucci | Leonardo Bonucci | primary=CB
+CB | LCB | seriea-2012-13-juventus-giorgiochiellini | Giorgio Chiellini | primary=CB
+LB | LWB | seriea-2012-13-juventus-kwadwoasamoah | Kwadwo Asamoah | primary=LB
+RB | RWB | seriea-2012-13-fiorentina-juancuadrado | Juan Cuadrado | primary=RB
+DM | DM | seriea-2012-13-juventus-andreapirlo | Andrea Pirlo | primary=DM
+CM | RCM | seriea-2012-13-juventus-arturovidal | Arturo Vidal | primary=CM
+CM | LCM | seriea-2012-13-napoli-marekhamsik | Marek Hamšík | primary=CAM
+ST | ST | seriea-2012-13-napoli-edinsoncavani | Edinson Cavani | primary=ST
+ST | ST | seriea-2012-13-udinese-antoniodinatale | Antonio Di Natale | primary=ST
+Best Manager: m-club-0cd8e948df55f6bc | Vincenzo Montella | fiorentina | S | 1.
+XI rationale: Buffon의 3년 안정성, 우측 Barzagli와 좌측 Chiellini 사이 Bonucci의 전진 배급, Asamoah 좌측 전진/수비 전환과 Cuadrado 우측 돌파, Pirlo 후방 배급, Vidal 압박·침투, Hamsik은 공격적 LCM/메짤라로 자유 전진(본래 CAM은 변경하지 않음), Cavani의 압박·채널 침투와 Di Natale의 연계·득점. 실제 Napoli의 Hamsik은 중앙 미드필더 겸 공격형 역할 경험이 있어 이 배치에서 창출과 박스 침투 가능. Borja Valero·Marchisio는 강력한 경쟁자이나 Hamsik의 장기 생산성과 현재 영향력을 우선. CB는 순위와 전술 역할 일치, Campagnaro/Gonzalo는 상위 대안. displayPosition은 기존 3-5-2 서비스 호환(CB/CM 중복 가능, 좌우 구분 별도 슬롯).
+Competition Top Class 최종 40명. 신규 진입 2: seriea-2012-13-napoli-hugocampagnaro Hugo Campagnaro; seriea-2012-13-fiorentina-albertoaquilani Alberto Aquilani. 이탈 3: seriea-2012-13-milan-mattiadesciglio Mattia De Sciglio; seriea-2012-13-udinese-allan Allan; seriea-2012-13-udinese-robertopereyra Roberto Pereyra.
+World Collection: 위 진입 ID의 해당 시즌 Serie A 자격 및 competition source를 추가/갱신, 이탈 ID의 해당 Serie A 자격만 제거. 다른 대회 자격이 남아 있으면 후보 유지. 전체 Top Class의 수정된 rank/tier/position source도 일치시킨다. 기존 World Class/World Best XI/Hall of Fame/World Manager 및 통합 worldTier/rank 변경 금지. 역사적 World A0 표기와 이번 competition A는 혼동하지 않음.
+
+주요 판단: Cavani 29골(이전 23/26), Di Natale 23골(이전 23/28), 현재 차이로 Cavani 1위. Pirlo 후방 전개 및 세트피스, Vidal 10골과 압박/볼 탈취, Hamsik 11골과 리그 최상위 도움(공급자 차이 13~14)은 S. Borja Valero 37선발·리그 최고 수준 창출과 Villarreal 이전 활약, Marchisio 6골과 전년도 9골 및 박스 침투 A+. Pizarro는 29경기와 Fiorentina 공격 구조의 중심 및 동시대 상위 평가, 이전 출전 하락 감안 A+. Inler, Behrami의 전개·회수; Montolivo의 재편된 Milan 빌드업. Aquilani 7골과 침투, Ledesma 지속성 A-. Allan·Pereyra는 좋은 현재 시즌이나 3년 표본·당시 상대 수준 감안 B+; Pogba 27경기 18선발 5골과 당대 호평, 아직 장기 핵심 표본이 적어 B+. Barzagli의 우측 커버/대인, Chiellini 좌측 수비와 이전 지속성, Bonucci 중앙 전개, Campagnaro의 당시 최고 수준 시즌을 인정. Gonzalo 35선발·6골과 조율 인정하되 Villarreal 이전 수준 고려 A; Benatia 부상에도 앞선 두 시즌 우수 A-. Maggio/Lichtsteiner 장기 윙백 성과; Cuadrado 36경기 5골과 넓은 영향 범위 A+; Pasqual의 35선발·크로스와 세트피스 A; Asamoah의 이전 Udinese 중원 핵심 역할 및 전환 A. De Sciglio 동시대 호평과 AIC 선정 인정하나 이전 2년 표본 적어 B+; Abate의 지속성 우선. Marchetti의 당대 선방 호평과 33선발 A+; Buffon의 앞선 2년 포함 안정성 우선. Abbiati/De Sanctis의 당시 주전 안정성, 백업 GK는 선발 비중 및 이전 실제 주전 경험으로 구별하고 단순 자료 부족으로 D 처리하지 않음. Balotelli 13경기 12골 및 이전 Manchester City 기여(2011-12 리그 13골 역사 지식), 반 시즌 한계 A; Klose 15골과 전년도 12골 A+; Jovetic 13/14골과 2010-11 ACL 결장 A; Pazzini 15골 및 앞선 시즌, Muriel 11골/15선발, Ljajic 11골과 후기 성장 A-. El Shaarawy 16골과 수비 가담 A; Candreva 6골 및 우측 창출 A. Vucinic 10골과 연계, Giovinco 이전 Parma 15골, 현시즌 7골, Pandev 6골과 연계 B+. 로테이션 선수는 실제 기여·선발 및 이전 주전 경험을 종합. 당대 평가가 약한 선수에게 임의 숫자를 만들지 않음. Montella는 전력 재편과 기술형 중원 혁신, 70점이라는 기대치 대비 성과에서 Conte를 근소하게 상회; Guidolin은 자원 제약 대비 재구축이 강해 Mazzarri보다 상위.
+
+실제 조회 공통 출처 URL:
+https://www.uefa.com/uefachampionsleague/history/seasons/2014/clubs/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2014/clubs/
+https://www.rsssf.org/tablesi/ital2013.html
+https://sport.sky.it/calcio/2013/05/21/top_11_campionato_serie_a_2012_2013
+https://www.theguardian.com/football/blog/2013/may/30/the-bandinis-2013-review-serie-a-season
+https://grangala.assocalciatori.it/vincitori/squadra-dellanno/
+https://fbref.com/en/comps/11/2012-2013/2012-2013-Serie-A-Stats
+https://fbref.com/en/comps/11/2012-2013/stats/2012-2013-Serie-A-Stats
+https://fbref.com/en/comps/11/2011-2012/2011-2012-Serie-A-Stats
+https://apps.statbunker.com/competitions/PlayerStandings?comp_id=414
+https://football-ratings.blogspot.com/2013/06/average-ratings-serie-201213.html?m=0 (당대 평점 집계 블로그, 보조)
+https://www.besoccer.com/competition/rankings/serie_a/2013/assists
+https://www.bdfutbol.com/en/t/t2012-133004.html?t=seg
+https://www.bdfutbol.com/en/t/t2012-133003.html?t=seg
+https://www.bdfutbol.com/en/t/t2012-133014.html
+https://www.gazzetta.it/Calcio/Squadre/Napoli/08-03-2013/napoli-pandev-o-insigne-tocca-macedone-ma-quanto-manca-lavezzi-92368335957.shtml
+https://www.gazzetta.it/Calcio/Squadre/Napoli/16-11-2012/mazzarri-noi-tutto-perdere-insigne-1-pandev-out--913233889219.shtml
+https://sport.sky.it/calcio/2012/07/11/mazzarri_prima_conferenza_stampa_dimaro
+https://www.bdfutbol.com/en/j/j97829.html
+https://fbref.com/en/squads/d48ad4ff/2012-2013/c11/Napoli-Stats-Serie-A
+https://www.bdfutbol.com/en/j/j97629.html
+https://fbref.com/en/players/afabf74e/
+https://fbref.com/en/players/2054d037/
+https://www.corriere.it/sport/speciali/2012/campionato/seriea/risultati_classifiche/giocatori/giocatore_m%27baye_niang_19941219.shtml
+https://www.repubblica.it/sport/calcio/serie-a/milan/2013/01/21/news/metamorfosi_tattica-50986367/
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/seriea-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/managers/seriea-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/082e3dd7f5edc2baf64b464006184e0a726ddecc/data/manager-assessments.json
+수정 전담 GPT 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영, 재평가 금지. 3. 관련 선수/감독/후보 데이터 동기화 및 meta·bestXi 승인 상태 갱신. 4. 정상 데이터 및 다른 대회 보호. 5. 정합성·티어·연속 순위·XI 중복 없음·감독 자격 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 Pages 배포. 10. 실제 반영 및 배포 확인. 평가 GPT는 지정 JSON 이외 파일 수정/PR/테스트/배포하지 않는다.

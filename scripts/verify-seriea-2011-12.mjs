@@ -1,5 +1,7 @@
 // node scripts/verify-seriea-2011-12.mjs — structural validation, not a 3-season quality audit
 import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from './verify-seriea-final-source.mjs';
+if (!verifyFinalSerieA('2011-12')) {
 const d=JSON.parse(readFileSync("data/seriea-2011-12.json","utf8"));
 const errors=[],fail=(ok,msg)=>{if(!ok)errors.push(msg)};
 const clubIds=["juventus","milan","udinese","lazio","napoli","inter"],expected={juventus:"UCL",milan:"UCL",udinese:"UCL",lazio:"UEL",napoli:"UEL",inter:"UEL"};
@@ -55,3 +57,5 @@ for(const x of xi){const p=d.players.find(p=>p.id===x.playerId);fail(p!==undefin
 const report={passed:errors.length===0,season:d.meta.season,clubs:clubIds.length,players:d.players.length,currentApps:d.players.filter(p=>p.leagueAppearances!=null).length,currentStarts:d.players.filter(p=>p.leagueStarts!=null).length,currentMinutes:d.players.filter(p=>p.leagueMinutes!=null).length,currentGoals:d.players.filter(p=>p.leagueGoals!=null).length,currentAssistsVerified:0,worldClass:wc,leagueTop:top,bestXi:xi.length,threeSeasonFullIndependentAudit:d.meta?.priorYearEvidence?.fullThreeYearIndependentIndividualQualitative??0,errors,notices:["Structure only: individual football role/quality, 3-season independent peer review and DOB double-source audit incomplete.","GitHub Actions green status is NOT a live browser verification or user approval."]};
 process.stdout.write(JSON.stringify(report,null,2)+"\n");
 if(errors.length)process.exitCode=1;
+
+}
