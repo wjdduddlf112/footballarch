@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2011-12")) {
+ verifyFinalLaLigaGate("2011-12");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2011-12.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players, POS=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -78,3 +82,5 @@ check("historic source conflicts and formation hypothesis not disguised",()=>{
 });
 const result={structuralPasses:passes,candidates:P.length,starterSlots:P.filter(p=>p.role==="starter").length,backups:P.filter(p=>p.role==="backup").length,worldClass:P.filter(p=>["S","A+"].includes(p.tier)).length,leagueTop:P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,dobTwoSourceCertification:"INCOMPLETE",priorTwoSeasons:"NOT INDEPENDENTLY VERIFIED",predominantPosition:"NOT MATCHWISE VERIFIED",modalFormation:"NOT VERIFIED",warning:"This is only structural validation; historical individual audits and user approval remain open."};
 console.log(JSON.stringify(result,null,2));
+
+}
