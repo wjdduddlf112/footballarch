@@ -1,0 +1,34 @@
+name: Final UEL source verification and application
+on:
+  push:
+    branches: [apply/evaluation-final-uel-20261210-1709]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git fetch origin '+refs/heads/archive-eval/*:refs/remotes/origin/archive-eval/*'
+      - name: Apply each pinned season separately
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for season in 2023-24 2024-25 2025-26; do
+            if EVAL_SEASON="$season" python3 scripts/apply-uel-final-20261210.py; then
+              git add data audit
+              git commit -m "Apply verified UEFA Europa League ${season} source and receipt"
+            else
+              echo "SEASON_HELD $season"
+              git reset --hard HEAD
+              git clean -fd -- data audit
+            fi
+          done
+          git push origin HEAD:refs/heads/apply/evaluation-final-uel-20261210-1709
