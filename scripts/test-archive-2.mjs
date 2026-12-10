@@ -443,7 +443,8 @@ test("PL 2006-07 independent review preserves active candidate and archived iden
     verifyFinalSource("2006-07");
     const id = "p-82c6fa3a0392d6603614";
     const profile = read("data/players/profiles/" + playerBucket(id) + ".json")[id];
-    assert.equal(profile.records.length,0);assert.equal(profile.archivedRecords.length,1);assert.equal(profile.archivedRecords[0].sourceId,"pl-2006-07-fresh-everton-18");
+    assert(!profile.records.some(r=>r.competition==="premierleague"&&r.season==="2006-07"));assert.equal(profile.archivedRecords.length,1);assert.equal(profile.archivedRecords[0].sourceId,"pl-2006-07-fresh-everton-18");
+    if(hasFinalSource("2007-08")){assert(profile.records.some(r=>r.competition==="premierleague"&&r.season==="2007-08"&&r.sourceId==="pl-2007-08-everton-victoranichebe"));}else assert.equal(profile.records.length,0);
     assert(read("data/portraits.json")[id]);assert(read("data/player-master.json")[id].archivedRecords.length);
     const manager=read("data/manager-assessments.json").editions[context];
     assert.equal(manager.tenureVerification20261208["m-club-e185d4710d0d18d2"].matches,36);
@@ -510,6 +511,19 @@ test("PL 2006-07 independent review preserves active candidate and archived iden
 test("PL 2007-08 independent review preserves active, archived and source eligibility records", () => {
   const context = "premierleague-2007-08";
   const d = read("data/" + context + ".json"), active = d.players.filter(eligible);
+  if(hasFinalSource("2007-08")){
+    verifyFinalSource("2007-08");
+    assert.equal(active.length,176);
+    assert(!active.some(p=>p.id==="pl-2007-08-everton-12"));
+    assert(read("data/player-master.json")["p-be2548d2fd421d4cf63a"].archivedRecords.some(x=>x.sourceId==="pl-2007-08-everton-12"));
+    const source=read("data/world-index.json").seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
+    for(const x of source.candidates){
+      const p=active.find(p=>p.id===x.sourceId);
+      assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
+      const key=context+":"+p.id;
+      assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
+    }
+  }else{
   assert.equal(active.length,172);
   assert.equal(d.meta.candidateCount,active.length);
   assert.equal(new Set(active.map(p=>p.id)).size,172);
@@ -539,6 +553,7 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
     assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
     const key=context+":"+p.id;
     assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
+  }
   }
   const matches=read("data/managers/"+context+".json").matches;
   assert.equal(matches.length,270);
