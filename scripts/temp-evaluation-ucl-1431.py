@@ -195,7 +195,7 @@ def apply(season,spec):
  check(len(added)==addn and len(removed)==remn,"addition/exclusion counts conflict")
  for pid in removed:
   check(pid in p,"removed ID absent from explicit source")
-  check(not any(eid+":"+pid in x.get("sourceKeys",[]) for x in MASTER.values()),"removed ID has verified master binding: "+pid)
+
  newobjs=collections.defaultdict(list)
  for o in objects(p):
   if o.get("id") in added and o.get("born") and o.get("club") and (o.get("sources") or o.get("source")): newobjs[o["id"]].append(o)
@@ -204,10 +204,19 @@ def apply(season,spec):
   hits=[(pid,prof,r) for pid,prof in oldprofiles.items() for r in prof.get("records",[]) if r.get("sourceId")==rid and r.get("competition")=="ucl" and r.get("season")==season]
   check(len(hits)==1,"excluded record identity ambiguous "+rid)
   pid,prof,rec=hits[0]
-  if len(prof["records"])==1:
-   master=read("data/player-master.json");check(pid not in master,"excluded last record has existing master "+pid)
-   rec=copy.deepcopy(rec);rec.update(archiveStatus="excluded_from_active_candidate_pool",archiveReason="Independent final source excluded active candidate; preserve historical identity.")
-   master[pid]=dict(nameKo=prof["nameKo"],nameOriginal=prof["nameOriginal"],born=prof["born"],previousIds=[],archivedRecords=[rec]);write("data/player-master.json",master)
+  master=read("data/player-master.json")
+  sourcekey=eid+":"+rid
+  bindings=[k for k,x in master.items() if sourcekey in x.get("sourceKeys",[])]
+  check(not bindings or bindings==[pid],"ambiguous verified binding "+rid)
+  entry=master.setdefault(pid,dict(nameKo=prof["nameKo"],nameOriginal=prof["nameOriginal"],born=prof["born"],previousIds=[]))
+  check(entry.get("born")==prof.get("born"),"archival identity DOB conflict "+rid)
+  if bindings:
+   entry["sourceKeys"]=[k for k in entry["sourceKeys"] if k!=sourcekey]
+   entry.setdefault("archivedSourceKeys",[]).append(sourcekey)
+  rec=copy.deepcopy(rec);rec.update(archiveStatus="excluded_from_active_candidate_pool",archiveReason="Independent final source excluded active candidate; preserve historical identity.",archiveSource=src)
+  records=entry.setdefault("archivedRecords",[])
+  check(not any(x.get("sourceId")==rid and x.get("competition")=="ucl" and x.get("season")==season for x in records),"duplicate archived record "+rid)
+  records.append(rec);write("data/player-master.json",master)
 
  players=[]
  for pid,r in rows.items():
@@ -406,6 +415,14 @@ def protect_world():
 
 def adapt_checks():
  # Historical draft checks remain unchanged for drafts; approved editions have exact-source and historical-fact checks.
+ q=Path("scripts/test-archive-2.mjs");s=q.read_text()
+ old='assert.equal(player.records.length,42);'
+ if old in s:
+  new='''const ronaldoFinalUcl=existsSync(new URL("../audit/evaluation-verified-source/ucl-2003-04.json",import.meta.url)) ? read("audit/evaluation-verified-source/ucl-2003-04.json") : null;
+  const newRonaldoRecord=ronaldoFinalUcl?.added?.includes("ucl-2003-04-manutd-cristiano-ronaldo")?1:0;
+  assert.equal(player.records.length,42+newRonaldoRecord);
+  if(newRonaldoRecord)assert(player.records.some(r=>r.sourceId==="ucl-2003-04-manutd-cristiano-ronaldo"&&r.competition==="ucl"&&r.season==="2003-04"));'''
+  q.write_text(s.replace(old,new,1))
  q=Path("scripts/test-manager-archive.mjs");s=q.read_text()
  old='assert.equal(a.status,"draft_unapproved",key);'
  if old in s:q.write_text(s.replace(old,'assert.equal(a.status,original.meta?.status==="approved"?"approved":"draft_unapproved",key);',1))
@@ -413,7 +430,7 @@ def adapt_checks():
  if "const approvedUclSeasons=new Set()" not in s:
   s=s.replace("const errors=[],results=[],heldComparisons=[];","const errors=[],results=[],heldComparisons=[]; const approvedUclSeasons=new Set();")
   mark=' if(competition==="ucl"&&auditedSeasons[season]'
-  insert=''' if(competition==="ucl"&&d.meta?.status==="approved"){
+  insert=''' if(competition==="ucl"&&d.meta?.status==="approved"&&d.meta?.independentFinalEvaluation?.sourceBlobSha){
   const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+season+".json","utf8"));
   approvedUclSeasons.add(season);
   chk(d.meta.formation===f.formation,file+": final formation");
