@@ -1,0 +1,273 @@
+STATUS: COMPLETE
+Competition: bundesliga | Season: 2015-16 | Repository: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+실제 파일: data/bundesliga-2015-16.json; data/managers/bundesliga-2015-16.json; data/manager-assessments.json; data/world-index.json (pendingCompetitionCandidateSync만); data/player-master.json 및 data/players/search.json 등 기존 선수 인덱스에 실제 필요한 파생 동기화만. data/manager-master.json은 신원 확인용, 변경 없음. data/world-candidate-ratings.json.gz 및 World Class/Best XI/Hall of Fame/World Manager 통합 평가 불변.
+평가 범위: 2016-17 UCL Bayern, Dortmund, Leverkusen, Gladbach; UEL Schalke, Mainz, Hertha(3차 예선 실제 경기). 2015-16 DFB-Pokal 우승 Bayern의 리그 UCL 자격 중복으로 Mainz/Hertha까지 승계. 다른 팀 제외.
+선수 기존 132명 전원 검토·평가; 최종 적격 128명/128명 평가 완료; 유지 26, 변경 102, 추가 0, 제외 4, 미평가 0. 제외 대상도 경기력 등급을 별도 판단. 순위는 포지션별 1부터 연속. 동일 선수의 실제 서로 다른 클럽 스틴트(Donati)는 별도 후보 ID.
+감독 실제 지휘 9명 중 적격 7명 전원 완료, 2명 기준 제외, 미평가 0. 경기 파일 evaluations 빈 배열 -> 7개 신규; manager-assessments editions 기존 7개 잠정 평가 대체. 기존 티어/순위 유지 2, 변경 5.
+평가 방법: 2015-16 60%, 2014-15 30%, 2013-14 10%; 경기력·포지션 기록·전술 영향·동시대 평가·출전 안정성의 정성적 종합, 팀 순위 자체 가산 없음. 저장소에 연결된 실제 출전·선발·분·득점과 기존 prior record의 출처 및 불완전성을 감안; 개별 경기 평점·누락 과거 수치를 만들어내지 않음. 모든 선수의 과거 시즌 개별 경기 영상/평점 완전 검증을 의미하지 않으며 공통 자료와 전문 지식에 의한 확정 상대평가임.
+[전체 최종 선수 평가 및 변경값]
+형식 ID | 이름 | 기존 position/tier/rank -> 최종 position/tier/rank | 상태. ID는 원문 전체. 이전 A0/B0/C0 표기가 실제 행에 있으면 최종값으로 정규화. 순위·티어·포지션만 확정.
+
+GK
+bundesliga-2015-bayern-manuelneuer | Manuel Neuer | GK/S/1 -> GK/S/1 | KEEP
+bundesliga-2015-schalke-ralffahrmann | Ralf Fährmann | GK/A-/4 -> GK/A/2 | CHANGE
+bundesliga-2015-mainz-loriskarius | Loris Karius | GK/A-/5 -> GK/A-/3 | CHANGE
+bundesliga-2015-leverkusen-berndleno | Bernd Leno | GK/A-/2 -> GK/A-/4 | CHANGE
+bundesliga-2015-gladbach-yannsommer | Yann Sommer | GK/A-/3 -> GK/A-/5 | CHANGE
+bundesliga-2015-hertha-runejarstein | Rune Jarstein | GK/B+/7 -> GK/B+/6 | CHANGE
+bundesliga-2015-dortmund-romanburki | Roman Bürki | GK/A-/6 -> GK/B+/7 | CHANGE
+bundesliga-2015-hertha-thomaskraft | Thomas Kraft | GK/B-/8 -> GK/B/8 | CHANGE
+bundesliga-2015-dortmund-romanweidenfeller | Roman Weidenfeller | GK/C+/10 -> GK/C+/9 | CHANGE
+bundesliga-2015-gladbach-tobiassippel | Tobias Sippel | GK/B-/9 -> GK/C/10 | CHANGE
+
+CB
+bundesliga-2015-dortmund-matshummels | Mats Hummels | CB/A+/1 -> CB/S/1 | CHANGE
+bundesliga-2015-bayern-jeromeboateng | Jérôme Boateng | CB/A+/3 -> CB/A+/2 | CHANGE
+bundesliga-2015-bayern-davidalaba | David Alaba | CB/A+/2 -> CB/A+/3 | CHANGE
+bundesliga-2015-schalke-joelmatip | Joël Matip | CB/A-/4 -> CB/A/4 | CHANGE
+bundesliga-2015-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB/A-/7 -> CB/A-/5 | CHANGE
+bundesliga-2015-leverkusen-omertoprak | Ömer Toprak | CB/B+/13 -> CB/A-/6 | CHANGE
+bundesliga-2015-gladbach-andreaschristensen | Andreas Christensen | CB/A-/5 -> CB/A-/7 | CHANGE
+bundesliga-2015-leverkusen-jonathantah | Jonathan Tah | CB/A-/6 -> CB/A-/8 | CHANGE
+bundesliga-2015-mainz-stefanbell | Stefan Bell | CB/B+/8 -> CB/B+/9 | CHANGE
+bundesliga-2015-schalke-benedikthowedes | Benedikt Höwedes | CB/B+/18 -> CB/B+/10 | CHANGE
+bundesliga-2015-hertha-johnbrooks | John Brooks | CB/B+/11 -> CB/B+/11 | KEEP
+bundesliga-2015-bayern-javimartinez | Javi Martínez | CB/B+/19 -> CB/B+/12 | CHANGE
+bundesliga-2015-hertha-sebastianlangkamp | Sebastian Langkamp | CB/B+/10 -> CB/B+/13 | CHANGE
+bundesliga-2015-schalke-romanneustadter | Roman Neustädter | CB/B+/9 -> CB/B+/14 | CHANGE
+bundesliga-2015-dortmund-svenbender | Sven Bender | CB/B+/20 -> CB/B+/15 | CHANGE
+bundesliga-2015-bayern-joshuakimmich | Joshua Kimmich | CB/B+/16 -> CB/B+/16 | KEEP
+bundesliga-2015-mainz-nikobungert | Niko Bungert | CB/B+/12 -> CB/B/17 | CHANGE
+bundesliga-2015-mainz-leonbalogun | Leon Balogun | CB/B+/14 -> CB/B/18 | CHANGE
+bundesliga-2015-gladbach-nicoelvedi | Nico Elvedi | CB/B+/15 -> CB/B/19 | CHANGE
+bundesliga-2015-hertha-niklasstark | Niklas Stark | CB/B/21 -> CB/B/20 | CHANGE
+bundesliga-2015-gladbach-tonyjantschke | Tony Jantschke | CB/B/24 -> CB/B/21 | CHANGE
+bundesliga-2015-leverkusen-kyriakospapadopoulos | Kyriakos Papadopoulos | CB/B/22 -> CB/B/22 | KEEP
+bundesliga-2015-leverkusen-andreramalho | André Ramalho | CB/B/23 -> CB/B-/23 | CHANGE
+bundesliga-2015-dortmund-nevensubotic | Neven Subotić | CB/B-/25 -> CB/B-/24 | CHANGE
+bundesliga-2015-mainz-alexanderhack | Alexander Hack | CB/C+/27 -> CB/C+/25 | CHANGE
+
+LB
+bundesliga-2015-dortmund-marcelschmelzer | Marcel Schmelzer | LB/B+/4 -> LB/A-/1 | CHANGE
+bundesliga-2015-hertha-marvinplattenhardt | Marvin Plattenhardt | LB/B+/1 -> LB/B+/2 | CHANGE
+bundesliga-2015-gladbach-oscarwendt | Oscar Wendt | LB/B+/2 -> LB/B+/3 | CHANGE
+bundesliga-2015-leverkusen-wendell | Wendell | LB/B+/3 -> LB/B+/4 | CHANGE
+bundesliga-2015-bayern-juanbernat | Juan Bernat | LB/B+/6 -> LB/B+/5 | CHANGE
+bundesliga-2015-schalke-seadkolasinac | Sead Kolašinac | LB/B+/5 -> LB/B+/6 | CHANGE
+bundesliga-2015-schalke-dennisaogo | Dennis Aogo | LB/B/7 -> LB/B/7 | KEEP
+bundesliga-2015-mainz-pierrebengtsson | Pierre Bengtsson | LB/B/9 -> LB/B/8 | CHANGE
+bundesliga-2015-mainz-gaetanbussmann | Gaëtan Bussmann | LB/B/8 -> LB/B/9 | CHANGE
+bundesliga-2015-leverkusen-sebastianboenisch | Sebastian Boenisch | LB/B-/10 -> LB/B-/10 | KEEP
+
+RB
+bundesliga-2015-bayern-philipplahm | Philipp Lahm | RB/A+/1 -> RB/A+/1 | KEEP
+bundesliga-2015-dortmund-ukaszpiszczek | Łukasz Piszczek | RB/A-/2 -> RB/A-/2 | KEEP
+bundesliga-2015-dortmund-matthiasginter | Matthias Ginter | RB/B+/4 -> RB/B+/3 | CHANGE
+bundesliga-2015-bayern-rafinha | Rafinha | RB/B+/7 -> RB/B+/4 | CHANGE
+bundesliga-2015-hertha-mitchellweiser | Mitchell Weiser | RB/B+/3 -> RB/B+/5 | CHANGE
+bundesliga-2015-mainz-danielbrosinski | Daniel Brosinski | RB/B+/5 -> RB/B+/6 | CHANGE
+bundesliga-2015-schalke-juniorcaicara | Júnior Caiçara | RB/B+/6 -> RB/B/7 | CHANGE
+bundesliga-2015-gladbach-juliankorb | Julian Korb | RB/B/8 -> RB/B/8 | KEEP
+bundesliga-2015-leverkusen-tinjedvaj | Tin Jedvaj | RB/B/13 -> RB/B/9 | CHANGE
+bundesliga-2015-mainz-giuliodonati | Giulio Donati | RB/B/11 -> RB/B/10 | CHANGE
+bundesliga-2015-leverkusen-giuliodonati | Giulio Donati | RB/B/14 -> RB/B/11 | CHANGE
+bundesliga-2015-hertha-peterpekarik | Peter Pekarík | RB/B/12 -> RB/B/12 | KEEP
+bundesliga-2015-schalke-saschariether | Sascha Riether | RB/B/9 -> RB/B-/13 | CHANGE
+
+DM
+bundesliga-2015-dortmund-julianweigl | Julian Weigl | DM/A/1 -> DM/A/1 | KEEP
+bundesliga-2015-bayern-xabialonso | Xabi Alonso | DM/A-/3 -> DM/A/2 | CHANGE
+bundesliga-2015-mainz-julianbaumgartlinger | Julian Baumgartlinger | DM/A-/2 -> DM/A-/3 | CHANGE
+bundesliga-2015-leverkusen-christophkramer | Christoph Kramer | DM/B+/7 -> DM/A-/4 | CHANGE
+bundesliga-2015-schalke-johannesgeis | Johannes Geis | DM/B+/6 -> DM/B+/5 | CHANGE
+bundesliga-2015-leverkusen-larsbender | Lars Bender | CM/B+/12 -> DM/B+/6 | CHANGE
+bundesliga-2015-hertha-fabianlustenberger | Fabian Lustenberger | DM/B+/5 -> DM/B+/7 | CHANGE
+bundesliga-2015-gladbach-havardnordtveit | Håvard Nordtveit | DM/B+/4 -> DM/B+/8 | CHANGE
+bundesliga-2015-dortmund-nurisahin | Nuri Şahin | CM/B-/17 -> DM/B-/9 | CHANGE
+
+CM
+bundesliga-2015-bayern-arturovidal | Arturo Vidal | CM/A+/1 -> CM/A+/1 | KEEP
+bundesliga-2015-dortmund-ilkaygundogan | İlkay Gündoğan | CM/A+/2 -> CM/A+/2 | KEEP
+bundesliga-2015-gladbach-granitxhaka | Granit Xhaka | CM/A/3 -> CM/A/3 | KEEP
+bundesliga-2015-bayern-thiagoalcantara | Thiago Alcântara | CM/A-/5 -> CM/A-/4 | CHANGE
+bundesliga-2015-gladbach-mahmouddahoud | Mahmoud Dahoud | CM/A-/4 -> CM/A-/5 | CHANGE
+bundesliga-2015-hertha-vladimirdarida | Vladimír Darida | CM/B+/6 -> CM/A-/6 | CHANGE
+bundesliga-2015-leverkusen-kevinkampl | Kevin Kampl | CM/B+/9 -> CM/B+/7 | CHANGE
+bundesliga-2015-dortmund-gonzalocastro | Gonzalo Castro | CM/B+/10 -> CM/B+/8 | CHANGE
+bundesliga-2015-schalke-leongoretzka | Leon Goretzka | CM/B+/8 -> CM/B+/9 | CHANGE
+bundesliga-2015-hertha-perciljanskjelbred | Per Ciljan Skjelbred | CM/B+/7 -> CM/B+/10 | CHANGE
+bundesliga-2015-mainz-dannylatza | Danny Latza | CM/B+/11 -> CM/B/11 | CHANGE
+bundesliga-2015-mainz-fabianfrei | Fabian Frei | CM/B/15 -> CM/B/12 | CHANGE
+bundesliga-2015-schalke-pierreemilehjbjerg | Pierre-Emile Højbjerg | CM/B/13 -> CM/B/13 | KEEP
+bundesliga-2015-leverkusen-charlesaranguiz | Charles Aránguiz | CM/B/16 -> CM/B/14 | CHANGE
+bundesliga-2015-hertha-tolgacigerci | Tolga Ciğerci | CM/B/14 -> CM/B-/15 | CHANGE
+bundesliga-2015-bayern-sebastianrode | Sebastian Rode | CM/B-/18 -> CM/C+/16 | CHANGE
+
+CAM
+bundesliga-2015-bayern-thomasmuller | Thomas Müller | CAM/A+/1 -> CAM/S/1 | CHANGE
+bundesliga-2015-dortmund-shinjikagawa | Shinji Kagawa | CAM/A/2 -> CAM/A/2 | KEEP
+bundesliga-2015-gladbach-larsstindl | Lars Stindl | CAM/A-/4 -> CAM/A/3 | CHANGE
+bundesliga-2015-mainz-yunusmall | Yunus Mallı | CAM/A-/3 -> CAM/A-/4 | CHANGE
+bundesliga-2015-leverkusen-hakancalhanoglu | Hakan Çalhanoğlu | CAM/A-/5 -> CAM/A-/5 | KEEP
+bundesliga-2015-schalke-maxmeyer | Max Meyer | CAM/B+/6 -> CAM/B+/6 | KEEP
+bundesliga-2015-bayern-mariogotze | Mario Götze | CAM/B/8 -> CAM/B+/7 | CHANGE
+bundesliga-2015-gladbach-thorganhazard | Thorgan Hazard | CAM/B+/7 -> CAM/B+/8 | CHANGE
+bundesliga-2015-schalke-younesbelhanda | Younès Belhanda | CAM/B/9 -> CAM/B-/9 | CHANGE
+bundesliga-2015-hertha-alexanderbaumjohann | Alexander Baumjohann | CAM/C+/10 -> CAM/C/10 | CHANGE
+
+LW
+bundesliga-2015-dortmund-marcoreus | Marco Reus | LW/A/2 -> LW/A+/1 | CHANGE
+bundesliga-2015-bayern-douglascosta | Douglas Costa | LW/A+/1 -> LW/A/2 | CHANGE
+bundesliga-2015-hertha-salomonkalou | Salomon Kalou | LW/A-/3 -> LW/A-/3 | KEEP
+bundesliga-2015-leverkusen-julianbrandt | Julian Brandt | LW/A-/4 -> LW/A-/4 | KEEP
+bundesliga-2015-bayern-franckribery | Franck Ribéry | LW/B+/11 -> LW/B+/5 | CHANGE
+bundesliga-2015-gladbach-fabianjohnson | Fabian Johnson | LW/B+/6 -> LW/B+/6 | KEEP
+bundesliga-2015-schalke-ericmaximchoupomoting | Eric Maxim Choupo-Moting | LW/B+/7 -> LW/B+/7 | KEEP
+bundesliga-2015-mainz-jairosamperio | Jairo Samperio | LW/B+/5 -> LW/B+/8 | CHANGE
+bundesliga-2015-mainz-pablodeblasis | Pablo de Blasis | LW/B+/8 -> LW/B/9 | CHANGE
+bundesliga-2015-leverkusen-admirmehmedi | Admir Mehmedi | LW/B+/10 -> LW/B/10 | CHANGE
+bundesliga-2015-hertha-valentinstocker | Valentin Stocker | LW/B/12 -> LW/B-/11 | CHANGE
+bundesliga-2015-dortmund-christianpulisic | Christian Pulisic | LW/C+/13 -> LW/C+/12 | CHANGE
+
+RW
+bundesliga-2015-dortmund-henrikhmkhitaryan | Henrikh Mkhitaryan | RW/S/1 -> RW/S/1 | KEEP
+bundesliga-2015-leverkusen-karimbellarabi | Karim Bellarabi | RW/A-/2 -> RW/A/2 | CHANGE
+bundesliga-2015-bayern-arjenrobben | Arjen Robben | RW/A-/5 -> RW/A/3 | CHANGE
+bundesliga-2015-schalke-leroysane | Leroy Sané | RW/A-/3 -> RW/A-/4 | CHANGE
+bundesliga-2015-bayern-kingsleycoman | Kingsley Coman | RW/A-/4 -> RW/B+/5 | CHANGE
+bundesliga-2015-gladbach-ibrahimatraore | Ibrahima Traoré | LW/B+/9 -> RW/B+/6 | CHANGE
+bundesliga-2015-hertha-genkiharaguchi | Genki Haraguchi | RW/B+/6 -> RW/B+/7 | CHANGE
+bundesliga-2015-mainz-christianclemens | Christian Clemens | RW/B+/7 -> RW/B/8 | CHANGE
+bundesliga-2015-gladbach-patrickherrmann | Patrick Herrmann | RW/B-/10 -> RW/B/9 | CHANGE
+bundesliga-2015-schalke-alessandroschopf | Alessandro Schöpf | RW/B/9 -> RW/B-/10 | CHANGE
+
+ST
+bundesliga-2015-bayern-robertlewandowski | Robert Lewandowski | ST/S/1 -> ST/S/1 | KEEP
+bundesliga-2015-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST/S/2 -> ST/A+/2 | CHANGE
+bundesliga-2015-gladbach-raffael | Raffael | ST/A/4 -> ST/A/3 | CHANGE
+bundesliga-2015-leverkusen-javierhernandez | Javier Hernández | ST/A+/3 -> ST/A/4 | CHANGE
+bundesliga-2015-schalke-klaasjanhuntelaar | Klaas-Jan Huntelaar | ST/B+/5 -> ST/B+/5 | KEEP
+bundesliga-2015-hertha-vedadibisevic | Vedad Ibišević | ST/B+/6 -> ST/B+/6 | KEEP
+bundesliga-2015-dortmund-adrianramos | Adrián Ramos | ST/B+/8 -> ST/B+/7 | CHANGE
+bundesliga-2015-gladbach-andrehahn | André Hahn | RW/B+/8 -> ST/B+/8 | CHANGE
+bundesliga-2015-mainz-yoshinorimuto | Yoshinori Muto | ST/B+/7 -> ST/B+/9 | CHANGE
+bundesliga-2015-leverkusen-stefankieling | Stefan Kießling | ST/B/9 -> ST/B+/10 | CHANGE
+bundesliga-2015-mainz-jhoncordoba | Jhon Córdoba | ST/B/10 -> ST/B/11 | CHANGE
+bundesliga-2015-schalke-francodisanto | Franco Di Santo | ST/B-/11 -> ST/B-/12 | CHANGE
+bundesliga-2015-gladbach-josipdrmic | Josip Drmić | ST/B-/12 -> ST/C+/13 | CHANGE
+
+[제외]
+bundesliga-2015-bayern-medhibenatia | Medhi Benatia | CB/B+/17 -> REMOVE (독립 경기력 B; 순위 없음) | CB 11선발 978분; Alaba·Boateng·Kimmich·Martínez를 2개 CB 슬롯의 4명으로 우선, 중복 후보 정리
+bundesliga-2015-bayern-holgerbadstuber | Holger Badstuber | CB/B-/26 -> REMOVE (독립 경기력 C+; 순위 없음) | CB 5선발 470분; 부상으로 제한된 기여, 동일 CB 후보 상한 초과
+bundesliga-2015-dortmund-erikdurm | Erik Durm | RB/B/10 -> REMOVE (독립 경기력 B-; 순위 없음) | RB/Ginter·Piszczek 대비 10선발 864분; 멀티 풀백이나 해당 RB 후보 상한 초과, 별도 주전 슬롯 근거 부족
+bundesliga-2015-leverkusen-robertohilbert | Roberto Hilbert | RB/B-/15 -> REMOVE (독립 경기력 B-; 순위 없음) | RB 9선발 767분; Jedvaj·Donati 대비 낮은 활용도, 단일 슬롯 후보 상한 적용
+신규 선수 없음. 기존 범위 외 전체 스쿼드 재구축 없음. 다른 팀으로 이적한 동일 시즌 Donati의 양쪽 실제 출전은 모두 유지. 팀별 후보 수: {"bayern":19,"dortmund":19,"leverkusen":19,"gladbach":18,"schalke":18,"mainz":18,"hertha":17}.
+포지션 변경: bundesliga-2015-leverkusen-larsbender CM->DM; bundesliga-2015-dortmund-nurisahin CM->DM; bundesliga-2015-gladbach-ibrahimatraore LW->RW; bundesliga-2015-gladbach-andrehahn RW->ST. Traoré 오른쪽 윙, Hahn 후반기 2선/세컨드 스트라이커(현재 ST 분류), Lars Bender 수비형 중원, Şahin 후방 조율형 DM. Alaba CB 유지(기존 19 CB/8 LB 선발 감사), Best XI에서 LB 전술 슬롯 기용. Sven Bender CB 유지. Ginter RB, Müller CAM(세컨드 스트라이커), Mkhitaryan RW, Kalou LW 유지. Hahn의 ST는 2톱 보조 공격수 포함. 팀별 다중 주전 및 겨울 이적은 실제 활용 범위 안에서 인정.
+[감독 확정] 정책 100% 해당 리그 지휘; 기대치 30, 성적 25, 전술 20, 발전 15, 운영 10, 가공 수치 없음.
+m-club-f6caba19defa53ee | dortmund | 34경기 | 기존 A+/2 -> S/1 | BestManager=true | 4-3-3/4-1-4-1; Weigl 중심 후방 전개, Mkhitaryan·Kagawa·Reus의 하프스페이스와 Aubameyang 침투를 결합. 78점, 82득점, 전년 7위 수준에서 우승 경쟁으로 회복. 기대 대비 개선과 전술·선수 발전에서 가장 높은 평가.
+m-club-3870b7abfbd3d914 | bayern | 34경기 | 기존 S/1 -> S/2 | BestManager=false | 4-1-4-1/4-3-3/3백 가변; 높은 점유, 풀백의 안쪽 진입, 폭 넓은 윙 활용. 88점, 80득점 17실점. 부상 수비진 대응과 결과 우수, 강한 기존 전력 기대치 고려해 2위.
+m-club-917fa11cc4f22cce | gladbach | 29경기 | 기존 A+/3 -> A+/3 | BestManager=false | 4-4-2 더블6 및 3백; 개막 5패 이후 29경기 55점, 공격 전환과 Xhaka-Dahoud, Stindl-Raffael 조합으로 4위 회복. 수비 변동성과 원정 기복이 상위 둘과 차이.
+m-club-4a3d73a4ed1aa4dd | mainz | 34경기 | 기존 A/5 -> A+/4 | BestManager=false | 4-2-3-1; 중원 압박과 빠른 전환, Baumgartlinger·Mallı 축. 낮은 상대 전력에서 50점 6위, 균형 잡힌 득실과 자원 활용.
+m-club-0de669e9835aaba5 | hertha | 34경기 | 기존 A/4 -> A/5 | BestManager=false | 4-2-3-1/4-4-2; 간격 좁힌 수비 블록, Darida·Kalou 활용. 기대 이상 50점 7위, 후반기 하락으로 Mainz보다 낮음.
+m-club-56a048ae10268ee2 | leverkusen | 31경기 | 기존 A-/6 -> A/6 | BestManager=false | 4-2-2-2 고강도 압박과 직선적 전환; 3위, 실제 지휘 31경기 59점. 공격 전환과 유망 선수 발전 우수, 시즌 중 기복·경기 운영 한계. 대리 지휘 3경기는 별도 기록 유지.
+m-club-0ddad8b0261c1d90 | schalke | 34경기 | 기존 B/7 -> B/7 | BestManager=false | 4-2-3-1/4-4-2; Sané·Meyer·Goretzka 활용, 52점 5위였으나 49실점과 12패, 선수층 대비 경기 안정성 부족.
+제외 m-club-91e2357a52b07bf3 Lucien Favre gladbach 5경기, m-club-4b4df19820fd707e Markus Krösche leverkusen 3경기: 11경기 기준 미충족. 매치 원본 보존. 평가 객체에 id, team, rank, tier, status(프로젝트 최종 승인 상태), tactic/reason, sources, bestManager; 두 감독 평가 저장 위치 일치.
+[Best XI] 대표 4-2-3-1 (기존 DFB 선발 구조 집계 253/612 팀 라인업 최빈; 전술 슬롯과 주 포지션 구분)
+GK | bundesliga-2015-bayern-manuelneuer | Manuel Neuer | primary GK | S/1
+RCB | bundesliga-2015-bayern-jeromeboateng | Jérôme Boateng | primary CB | A+/2
+LCB | bundesliga-2015-dortmund-matshummels | Mats Hummels | primary CB | S/1
+LB | bundesliga-2015-bayern-davidalaba | David Alaba | primary CB | A+/3
+RB | bundesliga-2015-bayern-philipplahm | Philipp Lahm | primary RB | A+/1
+DM | bundesliga-2015-dortmund-julianweigl | Julian Weigl | primary DM | A/1
+CM | bundesliga-2015-bayern-arturovidal | Arturo Vidal | primary CM | A+/1
+CAM | bundesliga-2015-bayern-thomasmuller | Thomas Müller | primary CAM | S/1
+LW | bundesliga-2015-dortmund-marcoreus | Marco Reus | primary LW | A+/1
+RW | bundesliga-2015-dortmund-henrikhmkhitaryan | Henrikh Mkhitaryan | primary RW | S/1
+ST | bundesliga-2015-bayern-robertlewandowski | Robert Lewandowski | primary ST | S/1
+Best Manager: m-club-f6caba19defa53ee Thomas Tuchel (dortmund) S/1. 4-2-3-1에서 Weigl의 후방 조율과 Vidal의 커버/박스 침투, Müller의 세컨드 스트라이커 움직임, Reus-Mkhitaryan의 양쪽 창조성, Lewandowski의 마무리. Alaba는 CB 주포지션이나 8회 LB 선발과 이전 시즌 역량으로 전술상 LB. Boateng의 낮은 출전량은 순위에 반영했으나 건강할 때의 전개·수비력 및 직전 두 시즌을 근거로 선발. 단일 ST에서 Aubameyang 차순위.
+[Competition Top Class 및 World Collection 후보 연계]
+기존 41, 최종 43. 신규 자격 4, 상실 2. S/A+/A/A- 모두 포함.
+추가: bundesliga-2015-leverkusen-omertoprak Ömer Toprak B+->A-; bundesliga-2015-dortmund-marcelschmelzer Marcel Schmelzer B+->A-; bundesliga-2015-leverkusen-christophkramer Christoph Kramer B+->A-; bundesliga-2015-hertha-vladimirdarida Vladimír Darida B+->A-
+제외: bundesliga-2015-dortmund-romanburki Roman Bürki A-->B+; bundesliga-2015-bayern-kingsleycoman Kingsley Coman A-->B+
+최종 source eligibility 전체(competition candidate linkage only; world-level grades/awards immutable):
+bundesliga-2015-bayern-manuelneuer | Manuel Neuer | 1986-03-27 | bayern | GK S/1 | world-manuelneuer-1986-03-27 | retained
+bundesliga-2015-schalke-ralffahrmann | Ralf Fährmann | 1988-09-27 | schalke | GK A/2 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-mainz-loriskarius | Loris Karius | 1993-06-22 | mainz | GK A-/3 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-berndleno | Bernd Leno | 1992-03-04 | leverkusen | GK A-/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-gladbach-yannsommer | Yann Sommer | 1988-12-17 | gladbach | GK A-/5 | world-yannsommer-1988-12-17 | retained
+bundesliga-2015-dortmund-matshummels | Mats Hummels | 1988-12-16 | dortmund | CB S/1 | world-matshummels-1988-12-16 | retained
+bundesliga-2015-bayern-jeromeboateng | Jérôme Boateng | 1988-09-03 | bayern | CB A+/2 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-bayern-davidalaba | David Alaba | 1992-06-24 | bayern | CB A+/3 | world-davidalaba-1992-06-24 | retained
+bundesliga-2015-schalke-joelmatip | Joël Matip | 1991-08-08 | schalke | CB A/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | 1988-06-09 | dortmund | CB A-/5 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-omertoprak | Ömer Toprak | 1989-07-21 | leverkusen | CB A-/6 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | new
+bundesliga-2015-gladbach-andreaschristensen | Andreas Christensen | 1996-04-10 | gladbach | CB A-/7 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-jonathantah | Jonathan Tah | 1996-02-11 | leverkusen | CB A-/8 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-dortmund-marcelschmelzer | Marcel Schmelzer | 1988-01-22 | dortmund | LB A-/1 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | new
+bundesliga-2015-bayern-philipplahm | Philipp Lahm | 1983-11-11 | bayern | RB A+/1 | world-philipplahm-1983-11-11 | retained
+bundesliga-2015-dortmund-ukaszpiszczek | Łukasz Piszczek | 1985-06-03 | dortmund | RB A-/2 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-dortmund-julianweigl | Julian Weigl | 1995-09-08 | dortmund | DM A/1 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-bayern-xabialonso | Xabi Alonso | 1981-11-25 | bayern | DM A/2 | world-xabialonso-1981-11-25 | retained
+bundesliga-2015-mainz-julianbaumgartlinger | Julian Baumgartlinger | 1988-01-02 | mainz | DM A-/3 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-christophkramer | Christoph Kramer | 1991-02-19 | leverkusen | DM A-/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | new
+bundesliga-2015-bayern-arturovidal | Arturo Vidal | 1987-05-22 | bayern | CM A+/1 | world-arturovidal-1987-05-22 | retained
+bundesliga-2015-dortmund-ilkaygundogan | İlkay Gündoğan | 1990-10-24 | dortmund | CM A+/2 | world-ilkaygundogan-1990-10-24 | retained
+bundesliga-2015-gladbach-granitxhaka | Granit Xhaka | 1992-09-27 | gladbach | CM A/3 | world-granitxhaka-1992-09-27 | retained
+bundesliga-2015-bayern-thiagoalcantara | Thiago Alcântara | 1991-04-11 | bayern | CM A-/4 | world-thiagoalcantara-1991-04-11 | retained
+bundesliga-2015-gladbach-mahmouddahoud | Mahmoud Dahoud | 1996-01-01 | gladbach | CM A-/5 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-hertha-vladimirdarida | Vladimír Darida | 1990-08-08 | hertha | CM A-/6 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | new
+bundesliga-2015-bayern-thomasmuller | Thomas Müller | 1989-09-13 | bayern | CAM S/1 | world-thomasmuller-1989-09-13 | retained
+bundesliga-2015-dortmund-shinjikagawa | Shinji Kagawa | 1989-03-17 | dortmund | CAM A/2 | world-shinjikagawa-1989-03-17 | retained
+bundesliga-2015-gladbach-larsstindl | Lars Stindl | 1988-08-26 | gladbach | CAM A/3 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-mainz-yunusmall | Yunus Mallı | 1992-02-24 | mainz | CAM A-/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-hakancalhanoglu | Hakan Çalhanoğlu | 1994-02-08 | leverkusen | CAM A-/5 | world-hakancalhanoglu-1994-02-08 | retained
+bundesliga-2015-dortmund-marcoreus | Marco Reus | 1989-05-31 | dortmund | LW A+/1 | world-marcoreus-1989-05-31 | retained
+bundesliga-2015-bayern-douglascosta | Douglas Costa | 1990-09-14 | bayern | LW A/2 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-hertha-salomonkalou | Salomon Kalou | 1985-08-05 | hertha | LW A-/3 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-julianbrandt | Julian Brandt | 1996-05-02 | leverkusen | LW A-/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-dortmund-henrikhmkhitaryan | Henrikh Mkhitaryan | 1989-01-21 | dortmund | RW S/1 | world-henrikhmkhitaryan-1989-01-21 | retained
+bundesliga-2015-leverkusen-karimbellarabi | Karim Bellarabi | 1990-04-08 | leverkusen | RW A/2 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-bayern-arjenrobben | Arjen Robben | 1984-01-23 | bayern | RW A/3 | world-arjenrobben-1984-01-23 | retained
+bundesliga-2015-schalke-leroysane | Leroy Sané | 1996-01-11 | schalke | RW A-/4 | world-leroysane-1996-01-11 | retained
+bundesliga-2015-bayern-robertlewandowski | Robert Lewandowski | 1988-08-21 | bayern | ST S/1 | world-robertlewandowski-1988-08-21 | retained
+bundesliga-2015-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | 1989-06-18 | dortmund | ST A+/2 | world-pierreemerickaubameyang-1989-06-18 | retained
+bundesliga-2015-gladbach-raffael | Raffael | 1985-03-28 | gladbach | ST A/3 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+bundesliga-2015-leverkusen-javierhernandez | Javier Hernández | 1988-06-01 | leverkusen | ST A/4 | no exact existing identity match: preserve eligibility, pending world identity link; no invented world rating | retained
+World 후보 기존 source 자격 제거는 해당 bundesliga-2015-16 source만 제거(다른 대회 근거 및 확정 월드 등급 보존). 새 후보는 pendingCompetitionCandidateSync에 기록; 기존 world identity 매치가 없는 경우 임의 기존 통합 평가 생성 금지.
+[주요 판단 근거]
+GK: Neuer의 스위핑·배급 및 장기 안정성, Fährmann의 34경기 선방 기여, Karius의 당시 동료 투표 GK 2위, Leno/Sommer의 안정성; Bürki는 당해 기복, Jarstein의 상승세와 과거 제한 출전.
+CB: Hummels는 당시 kicker 세계급 인정 및 29선발/전개, Boateng 세계급이나 17선발 부상으로 A+; Alaba 27선발과 다재다능성. Matip 34선발 3골·볼 운반과 안정성으로 A, Sokratis/Toprak/Christensen/Tah는 수비·출전·이전 시즌의 균형. 제한된 출전의 Javi·Höwedes 등은 B+.
+FB: Lahm 전술 지능·중원 연계 최상위, Piszczek 출전 감소에도 공수·이전 연속성. Schmelzer의 전술적 폭과 수비 가치를 A- 경계에서 인정, Plattenhardt/Wendt/Wendell은 근접. Ginter·Rafinha·Weiser·Brosinski는 역할 수행과 기여도 대비 B+.
+중원: Weigl의 빌드업 중심성과 Alonso의 배급·전년도 역량을 A, Baumgartlinger와 Kramer는 수비/압박/연결 A-. Vidal과 Gündoğan은 압박·볼 전진·경기 영향력 A+, Xhaka는 3시즌의 중원 조율 A, Dahoud 첫 본격 시즌 및 Thiago의 기술/부상, Darida의 양방향 활동과 지속 출전 A-. Goretzka·Kampl·Castro는 B+; 아랑기스·샤힌 등 부상은 출전 기여 한계이지 개인 부진으로 간주하지 않음.
+공격형 중원: Müller 20골 및 앞선 두 시즌 13골씩, 공간 침투로 S; Kagawa 9골·전개, Stindl의 연결과 직전 시즌 10골로 A. Mallı 11골 및 Çalhanoğlu의 세트피스/창조성 A-. Götze는 낮은 출전량에 직전 두 시즌을 반영 B+.
+윙: Mkhitaryan 당대 선수 투표 1위·11골 및 창조성으로 S. Reus 12골과 직전 시즌 기여로 A+; Costa는 첫 반기 폭발적이었으나 후반기 하락 및 과거 비교에서 A. Bellarabi 당해 31선발 6골 및 직전 12골 A, Robben 14선발로 제한됐지만 17/11골 이전 시즌과 위협을 반영 A. Sané A-, Coman 첫 주전 경쟁과 4골 B+. Ribéry 제한 출전 681분과 앞선 시즌 활약 B+. Kalou 14골, Brandt 9골 A-.
+ST: Lewandowski 30골과 직전 17/20골, 최상위 기량 S; Aubameyang 25골과 상승세 A+ (세계 최고 수준이지만 3시즌 지속성 차이). Raffael 13/12/15골 및 연계, Hernández 17골과 이전 타 리그 기여 A; Huntelaar/Ibišević/Ramos/Hahn/Muto/Kießling B+의 생산성·과거/전술 균형.
+[실제 확인 자료 URL]
+https://www.bdfutbol.com/en/t/tger2015-16.html
+https://fbref.com/en/comps/20/2015-2016/2015-2016-Bundesliga-Stats
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2015-2016/top_scorer?datacenter_name=datencenter
+https://www.transfermarkt.de/bl-profis-wahlen-mkhitaryan-zum-besten-feldspieler-15-16/view/news/236208
+https://www.abendzeitung-muenchen.de/sport/fcbayern/neuer-boateng-und-hummels-praedikat-weltklasse-art-351381
+https://dewiki.de/Lexikon/Rangliste_des_deutschen_Fu%C3%9Fballs%2F2010er
+https://en.armradio.am/2016/05/25/mkhitaryan-says-honored-to-be-voted-bundesligas-player-of-the-season/
+https://www.uefa.com/uefaeuropaleague/history/seasons/2017/clubs/
+https://www.uefa.com/uefaeuropaleague/match/2020384--hertha-vs-brondby/
+https://footstat.net/countries/germany/seasons/2016-17
+https://www.transfermarkt.com/borussia-monchengladbach/kader/verein/18/saison_id/2015
+https://datencenter.dfb.de/datencenter/bundesliga/2015-2016/33/borussia-moenchengladbach-bayer-04-leverkusen-2222860
+https://www.footballcritic.com/season-reviews/dortmund-challenge-not-enough-to-unseat-bayern-munich-the-bundesliga-in-2015-16/117
+https://www.footballteamnews.com/football-results-review/borussia-dortmund-germany-bundesliga-2015-2016
+https://www.bundesliga.com/en/bundesliga/news/story-of-bayern-munich-record-breaking-11-year-reign-as-bundesliga-champions-27081/
+https://welsch-kb.de/saisonuebersicht/2015-16
+https://dailynewsegypt.com/2015/12/21/the-first-half-of-the-2015-16-bundesliga-season-a-review/
+https://totalfootballanalysis.com/competitions/bundesliga/how-thomas-tuchel-transformed-dortmunds-attack-tactical-analysis-tactics
+https://www.rsssf.org/tablesd/duit2016.html
+고정 main 선수/감독 원본: https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/bundesliga-2015-16.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2015-16.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/world-index.json
+현재 시즌 공통 출전 기록의 원본 내 출처(BDFutbol 6팀 및 Hertha FBref)는 원본 유지; prior record의 일부 결측은 정성 판단, 수치 신규 생성 없음.
+[수정 전담 GPT 지시]
+1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 적용. 3. 관련 데이터 동기화(선수 메타 요약·candidateCount·tierSummary·포지션별 연속 순위·bestXi·후보 링크·감독 두 저장 위치), 기존 구조 준수. 4. 다른 대회 및 기존 정상 데이터 보호, World 통합 평가 불변. 5. 정합성/티어/순위/Best XI/감독 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 검증. 독립 경기력 재평가 금지.

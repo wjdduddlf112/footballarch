@@ -1,0 +1,380 @@
+STATUS: COMPLETE
+대회: Bundesliga (bundesliga) / 시즌: 2016-17
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+실제 적용 대상: data/bundesliga-2016-17.json (players, bestXi, meta), data/managers/bundesliga-2016-17.json (evaluations 신규), data/manager-assessments.json (editions.bundesliga-2016-17만), data/world-index.json (sourceEligibilityByCompetition 및 meta.pendingCompetitionCandidateSync의 해당 시즌·대회 후보 연계만). data/player-master.json, data/manager-master.json은 신원 참조용; 파생 선수 검색·통합 인덱스는 기존 빌더로 동기화하고 다른 대회의 평가 및 World 통합 평가값은 보호.
+선수 평가 대상/완료: 130/130; 유지 29, 변경 101, 추가 0, 제외 0, 미평가 0. 변경은 position/tier/rank 중 하나 이상 차이, 상태 플래그는 별도.
+감독 대상/완료: 7/7; 기존 통합 7건 중 티어·순위 유지 4건, 변경 3건. 시즌 파일 evaluations 빈 배열에서 7건 신규 생성(동일 감독 중복 집계 아님).
+적격 구단: Bayern, Leipzig, Dortmund, Hoffenheim, Köln, Hertha, Freiburg. Dortmund 컵 우승으로 리그 7위까지 승계; Hoffenheim UCL PO 이후 UEL, Freiburg UEL Q3에서 탈락했어도 실제 참가. UECL·Intertoto 해당 없음.
+후보 심사: 기존 130명 전원 유지. 팀별 20/17/20/16/20/19/18로 22 이하. 실제 다중 선발 대체자(예: Freiburg RB Stenzel/Kübler/Ignjovski, Köln 시즌 중 이적 CB Mavraj/Subotić)와 백스리·투톱·더블피벗 슬롯을 인정하는 기존 시즌별 예외 유지; Ignjovski는 RB/RM 겸임, Köln의 Hector DM/LB 겸임. 명백한 추가 후보 없음. 후보 제외 없음. 낮은 출전은 C 계열 판단에 활용하되 결측 자체를 부진으로 보지 않음.
+평가: 2016-17 60%, 2015-16 30%, 2014-15 10%의 정성 상대평가. 경기력 30/기록 25/전술 영향 20/동시대 평가 15/꾸준함 10. 현재 시즌 출전/선발/분/득점/도움과 원본 연결 기록, 동시대 VDV 및 kicker 반기 평가(후자는 국제경기 포함 가능하므로 보조자료), 전술 및 실제 지식 활용. 과거 시즌 원본 기록의 검증 범위는 불완전하므로 모든 선수 개별 3시즌 자료 독립 확인을 주장하지 않음. 타 리그 과거 활약은 알려진 범위 내 반영, 결측은 0으로 취급하지 않음. 임의 점수 없음. 팀 우승 자체 가산 없음. 포지션별 1부터 연속 순위; A0/B0/C0 불허.
+
+[전체 최종 선수 ID | 이름 | 포지션 | 티어 | 순위]
+bundesliga-2016-bayern-manuelneuer | Manuel Neuer | GK | S | 1
+bundesliga-2016-koln-timohorn | Timo Horn | GK | A- | 2
+bundesliga-2016-hoffenheim-oliverbaumann | Oliver Baumann | GK | A- | 3
+bundesliga-2016-dortmund-romanburki | Roman Bürki | GK | A- | 4
+bundesliga-2016-hertha-runejarstein | Rune Jarstein | GK | B+ | 5
+bundesliga-2016-leipzig-petergulacsi | Péter Gulácsi | GK | B+ | 6
+bundesliga-2016-freiburg-alexanderschwolow | Alexander Schwolow | GK | B+ | 7
+bundesliga-2016-koln-thomaskessler | Thomas Kessler | GK | B | 8
+bundesliga-2016-dortmund-romanweidenfeller | Roman Weidenfeller | GK | C+ | 9
+bundesliga-2016-bayern-svenulreich | Sven Ulreich | GK | C+ | 10
+bundesliga-2016-bayern-matshummels | Mats Hummels | CB | A+ | 1
+bundesliga-2016-hoffenheim-niklassule | Niklas Süle | CB | A+ | 2
+bundesliga-2016-bayern-javimartinez | Javi Martínez | CB | A | 3
+bundesliga-2016-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB | A | 4
+bundesliga-2016-bayern-jeromeboateng | Jérôme Boateng | CB | A- | 5
+bundesliga-2016-hoffenheim-benjaminhubner | Benjamin Hübner | CB | A- | 6
+bundesliga-2016-hoffenheim-kevinvogt | Kevin Vogt | CB | A- | 7
+bundesliga-2016-leipzig-williorban | Willi Orban | CB | A- | 8
+bundesliga-2016-koln-dominiqueheintz | Dominique Heintz | CB | B+ | 9
+bundesliga-2016-dortmund-marcbartra | Marc Bartra | CB | B+ | 10
+bundesliga-2016-hertha-johnbrooks | John Brooks | CB | B+ | 11
+bundesliga-2016-dortmund-matthiasginter | Matthias Ginter | CB | B+ | 12
+bundesliga-2016-koln-frederiksrensen | Frederik Sørensen | CB | B+ | 13
+bundesliga-2016-leipzig-marvincompper | Marvin Compper | CB | B+ | 14
+bundesliga-2016-hertha-niklasstark | Niklas Stark | CB | B+ | 15
+bundesliga-2016-hertha-sebastianlangkamp | Sebastian Langkamp | CB | B+ | 16
+bundesliga-2016-koln-mergimmavraj | Mërgim Mavraj | CB | B+ | 17
+bundesliga-2016-freiburg-caglarsoyuncu | Çağlar Söyüncü | CB | B+ | 18
+bundesliga-2016-freiburg-manuelgulde | Manuel Gulde | CB | B | 19
+bundesliga-2016-freiburg-marcoliverkempf | Marc-Oliver Kempf | CB | B | 20
+bundesliga-2016-hoffenheim-erminbicakcic | Ermin Bičakčić | CB | B | 21
+bundesliga-2016-koln-nevensubotic | Neven Subotić | CB | B | 22
+bundesliga-2016-leipzig-dayotupamecano | Dayot Upamecano | CB | C+ | 23
+bundesliga-2016-hertha-jordantorunarigha | Jordan Torunarigha | CB | C+ | 24
+bundesliga-2016-bayern-davidalaba | David Alaba | LB | A+ | 1
+bundesliga-2016-dortmund-marcelschmelzer | Marcel Schmelzer | LB | A- | 2
+bundesliga-2016-hertha-marvinplattenhardt | Marvin Plattenhardt | LB | A- | 3
+bundesliga-2016-leipzig-marcelhalstenberg | Marcel Halstenberg | LB | B+ | 4
+bundesliga-2016-hoffenheim-stevenzuber | Steven Zuber | LB | B+ | 5
+bundesliga-2016-freiburg-christiangunter | Christian Günter | LB | B+ | 6
+bundesliga-2016-bayern-juanbernat | Juan Bernat | LB | B+ | 7
+bundesliga-2016-koln-konstantinrausch | Konstantin Rausch | LB | B | 8
+bundesliga-2016-hertha-maximilianmittelstadt | Maximilian Mittelstädt | LB | C+ | 9
+bundesliga-2016-bayern-philipplahm | Philipp Lahm | RB | A+ | 1
+bundesliga-2016-dortmund-ukaszpiszczek | Łukasz Piszczek | RB | A | 2
+bundesliga-2016-hoffenheim-pavelkaderabek | Pavel Kadeřábek | RB | B+ | 3
+bundesliga-2016-hertha-mitchellweiser | Mitchell Weiser | RB | B+ | 4
+bundesliga-2016-hertha-peterpekarik | Peter Pekarík | RB | B+ | 5
+bundesliga-2016-leipzig-bernardo | Bernardo | RB | B+ | 6
+bundesliga-2016-bayern-rafinha | Rafinha | RB | B+ | 7
+bundesliga-2016-hoffenheim-jeremytoljan | Jeremy Toljan | RB | B+ | 8
+bundesliga-2016-freiburg-pascalstenzel | Pascal Stenzel | RB | B | 9
+bundesliga-2016-freiburg-lukaskubler | Lukas Kübler | RB | B | 10
+bundesliga-2016-koln-paweolkowski | Paweł Olkowski | RB | B | 11
+bundesliga-2016-dortmund-erikdurm | Erik Durm | RB | B | 12
+bundesliga-2016-freiburg-aleksandarignjovski | Aleksandar Ignjovski | RB | B | 13
+bundesliga-2016-leipzig-bennoschmitz | Benno Schmitz | RB | C+ | 14
+bundesliga-2016-koln-lukasklunter | Lukas Klünter | RB | C+ | 15
+bundesliga-2016-hoffenheim-sebastianrudy | Sebastian Rudy | DM | A | 1
+bundesliga-2016-dortmund-julianweigl | Julian Weigl | DM | A | 2
+bundesliga-2016-bayern-xabialonso | Xabi Alonso | DM | A | 3
+bundesliga-2016-koln-jonashector | Jonas Hector | DM | A- | 4
+bundesliga-2016-leipzig-diegodemme | Diego Demme | DM | A- | 5
+bundesliga-2016-leipzig-stefanilsanker | Stefan Ilsanker | DM | B+ | 6
+bundesliga-2016-koln-matthiaslehmann | Matthias Lehmann | DM | B+ | 7
+bundesliga-2016-freiburg-nicolashofler | Nicolas Höfler | DM | B+ | 8
+bundesliga-2016-koln-marcohoger | Marco Höger | DM | B+ | 9
+bundesliga-2016-hertha-fabianlustenberger | Fabian Lustenberger | DM | B+ | 10
+bundesliga-2016-freiburg-amirabrashi | Amir Abrashi | DM | B | 11
+bundesliga-2016-freiburg-julianschuster | Julian Schuster | DM | B | 12
+bundesliga-2016-hoffenheim-eugenpolanski | Eugen Polanski | DM | B | 13
+bundesliga-2016-bayern-thiagoalcantara | Thiago Alcântara | CM | A+ | 1
+bundesliga-2016-leipzig-nabykeita | Naby Keïta | CM | A+ | 2
+bundesliga-2016-bayern-arturovidal | Arturo Vidal | CM | A+ | 3
+bundesliga-2016-hoffenheim-keremdemirbay | Kerem Demirbay | CM | A- | 4
+bundesliga-2016-dortmund-raphaelguerreiro | Raphaël Guerreiro | CM | A- | 5
+bundesliga-2016-dortmund-gonzalocastro | Gonzalo Castro | CM | B+ | 6
+bundesliga-2016-bayern-joshuakimmich | Joshua Kimmich | CM | B+ | 7
+bundesliga-2016-hertha-vladimirdarida | Vladimír Darida | CM | B+ | 8
+bundesliga-2016-hertha-perciljanskjelbred | Per Ciljan Skjelbred | CM | B+ | 9
+bundesliga-2016-hoffenheim-nadiemamiri | Nadiem Amiri | CM | B+ | 10
+bundesliga-2016-freiburg-janikhaberer | Janik Haberer | CM | B+ | 11
+bundesliga-2016-freiburg-mikefrantz | Mike Frantz | CM | B+ | 12
+bundesliga-2016-hoffenheim-lukasrupp | Lukas Rupp | CM | B | 13
+bundesliga-2016-koln-milosjojic | Miloš Jojić | CM | B | 14
+bundesliga-2016-leipzig-dominikkaiser | Dominik Kaiser | CM | B | 15
+bundesliga-2016-hertha-allan | Allan | CM | C+ | 16
+bundesliga-2016-dortmund-sebastianrode | Sebastian Rode | CM | C+ | 17
+bundesliga-2016-bayern-renatosanches | Renato Sanches | CM | C+ | 18
+bundesliga-2016-koln-salihozcan | Salih Özcan | CM | C | 19
+bundesliga-2016-bayern-thomasmuller | Thomas Müller | CAM | A+ | 1
+bundesliga-2016-dortmund-shinjikagawa | Shinji Kagawa | CAM | A- | 2
+bundesliga-2016-dortmund-mariogotze | Mario Götze | CAM | B | 3
+bundesliga-2016-hertha-valentinstocker | Valentin Stocker | CAM | B | 4
+bundesliga-2016-leipzig-emilforsberg | Emil Forsberg | LW | A+ | 1
+bundesliga-2016-dortmund-marcoreus | Marco Reus | LW | A | 2
+bundesliga-2016-bayern-franckribery | Franck Ribéry | LW | A | 3
+bundesliga-2016-freiburg-vincenzogrifo | Vincenzo Grifo | LW | A- | 4
+bundesliga-2016-bayern-douglascosta | Douglas Costa | LW | A- | 5
+bundesliga-2016-hertha-salomonkalou | Salomon Kalou | LW | B+ | 6
+bundesliga-2016-koln-leonardobittencourt | Leonardo Bittencourt | LW | B+ | 7
+bundesliga-2016-dortmund-andreschurrle | André Schürrle | LW | B | 8
+bundesliga-2016-bayern-arjenrobben | Arjen Robben | RW | S | 1
+bundesliga-2016-dortmund-ousmanedembele | Ousmane Dembélé | RW | A+ | 2
+bundesliga-2016-leipzig-marcelsabitzer | Marcel Sabitzer | RW | A- | 3
+bundesliga-2016-dortmund-christianpulisic | Christian Pulisic | RW | B+ | 4
+bundesliga-2016-koln-marcelrisse | Marcel Risse | RW | B+ | 5
+bundesliga-2016-bayern-kingsleycoman | Kingsley Coman | RW | B+ | 6
+bundesliga-2016-hertha-genkiharaguchi | Genki Haraguchi | RW | B+ | 7
+bundesliga-2016-koln-christianclemens | Christian Clemens | RW | B | 8
+bundesliga-2016-hertha-alexanderesswein | Alexander Esswein | RW | B | 9
+bundesliga-2016-freiburg-onurbulut | Onur Bulut | RW | C+ | 10
+bundesliga-2016-leipzig-oliverburke | Oliver Burke | RW | C+ | 11
+bundesliga-2016-bayern-robertlewandowski | Robert Lewandowski | ST | S | 1
+bundesliga-2016-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST | S | 2
+bundesliga-2016-koln-anthonymodeste | Anthony Modeste | ST | A+ | 3
+bundesliga-2016-leipzig-timowerner | Timo Werner | ST | A | 4
+bundesliga-2016-hoffenheim-andrejkramaric | Andrej Kramarić | ST | A | 5
+bundesliga-2016-hertha-vedadibisevic | Vedad Ibišević | ST | A- | 6
+bundesliga-2016-hoffenheim-sandrowagner | Sandro Wagner | ST | A- | 7
+bundesliga-2016-koln-yuyaosako | Yuya Osako | ST | B+ | 8
+bundesliga-2016-freiburg-nilspetersen | Nils Petersen | ST | B+ | 9
+bundesliga-2016-hoffenheim-markuth | Mark Uth | ST | B+ | 10
+bundesliga-2016-freiburg-florianniederlechner | Florian Niederlechner | ST | B+ | 11
+bundesliga-2016-freiburg-maximilianphilipp | Maximilian Philipp | ST | B+ | 12
+bundesliga-2016-leipzig-yussufpoulsen | Yussuf Poulsen | ST | B+ | 13
+bundesliga-2016-dortmund-adrianramos | Adrián Ramos | ST | B | 14
+bundesliga-2016-koln-simonzoller | Simon Zoller | ST | B | 15
+bundesliga-2016-leipzig-davieselke | Davie Selke | ST | C+ | 16
+bundesliga-2016-hertha-julianschieber | Julian Schieber | ST | C+ | 17
+
+[변경 선수: ID | 이름 | 기존 position/tier/rank -> 최종 position/tier/rank]
+bundesliga-2016-koln-timohorn | Timo Horn | GK/B+/7 -> GK/A-/2
+bundesliga-2016-dortmund-romanburki | Roman Bürki | GK/B+/6 -> GK/A-/4
+bundesliga-2016-hertha-runejarstein | Rune Jarstein | GK/B+/4 -> GK/B+/5
+bundesliga-2016-leipzig-petergulacsi | Péter Gulácsi | GK/A-/2 -> GK/B+/6
+bundesliga-2016-freiburg-alexanderschwolow | Alexander Schwolow | GK/B+/5 -> GK/B+/7
+bundesliga-2016-dortmund-romanweidenfeller | Roman Weidenfeller | GK/B-/9 -> GK/C+/9
+bundesliga-2016-bayern-svenulreich | Sven Ulreich | GK/B-/10 -> GK/C+/10
+bundesliga-2016-bayern-matshummels | Mats Hummels | CB/A+/2 -> CB/A+/1
+bundesliga-2016-hoffenheim-niklassule | Niklas Süle | CB/A+/1 -> CB/A+/2
+bundesliga-2016-bayern-javimartinez | Javi Martínez | CB/A-/3 -> CB/A/3
+bundesliga-2016-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB/A-/4 -> CB/A/4
+bundesliga-2016-bayern-jeromeboateng | Jérôme Boateng | CB/B+/19 -> CB/A-/5
+bundesliga-2016-hoffenheim-benjaminhubner | Benjamin Hübner | CB/B+/13 -> CB/A-/6
+bundesliga-2016-hoffenheim-kevinvogt | Kevin Vogt | CB/A-/6 -> CB/A-/7
+bundesliga-2016-leipzig-williorban | Willi Orban | CB/A-/5 -> CB/A-/8
+bundesliga-2016-koln-dominiqueheintz | Dominique Heintz | CB/B+/7 -> CB/B+/9
+bundesliga-2016-dortmund-marcbartra | Marc Bartra | CB/B+/17 -> CB/B+/10
+bundesliga-2016-hertha-johnbrooks | John Brooks | CB/B+/12 -> CB/B+/11
+bundesliga-2016-dortmund-matthiasginter | Matthias Ginter | CB/B+/10 -> CB/B+/12
+bundesliga-2016-koln-frederiksrensen | Frederik Sørensen | CB/B+/8 -> CB/B+/13
+bundesliga-2016-hertha-niklasstark | Niklas Stark | CB/B+/9 -> CB/B+/15
+bundesliga-2016-hertha-sebastianlangkamp | Sebastian Langkamp | CB/B+/11 -> CB/B+/16
+bundesliga-2016-koln-mergimmavraj | Mërgim Mavraj | CB/B+/18 -> CB/B+/17
+bundesliga-2016-freiburg-caglarsoyuncu | Çağlar Söyüncü | CB/B+/15 -> CB/B+/18
+bundesliga-2016-freiburg-manuelgulde | Manuel Gulde | CB/B+/16 -> CB/B/19
+bundesliga-2016-hoffenheim-erminbicakcic | Ermin Bičakčić | CB/B/22 -> CB/B/21
+bundesliga-2016-koln-nevensubotic | Neven Subotić | CB/B/21 -> CB/B/22
+bundesliga-2016-leipzig-dayotupamecano | Dayot Upamecano | CB/B/23 -> CB/C+/23
+bundesliga-2016-dortmund-marcelschmelzer | Marcel Schmelzer | LB/B+/6 -> LB/A-/2
+bundesliga-2016-hertha-marvinplattenhardt | Marvin Plattenhardt | LB/B+/3 -> LB/A-/3
+bundesliga-2016-leipzig-marcelhalstenberg | Marcel Halstenberg | LB/B+/5 -> LB/B+/4
+bundesliga-2016-hoffenheim-stevenzuber | Steven Zuber | LB/B+/7 -> LB/B+/5
+bundesliga-2016-freiburg-christiangunter | Christian Günter | LB/B+/4 -> LB/B+/6
+bundesliga-2016-bayern-juanbernat | Juan Bernat | LB/B+/9 -> LB/B+/7
+bundesliga-2016-koln-konstantinrausch | Konstantin Rausch | LB/B+/8 -> LB/B/8
+bundesliga-2016-hertha-maximilianmittelstadt | Maximilian Mittelstädt | LB/C+/10 -> LB/C+/9
+bundesliga-2016-dortmund-ukaszpiszczek | Łukasz Piszczek | RB/A-/2 -> RB/A/2
+bundesliga-2016-hoffenheim-pavelkaderabek | Pavel Kadeřábek | RB/B+/4 -> RB/B+/3
+bundesliga-2016-hertha-mitchellweiser | Mitchell Weiser | RB/B+/6 -> RB/B+/4
+bundesliga-2016-hertha-peterpekarik | Peter Pekarík | RB/B+/3 -> RB/B+/5
+bundesliga-2016-leipzig-bernardo | Bernardo | RB/B+/5 -> RB/B+/6
+bundesliga-2016-bayern-rafinha | Rafinha | RB/B/9 -> RB/B+/7
+bundesliga-2016-hoffenheim-jeremytoljan | Jeremy Toljan | RB/B+/7 -> RB/B+/8
+bundesliga-2016-freiburg-pascalstenzel | Pascal Stenzel | RB/B/8 -> RB/B/9
+bundesliga-2016-koln-paweolkowski | Paweł Olkowski | RB/B/12 -> RB/B/11
+bundesliga-2016-dortmund-erikdurm | Erik Durm | RB/B/11 -> RB/B/12
+bundesliga-2016-leipzig-bennoschmitz | Benno Schmitz | RB/B/14 -> RB/C+/14
+bundesliga-2016-koln-lukasklunter | Lukas Klünter | RB/B/15 -> RB/C+/15
+bundesliga-2016-bayern-xabialonso | Xabi Alonso | DM/A-/4 -> DM/A/3
+bundesliga-2016-koln-jonashector | Jonas Hector | DM/A-/3 -> DM/A-/4
+bundesliga-2016-leipzig-diegodemme | Diego Demme | DM/B+/5 -> DM/A-/5
+bundesliga-2016-koln-matthiaslehmann | Matthias Lehmann | DM/B+/9 -> DM/B+/7
+bundesliga-2016-freiburg-nicolashofler | Nicolas Höfler | DM/B+/7 -> DM/B+/8
+bundesliga-2016-koln-marcohoger | Marco Höger | DM/B+/8 -> DM/B+/9
+bundesliga-2016-hoffenheim-eugenpolanski | Eugen Polanski | DM/B-/13 -> DM/B/13
+bundesliga-2016-bayern-thiagoalcantara | Thiago Alcântara | CM/A+/2 -> CM/A+/1
+bundesliga-2016-leipzig-nabykeita | Naby Keïta | CM/A+/1 -> CM/A+/2
+bundesliga-2016-bayern-arturovidal | Arturo Vidal | CM/A/3 -> CM/A+/3
+bundesliga-2016-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB/A-/2 -> CM/A-/5
+bundesliga-2016-dortmund-gonzalocastro | Gonzalo Castro | CM/B+/5 -> CM/B+/6
+bundesliga-2016-bayern-joshuakimmich | Joshua Kimmich | CM/B+/10 -> CM/B+/7
+bundesliga-2016-hertha-perciljanskjelbred | Per Ciljan Skjelbred | CM/B+/7 -> CM/B+/9
+bundesliga-2016-hoffenheim-nadiemamiri | Nadiem Amiri | CM/B+/11 -> CM/B+/10
+bundesliga-2016-freiburg-janikhaberer | Janik Haberer | CM/B+/9 -> CM/B+/11
+bundesliga-2016-freiburg-mikefrantz | Mike Frantz | CM/B+/6 -> CM/B+/12
+bundesliga-2016-koln-milosjojic | Miloš Jojić | CM/B/12 -> CM/B/14
+bundesliga-2016-leipzig-dominikkaiser | Dominik Kaiser | CM/B/14 -> CM/B/15
+bundesliga-2016-hertha-allan | Allan | CM/B/15 -> CM/C+/16
+bundesliga-2016-dortmund-sebastianrode | Sebastian Rode | CM/B-/16 -> CM/C+/17
+bundesliga-2016-bayern-renatosanches | Renato Sanches | CM/B-/17 -> CM/C+/18
+bundesliga-2016-koln-salihozcan | Salih Özcan | CM/C+/18 -> CM/C/19
+bundesliga-2016-bayern-thomasmuller | Thomas Müller | CAM/A/1 -> CAM/A+/1
+bundesliga-2016-dortmund-shinjikagawa | Shinji Kagawa | CAM/B+/2 -> CAM/A-/2
+bundesliga-2016-dortmund-mariogotze | Mario Götze | CAM/B/4 -> CAM/B/3
+bundesliga-2016-hertha-valentinstocker | Valentin Stocker | CAM/B/3 -> CAM/B/4
+bundesliga-2016-dortmund-marcoreus | Marco Reus | LW/A-/4 -> LW/A/2
+bundesliga-2016-bayern-franckribery | Franck Ribéry | LW/A-/3 -> LW/A/3
+bundesliga-2016-freiburg-vincenzogrifo | Vincenzo Grifo | LW/A-/2 -> LW/A-/4
+bundesliga-2016-bayern-douglascosta | Douglas Costa | LW/B+/7 -> LW/A-/5
+bundesliga-2016-hertha-salomonkalou | Salomon Kalou | LW/B+/5 -> LW/B+/6
+bundesliga-2016-koln-leonardobittencourt | Leonardo Bittencourt | LW/B+/8 -> LW/B+/7
+bundesliga-2016-dortmund-andreschurrle | André Schürrle | RW/B/10 -> LW/B/8
+bundesliga-2016-bayern-arjenrobben | Arjen Robben | RW/A+/1 -> RW/S/1
+bundesliga-2016-dortmund-christianpulisic | Christian Pulisic | LW/B+/6 -> RW/B+/4
+bundesliga-2016-hertha-genkiharaguchi | Genki Haraguchi | RW/B+/4 -> RW/B+/7
+bundesliga-2016-hertha-alexanderesswein | Alexander Esswein | RW/B/7 -> RW/B/9
+bundesliga-2016-freiburg-onurbulut | Onur Bulut | RW/B/9 -> RW/C+/10
+bundesliga-2016-leipzig-oliverburke | Oliver Burke | RW/B-/11 -> RW/C+/11
+bundesliga-2016-leipzig-timowerner | Timo Werner | ST/A+/4 -> ST/A/4
+bundesliga-2016-hertha-vedadibisevic | Vedad Ibišević | ST/B+/7 -> ST/A-/6
+bundesliga-2016-hoffenheim-sandrowagner | Sandro Wagner | ST/B+/8 -> ST/A-/7
+bundesliga-2016-koln-yuyaosako | Yuya Osako | ST/B+/6 -> ST/B+/8
+bundesliga-2016-freiburg-nilspetersen | Nils Petersen | ST/B+/12 -> ST/B+/9
+bundesliga-2016-hoffenheim-markuth | Mark Uth | ST/B+/13 -> ST/B+/10
+bundesliga-2016-freiburg-florianniederlechner | Florian Niederlechner | ST/B+/9 -> ST/B+/11
+bundesliga-2016-freiburg-maximilianphilipp | Maximilian Philipp | ST/B+/10 -> ST/B+/12
+bundesliga-2016-leipzig-yussufpoulsen | Yussuf Poulsen | ST/B+/11 -> ST/B+/13
+bundesliga-2016-dortmund-adrianramos | Adrián Ramos | ST/B-/16 -> ST/B/14
+bundesliga-2016-koln-simonzoller | Simon Zoller | ST/B/14 -> ST/B/15
+bundesliga-2016-leipzig-davieselke | Davie Selke | ST/B/15 -> ST/C+/16
+bundesliga-2016-hertha-julianschieber | Julian Schieber | ST/B-/17 -> ST/C+/17
+
+[포지션 변경]
+bundesliga-2016-dortmund-raphaelguerreiro Raphaël Guerreiro: LB -> CM
+bundesliga-2016-dortmund-andreschurrle André Schürrle: RW -> LW
+bundesliga-2016-dortmund-christianpulisic Christian Pulisic: LW -> RW
+Guerreiro: Tuchel 체제 Schmelzer와 동시 출전, 주로 중앙/좌측 하프스페이스 8번; LB 보조. Pulisic: 2017년 5월 SI 시즌 결산이 주로 오른쪽이라고 명시; LW/CAM 보조. Schürrle: 좌측 공격과 중앙 공격 겸임, 원래 RW 분류보다 LW가 적절(리그 경기별 정확한 슬롯 빈도는 미확인). 변경된 선수의 originalTacticalRole도 해당 설명으로 갱신하고 ID 유지.
+[추가/제외] 없음.
+
+[감독 최종 평가]
+m-club-a76a38e8110aec5a | Julian Nagelsmann | hoffenheim | 34경기 | S/1 -> S/1 | bestManager=true | 전력 대비 4위·62점·4패, Vogt 중심 백스리와 Rudy의 전개 및 Demirbay·Amiri 육성. 압박 대응과 유연한 배치, VDV 감독 투표 64.1%.
+m-club-9021afdac7aa0edf | Ralph Hasenhüttl | leipzig | 34경기 | A+/2 -> A+/2 | bestManager=false | 승격 첫 시즌 67점·2위, 4-2-2-2 전방 압박과 반공간 공격, Keïta·Werner·Forsberg의 조합. 높은 투자 및 시즌 후반 불안정 감안.
+m-club-e3c370dfaccc0993 | Christian Streich | freiburg | 34경기 | A+/3 -> A+/3 | bestManager=false | 승격팀 48점·7위, 제한된 자원에서 Grifo·Niederlechner·Philipp의 효율적인 활용, 4-4-2 조직력. 60실점과 원정 기복 한계.
+m-club-c00fa57f15411785 | Carlo Ancelotti | bayern | 34경기 | A/4 -> A/4 | bestManager=false | 82점·89득점·22실점, 4-3-3과 4-2-3-1 전환, 안정적인 리그 운영. 압도적 사전 전력을 감안하여 최상위 기대 초과 감독보다 아래.
+m-club-f6caba19defa53ee | Thomas Tuchel | dortmund | 34경기 | B+/7 -> A/5 | bestManager=false | 64점·72득점, 핵심 이탈 후 Dembélé·Pulisic·Guerreiro의 전술 활용과 백스리 변화. 무승부 10회와 수비 전환 한계, 컵 우승은 제외.
+m-club-9de34a0fd9976dbe | Peter Stöger | koln | 34경기 | A/5 -> A-/6 | bestManager=false | 49점·5위, Modeste 중심 직접 공격과 Osako 연계, Hector의 중앙 활용. 13무 및 득점 의존성은 한계.
+m-club-0de669e9835aaba5 | Pál Dárdai | hertha | 34경기 | B+/6 -> B+/7 | bestManager=false | 49점·6위, 조직적 4-2-3-1과 홈 경기 효율. 원정 부진, 15패와 음수 득실차로 상위 감독 대비 제한.
+감독 7명 각각 실제 경기기록 34경기, manager-master ID 일치. 감독은 현재 시즌 리그만 100%; 기대 대비 30/성적 25/전술 20/발전 15/운영 10. 평가 배열과 통합 editions에 같은 확정값, 기존 실제 경기 및 신원 보존. Best Manager: Julian Nagelsmann / m-club-a76a38e8110aec5a.
+
+[Best XI]
+대표 4-2-3-1 (당시 널리 사용, 원본 DFB 전술 집계 221/612 선발 배치; 현 구단 부분 집계와는 범위 구분).
+GK | bundesliga-2016-bayern-manuelneuer | Manuel Neuer | primary=GK | S/1
+LB | bundesliga-2016-bayern-davidalaba | David Alaba | primary=LB | A+/1
+LCB | bundesliga-2016-bayern-matshummels | Mats Hummels | primary=CB | A+/1
+RCB | bundesliga-2016-hoffenheim-niklassule | Niklas Süle | primary=CB | A+/2
+RB | bundesliga-2016-bayern-philipplahm | Philipp Lahm | primary=RB | A+/1
+LDM | bundesliga-2016-leipzig-nabykeita | Naby Keïta | primary=CM | A+/2
+RDM | bundesliga-2016-bayern-arturovidal | Arturo Vidal | primary=CM | A+/3
+LW | bundesliga-2016-leipzig-emilforsberg | Emil Forsberg | primary=LW | A+/1
+CAM | bundesliga-2016-bayern-thiagoalcantara | Thiago Alcântara | primary=CM | A+/1
+RW | bundesliga-2016-bayern-arjenrobben | Arjen Robben | primary=RW | S/1
+ST | bundesliga-2016-bayern-robertlewandowski | Robert Lewandowski | primary=ST | S/1
+전술 슬롯 LCB/RCB는 CB 두 개, LDM/RDM은 DM/CM 더블 피벗 두 개로 사이트 지원 슬롯에 매핑. Keïta는 왼쪽 8번-피벗, Vidal은 오른쪽 수비 균형과 압박, Thiago는 10번으로 배치(주포지션 CM 유지); Keïta와 Vidal의 전진/커버 분담, Thiago의 볼 전진과 창의성, Forsberg/Robben의 양측 창출, Lewandowski의 연계·득점. Müller는 CAM 순위 1위이나 Thiago의 해당 시즌 경기 영향력과 피벗 구성상 XI에서 제외. Aubameyang 31골 vs Lewandowski 30골, 후자의 이전 시즌 30골과 연계·지속성 우세로 ST 선정. Hummels 왼쪽/중앙 전개, Süle 오른쪽 수비. 11인 중복 없음.
+
+[Competition Top Class / World Collection 후보 자격]
+기존 34 -> 최종 44명. 신규 진입 11, 탈락 1. A0 기존값은 비교시에만 A로 취급. S/A+/A/A-만 후보.
+신규 자격: bundesliga-2016-koln-timohorn Timo Horn A- GK/2; bundesliga-2016-dortmund-romanburki Roman Bürki A- GK/4; bundesliga-2016-bayern-jeromeboateng Jérôme Boateng A- CB/5; bundesliga-2016-hoffenheim-benjaminhubner Benjamin Hübner A- CB/6; bundesliga-2016-dortmund-marcelschmelzer Marcel Schmelzer A- LB/2; bundesliga-2016-hertha-marvinplattenhardt Marvin Plattenhardt A- LB/3; bundesliga-2016-leipzig-diegodemme Diego Demme A- DM/5; bundesliga-2016-dortmund-shinjikagawa Shinji Kagawa A- CAM/2; bundesliga-2016-bayern-douglascosta Douglas Costa A- LW/5; bundesliga-2016-hertha-vedadibisevic Vedad Ibišević A- ST/6; bundesliga-2016-hoffenheim-sandrowagner Sandro Wagner A- ST/7
+자격 상실: bundesliga-2016-leipzig-petergulacsi Péter Gulácsi A-->B+
+최종 전체 자격자 (시즌 출처 ID | 이름 | 생년월일 | 클럽 | 티어 | 포지션 | 순위 | 기존 World identity | 기존 후보 등록 여부):
+bundesliga-2016-bayern-manuelneuer | Manuel Neuer | 1986-03-27 | bayern | S | GK | 1 | world-manuelneuer-1986-03-27 | existing candidate
+bundesliga-2016-koln-timohorn | Timo Horn | 1993-05-12 | koln | A- | GK | 2 | identity match pending | pending source sync
+bundesliga-2016-hoffenheim-oliverbaumann | Oliver Baumann | 1990-06-02 | hoffenheim | A- | GK | 3 | identity match pending | pending source sync
+bundesliga-2016-dortmund-romanburki | Roman Bürki | 1990-11-14 | dortmund | A- | GK | 4 | identity match pending | pending source sync
+bundesliga-2016-bayern-matshummels | Mats Hummels | 1988-12-16 | bayern | A+ | CB | 1 | world-matshummels-1988-12-16 | existing candidate
+bundesliga-2016-hoffenheim-niklassule | Niklas Süle | 1995-09-03 | hoffenheim | A+ | CB | 2 | identity match pending | pending source sync
+bundesliga-2016-bayern-javimartinez | Javi Martínez | 1988-09-02 | bayern | A | CB | 3 | world-javimartinez-1988-09-02 | pending source sync
+bundesliga-2016-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | 1988-06-09 | dortmund | A | CB | 4 | identity match pending | pending source sync
+bundesliga-2016-bayern-jeromeboateng | Jérôme Boateng | 1988-09-03 | bayern | A- | CB | 5 | identity match pending | pending source sync
+bundesliga-2016-hoffenheim-benjaminhubner | Benjamin Hübner | 1989-07-04 | hoffenheim | A- | CB | 6 | identity match pending | pending source sync
+bundesliga-2016-hoffenheim-kevinvogt | Kevin Vogt | 1991-09-23 | hoffenheim | A- | CB | 7 | identity match pending | pending source sync
+bundesliga-2016-leipzig-williorban | Willi Orban | 1992-11-03 | leipzig | A- | CB | 8 | identity match pending | pending source sync
+bundesliga-2016-bayern-davidalaba | David Alaba | 1992-06-24 | bayern | A+ | LB | 1 | world-davidalaba-1992-06-24 | existing candidate
+bundesliga-2016-dortmund-marcelschmelzer | Marcel Schmelzer | 1988-01-22 | dortmund | A- | LB | 2 | identity match pending | pending source sync
+bundesliga-2016-hertha-marvinplattenhardt | Marvin Plattenhardt | 1992-01-26 | hertha | A- | LB | 3 | identity match pending | pending source sync
+bundesliga-2016-bayern-philipplahm | Philipp Lahm | 1983-11-11 | bayern | A+ | RB | 1 | world-philipplahm-1983-11-11 | existing candidate
+bundesliga-2016-dortmund-ukaszpiszczek | Łukasz Piszczek | 1985-06-03 | dortmund | A | RB | 2 | identity match pending | pending source sync
+bundesliga-2016-hoffenheim-sebastianrudy | Sebastian Rudy | 1990-02-28 | hoffenheim | A | DM | 1 | identity match pending | pending source sync
+bundesliga-2016-dortmund-julianweigl | Julian Weigl | 1995-09-08 | dortmund | A | DM | 2 | identity match pending | pending source sync
+bundesliga-2016-bayern-xabialonso | Xabi Alonso | 1981-11-25 | bayern | A | DM | 3 | world-xabialonso-1981-11-25 | pending source sync
+bundesliga-2016-koln-jonashector | Jonas Hector | 1990-05-27 | koln | A- | DM | 4 | identity match pending | pending source sync
+bundesliga-2016-leipzig-diegodemme | Diego Demme | 1991-11-21 | leipzig | A- | DM | 5 | identity match pending | pending source sync
+bundesliga-2016-bayern-thiagoalcantara | Thiago Alcântara | 1991-04-11 | bayern | A+ | CM | 1 | world-thiagoalcantara-1991-04-11 | existing candidate
+bundesliga-2016-leipzig-nabykeita | Naby Keïta | 1995-02-10 | leipzig | A+ | CM | 2 | identity match pending | pending source sync
+bundesliga-2016-bayern-arturovidal | Arturo Vidal | 1987-05-22 | bayern | A+ | CM | 3 | world-arturovidal-1987-05-22 | pending source sync
+bundesliga-2016-hoffenheim-keremdemirbay | Kerem Demirbay | 1993-07-03 | hoffenheim | A- | CM | 4 | identity match pending | pending source sync
+bundesliga-2016-dortmund-raphaelguerreiro | Raphaël Guerreiro | 1993-12-22 | dortmund | A- | CM | 5 | identity match pending | pending source sync
+bundesliga-2016-bayern-thomasmuller | Thomas Müller | 1989-09-13 | bayern | A+ | CAM | 1 | world-thomasmuller-1989-09-13 | pending source sync
+bundesliga-2016-dortmund-shinjikagawa | Shinji Kagawa | 1989-03-17 | dortmund | A- | CAM | 2 | world-shinjikagawa-1989-03-17 | pending source sync
+bundesliga-2016-leipzig-emilforsberg | Emil Forsberg | 1991-10-23 | leipzig | A+ | LW | 1 | identity match pending | pending source sync
+bundesliga-2016-dortmund-marcoreus | Marco Reus | 1989-05-31 | dortmund | A | LW | 2 | world-marcoreus-1989-05-31 | pending source sync
+bundesliga-2016-bayern-franckribery | Franck Ribéry | 1983-04-07 | bayern | A | LW | 3 | world-franckribery-1983-04-07 | pending source sync
+bundesliga-2016-freiburg-vincenzogrifo | Vincenzo Grifo | 1993-04-07 | freiburg | A- | LW | 4 | identity match pending | pending source sync
+bundesliga-2016-bayern-douglascosta | Douglas Costa | 1990-09-14 | bayern | A- | LW | 5 | identity match pending | pending source sync
+bundesliga-2016-bayern-arjenrobben | Arjen Robben | 1984-01-23 | bayern | S | RW | 1 | world-arjenrobben-1984-01-23 | existing candidate
+bundesliga-2016-dortmund-ousmanedembele | Ousmane Dembélé | 1997-05-15 | dortmund | A+ | RW | 2 | world-ousmanedembele-1997-05-15 | existing candidate
+bundesliga-2016-leipzig-marcelsabitzer | Marcel Sabitzer | 1994-03-17 | leipzig | A- | RW | 3 | world-marcelsabitzer-1994-03-17 | pending source sync
+bundesliga-2016-bayern-robertlewandowski | Robert Lewandowski | 1988-08-21 | bayern | S | ST | 1 | world-robertlewandowski-1988-08-21 | existing candidate
+bundesliga-2016-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | 1989-06-18 | dortmund | S | ST | 2 | world-pierreemerickaubameyang-1989-06-18 | existing candidate
+bundesliga-2016-koln-anthonymodeste | Anthony Modeste | 1988-04-14 | koln | A+ | ST | 3 | identity match pending | pending source sync
+bundesliga-2016-leipzig-timowerner | Timo Werner | 1996-03-06 | leipzig | A | ST | 4 | world-timowerner-1996-03-06 | pending source sync
+bundesliga-2016-hoffenheim-andrejkramaric | Andrej Kramarić | 1991-06-19 | hoffenheim | A | ST | 5 | identity match pending | pending source sync
+bundesliga-2016-hertha-vedadibisevic | Vedad Ibišević | 1984-08-06 | hertha | A- | ST | 6 | identity match pending | pending source sync
+bundesliga-2016-hoffenheim-sandrowagner | Sandro Wagner | 1987-11-29 | hoffenheim | A- | ST | 7 | identity match pending | pending source sync
+기존 world 후보 자격은 타 대회 출처와 합집합으로 취급. 해당 국내 리그 출처의 자격 상실이 다른 대회 자격이나 기존 World rating/World Class를 삭제하는 근거가 아님. 새 World 평가값 생성 금지; 필요시 출처 연계 pending으로만 등록. World Best XI/Hall of Fame/World Manager 불변.
+
+[핵심 판단 근거]
+GK: Neuer는 VDV와 두 반기의 세계급 평가, 이전 두 시즌 안정성. Horn은 부상으로 20선발이지만 2014-16 두 시즌 33선발씩과 당시 kicker 평가; Baumann 34선발의 안정성, Bürki의 후반기 국제급 평가를 반영. Gulácsi·Jarstein·Schwolow는 경쟁력 있으나 해당 시즌 전체의 독보성/이전 기간 상위 입증은 부족. 백업은 표본 및 기존 역할을 고려.
+CB: Hummels의 두 시즌 고급 전개와 수비, Süle의 33선발·VDV 및 kicker 평가. Martínez 25선발의 수비·전개, Sokratis의 대인 방어. Boateng은 앞 두 시즌 세계적 수준이지만 현재 10선발과 부상으로 A-에 제한. Hübner·Vogt·Orban의 수비와 전개 영향력을 A-로 인정하되 기존 인지도와 무관하게 평가. Heintz·Bartra 등의 상대적 안정성, 겨울 이적·신인 제한 표본 고려.
+LB/RB: Alaba와 Lahm의 지속성과 VDV 선정. Piszczek 5골과 우측 전개, Schmelzer·Plattenhardt는 25/27선발과 kicker 후반기 인정. Zuber는 윙백 공격 기여, Halstenberg 지속성. Weiser와 Rafinha는 이전 시즌의 기여 보완. 적은 출전 선수는 로테이션 평가.
+DM/CM: Rudy 32선발 2골7도움과 빌드업 중심성, Weigl 27선발의 압박 탈출 및 직전 시즌 기여, Alonso의 전개와 직전 두 시즌 지속성. Hector·Demme의 역할과 안정성. Thiago는 동시대 최고 중원 후보(VDV), Keïta는 8골7도움과 전진·압박, Vidal은 두 방향의 영향과 이전 Juventus/Bayern 활약; Thiago의 현재 경기 조율을 1위로. Demirbay 6골8도움 및 Guerreiro 17선발6골 A-; Kimmich의 득점력은 제한된 선발 감안. Castro·Darida 등 주전급. Sanches/Rode는 실제 출전 및 역할 제한, 결측 자체 감점 아님.
+CAM: Müller 5골12도움과 20/13골의 직전 두 시즌, A+로 상향; Kagawa 직전 두 시즌 9/5골과 현재 제한된 선발, A-. Götze는 부상과 출전 제한, 과거 활약 반영. Stocker 주전 경쟁.
+LW/RW: Forsberg 8골19도움 및 VDV, Reus·Ribéry는 현재 부상/제한 선발에도 강한 생산성과 직전 실적, A. Grifo 6골8도움 및 시즌 평가, Costa의 직전 주전 기여 A-. Robben은 13골9도움·kicker 후반기 세계급 및 2014-15 17골; S. Dembélé 6골12도움·VDV 신인상과 Rennes 12골, A+. Sabitzer의 31선발8골, Pulisic은 제한된 선발에도 우측 활약. 다른 측면 자원은 공격 영향과 출전 비교.
+ST: Lewandowski/Aubameyang 두 시즌 연속 정상급 생산성, S. Modeste 25골 및 직전 15골 A+. Werner 21골의 도약, 직전 6/3골로 A. Kramarić 15골8도움과 이전 타리그 기록 A. Ibišević/Wagner는 12/11골과 이전 시즌 10/14골, A-. Osako의 연계 7골6도움, Petersen의 교체 10골, Uth의 제한 선발 득점력, Niederlechner·Philipp·Poulsen의 역할 인정.
+감독: Nagelsmann의 기대 대비 성과 및 실제 전술 변화, VDV 투표로 독립 검증. Hasenhüttl과 Streich 승격 시즌의 기대 초과, Ancelotti의 절대 성적과 높은 사전 전력, Tuchel의 핵심 이탈 후 전술 개발, Stöger/Dárdai의 한계 비교.
+
+[실제 확인한 출처 URL]
+https://www.spielergewerkschaft.de/de/vdv11/archiv/118/VDV%2011%2020162017%20Profis%20whlen%20Lewandowski%20Dembl%20und%20Nagelsmann.htm
+https://dewiki.de/Lexikon/Rangliste_des_deutschen_Fu%C3%9Fballs%2F2010er
+https://fbref.com/en/comps/20/2016-2017/stats/2016-2017-Bundesliga-Stats
+https://fbref.com/en/comps/20/2015-2016/stats/2015-2016-Bundesliga-Stats
+https://fbref.com/en/comps/20/2016-2017/2016-2017-Bundesliga-Stats
+https://kassiesa.net/uefa/history/qual2017.html
+https://www.uefa.com/uefaeuropaleague/news/023b-0e97505fb347-d7b5befa979b-1000--2017-18-uefa-europa-league-participants/
+https://fcbayern.com/en/club/honours/german-championship/season-2016-2017
+https://www.bundesliga.com/en/bundesliga/news/story-of-bayern-munich-record-breaking-11-year-reign-as-bundesliga-champions-27081/
+https://www.bdfutbol.com/en/t/t2016-171003.html
+https://datencenter.dfb.de/competitions/bundesliga/seasons/2016-2017/teams/sc-freiburg
+https://datencenter.dfb.de/bundesliga/2016-2017/mannschaft/1-fc-koeln
+https://spielverlagerung.com/2017/01/05/rb-leipzig-successful-displays-in-the-first-half-of-the-season/
+https://spielverlagerung.de/2016/12/16/hoffenheim-teamanalyse/
+https://www.eurosport.de/fussball/bundesliga/2016-2017/taktik-check-3-fragen-zum-uberraschungsgipfel-rb-leipzig-tsg-1899-hoffenheim_sto6036404/story.shtml
+https://www.si.com/soccer/2017/05/26/christian-pulisic-borussia-dortmund-season-review-usa
+https://amp.dw.com/en/raphael-guerreiro-making-case-for-borussia-dortmund-extension/a-65037624
+https://www.transfermarkt.com/borussia-dortmund/kader/verein/16/saison_id/2016/plus/1
+https://rblive.de/news/kicker-rangliste-gulacsi-orban-und-halstenberg-oben-mit-dabei-3299551
+https://www.zeit.de/news/2017-06/07/fussball-lewandowski-zum-vdv-spieler-der-saison-gewaehlt-07113807
+https://www.bild.de/sport/fussball/sc-freiburg/ignovski-macht-auf-der-rechten-seite-druck-50999046.bild.html
+기준 저장소에서 실제 읽은 원본: https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/bundesliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/docs/WORLD_ARCHIVE_SCHEMA.md
+한계: kicker 직접 시즌 평점 페이지와 일부 FBref 세부 로그 본문 접근 제한, 반기 kicker 표 재수록 및 검색에서 확인된 관련 사실, 공통 통계와 원본 시즌별 자료로 보완. 선수 전수 독립 정성 판단은 완료했으나 완전한 경기별 포지션 빈도 및 3년 개별 자료 검증을 주장하지 않음. 본 작업에는 전체 시즌 리그 경기력만 적용, 미래 커리어 미반영.
+
+[수정 전담 GPT 지시]
+1. 최신 main과 위 기준 SHA 및 ID별 기존값, 최종 확정값을 대조한다.
+2. 확정 position/tier/rank 및 XI, 감독값만 반영한다. 재평가 금지. 상태 승인은 기존 프로젝트 절차에 맞춰 적용한다.
+3. 메타 tierSummary, leagueTopClassCount, candidateCount, rank 및 관련 파생 데이터 동기화. World 후보 출처 연계는 위 확정 자격만 반영하고 World 평가 자체 불변.
+4. 기존 정상 데이터와 타 대회/시즌 평가를 보호한다.
+5. 데이터 정합성, 티어, 연속 순위, XI 11명 및 포메이션, 감독 7건, Best Manager를 검증한다.
+6. 기존 테스트 실행.
+7. 커밋 및 PR 생성.
+8. main에 병합.
+9. 기존 GitHub Pages 배포 방식을 통해 배포.
+10. 실제 서비스 반영 및 배포 결과 확인.

@@ -1,6 +1,8 @@
 // Football Archive Bundesliga 2014-15: STRUCTURAL only, not historical qualitative certification.
 import {readFileSync} from "node:fs";
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
 const data=JSON.parse(readFileSync("data/bundesliga-2014-15.json","utf8"));
+const finalSource=verifyFinalSource(data);
 const archive=JSON.parse(readFileSync("data/bundesliga-standings-verified-1999-2026.json","utf8")).seasons["2014-15"];
 const clubs=["bayern","wolfsburg","gladbach","leverkusen","augsburg","schalke","dortmund"];
 const pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -17,7 +19,7 @@ for(const p of data.players){
  ok(!ids.has(p.id),"duplicate ID "+p.id);ids.add(p.id);
  ok(clubs.includes(p.club)&&p.season==="2014-15","wrong player club/season "+p.id);
  ok(pos.includes(p.position)&&["starter","backup"].includes(p.role),"role/position "+p.id);
- if(p.role==="backup"){let key=p.club+"/"+p.position;perClubPosition[key]=(perClubPosition[key]||0)+1;ok(perClubPosition[key]<=1,"excess backup "+key);}
+ if(p.role==="backup"){let key=p.club+"/"+p.position;perClubPosition[key]=(perClubPosition[key]||0)+1;ok((finalSource||perClubPosition[key]<=1),"excess backup "+key);}
  ok(p.nameKo&&p.nameOriginal&&p.clubNameOriginal,"missing name "+p.id);
  ok(p.born===null||/^\d{4}-\d{2}-\d{2}$/.test(p.born),"birthdate format "+p.id);
  ok(["verified","partially_verified","evidence_pending","conflicting_sources"].includes(p.verificationStatus),"verification enum "+p.id);
@@ -42,8 +44,8 @@ ok(data.meta.leagueTopClassCount===tierCounts.S+tierCounts["A+"]+tierCounts.A+ti
 const xi=data.bestXi;
 ok(xi.length===11&&new Set(xi.map(x=>x.playerId)).size===11,"XI exactly 11 unique");
 const shape={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1};
-for(const z of pos)ok(xi.filter(x=>x.position===z).length===shape[z],"XI slot count "+z);
-for(const x of xi)ok(data.players.some(p=>p.id===x.playerId&&p.position===x.position)&&x.status==="proposed_unapproved","XI reference/approval "+x.playerId);
+for(const z of pos)ok(xi.filter(x=>x.position===z).length===(finalSource?Object.values(finalSource.xiDisplay).filter(x=>x===z).length:shape[z]),"XI slot count "+z);
+for(const x of xi)ok(data.players.some(p=>p.id===x.playerId&&p.position===(finalSource?x.actualPosition:x.position))&&x.status==="proposed_unapproved","XI reference/approval "+x.playerId);
 // No cap on starters. It is permissible to have multiple starter-equivalent players at a position.
 console.log(JSON.stringify({status:errors.length?"FAIL":"PASS",errors,players:data.players.length,qualifiedClubs:clubs.length,world:data.meta.worldClassCount,top:data.meta.leagueTopClassCount,bestXI:xi.length,fullyIndependentThreeSeasonVerified:0},null,2));
 if(errors.length)process.exitCode=1;

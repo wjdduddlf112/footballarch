@@ -1,0 +1,217 @@
+STATUS: COMPLETE
+Competition: bundesliga | Season: 2014-15
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main SHA: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+Source file blob: 7aa1923c82f5837009247258705798cf31f0e3f9
+수정 대상: data/bundesliga-2014-15.json; data/managers/bundesliga-2014-15.json (evaluations only, match records untouched); data/manager-assessments.json (editions.bundesliga-2014-15 only); data/world-index.json (seasons.2014-15.sourceEligibilityByCompetition.bundesliga 및 기존 소스 자격 연계 규칙에 필요한 메타데이터만). 신원 마스터 data/manager-master.json 및 data/player-master.json은 참조용, 신원 변경 없음. World 통합 평가값 및 다른 대회 불변.
+선수: 기존 141, 최종 141, 평가 완료 141, 유지 32, 변경 109, 추가 0, 제외 0, 미평가 0.
+감독: 경기기록상 8명, 적격 7명, 평가 완료 7명, 유지 3, 변경 4, 기존 edition draft 7명 재확정, 시즌 파일 evaluations 기존 0명→7명 신규 동기화, 신규 신원 0, 제외 1, 미평가 0.
+팀 자격: 2015-16 UCL Bayern, Wolfsburg, Gladbach, Leverkusen; UEL Augsburg, Schalke, Dortmund. Wolfsburg 컵 우승+리그 UCL 자격으로 UEL 자리는 리그 순위에 승계; 도르트문트는 컵 준우승 자동승계가 아님. Intertoto/UECL 당시 미운영.
+평가: 2014-15 60%, 2013-14 30%, 2012-13 10%의 정성적 비교; 경기력, 역할별 기록, 전술 영향, 동시대 평가, 출전 안정성. 팀 성적의 선수 직접 가산 없음. 기존 기록의 출전/선발 및 앞선 시즌 기록은 참고하되 독립적인 완전 경기별 검증으로 주장하지 않음. 모든 기존 후보에 대해 최종 상대 판단; 별도 정량 점수 생성하지 않음. 순위는 주포지션별 연속 정수. A0→A, B0→B, C0→C 허용 표기 변경 포함.
+포지션 재분류: Gaudino CAM→CM (빌드업과 중앙 미드필드 역할), Bobadilla ST→RW (우측 안쪽 침투와 중앙 병행, 당시 전술 분석의 우측 역할 근거; 전체 경기별 다수 여부는 미확인), Ji Dong-won RW→ST (겨울 합류 후 중앙 공격 옵션, 측면 병행; 주포지션 판단 정성). 팀당 후보 총수 불변. Lahm CM 및 Vieirinha RW는 기존 선발 빈도 증거 존중, Alaba DM은 다역할 중 중앙 수비적 역할로 유지. 추가/제외: 없음; Mölders 12경기 4선발로 기존 중앙 공격 옵션보다 우선할 근거 부족. 후보 전수 신규 로스터 구축하지 않음.
+[전체 최종 평가 및 변경값]
+행 형식: ID | 이름 | 구단 | 기존 position/tier/rank → 최종 position/tier/rank. 모든 행 확정값; 동일 행 유지.
+bundesliga-2014-bayern-manuelneuer | Manuel Neuer | bayern | GK/S/1 → GK/S/1 | 유지
+bundesliga-2014-gladbach-yannsommer | Yann Sommer | gladbach | GK/A+/2 → GK/A+/2 | 유지
+bundesliga-2014-leverkusen-berndleno | Bernd Leno | leverkusen | GK/A-/3 → GK/A/3
+bundesliga-2014-schalke-ralffahrmann | Ralf Fährmann | schalke | GK/B+/6 → GK/A/4
+bundesliga-2014-wolfsburg-diegobenaglio | Diego Benaglio | wolfsburg | GK/A-/4 → GK/A-/5
+bundesliga-2014-augsburg-marwinhitz | Marwin Hitz | augsburg | GK/B+/5 → GK/B+/6
+bundesliga-2014-dortmund-romanweidenfeller | Roman Weidenfeller | dortmund | GK/B+/7 → GK/B/7
+bundesliga-2014-dortmund-mitchelllangerak | Mitchell Langerak | dortmund | GK/B/8 → GK/B-/8
+bundesliga-2014-augsburg-alexandermanninger | Alexander Manninger | augsburg | GK/B-/9 → GK/B-/9 | 유지
+bundesliga-2014-bayern-pepereina | Pepe Reina | bayern | GK/B-/11 → GK/C+/10
+bundesliga-2014-wolfsburg-maxgrun | Max Grün | wolfsburg | GK/C+/12 → GK/C/11
+bundesliga-2014-schalke-timonwellenreuther | Timon Wellenreuther | schalke | GK/B-/10 → GK/C-/12
+bundesliga-2014-bayern-jeromeboateng | Jérôme Boateng | bayern | CB/A+/2 → CB/A+/1
+bundesliga-2014-wolfsburg-naldo | Naldo | wolfsburg | CB/A+/1 → CB/A+/2
+bundesliga-2014-dortmund-matshummels | Mats Hummels | dortmund | CB/A-/5 → CB/A/3
+bundesliga-2014-gladbach-martinstranzl | Martin Stranzl | gladbach | CB/A-/7 → CB/A/4
+bundesliga-2014-leverkusen-omertoprak | Ömer Toprak | leverkusen | CB/A-/4 → CB/A-/5
+bundesliga-2014-schalke-benedikthowedes | Benedikt Höwedes | schalke | CB/A-/3 → CB/A-/6
+bundesliga-2014-bayern-medhibenatia | Medhi Benatia | bayern | CB/B+/18 → CB/A-/7
+bundesliga-2014-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | dortmund | CB/B+/15 → CB/A-/8
+bundesliga-2014-gladbach-tonyjantschke | Tony Jantschke | gladbach | CB/B+/9 → CB/B+/9 | 유지
+bundesliga-2014-augsburg-ragnarklavan | Ragnar Klavan | augsburg | CB/B+/8 → CB/B+/10
+bundesliga-2014-bayern-dante | Dante | bayern | CB/A-/6 → CB/B+/11
+bundesliga-2014-schalke-joelmatip | Joël Matip | schalke | CB/B+/16 → CB/B+/12
+bundesliga-2014-leverkusen-emirspahic | Emir Spahić | leverkusen | CB/B+/14 → CB/B+/13
+bundesliga-2014-wolfsburg-robinknoche | Robin Knoche | wolfsburg | CB/B+/10 → CB/B+/14
+bundesliga-2014-gladbach-alvarodominguez | Álvaro Domínguez | gladbach | CB/B+/12 → CB/B+/15
+bundesliga-2014-dortmund-nevensubotic | Neven Subotić | dortmund | CB/B+/11 → CB/B+/16
+bundesliga-2014-augsburg-janingwercallsenbracker | Jan-Ingwer Callsen-Bracker | augsburg | CB/B+/13 → CB/B/17
+bundesliga-2014-schalke-matijanastasic | Matija Nastasić | schalke | CB/B+/17 → CB/B/18
+bundesliga-2014-gladbach-roelbrouwers | Roel Brouwers | gladbach | CB/B/19 → CB/B/19 | 유지
+bundesliga-2014-leverkusen-kyriakospapadopoulos | Kyriakos Papadopoulos | leverkusen | CB/B/22 → CB/B/20
+bundesliga-2014-bayern-holgerbadstuber | Holger Badstuber | bayern | CB/B-/24 → CB/B/21
+bundesliga-2014-dortmund-matthiasginter | Matthias Ginter | dortmund | CB/B/21 → CB/B-/22
+bundesliga-2014-augsburg-hongjeongho | Hong Jeong-ho | augsburg | CB/B/20 → CB/B-/23
+bundesliga-2014-wolfsburg-timmklose | Timm Klose | wolfsburg | CB/B-/23 → CB/B-/24
+bundesliga-2014-wolfsburg-ricardorodriguez | Ricardo Rodríguez | wolfsburg | LB/A+/2 → LB/A+/1
+bundesliga-2014-bayern-juanbernat | Juan Bernat | bayern | LB/A+/1 → LB/A/2
+bundesliga-2014-augsburg-abdulrahmanbaba | Abdul Rahman Baba | augsburg | LB/A-/3 → LB/A-/3 | 유지
+bundesliga-2014-gladbach-oscarwendt | Oscar Wendt | gladbach | LB/B+/4 → LB/B+/4 | 유지
+bundesliga-2014-leverkusen-wendell | Wendell | leverkusen | LB/B+/5 → LB/B+/5 | 유지
+bundesliga-2014-dortmund-marcelschmelzer | Marcel Schmelzer | dortmund | LB/B+/6 → LB/B+/6 | 유지
+bundesliga-2014-schalke-christianfuchs | Christian Fuchs | schalke | LB/B+/7 → LB/B/7
+bundesliga-2014-schalke-dennisaogo | Dennis Aogo | schalke | LB/B/8 → LB/B/8 | 유지
+bundesliga-2014-dortmund-erikdurm | Erik Durm | dortmund | LB/B/9 → LB/B/9 | 유지
+bundesliga-2014-wolfsburg-marcelschafer | Marcel Schäfer | wolfsburg | LB/B-/11 → LB/B-/10
+bundesliga-2014-leverkusen-sebastianboenisch | Sebastian Boenisch | leverkusen | LB/B-/10 → LB/B-/11
+bundesliga-2014-schalke-seadkolasinac | Sead Kolašinac | schalke | LB/B-/12 → LB/C+/12
+bundesliga-2014-augsburg-paulverhaegh | Paul Verhaegh | augsburg | RB/B+/2 → RB/A-/1
+bundesliga-2014-dortmund-lukaszpiszczek | Łukasz Piszczek | dortmund | RB/A-/1 → RB/A-/2
+bundesliga-2014-bayern-rafinha | Rafinha | bayern | RB/B+/3 → RB/B+/3 | 유지
+bundesliga-2014-schalke-atsutouchida | Atsuto Uchida | schalke | RB/B+/6 → RB/B+/4
+bundesliga-2014-gladbach-juliankorb | Julian Korb | gladbach | RB/B+/4 → RB/B+/5
+bundesliga-2014-leverkusen-robertohilbert | Roberto Hilbert | leverkusen | RB/B+/5 → RB/B/6
+bundesliga-2014-leverkusen-tinjedvaj | Tin Jedvaj | leverkusen | RB/B+/7 → RB/B/7
+bundesliga-2014-wolfsburg-sebastianjung | Sebastian Jung | wolfsburg | RB/B/8 → RB/B/8 | 유지
+bundesliga-2014-dortmund-kevingrosskreutz | Kevin Großkreutz | dortmund | RB/B-/10 → RB/B-/9
+bundesliga-2014-wolfsburg-christiantrasch | Christian Träsch | wolfsburg | RB/B-/11 → RB/B-/10
+bundesliga-2014-schalke-kaanayhan | Kaan Ayhan | schalke | RB/B/9 → RB/B-/11
+bundesliga-2014-leverkusen-giuliodonati | Giulio Donati | leverkusen | RB/B-/12 → RB/C+/12
+bundesliga-2014-bayern-davidalaba | David Alaba | bayern | DM/A+/1 → DM/A+/1 | 유지
+bundesliga-2014-wolfsburg-luizgustavo | Luiz Gustavo | wolfsburg | DM/A/2 → DM/A/2 | 유지
+bundesliga-2014-bayern-xabialonso | Xabi Alonso | bayern | DM/A/3 → DM/A/3 | 유지
+bundesliga-2014-gladbach-christophkramer | Christoph Kramer | gladbach | DM/A-/5 → DM/A-/4
+bundesliga-2014-augsburg-danielbaier | Daniel Baier | augsburg | DM/A-/4 → DM/A-/5
+bundesliga-2014-wolfsburg-josuhaguilavogui | Josuha Guilavogui | wolfsburg | DM/B+/7 → DM/B+/6
+bundesliga-2014-schalke-romanneustadter | Roman Neustädter | schalke | DM/B+/6 → DM/B/7
+bundesliga-2014-dortmund-sebastiankehl | Sebastian Kehl | dortmund | DM/B+/8 → DM/B/8
+bundesliga-2014-leverkusen-simonrolfes | Simon Rolfes | leverkusen | DM/B+/9 → DM/B/9
+bundesliga-2014-dortmund-svenbender | Sven Bender | dortmund | DM/B/10 → DM/B-/10
+bundesliga-2014-gladbach-havardnordtveit | Håvard Nordtveit | gladbach | DM/B/11 → DM/B-/11
+bundesliga-2014-leverkusen-stefanreinartz | Stefan Reinartz | leverkusen | DM/B/12 → DM/B-/12
+bundesliga-2014-schalke-jankirchhoff | Jan Kirchhoff | schalke | DM/B-/13 → DM/C+/13
+bundesliga-2014-gladbach-granitxhaka | Granit Xhaka | gladbach | CM/A/2 → CM/A+/1
+bundesliga-2014-bayern-philipplahm | Philipp Lahm | bayern | CM/A+/1 → CM/A/2
+bundesliga-2014-bayern-bastianschweinsteiger | Bastian Schweinsteiger | bayern | CM/A/3 → CM/A/3 | 유지
+bundesliga-2014-leverkusen-gonzalocastro | Gonzalo Castro | leverkusen | CM/B+/8 → CM/A-/4
+bundesliga-2014-leverkusen-larsbender | Lars Bender | leverkusen | CM/A-/4 → CM/A-/5
+bundesliga-2014-dortmund-ilkaygundogan | İlkay Gündoğan | dortmund | CM/A-/5 → CM/B+/6
+bundesliga-2014-wolfsburg-maximilianarnold | Maximilian Arnold | wolfsburg | CM/B+/10 → CM/B+/7
+bundesliga-2014-augsburg-markusfeulner | Markus Feulner | augsburg | CM/B+/7 → CM/B/8
+bundesliga-2014-schalke-marcohoger | Marco Höger | schalke | CM/B+/6 → CM/B/9
+bundesliga-2014-augsburg-dominikkohr | Dominik Kohr | augsburg | CM/B+/9 → CM/B/10
+bundesliga-2014-bayern-sebastianrode | Sebastian Rode | bayern | CM/B/12 → CM/B/11
+bundesliga-2014-augsburg-pierreemilehjbjerg | Pierre-Emile Højbjerg | augsburg | CM/B/11 → CM/B-/12
+bundesliga-2014-dortmund-nurisahin | Nuri Şahin | dortmund | CM/B-/13 → CM/B-/13 | 유지
+bundesliga-2014-wolfsburg-juniormalanda | Junior Malanda | wolfsburg | CM/B-/14 → CM/C+/14
+bundesliga-2014-bayern-gianlucagaudino | Gianluca Gaudino | bayern | CAM/C+/11 → CM/C/15
+bundesliga-2014-wolfsburg-kevindebruyne | Kevin De Bruyne | wolfsburg | CAM/S/1 → CAM/S/1 | 유지
+bundesliga-2014-leverkusen-hakancalhanoglu | Hakan Çalhanoğlu | leverkusen | CAM/A/2 → CAM/A/2 | 유지
+bundesliga-2014-bayern-mariogotze | Mario Götze | bayern | CAM/A/3 → CAM/A/3 | 유지
+bundesliga-2014-dortmund-shinjikagawa | Shinji Kagawa | dortmund | CAM/B+/5 → CAM/B+/4
+bundesliga-2014-augsburg-halilaltntop | Halil Altıntop | augsburg | CAM/B+/4 → CAM/B+/5
+bundesliga-2014-schalke-maxmeyer | Max Meyer | schalke | CAM/B+/6 → CAM/B/6
+bundesliga-2014-gladbach-thorganhazard | Thorgan Hazard | gladbach | CAM/B+/7 → CAM/B/7
+bundesliga-2014-wolfsburg-aaronhunt | Aaron Hunt | wolfsburg | CAM/B-/10 → CAM/B-/8
+bundesliga-2014-schalke-kevinprinceboateng | Kevin-Prince Boateng | schalke | CAM/B/8 → CAM/B-/9
+bundesliga-2014-dortmund-kevinkampl | Kevin Kampl | dortmund | CAM/B-/9 → CAM/C+/10
+bundesliga-2014-dortmund-marcoreus | Marco Reus | dortmund | LW/A/2 → LW/A+/1
+bundesliga-2014-leverkusen-sonheungmin | Son Heung-min | leverkusen | LW/A/1 → LW/A/2
+bundesliga-2014-bayern-franckribery | Franck Ribéry | bayern | LW/A-/4 → LW/A/3
+bundesliga-2014-wolfsburg-ivanperisic | Ivan Perišić | wolfsburg | LW/A-/3 → LW/A-/4
+bundesliga-2014-augsburg-tobiaswerner | Tobias Werner | augsburg | LW/B+/5 → LW/B+/5 | 유지
+bundesliga-2014-schalke-ericmaximchoupomoting | Eric Maxim Choupo-Moting | schalke | LW/B+/6 → LW/B+/6 | 유지
+bundesliga-2014-schalke-juliandraxler | Julian Draxler | schalke | LW/B+/9 → LW/B/7
+bundesliga-2014-gladbach-fabianjohnson | Fabian Johnson | gladbach | LW/B+/7 → LW/B/8
+bundesliga-2014-leverkusen-julianbrandt | Julian Brandt | leverkusen | LW/B+/8 → LW/B/9
+bundesliga-2014-wolfsburg-andreschurrle | André Schürrle | wolfsburg | LW/B/11 → LW/B-/10
+bundesliga-2014-gladbach-ibrahimatraore | Ibrahima Traoré | gladbach | LW/B/10 → LW/B-/11
+bundesliga-2014-bayern-xherdanshaqiri | Xherdan Shaqiri | bayern | LW/B-/13 → LW/C+/12
+bundesliga-2014-augsburg-caiuby | Caiuby | augsburg | LW/B/12 → LW/C+/13
+bundesliga-2014-bayern-arjenrobben | Arjen Robben | bayern | RW/S/1 → RW/S/1 | 유지
+bundesliga-2014-bayern-thomasmuller | Thomas Müller | bayern | RW/A+/2 → RW/A+/2 | 유지
+bundesliga-2014-leverkusen-karimbellarabi | Karim Bellarabi | leverkusen | RW/A/3 → RW/A/3 | 유지
+bundesliga-2014-gladbach-patrickherrmann | Patrick Herrmann | gladbach | RW/A-/4 → RW/A-/4 | 유지
+bundesliga-2014-wolfsburg-vieirinha | Vieirinha | wolfsburg | RW/A-/5 → RW/A-/5 | 유지
+bundesliga-2014-augsburg-raulbobadilla | Raúl Bobadilla | augsburg | ST/B+/6 → RW/B+/6
+bundesliga-2014-dortmund-henrikhmkhitaryan | Henrikh Mkhitaryan | dortmund | RW/B+/6 → RW/B+/7
+bundesliga-2014-wolfsburg-danielcaligiuri | Daniel Caligiuri | wolfsburg | RW/B+/7 → RW/B+/8
+bundesliga-2014-gladbach-andrehahn | André Hahn | gladbach | RW/B/9 → RW/B/9 | 유지
+bundesliga-2014-schalke-jeffersonfarfan | Jefferson Farfán | schalke | RW/B-/15 → RW/B-/10
+bundesliga-2014-schalke-tranquillobarnetta | Tranquillo Barnetta | schalke | RW/B/10 → RW/B-/11
+bundesliga-2014-schalke-leroysane | Leroy Sané | schalke | RW/B+/8 → RW/B-/12
+bundesliga-2014-augsburg-alexanderesswein | Alexander Esswein | augsburg | RW/B/11 → RW/C+/13
+bundesliga-2014-bayern-mitchellweiser | Mitchell Weiser | bayern | RW/B-/12 → RW/C+/14
+bundesliga-2014-dortmund-jakubblaszczykowski | Jakub Błaszczykowski | dortmund | RW/B-/14 → RW/C+/15
+bundesliga-2014-bayern-robertlewandowski | Robert Lewandowski | bayern | ST/A+/1 → ST/A+/1 | 유지
+bundesliga-2014-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | dortmund | ST/A+/2 → ST/A/2
+bundesliga-2014-gladbach-maxkruse | Max Kruse | gladbach | ST/A/3 → ST/A/3 | 유지
+bundesliga-2014-gladbach-raffael | Raffael | gladbach | ST/A/4 → ST/A/4 | 유지
+bundesliga-2014-wolfsburg-basdost | Bas Dost | wolfsburg | ST/A/5 → ST/A-/5
+bundesliga-2014-leverkusen-stefankiessling | Stefan Kießling | leverkusen | ST/B+/7 → ST/A-/6
+bundesliga-2014-schalke-klaasjanhuntelaar | Klaas-Jan Huntelaar | schalke | ST/B+/8 → ST/B+/7
+bundesliga-2014-wolfsburg-ivicaolic | Ivica Olić | wolfsburg | ST/B+/9 → ST/B+/8
+bundesliga-2014-leverkusen-josipdrmic | Josip Drmić | leverkusen | ST/B/10 → ST/B/9
+bundesliga-2014-dortmund-ciroimmobile | Ciro Immobile | dortmund | ST/B-/11 → ST/B-/10
+bundesliga-2014-augsburg-nikolauric | Nikola Đurđić | augsburg | ST/B-/13 → ST/B-/11
+bundesliga-2014-augsburg-jidongwon | Ji Dong-won | augsburg | RW/B-/13 → ST/B-/12
+bundesliga-2014-bayern-claudiopizarro | Claudio Pizarro | bayern | ST/C+/15 → ST/C+/13
+bundesliga-2014-gladbach-branimirhrgota | Branimir Hrgota | gladbach | ST/B-/12 → ST/C+/14
+bundesliga-2014-wolfsburg-nicklasbendtner | Nicklas Bendtner | wolfsburg | ST/B-/14 → ST/C/15
+[Competition Top Class 및 World Collection 소스 자격]
+기존 42 → 최종 46. S/A+/A/A- 전원. 신규 자격: bundesliga-2014-schalke-ralffahrmann, bundesliga-2014-bayern-medhibenatia, bundesliga-2014-dortmund-sokratispapastathopoulos, bundesliga-2014-augsburg-paulverhaegh, bundesliga-2014-leverkusen-gonzalocastro, bundesliga-2014-leverkusen-stefankiessling.
+자격 해제: bundesliga-2014-bayern-dante, bundesliga-2014-dortmund-ilkaygundogan.
+최종 자격 전체 (ID/position/tier/rank): bundesliga-2014-bayern-manuelneuer/GK/S/1, bundesliga-2014-gladbach-yannsommer/GK/A+/2, bundesliga-2014-leverkusen-berndleno/GK/A/3, bundesliga-2014-schalke-ralffahrmann/GK/A/4, bundesliga-2014-wolfsburg-diegobenaglio/GK/A-/5, bundesliga-2014-bayern-jeromeboateng/CB/A+/1, bundesliga-2014-wolfsburg-naldo/CB/A+/2, bundesliga-2014-dortmund-matshummels/CB/A/3, bundesliga-2014-gladbach-martinstranzl/CB/A/4, bundesliga-2014-leverkusen-omertoprak/CB/A-/5, bundesliga-2014-schalke-benedikthowedes/CB/A-/6, bundesliga-2014-bayern-medhibenatia/CB/A-/7, bundesliga-2014-dortmund-sokratispapastathopoulos/CB/A-/8, bundesliga-2014-wolfsburg-ricardorodriguez/LB/A+/1, bundesliga-2014-bayern-juanbernat/LB/A/2, bundesliga-2014-augsburg-abdulrahmanbaba/LB/A-/3, bundesliga-2014-augsburg-paulverhaegh/RB/A-/1, bundesliga-2014-dortmund-lukaszpiszczek/RB/A-/2, bundesliga-2014-bayern-davidalaba/DM/A+/1, bundesliga-2014-wolfsburg-luizgustavo/DM/A/2, bundesliga-2014-bayern-xabialonso/DM/A/3, bundesliga-2014-gladbach-christophkramer/DM/A-/4, bundesliga-2014-augsburg-danielbaier/DM/A-/5, bundesliga-2014-gladbach-granitxhaka/CM/A+/1, bundesliga-2014-bayern-philipplahm/CM/A/2, bundesliga-2014-bayern-bastianschweinsteiger/CM/A/3, bundesliga-2014-leverkusen-gonzalocastro/CM/A-/4, bundesliga-2014-leverkusen-larsbender/CM/A-/5, bundesliga-2014-wolfsburg-kevindebruyne/CAM/S/1, bundesliga-2014-leverkusen-hakancalhanoglu/CAM/A/2, bundesliga-2014-bayern-mariogotze/CAM/A/3, bundesliga-2014-dortmund-marcoreus/LW/A+/1, bundesliga-2014-leverkusen-sonheungmin/LW/A/2, bundesliga-2014-bayern-franckribery/LW/A/3, bundesliga-2014-wolfsburg-ivanperisic/LW/A-/4, bundesliga-2014-bayern-arjenrobben/RW/S/1, bundesliga-2014-bayern-thomasmuller/RW/A+/2, bundesliga-2014-leverkusen-karimbellarabi/RW/A/3, bundesliga-2014-gladbach-patrickherrmann/RW/A-/4, bundesliga-2014-wolfsburg-vieirinha/RW/A-/5, bundesliga-2014-bayern-robertlewandowski/ST/A+/1, bundesliga-2014-dortmund-pierreemerickaubameyang/ST/A/2, bundesliga-2014-gladbach-maxkruse/ST/A/3, bundesliga-2014-gladbach-raffael/ST/A/4, bundesliga-2014-wolfsburg-basdost/ST/A-/5, bundesliga-2014-leverkusen-stefankiessling/ST/A-/6.
+World Collection 후보 자격 변경은 이 대회 소스 단위에만 적용. 다른 소스 자격 보유자는 유지. 기존 신원은 source ID, 원명, 생년월일로 기존 player-master/world-index와 연결; World Tier, World Class, Best XI, Hall of Fame, World Manager 평가 수정 금지. World의 종전 A0 정책 자체를 변경하지 않음.
+[Best XI] 4-2-3-1 (대표 포메이션 유지)
+GK | bundesliga-2014-bayern-manuelneuer | Manuel Neuer | primary GK | S/1
+LCB | bundesliga-2014-wolfsburg-naldo | Naldo | primary CB | A+/2
+RCB | bundesliga-2014-bayern-jeromeboateng | Jérôme Boateng | primary CB | A+/1
+LB | bundesliga-2014-wolfsburg-ricardorodriguez | Ricardo Rodríguez | primary LB | A+/1
+RB | bundesliga-2014-augsburg-paulverhaegh | Paul Verhaegh | primary RB | A-/1
+DM | bundesliga-2014-wolfsburg-luizgustavo | Luiz Gustavo | primary DM | A/2
+CM | bundesliga-2014-gladbach-granitxhaka | Granit Xhaka | primary CM | A+/1
+CAM | bundesliga-2014-wolfsburg-kevindebruyne | Kevin De Bruyne | primary CAM | S/1
+LW | bundesliga-2014-dortmund-marcoreus | Marco Reus | primary LW | A+/1
+RW | bundesliga-2014-bayern-arjenrobben | Arjen Robben | primary RW | S/1
+ST | bundesliga-2014-bayern-robertlewandowski | Robert Lewandowski | primary ST | A+/1
+CB의 전술 좌우는 두 CB 슬롯을 구별하기 위함; 실제 주포지션 CB 불변. 구스타부 수비 균형과 자카의 좌발 전개, 더브라위너 중앙 창조, 로벤 우측, 로이스 좌측, 레반도프스키 중앙 마무리. 알라바의 다역할과 부상으로 인한 시즌 출전량을 고려해 중앙 조합에서 제외. 베르나트보다 로드리게스의 두 시즌 지속성과 킥·공격 생산성; 베르하흐는 풀타임 실제 RB의 안정성과 동시대 World Soccer 선정. 노이어, 보아텡, 날두, 로벤, 더브라위너, 레반도프스키는 동시대 VDV 선정과도 일치.
+[감독 최종 평가]
+1 | m-club-91e2357a52b07bf3 | Lucien Favre | gladbach | 기존 A+/2 → A+/1 | 34경기 66점, 26실점. 4-4-2 두 줄의 압축 수비와 정교한 전환, 자카·크라머·헤르만의 역할 발전. 동료 선수 및 키커 감독 투표 1위. 전력 대비 지속성 및 전술 완성도에서 근소 우위. | 확인된 선발 포메이션 34/34경기: 4-4-2 double 6 34회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분. | BEST MANAGER
+2 | m-club-d69bde7e1831c61a | Markus Weinzierl | augsburg | 기존 A+/1 → A+/2 | 34경기 49점, 첫 유럽대항전 진출. 제한 자원 대비 최고 수준 성과; 바이어의 전개와 측면 움직임, 조직적 압박. 득실 균형 및 후반기 기복으로 2위. | 확인된 선발 포메이션 34/34경기: 4-2-3-1 27회, 4-1-4-1 6회, 4-3-3 Attacking 1회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+3 | m-club-44dffe94e134bb51 | Dieter Hecking | wolfsburg | 기존 A+/3 → A+/3 | 34경기 69점, 72득점. 더브라위너 중심 전환과 구스타부·길라보기의 균형, 도스트 활용; 상당한 선수단 투자 감안. | 확인된 선발 포메이션 34/34경기: 4-2-3-1 32회, 4-4-1-1 2회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+4 | m-club-3870b7abfbd3d914 | Pep Guardiola | bayern | 기존 A+/4 → A+/4 | 34경기 79점, 80득점 18실점. 포지셔널 플레이, 가변 후방 및 중원, 부상 대응. 우승 기대 전력 대비 평가. | 확인된 선발 포메이션 34/34경기: 4-3-3 Attacking 7회, 4-4-2 Diamond 6회, 4-2-3-1 5회, 4-1-4-1 4회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+5 | m-club-56a048ae10268ee2 | Roger Schmidt | leverkusen | 기존 A/5 → A/5 | 34경기 61점. 강한 전방 압박과 빠른 종적 전개, 벨라라비·찰하노을루 활용; 압박 후 공간 및 기복. | 확인된 선발 포메이션 34/34경기: 4-2-3-1 20회, 4-4-2 double 6 11회, 4-3-3 Attacking 2회, 4-4-1-1 1회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+6 | m-club-a2e5ad4310bd6613 | Jürgen Klopp | dortmund | 기존 B-/7 → B-/6 | 34경기 46점. 전반기 강등권까지 하락했으나 후반기 반등, 오바메양 중앙 기용. 높은 기대치 대비 부진하되 회복과 경기력 개선 인정. | 확인된 선발 포메이션 34/34경기: 4-2-3-1 27회, 4-1-4-1 4회, 4-3-3 Attacking 1회, 4-4-2 Diamond 1회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+7 | m-club-b8df051bbeb94786 | Roberto Di Matteo | schalke | 기존 B-/6 → B-/7 | 27경기 40점, 31득점 28실점. 백3 및 수비 중심 전환은 단기 안정화에 기여했으나 공격 창출과 후반기 일관성 부족. | 확인된 선발 포메이션 27/27경기: 4-2-3-1 10회, 5-3-2 6회, 3-5-2 flat 4회, 3-5-2 3회. 선발 배치만 표시하며 실제 경기 중 전술·대응과 구분.
+제외: m-club-864773268b4356a8 Jens Keller (Schalke, 7경기, 최소 11경기 미충족). 경기 기록 보존, 티어·순위 부여 금지.
+Best Manager: m-club-91e2357a52b07bf3 Lucien Favre, A+ 1위.
+[주요 판단 근거]
+GK: Neuer의 스위퍼 및 빌드업, 선방과 이전 두 시즌 지속성은 S. Sommer의 안정성, Leno의 정규리그 전경기 기여, Fährmann의 당시 kicker 평균 평점 상위 및 부상 기간을 함께 고려. Benaglio는 A-. Weidenfeller의 기복은 하향하되 이전 활약 인정.
+CB: Boateng의 전진 배급과 넓은 수비 범위, Naldo 32선발 7골 및 공중볼 강점. Stranzl의 높은 동시대 수비 평점과 출전 제한, Hummels의 부상/기복과 앞선 두 시즌 질, Benatia의 로마에서의 2013-14 활약을 함께 반영. Klavan·Jantschke의 안정성, Spahic의 수비 기여와 계약 종료 및 가용성.
+LB/RB: Rodríguez의 26선발 6골과 전 시즌 34선발 5골, Bernat의 전진성과 28선발, Baba의 양방향 공헌. Verhaegh의 27선발 및 6골(페널티 비중 감안), Piszczek의 당해 부상과 전 시즌 질. Vieirinha는 실제 RB 기여도 있으나 기존 선발 위치 자료상 RW 유지.
+DM/CM: Alaba의 공간 커버 및 전진 전개, Luiz Gustavo의 공수 전환 안정성, Alonso의 패스와 템포, Kramer·Baier의 활동량과 연결. Xhaka 30선발과 동시대 VDV 선정, Lahm의 최고 수준 기술과 당해 부상 공백, Schweinsteiger의 제한 출전과 이전 활약, Castro의 후반기 전개와 동시대 평가 반영. Gündogan 복귀 시즌 기복으로 B+. Malanda는 제한 출전만 평가, 사망 사건을 감점 사유로 하지 않음.
+CAM: De Bruyne 34선발 10골 및 리그 최고 도움, 동시대 선수상; Götze 9골과 이전 시즌 득점 지속성; Çalhanoğlu의 세트피스 및 전방 압박, 이전 함부르크 활약. Altintop, Kagawa, Meyer, Hazard는 역할과 출전 안정성 비교.
+LW/RW: Reus는 당해 7골 및 부상으로 제한됐으나 앞선 두 시즌 16·14골과 창조성으로 A+. Son의 11골과 앞선 10·12골 및 꾸준함 A; Ribery는 이전 두 시즌 최상위 경기력과 당해 제한 출전 상쇄해 A. Robben 21경기 17골과 이전 시즌 영향으로 S; Müller 13골 및 두 시즌 연속 13골, 공간 점유와 연계 A+. Bellarabi 12골 및 압박, Herrmann 11골, Vieirinha의 양방향 기여 반영. Bobadilla 10골 및 측면 침투로 B+. Sané의 당해 제한 출전, 후대 명성 미반영.
+ST: Lewandowski 당해 17골 및 전 20·24골, 연계와 압박으로 A+ 1위. Aubameyang 당해 16골 및 이전 두 시즌 생산성 A; Kruse와 Raffael의 득점·연계, Dost의 후반 폭발과 적은 선발(17회), Kießling의 이전 득점왕급 시즌과 당해 하락을 함께 고려. Huntelaar의 당해 9골로 B+.
+공통 근거: 기준 파일에 수록된 141명의 당해 출전/선발/득점 및 가능한 이전 기록을 전수 비교. 2012-13 및 해외 리그 세부 평점, 일부 경기별 정확한 포지션은 전수 독립 재수집하지 않았고, 정성 판단과 기존 자료를 명시적으로 사용. 개인 수치를 창작하지 않음. 후보 정원은 기존 적격 7개 구단의 기존 명단 및 역할 분류를 보존하되 명백한 역할 교정만 적용.
+[실제 확인한 출처]
+https://www.uefa.com/uefachampionsleague/news/0222-0e90d96737ad-d098b34c86da-1000--who-is-in-champions-league-and-europa-league/
+https://coeffarchive.com/country/germany/2015-2016/
+https://www.spielergewerkschaft.de/de/vdv11/archiv/120/VDV%2011%2020142015%20De%20Bruyne%20San%20und%20Favre%20auf%20dem%20Thron.htm
+https://www.worldsoccer.com/world-soccer-latest/germany-2014-15-season-review-363127
+https://fbref.com/en/comps/20/2014-2015/2014-2015-Bundesliga-Stats
+https://fbref.com/en/comps/20/2014-2015/stats/2014-2015-Bundesliga-Stats
+https://fbref.com/en/comps/20/2013-2014/stats/2013-2014-Bundesliga-Stats
+https://www.theguardian.com/football/blog/2014/jun/02/raphael-honigstein-bundesliga-2013-2014
+https://www.ligainsider.de//publicamp/manuel-neuer_114/nummer-1-der-kicker-rangliste-115994/
+https://www.ligainsider.de//publicamp/jerome-boateng_744/bester-innenverteidiger-2014-15-115995/
+https://spielverlagerung.de/2014/09/28/baiers-herauskippen-offnet-aufrucklucken-und-augsburg-verteidigt-stark/
+https://fbref.com/en/players/7d841904/matchlogs/2014-2015/c20/summary/Ji-Dong-won-Match-Logs
+https://www.bdfutbol.com/en/j/j92808.html
+https://www.sport1.de/news/fussball/bundesliga/2015/06/die-sport1-elf-der-saison-2014-2015
+https://fbref.com/en/squads/4eaa11d7/2014-2015/Wolfsburg-Stats
+https://fbref.com/en/squads/054efa67/2014-2015/Bayern-Munich-Stats
+https://datencenter.dfb.de/bundesliga/2014-2015/mannschaft/fc-augsburg
+저장소에서 읽은 원문: https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/bundesliga-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/docs/WORLD_ARCHIVE_SCHEMA.md
+[수정 전담 GPT 지시]
+1. 최신 main과 위 확정 수정사항을 대조. 2. 위 확정값만 반영, 재평가 금지. 3. 대회 선수 tier/rank/position, meta 요약 및 승인 상태, Best XI, 감독 edition 및 시즌 evaluations, World 소스 자격 동기화. 기존 schema와 슬롯 표기 사용(LCB/RCB는 CB 두 슬롯으로 변환 가능). 4. 다른 대회/시즌 및 기존 정상 신원·경기 기록·World 통합 평가 보호. 5. 데이터 정합성, 허용 티어, 포지션별 순위 연속성, Best XI 유일성, 감독 ID/경기수, 소스 자격 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 결과 확인.

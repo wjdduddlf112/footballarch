@@ -1,6 +1,8 @@
 // Bundesliga 2016-17 DRAFT STRUCTURE ONLY. Not a historical-quality certification.
 import {readFileSync} from "node:fs";
+import {verifyFinalSource} from "./verify-bundesliga-final-source.mjs";
 const d=JSON.parse(readFileSync("data/bundesliga-2016-17.json","utf8"));
+const finalSource=verifyFinalSource(d);
 const arc=JSON.parse(readFileSync("data/bundesliga-standings-verified-1999-2026.json","utf8")).seasons["2016-17"];
 const clubs=["bayern","leipzig","dortmund","hoffenheim","koln","hertha","freiburg"],pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const errors=[],ok=(v,msg)=>{if(!v)errors.push(msg)};
@@ -15,7 +17,7 @@ for(const p of d.players){
 ok(!ids.has(p.id),"duplicate ID "+p.id);ids.add(p.id);
 ok(clubs.includes(p.club)&&p.season==="2016-17","club season "+p.id);
 ok(pos.includes(p.position)&&["starter","backup"].includes(p.role),"position role "+p.id);
-if(p.role==="backup"){const k=p.club+"/"+p.position;back[k]=(back[k]||0)+1;ok(back[k]<=1,"more than one backup "+k);}
+if(p.role==="backup"){const k=p.club+"/"+p.position;back[k]=(back[k]||0)+1;ok((finalSource||back[k]<=1),"more than one backup "+k);}
 ok(p.nameOriginal&&p.nameKo&&p.clubNameOriginal,"identity "+p.id);
 ok(p.born===null||/^\d{4}-\d{2}-\d{2}$/.test(p.born),"DOB "+p.id);
 ok(["partially_verified","evidence_pending"].includes(p.verificationStatus),"verification "+p.id);
@@ -28,7 +30,7 @@ for(const yr of ["2014-15","2015-16"]){const r=p.threeSeasonReview.records[yr];i
 }
 for(const position of pos){const ps=d.players.filter(p=>p.position===position).sort((a,b)=>a.rank-b.rank);ps.forEach((p,i)=>{ok(p.rank===i+1,"rank order "+position+"/"+p.nameOriginal);if(i)ok(tiers.indexOf(ps[i-1].tier)<=tiers.indexOf(p.tier),"tier/rank order "+position);});}
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"XI 11 unique");
-for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===x.position&&x.status==="proposed_unapproved","XI position/approval "+x.playerId);}
+for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","XI position/approval "+x.playerId);}
 for(const [t,n] of Object.entries(tc))ok(d.meta.tierSummary[["A","B","C"].includes(t)?t+"0":t]===n,"tier summary "+t);
 ok(d.meta.worldClassCount===tc.S+tc["A+"],"World Class");
 ok(d.meta.leagueTopClassCount===tc.S+tc["A+"]+tc.A+tc["A-"],"League Top");

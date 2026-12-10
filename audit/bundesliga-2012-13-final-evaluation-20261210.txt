@@ -1,0 +1,350 @@
+STATUS: COMPLETE
+Competition: bundesliga
+Season: 2012-13
+Repository: https://github.com/wjdduddlf112/footballarch
+BaseCommitSha: 221399c8b204a73a9d0ab562046d9ece156cfb0b
+실제 수정 대상: data/bundesliga-2012-13.json (players, bestXi, meta, candidateAudit); data/managers/bundesliga-2012-13.json (evaluations); data/manager-assessments.json (editions.bundesliga-2012-13만); data/world-index.json (sourceEligibilityByCompetition 및 기존 pendingCompetitionCandidateSync 자격 메타데이터만). data/player-master.json 신원 원본 유지; scripts/build-player-directory.mjs로 data/players/ 파생 색인 재생성. World 통합 평가, World Manager, World Best XI, Hall of Fame 불변.
+평가 범위: 2013-14 실제 UEFA 참가 Bayern, Dortmund, Leverkusen, Schalke(UCL), Freiburg, Frankfurt, Stuttgart(UEL; DFB-Pokal 준우승 승계, 예선 참가). 2012-13 경기력 60%, 2011-12 30%, 2010-11 10%; 실제 경기력/개인 기록/전술/동시대 평가/꾸준함 30/25/20/15/10 정성 적용. 이후 명성·팀 우승 개인 보너스 없음. 전수 평가 후 후보 정원에 맞추어 6명 제외. 이전 시즌 일부 수치와 경기별 역할 빈도는 원본 기록 및 전문 지식에 의한 정성적 판단; 개별 원문을 전수 독립 대조하지 않았고 평점 숫자를 창작하지 않음.
+COUNTS: {"existing":130,"evaluated":130,"retained":124,"unchanged":37,"changed":87,"added":0,"excluded":6,"unevaluated":0,"managerEligible":9,"managerEvaluated":9,"managerEditionUnchanged":9,"managerEditionChanged":0,"managerSeasonNew":9,"top":46,"topGained":8,"topLost":0}
+FINAL PLAYER RATINGS (ID | name | primary position | tier | position rank; 순위는 포지션별 연속 1부터, 이 목록이 최종 유지 후보 전체)
+bundesliga-2012-bayern-manuelneuer | Manuel Neuer | GK | S | 1
+bundesliga-2012-dortmund-romanweidenfeller | Roman Weidenfeller | GK | A | 2
+bundesliga-2012-leverkusen-berndleno | Bernd Leno | GK | A | 3
+bundesliga-2012-frankfurt-kevintrapp | Kevin Trapp | GK | A- | 4
+bundesliga-2012-freiburg-oliverbaumann | Oliver Baumann | GK | A- | 5
+bundesliga-2012-stuttgart-svenulreich | Sven Ulreich | GK | B+ | 6
+bundesliga-2012-schalke-timohildebrand | Timo Hildebrand | GK | B | 7
+bundesliga-2012-bayern-tomstarke | Tom Starke | GK | B- | 8
+bundesliga-2012-schalke-larsunnerstall | Lars Unnerstall | GK | B- | 9
+bundesliga-2012-leverkusen-michaelrensing | Michael Rensing | GK | C+ | 10
+bundesliga-2012-frankfurt-okanikolov | Oka Nikolov | GK | C+ | 11
+bundesliga-2012-dortmund-mitchelangerak | Mitchell Langerak | GK | C | 12
+bundesliga-2012-bayern-dante | Dante | CB | A+ | 1
+bundesliga-2012-dortmund-matshummels | Mats Hummels | CB | A+ | 2
+bundesliga-2012-bayern-jeromeboateng | Jérôme Boateng | CB | A | 3
+bundesliga-2012-dortmund-nevensubotic | Neven Subotić | CB | A | 4
+bundesliga-2012-schalke-benedikthowedes | Benedikt Höwedes | CB | A- | 5
+bundesliga-2012-leverkusen-philippwollscheid | Philipp Wollscheid | CB | A- | 6
+bundesliga-2012-schalke-joelmatip | Joël Matip | CB | B+ | 7
+bundesliga-2012-leverkusen-omertoprak | Ömer Toprak | CB | B+ | 8
+bundesliga-2012-frankfurt-carloszambrano | Carlos Zambrano | CB | B+ | 9
+bundesliga-2012-bayern-holgerbadstuber | Holger Badstuber | CB | B+ | 10
+bundesliga-2012-schalke-kyriakospapadopoulos | Kyriakos Papadopoulos | CB | B+ | 11
+bundesliga-2012-freiburg-falloudiagne | Fallou Diagné | CB | B+ | 12
+bundesliga-2012-frankfurt-bambaanderson | Bamba Anderson | CB | B | 13
+bundesliga-2012-stuttgart-serdartasc | Serdar Taşçı | CB | B | 14
+bundesliga-2012-freiburg-matthiasginter | Matthias Ginter | CB | B | 15
+bundesliga-2012-dortmund-felipesantana | Felipe Santana | CB | B | 16
+bundesliga-2012-stuttgart-georgniedermeier | Georg Niedermeier | CB | B | 17
+bundesliga-2012-freiburg-pavelkrmas | Pavel Krmaš | CB | B | 18
+bundesliga-2012-bayern-danielvanbuyten | Daniel van Buyten | CB | B | 19
+bundesliga-2012-frankfurt-marcoruss | Marco Russ | CB | B- | 20
+bundesliga-2012-stuttgart-franciscorodriguez | Francisco Rodríguez | CB | B- | 21
+bundesliga-2012-leverkusen-manuelfriedrich | Manuel Friedrich | CB | C+ | 22
+bundesliga-2012-bayern-davidalaba | David Alaba | LB | A+ | 1
+bundesliga-2012-dortmund-marcelschmelzer | Marcel Schmelzer | LB | A | 2
+bundesliga-2012-schalke-christianfuchs | Christian Fuchs | LB | A- | 3
+bundesliga-2012-frankfurt-bastianoczipka | Bastian Oczipka | LB | A- | 4
+bundesliga-2012-freiburg-oliversorg | Oliver Sorg | LB | B+ | 5
+bundesliga-2012-leverkusen-michalkadlec | Michal Kadlec | LB | B | 6
+bundesliga-2012-stuttgart-arthurboka | Arthur Boka | LB | B | 7
+bundesliga-2012-stuttgart-cristianmolinaro | Cristian Molinaro | LB | B | 8
+bundesliga-2012-leverkusen-sebastianboenisch | Sebastian Boenisch | LB | B | 9
+bundesliga-2012-schalke-seadkolasinac | Sead Kolašinac | LB | B | 10
+bundesliga-2012-bayern-diegocontento | Diego Contento | LB | C+ | 11
+bundesliga-2012-freiburg-christiangunter | Christian Günter | LB | C | 12
+bundesliga-2012-bayern-philipplahm | Philipp Lahm | RB | S | 1
+bundesliga-2012-dortmund-ukaszpiszczek | Łukasz Piszczek | RB | A+ | 2
+bundesliga-2012-leverkusen-danicarvajal | Dani Carvajal | RB | A | 3
+bundesliga-2012-frankfurt-sebastianjung | Sebastian Jung | RB | A- | 4
+bundesliga-2012-schalke-atsutouchida | Atsuto Uchida | RB | B+ | 5
+bundesliga-2012-stuttgart-gotokusakai | Gōtoku Sakai | RB | B | 6
+bundesliga-2012-freiburg-mensurmujdza | Mensur Mujdža | RB | B | 7
+bundesliga-2012-leverkusen-danielschwaab | Daniel Schwaab | RB | B- | 8
+bundesliga-2012-stuttgart-antoniorudiger | Antonio Rüdiger | RB | C+ | 9
+bundesliga-2012-bayern-rafinha | Rafinha | RB | C+ | 10
+bundesliga-2012-frankfurt-stefanocelozzi | Stefano Celozzi | RB | C+ | 11
+bundesliga-2012-freiburg-vegareggenhedenstad | Vegar Eggen Hedenstad | RB | C+ | 12
+bundesliga-2012-bayern-javimartinez | Javi Martínez | DM | A+ | 1
+bundesliga-2012-bayern-luizgustavo | Luiz Gustavo | DM | A- | 2
+bundesliga-2012-dortmund-svenbender | Sven Bender | DM | A- | 3
+bundesliga-2012-leverkusen-stefanreinartz | Stefan Reinartz | DM | B+ | 4
+bundesliga-2012-schalke-romanneustadter | Roman Neustädter | DM | B+ | 5
+bundesliga-2012-frankfurt-pirminschwegler | Pirmin Schwegler | DM | B+ | 6
+bundesliga-2012-freiburg-julianschuster | Julian Schuster | DM | B+ | 7
+bundesliga-2012-dortmund-sebastiankehl | Sebastian Kehl | DM | B+ | 8
+bundesliga-2012-stuttgart-williamkvist | William Kvist | DM | B | 9
+bundesliga-2012-stuttgart-zdravkokuzmanovic | Zdravko Kuzmanović | DM | B | 10
+bundesliga-2012-bayern-bastianschweinsteiger | Bastian Schweinsteiger | CM | S | 1
+bundesliga-2012-dortmund-ilkaygundogan | İlkay Gündoğan | CM | A+ | 2
+bundesliga-2012-leverkusen-larsbender | Lars Bender | CM | A | 3
+bundesliga-2012-leverkusen-simonrolfes | Simon Rolfes | CM | B+ | 4
+bundesliga-2012-frankfurt-sebastianrode | Sebastian Rode | CM | B+ | 5
+bundesliga-2012-freiburg-cedricmakiadi | Cédric Makiadi | CM | B+ | 6
+bundesliga-2012-stuttgart-christiangentner | Christian Gentner | CM | B+ | 7
+bundesliga-2012-schalke-jermainejones | Jermaine Jones | CM | B+ | 8
+bundesliga-2012-dortmund-nurisahin | Nuri Şahin | CM | B+ | 9
+bundesliga-2012-schalke-marcohoger | Marco Höger | CM | B | 10
+bundesliga-2012-freiburg-johannesflum | Johannes Flum | CM | B | 11
+bundesliga-2012-leverkusen-jenshegeler | Jens Hegeler | CM | B | 12
+bundesliga-2012-frankfurt-martinlanig | Martin Lanig | CM | B- | 13
+bundesliga-2012-stuttgart-raphaelholzhauser | Raphael Holzhauser | CM | C+ | 14
+bundesliga-2012-dortmund-mariogotze | Mario Götze | CAM | A+ | 1
+bundesliga-2012-bayern-tonikroos | Toni Kroos | CAM | A+ | 2
+bundesliga-2012-frankfurt-alexandermeier | Alexander Meier | CAM | A | 3
+bundesliga-2012-freiburg-maxkruse | Max Kruse | CAM | A | 4
+bundesliga-2012-schalke-juliandraxler | Julian Draxler | CAM | A- | 5
+bundesliga-2012-schalke-lewisholtby | Lewis Holtby | CAM | A- | 6
+bundesliga-2012-bayern-xherdanshaqiri | Xherdan Shaqiri | CAM | B+ | 7
+bundesliga-2012-freiburg-janrosenthal | Jan Rosenthal | CAM | B | 8
+bundesliga-2012-stuttgart-alexandrumaxim | Alexandru Maxim | CAM | B | 9
+bundesliga-2012-stuttgart-tamashajnal | Tamás Hajnal | CAM | B- | 10
+bundesliga-2012-bayern-franckribery | Franck Ribéry | LW | S | 1
+bundesliga-2012-dortmund-marcoreus | Marco Reus | LW | A+ | 2
+bundesliga-2012-leverkusen-andreschurrle | André Schürrle | LW | A | 3
+bundesliga-2012-frankfurt-takashiinui | Takashi Inui | LW | B+ | 4
+bundesliga-2012-freiburg-danielcaligiuri | Daniel Caligiuri | LW | B+ | 5
+bundesliga-2012-dortmund-kevingrokreutz | Kevin Großkreutz | LW | B+ | 6
+bundesliga-2012-schalke-michelbastos | Michel Bastos | LW | B | 7
+bundesliga-2012-stuttgart-ibrahimatraore | Ibrahima Traoré | LW | B | 8
+bundesliga-2012-schalke-ibrahimafellay | Ibrahim Afellay | LW | B- | 9
+bundesliga-2012-bayern-thomasmuller | Thomas Müller | RW | A+ | 1
+bundesliga-2012-dortmund-jakubbaszczykowski | Jakub Błaszczykowski | RW | A | 2
+bundesliga-2012-bayern-arjenrobben | Arjen Robben | RW | A | 3
+bundesliga-2012-schalke-jeffersonfarfan | Jefferson Farfán | RW | A | 4
+bundesliga-2012-leverkusen-gonzalocastro | Gonzalo Castro | RW | A- | 5
+bundesliga-2012-freiburg-jonathanschmid | Jonathan Schmid | RW | A- | 6
+bundesliga-2012-frankfurt-stefanaigner | Stefan Aigner | RW | B+ | 7
+bundesliga-2012-stuttgart-martinharnik | Martin Harnik | RW | B+ | 8
+bundesliga-2012-leverkusen-sidneysam | Sidney Sam | RW | B+ | 9
+bundesliga-2012-stuttgart-shinjiokazaki | Shinji Okazaki | RW | B- | 10
+bundesliga-2012-schalke-tranquillobarnetta | Tranquillo Barnetta | RW | C | 11
+bundesliga-2012-dortmund-robertlewandowski | Robert Lewandowski | ST | S | 1
+bundesliga-2012-leverkusen-stefankieling | Stefan Kießling | ST | A+ | 2
+bundesliga-2012-bayern-mariomandzukic | Mario Mandžukić | ST | A+ | 3
+bundesliga-2012-bayern-mariogomez | Mario Gómez | ST | A | 4
+bundesliga-2012-schalke-klaasjanhuntelaar | Klaas-Jan Huntelaar | ST | A | 5
+bundesliga-2012-stuttgart-vedadibisevic | Vedad Ibišević | ST | A- | 6
+bundesliga-2012-frankfurt-karimmatmour | Karim Matmour | ST | B- | 7
+bundesliga-2012-frankfurt-sranlakic | Srđan Lakić | ST | B- | 8
+bundesliga-2012-dortmund-julianschieber | Julian Schieber | ST | C+ | 9
+bundesliga-2012-schalke-ciprianmarica | Ciprian Marica | ST | C+ | 10
+bundesliga-2012-freiburg-karimguede | Karim Guédé | ST | C+ | 11
+bundesliga-2012-freiburg-sebastianfreis | Sebastian Freis | ST | C | 12
+CHANGES (name | ID | old position/tier/rank -> new position/tier/rank)
+Bernd Leno | bundesliga-2012-leverkusen-berndleno | GK/A-/4 -> GK/A/3
+Kevin Trapp | bundesliga-2012-frankfurt-kevintrapp | GK/A-/5 -> GK/A-/4
+Oliver Baumann | bundesliga-2012-freiburg-oliverbaumann | GK/A-/3 -> GK/A-/5
+Timo Hildebrand | bundesliga-2012-schalke-timohildebrand | GK/B+/7 -> GK/B/7
+Tom Starke | bundesliga-2012-bayern-tomstarke | GK/C+/11 -> GK/B-/8
+Lars Unnerstall | bundesliga-2012-schalke-larsunnerstall | GK/B/8 -> GK/B-/9
+Michael Rensing | bundesliga-2012-leverkusen-michaelrensing | GK/C+/12 -> GK/C+/10
+Oka Nikolov | bundesliga-2012-frankfurt-okanikolov | GK/B-/9 -> GK/C+/11
+Mitchell Langerak | bundesliga-2012-dortmund-mitchelangerak | GK/B-/10 -> GK/C/12
+Ömer Toprak | bundesliga-2012-leverkusen-omertoprak | CB/B+/11 -> CB/B+/8
+Carlos Zambrano | bundesliga-2012-frankfurt-carloszambrano | CB/B+/8 -> CB/B+/9
+Holger Badstuber | bundesliga-2012-bayern-holgerbadstuber | CB/B+/15 -> CB/B+/10
+Kyriakos Papadopoulos | bundesliga-2012-schalke-kyriakospapadopoulos | CB/B/19 -> CB/B+/11
+Fallou Diagné | bundesliga-2012-freiburg-falloudiagne | CB/B+/9 -> CB/B+/12
+Bamba Anderson | bundesliga-2012-frankfurt-bambaanderson | CB/B+/10 -> CB/B/13
+Serdar Taşçı | bundesliga-2012-stuttgart-serdartasc | CB/B+/12 -> CB/B/14
+Matthias Ginter | bundesliga-2012-freiburg-matthiasginter | CB/B+/13 -> CB/B/15
+Felipe Santana | bundesliga-2012-dortmund-felipesantana | CB/B+/14 -> CB/B/16
+Georg Niedermeier | bundesliga-2012-stuttgart-georgniedermeier | CB/B/16 -> CB/B/17
+Pavel Krmaš | bundesliga-2012-freiburg-pavelkrmas | CB/B/17 -> CB/B/18
+Daniel van Buyten | bundesliga-2012-bayern-danielvanbuyten | CB/B/18 -> CB/B/19
+Marco Russ | bundesliga-2012-frankfurt-marcoruss | CB/B-/21 -> CB/B-/20
+Francisco Rodríguez | bundesliga-2012-stuttgart-franciscorodriguez | CB/B-/20 -> CB/B-/21
+Manuel Friedrich | bundesliga-2012-leverkusen-manuelfriedrich | CB/B-/22 -> CB/C+/22
+Marcel Schmelzer | bundesliga-2012-dortmund-marcelschmelzer | LB/A-/2 -> LB/A/2
+Christian Fuchs | bundesliga-2012-schalke-christianfuchs | LB/B+/5 -> LB/A-/3
+Bastian Oczipka | bundesliga-2012-frankfurt-bastianoczipka | LB/B+/3 -> LB/A-/4
+Oliver Sorg | bundesliga-2012-freiburg-oliversorg | LB/B+/4 -> LB/B+/5
+Michal Kadlec | bundesliga-2012-leverkusen-michalkadlec | LB/B/8 -> LB/B/6
+Arthur Boka | bundesliga-2012-stuttgart-arthurboka | LB/B/6 -> LB/B/7
+Cristian Molinaro | bundesliga-2012-stuttgart-cristianmolinaro | LB/B/7 -> LB/B/8
+Christian Günter | bundesliga-2012-freiburg-christiangunter | LB/C+/12 -> LB/C/12
+Dani Carvajal | bundesliga-2012-leverkusen-danicarvajal | RB/A-/3 -> RB/A/3
+Sebastian Jung | bundesliga-2012-frankfurt-sebastianjung | RB/B+/4 -> RB/A-/4
+Atsuto Uchida | bundesliga-2012-schalke-atsutouchida | RB/B+/6 -> RB/B+/5
+Gōtoku Sakai | bundesliga-2012-stuttgart-gotokusakai | RB/B+/5 -> RB/B/6
+Mensur Mujdža | bundesliga-2012-freiburg-mensurmujdza | RB/B/8 -> RB/B/7
+Daniel Schwaab | bundesliga-2012-leverkusen-danielschwaab | RB/B/10 -> RB/B-/8
+Antonio Rüdiger | bundesliga-2012-stuttgart-antoniorudiger | RB/B/9 -> RB/C+/9
+Rafinha | bundesliga-2012-bayern-rafinha | RB/B/12 -> RB/C+/10
+Stefano Celozzi | bundesliga-2012-frankfurt-stefanocelozzi | RB/B/11 -> RB/C+/11
+Vegar Eggen Hedenstad | bundesliga-2012-freiburg-vegareggenhedenstad | RB/B-/13 -> RB/C+/12
+Luiz Gustavo | bundesliga-2012-bayern-luizgustavo | DM/B+/7 -> DM/A-/2
+Sven Bender | bundesliga-2012-dortmund-svenbender | DM/B+/8 -> DM/A-/3
+Roman Neustädter | bundesliga-2012-schalke-romanneustadter | DM/B+/3 -> DM/B+/5
+Pirmin Schwegler | bundesliga-2012-frankfurt-pirminschwegler | DM/B+/5 -> DM/B+/6
+Julian Schuster | bundesliga-2012-freiburg-julianschuster | DM/B+/2 -> DM/B+/7
+Sebastian Kehl | bundesliga-2012-dortmund-sebastiankehl | DM/B+/6 -> DM/B+/8
+Zdravko Kuzmanović | bundesliga-2012-stuttgart-zdravkokuzmanovic | CM/B/13 -> DM/B/10
+Bastian Schweinsteiger | bundesliga-2012-bayern-bastianschweinsteiger | CM/A+/1 -> CM/S/1
+Simon Rolfes | bundesliga-2012-leverkusen-simonrolfes | CM/B+/7 -> CM/B+/4
+Sebastian Rode | bundesliga-2012-frankfurt-sebastianrode | CM/B+/6 -> CM/B+/5
+Cédric Makiadi | bundesliga-2012-freiburg-cedricmakiadi | CM/B+/8 -> CM/B+/6
+Christian Gentner | bundesliga-2012-stuttgart-christiangentner | CM/B+/5 -> CM/B+/7
+Jermaine Jones | bundesliga-2012-schalke-jermainejones | CM/B+/9 -> CM/B+/8
+Nuri Şahin | bundesliga-2012-dortmund-nurisahin | CAM/B/7 -> CM/B+/9
+Marco Höger | bundesliga-2012-schalke-marcohoger | RB/B+/7 -> CM/B/10
+Johannes Flum | bundesliga-2012-freiburg-johannesflum | CM/B/12 -> CM/B/11
+Jens Hegeler | bundesliga-2012-leverkusen-jenshegeler | CM/B-/15 -> CM/B/12
+Martin Lanig | bundesliga-2012-frankfurt-martinlanig | CM/B-/17 -> CM/B-/13
+Raphael Holzhauser | bundesliga-2012-stuttgart-raphaelholzhauser | CM/B/11 -> CM/C+/14
+Toni Kroos | bundesliga-2012-bayern-tonikroos | CAM/A/2 -> CAM/A+/2
+Alexander Meier | bundesliga-2012-frankfurt-alexandermeier | CAM/A-/4 -> CAM/A/3
+Max Kruse | bundesliga-2012-freiburg-maxkruse | CAM/A-/3 -> CAM/A/4
+Lewis Holtby | bundesliga-2012-schalke-lewisholtby | CM/B+/10 -> CAM/A-/6
+Xherdan Shaqiri | bundesliga-2012-bayern-xherdanshaqiri | RW/B+/8 -> CAM/B+/7
+Jan Rosenthal | bundesliga-2012-freiburg-janrosenthal | CAM/B+/6 -> CAM/B/8
+Alexandru Maxim | bundesliga-2012-stuttgart-alexandrumaxim | CAM/B/8 -> CAM/B/9
+André Schürrle | bundesliga-2012-leverkusen-andreschurrle | LW/A-/3 -> LW/A/3
+Kevin Großkreutz | bundesliga-2012-dortmund-kevingrokreutz | LW/B+/7 -> LW/B+/6
+Michel Bastos | bundesliga-2012-schalke-michelbastos | LW/B+/8 -> LW/B/7
+Ibrahima Traoré | bundesliga-2012-stuttgart-ibrahimatraore | LW/B+/6 -> LW/B/8
+Ibrahim Afellay | bundesliga-2012-schalke-ibrahimafellay | LW/B/9 -> LW/B-/9
+Jefferson Farfán | bundesliga-2012-schalke-jeffersonfarfan | RW/A-/5 -> RW/A/4
+Gonzalo Castro | bundesliga-2012-leverkusen-gonzalocastro | CM/A-/4 -> RW/A-/5
+Jonathan Schmid | bundesliga-2012-freiburg-jonathanschmid | RW/A-/4 -> RW/A-/6
+Stefan Aigner | bundesliga-2012-frankfurt-stefanaigner | RW/B+/6 -> RW/B+/7
+Martin Harnik | bundesliga-2012-stuttgart-martinharnik | RW/B+/7 -> RW/B+/8
+Tranquillo Barnetta | bundesliga-2012-schalke-tranquillobarnetta | RW/B-/12 -> RW/C/11
+Klaas-Jan Huntelaar | bundesliga-2012-schalke-klaasjanhuntelaar | ST/B+/6 -> ST/A/5
+Vedad Ibišević | bundesliga-2012-stuttgart-vedadibisevic | ST/B+/5 -> ST/A-/6
+Karim Matmour | bundesliga-2012-frankfurt-karimmatmour | ST/B/7 -> ST/B-/7
+Srđan Lakić | bundesliga-2012-frankfurt-sranlakic | ST/B/9 -> ST/B-/8
+Julian Schieber | bundesliga-2012-dortmund-julianschieber | ST/B-/13 -> ST/C+/9
+Ciprian Marica | bundesliga-2012-schalke-ciprianmarica | ST/B-/12 -> ST/C+/10
+Karim Guédé | bundesliga-2012-freiburg-karimguede | ST/B/8 -> ST/C+/11
+Sebastian Freis | bundesliga-2012-freiburg-sebastianfreis | ST/B-/14 -> ST/C/12
+POSITION CORRECTIONS
+bundesliga-2012-bayern-xherdanshaqiri | RW→CAM: 오른쪽도 소화하지만 Kroos 휴식·부상 시 중앙 10번 대체, Bayern 2012/13 경기 및 선수단 자료.
+bundesliga-2012-dortmund-nurisahin | CAM→CM: 깊은 위치에서 패스 전개하는 더블 피벗의 플레이메이커. Gündoğan 및 Kehl/Bender와 조합 가능; 공격형 10번 아님.
+bundesliga-2012-leverkusen-gonzalocastro | CM→RW: 4-3-3/4-3-2-1 오른쪽에서 안쪽으로 들어오는 공격 역할이 주요하며 Bender가 외곽을 보완. 후반기 8번 변형도 반영.
+bundesliga-2012-schalke-marcohoger | RB→CM: 오른쪽 풀백도 소화하지만 Jones 등과 더블 피벗/중앙 미드필드에 기용되는 다기능 선수.
+bundesliga-2012-schalke-lewisholtby | CM→CAM: 2012년 가을 Raúl의 중앙 10번 역할을 맡고 겨울 Tottenham 이적. Draxler와 시즌 전후반 분담.
+bundesliga-2012-stuttgart-zdravkokuzmanovic | CM→DM: Stuttgart의 더블 피벗에서 깊은 중앙 역할도 수행한 겨울 이적 선수. Kvist 대안으로 분류.
+ADDITIONS: none; 명백한 신규 슬롯 누락 확인되지 않음; 후보 범위 밖 전체 재구성 금지.
+EXCLUSIONS (평가 완료, 최종 후보 순위 없음; 기존 historical identity/record 보존):
+bundesliga-2012-bayern-anatoliytymoshchuk | Anatoliy Tymoshchuk | old CM/B-/16 | assessed DM/B- | 실제 수비형 미드필더. 같은 앵커 슬롯의 Martínez·Luiz Gustavo보다 현 시즌 출전과 기여가 제한적; 세 번째 후보로 제외.
+bundesliga-2012-bayern-claudiopizarro | Claudio Pizarro | old ST/B/10 | assessed ST/B+ | 이전 Bremen 주전 및 현 시즌 744분 6골은 높게 평가하나 Mandžukić·Gómez 다음 단일 ST 세 번째 후보로 제외.
+bundesliga-2012-dortmund-moritzleitner | Moritz Leitner | old CM/B-/14 | assessed CM/B- | Dortmund 중앙 연결형 슬롯에서 Gündoğan과 Şahin에 뒤지는 세 번째 후보. 981분의 로테이션 기여는 평가함.
+bundesliga-2012-dortmund-ivanperisic | Ivan Perišić | old RW/B-/11 | assessed LW/B- | 실제 왼쪽 공격 자원; Reus·Großkreutz 다음 세 번째 후보, 1월 Wolfsburg 이적 전 505분.
+bundesliga-2012-schalke-raffael | Raffael | old CAM/B/9 | assessed CAM/B- | Draxler와 Holtby가 담당했던 10번 슬롯에서 겨울 임대 Raffael은 7선발로 세 번째 후보.
+bundesliga-2012-frankfurt-olivieroccean | Olivier Occéan | old ST/B-/11 | assessed ST/C+ | Frankfurt 단일 ST 슬롯에서 Matmour 및 겨울 영입 Lakić 대비 현 시즌 990분 1골, 세 번째 후보. 이전 2부 활약 고려.
+UNEVALUATED: none.
+MANAGERS: 시즌 파일 evaluations는 빈 배열이므로 9개 모두 생성. 통합 editions 기존 순위·티어와 일치하는 독립 판단. 각 감독 실제 지휘 경기수 확인; 11경기 하한 모두 충족. 공동 감독은 분리 가능한 개인 성과 근거 없음. 같은 티어, 기존 순번 유지.
+{"id":"m-club-4ed5b9af43f601d9","team":"bayern","name":"Jupp Heynckes","tier":"S","rank":1,"tactic":"4-2-3-1","reason":"29승4무1패, 91점, 98득점18실점. 압박과 수비 간격, 공격수 수비 가담, 더블 피벗 밸런스와 로테이션으로 강한 전력의 기대치도 크게 초과.","matches":34,"bestManager":true,"old":{"tier":"S","rank":1},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html"]}
+{"id":"m-club-e3c370dfaccc0993","team":"freiburg","name":"Christian Streich","tier":"A+","rank":2,"tactic":"4-4-2/4-4-1-1","reason":"51점 5위. 제한적 전력에서 조직적 대인 지향 압박, 유연한 공격 및 Kruse·Schmid·Ginter 기용으로 유럽 진출.","matches":34,"bestManager":false,"old":{"tier":"A+","rank":2},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://spielverlagerung.de/2012/12/18/der-sc-freiburg-unter-streich/"]}
+{"id":"m-club-636df809fcb52448","team":"frankfurt","name":"Armin Veh","tier":"A+","rank":3,"tactic":"4-2-3-1","reason":"승격 직후 51점 6위. Schwegler-Rode 중심 빌드업, 공격적 풀백과 Meier·Inui·Aigner 조합. 후반기 둔화에도 기대치 크게 상회.","matches":34,"bestManager":false,"old":{"tier":"A+","rank":3},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://profis.eintracht.de/news/201213-die-saison-in-zahlen-41838/"]}
+{"id":"m-club-8b4ddf4d00e08cb7","team":"leverkusen","name":"Sascha Lewandowski","tier":"A","rank":4,"tactic":"4-3-3/4-3-2-1","reason":"65점 3위. 좁은 중원 압박과 빠른 역습, Castro·Bender·Schürrle의 유동성. Hyypiä와 공동 성과; 개인 기여 분리 불가, 기존 ID 순서 유지.","matches":34,"bestManager":false,"old":{"tier":"A","rank":4},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://spielverlagerung.de/2012/10/29/fc-bayern-munchen-bayer-leverkusen-12/","https://spielverlagerung.de/2013/01/19/bayer-04-leverkusen-eintracht-frankfurt-31/","https://spielverlagerung.de/2013/04/13/fc-schalke-04-bayer-04-leverkusen-22/"]}
+{"id":"m-club-88b22e7ba7c24238","team":"leverkusen","name":"Sami Hyypiä","tier":"A","rank":5,"tactic":"4-3-3/4-3-2-1","reason":"Lewandowski와 동일한 공동 지휘 34경기. 65점 3위, 균형 잡힌 수비 및 공격 전환. 순위 차는 공동 감독 식별 정렬용이며 우열 근거 아님.","matches":34,"bestManager":false,"old":{"tier":"A","rank":5},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://spielverlagerung.de/2012/10/29/fc-bayern-munchen-bayer-leverkusen-12/","https://spielverlagerung.de/2013/01/19/bayer-04-leverkusen-eintracht-frankfurt-31/","https://spielverlagerung.de/2013/04/13/fc-schalke-04-bayer-04-leverkusen-22/"]}
+{"id":"m-club-a2e5ad4310bd6613","team":"dortmund","name":"Jürgen Klopp","tier":"A","rank":6,"tactic":"4-2-3-1","reason":"66점 2위, 81득점42실점. Reus·Götze·Gündoğan 활용과 전환 공격은 탁월했으나 리그 수비 안정성과 지속성이 떨어짐. UCL 성과 미가산.","matches":34,"bestManager":false,"old":{"tier":"A","rank":6},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html"]}
+{"id":"m-club-864773268b4356a8","team":"schalke","name":"Jens Keller","tier":"B+","rank":7,"tactic":"4-2-3-1","reason":"17경기 후반기 지휘, 4위 회복. Draxler 중앙 활용과 Bastos 도입, 경기력 회복에도 일관성 한계.","matches":17,"bestManager":false,"old":{"tier":"B+","rank":7},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20122013/"]}
+{"id":"m-club-4f5382b871649a97","team":"schalke","name":"Huub Stevens","tier":"B","rank":8,"tactic":"4-2-3-1","reason":"17경기 전반기 지휘. 시즌 초 상위권 경쟁 후 연속 부진과 수비 불안으로 경질. 초기 성과와 하락 모두 반영.","matches":17,"bestManager":false,"old":{"tier":"B","rank":8},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html","https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20122013/"]}
+{"id":"m-club-ea5fbca044ac442a","team":"stuttgart","name":"Bruno Labbadia","tier":"B-","rank":9,"tactic":"4-2-3-1/4-4-2","reason":"34경기 43점 12위. 기존 전력 대비 정규리그 결과 및 안정성 미흡. 포칼 준우승·유럽 진출은 리그 평가 가산 요소 아님.","matches":34,"bestManager":false,"old":{"tier":"B-","rank":9},"status":"approved","sources":["https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json","https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season","https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html"]}
+REPRESENTATIVE FORMATION: 4-2-3-1. 적격 구단 경기 파일의 기록된 포메이션 빈도: {"4-2-3-1":134,"4-3-3":33,"4-4-2":34,"4-1-2-1-2":5,"4-4-1-1":2,"4-1-4-1":15,"3-5-2":1}; 미기록 경기 포함 전체 모집단 빈도라고 주장하지 않음.
+BEST XI (slot | ID | primary position)
+GK | bundesliga-2012-bayern-manuelneuer | GK
+LCB | bundesliga-2012-bayern-dante | CB
+RCB | bundesliga-2012-dortmund-matshummels | CB
+LB | bundesliga-2012-bayern-davidalaba | LB
+RB | bundesliga-2012-bayern-philipplahm | RB
+DM | bundesliga-2012-bayern-javimartinez | DM
+CM | bundesliga-2012-bayern-bastianschweinsteiger | CM
+CAM | bundesliga-2012-dortmund-mariogotze | CAM
+LW | bundesliga-2012-bayern-franckribery | LW
+RW | bundesliga-2012-bayern-thomasmuller | RW
+ST | bundesliga-2012-dortmund-robertlewandowski | ST
+BEST MANAGER: m-club-4ed5b9af43f601d9 | Jupp Heynckes
+COMPETITION TOP CLASS / WORLD SOURCE ELIGIBILITY: S,A+,A,A- 전체. 기존 A0는 비교시 A로 정규화. World source 자격만 변경; 독립 World 티어·순위·선발 및 HoF 보호. 다른 대회에서 얻은 자격은 유지. 신원은 기존 master/alias에 따라 연결하고, 확실한 기존 worldId 없는 신규 자격은 pending으로 기록; 새 World 티어 부여 금지.
+FINAL QUALIFIED SOURCE ROWS (ID | club | position | tier | rank | newlyEligible | existing World ID by unique name+DOB or pending)
+bundesliga-2012-bayern-manuelneuer | bayern | GK | S | 1 | false | world-manuelneuer-1986-03-27
+bundesliga-2012-dortmund-romanweidenfeller | dortmund | GK | A | 2 | false | pending identity/alias match
+bundesliga-2012-leverkusen-berndleno | leverkusen | GK | A | 3 | false | pending identity/alias match
+bundesliga-2012-frankfurt-kevintrapp | frankfurt | GK | A- | 4 | false | pending identity/alias match
+bundesliga-2012-freiburg-oliverbaumann | freiburg | GK | A- | 5 | false | pending identity/alias match
+bundesliga-2012-bayern-dante | bayern | CB | A+ | 1 | false | world-dante-1983-10-18
+bundesliga-2012-dortmund-matshummels | dortmund | CB | A+ | 2 | false | world-matshummels-1988-12-16
+bundesliga-2012-bayern-jeromeboateng | bayern | CB | A | 3 | false | pending identity/alias match
+bundesliga-2012-dortmund-nevensubotic | dortmund | CB | A | 4 | false | pending identity/alias match
+bundesliga-2012-schalke-benedikthowedes | schalke | CB | A- | 5 | false | pending identity/alias match
+bundesliga-2012-leverkusen-philippwollscheid | leverkusen | CB | A- | 6 | false | pending identity/alias match
+bundesliga-2012-bayern-davidalaba | bayern | LB | A+ | 1 | false | world-davidalaba-1992-06-24
+bundesliga-2012-dortmund-marcelschmelzer | dortmund | LB | A | 2 | false | pending identity/alias match
+bundesliga-2012-schalke-christianfuchs | schalke | LB | A- | 3 | true | pending identity/alias match
+bundesliga-2012-frankfurt-bastianoczipka | frankfurt | LB | A- | 4 | true | pending identity/alias match
+bundesliga-2012-bayern-philipplahm | bayern | RB | S | 1 | false | world-philipplahm-1983-11-11
+bundesliga-2012-dortmund-ukaszpiszczek | dortmund | RB | A+ | 2 | false | pending identity/alias match
+bundesliga-2012-leverkusen-danicarvajal | leverkusen | RB | A | 3 | false | world-danicarvajal-1992-01-11
+bundesliga-2012-frankfurt-sebastianjung | frankfurt | RB | A- | 4 | true | pending identity/alias match
+bundesliga-2012-bayern-javimartinez | bayern | DM | A+ | 1 | false | world-javimartinez-1988-09-02
+bundesliga-2012-bayern-luizgustavo | bayern | DM | A- | 2 | true | pending identity/alias match
+bundesliga-2012-dortmund-svenbender | dortmund | DM | A- | 3 | true | pending identity/alias match
+bundesliga-2012-bayern-bastianschweinsteiger | bayern | CM | S | 1 | false | world-bastianschweinsteiger-1984-08-01
+bundesliga-2012-dortmund-ilkaygundogan | dortmund | CM | A+ | 2 | false | world-ilkaygundogan-1990-10-24
+bundesliga-2012-leverkusen-larsbender | leverkusen | CM | A | 3 | false | pending identity/alias match
+bundesliga-2012-dortmund-mariogotze | dortmund | CAM | A+ | 1 | false | pending identity/alias match
+bundesliga-2012-bayern-tonikroos | bayern | CAM | A+ | 2 | false | world-tonikroos-1990-01-04
+bundesliga-2012-frankfurt-alexandermeier | frankfurt | CAM | A | 3 | false | pending identity/alias match
+bundesliga-2012-freiburg-maxkruse | freiburg | CAM | A | 4 | false | pending identity/alias match
+bundesliga-2012-schalke-juliandraxler | schalke | CAM | A- | 5 | false | pending identity/alias match
+bundesliga-2012-schalke-lewisholtby | schalke | CAM | A- | 6 | true | pending identity/alias match
+bundesliga-2012-bayern-franckribery | bayern | LW | S | 1 | false | world-franckribery-1983-04-07
+bundesliga-2012-dortmund-marcoreus | dortmund | LW | A+ | 2 | false | world-marcoreus-1989-05-31
+bundesliga-2012-leverkusen-andreschurrle | leverkusen | LW | A | 3 | false | pending identity/alias match
+bundesliga-2012-bayern-thomasmuller | bayern | RW | A+ | 1 | false | world-thomasmuller-1989-09-13
+bundesliga-2012-dortmund-jakubbaszczykowski | dortmund | RW | A | 2 | false | pending identity/alias match
+bundesliga-2012-bayern-arjenrobben | bayern | RW | A | 3 | false | world-arjenrobben-1984-01-23
+bundesliga-2012-schalke-jeffersonfarfan | schalke | RW | A | 4 | false | pending identity/alias match
+bundesliga-2012-leverkusen-gonzalocastro | leverkusen | RW | A- | 5 | false | pending identity/alias match
+bundesliga-2012-freiburg-jonathanschmid | freiburg | RW | A- | 6 | false | pending identity/alias match
+bundesliga-2012-dortmund-robertlewandowski | dortmund | ST | S | 1 | false | world-robertlewandowski-1988-08-21
+bundesliga-2012-leverkusen-stefankieling | leverkusen | ST | A+ | 2 | false | pending identity/alias match
+bundesliga-2012-bayern-mariomandzukic | bayern | ST | A+ | 3 | false | pending identity/alias match
+bundesliga-2012-bayern-mariogomez | bayern | ST | A | 4 | false | world-mariogomez-1985-07-10
+bundesliga-2012-schalke-klaasjanhuntelaar | schalke | ST | A | 5 | true | pending identity/alias match
+bundesliga-2012-stuttgart-vedadibisevic | stuttgart | ST | A- | 6 | true | pending identity/alias match
+NEWLY ELIGIBLE: bundesliga-2012-schalke-christianfuchs, bundesliga-2012-frankfurt-bastianoczipka, bundesliga-2012-frankfurt-sebastianjung, bundesliga-2012-bayern-luizgustavo, bundesliga-2012-dortmund-svenbender, bundesliga-2012-schalke-lewisholtby, bundesliga-2012-schalke-klaasjanhuntelaar, bundesliga-2012-stuttgart-vedadibisevic
+REMOVED ELIGIBILITY: none
+주요 독립 판단: Neuer는 스위핑과 안정적 선방, 이전 두 시즌 연속 최상위. Weidenfeller의 이전 두 시즌 기여를 반영하되 12/13 수비 불안으로 A, Leno는 안정적 32선발. Trapp·Baumann은 팀 성적 보너스가 아닌 선방과 출전 기여로 A-. Dante의 29선발 및 Gladbach에서의 전년 활약, Hummels의 빌드업과 이전 2년 우위를 A+로 평가; Boateng·Subotić A, Höwedes·Wollscheid A-. Alaba의 왼쪽 전진과 복귀, Piszczek의 우측 공격 기여, Lahm의 양방향 완성도와 3시즌 지속성. Carvajal 31선발의 전진성과 압박 대응은 A, Frankfurt Jung·Oczipka의 측면 전진을 A-. Javi Martínez는 Bilbao에서 CB/DM으로 기여한 전년과 12/13 수비 커버 및 압박 탈출, Luiz Gustavo와 Sven Bender는 수비 역할과 이전 시즌을 고려한 A-. Schweinsteiger는 중원 통제·7득점과 과거 기여로 S, Gündoğan A+는 경기 조율과 전진, Lars Bender A. Götze·Kroos는 중앙 창조성 A+, Meier 16골 및 Kruse 11골과 연계 기여 A, Draxler와 Holtby는 시즌 부분적 역할 및 이전 시즌을 고려 A-. Ribéry S는 10골·리그 최상위 도움 및 지속적 창조성, Reus 14골과 이전 Gladbach 18골로 A+, Schürrle 11골과 전환 역할 A. Müller 13골과 오프볼·창조성 A+; Błaszczykowski 11골과 활동량, Robben의 12/13 983분 제한에도 이전 2시즌 득점력, Farfán의 전개로 A. Castro와 Schmid는 전술적 공격 역할과 기여로 A-. Lewandowski 24골 및 전년 22골·VDV 수상 S, Kießling 25골과 움직임 A+, Mandžukić 15골 및 전방 압박 A+, Gómez 11골/877분과 전년 26·28골, Huntelaar 전년 29골과 현 시즌 10골을 A로 평가. Ibišević 15골과 이전 기여 A-. 기존 등급은 독립 판단 후 비교했고 모든 포지션의 출전·이전 기록 및 역할을 함께 봄. Best XI는 4-2-3-1의 균형, Javi의 수비 앵커 역할과 Schweinsteiger 전개, Götze 10번, Müller의 실제 오른쪽 역할 때문에 Gündoğan/Reus/Kießling을 제외. Hummels 오른쪽 CB 슬롯은 전술 배치이며 주 포지션 CB 유지.
+실제 확인한 출처 URL:
+https://www.theguardian.com/football/blog/2013/jun/10/honigsteins-2013-review-bundesliga-season
+https://www.bvb.de/de/de/aktuelles/news/news.html/News/Uebersicht/Robert-Lewandowski-zum-VDV-Spieler-der-Saison-gewaehlt.html
+https://fbref.com/en/comps/20/2012-2013/2012-2013-Bundesliga-Stats
+https://fbref.com/en/comps/20/2012-2013/stats/2012-2013-Bundesliga-Stats
+https://fbref.com/en/comps/20/2011-2012/stats/2011-2012-Bundesliga-Stats
+https://www.transfermarkt.com/bundesliga/spielernoten/wettbewerb/L1/saison_id/2012
+https://www.weltfussball.de/wettbewerb/co12/deutschland-bundesliga/se9024/2012-2013/statistik/
+https://fcbayern.com/de/club/erfolge/deutscher-meister/saison-2012-2013
+https://de.uefa.com/uefaeuropaleague/news/020c-0e859de747ba-8ff0ea5cc653-1000--schicksal-meint-es-gut-mit-vfb-und-frankfurt/
+https://en.wikipedia.org/wiki/2013%E2%80%9314_in_German_football
+https://en.wikipedia.org/wiki/2013%E2%80%9314_UEFA_Champions_League
+https://spielverlagerung.de/2012/12/18/der-sc-freiburg-unter-streich/
+https://spielverlagerung.de/2012/10/29/fc-bayern-munchen-bayer-leverkusen-12/
+https://spielverlagerung.de/2013/01/19/bayer-04-leverkusen-eintracht-frankfurt-31/
+https://spielverlagerung.de/2013/04/13/fc-schalke-04-bayer-04-leverkusen-22/
+https://profis.eintracht.de/news/201213-die-saison-in-zahlen-41838/
+https://schalke04.de/verein/tradition/alle-spiele-alle-tore/bundesliga/bundesliga-saison-20122013/
+https://www.tz.de/sport/fussball/tops-flops-bundesliga-saison-20122013-fotostrecke-zr-2911339.html
+https://www.zeit.de/sport/2012-08/bundesliga-vorschau-2012-13/komplettansicht
+https://fbref.com/en/players/7f97771d/Javi-Martinez
+https://fbref.com/en/squads/54864664/2011-2012/St-Pauli-Stats
+https://www.si.com/more-sports/2012/02/15/bayern-shaqiri
+https://fbref.com/en/squads/add600ae/2012-2013/roster/Dortmund-Roster-Details
+https://www.transfermarkt.com/bayern-munich_borussia-dortmund/index/spielbericht/2231446
+https://datencenter.dfb.de/bundesliga/2012-2013/mannschaft/258
+https://www.vfb.de/en/vfb/latest/newsarchive/2013/320910-stalemate-in-hanover/
+https://www.sportsmole.co.uk/football/freiburg/team-news/two-up-top-for-freiburg_73235.html
+https://fbref.com/en/squads/598bc722/2012-2013/Stuttgart-Stats
+https://fbref.com/en/squads/c539e393/2012-2013/Schalke-04-Stats
+https://fbref.com/en/squads/c7a9f859/2012-2013/Leverkusen-Stats
+https://fbref.com/en/squads/f0ac8ee6/2012-2013/Eintracht-Frankfurt-Stats
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/bundesliga-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/managers/bundesliga-2012-13.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/221399c8b204a73a9d0ab562046d9ece156cfb0b/data/world-index.json
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 및 기준 SHA 대조. 2. 위 최종 확정 평가만 반영하고 재평가 금지. 3. 관련 데이터와 World source eligibility 및 파생 색인 동기화. 4. 기존 정상 데이터·다른 대회·World 평가 보호. 5. 티어, 포지션별 순위, Best XI 중복, 감독 및 자격 정합성 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영·배포 결과 확인. 본 평가 브랜치에는 서비스 데이터 변경 금지.

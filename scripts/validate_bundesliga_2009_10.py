@@ -9,6 +9,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from verify_bundesliga_final_source import verify_final_source
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "bundesliga-2009-10.json"
@@ -26,6 +27,7 @@ def validate() -> list[str]:
         return [f"Cannot load season JSON: {e}"]
 
     meta = doc.get("meta", {})
+    final = verify_final_source(doc, ROOT)
     players = doc.get("players", [])
     clubs = doc.get("clubs", [])
     standings = doc.get("standings", [])
@@ -126,7 +128,7 @@ def validate() -> list[str]:
         p = by_id.get(item.get("playerId"))
         if not p:
             errors.append(f"Invalid Best XI player: {item.get('playerId')}")
-        elif item.get("position") != p.get("position"):
+        elif item.get("actualPosition" if final else "position") != p.get("position"):
             errors.append(f"Best XI player in unrelated position: {p['id']}")
         if item.get("status") != "proposed_unapproved":
             errors.append("Unapproved Best XI marked approved")

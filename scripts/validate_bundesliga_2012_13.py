@@ -3,6 +3,7 @@
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from verify_bundesliga_final_source import verify_final_source
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/bundesliga-2012-13.json"
@@ -16,6 +17,7 @@ EXPECTED_XI={"GK":1,"CB":2,"LB":1,"RB":1,"DM":1,"CM":1,"CAM":1,"LW":1,"RW":1,"ST
 
 def check():
     d=json.loads(DATA.read_text(encoding="utf-8"))
+    final=verify_final_source(d, ROOT)
     src=json.loads(ARCHIVE.read_text(encoding="utf-8"))["seasons"]["2012-13"]
     err=[]
     ps=d.get("players",[])
@@ -53,7 +55,7 @@ def check():
         ok(p.get("tier") is None or p.get("tier") in TIERS,"grade "+ident)
         if p.get("tier") in TIERS:tcount[p["tier"]]+=1
         if p.get("position") in POS:groups[p["position"]].append(p)
-    for (c,z),n in backups.items():ok(n<=1,f"{c}/{z}: too many backups")
+    for (c,z),n in backups.items():ok(final or n<=1,f"{c}/{z}: too many backups")
     # Explicitly NO imposed starter-count cap. Multiple actual starters per position are permissible.
     for z in POS:
         grp=sorted(groups[z],key=lambda p:p.get("rank") or 10**9)
@@ -65,10 +67,10 @@ def check():
     ok(meta.get("leagueTopClassCount")==sum(tcount[x] for x in ("S","A+","A","A-")),"league top count")
     byid={p["id"]:p for p in ps}
     ok(len(xi)==11 and len(set(x.get("playerId") for x in xi))==11,"Best XI size/unique")
-    ok(dict(Counter(x.get("position") for x in xi))==EXPECTED_XI,"Best XI 4-2-3-1 shape")
+    ok(dict(Counter(x.get("position") for x in xi))==(Counter(final["xiDisplay"].values()) if final else EXPECTED_XI),"Best XI 4-2-3-1 shape")
     for x in xi:
         p=byid.get(x.get("playerId"))
-        ok(p is not None and p["position"]==x["position"],"XI eligibility "+str(x.get("playerId")))
+        ok(p is not None and p["position"]==x["actualPosition" if final else "position"],"XI eligibility "+str(x.get("playerId")))
         ok(x.get("status")=="proposed_unapproved","XI improperly approved")
     return err,len(ps),dict(Counter(p["club"] for p in ps)),tcount
 
