@@ -1,0 +1,902 @@
+STATUS: COMPLETE
+Competition: UEFA Champions League | ID: ucl | season: 2025-26
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit: 575491eb77257c5a318b16f2c7d783a8114ad015
+수정 대상: data/ucl-2025-26.json; data/managers/ucl-2025-26.json; data/manager-assessments.json (editions.ucl-2025-26 only); data/world-index.json (2025-26 UCL source eligibility/pendingCompetitionCandidateSync only); derived player directory via scripts/build-player-directory.mjs. data/manager-master.json 및 data/player-master.json 신원 레퍼런스는 기존값 유지; 신규 선수 신원 연결 시 기존 정규화 규칙 사용.
+선수 기존 296명 + 추가 2명 = 평가대상 298명; 완료 298; 유지 54; 변경 242; 추가 2; 제외 0; 미평가 0.
+감독 실제 경기 귀속 22명; 적격 20, 완료 20, 미평가 0, 단기 대행 제외 2; 시즌 evaluations 신규 20; 통합 editions 잠정값 대비 변경 11, 유지 9.
+범위: 실제 16강 진출 16개 구단. 기존 슬롯 후보 전수 정성 판단; 정원 강제 충족 없음. 현재 60/직전 30/전전 10의 정성적 상대평가; 해당 시즌 출전/선발/공격 기여 및 포지션 역할, 과거 UCL 및 다른 리그 활약을 가용한 범위에서 고려. 선수의 팀 진출 단계 자체에 가산점 없음. 평점은 실제 자료의 순위·맥락만 활용. 개인별 이전 시즌 미확인값을 0으로 간주하지 않음. 개별 전문가 칼럼/경기별 역할 빈도를 전수 확인한 것은 아님. 원본 tierRationale의 일부 분 수치는 오류(예: Raya 0분)이며 실제 선수 필드 및 출전기록과 다름. 수치 오류 정정은 본 patch에 포함하지 않으며 이전 잠정 rationale을 확정 근거로 복사 금지.
+전체 최종 선수 (ID | name | club | position | tier | positional rank). 순위는 포지션별 1부터 연속:
+ucl-2025-26-arsenal-250171278 | David Raya | arsenal | GK | A+ | 1
+ucl-2025-26-realmadrid-250011668 | Thibaut Courtois | realmadrid | GK | A+ | 2
+ucl-2025-26-mancity-250078922 | Gianluigi Donnarumma | mancity | GK | A+ | 3
+ucl-2025-26-bodo-250141864 | Nikita Haikin | bodo | GK | A | 4
+ucl-2025-26-bayern-97923 | Manuel Neuer | bayern | GK | A | 5
+ucl-2025-26-atleti-250012069 | Jan Oblak | atleti | GK | A | 6
+ucl-2025-26-liverpool-250099867 | Alisson Becker | liverpool | GK | A | 7
+ucl-2025-26-galatasaray-250078452 | Uğurcan Çakır | galatasaray | GK | A- | 8
+ucl-2025-26-psg-250090101 | Matvei Safonov | psg | GK | A- | 9
+ucl-2025-26-atalanta-250105612 | Marco Carnesecchi | atalanta | GK | A- | 10
+ucl-2025-26-barcelona-250118131 | Joan García | barcelona | GK | A- | 11
+ucl-2025-26-sporting-250062141 | Rui Silva | sporting | GK | A- | 12
+ucl-2025-26-newcastle-250118266 | Nick Pope | newcastle | GK | A- | 13
+ucl-2025-26-tottenham-250178594 | Guglielmo Vicario | tottenham | GK | B+ | 14
+ucl-2025-26-liverpool-250101805 | Giorgi Mamardashvili | liverpool | GK | B+ | 15
+ucl-2025-26-chelsea-250154983 | Robert Sánchez | chelsea | GK | B+ | 16
+ucl-2025-26-leverkusen-250167143 | Mark Flekken | leverkusen | GK | B+ | 17
+ucl-2025-26-leverkusen-250051291 | Janis Blaswich | leverkusen | GK | B | 18
+ucl-2025-26-psg-250135068 | Lucas Chevalier | psg | GK | B | 19
+ucl-2025-26-newcastle-250105912 | Aaron Ramsdale | newcastle | GK | B | 20
+ucl-2025-26-atleti-250137521 | Juan Musso | atleti | GK | B | 21
+ucl-2025-26-realmadrid-250089824 | Andriy Lunin | realmadrid | GK | B | 22
+ucl-2025-26-barcelona-108501 | Wojciech Szczęsny | barcelona | GK | B | 23
+ucl-2025-26-bayern-250153936 | Jonas Urbig | bayern | GK | B- | 24
+ucl-2025-26-chelsea-250119807 | Filip Jørgensen | chelsea | GK | B- | 25
+ucl-2025-26-arsenal-250039900 | Kepa Arrizabalaga | arsenal | GK | C+ | 26
+ucl-2025-26-mancity-250117515 | James Trafford | mancity | GK | C+ | 27
+ucl-2025-26-atalanta-250082738 | Marco Sportiello | atalanta | GK | C+ | 28
+ucl-2025-26-sporting-250089238 | João Virginia | sporting | GK | C+ | 29
+ucl-2025-26-galatasaray-250073722 | Günay Güvenç | galatasaray | GK | C | 30
+ucl-2025-26-tottenham-250130778 | Antonín Kinský | tottenham | GK | C- | 31
+ucl-2025-26-psg-250174126 | Willian Pacho | psg | CB | A+ | 1
+ucl-2025-26-arsenal-250131901 | Gabriel | arsenal | CB | A+ | 2
+ucl-2025-26-psg-250064064 | Marquinhos | psg | CB | A+ | 3
+ucl-2025-26-arsenal-250127439 | William Saliba | arsenal | CB | A+ | 4
+ucl-2025-26-liverpool-50327420 | Virgil van Dijk | liverpool | CB | A+ | 5
+ucl-2025-26-bayern-250079545 | Dayot Upamecano | bayern | CB | A | 6
+ucl-2025-26-bayern-250055660 | Jonathan Tah | bayern | CB | A | 7
+ucl-2025-26-sporting-250136464 | Gonçalo Inácio | sporting | CB | A | 8
+ucl-2025-26-barcelona-250176453 | Pau Cubarsí | barcelona | CB | A | 9
+ucl-2025-26-realmadrid-250028211 | Antonio Rüdiger | realmadrid | CB | A | 10
+ucl-2025-26-tottenham-250144325 | Cristian Romero | tottenham | CB | A | 11
+ucl-2025-26-atleti-250092668 | Dávid Hancko | atleti | CB | A- | 12
+ucl-2025-26-bodo-250187215 | Odin Bjørtuft | bodo | CB | A- | 13
+ucl-2025-26-atalanta-250132810 | Odilon Kossounou | atalanta | CB | A- | 14
+ucl-2025-26-realmadrid-250194474 | Dean Huijsen | realmadrid | CB | A- | 15
+ucl-2025-26-liverpool-250091013 | Ibrahima Konaté | liverpool | CB | A- | 16
+ucl-2025-26-tottenham-50327427 | Micky van de Ven | tottenham | CB | A- | 17
+ucl-2025-26-mancity-250058220 | Rúben Dias | mancity | CB | A- | 18
+ucl-2025-26-mancity-250127284 | Joško Gvardiol | mancity | CB | A- | 19
+ucl-2025-26-newcastle-250186141 | Dan Burn | newcastle | CB | A- | 20
+ucl-2025-26-barcelona-250103561 | Eric García | barcelona | CB | A- | 21
+ucl-2025-26-galatasaray-250099374 | Davinson Sánchez | galatasaray | CB | B+ | 22
+ucl-2025-26-leverkusen-250118391 | Edmond Tapsoba | leverkusen | CB | B+ | 23
+ucl-2025-26-galatasaray-250043129 | Abdülkerim Bardakcı | galatasaray | CB | B+ | 24
+ucl-2025-26-leverkusen-250128391 | Jarell Quansah | leverkusen | CB | B+ | 25
+ucl-2025-26-newcastle-250123978 | Malick Thiaw | newcastle | CB | B+ | 26
+ucl-2025-26-sporting-250169685 | Ousmane Diomande | sporting | CB | B+ | 27
+ucl-2025-26-newcastle-250101719 | Sven Botman | newcastle | CB | B+ | 28
+ucl-2025-26-barcelona-250197801 | Gerard Martín | barcelona | CB | B+ | 29
+ucl-2025-26-atleti-250112513 | Robin Le Normand | atleti | CB | B+ | 30
+ucl-2025-26-atleti-250194472 | Marc Pubill | atleti | CB | B+ | 31
+ucl-2025-26-mancity-250187698 | Abdukodir Khusanov | mancity | CB | B+ | 32
+ucl-2025-26-arsenal-250129972 | Cristhian Mosquera | arsenal | CB | B+ | 33
+ucl-2025-26-atalanta-250174149 | Isak Hien | atalanta | CB | B+ | 34
+ucl-2025-26-atalanta-250028715 | Berat Djimsiti | atalanta | CB | B+ | 35
+ucl-2025-26-leverkusen-250161164 | Loïc Badé | leverkusen | CB | B+ | 36
+ucl-2025-26-chelsea-250076233 | Trevoh Chalobah | chelsea | CB | B+ | 37
+ucl-2025-26-realmadrid-250153617 | Raúl Asencio | realmadrid | CB | B+ | 38
+ucl-2025-26-bodo-250109274 | Jostein Gundersen | bodo | CB | B+ | 39
+ucl-2025-26-galatasaray-250132323 | Wilfried Singo | galatasaray | CB | B+ | 40
+ucl-2025-26-barcelona-250134170 | Ronald Araújo | barcelona | CB | B | 41
+ucl-2025-26-chelsea-250136472 | Wesley Fofana | chelsea | CB | B | 42
+ucl-2025-26-tottenham-250081703 | Kevin Danso | tottenham | CB | B | 43
+ucl-2025-26-bayern-250162325 | Minjae Kim | bayern | CB | B | 44
+ucl-2025-26-sporting-250117415 | Eduardo Quaresma | sporting | CB | B | 45
+ucl-2025-26-mancity-250064233 | John Stones | mancity | CB | B | 46
+ucl-2025-26-bodo-250084903 | Haitam Aleesami | bodo | CB | B | 47
+ucl-2025-26-atalanta-250041626 | Sead Kolašinac | atalanta | CB | B | 48
+ucl-2025-26-chelsea-250064355 | Tosin Adarabioyo | chelsea | CB | B | 49
+ucl-2025-26-liverpool-250058215 | Joe Gomez | liverpool | CB | B | 50
+ucl-2025-26-psg-250119185 | Illia Zabarnyi | psg | CB | B | 51
+ucl-2025-26-leverkusen-250161761 | Jeanuël Belocian | leverkusen | CB | C+ | 52
+ucl-2025-26-psg-250136465 | Nuno Mendes | psg | LB | S | 1
+ucl-2025-26-leverkusen-250042422 | Alejandro Grimaldo | leverkusen | LB | A | 2
+ucl-2025-26-sporting-250200231 | Maximiliano Araújo | sporting | LB | A | 3
+ucl-2025-26-arsenal-250163454 | Piero Hincapié | arsenal | LB | A- | 4
+ucl-2025-26-chelsea-250076168 | Marc Cucurella | chelsea | LB | A- | 5
+ucl-2025-26-realmadrid-250153945 | Álvaro Carreras | realmadrid | LB | A- | 6
+ucl-2025-26-bayern-250112220 | Josip Stanišić | bayern | LB | A- | 7
+ucl-2025-26-mancity-250165221 | Nico O’Reilly | mancity | LB | A- | 8
+ucl-2025-26-arsenal-250181082 | Myles Lewis-Skelly | arsenal | LB | A- | 9
+ucl-2025-26-atleti-250127239 | Matteo Ruggeri | atleti | LB | B+ | 10
+ucl-2025-26-bodo-250104207 | Fredrik André Bjørkan | bodo | LB | B+ | 11
+ucl-2025-26-atalanta-250138174 | Lorenzo Bernasconi | atalanta | LB | B+ | 12
+ucl-2025-26-newcastle-250139204 | Lewis Hall | newcastle | LB | B+ | 13
+ucl-2025-26-liverpool-250163153 | Milos Kerkez | liverpool | LB | B+ | 14
+ucl-2025-26-tottenham-250171293 | Djed Spence | tottenham | LB | B+ | 15
+ucl-2025-26-barcelona-250135416 | Alejandro Balde | barcelona | LB | B+ | 16
+ucl-2025-26-galatasaray-250117015 | Ismail Jakobs | galatasaray | LB | B+ | 17
+ucl-2025-26-liverpool-250066157 | Andy Robertson | liverpool | LB | B+ | 18
+ucl-2025-26-barcelona-250024746 | João Cancelo | barcelona | LB | B+ | 19
+ucl-2025-26-mancity-250127436 | Rayan Aït-Nouri | mancity | LB | B+ | 20
+ucl-2025-26-chelsea-250164725 | Jorrel Hato | chelsea | LB | B+ | 21
+ucl-2025-26-atalanta-250124155 | Nicola Zalewski | atalanta | LB | B | 22
+ucl-2025-26-tottenham-250128956 | Destiny Udogie | tottenham | LB | B | 23
+ucl-2025-26-realmadrid-250112803 | Ferland Mendy | realmadrid | LB | B | 24
+ucl-2025-26-galatasaray-250163343 | Eren Elmalı | galatasaray | LB | B | 25
+ucl-2025-26-bayern-250128120 | Alphonso Davies | bayern | LB | B | 26
+ucl-2025-26-psg-250063803 | Lucas Hernández | psg | LB | B | 27
+ucl-2025-26-sporting-250121330 | Matheus Reis | sporting | LB | B | 28
+ucl-2025-26-psg-250088061 | Achraf Hakimi | psg | RB | S | 1
+ucl-2025-26-atleti-250079670 | Marcos Llorente | atleti | RB | A+ | 2
+ucl-2025-26-bayern-250065413 | Konrad Laimer | bayern | RB | A | 3
+ucl-2025-26-barcelona-250096309 | Jules Koundé | barcelona | RB | A | 4
+ucl-2025-26-arsenal-250101728 | Jurriën Timber | arsenal | RB | A- | 5
+ucl-2025-26-tottenham-150562676 | Pedro Porro | tottenham | RB | A- | 6
+ucl-2025-26-chelsea-250110362 | Reece James | chelsea | RB | A- | 7
+ucl-2025-26-realmadrid-250076357 | Trent Alexander-Arnold | realmadrid | RB | A- | 8
+ucl-2025-26-bodo-250173424 | Fredrik Sjøvold | bodo | RB | A- | 9
+ucl-2025-26-newcastle-250000919 | Kieran Trippier | newcastle | RB | A- | 10
+ucl-2025-26-liverpool-250113276 | Jeremie Frimpong | liverpool | RB | B+ | 11
+ucl-2025-26-arsenal-250156002 | Ben White | arsenal | RB | B+ | 12
+ucl-2025-26-chelsea-250134145 | Malo Gusto | chelsea | RB | B+ | 13
+ucl-2025-26-sporting-250179137 | Iván Fresneda | sporting | RB | B+ | 14
+ucl-2025-26-galatasaray-250065179 | Roland Sallai | galatasaray | RB | B+ | 15
+ucl-2025-26-atalanta-250064232 | Davide Zappacosta | atalanta | RB | B+ | 16
+ucl-2025-26-mancity-250145803 | Matheus Nunes | mancity | RB | B+ | 17
+ucl-2025-26-atleti-250172673 | Nahuel Molina | atleti | RB | B+ | 18
+ucl-2025-26-newcastle-250117508 | Tino Livramento | newcastle | RB | B+ | 19
+ucl-2025-26-leverkusen-250040521 | Lucas Vázquez | leverkusen | RB | B | 20
+ucl-2025-26-atalanta-250091828 | Raoul Bellanova | atalanta | RB | B | 21
+ucl-2025-26-mancity-250139207 | Rico Lewis | mancity | RB | B | 22
+ucl-2025-26-leverkusen-250188129 | Arthur | leverkusen | RB | B | 23
+ucl-2025-26-liverpool-250135607 | Conor Bradley | liverpool | RB | B | 24
+ucl-2025-26-sporting-250187284 | Giorgos Vagiannidis | sporting | RB | C+ | 25
+ucl-2025-26-galatasaray-250136348 | Sacha Boey | galatasaray | RB | C+ | 26
+ucl-2025-26-realmadrid-250024448 | Dani Carvajal | realmadrid | RB | C+ | 27
+ucl-2025-26-psg-250101444 | Vitinha | psg | DM | S | 1
+ucl-2025-26-realmadrid-250105244 | Aurélien Tchouaméni | realmadrid | DM | A+ | 2
+ucl-2025-26-chelsea-250181610 | Moises Caicedo | chelsea | DM | A | 3
+ucl-2025-26-arsenal-250143679 | Martin Zubimendi | arsenal | DM | A | 4
+ucl-2025-26-liverpool-250113001 | Ryan Gravenberch | liverpool | DM | A | 5
+ucl-2025-26-bayern-250163777 | Aleksandar Pavlović | bayern | DM | A | 6
+ucl-2025-26-newcastle-250117809 | Sandro Tonali | newcastle | DM | A- | 7
+ucl-2025-26-bodo-250065292 | Patrick Berg | bodo | DM | A- | 8
+ucl-2025-26-galatasaray-250118286 | Lucas Torreira | galatasaray | DM | A- | 9
+ucl-2025-26-sporting-250101557 | Morten Hjulmand | sporting | DM | A- | 10
+ucl-2025-26-barcelona-50327423 | Frenkie de Jong | barcelona | DM | A- | 11
+ucl-2025-26-mancity-250082664 | Rodri | mancity | DM | A- | 12
+ucl-2025-26-atleti-1909917 | Koke | atleti | DM | A- | 13
+ucl-2025-26-atalanta-250014709 | Marten de Roon | atalanta | DM | B+ | 14
+ucl-2025-26-tottenham-250171355 | Archie Gray | tottenham | DM | B+ | 15
+ucl-2025-26-realmadrid-250128270 | Eduardo Camavinga | realmadrid | DM | B+ | 16
+ucl-2025-26-leverkusen-250055957 | Robert Andrich | leverkusen | DM | B+ | 17
+ucl-2025-26-tottenham-250067295 | João Palhinha | tottenham | DM | B+ | 18
+ucl-2025-26-mancity-250123952 | Nico González | mancity | DM | B+ | 19
+ucl-2025-26-atleti-250150915 | Johnny Cardoso | atleti | DM | B+ | 20
+ucl-2025-26-leverkusen-250212325 | Equi Fernández | leverkusen | DM | B | 21
+ucl-2025-26-bodo-250129159 | Sondre Auklend | bodo | DM | B | 22
+ucl-2025-26-sporting-250156457 | Hidemasa Morita | sporting | DM | B | 23
+ucl-2025-26-chelsea-250182090 | Andrey Santos | chelsea | DM | B | 24
+ucl-2025-26-bayern-250041771 | Leon Goretzka | bayern | DM | B | 25
+ucl-2025-26-arsenal-250022797 | Christian Nørgaard | arsenal | DM | B | 26
+ucl-2025-26-barcelona-250190383 | Marc Bernal | barcelona | DM | B | 27
+ucl-2025-26-chelsea-250162761 | Romeo Lavia | chelsea | DM | C+ | 28
+ucl-2025-26-arsenal-250083732 | Declan Rice | arsenal | CM | S | 1
+ucl-2025-26-realmadrid-250101284 | Federico Valverde | realmadrid | CM | A+ | 2
+ucl-2025-26-barcelona-250143693 | Pedri | barcelona | CM | A+ | 3
+ucl-2025-26-bayern-250070417 | Joshua Kimmich | bayern | CM | A+ | 4
+ucl-2025-26-psg-250164991 | João Neves | psg | CM | A+ | 5
+ucl-2025-26-realmadrid-250161881 | Arda Güler | realmadrid | CM | A | 6
+ucl-2025-26-realmadrid-250128377 | Jude Bellingham | realmadrid | CM | A | 7
+ucl-2025-26-psg-250153849 | Warren Zaïre-Emery | psg | CM | A | 8
+ucl-2025-26-psg-250115436 | Fabián Ruiz | psg | CM | A | 9
+ucl-2025-26-chelsea-250174838 | Enzo Fernández | chelsea | CM | A- | 10
+ucl-2025-26-liverpool-250172672 | Alexis Mac Allister | liverpool | CM | A- | 11
+ucl-2025-26-newcastle-250138893 | Bruno Guimarães | newcastle | CM | A- | 12
+ucl-2025-26-mancity-250059115 | Bernardo Silva | mancity | CM | A- | 13
+ucl-2025-26-atalanta-250188474 | Éderson | atalanta | CM | A- | 14
+ucl-2025-26-leverkusen-250065301 | Aleix García | leverkusen | CM | A- | 15
+ucl-2025-26-arsenal-250081341 | Martin Ødegaard | arsenal | CM | A- | 16
+ucl-2025-26-mancity-250101534 | Phil Foden | mancity | CM | B+ | 17
+ucl-2025-26-bodo-250141862 | Sondre Brunstad Fet | bodo | CM | B+ | 18
+ucl-2025-26-bodo-250107249 | Håkon Evjen | bodo | CM | B+ | 19
+ucl-2025-26-mancity-250121294 | Tijjani Reijnders | mancity | CM | B+ | 20
+ucl-2025-26-atleti-250139036 | Pablo Barrios | atleti | CM | B+ | 21
+ucl-2025-26-arsenal-250134376 | Eberechi Eze | arsenal | CM | B+ | 22
+ucl-2025-26-newcastle-250086067 | Joelinton | newcastle | CM | B+ | 23
+ucl-2025-26-galatasaray-250134357 | Mario Lemina | galatasaray | CM | B+ | 24
+ucl-2025-26-sporting-250180059 | João Simões | sporting | CM | B+ | 25
+ucl-2025-26-tottenham-250112826 | Rodrigo Bentancur | tottenham | CM | B+ | 26
+ucl-2025-26-tottenham-250174777 | Pape Sarr | tottenham | CM | B+ | 27
+ucl-2025-26-leverkusen-250138928 | Exequiel Palacios | leverkusen | CM | B+ | 28
+ucl-2025-26-atleti-250106963 | Álex Baena | atleti | CM | B+ | 29
+ucl-2025-26-galatasaray-250005335 | İlkay Gündoğan | galatasaray | CM | B+ | 30
+ucl-2025-26-psg-250177597 | Senny Mayulu | psg | CM | B | 31
+ucl-2025-26-liverpool-250106935 | Curtis Jones | liverpool | CM | B | 32
+ucl-2025-26-newcastle-250163250 | Jacob Ramsey | newcastle | CM | B | 33
+ucl-2025-26-bayern-250168211 | Tom Bischof | bayern | CM | B | 34
+ucl-2025-26-atalanta-250117511 | Yunus Musah | atalanta | CM | C+ | 35
+ucl-2025-26-bodo-250141867 | Ulrik Saltnes | bodo | CM | C+ | 36
+ucl-2025-26-liverpool-250104066 | Dominik Szoboszlai | liverpool | CAM | A+ | 1
+ucl-2025-26-barcelona-250164780 | Fermín López | barcelona | CAM | A | 2
+ucl-2025-26-liverpool-250139445 | Florian Wirtz | liverpool | CAM | A | 3
+ucl-2025-26-tottenham-250128451 | Xavi Simons | tottenham | CAM | A- | 4
+ucl-2025-26-atalanta-250117705 | Charles De Ketelaere | atalanta | CAM | A- | 5
+ucl-2025-26-bayern-250041770 | Serge Gnabry | bayern | CAM | A- | 6
+ucl-2025-26-chelsea-250124282 | Cole Palmer | chelsea | CAM | A- | 7
+ucl-2025-26-sporting-250143328 | Pedro Gonçalves | sporting | CAM | A- | 8
+ucl-2025-26-bayern-250201120 | Lennart Karl | bayern | CAM | A- | 9
+ucl-2025-26-barcelona-250081720 | Dani Olmo | barcelona | CAM | B+ | 10
+ucl-2025-26-leverkusen-250194495 | Ibrahim Maza | leverkusen | CAM | B+ | 11
+ucl-2025-26-atalanta-250042631 | Mario Pašalić | atalanta | CAM | B+ | 12
+ucl-2025-26-galatasaray-250199220 | Gabriel Sara | galatasaray | CAM | B+ | 13
+ucl-2025-26-atalanta-250124849 | Lazar Samardžić | atalanta | CAM | B+ | 14
+ucl-2025-26-leverkusen-250123677 | Malik Tillman | leverkusen | CAM | B+ | 15
+ucl-2025-26-tottenham-250172482 | Lucas Bergvall | tottenham | CAM | B | 16
+ucl-2025-26-chelsea-250188153 | Facundo Buonanotte | chelsea | CAM | C+ | 17
+ucl-2025-26-psg-250101808 | Khvicha Kvaratskhelia | psg | LW | S | 1
+ucl-2025-26-realmadrid-250121533 | Vinícius Júnior | realmadrid | LW | S | 2
+ucl-2025-26-bayern-250132811 | Luis Díaz | bayern | LW | A+ | 3
+ucl-2025-26-barcelona-250112880 | Raphinha | barcelona | LW | A+ | 4
+ucl-2025-26-newcastle-250117036 | Anthony Gordon | newcastle | LW | A | 5
+ucl-2025-26-bodo-250104487 | Jens Petter Hauge | bodo | LW | A | 6
+ucl-2025-26-arsenal-250134304 | Gabriel Martinelli | arsenal | LW | A- | 7
+ucl-2025-26-newcastle-250102497 | Harvey Barnes | newcastle | LW | A- | 8
+ucl-2025-26-arsenal-250023009 | Leandro Trossard | arsenal | LW | A- | 9
+ucl-2025-26-mancity-250113142 | Jeremy Doku | mancity | LW | A- | 10
+ucl-2025-26-barcelona-250088246 | Marcus Rashford | barcelona | LW | A- | 11
+ucl-2025-26-psg-250134138 | Bradley Barcola | psg | LW | A- | 12
+ucl-2025-26-atleti-250099258 | Ademola Lookman | atleti | LW | B+ | 13
+ucl-2025-26-liverpool-250096849 | Cody Gakpo | liverpool | LW | B+ | 14
+ucl-2025-26-galatasaray-250158929 | Barış Alper Yılmaz | galatasaray | LW | B+ | 15
+ucl-2025-26-sporting-250211008 | Alisson Santos | sporting | LW | B+ | 16
+ucl-2025-26-galatasaray-250091165 | Noa Lang | galatasaray | LW | B+ | 17
+ucl-2025-26-tottenham-250153862 | Wilson Odobert | tottenham | LW | B | 18
+ucl-2025-26-chelsea-250135496 | Alejandro Garnacho | chelsea | LW | B | 19
+ucl-2025-26-atleti-250137525 | Nicolás González | atleti | LW | B | 20
+ucl-2025-26-chelsea-250153402 | Jamie Gittens | chelsea | LW | B- | 21
+ucl-2025-26-bayern-250171184 | Michael Olise | bayern | RW | S | 1
+ucl-2025-26-barcelona-250176450 | Lamine Yamal | barcelona | RW | S | 2
+ucl-2025-26-psg-250162177 | Désiré Doué | psg | RW | A+ | 3
+ucl-2025-26-arsenal-250106939 | Bukayo Saka | arsenal | RW | A | 4
+ucl-2025-26-liverpool-250052469 | Mohamed Salah | liverpool | RW | A | 5
+ucl-2025-26-sporting-250112122 | Francisco Trincão | sporting | RW | A | 6
+ucl-2025-26-atleti-250153634 | Giuliano Simeone | atleti | RW | A- | 7
+ucl-2025-26-mancity-250124063 | Rayan Cherki | mancity | RW | A- | 8
+ucl-2025-26-arsenal-250113134 | Noni Madueke | arsenal | RW | B+ | 9
+ucl-2025-26-sporting-250177497 | Geovany Quenda | sporting | RW | B+ | 10
+ucl-2025-26-chelsea-250209858 | Estêvão | chelsea | RW | B+ | 11
+ucl-2025-26-sporting-250145845 | Geny Catamo | sporting | RW | B+ | 12
+ucl-2025-26-chelsea-250106986 | Pedro Neto | chelsea | RW | B+ | 13
+ucl-2025-26-realmadrid-250088039 | Brahim Díaz | realmadrid | RW | B+ | 14
+ucl-2025-26-bodo-250187645 | Ole Didrik Blomberg | bodo | RW | B+ | 15
+ucl-2025-26-newcastle-250124269 | Anthony Elanga | newcastle | RW | B+ | 16
+ucl-2025-26-newcastle-250109276 | Jacob Murphy | newcastle | RW | B+ | 17
+ucl-2025-26-galatasaray-250063984 | Leroy Sané | galatasaray | RW | B+ | 18
+ucl-2025-26-leverkusen-250139070 | Ernest Poku | leverkusen | RW | B+ | 19
+ucl-2025-26-galatasaray-250103764 | Yunus Akgün | galatasaray | RW | B | 20
+ucl-2025-26-tottenham-250121904 | Mohammed Kudus | tottenham | RW | B | 21
+ucl-2025-26-realmadrid-250210290 | Franco Mastantuono | realmadrid | RW | B | 22
+ucl-2025-26-mancity-250174822 | Savinho | mancity | RW | B | 23
+ucl-2025-26-tottenham-250127519 | Brennan Johnson | tottenham | RW | B- | 24
+ucl-2025-26-bodo-250138384 | Isak Dybvik Määttä | bodo | RW | B- | 25
+ucl-2025-26-bayern-250016833 | Harry Kane | bayern | ST | S | 1
+ucl-2025-26-realmadrid-250076574 | Kylian Mbappé | realmadrid | ST | S | 2
+ucl-2025-26-psg-250066886 | Ousmane Dembélé | psg | ST | S | 3
+ucl-2025-26-atleti-250172668 | Julián Alvarez | atleti | ST | A+ | 4
+ucl-2025-26-mancity-250103758 | Erling Haaland | mancity | ST | A+ | 5
+ucl-2025-26-galatasaray-250132987 | Victor Osimhen | galatasaray | ST | A | 6
+ucl-2025-26-atleti-250019498 | Antoine Griezmann | atleti | ST | A | 7
+ucl-2025-26-arsenal-250105927 | Viktor Gyökeres | arsenal | ST | A- | 8
+ucl-2025-26-bodo-250126445 | Kasper Høgh | bodo | ST | A- | 9
+ucl-2025-26-sporting-250147458 | Luis Suárez | sporting | ST | A- | 10
+ucl-2025-26-atleti-250061361 | Alexander Sørloth | atleti | ST | A- | 11
+ucl-2025-26-barcelona-250002096 | Robert Lewandowski | barcelona | ST | A- | 12
+ucl-2025-26-arsenal-250087938 | Kai Havertz | arsenal | ST | A- | 13
+ucl-2025-26-liverpool-250144643 | Hugo Ekitiké | liverpool | ST | B+ | 14
+ucl-2025-26-chelsea-250188541 | João Pedro | chelsea | ST | B+ | 15
+ucl-2025-26-leverkusen-250055110 | Patrik Schick | leverkusen | ST | B+ | 16
+ucl-2025-26-tottenham-250146926 | Randal Kolo Muani | tottenham | ST | B+ | 17
+ucl-2025-26-barcelona-250088320 | Ferran Torres | barcelona | ST | B+ | 18
+ucl-2025-26-atalanta-250076743 | Gianluca Scamacca | atalanta | ST | B+ | 19
+ucl-2025-26-bayern-250163689 | Nicolas Jackson | bayern | ST | B+ | 20
+ucl-2025-26-newcastle-250127360 | Nick Woltemade | newcastle | ST | B+ | 21
+ucl-2025-26-tottenham-250129539 | Richarlison | tottenham | ST | B+ | 22
+ucl-2025-26-psg-250116654 | Gonçalo Ramos | psg | ST | B | 23
+ucl-2025-26-atalanta-250105227 | Nikola Krstović | atalanta | ST | B | 24
+ucl-2025-26-leverkusen-250210178 | Christian Kofane | leverkusen | ST | B | 25
+ucl-2025-26-mancity-250139217 | Omar Marmoush | mancity | ST | B | 26
+ucl-2025-26-liverpool-250089868 | Alexander Isak | liverpool | ST | B | 27
+ucl-2025-26-chelsea-250128380 | Liam Delap | chelsea | ST | B | 28
+ucl-2025-26-newcastle-250212351 | Yoane Wissa | newcastle | ST | B | 29
+ucl-2025-26-sporting-250127400 | Fotis Ioannidis | sporting | ST | B | 30
+ucl-2025-26-galatasaray-250074434 | Mauro Icardi | galatasaray | ST | B- | 31
+ucl-2025-26-bodo-250078507 | Andreas Helmersen | bodo | ST | B- | 32
+ucl-2025-26-realmadrid-250164226 | Gonzalo | realmadrid | ST | B- | 33
+변경 선수 (기존 position/tier/rank -> 확정 position/tier/rank):
+Nikita Haikin | ucl-2025-26-bodo-250141864 | GK/A/5 -> GK/A/4
+Manuel Neuer | ucl-2025-26-bayern-97923 | GK/A/6 -> GK/A/5
+Jan Oblak | ucl-2025-26-atleti-250012069 | GK/A/4 -> GK/A/6
+Alisson Becker | ucl-2025-26-liverpool-250099867 | GK/A-/9 -> GK/A/7
+Uğurcan Çakır | ucl-2025-26-galatasaray-250078452 | GK/A-/7 -> GK/A-/8
+Matvei Safonov | ucl-2025-26-psg-250090101 | GK/A-/8 -> GK/A-/9
+Marco Carnesecchi | ucl-2025-26-atalanta-250105612 | GK/B+/11 -> GK/A-/10
+Joan García | ucl-2025-26-barcelona-250118131 | GK/B+/12 -> GK/A-/11
+Rui Silva | ucl-2025-26-sporting-250062141 | GK/B+/10 -> GK/A-/12
+Nick Pope | ucl-2025-26-newcastle-250118266 | GK/B+/14 -> GK/A-/13
+Guglielmo Vicario | ucl-2025-26-tottenham-250178594 | GK/B+/13 -> GK/B+/14
+Giorgi Mamardashvili | ucl-2025-26-liverpool-250101805 | GK/B+/16 -> GK/B+/15
+Robert Sánchez | ucl-2025-26-chelsea-250154983 | GK/B+/15 -> GK/B+/16
+Mark Flekken | ucl-2025-26-leverkusen-250167143 | GK/B/19 -> GK/B+/17
+Lucas Chevalier | ucl-2025-26-psg-250135068 | GK/B/17 -> GK/B/19
+Aaron Ramsdale | ucl-2025-26-newcastle-250105912 | GK/B/21 -> GK/B/20
+Juan Musso | ucl-2025-26-atleti-250137521 | GK/B/20 -> GK/B/21
+Andriy Lunin | ucl-2025-26-realmadrid-250089824 | GK/B/23 -> GK/B/22
+Wojciech Szczęsny | ucl-2025-26-barcelona-108501 | GK/B/22 -> GK/B/23
+Kepa Arrizabalaga | ucl-2025-26-arsenal-250039900 | GK/C/27 -> GK/C+/26
+James Trafford | ucl-2025-26-mancity-250117515 | GK/C/30 -> GK/C+/27
+Marco Sportiello | ucl-2025-26-atalanta-250082738 | GK/C/26 -> GK/C+/28
+João Virginia | ucl-2025-26-sporting-250089238 | GK/C/28 -> GK/C+/29
+Günay Güvenç | ucl-2025-26-galatasaray-250073722 | GK/C/31 -> GK/C/30
+Antonín Kinský | ucl-2025-26-tottenham-250130778 | GK/C/29 -> GK/C-/31
+Willian Pacho | ucl-2025-26-psg-250174126 | CB/A+/3 -> CB/A+/1
+Marquinhos | ucl-2025-26-psg-250064064 | CB/A+/1 -> CB/A+/3
+Dayot Upamecano | ucl-2025-26-bayern-250079545 | CB/A/7 -> CB/A/6
+Jonathan Tah | ucl-2025-26-bayern-250055660 | CB/A/6 -> CB/A/7
+Gonçalo Inácio | ucl-2025-26-sporting-250136464 | CB/A-/13 -> CB/A/8
+Pau Cubarsí | ucl-2025-26-barcelona-250176453 | CB/A/8 -> CB/A/9
+Antonio Rüdiger | ucl-2025-26-realmadrid-250028211 | CB/A/9 -> CB/A/10
+Cristian Romero | ucl-2025-26-tottenham-250144325 | CB/A-/17 -> CB/A/11
+Dávid Hancko | ucl-2025-26-atleti-250092668 | CB/A-/10 -> CB/A-/12
+Odin Bjørtuft | ucl-2025-26-bodo-250187215 | CB/A-/11 -> CB/A-/13
+Odilon Kossounou | ucl-2025-26-atalanta-250132810 | CB/A-/15 -> CB/A-/14
+Dean Huijsen | ucl-2025-26-realmadrid-250194474 | CB/A-/16 -> CB/A-/15
+Ibrahima Konaté | ucl-2025-26-liverpool-250091013 | CB/A-/14 -> CB/A-/16
+Micky van de Ven | ucl-2025-26-tottenham-50327427 | CB/A-/18 -> CB/A-/17
+Rúben Dias | ucl-2025-26-mancity-250058220 | CB/A-/19 -> CB/A-/18
+Dan Burn | ucl-2025-26-newcastle-250186141 | CB/A-/12 -> CB/A-/20
+Eric García | ucl-2025-26-barcelona-250103561 | RB/B+/9 -> CB/A-/21
+Davinson Sánchez | ucl-2025-26-galatasaray-250099374 | CB/B+/20 -> CB/B+/22
+Edmond Tapsoba | ucl-2025-26-leverkusen-250118391 | CB/B+/25 -> CB/B+/23
+Abdülkerim Bardakcı | ucl-2025-26-galatasaray-250043129 | CB/B+/21 -> CB/B+/24
+Jarell Quansah | ucl-2025-26-leverkusen-250128391 | CB/B+/22 -> CB/B+/25
+Malick Thiaw | ucl-2025-26-newcastle-250123978 | CB/B+/23 -> CB/B+/26
+Ousmane Diomande | ucl-2025-26-sporting-250169685 | CB/B+/31 -> CB/B+/27
+Sven Botman | ucl-2025-26-newcastle-250101719 | CB/B+/34 -> CB/B+/28
+Gerard Martín | ucl-2025-26-barcelona-250197801 | CB/B+/26 -> CB/B+/29
+Robin Le Normand | ucl-2025-26-atleti-250112513 | CB/B+/24 -> CB/B+/30
+Marc Pubill | ucl-2025-26-atleti-250194472 | CB/B+/27 -> CB/B+/31
+Abdukodir Khusanov | ucl-2025-26-mancity-250187698 | CB/B+/36 -> CB/B+/32
+Cristhian Mosquera | ucl-2025-26-arsenal-250129972 | CB/B+/35 -> CB/B+/33
+Isak Hien | ucl-2025-26-atalanta-250174149 | CB/B+/33 -> CB/B+/34
+Berat Djimsiti | ucl-2025-26-atalanta-250028715 | CB/B+/28 -> CB/B+/35
+Loïc Badé | ucl-2025-26-leverkusen-250161164 | CB/B+/29 -> CB/B+/36
+Raúl Asencio | ucl-2025-26-realmadrid-250153617 | CB/B+/32 -> CB/B+/38
+Jostein Gundersen | ucl-2025-26-bodo-250109274 | CB/B+/30 -> CB/B+/39
+Wilfried Singo | ucl-2025-26-galatasaray-250132323 | CB/B/38 -> CB/B+/40
+Ronald Araújo | ucl-2025-26-barcelona-250134170 | CB/B/44 -> CB/B/41
+Wesley Fofana | ucl-2025-26-chelsea-250136472 | CB/B/39 -> CB/B/42
+Kevin Danso | ucl-2025-26-tottenham-250081703 | CB/B/41 -> CB/B/43
+Minjae Kim | ucl-2025-26-bayern-250162325 | CB/B/46 -> CB/B/44
+Eduardo Quaresma | ucl-2025-26-sporting-250117415 | CB/B/43 -> CB/B/45
+John Stones | ucl-2025-26-mancity-250064233 | CB/B/45 -> CB/B/46
+Haitam Aleesami | ucl-2025-26-bodo-250084903 | CB/B/40 -> CB/B/47
+Sead Kolašinac | ucl-2025-26-atalanta-250041626 | CB/B/42 -> CB/B/48
+Tosin Adarabioyo | ucl-2025-26-chelsea-250064355 | CB/B/47 -> CB/B/49
+Joe Gomez | ucl-2025-26-liverpool-250058215 | CB/B-/48 -> CB/B/50
+Illia Zabarnyi | ucl-2025-26-psg-250119185 | CB/B-/49 -> CB/B/51
+Jeanuël Belocian | ucl-2025-26-leverkusen-250161761 | CB/C+/50 -> CB/C+/52
+Alejandro Grimaldo | ucl-2025-26-leverkusen-250042422 | LB/A+/2 -> LB/A/2
+Maximiliano Araújo | ucl-2025-26-sporting-250200231 | LB/A-/3 -> LB/A/3
+Piero Hincapié | ucl-2025-26-arsenal-250163454 | LB/B+/15 -> LB/A-/4
+Álvaro Carreras | ucl-2025-26-realmadrid-250153945 | LB/B+/10 -> LB/A-/6
+Josip Stanišić | ucl-2025-26-bayern-250112220 | LB/A-/4 -> LB/A-/7
+Nico O’Reilly | ucl-2025-26-mancity-250165221 | LB/B+/13 -> LB/A-/8
+Myles Lewis-Skelly | ucl-2025-26-arsenal-250181082 | LB/B+/11 -> LB/A-/9
+Matteo Ruggeri | ucl-2025-26-atleti-250127239 | LB/B+/6 -> LB/B+/10
+Fredrik André Bjørkan | ucl-2025-26-bodo-250104207 | LB/B+/8 -> LB/B+/11
+Lorenzo Bernasconi | ucl-2025-26-atalanta-250138174 | LB/B+/7 -> LB/B+/12
+Lewis Hall | ucl-2025-26-newcastle-250139204 | LB/B+/16 -> LB/B+/13
+Djed Spence | ucl-2025-26-tottenham-250171293 | LB/B+/12 -> LB/B+/15
+Alejandro Balde | ucl-2025-26-barcelona-250135416 | LB/B+/17 -> LB/B+/16
+Ismail Jakobs | ucl-2025-26-galatasaray-250117015 | LB/B+/9 -> LB/B+/17
+Andy Robertson | ucl-2025-26-liverpool-250066157 | LB/B/18 -> LB/B+/18
+João Cancelo | ucl-2025-26-barcelona-250024746 | LB/B/20 -> LB/B+/19
+Rayan Aït-Nouri | ucl-2025-26-mancity-250127436 | LB/B/22 -> LB/B+/20
+Jorrel Hato | ucl-2025-26-chelsea-250164725 | LB/B/21 -> LB/B+/21
+Nicola Zalewski | ucl-2025-26-atalanta-250124155 | LB/B/19 -> LB/B/22
+Alphonso Davies | ucl-2025-26-bayern-250128120 | LB/B-/28 -> LB/B/26
+Lucas Hernández | ucl-2025-26-psg-250063803 | LB/B/26 -> LB/B/27
+Matheus Reis | ucl-2025-26-sporting-250121330 | LB/B-/27 -> LB/B/28
+Konrad Laimer | ucl-2025-26-bayern-250065413 | RB/A-/4 -> RB/A/3
+Jules Koundé | ucl-2025-26-barcelona-250096309 | RB/A+/3 -> RB/A/4
+Jurriën Timber | ucl-2025-26-arsenal-250101728 | RB/A-/7 -> RB/A-/5
+Pedro Porro | ucl-2025-26-tottenham-150562676 | RB/B+/12 -> RB/A-/6
+Reece James | ucl-2025-26-chelsea-250110362 | RB/A-/6 -> RB/A-/7
+Trent Alexander-Arnold | ucl-2025-26-realmadrid-250076357 | RB/A-/5 -> RB/A-/8
+Fredrik Sjøvold | ucl-2025-26-bodo-250173424 | RB/B+/8 -> RB/A-/9
+Kieran Trippier | ucl-2025-26-newcastle-250000919 | RB/B+/13 -> RB/A-/10
+Jeremie Frimpong | ucl-2025-26-liverpool-250113276 | RB/B+/15 -> RB/B+/11
+Ben White | ucl-2025-26-arsenal-250156002 | RB/B+/17 -> RB/B+/12
+Malo Gusto | ucl-2025-26-chelsea-250134145 | RB/B+/18 -> RB/B+/13
+Iván Fresneda | ucl-2025-26-sporting-250179137 | RB/B+/11 -> RB/B+/14
+Roland Sallai | ucl-2025-26-galatasaray-250065179 | RB/B+/10 -> RB/B+/15
+Davide Zappacosta | ucl-2025-26-atalanta-250064232 | RB/B+/14 -> RB/B+/16
+Matheus Nunes | ucl-2025-26-mancity-250145803 | RB/B+/19 -> RB/B+/17
+Nahuel Molina | ucl-2025-26-atleti-250172673 | RB/B+/16 -> RB/B+/18
+Tino Livramento | ucl-2025-26-newcastle-250117508 | RB/B/23 -> RB/B+/19
+Lucas Vázquez | ucl-2025-26-leverkusen-250040521 | RB/B/21 -> RB/B/20
+Raoul Bellanova | ucl-2025-26-atalanta-250091828 | RB/B/20 -> RB/B/21
+Arthur | ucl-2025-26-leverkusen-250188129 | RB/B-/24 -> RB/B/23
+Conor Bradley | ucl-2025-26-liverpool-250135607 | RB/C+/26 -> RB/B/24
+Sacha Boey | ucl-2025-26-galatasaray-250136348 | RB/C+/27 -> RB/C+/26
+Dani Carvajal | ucl-2025-26-realmadrid-250024448 | RB/C+/28 -> RB/C+/27
+Moises Caicedo | ucl-2025-26-chelsea-250181610 | DM/A+/3 -> DM/A/3
+Martin Zubimendi | ucl-2025-26-arsenal-250143679 | DM/A/5 -> DM/A/4
+Ryan Gravenberch | ucl-2025-26-liverpool-250113001 | DM/A/4 -> DM/A/5
+Aleksandar Pavlović | ucl-2025-26-bayern-250163777 | DM/A-/6 -> DM/A/6
+Sandro Tonali | ucl-2025-26-newcastle-250117809 | DM/A-/8 -> DM/A-/7
+Patrick Berg | ucl-2025-26-bodo-250065292 | DM/A-/7 -> DM/A-/8
+Morten Hjulmand | ucl-2025-26-sporting-250101557 | DM/B+/13 -> DM/A-/10
+Frenkie de Jong | ucl-2025-26-barcelona-50327423 | DM/A-/12 -> DM/A-/11
+Rodri | ucl-2025-26-mancity-250082664 | DM/A-/11 -> DM/A-/12
+Koke | ucl-2025-26-atleti-1909917 | DM/A-/10 -> DM/A-/13
+Archie Gray | ucl-2025-26-tottenham-250171355 | DM/B+/16 -> DM/B+/15
+Eduardo Camavinga | ucl-2025-26-realmadrid-250128270 | DM/B+/17 -> DM/B+/16
+Robert Andrich | ucl-2025-26-leverkusen-250055957 | DM/B+/15 -> DM/B+/17
+João Palhinha | ucl-2025-26-tottenham-250067295 | DM/B/23 -> DM/B+/18
+Nico González | ucl-2025-26-mancity-250123952 | DM/B/20 -> DM/B+/19
+Johnny Cardoso | ucl-2025-26-atleti-250150915 | DM/B/18 -> DM/B+/20
+Equi Fernández | ucl-2025-26-leverkusen-250212325 | DM/B/19 -> DM/B/21
+Sondre Auklend | ucl-2025-26-bodo-250129159 | DM/B/21 -> DM/B/22
+Hidemasa Morita | ucl-2025-26-sporting-250156457 | DM/B/22 -> DM/B/23
+Leon Goretzka | ucl-2025-26-bayern-250041771 | DM/B-/27 -> DM/B/25
+Christian Nørgaard | ucl-2025-26-arsenal-250022797 | DM/B-/25 -> DM/B/26
+Marc Bernal | ucl-2025-26-barcelona-250190383 | DM/B-/26 -> DM/B/27
+Romeo Lavia | ucl-2025-26-chelsea-250162761 | CM/C+/36 -> DM/C+/28
+Declan Rice | ucl-2025-26-arsenal-250083732 | CM/A+/1 -> CM/S/1
+Federico Valverde | ucl-2025-26-realmadrid-250101284 | CM/A+/4 -> CM/A+/2
+Joshua Kimmich | ucl-2025-26-bayern-250070417 | CM/A+/2 -> CM/A+/4
+Arda Güler | ucl-2025-26-realmadrid-250161881 | CM/A/7 -> CM/A/6
+Jude Bellingham | ucl-2025-26-realmadrid-250128377 | CM/A/8 -> CM/A/7
+Warren Zaïre-Emery | ucl-2025-26-psg-250153849 | CM/A/6 -> CM/A/8
+Fabián Ruiz | ucl-2025-26-psg-250115436 | CM/A-/12 -> CM/A/9
+Alexis Mac Allister | ucl-2025-26-liverpool-250172672 | CM/A-/9 -> CM/A-/11
+Bruno Guimarães | ucl-2025-26-newcastle-250138893 | CM/A-/14 -> CM/A-/12
+Éderson | ucl-2025-26-atalanta-250188474 | CM/A-/11 -> CM/A-/14
+Aleix García | ucl-2025-26-leverkusen-250065301 | CM/B+/17 -> CM/A-/15
+Martin Ødegaard | ucl-2025-26-arsenal-250081341 | CM/B+/26 -> CM/A-/16
+Phil Foden | ucl-2025-26-mancity-250101534 | CM/B+/25 -> CM/B+/17
+Sondre Brunstad Fet | ucl-2025-26-bodo-250141862 | CM/B+/16 -> CM/B+/18
+Håkon Evjen | ucl-2025-26-bodo-250107249 | CM/B+/15 -> CM/B+/19
+Tijjani Reijnders | ucl-2025-26-mancity-250121294 | CM/B+/24 -> CM/B+/20
+Pablo Barrios | ucl-2025-26-atleti-250139036 | CM/B+/22 -> CM/B+/21
+Eberechi Eze | ucl-2025-26-arsenal-250134376 | CM/B+/18 -> CM/B+/22
+Joelinton | ucl-2025-26-newcastle-250086067 | CM/B+/21 -> CM/B+/23
+Mario Lemina | ucl-2025-26-galatasaray-250134357 | CM/B+/19 -> CM/B+/24
+João Simões | ucl-2025-26-sporting-250180059 | CM/B+/20 -> CM/B+/25
+Rodrigo Bentancur | ucl-2025-26-tottenham-250112826 | CM/B/27 -> CM/B+/26
+Pape Sarr | ucl-2025-26-tottenham-250174777 | CM/B+/23 -> CM/B+/27
+Exequiel Palacios | ucl-2025-26-leverkusen-250138928 | CM/B/32 -> CM/B+/28
+Álex Baena | ucl-2025-26-atleti-250106963 | CM/B/29 -> CM/B+/29
+İlkay Gündoğan | ucl-2025-26-galatasaray-250005335 | CM/B/28 -> CM/B+/30
+Curtis Jones | ucl-2025-26-liverpool-250106935 | CM/B/31 -> CM/B/32
+Jacob Ramsey | ucl-2025-26-newcastle-250163250 | CM/B/30 -> CM/B/33
+Tom Bischof | ucl-2025-26-bayern-250168211 | CM/B-/33 -> CM/B/34
+Ulrik Saltnes | ucl-2025-26-bodo-250141867 | CM/B-/34 -> CM/C+/36
+Florian Wirtz | ucl-2025-26-liverpool-250139445 | LW/A-/7 -> CAM/A/3
+Xavi Simons | ucl-2025-26-tottenham-250128451 | CAM/B+/8 -> CAM/A-/4
+Charles De Ketelaere | ucl-2025-26-atalanta-250117705 | CAM/B+/6 -> CAM/A-/5
+Serge Gnabry | ucl-2025-26-bayern-250041770 | CAM/B+/5 -> CAM/A-/6
+Cole Palmer | ucl-2025-26-chelsea-250124282 | CAM/B+/13 -> CAM/A-/7
+Pedro Gonçalves | ucl-2025-26-sporting-250143328 | CAM/B+/9 -> CAM/A-/8
+Lennart Karl | ucl-2025-26-bayern-250201120 | CAM/B+/7 -> CAM/A-/9
+Dani Olmo | ucl-2025-26-barcelona-250081720 | CAM/B+/12 -> CAM/B+/10
+Ibrahim Maza | ucl-2025-26-leverkusen-250194495 | CAM/B+/3 -> CAM/B+/11
+Mario Pašalić | ucl-2025-26-atalanta-250042631 | CAM/B+/10 -> CAM/B+/12
+Gabriel Sara | ucl-2025-26-galatasaray-250199220 | CAM/B+/4 -> CAM/B+/13
+Malik Tillman | ucl-2025-26-leverkusen-250123677 | CAM/B+/11 -> CAM/B+/15
+Vinícius Júnior | ucl-2025-26-realmadrid-250121533 | LW/A+/2 -> LW/S/2
+Anthony Gordon | ucl-2025-26-newcastle-250117036 | LW/A+/5 -> LW/A/5
+Jens Petter Hauge | ucl-2025-26-bodo-250104487 | LW/A-/6 -> LW/A/6
+Gabriel Martinelli | ucl-2025-26-arsenal-250134304 | LW/A-/11 -> LW/A-/7
+Marcus Rashford | ucl-2025-26-barcelona-250088246 | LW/A-/12 -> LW/A-/11
+Bradley Barcola | ucl-2025-26-psg-250134138 | RW/A-/7 -> LW/A-/12
+Ademola Lookman | ucl-2025-26-atleti-250099258 | LW/B+/15 -> LW/B+/13
+Cody Gakpo | ucl-2025-26-liverpool-250096849 | LW/B+/16 -> LW/B+/14
+Barış Alper Yılmaz | ucl-2025-26-galatasaray-250158929 | LW/B+/13 -> LW/B+/15
+Alisson Santos | ucl-2025-26-sporting-250211008 | LW/B/21 -> LW/B+/16
+Noa Lang | ucl-2025-26-galatasaray-250091165 | LW/B/20 -> LW/B+/17
+Wilson Odobert | ucl-2025-26-tottenham-250153862 | LW/B/17 -> LW/B/18
+Nicolás González | ucl-2025-26-atleti-250137525 | LW/B/18 -> LW/B/20
+Jamie Gittens | ucl-2025-26-chelsea-250153402 | LW/B-/22 -> LW/B-/21
+Lamine Yamal | ucl-2025-26-barcelona-250176450 | RW/A+/2 -> RW/S/2
+Désiré Doué | ucl-2025-26-psg-250162177 | RW/A/4 -> RW/A+/3
+Bukayo Saka | ucl-2025-26-arsenal-250106939 | RW/A/3 -> RW/A/4
+Francisco Trincão | ucl-2025-26-sporting-250112122 | RW/A-/8 -> RW/A/6
+Giuliano Simeone | ucl-2025-26-atleti-250153634 | RW/A-/6 -> RW/A-/7
+Rayan Cherki | ucl-2025-26-mancity-250124063 | RW/B+/15 -> RW/A-/8
+Noni Madueke | ucl-2025-26-arsenal-250113134 | RW/B+/11 -> RW/B+/9
+Geovany Quenda | ucl-2025-26-sporting-250177497 | RW/B+/13 -> RW/B+/10
+Estêvão | ucl-2025-26-chelsea-250209858 | RW/B+/14 -> RW/B+/11
+Geny Catamo | ucl-2025-26-sporting-250145845 | LW/B+/14 -> RW/B+/12
+Pedro Neto | ucl-2025-26-chelsea-250106986 | RW/B+/9 -> RW/B+/13
+Brahim Díaz | ucl-2025-26-realmadrid-250088039 | RW/B+/16 -> RW/B+/14
+Ole Didrik Blomberg | ucl-2025-26-bodo-250187645 | RW/B+/10 -> RW/B+/15
+Anthony Elanga | ucl-2025-26-newcastle-250124269 | RW/B+/12 -> RW/B+/16
+Jacob Murphy | ucl-2025-26-newcastle-250109276 | RW/B/21 -> RW/B+/17
+Leroy Sané | ucl-2025-26-galatasaray-250063984 | RW/B/17 -> RW/B+/18
+Ernest Poku | ucl-2025-26-leverkusen-250139070 | CAM/B/15 -> RW/B+/19
+Yunus Akgün | ucl-2025-26-galatasaray-250103764 | RW/B/18 -> RW/B/20
+Mohammed Kudus | ucl-2025-26-tottenham-250121904 | RW/B/22 -> RW/B/21
+Franco Mastantuono | ucl-2025-26-realmadrid-250210290 | RW/B/19 -> RW/B/22
+Savinho | ucl-2025-26-mancity-250174822 | RW/B/20 -> RW/B/23
+Brennan Johnson | ucl-2025-26-tottenham-250127519 | RW/B-/23 -> RW/B-/24
+Isak Dybvik Määttä | ucl-2025-26-bodo-250138384 | RW/B-/24 -> RW/B-/25
+Viktor Gyökeres | ucl-2025-26-arsenal-250105927 | ST/A-/9 -> ST/A-/8
+Kasper Høgh | ucl-2025-26-bodo-250126445 | ST/A-/8 -> ST/A-/9
+Alexander Sørloth | ucl-2025-26-atleti-250061361 | ST/A-/12 -> ST/A-/11
+Robert Lewandowski | ucl-2025-26-barcelona-250002096 | ST/A-/11 -> ST/A-/12
+Kai Havertz | ucl-2025-26-arsenal-250087938 | ST/B+/19 -> ST/A-/13
+Hugo Ekitiké | ucl-2025-26-liverpool-250144643 | ST/B+/13 -> ST/B+/14
+João Pedro | ucl-2025-26-chelsea-250188541 | ST/B+/16 -> ST/B+/15
+Patrik Schick | ucl-2025-26-leverkusen-250055110 | ST/B+/15 -> ST/B+/16
+Gianluca Scamacca | ucl-2025-26-atalanta-250076743 | ST/B+/14 -> ST/B+/19
+Nicolas Jackson | ucl-2025-26-bayern-250163689 | ST/B/24 -> ST/B+/20
+Nick Woltemade | ucl-2025-26-newcastle-250127360 | ST/B/21 -> ST/B+/21
+Richarlison | ucl-2025-26-tottenham-250129539 | ST/B/22 -> ST/B+/22
+Gonçalo Ramos | ucl-2025-26-psg-250116654 | ST/B/26 -> ST/B/23
+Nikola Krstović | ucl-2025-26-atalanta-250105227 | ST/B/23 -> ST/B/24
+Christian Kofane | ucl-2025-26-leverkusen-250210178 | ST/B/20 -> ST/B/25
+Omar Marmoush | ucl-2025-26-mancity-250139217 | ST/B/25 -> ST/B/26
+Alexander Isak | ucl-2025-26-liverpool-250089868 | ST/B-/27 -> ST/B/27
+Liam Delap | ucl-2025-26-chelsea-250128380 | ST/C+/33 -> ST/B/28
+Yoane Wissa | ucl-2025-26-newcastle-250212351 | ST/B-/30 -> ST/B/29
+Fotis Ioannidis | ucl-2025-26-sporting-250127400 | ST/B-/28 -> ST/B/30
+Mauro Icardi | ucl-2025-26-galatasaray-250074434 | ST/B-/29 -> ST/B-/31
+Andreas Helmersen | ucl-2025-26-bodo-250078507 | ST/B-/31 -> ST/B-/32
+Gonzalo | ucl-2025-26-realmadrid-250164226 | ST/C+/32 -> ST/B-/33
+포지션 변경:
+ucl-2025-26-barcelona-250103561 Eric García: RB -> CB
+ucl-2025-26-chelsea-250162761 Romeo Lavia: CM -> DM
+ucl-2025-26-liverpool-250139445 Florian Wirtz: LW -> CAM
+ucl-2025-26-psg-250134138 Bradley Barcola: RW -> LW
+ucl-2025-26-sporting-250145845 Geny Catamo: LW -> RW
+ucl-2025-26-leverkusen-250139070 Ernest Poku: CAM -> RW
+포지션 판단: Barcola는 좌측 침투·Kvaratskhelia 대체; Catamo는 주로 오른쪽 인버티드 윙/윙백; Poku는 측면 전진 역할을 RW로 통합; Wirtz는 중앙 공격 창출 및 왼쪽 자유 이동을 고려해 CAM; Eric García는 CB 중심 다기능 수비수, Lavia는 수비형 미드필더. 기타 혼합 역할은 기존 주 포지션을 유지하고 전술 슬롯과 구분. 세부 전술 빈도는 완전 검증되지 않았음.
+신규 후보 (원본 필드 형태로 생성 후 final 목록의 tier/rank 적용):
+{"id":"ucl-2025-26-psg-250177597","uefaPlayerId":"250177597","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","name":"Senny Mayulu","nameOriginal":"Senny Mayulu","nameKo":"세니 마율루","born":"2006-05-17","position":"CM","role":"backup","appearances":11,"starts":5,"minutes":442,"goals":2,"assists":0,"appearanceScope":"2025-26 UCL main stage, Opta","sources":["https://theanalyst.com/players/3537/senny-mayulu/career","https://www.uefa.com/uefachampionsleague/clubs/players/250177597/","https://fbref.com/en/players/bac89b96/matchlogs/2025-2026/c8/summary/Senny-Mayulu-Match-Logs"]}
+{"id":"ucl-2025-26-mancity-250127284","uefaPlayerId":"250127284","club":"mancity","clubNameOriginal":"Manchester City FC","name":"Joško Gvardiol","nameOriginal":"Joško Gvardiol","nameKo":"요슈코 그바르디올","born":"2002-01-23","position":"CB","role":"backup","appearances":5,"starts":5,"goals":0,"assists":0,"appearanceScope":"2025-26 UCL main stage, Statbunker (minutes not independently confirmed)","sources":["https://hub.statbunker.com/competitions/SeasonAppearances?club_id=14&comp_id=783","https://www.uefa.com/uefachampionsleague/clubs/players/250127284--josko-gvardiol/"]}
+추가 이유: Mayulu 11경기 5선발 2골, 중앙/전방 로테이션 누락. Gvardiol 5선발, CB 후보로서 Stones 4선발 대비 대표성 충분; 부상으로 제한된 표본을 고려. 각각 팀 후보 총원 22 이하. Lee Kang-in은 10경기 0선발로 기존 슬롯 경쟁 및 정원 기준에서 미추가, Calafiori 4선발은 기존 LB 후보 8/7선발 대비 추가하지 않음. 기존 후보 제외 없음.
+감독 전체 확정: ID | name | team | 기존 통합 잠정 tier/rank -> 확정 | 경기 | 포메이션 | reason. data/managers/ucl-2025-26.json evaluations는 빈 배열이므로 신규 작성; 통합 edition 동기화.
+m-fjelstul-116 | Luis Enrique | psg | S/1 -> S/1 | 17경기 10승 5무 2패 | formations={"4-3-3 Attacking":16,"4-3-3":1} | 강한 상대를 연속 제압하고 유동적 4-3-3, 압박·탈압박과 결승 대응을 완성; 우승 자체가 아닌 경기 모델 및 운영 포함.
+m-club-460efec42b0878a2 | Mikel Arteta | arsenal | S/2 -> S/2 | 15경기 11승 4무 0패 | formations={"4-3-3 Attacking":7,"4-3-3":1,"4-2-3-1":7} | 15경기 무패, 리그 페이즈 전승과 중앙 공간 통제, 세트피스·선수 활용; 결승 승부차기 패배로 감점하지 않음.
+m-uel-historical-kjetilknutsen | Kjetil Knutsen | bodo | S/3 -> S/3 | 12경기 5승 3무 4패 | formations={"4-3-3":10,"4-1-4-1":1,"4-4-2":1} | 현저한 전력 열세에서 맨시티·아틀레티코·인테르 격파; 전환과 측면 조합 탁월, 스포르팅 원정 리드 관리 실패.
+m-club-fee06e31273c15d9 | Vincent Kompany | bayern | A+/4 -> A+/4 | 13경기 11승 1무 1패 | formations={"4-2-3-1":13} | 공격 조직과 케인·올리세·디아스 활용, 준결승까지 높은 생산성. PSG 상대 수비 전환 한계.
+m-club-70ecc57e35aeb5ac | Rui Borges | sporting | A+/5 -> A+/5 | 12경기 6승 2무 4패 | formations={"4-2-3-1":10,"5-4-1":1,"3-4-2-1":1} | 전력 대비 8강, 보되 원정 0-3 이후 5-0 역전 및 강팀 상대 경쟁력.
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | A+/6 -> A/6 | 15경기 6승 3무 6패 | formations={"4-4-2":13,"4-1-4-1":1,"4-3-3 Attacking":1} | 바르셀로나 제압 및 준결승, 전환과 공격 활용 개선; 6패와 수비 불안.
+m-club-a13b9f7a40a7ca9b | Álvaro Arbeloa | realmadrid | A/7 -> A-/7 | 8경기 5승 0무 3패 | formations={"4-3-3 Attacking":2,"4-4-2 double 6":5,"4-4-2":1} | 부임 후 맨시티 두 경기 승리, 8강 바이에른 상대 탈락; 중도 부임 맥락 고려.
+m-fjelstul-127 | Hansi Flick | barcelona | A/8 -> A-/8 | 12경기 7승 2무 3패 | formations={"4-2-3-1":12} | 공격력과 전방 압박 우수, 뉴캐슬 제압; 높은 라인 뒤 공간 및 아틀레티코전 대응 한계.
+m-club-48a0c4a4eb49ae90 | Okan Buruk | galatasaray | A-/9 -> A-/9 | 12경기 5승 1무 6패 | formations={"4-3-3 Attacking":1,"4-2-3-1":9,"4-4-2":1,"4-3-3":1} | 리버풀 홈 승리 및 유벤투스 제압, 전력 대비 16강; 원정 수비 불안.
+m-club-cfb1e97d30332ec1 | Thomas Frank | tottenham | A-/10 -> A-/10 | 8경기 5승 2무 1패 | formations={"4-3-3 Attacking":1,"4-3-3":1,"4-2-3-1":4,"5-3-2":1,"3-4-3":1} | 리그 페이즈 8경기 5승, 상위 8위 및 수비 조직; 이후 경기는 별도 감독 평가.
+m-club-6d7662b28f3bdfe2 | Eddie Howe | newcastle | B+/12 -> B+/11 | 12경기 6승 3무 3패 | formations={"4-3-3 Attacking":9,"4-3-3":1,"3-4-2-1":2} | 플레이오프 통과 및 공격 전환, 바르셀로나 원정 붕괴.
+m-fjelstul-171 | Kasper Hjulmand | leverkusen | B+/13 -> B+/12 | 12경기 4승 5무 3패 | formations={"3-4-2-1":10,"3-4-3":1,"3-5-2 Attacking":1} | 맨시티 원정 승리와 올림피아코스 제압, 재편된 전력으로 경쟁; 강팀 상대 수비 불안.
+m-club-5407061e6c122702 | Arne Slot | liverpool | B+/14 -> B+/13 | 12경기 7승 0무 5패 | formations={"4-2-3-1":7,"4-4-2":1,"4-3-1-2":1,"4-4-2 double 6":1,"4-4-2 Diamond":1,"3-5-2 flat":1} | 갈라타사라이 역전과 8강, PSG 두 경기 무득점 및 리그 페이즈 불안정.
+m-club-2baa6af5cb25731a | Raffaele Palladino | atalanta | A-/11 -> B+/14 | 8경기 3승 0무 5패 | formations={"3-4-2-1":7,"4-4-2":1} | 도르트문트 역전과 첼시 승리; 바이에른 상대 큰 격차와 불안정.
+m-club-2df5c069f0c8a8b3 | Enzo Maresca | chelsea | B+/15 -> B/15 | 6경기 3승 1무 2패 | formations={"4-2-3-1":5,"4-3-3":1} | 바르셀로나 승리 등 경쟁력, 카라바흐·아탈란타전 기대 이하; 6경기만 평가.
+m-club-01201c06b31254ec | Xabi Alonso | realmadrid | B+/16 -> B/16 | 6경기 4승 0무 2패 | formations={"4-2-3-1":3,"4-3-3 Attacking":1,"4-1-4-1":1,"4-4-2 double 6":1} | 6경기 4승, 리버풀·맨시티전 패배 및 팀 전력 대비 경기 통제 한계.
+m-club-41b08c46f444e92f | Ivan Juric | atalanta | B/17 -> B/17 | 4경기 2승 1무 1패 | formations={"3-4-1-2":2,"3-4-3":1,"3-4-2-1":1} | 4경기 2승 1무 1패, 제한된 표본과 PSG전 대패.
+m-club-3870b7abfbd3d914 | Pep Guardiola | mancity | B-/18 -> B-/18 | 10경기 5승 1무 4패 | formations={"4-1-4-1":4,"4-3-3 Attacking":2,"4-3-3":1,"4-2-3-1":2,"4-1-3-2":1} | 리그 페이즈 상위에도 보되·레알 상대 패배, 기대 대비 전환 대응과 운영 부족.
+m-club-98082b5a98cf6075 | Liam Rosenior | chelsea | B-/20 -> B-/19 | 4경기 2승 0무 2패 | formations={"4-2-3-1":4} | 리그 페이즈 두 승리 뒤 PSG 상대 두 패배, 짧은 부임 기간 고려.
+m-club-f1a6587075c56d2c | Igor Tudor | tottenham | B-/19 -> B-/20 | 2경기 1승 0무 1패 | formations={"3-4-3":1,"4-2-3-1":1} | 시즌 종료까지 정식 감독 직책 부임, 16강 1승1패; 단기 대행과 구분. 원정 수비 실패 후 홈 승리.
+제외 m-ucl-historical-vivas | Nelson Vivas | atleti | 1경기: 일시적 대리 지휘, 경기 귀속 유지. tier/rank 없음.
+제외 m-club-6fccafe97a1cfe5b | Aaron Danks | bayern | 1경기: 일시적 대리 지휘, 경기 귀속 유지. tier/rank 없음.
+Igor Tudor는 시즌 종료까지 감독으로 임명되었으므로 경기별 caretaker 표기에도 불구하고 단기 터치라인 대행과 다름; 적격 유지. 기존 경기 귀속 자체는 변경하지 않음.
+대표 포메이션 4-2-3-1. 확인 가능한 적격 팀 등록 포메이션 빈도 {"4-3-3 Attacking":40,"4-2-3-1":78,"4-3-3":17,"3-4-1-2":2,"4-4-2":19,"3-4-2-1":21,"4-1-4-1":7,"3-4-3":4,"3-5-2 Attacking":1,"5-3-2":1,"5-4-1":1,"4-3-1-2":1,"4-4-2 double 6":7,"4-1-3-2":1,"4-4-2 Diamond":1,"3-5-2 flat":1}; 명칭 변형 및 누락 존재. 대표 전술 모델로 4-2-3-1 선정, 정확한 단일 최빈 포메이션이라고 단정하지 않음.
+Best XI (slot | player ID | primaryPosition | tier/rank):
+GK | ucl-2025-26-arsenal-250171278 | David Raya | GK | A+/1
+RB | ucl-2025-26-psg-250088061 | Achraf Hakimi | RB | S/1
+RCB | ucl-2025-26-psg-250064064 | Marquinhos | CB | A+/3
+LCB | ucl-2025-26-arsenal-250131901 | Gabriel | CB | A+/2
+LB | ucl-2025-26-psg-250136465 | Nuno Mendes | LB | S/1
+DM | ucl-2025-26-psg-250101444 | Vitinha | DM | S/1
+CM | ucl-2025-26-arsenal-250083732 | Declan Rice | CM | S/1
+CAM | ucl-2025-26-liverpool-250104066 | Dominik Szoboszlai | CAM | A+/1
+RW | ucl-2025-26-bayern-250171184 | Michael Olise | RW | S/1
+LW | ucl-2025-26-psg-250101808 | Khvicha Kvaratskhelia | LW | S/1
+ST | ucl-2025-26-bayern-250016833 | Harry Kane | ST | S/1
+Best Manager: m-fjelstul-116 | Luis Enrique | psg | S | 1.
+주요 판단: Kane의 14골 및 이전 2시즌 연속 11/8골, 내려와 연결하는 9번 역할을 Mbappé(15골, FotMob 최고 평점)보다 근소 우위로 선정. Mbappé·Dembélé도 S; Kvaratskhelia(10골 6도움 및 UEFA MVP), Vinícius(UEFA 8도움) S. Olise(5골 8도움 UEFA)와 Yamal(Sofascore 최고 평균평점) 모두 S, 실제 오른쪽 폭/창출과 최근 2시즌 기여로 Olise 선택. Vitinha 6골 및 중원 통제, Rice 압박·전진·세트피스 S. Marquinhos와 Gabriel은 우측/좌측 CB 조합, Pacho의 105회 회수와 수비 커버를 높게 평가하지만 Best XI는 조합 고려. Hakimi 6도움 및 3시즌 일관성으로 Llorente(UEFA Best XI, 4골)보다 우선. Raya 공식 베스트 GK·37선방, Courtois 56선방, Haikin 68선방을 비교. Szoboszlai 5골 4도움, 압박과 다역할 기여로 CAM 선정. Hauge, Berg, Haikin 등 보되 선수는 전력 자체를 티어 보너스로 사용하지 않고 실제 기여만 평가. 감독은 전력 대비 성과가 가장 큰 Knutsen도 S로 평가; Enrique는 강팀 상대 지속 가능한 전술과 운영의 종합 우위.
+Competition Top Class 124명; 신규 진입 24; 이탈 0. 확정 목록:
+ucl-2025-26-arsenal-250171278 | David Raya | arsenal | GK | A+ | 1
+ucl-2025-26-realmadrid-250011668 | Thibaut Courtois | realmadrid | GK | A+ | 2
+ucl-2025-26-mancity-250078922 | Gianluigi Donnarumma | mancity | GK | A+ | 3
+ucl-2025-26-bodo-250141864 | Nikita Haikin | bodo | GK | A | 4
+ucl-2025-26-bayern-97923 | Manuel Neuer | bayern | GK | A | 5
+ucl-2025-26-atleti-250012069 | Jan Oblak | atleti | GK | A | 6
+ucl-2025-26-liverpool-250099867 | Alisson Becker | liverpool | GK | A | 7
+ucl-2025-26-galatasaray-250078452 | Uğurcan Çakır | galatasaray | GK | A- | 8
+ucl-2025-26-psg-250090101 | Matvei Safonov | psg | GK | A- | 9
+ucl-2025-26-atalanta-250105612 | Marco Carnesecchi | atalanta | GK | A- | 10
+ucl-2025-26-barcelona-250118131 | Joan García | barcelona | GK | A- | 11
+ucl-2025-26-sporting-250062141 | Rui Silva | sporting | GK | A- | 12
+ucl-2025-26-newcastle-250118266 | Nick Pope | newcastle | GK | A- | 13
+ucl-2025-26-psg-250174126 | Willian Pacho | psg | CB | A+ | 1
+ucl-2025-26-arsenal-250131901 | Gabriel | arsenal | CB | A+ | 2
+ucl-2025-26-psg-250064064 | Marquinhos | psg | CB | A+ | 3
+ucl-2025-26-arsenal-250127439 | William Saliba | arsenal | CB | A+ | 4
+ucl-2025-26-liverpool-50327420 | Virgil van Dijk | liverpool | CB | A+ | 5
+ucl-2025-26-bayern-250079545 | Dayot Upamecano | bayern | CB | A | 6
+ucl-2025-26-bayern-250055660 | Jonathan Tah | bayern | CB | A | 7
+ucl-2025-26-sporting-250136464 | Gonçalo Inácio | sporting | CB | A | 8
+ucl-2025-26-barcelona-250176453 | Pau Cubarsí | barcelona | CB | A | 9
+ucl-2025-26-realmadrid-250028211 | Antonio Rüdiger | realmadrid | CB | A | 10
+ucl-2025-26-tottenham-250144325 | Cristian Romero | tottenham | CB | A | 11
+ucl-2025-26-atleti-250092668 | Dávid Hancko | atleti | CB | A- | 12
+ucl-2025-26-bodo-250187215 | Odin Bjørtuft | bodo | CB | A- | 13
+ucl-2025-26-atalanta-250132810 | Odilon Kossounou | atalanta | CB | A- | 14
+ucl-2025-26-realmadrid-250194474 | Dean Huijsen | realmadrid | CB | A- | 15
+ucl-2025-26-liverpool-250091013 | Ibrahima Konaté | liverpool | CB | A- | 16
+ucl-2025-26-tottenham-50327427 | Micky van de Ven | tottenham | CB | A- | 17
+ucl-2025-26-mancity-250058220 | Rúben Dias | mancity | CB | A- | 18
+ucl-2025-26-mancity-250127284 | Joško Gvardiol | mancity | CB | A- | 19
+ucl-2025-26-newcastle-250186141 | Dan Burn | newcastle | CB | A- | 20
+ucl-2025-26-barcelona-250103561 | Eric García | barcelona | CB | A- | 21
+ucl-2025-26-psg-250136465 | Nuno Mendes | psg | LB | S | 1
+ucl-2025-26-leverkusen-250042422 | Alejandro Grimaldo | leverkusen | LB | A | 2
+ucl-2025-26-sporting-250200231 | Maximiliano Araújo | sporting | LB | A | 3
+ucl-2025-26-arsenal-250163454 | Piero Hincapié | arsenal | LB | A- | 4
+ucl-2025-26-chelsea-250076168 | Marc Cucurella | chelsea | LB | A- | 5
+ucl-2025-26-realmadrid-250153945 | Álvaro Carreras | realmadrid | LB | A- | 6
+ucl-2025-26-bayern-250112220 | Josip Stanišić | bayern | LB | A- | 7
+ucl-2025-26-mancity-250165221 | Nico O’Reilly | mancity | LB | A- | 8
+ucl-2025-26-arsenal-250181082 | Myles Lewis-Skelly | arsenal | LB | A- | 9
+ucl-2025-26-psg-250088061 | Achraf Hakimi | psg | RB | S | 1
+ucl-2025-26-atleti-250079670 | Marcos Llorente | atleti | RB | A+ | 2
+ucl-2025-26-bayern-250065413 | Konrad Laimer | bayern | RB | A | 3
+ucl-2025-26-barcelona-250096309 | Jules Koundé | barcelona | RB | A | 4
+ucl-2025-26-arsenal-250101728 | Jurriën Timber | arsenal | RB | A- | 5
+ucl-2025-26-tottenham-150562676 | Pedro Porro | tottenham | RB | A- | 6
+ucl-2025-26-chelsea-250110362 | Reece James | chelsea | RB | A- | 7
+ucl-2025-26-realmadrid-250076357 | Trent Alexander-Arnold | realmadrid | RB | A- | 8
+ucl-2025-26-bodo-250173424 | Fredrik Sjøvold | bodo | RB | A- | 9
+ucl-2025-26-newcastle-250000919 | Kieran Trippier | newcastle | RB | A- | 10
+ucl-2025-26-psg-250101444 | Vitinha | psg | DM | S | 1
+ucl-2025-26-realmadrid-250105244 | Aurélien Tchouaméni | realmadrid | DM | A+ | 2
+ucl-2025-26-chelsea-250181610 | Moises Caicedo | chelsea | DM | A | 3
+ucl-2025-26-arsenal-250143679 | Martin Zubimendi | arsenal | DM | A | 4
+ucl-2025-26-liverpool-250113001 | Ryan Gravenberch | liverpool | DM | A | 5
+ucl-2025-26-bayern-250163777 | Aleksandar Pavlović | bayern | DM | A | 6
+ucl-2025-26-newcastle-250117809 | Sandro Tonali | newcastle | DM | A- | 7
+ucl-2025-26-bodo-250065292 | Patrick Berg | bodo | DM | A- | 8
+ucl-2025-26-galatasaray-250118286 | Lucas Torreira | galatasaray | DM | A- | 9
+ucl-2025-26-sporting-250101557 | Morten Hjulmand | sporting | DM | A- | 10
+ucl-2025-26-barcelona-50327423 | Frenkie de Jong | barcelona | DM | A- | 11
+ucl-2025-26-mancity-250082664 | Rodri | mancity | DM | A- | 12
+ucl-2025-26-atleti-1909917 | Koke | atleti | DM | A- | 13
+ucl-2025-26-arsenal-250083732 | Declan Rice | arsenal | CM | S | 1
+ucl-2025-26-realmadrid-250101284 | Federico Valverde | realmadrid | CM | A+ | 2
+ucl-2025-26-barcelona-250143693 | Pedri | barcelona | CM | A+ | 3
+ucl-2025-26-bayern-250070417 | Joshua Kimmich | bayern | CM | A+ | 4
+ucl-2025-26-psg-250164991 | João Neves | psg | CM | A+ | 5
+ucl-2025-26-realmadrid-250161881 | Arda Güler | realmadrid | CM | A | 6
+ucl-2025-26-realmadrid-250128377 | Jude Bellingham | realmadrid | CM | A | 7
+ucl-2025-26-psg-250153849 | Warren Zaïre-Emery | psg | CM | A | 8
+ucl-2025-26-psg-250115436 | Fabián Ruiz | psg | CM | A | 9
+ucl-2025-26-chelsea-250174838 | Enzo Fernández | chelsea | CM | A- | 10
+ucl-2025-26-liverpool-250172672 | Alexis Mac Allister | liverpool | CM | A- | 11
+ucl-2025-26-newcastle-250138893 | Bruno Guimarães | newcastle | CM | A- | 12
+ucl-2025-26-mancity-250059115 | Bernardo Silva | mancity | CM | A- | 13
+ucl-2025-26-atalanta-250188474 | Éderson | atalanta | CM | A- | 14
+ucl-2025-26-leverkusen-250065301 | Aleix García | leverkusen | CM | A- | 15
+ucl-2025-26-arsenal-250081341 | Martin Ødegaard | arsenal | CM | A- | 16
+ucl-2025-26-liverpool-250104066 | Dominik Szoboszlai | liverpool | CAM | A+ | 1
+ucl-2025-26-barcelona-250164780 | Fermín López | barcelona | CAM | A | 2
+ucl-2025-26-liverpool-250139445 | Florian Wirtz | liverpool | CAM | A | 3
+ucl-2025-26-tottenham-250128451 | Xavi Simons | tottenham | CAM | A- | 4
+ucl-2025-26-atalanta-250117705 | Charles De Ketelaere | atalanta | CAM | A- | 5
+ucl-2025-26-bayern-250041770 | Serge Gnabry | bayern | CAM | A- | 6
+ucl-2025-26-chelsea-250124282 | Cole Palmer | chelsea | CAM | A- | 7
+ucl-2025-26-sporting-250143328 | Pedro Gonçalves | sporting | CAM | A- | 8
+ucl-2025-26-bayern-250201120 | Lennart Karl | bayern | CAM | A- | 9
+ucl-2025-26-psg-250101808 | Khvicha Kvaratskhelia | psg | LW | S | 1
+ucl-2025-26-realmadrid-250121533 | Vinícius Júnior | realmadrid | LW | S | 2
+ucl-2025-26-bayern-250132811 | Luis Díaz | bayern | LW | A+ | 3
+ucl-2025-26-barcelona-250112880 | Raphinha | barcelona | LW | A+ | 4
+ucl-2025-26-newcastle-250117036 | Anthony Gordon | newcastle | LW | A | 5
+ucl-2025-26-bodo-250104487 | Jens Petter Hauge | bodo | LW | A | 6
+ucl-2025-26-arsenal-250134304 | Gabriel Martinelli | arsenal | LW | A- | 7
+ucl-2025-26-newcastle-250102497 | Harvey Barnes | newcastle | LW | A- | 8
+ucl-2025-26-arsenal-250023009 | Leandro Trossard | arsenal | LW | A- | 9
+ucl-2025-26-mancity-250113142 | Jeremy Doku | mancity | LW | A- | 10
+ucl-2025-26-barcelona-250088246 | Marcus Rashford | barcelona | LW | A- | 11
+ucl-2025-26-psg-250134138 | Bradley Barcola | psg | LW | A- | 12
+ucl-2025-26-bayern-250171184 | Michael Olise | bayern | RW | S | 1
+ucl-2025-26-barcelona-250176450 | Lamine Yamal | barcelona | RW | S | 2
+ucl-2025-26-psg-250162177 | Désiré Doué | psg | RW | A+ | 3
+ucl-2025-26-arsenal-250106939 | Bukayo Saka | arsenal | RW | A | 4
+ucl-2025-26-liverpool-250052469 | Mohamed Salah | liverpool | RW | A | 5
+ucl-2025-26-sporting-250112122 | Francisco Trincão | sporting | RW | A | 6
+ucl-2025-26-atleti-250153634 | Giuliano Simeone | atleti | RW | A- | 7
+ucl-2025-26-mancity-250124063 | Rayan Cherki | mancity | RW | A- | 8
+ucl-2025-26-bayern-250016833 | Harry Kane | bayern | ST | S | 1
+ucl-2025-26-realmadrid-250076574 | Kylian Mbappé | realmadrid | ST | S | 2
+ucl-2025-26-psg-250066886 | Ousmane Dembélé | psg | ST | S | 3
+ucl-2025-26-atleti-250172668 | Julián Alvarez | atleti | ST | A+ | 4
+ucl-2025-26-mancity-250103758 | Erling Haaland | mancity | ST | A+ | 5
+ucl-2025-26-galatasaray-250132987 | Victor Osimhen | galatasaray | ST | A | 6
+ucl-2025-26-atleti-250019498 | Antoine Griezmann | atleti | ST | A | 7
+ucl-2025-26-arsenal-250105927 | Viktor Gyökeres | arsenal | ST | A- | 8
+ucl-2025-26-bodo-250126445 | Kasper Høgh | bodo | ST | A- | 9
+ucl-2025-26-sporting-250147458 | Luis Suárez | sporting | ST | A- | 10
+ucl-2025-26-atleti-250061361 | Alexander Sørloth | atleti | ST | A- | 11
+ucl-2025-26-barcelona-250002096 | Robert Lewandowski | barcelona | ST | A- | 12
+ucl-2025-26-arsenal-250087938 | Kai Havertz | arsenal | ST | A- | 13
+신규 Top Class/World UCL source qualification:
+ucl-2025-26-atalanta-250105612 | Marco Carnesecchi | atalanta | GK | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250118131 | Joan García | barcelona | GK | A- | 11 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-sporting-250062141 | Rui Silva | sporting | GK | A- | 12 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250118266 | Nick Pope | newcastle | GK | A- | 13 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250127284 | Joško Gvardiol | mancity | CB | A- | 19 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250103561 | Eric García | barcelona | CB | A- | 21 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250163454 | Piero Hincapié | arsenal | LB | A- | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-realmadrid-250153945 | Álvaro Carreras | realmadrid | LB | A- | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250165221 | Nico O’Reilly | mancity | LB | A- | 8 | existingWorldIdentity=world-nicooreilly-2005-03-21 | UCL_qualified=true
+ucl-2025-26-arsenal-250181082 | Myles Lewis-Skelly | arsenal | LB | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-tottenham-150562676 | Pedro Porro | tottenham | RB | A- | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bodo-250173424 | Fredrik Sjøvold | bodo | RB | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250000919 | Kieran Trippier | newcastle | RB | A- | 10 | existingWorldIdentity=world-kierantrippier-1990-09-19 | UCL_qualified=true
+ucl-2025-26-sporting-250101557 | Morten Hjulmand | sporting | DM | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-leverkusen-250065301 | Aleix García | leverkusen | CM | A- | 15 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250081341 | Martin Ødegaard | arsenal | CM | A- | 16 | existingWorldIdentity=world-martinødegaard-1998-12-17 | UCL_qualified=true
+ucl-2025-26-tottenham-250128451 | Xavi Simons | tottenham | CAM | A- | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atalanta-250117705 | Charles De Ketelaere | atalanta | CAM | A- | 5 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-250041770 | Serge Gnabry | bayern | CAM | A- | 6 | existingWorldIdentity=world-sergegnabry-1995-07-14 | UCL_qualified=true
+ucl-2025-26-chelsea-250124282 | Cole Palmer | chelsea | CAM | A- | 7 | existingWorldIdentity=world-colepalmer-2002-05-06 | UCL_qualified=true
+ucl-2025-26-sporting-250143328 | Pedro Gonçalves | sporting | CAM | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-250201120 | Lennart Karl | bayern | CAM | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250124063 | Rayan Cherki | mancity | RW | A- | 8 | existingWorldIdentity=world-rayancherki-2003-08-17 | UCL_qualified=true
+ucl-2025-26-arsenal-250087938 | Kai Havertz | arsenal | ST | A- | 13 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+이탈 Top Class/World UCL source qualification:
+World Collection: data/world-index.json에서 해당 시즌 UCL source eligibility만 아래 전체 qualified 목록의 ID/position/tier/rank로 갱신. 기존 신원 연결이 유일한 경우 재사용, 없거나 충돌 시 기존 pending sync 정책에 추가. 다른 대회의 자격 유지, UCL 이탈은 UCL 소스만 해제(타 대회 자격 및 기존 World 평가를 삭제하지 않음). 독립 World Class/Best XI/World Manager/Hall of Fame 값 변경 금지.
+ucl-2025-26-arsenal-250171278 | David Raya | arsenal | GK | A+ | 1 | existingWorldIdentity=world-davidraya-1995-09-15 | UCL_qualified=true
+ucl-2025-26-realmadrid-250011668 | Thibaut Courtois | realmadrid | GK | A+ | 2 | existingWorldIdentity=world-thibautcourtois-1992-05-11 | UCL_qualified=true
+ucl-2025-26-mancity-250078922 | Gianluigi Donnarumma | mancity | GK | A+ | 3 | existingWorldIdentity=world-gianluigidonnarumma-1999-02-25 | UCL_qualified=true
+ucl-2025-26-bodo-250141864 | Nikita Haikin | bodo | GK | A | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-97923 | Manuel Neuer | bayern | GK | A | 5 | existingWorldIdentity=world-manuelneuer-1986-03-27 | UCL_qualified=true
+ucl-2025-26-atleti-250012069 | Jan Oblak | atleti | GK | A | 6 | existingWorldIdentity=world-janoblak-1993-01-07 | UCL_qualified=true
+ucl-2025-26-liverpool-250099867 | Alisson Becker | liverpool | GK | A | 7 | existingWorldIdentity=world-alissonbecker-1992-10-02 | UCL_qualified=true
+ucl-2025-26-galatasaray-250078452 | Uğurcan Çakır | galatasaray | GK | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250090101 | Matvei Safonov | psg | GK | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atalanta-250105612 | Marco Carnesecchi | atalanta | GK | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250118131 | Joan García | barcelona | GK | A- | 11 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-sporting-250062141 | Rui Silva | sporting | GK | A- | 12 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250118266 | Nick Pope | newcastle | GK | A- | 13 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250174126 | Willian Pacho | psg | CB | A+ | 1 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250131901 | Gabriel | arsenal | CB | A+ | 2 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250064064 | Marquinhos | psg | CB | A+ | 3 | existingWorldIdentity=world-marquinhos-1994-05-14 | UCL_qualified=true
+ucl-2025-26-arsenal-250127439 | William Saliba | arsenal | CB | A+ | 4 | existingWorldIdentity=world-williamsaliba-2001-03-24 | UCL_qualified=true
+ucl-2025-26-liverpool-50327420 | Virgil van Dijk | liverpool | CB | A+ | 5 | existingWorldIdentity=world-virgilvandijk-1991-07-08 | UCL_qualified=true
+ucl-2025-26-bayern-250079545 | Dayot Upamecano | bayern | CB | A | 6 | existingWorldIdentity=world-dayotupamecano-1998-10-27 | UCL_qualified=true
+ucl-2025-26-bayern-250055660 | Jonathan Tah | bayern | CB | A | 7 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-sporting-250136464 | Gonçalo Inácio | sporting | CB | A | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250176453 | Pau Cubarsí | barcelona | CB | A | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-realmadrid-250028211 | Antonio Rüdiger | realmadrid | CB | A | 10 | existingWorldIdentity=world-antoniorudiger-1993-03-03 | UCL_qualified=true
+ucl-2025-26-tottenham-250144325 | Cristian Romero | tottenham | CB | A | 11 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atleti-250092668 | Dávid Hancko | atleti | CB | A- | 12 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bodo-250187215 | Odin Bjørtuft | bodo | CB | A- | 13 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atalanta-250132810 | Odilon Kossounou | atalanta | CB | A- | 14 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-realmadrid-250194474 | Dean Huijsen | realmadrid | CB | A- | 15 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-liverpool-250091013 | Ibrahima Konaté | liverpool | CB | A- | 16 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-tottenham-50327427 | Micky van de Ven | tottenham | CB | A- | 17 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250058220 | Rúben Dias | mancity | CB | A- | 18 | existingWorldIdentity=world-rubendias-1997-05-14 | UCL_qualified=true
+ucl-2025-26-mancity-250127284 | Joško Gvardiol | mancity | CB | A- | 19 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250186141 | Dan Burn | newcastle | CB | A- | 20 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250103561 | Eric García | barcelona | CB | A- | 21 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250136465 | Nuno Mendes | psg | LB | S | 1 | existingWorldIdentity=world-nunomendes-2002-06-19 | UCL_qualified=true
+ucl-2025-26-leverkusen-250042422 | Alejandro Grimaldo | leverkusen | LB | A | 2 | existingWorldIdentity=world-alejandrogrimaldo-1995-09-20 | UCL_qualified=true
+ucl-2025-26-sporting-250200231 | Maximiliano Araújo | sporting | LB | A | 3 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250163454 | Piero Hincapié | arsenal | LB | A- | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-chelsea-250076168 | Marc Cucurella | chelsea | LB | A- | 5 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-realmadrid-250153945 | Álvaro Carreras | realmadrid | LB | A- | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-250112220 | Josip Stanišić | bayern | LB | A- | 7 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250165221 | Nico O’Reilly | mancity | LB | A- | 8 | existingWorldIdentity=world-nicooreilly-2005-03-21 | UCL_qualified=true
+ucl-2025-26-arsenal-250181082 | Myles Lewis-Skelly | arsenal | LB | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250088061 | Achraf Hakimi | psg | RB | S | 1 | existingWorldIdentity=world-achrafhakimi-1998-11-04 | UCL_qualified=true
+ucl-2025-26-atleti-250079670 | Marcos Llorente | atleti | RB | A+ | 2 | existingWorldIdentity=world-marcosllorente-1995-01-30 | UCL_qualified=true
+ucl-2025-26-bayern-250065413 | Konrad Laimer | bayern | RB | A | 3 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250096309 | Jules Koundé | barcelona | RB | A | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250101728 | Jurriën Timber | arsenal | RB | A- | 5 | existingWorldIdentity=world-jurrientimber-2001-06-17 | UCL_qualified=true
+ucl-2025-26-tottenham-150562676 | Pedro Porro | tottenham | RB | A- | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-chelsea-250110362 | Reece James | chelsea | RB | A- | 7 | existingWorldIdentity=world-reecejames-1999-12-08 | UCL_qualified=true
+ucl-2025-26-realmadrid-250076357 | Trent Alexander-Arnold | realmadrid | RB | A- | 8 | existingWorldIdentity=world-trentalexanderarnold-1998-10-07 | UCL_qualified=true
+ucl-2025-26-bodo-250173424 | Fredrik Sjøvold | bodo | RB | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250000919 | Kieran Trippier | newcastle | RB | A- | 10 | existingWorldIdentity=world-kierantrippier-1990-09-19 | UCL_qualified=true
+ucl-2025-26-psg-250101444 | Vitinha | psg | DM | S | 1 | existingWorldIdentity=world-vitinha-2000-02-13 | UCL_qualified=true
+ucl-2025-26-realmadrid-250105244 | Aurélien Tchouaméni | realmadrid | DM | A+ | 2 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-chelsea-250181610 | Moises Caicedo | chelsea | DM | A | 3 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250143679 | Martin Zubimendi | arsenal | DM | A | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-liverpool-250113001 | Ryan Gravenberch | liverpool | DM | A | 5 | existingWorldIdentity=world-ryangravenberch-2002-05-16 | UCL_qualified=true
+ucl-2025-26-bayern-250163777 | Aleksandar Pavlović | bayern | DM | A | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250117809 | Sandro Tonali | newcastle | DM | A- | 7 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bodo-250065292 | Patrick Berg | bodo | DM | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-galatasaray-250118286 | Lucas Torreira | galatasaray | DM | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-sporting-250101557 | Morten Hjulmand | sporting | DM | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-50327423 | Frenkie de Jong | barcelona | DM | A- | 11 | existingWorldIdentity=world-frenkiedejong-1997-05-12 | UCL_qualified=true
+ucl-2025-26-mancity-250082664 | Rodri | mancity | DM | A- | 12 | existingWorldIdentity=world-rodri-1996-06-22 | UCL_qualified=true
+ucl-2025-26-atleti-1909917 | Koke | atleti | DM | A- | 13 | existingWorldIdentity=world-koke-1992-01-08 | UCL_qualified=true
+ucl-2025-26-arsenal-250083732 | Declan Rice | arsenal | CM | S | 1 | existingWorldIdentity=world-declanrice-1999-01-14 | UCL_qualified=true
+ucl-2025-26-realmadrid-250101284 | Federico Valverde | realmadrid | CM | A+ | 2 | existingWorldIdentity=world-federicovalverde-1998-07-22 | UCL_qualified=true
+ucl-2025-26-barcelona-250143693 | Pedri | barcelona | CM | A+ | 3 | existingWorldIdentity=world-pedri-2002-11-25 | UCL_qualified=true
+ucl-2025-26-bayern-250070417 | Joshua Kimmich | bayern | CM | A+ | 4 | existingWorldIdentity=world-joshuakimmich-1995-02-08 | UCL_qualified=true
+ucl-2025-26-psg-250164991 | João Neves | psg | CM | A+ | 5 | existingWorldIdentity=world-joaoneves-2004-09-27 | UCL_qualified=true
+ucl-2025-26-realmadrid-250161881 | Arda Güler | realmadrid | CM | A | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-realmadrid-250128377 | Jude Bellingham | realmadrid | CM | A | 7 | existingWorldIdentity=world-judebellingham-2003-06-29 | UCL_qualified=true
+ucl-2025-26-psg-250153849 | Warren Zaïre-Emery | psg | CM | A | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250115436 | Fabián Ruiz | psg | CM | A | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-chelsea-250174838 | Enzo Fernández | chelsea | CM | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-liverpool-250172672 | Alexis Mac Allister | liverpool | CM | A- | 11 | existingWorldIdentity=world-alexismacallister-1998-12-24 | UCL_qualified=true
+ucl-2025-26-newcastle-250138893 | Bruno Guimarães | newcastle | CM | A- | 12 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250059115 | Bernardo Silva | mancity | CM | A- | 13 | existingWorldIdentity=world-bernardosilva-1994-08-10 | UCL_qualified=true
+ucl-2025-26-atalanta-250188474 | Éderson | atalanta | CM | A- | 14 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-leverkusen-250065301 | Aleix García | leverkusen | CM | A- | 15 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250081341 | Martin Ødegaard | arsenal | CM | A- | 16 | existingWorldIdentity=world-martinødegaard-1998-12-17 | UCL_qualified=true
+ucl-2025-26-liverpool-250104066 | Dominik Szoboszlai | liverpool | CAM | A+ | 1 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250164780 | Fermín López | barcelona | CAM | A | 2 | existingWorldIdentity=world-ferminlopez-2003-05-11 | UCL_qualified=true
+ucl-2025-26-liverpool-250139445 | Florian Wirtz | liverpool | CAM | A | 3 | existingWorldIdentity=world-florianwirtz-2003-05-03 | UCL_qualified=true
+ucl-2025-26-tottenham-250128451 | Xavi Simons | tottenham | CAM | A- | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atalanta-250117705 | Charles De Ketelaere | atalanta | CAM | A- | 5 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-250041770 | Serge Gnabry | bayern | CAM | A- | 6 | existingWorldIdentity=world-sergegnabry-1995-07-14 | UCL_qualified=true
+ucl-2025-26-chelsea-250124282 | Cole Palmer | chelsea | CAM | A- | 7 | existingWorldIdentity=world-colepalmer-2002-05-06 | UCL_qualified=true
+ucl-2025-26-sporting-250143328 | Pedro Gonçalves | sporting | CAM | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bayern-250201120 | Lennart Karl | bayern | CAM | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-psg-250101808 | Khvicha Kvaratskhelia | psg | LW | S | 1 | existingWorldIdentity=world-khvichakvaratskhelia-2001-02-12 | UCL_qualified=true
+ucl-2025-26-realmadrid-250121533 | Vinícius Júnior | realmadrid | LW | S | 2 | existingWorldIdentity=world-viniciusjunior-2000-07-12 | UCL_qualified=true
+ucl-2025-26-bayern-250132811 | Luis Díaz | bayern | LW | A+ | 3 | existingWorldIdentity=world-luisdiaz-1997-01-13 | UCL_qualified=true
+ucl-2025-26-barcelona-250112880 | Raphinha | barcelona | LW | A+ | 4 | existingWorldIdentity=world-raphinha-1996-12-14 | UCL_qualified=true
+ucl-2025-26-newcastle-250117036 | Anthony Gordon | newcastle | LW | A | 5 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bodo-250104487 | Jens Petter Hauge | bodo | LW | A | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250134304 | Gabriel Martinelli | arsenal | LW | A- | 7 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-newcastle-250102497 | Harvey Barnes | newcastle | LW | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-arsenal-250023009 | Leandro Trossard | arsenal | LW | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250113142 | Jeremy Doku | mancity | LW | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250088246 | Marcus Rashford | barcelona | LW | A- | 11 | existingWorldIdentity=world-marcusrashford-1997-10-31 | UCL_qualified=true
+ucl-2025-26-psg-250134138 | Bradley Barcola | psg | LW | A- | 12 | existingWorldIdentity=world-bradleybarcola-2002-09-02 | UCL_qualified=true
+ucl-2025-26-bayern-250171184 | Michael Olise | bayern | RW | S | 1 | existingWorldIdentity=world-michaelolise-2001-12-12 | UCL_qualified=true
+ucl-2025-26-barcelona-250176450 | Lamine Yamal | barcelona | RW | S | 2 | existingWorldIdentity=world-lamineyamal-2007-07-13 | UCL_qualified=true
+ucl-2025-26-psg-250162177 | Désiré Doué | psg | RW | A+ | 3 | existingWorldIdentity=world-desiredoue-2005-06-03 | UCL_qualified=true
+ucl-2025-26-arsenal-250106939 | Bukayo Saka | arsenal | RW | A | 4 | existingWorldIdentity=world-bukayosaka-2001-09-05 | UCL_qualified=true
+ucl-2025-26-liverpool-250052469 | Mohamed Salah | liverpool | RW | A | 5 | existingWorldIdentity=world-mohamedsalah-1992-06-15 | UCL_qualified=true
+ucl-2025-26-sporting-250112122 | Francisco Trincão | sporting | RW | A | 6 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atleti-250153634 | Giuliano Simeone | atleti | RW | A- | 7 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250124063 | Rayan Cherki | mancity | RW | A- | 8 | existingWorldIdentity=world-rayancherki-2003-08-17 | UCL_qualified=true
+ucl-2025-26-bayern-250016833 | Harry Kane | bayern | ST | S | 1 | existingWorldIdentity=world-harrykane-1993-07-28 | UCL_qualified=true
+ucl-2025-26-realmadrid-250076574 | Kylian Mbappé | realmadrid | ST | S | 2 | existingWorldIdentity=world-kylianmbappe-1998-12-20 | UCL_qualified=true
+ucl-2025-26-psg-250066886 | Ousmane Dembélé | psg | ST | S | 3 | existingWorldIdentity=world-ousmanedembele-1997-05-15 | UCL_qualified=true
+ucl-2025-26-atleti-250172668 | Julián Alvarez | atleti | ST | A+ | 4 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-mancity-250103758 | Erling Haaland | mancity | ST | A+ | 5 | existingWorldIdentity=world-erlinghaaland-2000-07-21 | UCL_qualified=true
+ucl-2025-26-galatasaray-250132987 | Victor Osimhen | galatasaray | ST | A | 6 | existingWorldIdentity=world-victorosimhen-1998-12-29 | UCL_qualified=true
+ucl-2025-26-atleti-250019498 | Antoine Griezmann | atleti | ST | A | 7 | existingWorldIdentity=world-antoinegriezmann-1991-03-21 | UCL_qualified=true
+ucl-2025-26-arsenal-250105927 | Viktor Gyökeres | arsenal | ST | A- | 8 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-bodo-250126445 | Kasper Høgh | bodo | ST | A- | 9 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-sporting-250147458 | Luis Suárez | sporting | ST | A- | 10 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-atleti-250061361 | Alexander Sørloth | atleti | ST | A- | 11 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+ucl-2025-26-barcelona-250002096 | Robert Lewandowski | barcelona | ST | A- | 12 | existingWorldIdentity=world-robertlewandowski-1988-08-21 | UCL_qualified=true
+ucl-2025-26-arsenal-250087938 | Kai Havertz | arsenal | ST | A- | 13 | existingWorldIdentity=pending_identity_match | UCL_qualified=true
+실제 확인한 공동 출처 및 후보 보충 출처:
+https://www.uefa.com/uefachampionsleague/history/seasons/2026/statistics/
+https://www.uefa.com/uefachampionsleague/news/02a5-20c1d7d33d69-be4f6ab11b0a-1000/
+https://www.uefa.com/uefachampionsleague/news/02a5-20c1d7bf915e-f9e703cf0108-1000--khvicha-kvaratskhelia-named-2025-26-uefa-champions-league-player-of-the-season/
+https://www.fotmob.com/en-GB/leagues/42/stats/season/28184/players/rating/champions-league
+https://www.sofascore.com/news/the-uefa-champions-leagues-team-of-the-season-according-to-sofascore
+https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-fixtures-and-results/
+https://www.uefa.com/uefachampionsleague/news/02a6-20d7f1dee946-a9e92820d7fc-1000--read-the-official-2025-26-technical-reports/
+https://www.uefa.com/uefachampionsleague/news/02a1-1fcc90cca8ab-566d2fa40c3b-1000--meet-the-2025-26-champions-league-knockout-phase-teams/
+https://www.uefa.com/uefachampionsleague/news/02a2-1ff6b381d170-605f3c5d6dcd-1000--in-the-zone-bodo-glimt-s-lightning-attacks/
+https://www.uefa.com/uefachampionsleague/news/02a3-201ad22ed67b-ce4ac24ab0e9-1000--champions-league-performance-insights-the-importance-of-coun/
+https://www.tottenhamhotspur.com/news/1008748
+https://www.fcbarcelona.com/en/news/4444305/eric-garcia-reaches-150-appearances
+https://fbref.com/en/players/2bed3eab/matchlogs/2025-2026/c8/Eric-Garcia-Match-Logs
+https://www.premierleague.com/en/news/4481115/playing-centrally-and-smarter-running-has-wirtz-turned-a-corner
+https://www.transfermarkt.com/sporting-cp/leistungsdaten/verein/336/reldata/CL%262025
+https://fbref.com/en/players/a0d55a09/matchlogs/2025-2026/c8/Bradley-Barcola-Match-Logs
+https://fbref.com/en/players/ddc31375/matchlogs/2025-2026/c8/summary/Ernest-Poku-Match-Logs
+https://www.uefa.com/uefachampionsleague/news/02a5-20c02e59f219-15e92acdc717-1000%E2%80%93paris-retain-champions-league-holders-edge-arsenal-on-pena/
+https://theanalyst.com/players/3537/senny-mayulu/career
+https://www.uefa.com/uefachampionsleague/clubs/players/250177597/
+https://fbref.com/en/players/bac89b96/matchlogs/2025-2026/c8/summary/Senny-Mayulu-Match-Logs
+https://hub.statbunker.com/competitions/SeasonAppearances?club_id=14&comp_id=783
+https://www.uefa.com/uefachampionsleague/clubs/players/250127284--josko-gvardiol/
+수정 전담 GPT: 1. 최신 main과 기준 SHA 및 기존값 대조. 2. 확정값만 반영(전체 최종 목록 기준). 3. 신규 후보 추가, 기존 선수 tier/rank/position 및 approval status, Best XI 슬롯, manager evaluations 및 edition, UCL source eligibility와 derived directory 동기화. 4. 기존 정상 데이터 및 타 대회 보호, World 독립 평가 보존. 5. ID/팀/포지션 연속 순위/티어/11명 중복/감독 정합성 검증. 6. 테스트. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 서비스 데이터 및 배포 확인. 재평가 금지.

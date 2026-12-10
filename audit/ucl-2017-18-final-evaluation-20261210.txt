@@ -1,0 +1,864 @@
+STATUS: COMPLETE
+Competition: UEFA Champions League (ucl) | Season: 2017-18
+Repository: https://github.com/wjdduddlf112/footballarch | baseCommitSha: 575491eb77257c5a318b16f2c7d783a8114ad015
+실제 적용 경로: data/ucl-2017-18.json (선수/Best XI/meta); data/managers/ucl-2017-18.json (evaluations 신규); data/manager-assessments.json (editions.ucl-2017-18만); data/world-index.json (UCL 출처 후보 자격 동기화/pendingCompetitionCandidateSync만, World 평가/선정 보호); data/player-master.json 및 data/players/의 기존 신원/프로필 연결은 신규 후보에 필요한 경우에만 기존 파이프라인으로 동기화. data/manager-master.json 조회 전용, World Manager 변경 금지.
+기존 후보 256명 전원 검토; 제외 4명(본선 0경기); 적격 기존 252명; 신규 7명; 최종 평가 대상 259명, 완료 259명, 미평가 0명. 기존 유지(포지션/티어/순위 모두 동일) 37명, 변경 215명, 신규 7명, 제외 4명. 선수 데이터 기준 각 포지션별 1부터 연속 순위. 상태 미승인에서 승인으로 전환은 전원 적용.
+감독: 경기 기록상 20명, 단기 대행 2명 제외, 적격 18명 전원 평가, 미평가 0. 로컬 evaluations 기존 0건 -> 18건 신규. 통합 기존 18건 대비 티어/순위 유지 10, 변경 8.
+팀별 최종 후보 수: {"manutd":14,"basel":16,"psg":16,"bayern":18,"roma":18,"chelsea":15,"barcelona":13,"juventus":16,"liverpool":18,"sevilla":16,"mancity":16,"shakhtar":15,"besiktas":17,"porto":16,"tottenham":17,"realmadrid":18}. 범위: 16강 기존 16구단, 본선(조별+토너먼트) 기준. 원래 후보 범위를 전면 재구축하지 않음.
+
+평가 방식 및 한계: 대상 시즌 60, 직전 시즌 30, 그 이전 10의 상대 중요도를 정성 적용. 현재 시즌 전원에 대해 저장소의 UEFA 보고서 기반 출전/시간/공격 기록 및 역할을 비교하고, 2015-16/2016-17 공식 시즌 스쿼드 및 당시 활약에 대한 전문지식을 병용했다. 모든 선수의 과거 시즌 경기별 평점·출전 자료를 독립적으로 전수 교차검증하지는 않았으며, 자료 없는 세부 점수는 만들지 않았다. UEFA 기술보고서 PDF 본문 직접 열람은 접근 실패; 검색에 노출된 해당 페이지 자료와 기존 저장소의 UEFA 집계, 공식 HTML 통계 및 기술위원 선정으로 판단. 우승·진출 단계 자체를 선수 점수에 가산하지 않음. 감독은 대상 대회 100%. 기존값은 최종 대조에만 사용. 추가 후보의 출전 및 득점 수는 확인한 공개 자료; 도움은 출처별 집계 차이가 있을 수 있어 기존 UEFA 집계 규칙 우선, 미확인 값은 null로 유지. 생년월일은 알려진 신원 정보로 제시하며 마스터 대조 후 기존 canonical ID 재사용.
+
+전체 확정 선수 (position|rank|tier|source ID|name; 모든 행 승인; 변경 여부와 무관하게 전원 평가 완료):
+GK|1|A+|ucl-2017-18-realmadrid-keylornavas|Keylor Navas
+GK|2|A+|ucl-2017-18-roma-alissonbecker|Alisson Becker
+GK|3|A+|ucl-2017-18-barcelona-marcandreterstegen|Marc-André ter Stegen
+GK|4|A+|ucl-2017-18-juventus-gianluigibuffon|Gianluigi Buffon
+GK|5|A|ucl-2017-18-mancity-ederson|Ederson
+GK|6|A|ucl-2017-18-manutd-daviddegea|David de Gea
+GK|7|A|ucl-2017-18-chelsea-thibautcourtois|Thibaut Courtois
+GK|8|A|ucl-2017-18-tottenham-hugolloris|Hugo Lloris
+GK|9|A|ucl-2017-18-psg-alphonseareola|Alphonse Areola
+GK|10|A-|ucl-2017-18-bayern-svenulreich|Sven Ulreich
+GK|11|B+|ucl-2017-18-basel-tomasvaclik|Tomáš Vaclík
+GK|12|B+|ucl-2017-18-shakhtar-andriypyatov|Andriy Pyatov
+GK|13|B+|ucl-2017-18-besiktas-fabri|Fabri
+GK|14|B+|ucl-2017-18-porto-ikercasillas|Iker Casillas
+GK|15|B|ucl-2017-18-liverpool-loriskarius|Loris Karius
+GK|16|B|ucl-2017-18-sevilla-sergiorico|Sergio Rico
+GK|17|B|ucl-2017-18-porto-josesa|José Sá
+GK|18|B-|ucl-2017-18-juventus-wojciechszczesny|Wojciech Szczęsny
+GK|19|B-|ucl-2017-18-sevilla-davidsoria|David Soria
+GK|20|B-|ucl-2017-18-bayern-manuelneuer|Manuel Neuer
+GK|21|B-|ucl-2017-18-realmadrid-kikocasilla|Kiko Casilla
+GK|22|C+|ucl-2017-18-besiktas-tolgazengin|Tolga Zengin
+CB|1|S|ucl-2017-18-realmadrid-sergioramos|Sergio Ramos
+CB|2|A+|ucl-2017-18-realmadrid-raphaelvarane|Raphaël Varane
+CB|3|A+|ucl-2017-18-juventus-giorgiochiellini|Giorgio Chiellini
+CB|4|A+|ucl-2017-18-bayern-matshummels|Mats Hummels
+CB|5|A|ucl-2017-18-liverpool-virgilvandijk|Virgil van Dijk
+CB|6|A|ucl-2017-18-barcelona-gerardpique|Gerard Piqué
+CB|7|A|ucl-2017-18-tottenham-janvertonghen|Jan Vertonghen
+CB|8|A|ucl-2017-18-psg-thiagosilva|Thiago Silva
+CB|9|A|ucl-2017-18-barcelona-samuelumtiti|Samuel Umtiti
+CB|10|A|ucl-2017-18-psg-marquinhos|Marquinhos
+CB|11|A|ucl-2017-18-chelsea-cesarazpilicueta|César Azpilicueta
+CB|12|A|ucl-2017-18-roma-kostasmanolas|Kostas Manolas
+CB|13|A|ucl-2017-18-roma-federicofazio|Federico Fazio
+CB|14|A|ucl-2017-18-mancity-nicolasotamendi|Nicolás Otamendi
+CB|15|A-|ucl-2017-18-bayern-jeromeboateng|Jérôme Boateng
+CB|16|A-|ucl-2017-18-besiktas-pepe|Pepe
+CB|17|A-|ucl-2017-18-sevilla-clementlenglet|Clément Lenglet
+CB|18|A-|ucl-2017-18-tottenham-davinsonsanchez|Davinson Sánchez
+CB|19|A-|ucl-2017-18-juventus-medhibenatia|Medhi Benatia
+CB|20|A-|ucl-2017-18-manutd-chrissmalling|Chris Smalling
+CB|21|A-|ucl-2017-18-basel-manuelakanji|Manuel Akanji
+CB|22|B+|ucl-2017-18-liverpool-dejanlovren|Dejan Lovren
+CB|23|B+|ucl-2017-18-chelsea-andreaschristensen|Andreas Christensen
+CB|24|B+|ucl-2017-18-shakhtar-yaroslavrakitskiy|Yaroslav Rakitskiy
+CB|25|B+|ucl-2017-18-realmadrid-nachofernandez|Nacho Fernández
+CB|26|B+|ucl-2017-18-mancity-johnstones|John Stones
+CB|27|B+|ucl-2017-18-chelsea-antoniorudiger|Antonio Rüdiger
+CB|28|B+|ucl-2017-18-sevilla-gabrielmercado|Gabriel Mercado
+CB|29|B+|ucl-2017-18-shakhtar-ivanordets|Ivan Ordets
+CB|30|B+|ucl-2017-18-basel-mareksuchy|Marek Suchý
+CB|31|B+|ucl-2017-18-porto-ivanmarcano|Iván Marcano
+CB|32|B+|ucl-2017-18-porto-felipe|Felipe
+CB|33|B+|ucl-2017-18-basel-ederbalanta|Éder Balanta
+CB|34|B+|ucl-2017-18-sevilla-simonkjr|Simon Kjær
+CB|35|B|ucl-2017-18-besiktas-duskotosic|Duško Tošić
+CB|36|B|ucl-2017-18-roma-juanjesus|Juan Jesus
+CB|37|B|ucl-2017-18-psg-presnelkimpembe|Presnel Kimpembe
+CB|38|B|ucl-2017-18-mancity-vincentkompany|Vincent Kompany
+CB|39|B|ucl-2017-18-liverpool-joelmatip|Joël Matip
+CB|40|B|ucl-2017-18-tottenham-tobyalderweireld|Toby Alderweireld
+CB|41|B|ucl-2017-18-manutd-ericbailly|Eric Bailly
+CB|42|B-|ucl-2017-18-porto-diegoreyes|Diego Reyes
+CB|43|C+|ucl-2017-18-besiktas-matejmitrovic|Matej Mitrović
+CB|44|C|ucl-2017-18-shakhtar-serhiykryvtsov|Serhiy Kryvtsov
+LB|1|S|ucl-2017-18-realmadrid-marcelo|Marcelo
+LB|2|A+|ucl-2017-18-barcelona-jordialba|Jordi Alba
+LB|3|A+|ucl-2017-18-roma-aleksandarkolarov|Aleksandar Kolarov
+LB|4|A|ucl-2017-18-bayern-davidalaba|David Alaba
+LB|5|A|ucl-2017-18-juventus-alexsandro|Alex Sandro
+LB|6|A-|ucl-2017-18-liverpool-andrewrobertson|Andrew Robertson
+LB|7|A-|ucl-2017-18-porto-alextelles|Alex Telles
+LB|8|A-|ucl-2017-18-chelsea-marcosalonso|Marcos Alonso
+LB|9|A-|ucl-2017-18-shakhtar-ismaily|Ismaily
+LB|10|B+|ucl-2017-18-tottenham-bendavies|Ben Davies
+LB|11|B+|ucl-2017-18-mancity-fabiandelph|Fabian Delph
+LB|12|B+|ucl-2017-18-psg-layvinkurzawa|Layvin Kurzawa
+LB|13|B+|ucl-2017-18-sevilla-sergioescudero|Sergio Escudero
+LB|14|B+|ucl-2017-18-manutd-ashleyyoung|Ashley Young
+LB|15|B+|ucl-2017-18-besiktas-canererkin|Caner Erkin
+LB|16|B|ucl-2017-18-juventus-kwadwoasamoah|Kwadwo Asamoah
+LB|17|B|ucl-2017-18-liverpool-albertomoreno|Alberto Moreno
+LB|18|B|ucl-2017-18-basel-blasriveros|Blás Riveros
+LB|19|B|ucl-2017-18-tottenham-dannyrose|Danny Rose
+LB|20|B|ucl-2017-18-basel-raoulpetretta|Raoul Petretta
+LB|21|C+|ucl-2017-18-manutd-lukeshaw|Luke Shaw
+LB|22|C+|ucl-2017-18-realmadrid-theohernandez|Theo Hernández
+LB|23|C+|ucl-2017-18-bayern-juanbernat|Juan Bernat
+RB|1|A+|ucl-2017-18-bayern-joshuakimmich|Joshua Kimmich
+RB|2|A+|ucl-2017-18-realmadrid-danicarvajal|Dani Carvajal
+RB|3|A|ucl-2017-18-psg-danialves|Dani Alves
+RB|4|A|ucl-2017-18-mancity-kylewalker|Kyle Walker
+RB|5|A-|ucl-2017-18-liverpool-trentalexanderarnold|Trent Alexander-Arnold
+RB|6|A-|ucl-2017-18-basel-michaellang|Michael Lang
+RB|7|A-|ucl-2017-18-barcelona-sergiroberto|Sergi Roberto
+RB|8|A-|ucl-2017-18-barcelona-nelsonsemedo|Nélson Semedo
+RB|9|B+|ucl-2017-18-porto-ricardopereira|Ricardo Pereira
+RB|10|B+|ucl-2017-18-roma-alessandroflorenzi|Alessandro Florenzi
+RB|11|B+|ucl-2017-18-manutd-antoniovalencia|Antonio Valencia
+RB|12|B+|ucl-2017-18-bayern-rafinha|Rafinha
+RB|13|B+|ucl-2017-18-sevilla-jesusnavas|Jesús Navas
+RB|14|B+|ucl-2017-18-tottenham-kierantrippier|Kieran Trippier
+RB|15|B+|ucl-2017-18-besiktas-adriano|Adriano
+RB|16|B+|ucl-2017-18-tottenham-sergeaurier|Serge Aurier
+RB|17|B+|ucl-2017-18-shakhtar-bohdanbutko|Bohdan Butko
+RB|18|B+|ucl-2017-18-chelsea-victormoses|Victor Moses
+RB|19|B|ucl-2017-18-mancity-danilo|Danilo
+RB|20|B|ucl-2017-18-juventus-mattiadesciglio|Mattia De Sciglio
+RB|21|B|ucl-2017-18-chelsea-davidezappacosta|Davide Zappacosta
+RB|22|B|ucl-2017-18-liverpool-joegomez|Joe Gomez
+RB|23|B|ucl-2017-18-besiktas-gokhangonul|Gökhan Gönül
+RB|24|B|ucl-2017-18-roma-brunoperes|Bruno Peres
+RB|25|B|ucl-2017-18-porto-maxipereira|Maxi Pereira
+RB|26|C+|ucl-2017-18-realmadrid-achrafhakimi|Achraf Hakimi
+RB|27|C+|ucl-2017-18-psg-thomasmeunier|Thomas Meunier
+DM|1|A+|ucl-2017-18-realmadrid-casemiro|Casemiro
+DM|2|A+|ucl-2017-18-barcelona-sergiobusquets|Sergio Busquets
+DM|3|A+|ucl-2017-18-juventus-miralempjanic|Miralem Pjanić
+DM|4|A|ucl-2017-18-mancity-fernandinho|Fernandinho
+DM|5|A|ucl-2017-18-chelsea-ngolokante|N'Golo Kanté
+DM|6|A|ucl-2017-18-bayern-javimartinez|Javi Martínez
+DM|7|A-|ucl-2017-18-manutd-nemanjamatic|Nemanja Matić
+DM|8|A-|ucl-2017-18-psg-adrienrabiot|Adrien Rabiot
+DM|9|A-|ucl-2017-18-liverpool-jordanhenderson|Jordan Henderson
+DM|10|A-|ucl-2017-18-sevilla-stevennzonzi|Steven Nzonzi
+DM|11|A-|ucl-2017-18-porto-danilopereira|Danilo Pereira
+DM|12|A-|ucl-2017-18-roma-danielederossi|Daniele De Rossi
+DM|13|B+|ucl-2017-18-shakhtar-tarasstepanenko|Taras Stepanenko
+DM|14|B+|ucl-2017-18-tottenham-ericdier|Eric Dier
+DM|15|B+|ucl-2017-18-liverpool-emrecan|Emre Can
+DM|16|B+|ucl-2017-18-besiktas-atibahutchinson|Atiba Hutchinson
+DM|17|B+|ucl-2017-18-basel-taulantxhaka|Taulant Xhaka
+DM|18|B|ucl-2017-18-sevilla-guidopizarro|Guido Pizarro
+DM|19|B|ucl-2017-18-psg-thiagomotta|Thiago Motta
+DM|20|B|ucl-2017-18-bayern-sebastianrudy|Sebastian Rudy
+DM|21|B|ucl-2017-18-roma-maximegonalons|Maxime Gonalons
+DM|22|C|ucl-2017-18-juventus-claudiomarchisio|Claudio Marchisio
+DM|23|C-|ucl-2017-18-tottenham-victorwanyama|Victor Wanyama
+CM|1|S|ucl-2017-18-realmadrid-lukamodric|Luka Modrić
+CM|2|S|ucl-2017-18-realmadrid-tonikroos|Toni Kroos
+CM|3|A+|ucl-2017-18-mancity-kevindebruyne|Kevin De Bruyne
+CM|4|A+|ucl-2017-18-liverpool-jamesmilner|James Milner
+CM|5|A|ucl-2017-18-barcelona-ivanrakitic|Ivan Rakitić
+CM|6|A|ucl-2017-18-sevilla-everbanega|Éver Banega
+CM|7|A|ucl-2017-18-psg-marcoverratti|Marco Verratti
+CM|8|A|ucl-2017-18-mancity-davidsilva|David Silva
+CM|9|A|ucl-2017-18-roma-radjanainggolan|Radja Nainggolan
+CM|10|A|ucl-2017-18-liverpool-philippecoutinho|Philippe Coutinho
+CM|11|A|ucl-2017-18-barcelona-andresiniesta|Andrés Iniesta
+CM|12|A|ucl-2017-18-bayern-thiagoalcantara|Thiago Alcântara
+CM|13|A-|ucl-2017-18-shakhtar-fred|Fred
+CM|14|A-|ucl-2017-18-liverpool-georginiowijnaldum|Georginio Wijnaldum
+CM|15|A-|ucl-2017-18-juventus-samikhedira|Sami Khedira
+CM|16|A-|ucl-2017-18-tottenham-mousadembele|Mousa Dembélé
+CM|17|A-|ucl-2017-18-mancity-ilkaygundogan|İlkay Gündoğan
+CM|18|A-|ucl-2017-18-roma-kevinstrootman|Kevin Strootman
+CM|19|B+|ucl-2017-18-chelsea-cescfabregas|Cesc Fàbregas
+CM|20|B+|ucl-2017-18-juventus-blaisematuidi|Blaise Matuidi
+CM|21|B+|ucl-2017-18-porto-hectorherrera|Héctor Herrera
+CM|22|B+|ucl-2017-18-manutd-paulpogba|Paul Pogba
+CM|23|B+|ucl-2017-18-basel-lucazuffi|Luca Zuffi
+CM|24|B+|ucl-2017-18-liverpool-alexoxladechamberlain|Alex Oxlade-Chamberlain
+CM|25|B+|ucl-2017-18-manutd-anderherrera|Ander Herrera
+CM|26|B+|ucl-2017-18-psg-juliandraxler|Julian Draxler
+CM|27|B+|ucl-2017-18-barcelona-paulinho|Paulinho
+CM|28|B|ucl-2017-18-besiktas-oguzhanozyakup|Oğuzhan Özyakup
+CM|29|B|ucl-2017-18-besiktas-tolgayarslan|Tolgay Arslan
+CM|30|B|ucl-2017-18-tottenham-harrywinks|Harry Winks
+CM|31|B|ucl-2017-18-porto-sergiooliveira|Sérgio Oliveira
+CM|32|B|ucl-2017-18-roma-lorenzopellegrini|Lorenzo Pellegrini
+CM|33|B|ucl-2017-18-psg-giovanilocelso|Giovani Lo Celso
+CM|34|B|ucl-2017-18-chelsea-tiemouebakayoko|Tiemoué Bakayoko
+CM|35|B-|ucl-2017-18-basel-geoffroysereydie|Geoffroy Serey Dié
+CM|36|B-|ucl-2017-18-porto-andreandre|André André
+CM|37|B-|ucl-2017-18-sevilla-johannesgeis|Johannes Geis
+CM|38|B-|ucl-2017-18-basel-fabianfrei|Fabian Frei
+CM|39|C|ucl-2017-18-shakhtar-alanpatrick|Alan Patrick
+CAM|1|A+|ucl-2017-18-bayern-jamesrodriguez|James Rodríguez
+CAM|2|A|ucl-2017-18-tottenham-christianeriksen|Christian Eriksen
+CAM|3|A|ucl-2017-18-realmadrid-isco|Isco
+CAM|4|A|ucl-2017-18-besiktas-talisca|Talisca
+CAM|5|A-|ucl-2017-18-tottenham-delealli|Dele Alli
+CAM|6|A-|ucl-2017-18-juventus-paulodybala|Paulo Dybala
+CAM|7|A-|ucl-2017-18-shakhtar-taison|Taison
+CAM|8|B+|ucl-2017-18-sevilla-francovazquez|Franco Vázquez
+CAM|9|B+|ucl-2017-18-manutd-jesselingard|Jesse Lingard
+CAM|10|C|ucl-2017-18-shakhtar-viktorkovalenko|Viktor Kovalenko
+LW|1|A+|ucl-2017-18-psg-neymar|Neymar
+LW|2|A+|ucl-2017-18-liverpool-sadiomane|Sadio Mané
+LW|3|A|ucl-2017-18-chelsea-edenhazard|Eden Hazard
+LW|4|A|ucl-2017-18-juventus-mariomandzukic|Mario Mandžukić
+LW|5|A|ucl-2017-18-mancity-leroysane|Leroy Sané
+LW|6|A|ucl-2017-18-tottenham-sonheungmin|Son Heung-min
+LW|7|A-|ucl-2017-18-basel-mohamedelyounoussi|Mohamed Elyounoussi
+LW|8|A-|ucl-2017-18-shakhtar-bernard|Bernard
+LW|9|A-|ucl-2017-18-bayern-franckribery|Franck Ribéry
+LW|10|A-|ucl-2017-18-roma-diegoperotti|Diego Perotti
+LW|11|B+|ucl-2017-18-manutd-marcusrashford|Marcus Rashford
+LW|12|B+|ucl-2017-18-realmadrid-marcoasensio|Marco Asensio
+LW|13|B+|ucl-2017-18-bayern-kingsleycoman|Kingsley Coman
+LW|14|B+|ucl-2017-18-besiktas-ryanbabel|Ryan Babel
+LW|15|B+|ucl-2017-18-porto-yacinebrahimi|Yacine Brahimi
+LW|16|B+|ucl-2017-18-sevilla-joaquincorrea|Joaquín Correa
+LW|17|B+|ucl-2017-18-manutd-anthonymartial|Anthony Martial
+LW|18|B+|ucl-2017-18-roma-stephanelshaarawy|Stephan El Shaarawy
+LW|19|B|ucl-2017-18-tottenham-eriklamela|Erik Lamela
+LW|20|C+|ucl-2017-18-basel-kevinbua|Kevin Bua
+LW|21|C|ucl-2017-18-shakhtar-dentinho|Dentinho
+RW|1|S|ucl-2017-18-barcelona-lionelmessi|Lionel Messi
+RW|2|S|ucl-2017-18-liverpool-mohamedsalah|Mohamed Salah
+RW|3|A+|ucl-2017-18-psg-kylianmbappe|Kylian Mbappé
+RW|4|A|ucl-2017-18-bayern-thomasmuller|Thomas Müller
+RW|5|A|ucl-2017-18-mancity-raheemsterling|Raheem Sterling
+RW|6|A-|ucl-2017-18-bayern-arjenrobben|Arjen Robben
+RW|7|A-|ucl-2017-18-realmadrid-garethbale|Gareth Bale
+RW|8|A-|ucl-2017-18-besiktas-ricardoquaresma|Ricardo Quaresma
+RW|9|A-|ucl-2017-18-chelsea-willian|Willian
+RW|10|A-|ucl-2017-18-shakhtar-marlos|Marlos
+RW|11|B+|ucl-2017-18-juventus-douglascosta|Douglas Costa
+RW|12|B+|ucl-2017-18-psg-angeldimaria|Ángel Di María
+RW|13|B+|ucl-2017-18-realmadrid-lucasvazquez|Lucas Vázquez
+RW|14|B+|ucl-2017-18-sevilla-pablosarabia|Pablo Sarabia
+RW|15|B+|ucl-2017-18-mancity-bernardosilva|Bernardo Silva
+RW|16|B+|ucl-2017-18-juventus-juancuadrado|Juan Cuadrado
+RW|17|B+|ucl-2017-18-roma-cengizunder|Cengiz Ünder
+RW|18|B|ucl-2017-18-manutd-juanmata|Juan Mata
+RW|19|B|ucl-2017-18-chelsea-pedro|Pedro
+RW|20|B|ucl-2017-18-basel-renatosteffen|Renato Steffen
+RW|21|B|ucl-2017-18-barcelona-ousmanedembele|Ousmane Dembélé
+RW|22|B|ucl-2017-18-porto-jesuscorona|Jesús Corona
+RW|23|C+|ucl-2017-18-besiktas-jeremainlens|Jeremain Lens
+ST|1|S|ucl-2017-18-realmadrid-cristianoronaldo|Cristiano Ronaldo
+ST|2|S|ucl-2017-18-liverpool-robertofirmino|Roberto Firmino
+ST|3|A+|ucl-2017-18-roma-edindzeko|Edin Džeko
+ST|4|A+|ucl-2017-18-tottenham-harrykane|Harry Kane
+ST|5|A+|ucl-2017-18-bayern-robertlewandowski|Robert Lewandowski
+ST|6|A+|ucl-2017-18-psg-edinsoncavani|Edinson Cavani
+ST|7|A|ucl-2017-18-sevilla-wissambenyedder|Wissam Ben Yedder
+ST|8|A|ucl-2017-18-juventus-gonzalohiguain|Gonzalo Higuaín
+ST|9|A|ucl-2017-18-realmadrid-karimbenzema|Karim Benzema
+ST|10|A|ucl-2017-18-mancity-sergioaguero|Sergio Agüero
+ST|11|A|ucl-2017-18-barcelona-luissuarez|Luis Suárez
+ST|12|A|ucl-2017-18-manutd-romelulukaku|Romelu Lukaku
+ST|13|A-|ucl-2017-18-porto-vincentaboubakar|Vincent Aboubakar
+ST|14|A-|ucl-2017-18-besiktas-cenktosun|Cenk Tosun
+ST|15|A-|ucl-2017-18-mancity-gabrieljesus|Gabriel Jesus
+ST|16|B+|ucl-2017-18-basel-dimitrioberlin|Dimitri Oberlin
+ST|17|B+|ucl-2017-18-shakhtar-facundoferreyra|Facundo Ferreyra
+ST|18|B+|ucl-2017-18-porto-moussamarega|Moussa Marega
+ST|19|B+|ucl-2017-18-chelsea-alvaromorata|Álvaro Morata
+ST|20|B|ucl-2017-18-sevilla-luismuriel|Luis Muriel
+ST|21|B|ucl-2017-18-chelsea-oliviergiroud|Olivier Giroud
+ST|22|B-|ucl-2017-18-basel-rickyvanwolfswinkel|Ricky van Wolfswinkel
+ST|23|B-|ucl-2017-18-besiktas-alvaronegredo|Álvaro Negredo
+ST|24|B-|ucl-2017-18-bayern-sandrowagner|Sandro Wagner
+ST|25|B-|ucl-2017-18-roma-patrikschick|Patrik Schick
+ST|26|B-|ucl-2017-18-roma-gregoiredefrel|Grégoire Defrel
+ST|27|C|ucl-2017-18-liverpool-dominicsolanke|Dominic Solanke
+
+기존값 변경 목록 (name|ID|old position/tier/rank -> new position/tier/rank):
+Keylor Navas|ucl-2017-18-realmadrid-keylornavas|GK/S/1 -> GK/A+/1
+David de Gea|ucl-2017-18-manutd-daviddegea|GK/A-/10 -> GK/A/6
+Thibaut Courtois|ucl-2017-18-chelsea-thibautcourtois|GK/A/8 -> GK/A/7
+Hugo Lloris|ucl-2017-18-tottenham-hugolloris|GK/A/7 -> GK/A/8
+Alphonse Areola|ucl-2017-18-psg-alphonseareola|GK/A/6 -> GK/A/9
+Sven Ulreich|ucl-2017-18-bayern-svenulreich|GK/B+/11 -> GK/A-/10
+Tomáš Vaclík|ucl-2017-18-basel-tomasvaclik|GK/B+/12 -> GK/B+/11
+Andriy Pyatov|ucl-2017-18-shakhtar-andriypyatov|GK/B+/13 -> GK/B+/12
+Fabri|ucl-2017-18-besiktas-fabri|GK/B+/14 -> GK/B+/13
+Iker Casillas|ucl-2017-18-porto-ikercasillas|GK/B/18 -> GK/B+/14
+Loris Karius|ucl-2017-18-liverpool-loriskarius|GK/B-/19 -> GK/B/15
+Sergio Rico|ucl-2017-18-sevilla-sergiorico|GK/B/15 -> GK/B/16
+Wojciech Szczęsny|ucl-2017-18-juventus-wojciechszczesny|GK/A/9 -> GK/B-/18
+David Soria|ucl-2017-18-sevilla-davidsoria|GK/B/16 -> GK/B-/19
+Manuel Neuer|ucl-2017-18-bayern-manuelneuer|GK/B-/21 -> GK/B-/20
+Kiko Casilla|ucl-2017-18-realmadrid-kikocasilla|GK/B-/20 -> GK/B-/21
+Giorgio Chiellini|ucl-2017-18-juventus-giorgiochiellini|CB/A+/4 -> CB/A+/3
+Mats Hummels|ucl-2017-18-bayern-matshummels|CB/A+/5 -> CB/A+/4
+Virgil van Dijk|ucl-2017-18-liverpool-virgilvandijk|CB/A+/3 -> CB/A/5
+Gerard Piqué|ucl-2017-18-barcelona-gerardpique|CB/A+/6 -> CB/A/6
+Jan Vertonghen|ucl-2017-18-tottenham-janvertonghen|CB/A+/11 -> CB/A/7
+Thiago Silva|ucl-2017-18-psg-thiagosilva|CB/A+/9 -> CB/A/8
+Samuel Umtiti|ucl-2017-18-barcelona-samuelumtiti|CB/A+/8 -> CB/A/9
+Marquinhos|ucl-2017-18-psg-marquinhos|CB/A+/7 -> CB/A/10
+César Azpilicueta|ucl-2017-18-chelsea-cesarazpilicueta|CB/A+/10 -> CB/A/11
+Kostas Manolas|ucl-2017-18-roma-kostasmanolas|CB/A/14 -> CB/A/12
+Nicolás Otamendi|ucl-2017-18-mancity-nicolasotamendi|CB/A+/12 -> CB/A/14
+Jérôme Boateng|ucl-2017-18-bayern-jeromeboateng|CB/A-/18 -> CB/A-/15
+Pepe|ucl-2017-18-besiktas-pepe|CB/A-/23 -> CB/A-/16
+Davinson Sánchez|ucl-2017-18-tottenham-davinsonsanchez|CB/A-/21 -> CB/A-/18
+Medhi Benatia|ucl-2017-18-juventus-medhibenatia|CB/A/15 -> CB/A-/19
+Manuel Akanji|ucl-2017-18-basel-manuelakanji|CB/B+/24 -> CB/A-/21
+Dejan Lovren|ucl-2017-18-liverpool-dejanlovren|CB/B+/25 -> CB/B+/22
+Andreas Christensen|ucl-2017-18-chelsea-andreaschristensen|CB/A-/19 -> CB/B+/23
+Yaroslav Rakitskiy|ucl-2017-18-shakhtar-yaroslavrakitskiy|CB/A-/22 -> CB/B+/24
+Nacho Fernández|ucl-2017-18-realmadrid-nachofernandez|CB/B+/26 -> CB/B+/25
+John Stones|ucl-2017-18-mancity-johnstones|CB/B+/30 -> CB/B+/26
+Antonio Rüdiger|ucl-2017-18-chelsea-antoniorudiger|CB/B+/29 -> CB/B+/27
+Ivan Ordets|ucl-2017-18-shakhtar-ivanordets|CB/B+/34 -> CB/B+/29
+Marek Suchý|ucl-2017-18-basel-mareksuchy|CB/B+/33 -> CB/B+/30
+Iván Marcano|ucl-2017-18-porto-ivanmarcano|CB/B+/35 -> CB/B+/31
+Felipe|ucl-2017-18-porto-felipe|CB/B+/36 -> CB/B+/32
+Éder Balanta|ucl-2017-18-basel-ederbalanta|CB/B+/37 -> CB/B+/33
+Simon Kjær|ucl-2017-18-sevilla-simonkjr|CB/B/40 -> CB/B+/34
+Duško Tošić|ucl-2017-18-besiktas-duskotosic|CB/B+/38 -> CB/B/35
+Juan Jesus|ucl-2017-18-roma-juanjesus|CB/B+/27 -> CB/B/36
+Presnel Kimpembe|ucl-2017-18-psg-presnelkimpembe|CB/A/16 -> CB/B/37
+Vincent Kompany|ucl-2017-18-mancity-vincentkompany|CB/B+/32 -> CB/B/38
+Joël Matip|ucl-2017-18-liverpool-joelmatip|CB/B/41 -> CB/B/39
+Toby Alderweireld|ucl-2017-18-tottenham-tobyalderweireld|CB/B+/31 -> CB/B/40
+Eric Bailly|ucl-2017-18-manutd-ericbailly|CB/B/39 -> CB/B/41
+Serhiy Kryvtsov|ucl-2017-18-shakhtar-serhiykryvtsov|CB/C-/44 -> CB/C/44
+Jordi Alba|ucl-2017-18-barcelona-jordialba|LB/A+/3 -> LB/A+/2
+Aleksandar Kolarov|ucl-2017-18-roma-aleksandarkolarov|LB/A+/2 -> LB/A+/3
+David Alaba|ucl-2017-18-bayern-davidalaba|LB/A-/5 -> LB/A/4
+Alex Sandro|ucl-2017-18-juventus-alexsandro|LB/A/4 -> LB/A/5
+Alex Telles|ucl-2017-18-porto-alextelles|LB/A-/11 -> LB/A-/7
+Marcos Alonso|ucl-2017-18-chelsea-marcosalonso|LB/A-/9 -> LB/A-/8
+Ismaily|ucl-2017-18-shakhtar-ismaily|LB/A-/10 -> LB/A-/9
+Ben Davies|ucl-2017-18-tottenham-bendavies|LB/A-/7 -> LB/B+/10
+Fabian Delph|ucl-2017-18-mancity-fabiandelph|LB/A-/8 -> LB/B+/11
+Layvin Kurzawa|ucl-2017-18-psg-layvinkurzawa|LB/B+/13 -> LB/B+/12
+Sergio Escudero|ucl-2017-18-sevilla-sergioescudero|LB/B+/12 -> LB/B+/13
+Caner Erkin|ucl-2017-18-besiktas-canererkin|LB/B+/16 -> LB/B+/15
+Kwadwo Asamoah|ucl-2017-18-juventus-kwadwoasamoah|LB/B+/15 -> LB/B/16
+Alberto Moreno|ucl-2017-18-liverpool-albertomoreno|LB/B-/21 -> LB/B/17
+Danny Rose|ucl-2017-18-tottenham-dannyrose|LB/B/17 -> LB/B/19
+Raoul Petretta|ucl-2017-18-basel-raoulpetretta|LB/B-/23 -> LB/B/20
+Luke Shaw|ucl-2017-18-manutd-lukeshaw|LB/B-/22 -> LB/C+/21
+Theo Hernández|ucl-2017-18-realmadrid-theohernandez|LB/B-/20 -> LB/C+/22
+Juan Bernat|ucl-2017-18-bayern-juanbernat|LB/B-/19 -> LB/C+/23
+Dani Carvajal|ucl-2017-18-realmadrid-danicarvajal|RB/A+/3 -> RB/A+/2
+Dani Alves|ucl-2017-18-psg-danialves|RB/A+/2 -> RB/A/3
+Kyle Walker|ucl-2017-18-mancity-kylewalker|RB/A+/5 -> RB/A/4
+Trent Alexander-Arnold|ucl-2017-18-liverpool-trentalexanderarnold|RB/A+/4 -> RB/A-/5
+Michael Lang|ucl-2017-18-basel-michaellang|RB/A-/7 -> RB/A-/6
+Sergi Roberto|ucl-2017-18-barcelona-sergiroberto|RB/A-/6 -> RB/A-/7
+Ricardo Pereira|ucl-2017-18-porto-ricardopereira|RB/B+/16 -> RB/B+/9
+Alessandro Florenzi|ucl-2017-18-roma-alessandroflorenzi|RB/B+/8 -> RB/B+/10
+Rafinha|ucl-2017-18-bayern-rafinha|RB/B+/9 -> RB/B+/12
+Jesús Navas|ucl-2017-18-sevilla-jesusnavas|RB/B+/10 -> RB/B+/13
+Kieran Trippier|ucl-2017-18-tottenham-kierantrippier|RB/B+/12 -> RB/B+/14
+Adriano|ucl-2017-18-besiktas-adriano|RB/B+/17 -> RB/B+/15
+Serge Aurier|ucl-2017-18-tottenham-sergeaurier|RB/B/22 -> RB/B+/16
+Bohdan Butko|ucl-2017-18-shakhtar-bohdanbutko|RB/B+/15 -> RB/B+/17
+Victor Moses|ucl-2017-18-chelsea-victormoses|RB/B+/13 -> RB/B+/18
+Danilo|ucl-2017-18-mancity-danilo|RB/B/20 -> RB/B/19
+Mattia De Sciglio|ucl-2017-18-juventus-mattiadesciglio|RB/B/19 -> RB/B/20
+Davide Zappacosta|ucl-2017-18-chelsea-davidezappacosta|RB/B-/25 -> RB/B/21
+Joe Gomez|ucl-2017-18-liverpool-joegomez|RB/B/21 -> RB/B/22
+Bruno Peres|ucl-2017-18-roma-brunoperes|RB/B/18 -> RB/B/24
+Maxi Pereira|ucl-2017-18-porto-maxipereira|RB/C+/26 -> RB/B/25
+Achraf Hakimi|ucl-2017-18-realmadrid-achrafhakimi|RB/B-/24 -> RB/C+/26
+Thomas Meunier|ucl-2017-18-psg-thomasmeunier|RB/B+/14 -> RB/C+/27
+Fernandinho|ucl-2017-18-mancity-fernandinho|DM/A+/4 -> DM/A/4
+N'Golo Kanté|ucl-2017-18-chelsea-ngolokante|DM/A+/5 -> DM/A/5
+Nemanja Matić|ucl-2017-18-manutd-nemanjamatic|DM/A-/9 -> DM/A-/7
+Adrien Rabiot|ucl-2017-18-psg-adrienrabiot|DM/A-/7 -> DM/A-/8
+Jordan Henderson|ucl-2017-18-liverpool-jordanhenderson|DM/B+/12 -> DM/A-/9
+Steven Nzonzi|ucl-2017-18-sevilla-stevennzonzi|DM/A-/8 -> DM/A-/10
+Danilo Pereira|ucl-2017-18-porto-danilopereira|DM/A-/10 -> DM/A-/11
+Daniele De Rossi|ucl-2017-18-roma-danielederossi|DM/B+/11 -> DM/A-/12
+Taras Stepanenko|ucl-2017-18-shakhtar-tarasstepanenko|DM/B+/16 -> DM/B+/13
+Eric Dier|ucl-2017-18-tottenham-ericdier|DM/B+/13 -> DM/B+/14
+Atiba Hutchinson|ucl-2017-18-besiktas-atibahutchinson|DM/B+/17 -> DM/B+/16
+Taulant Xhaka|ucl-2017-18-basel-taulantxhaka|DM/B+/18 -> DM/B+/17
+Guido Pizarro|ucl-2017-18-sevilla-guidopizarro|DM/B/19 -> DM/B/18
+Thiago Motta|ucl-2017-18-psg-thiagomotta|DM/B/20 -> DM/B/19
+Sebastian Rudy|ucl-2017-18-bayern-sebastianrudy|DM/B+/14 -> DM/B/20
+Claudio Marchisio|ucl-2017-18-juventus-claudiomarchisio|DM/B/22 -> DM/C/22
+Victor Wanyama|ucl-2017-18-tottenham-victorwanyama|DM/B-/23 -> DM/C-/23
+Toni Kroos|ucl-2017-18-realmadrid-tonikroos|CM/A+/3 -> CM/S/2
+Kevin De Bruyne|ucl-2017-18-mancity-kevindebruyne|CM/A+/2 -> CM/A+/3
+James Milner|ucl-2017-18-liverpool-jamesmilner|CM/A+/5 -> CM/A+/4
+Ivan Rakitić|ucl-2017-18-barcelona-ivanrakitic|CM/A/9 -> CM/A/5
+Éver Banega|ucl-2017-18-sevilla-everbanega|CM/A+/4 -> CM/A/6
+Marco Verratti|ucl-2017-18-psg-marcoverratti|CM/A+/6 -> CM/A/7
+David Silva|ucl-2017-18-mancity-davidsilva|CM/A+/7 -> CM/A/8
+Radja Nainggolan|ucl-2017-18-roma-radjanainggolan|CM/A/8 -> CM/A/9
+Andrés Iniesta|ucl-2017-18-barcelona-andresiniesta|CM/A/10 -> CM/A/11
+Thiago Alcântara|ucl-2017-18-bayern-thiagoalcantara|CM/A-/14 -> CM/A/12
+Fred|ucl-2017-18-shakhtar-fred|CM/A-/17 -> CM/A-/13
+Georginio Wijnaldum|ucl-2017-18-liverpool-georginiowijnaldum|CM/B+/19 -> CM/A-/14
+Sami Khedira|ucl-2017-18-juventus-samikhedira|CM/A/11 -> CM/A-/15
+Mousa Dembélé|ucl-2017-18-tottenham-mousadembele|CM/A/12 -> CM/A-/16
+İlkay Gündoğan|ucl-2017-18-mancity-ilkaygundogan|CM/A-/16 -> CM/A-/17
+Kevin Strootman|ucl-2017-18-roma-kevinstrootman|CM/B+/18 -> CM/A-/18
+Cesc Fàbregas|ucl-2017-18-chelsea-cescfabregas|CM/B+/22 -> CM/B+/19
+Blaise Matuidi|ucl-2017-18-juventus-blaisematuidi|CM/A/13 -> CM/B+/20
+Héctor Herrera|ucl-2017-18-porto-hectorherrera|CM/B+/25 -> CM/B+/21
+Paul Pogba|ucl-2017-18-manutd-paulpogba|CM/A-/15 -> CM/B+/22
+Luca Zuffi|ucl-2017-18-basel-lucazuffi|CM/B+/24 -> CM/B+/23
+Ander Herrera|ucl-2017-18-manutd-anderherrera|CM/B/26 -> CM/B+/25
+Julian Draxler|ucl-2017-18-psg-juliandraxler|CM/B+/21 -> CM/B+/26
+Oğuzhan Özyakup|ucl-2017-18-besiktas-oguzhanozyakup|CM/B/27 -> CM/B/28
+Tolgay Arslan|ucl-2017-18-besiktas-tolgayarslan|CM/B/28 -> CM/B/29
+Harry Winks|ucl-2017-18-tottenham-harrywinks|CM/B-/30 -> CM/B/30
+Sérgio Oliveira|ucl-2017-18-porto-sergiooliveira|CAM/B/9 -> CM/B/31
+Lorenzo Pellegrini|ucl-2017-18-roma-lorenzopellegrini|CM/B+/20 -> CM/B/32
+Giovani Lo Celso|ucl-2017-18-psg-giovanilocelso|CM/B+/23 -> CM/B/33
+Tiemoué Bakayoko|ucl-2017-18-chelsea-tiemouebakayoko|CM/B-/31 -> CM/B/34
+Geoffroy Serey Dié|ucl-2017-18-basel-geoffroysereydie|CM/B-/32 -> CM/B-/35
+André André|ucl-2017-18-porto-andreandre|CM/B-/33 -> CM/B-/36
+Johannes Geis|ucl-2017-18-sevilla-johannesgeis|CM/B-/29 -> CM/B-/37
+Fabian Frei|ucl-2017-18-basel-fabianfrei|CM/C+/34 -> CM/B-/38
+Alan Patrick|ucl-2017-18-shakhtar-alanpatrick|CM/C/35 -> CM/C/39
+Christian Eriksen|ucl-2017-18-tottenham-christianeriksen|RW/A+/4 -> CAM/A/2
+Isco|ucl-2017-18-realmadrid-isco|CAM/A-/4 -> CAM/A/3
+Talisca|ucl-2017-18-besiktas-talisca|CAM/A/2 -> CAM/A/4
+Paulo Dybala|ucl-2017-18-juventus-paulodybala|CAM/A-/3 -> CAM/A-/6
+Taison|ucl-2017-18-shakhtar-taison|CAM/A-/6 -> CAM/A-/7
+Franco Vázquez|ucl-2017-18-sevilla-francovazquez|CAM/B+/7 -> CAM/B+/8
+Jesse Lingard|ucl-2017-18-manutd-jesselingard|CAM/B+/8 -> CAM/B+/9
+Viktor Kovalenko|ucl-2017-18-shakhtar-viktorkovalenko|DM/C/24 -> CAM/C/10
+Neymar|ucl-2017-18-psg-neymar|LW/A+/2 -> LW/A+/1
+Sadio Mané|ucl-2017-18-liverpool-sadiomane|LW/S/1 -> LW/A+/2
+Eden Hazard|ucl-2017-18-chelsea-edenhazard|LW/A+/3 -> LW/A/3
+Mario Mandžukić|ucl-2017-18-juventus-mariomandzukic|LW/A+/5 -> LW/A/4
+Leroy Sané|ucl-2017-18-mancity-leroysane|LW/A+/6 -> LW/A/5
+Son Heung-min|ucl-2017-18-tottenham-sonheungmin|LW/A+/4 -> LW/A/6
+Mohamed Elyounoussi|ucl-2017-18-basel-mohamedelyounoussi|LW/A-/8 -> LW/A-/7
+Bernard|ucl-2017-18-shakhtar-bernard|LW/A-/7 -> LW/A-/8
+Franck Ribéry|ucl-2017-18-bayern-franckribery|LW/B+/10 -> LW/A-/9
+Diego Perotti|ucl-2017-18-roma-diegoperotti|LW/B+/9 -> LW/A-/10
+Marcus Rashford|ucl-2017-18-manutd-marcusrashford|LW/B+/13 -> LW/B+/11
+Marco Asensio|ucl-2017-18-realmadrid-marcoasensio|ST/B+/17 -> LW/B+/12
+Kingsley Coman|ucl-2017-18-bayern-kingsleycoman|LW/B+/11 -> LW/B+/13
+Ryan Babel|ucl-2017-18-besiktas-ryanbabel|LW/B+/15 -> LW/B+/14
+Yacine Brahimi|ucl-2017-18-porto-yacinebrahimi|LW/B+/14 -> LW/B+/15
+Joaquín Correa|ucl-2017-18-sevilla-joaquincorrea|LW/B/16 -> LW/B+/16
+Anthony Martial|ucl-2017-18-manutd-anthonymartial|LW/B+/12 -> LW/B+/17
+Erik Lamela|ucl-2017-18-tottenham-eriklamela|LW/B/18 -> LW/B/19
+Kevin Bua|ucl-2017-18-basel-kevinbua|LW/C+/19 -> LW/C+/20
+Dentinho|ucl-2017-18-shakhtar-dentinho|LW/C/20 -> LW/C/21
+Lionel Messi|ucl-2017-18-barcelona-lionelmessi|RW/S/2 -> RW/S/1
+Mohamed Salah|ucl-2017-18-liverpool-mohamedsalah|RW/S/1 -> RW/S/2
+Thomas Müller|ucl-2017-18-bayern-thomasmuller|RW/A/6 -> RW/A/4
+Raheem Sterling|ucl-2017-18-mancity-raheemsterling|RW/A+/5 -> RW/A/5
+Gareth Bale|ucl-2017-18-realmadrid-garethbale|RW/A-/8 -> RW/A-/7
+Ricardo Quaresma|ucl-2017-18-besiktas-ricardoquaresma|RW/A-/13 -> RW/A-/8
+Willian|ucl-2017-18-chelsea-willian|RW/A-/10 -> RW/A-/9
+Marlos|ucl-2017-18-shakhtar-marlos|RW/A-/12 -> RW/A-/10
+Douglas Costa|ucl-2017-18-juventus-douglascosta|RW/A-/7 -> RW/B+/11
+Ángel Di María|ucl-2017-18-psg-angeldimaria|RW/A-/11 -> RW/B+/12
+Bernardo Silva|ucl-2017-18-mancity-bernardosilva|RW/B+/16 -> RW/B+/15
+Juan Cuadrado|ucl-2017-18-juventus-juancuadrado|RW/B+/15 -> RW/B+/16
+Cengiz Ünder|ucl-2017-18-roma-cengizunder|RW/A-/9 -> RW/B+/17
+Ousmane Dembélé|ucl-2017-18-barcelona-ousmanedembele|LW/B/17 -> RW/B/21
+Jesús Corona|ucl-2017-18-porto-jesuscorona|RW/B-/21 -> RW/B/22
+Jeremain Lens|ucl-2017-18-besiktas-jeremainlens|RW/C+/22 -> RW/C+/23
+Edin Džeko|ucl-2017-18-roma-edindzeko|ST/A+/6 -> ST/A+/3
+Harry Kane|ucl-2017-18-tottenham-harrykane|ST/A+/5 -> ST/A+/4
+Robert Lewandowski|ucl-2017-18-bayern-robertlewandowski|ST/A+/3 -> ST/A+/5
+Edinson Cavani|ucl-2017-18-psg-edinsoncavani|ST/A+/4 -> ST/A+/6
+Wissam Ben Yedder|ucl-2017-18-sevilla-wissambenyedder|ST/A+/7 -> ST/A/7
+Gonzalo Higuaín|ucl-2017-18-juventus-gonzalohiguain|ST/A+/8 -> ST/A/8
+Karim Benzema|ucl-2017-18-realmadrid-karimbenzema|ST/A/11 -> ST/A/9
+Sergio Agüero|ucl-2017-18-mancity-sergioaguero|ST/A+/9 -> ST/A/10
+Luis Suárez|ucl-2017-18-barcelona-luissuarez|ST/A/10 -> ST/A/11
+Romelu Lukaku|ucl-2017-18-manutd-romelulukaku|ST/A-/12 -> ST/A/12
+Vincent Aboubakar|ucl-2017-18-porto-vincentaboubakar|ST/A-/15 -> ST/A-/13
+Cenk Tosun|ucl-2017-18-besiktas-cenktosun|ST/A-/16 -> ST/A-/14
+Gabriel Jesus|ucl-2017-18-mancity-gabrieljesus|ST/A-/13 -> ST/A-/15
+Dimitri Oberlin|ucl-2017-18-basel-dimitrioberlin|ST/A-/14 -> ST/B+/16
+Facundo Ferreyra|ucl-2017-18-shakhtar-facundoferreyra|ST/B+/20 -> ST/B+/17
+Moussa Marega|ucl-2017-18-porto-moussamarega|ST/B/23 -> ST/B+/18
+Álvaro Morata|ucl-2017-18-chelsea-alvaromorata|ST/B+/18 -> ST/B+/19
+Luis Muriel|ucl-2017-18-sevilla-luismuriel|ST/B/21 -> ST/B/20
+Olivier Giroud|ucl-2017-18-chelsea-oliviergiroud|ST/B/22 -> ST/B/21
+Ricky van Wolfswinkel|ucl-2017-18-basel-rickyvanwolfswinkel|ST/C+/26 -> ST/B-/22
+Álvaro Negredo|ucl-2017-18-besiktas-alvaronegredo|ST/C+/27 -> ST/B-/23
+Sandro Wagner|ucl-2017-18-bayern-sandrowagner|ST/B+/19 -> ST/B-/24
+Patrik Schick|ucl-2017-18-roma-patrikschick|RW/B/17 -> ST/B-/25
+Grégoire Defrel|ucl-2017-18-roma-gregoiredefrel|ST/B-/24 -> ST/B-/26
+Dominic Solanke|ucl-2017-18-liverpool-dominicsolanke|ST/B-/25 -> ST/C/27
+
+포지션 변경 확정:
+ucl-2017-18-porto-sergiooliveira: CAM -> CM
+ucl-2017-18-tottenham-christianeriksen: RW -> CAM
+ucl-2017-18-shakhtar-viktorkovalenko: DM -> CAM
+ucl-2017-18-realmadrid-marcoasensio: ST -> LW
+ucl-2017-18-barcelona-ousmanedembele: LW -> RW
+ucl-2017-18-roma-patrikschick: RW -> ST
+Eriksen: 중앙 창조자/우측에서 안으로 좁히는 역할, CAM. Asensio: 좌측 공격 및 하프스페이스, LW. Dembélé: 우측 측면 공격, RW. Schick: 중앙 공격수/세컨드 스트라이커, ST. Sérgio Oliveira: 중앙 미드필더 CM. Kovalenko: 공격형 미드필더 CAM. 기타 전술적 부포지션은 기존 데이터 유지.
+
+신규 선수 전체 적용 데이터 (ID 신규 제안; 중복 신원 생성 금지; 출전 범위 본선):
+{"id":"ucl-2017-18-liverpool-philippecoutinho","club":"liverpool","name":"Philippe Coutinho","nameOriginal":"Philippe Coutinho","nameKo":"필리페 쿠티뉴","born":"1992-06-12","position":"CM","role":"backup","appearances":5,"minutes":347,"goals":5,"assists":2,"sources":["https://www.statbunker.com/players/GetHistoryStats?comps_id=-1&comps_type=UCL&player_id=36179"],"reason":"이적 전 왼쪽 8번/공격형 미드필더. 바르셀로나 소속 본선 출전 없음.","tier":"A","rank":10,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-bayern-arjenrobben","club":"bayern","name":"Arjen Robben","nameOriginal":"Arjen Robben","nameKo":"아르연 로번","born":"1984-01-23","position":"RW","role":"backup","appearances":9,"minutes":494,"goals":0,"assists":1,"sources":["https://fbref.com/en/squads/054efa67/2017-2018/c8/Bayern-Munich-Stats-Champions-League"],"reason":"우측 정규 전술 슬롯, 16-17 UCL 8경기 3골.","tier":"A-","rank":6,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-realmadrid-lucasvazquez","club":"realmadrid","name":"Lucas Vázquez","nameOriginal":"Lucas Vázquez","nameKo":"루카스 바스케스","born":"1991-07-01","position":"RW","role":"backup","appearances":10,"minutes":545,"goals":1,"assists":2,"sources":["https://confluence.statbunker.com/competitions/PlayerStandings?comp_id=601"],"reason":"우측 폭과 수비 가담, 토너먼트 실질 출전.","tier":"B+","rank":13,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-roma-stephanelshaarawy","club":"roma","name":"Stephan El Shaarawy","nameOriginal":"Stephan El Shaarawy","nameKo":"스테판 엘 샤라위","born":"1992-10-27","position":"LW","role":"backup","appearances":10,"minutes":359,"goals":2,"assists":2,"sources":["https://www.fotmob.com/en-GB/leagues/42/stats/season/11542/players/mins_played/champions-league-players"],"reason":"왼쪽 공격 로테이션, 첼시전 멀티골.","tier":"B+","rank":18,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-barcelona-nelsonsemedo","club":"barcelona","name":"Nélson Semedo","nameOriginal":"Nélson Semedo","nameKo":"넬송 세메두","born":"1993-11-16","position":"RB","role":"backup","appearances":7,"minutes":625,"goals":0,"assists":0,"sources":["https://fbref.com/en/squads/206d90db/2017-2018/c8/Barcelona-Stats-Champions-League"],"reason":"7선발 우측 풀백; 세르지 로베르토와 슬롯 공유.","tier":"A-","rank":8,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-barcelona-paulinho","club":"barcelona","name":"Paulinho","nameOriginal":"Paulinho","nameKo":"파울리뉴","born":"1988-07-25","position":"CM","role":"backup","appearances":9,"minutes":401,"goals":0,"assists":null,"sources":["https://www.fotmob.com/en-GB/leagues/42/stats/season/11542/players/mins_played/champions-league-players"],"reason":"중앙 미드필더 로테이션. 도움 미확인.","tier":"B+","rank":27,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+{"id":"ucl-2017-18-liverpool-alexoxladechamberlain","club":"liverpool","name":"Alex Oxlade-Chamberlain","nameOriginal":"Alex Oxlade-Chamberlain","nameKo":"알렉스 옥슬레이드체임벌린","born":"1993-08-15","position":"CM","role":"backup","appearances":7,"minutes":320,"goals":2,"assists":0,"sources":["https://fbref.com/en/players/38c7feef/all_comps/Alex-Oxlade-Chamberlain-Stats---All-Competitions"],"reason":"4선발, 맨시티 8강 득점, 부상 전 중원 전진 역할.","tier":"B+","rank":24,"review":"approved","appearanceScope":"2017-18 UEFA Champions League group and knockout stages"}
+
+제외 선수 (기존 ID 보존이 필요한 타 데이터/역사 신원에는 영향 없음. 이 시즌 본선 평가 배열에서 제외, 0경기·0분):
+ucl-2017-18-psg-kevintrapp|Kevin Trapp|psg|0 appearances, 0 minutes; qualifier-only or nonappearance; no tier/rank
+ucl-2017-18-roma-ukaszskorupski|Łukasz Skorupski|roma|0 appearances, 0 minutes; qualifier-only or nonappearance; no tier/rank
+ucl-2017-18-liverpool-simonmignolet|Simon Mignolet|liverpool|0 appearances, 0 minutes; qualifier-only or nonappearance; no tier/rank
+ucl-2017-18-sevilla-lionelcarole|Lionel Carole|sevilla|0 appearances, 0 minutes; qualifier-only or nonappearance; no tier/rank
+
+감독 전체 확정 데이터 (기존 감독 마스터 ID, 18명; 대상 시즌 지휘 경기만; oldTier/oldRank는 비교용이며 최종 evaluations에 불필요):
+{"id":"m-club-a2e5ad4310bd6613","team":"liverpool","tier":"S","rank":1,"status":"approved","bestManager":true,"reason":"공격 3인 압박·직선 전환 및 맨시티 연속 제압, 결승까지의 기대치 초과. 로마전 리드 관리 감점에도 상대적 최고.","tactic":"4-3-3 Attacking 11회, 4-4-2 double 6 2회","matches":13,"wins":7,"draws":4,"losses":2,"oldTier":"S","oldRank":1,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-3398cf8449646112","team":"realmadrid","tier":"S","rank":2,"status":"approved","bestManager":false,"reason":"4-3-3과 다이아몬드 전환, PSG·유벤투스·바이에른 상대 대응과 결승 교체. 팀 전력 우위를 고려해 2위.","tactic":"4-3-3 Attacking 7회, 4-2-3-1 1회, 4-4-2 double 6 1회, 4-3-1-2 4회","matches":13,"wins":9,"draws":2,"losses":2,"oldTier":"S","oldRank":2,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-a70fb23cba2a9126","team":"roma","tier":"A+","rank":3,"status":"approved","bestManager":false,"reason":"첼시전 조직력, 바르셀로나전 백3 전환·높은 압박으로 역전, 준결승 진출. 리버풀 원정 공간 관리 감점.","tactic":"4-1-4-1 4회, 4-3-3 Attacking 6회, 3-5-2 flat 1회, 3-4-2-1 1회","matches":12,"wins":6,"draws":2,"losses":4,"oldTier":"A+","oldRank":3,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-4ed5b9af43f601d9","team":"bayern","tier":"A+","rank":4,"status":"approved","bestManager":false,"reason":"중도 부임 이후 7승2무1패, 압박·점유 구조 복원, 준결승에서 레알과 접전.","tactic":"4-2-3-1 2회, 4-3-3 Attacking 4회, 4-3-3 2회, 4-1-4-1 2회","matches":10,"wins":7,"draws":2,"losses":1,"oldTier":"A+","oldRank":5,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-fjelstul-151","team":"besiktas","tier":"A+","rank":5,"status":"approved","bestManager":false,"reason":"포르투·모나코·라이프치히 조에서 무패 1위, 전력 대비 공격적 4-2-3-1 성과. 바이에른전 격차.","tactic":"4-2-3-1 8회","matches":8,"wins":4,"draws":2,"losses":2,"oldTier":"A+","oldRank":4,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-8257d4707ee30e16","team":"shakhtar","tier":"A","rank":6,"status":"approved","bestManager":false,"reason":"나폴리·맨시티 홈 승리, 기술적 중원·브라질 공격진 활용; 로마와 원정 다득점 탈락.","tactic":"4-2-3-1 7회, 4-4-2 double 6 1회","matches":8,"wins":5,"draws":0,"losses":3,"oldTier":"A","oldRank":6,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-8f6fa5cf54f4eea7","team":"tottenham","tier":"A","rank":7,"status":"approved","bestManager":false,"reason":"레알·도르트문트 포함 조 무패 1위, 백3/백4 적응. 유벤투스전 리드 운영 실패.","tactic":"5-4-1 1회, 4-2-3-1 3회, 5-3-2 1회, 3-4-2-1 2회, 4-3-3 Attacking 1회","matches":8,"wins":5,"draws":2,"losses":1,"oldTier":"A","oldRank":7,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-8f6d8e181813fa07","team":"basel","tier":"A-","rank":8,"status":"approved","bestManager":false,"reason":"5승3패로 자원 대비 초과 성과, 맨유와 맨시티 원정 승리, 밀집 수비·전환. 맨시티 홈 대패.","tactic":"5-4-1 6회, 3-4-3 2회","matches":8,"wins":5,"draws":0,"losses":3,"oldTier":"B+","oldRank":10,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-5f099aa04d24b865","team":"juventus","tier":"A-","rank":9,"status":"approved","bestManager":false,"reason":"토트넘 원정 교체·측면 활용, 레알 원정 반격. 홈 대패와 수비 불안정.","tactic":"4-2-3-1 6회, 4-4-2 Diamond 1회, 4-4-2 1회, 4-3-3 Attacking 1회","matches":10,"wins":5,"draws":3,"losses":2,"oldTier":"A","oldRank":8,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-0cd8e948df55f6bc","team":"sevilla","tier":"A-","rank":10,"status":"approved","bestManager":false,"reason":"4경기에서 맨유 원정 벤예데르 교체 효과, 바이에른과 접전. 짧은 지휘 표본.","tactic":"4-2-3-1 4회","matches":4,"wins":1,"draws":2,"losses":1,"oldTier":"A","oldRank":9,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-5df32d8787b852d4","team":"barcelona","tier":"B+","rank":11,"status":"approved","bestManager":false,"reason":"조별리그 무패 및 첼시 제압, 로마 원정에서 압박·리드 관리 실패.","tactic":"4-3-3 Attacking 3회, 4-4-2 double 6 4회, 4-3-3 1회, 4-4-2 2회","matches":10,"wins":6,"draws":3,"losses":1,"oldTier":"B+","oldRank":11,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-3870b7abfbd3d914","team":"mancity","tier":"B+","rank":12,"status":"approved","bestManager":false,"reason":"점유와 하프스페이스 활용, 조별리그·바젤전 강점. 리버풀 압박 대응과 전환 수비 실패.","tactic":"4-4-2 1회, 4-3-3 Attacking 7회, 3-4-2-1 1회, 3-4-3 Diamond 1회","matches":10,"wins":6,"draws":0,"losses":4,"oldTier":"B+","oldRank":12,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-f93791d7b95a6fbe","team":"porto","tier":"B","rank":13,"status":"approved","bestManager":false,"reason":"경쟁적 조에서 16강, 전방 듀오와 풀백 활용. 리버풀 홈 대패.","tactic":"4-4-2 1회, 4-2-3-1 4회, 4-4-2 double 6 1회, 4-5-1 1회, 4-3-3 Attacking 1회","matches":8,"wins":3,"draws":2,"losses":3,"oldTier":"B","oldRank":14,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-4770499b6bde5b87","team":"chelsea","tier":"B","rank":14,"status":"approved","bestManager":false,"reason":"아틀레티코 원정 승리 및 바르셀로나 홈 경쟁력, 로마·바르셀로나 원정 수비 한계.","tactic":"3-4-2-1 6회, 3-5-2 flat 2회","matches":8,"wins":3,"draws":3,"losses":2,"oldTier":"B","oldRank":15,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-50b884e5b810bd36","team":"sevilla","tier":"B","rank":15,"status":"approved","bestManager":false,"reason":"리버풀전 반격, 스파르타크전 대패 등 일관성 부족. 대행 경기 제외.","tactic":"4-2-3-1 2회, 4-3-3 Attacking 1회, 4-3-3 Defending 1회","matches":4,"wins":1,"draws":2,"losses":1,"oldTier":"B+","oldRank":13,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-35634173c3db28c9","team":"psg","tier":"B-","rank":16,"status":"approved","bestManager":false,"reason":"조별리그 공격 생산성은 우수하나 레알 2경기 패배, 중원·수비 균형과 기대치 대비 감점.","tactic":"4-3-3 Attacking 8회","matches":8,"wins":5,"draws":0,"losses":3,"oldTier":"B-","oldRank":16,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-b66b6977e5e3ad7d","team":"manutd","tier":"B-","rank":17,"status":"approved","bestManager":false,"reason":"조별 안정적 수비와 결과, 세비야 상대 창출력 부족 및 홈 탈락으로 기대치 하회.","tactic":"4-2-3-1 3회, 3-4-2-1 1회, 4-3-3 Attacking 1회, 3-4-1-2 1회, 4-1-4-1 2회","matches":8,"wins":5,"draws":1,"losses":2,"oldTier":"B-","oldRank":17,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+{"id":"m-club-c00fa57f15411785","team":"bayern","tier":"B-","rank":18,"status":"approved","bestManager":false,"reason":"안더레흐트 승리·PSG 원정 패배, 2경기 표본으로 극단적인 평가 지양.","tactic":"4-2-3-1 1회, 4-3-3 Attacking 1회","matches":2,"wins":1,"draws":0,"losses":1,"oldTier":"B-","oldRank":18,"sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json"]}
+감독 단기 대행 제외 (기존 매치 attribution 보존):
+{"id":"m-ucl-historical-kisluk","team":"sevilla","matches":1,"category":"temporary_assignment","reason":"단기 임시·대리 지휘: 독립 감독 평가 대상 제외.","sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/main/data/ucl-2017-18.json","https://www.uefa.com/uefachampionsleague/match/2021603--sevilla-vs-maribor/"]}
+{"id":"m-ucl-historical-marcucci","team":"sevilla","matches":1,"category":"temporary_assignment","reason":"단기 임시·대리 지휘: 독립 감독 평가 대상 제외.","sources":["https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/","https://github.com/wjdduddlf112/footballarch/blob/main/data/ucl-2017-18.json","https://www.rtve.es/deportes/20171205/marcucci-historia-este-club-no-permitiria-no-salir-a-ganar/1643001.shtml"]}
+
+대표 포메이션: 4-3-3. Best XI 확정 (position=전술 슬롯, primaryPosition=실제 평가 주 포지션):
+{"position":"GK","playerId":"ucl-2017-18-realmadrid-keylornavas","primaryPosition":"GK","tier":"A+","rank":1,"status":"approved"}
+{"position":"RB","playerId":"ucl-2017-18-bayern-joshuakimmich","primaryPosition":"RB","tier":"A+","rank":1,"status":"approved"}
+{"position":"CB","playerId":"ucl-2017-18-realmadrid-sergioramos","primaryPosition":"CB","tier":"S","rank":1,"status":"approved"}
+{"position":"CB","playerId":"ucl-2017-18-realmadrid-raphaelvarane","primaryPosition":"CB","tier":"A+","rank":2,"status":"approved"}
+{"position":"LB","playerId":"ucl-2017-18-realmadrid-marcelo","primaryPosition":"LB","tier":"S","rank":1,"status":"approved"}
+{"position":"DM","playerId":"ucl-2017-18-realmadrid-casemiro","primaryPosition":"DM","tier":"A+","rank":1,"status":"approved"}
+{"position":"CM","playerId":"ucl-2017-18-realmadrid-lukamodric","primaryPosition":"CM","tier":"S","rank":1,"status":"approved"}
+{"position":"CM","playerId":"ucl-2017-18-realmadrid-tonikroos","primaryPosition":"CM","tier":"S","rank":2,"status":"approved"}
+{"position":"LW","playerId":"ucl-2017-18-realmadrid-cristianoronaldo","primaryPosition":"ST","tier":"S","rank":1,"status":"approved"}
+{"position":"RW","playerId":"ucl-2017-18-liverpool-mohamedsalah","primaryPosition":"RW","tier":"S","rank":2,"status":"approved"}
+{"position":"ST","playerId":"ucl-2017-18-barcelona-lionelmessi","primaryPosition":"RW","tier":"S","rank":1,"status":"approved"}
+전술: 나바스; 키미히-라모스-바란-마르셀루; 카세미루 수비형 앵커, 모드리치·크로스의 전개; 호날두 좌측 인사이드 포워드, 메시 가짜 9번(중앙 연계와 창조), 살라 우측 인사이드 포워드. 호날두와 메시의 시즌 주 포지션은 각각 ST/RW 유지. 같은 선수 중복 없음. 대회에서 널리 쓰인 4-3-3의 전술적 재배치로 동시대 최상위 공격수 세 명을 공존시킴. 순위 1위 기계적 선정이 아님. 키미히의 당해 공격 기여, 카르바할의 과거 2시즌 우수성 모두 반영하되 키미히 우선. 판데이크는 6경기 토너먼트 영향력, 바란은 11경기와 직전 지속성. 크로스의 3시즌 누적 경기 운영을 데 브라위너보다 우선. 알리송은 샤흐타르전 선방과 당해 경기력 우수하나 나바스는 3시즌 안정성 및 토너먼트 실전으로 근소 우위.
+Best Manager: m-club-a2e5ad4310bd6613|Jürgen Klopp|S|rank 1|liverpool
+
+Competition Top Class 최종 120명 (S/A+/A/A-), 신규 진입 11, 이탈 12. 기존 후보 자격이 아닌 전체 최종 포지션/티어/순위 기준. World Collection에는 아래 UCL source-reference 변경만 반영한다.
+Top Class 전체 ID:
+ucl-2017-18-realmadrid-keylornavas|GK|A+|1
+ucl-2017-18-roma-alissonbecker|GK|A+|2
+ucl-2017-18-barcelona-marcandreterstegen|GK|A+|3
+ucl-2017-18-juventus-gianluigibuffon|GK|A+|4
+ucl-2017-18-mancity-ederson|GK|A|5
+ucl-2017-18-manutd-daviddegea|GK|A|6
+ucl-2017-18-chelsea-thibautcourtois|GK|A|7
+ucl-2017-18-tottenham-hugolloris|GK|A|8
+ucl-2017-18-psg-alphonseareola|GK|A|9
+ucl-2017-18-bayern-svenulreich|GK|A-|10
+ucl-2017-18-realmadrid-sergioramos|CB|S|1
+ucl-2017-18-realmadrid-raphaelvarane|CB|A+|2
+ucl-2017-18-juventus-giorgiochiellini|CB|A+|3
+ucl-2017-18-bayern-matshummels|CB|A+|4
+ucl-2017-18-liverpool-virgilvandijk|CB|A|5
+ucl-2017-18-barcelona-gerardpique|CB|A|6
+ucl-2017-18-tottenham-janvertonghen|CB|A|7
+ucl-2017-18-psg-thiagosilva|CB|A|8
+ucl-2017-18-barcelona-samuelumtiti|CB|A|9
+ucl-2017-18-psg-marquinhos|CB|A|10
+ucl-2017-18-chelsea-cesarazpilicueta|CB|A|11
+ucl-2017-18-roma-kostasmanolas|CB|A|12
+ucl-2017-18-roma-federicofazio|CB|A|13
+ucl-2017-18-mancity-nicolasotamendi|CB|A|14
+ucl-2017-18-bayern-jeromeboateng|CB|A-|15
+ucl-2017-18-besiktas-pepe|CB|A-|16
+ucl-2017-18-sevilla-clementlenglet|CB|A-|17
+ucl-2017-18-tottenham-davinsonsanchez|CB|A-|18
+ucl-2017-18-juventus-medhibenatia|CB|A-|19
+ucl-2017-18-manutd-chrissmalling|CB|A-|20
+ucl-2017-18-basel-manuelakanji|CB|A-|21
+ucl-2017-18-realmadrid-marcelo|LB|S|1
+ucl-2017-18-barcelona-jordialba|LB|A+|2
+ucl-2017-18-roma-aleksandarkolarov|LB|A+|3
+ucl-2017-18-bayern-davidalaba|LB|A|4
+ucl-2017-18-juventus-alexsandro|LB|A|5
+ucl-2017-18-liverpool-andrewrobertson|LB|A-|6
+ucl-2017-18-porto-alextelles|LB|A-|7
+ucl-2017-18-chelsea-marcosalonso|LB|A-|8
+ucl-2017-18-shakhtar-ismaily|LB|A-|9
+ucl-2017-18-bayern-joshuakimmich|RB|A+|1
+ucl-2017-18-realmadrid-danicarvajal|RB|A+|2
+ucl-2017-18-psg-danialves|RB|A|3
+ucl-2017-18-mancity-kylewalker|RB|A|4
+ucl-2017-18-liverpool-trentalexanderarnold|RB|A-|5
+ucl-2017-18-basel-michaellang|RB|A-|6
+ucl-2017-18-barcelona-sergiroberto|RB|A-|7
+ucl-2017-18-barcelona-nelsonsemedo|RB|A-|8
+ucl-2017-18-realmadrid-casemiro|DM|A+|1
+ucl-2017-18-barcelona-sergiobusquets|DM|A+|2
+ucl-2017-18-juventus-miralempjanic|DM|A+|3
+ucl-2017-18-mancity-fernandinho|DM|A|4
+ucl-2017-18-chelsea-ngolokante|DM|A|5
+ucl-2017-18-bayern-javimartinez|DM|A|6
+ucl-2017-18-manutd-nemanjamatic|DM|A-|7
+ucl-2017-18-psg-adrienrabiot|DM|A-|8
+ucl-2017-18-liverpool-jordanhenderson|DM|A-|9
+ucl-2017-18-sevilla-stevennzonzi|DM|A-|10
+ucl-2017-18-porto-danilopereira|DM|A-|11
+ucl-2017-18-roma-danielederossi|DM|A-|12
+ucl-2017-18-realmadrid-lukamodric|CM|S|1
+ucl-2017-18-realmadrid-tonikroos|CM|S|2
+ucl-2017-18-mancity-kevindebruyne|CM|A+|3
+ucl-2017-18-liverpool-jamesmilner|CM|A+|4
+ucl-2017-18-barcelona-ivanrakitic|CM|A|5
+ucl-2017-18-sevilla-everbanega|CM|A|6
+ucl-2017-18-psg-marcoverratti|CM|A|7
+ucl-2017-18-mancity-davidsilva|CM|A|8
+ucl-2017-18-roma-radjanainggolan|CM|A|9
+ucl-2017-18-liverpool-philippecoutinho|CM|A|10
+ucl-2017-18-barcelona-andresiniesta|CM|A|11
+ucl-2017-18-bayern-thiagoalcantara|CM|A|12
+ucl-2017-18-shakhtar-fred|CM|A-|13
+ucl-2017-18-liverpool-georginiowijnaldum|CM|A-|14
+ucl-2017-18-juventus-samikhedira|CM|A-|15
+ucl-2017-18-tottenham-mousadembele|CM|A-|16
+ucl-2017-18-mancity-ilkaygundogan|CM|A-|17
+ucl-2017-18-roma-kevinstrootman|CM|A-|18
+ucl-2017-18-bayern-jamesrodriguez|CAM|A+|1
+ucl-2017-18-tottenham-christianeriksen|CAM|A|2
+ucl-2017-18-realmadrid-isco|CAM|A|3
+ucl-2017-18-besiktas-talisca|CAM|A|4
+ucl-2017-18-tottenham-delealli|CAM|A-|5
+ucl-2017-18-juventus-paulodybala|CAM|A-|6
+ucl-2017-18-shakhtar-taison|CAM|A-|7
+ucl-2017-18-psg-neymar|LW|A+|1
+ucl-2017-18-liverpool-sadiomane|LW|A+|2
+ucl-2017-18-chelsea-edenhazard|LW|A|3
+ucl-2017-18-juventus-mariomandzukic|LW|A|4
+ucl-2017-18-mancity-leroysane|LW|A|5
+ucl-2017-18-tottenham-sonheungmin|LW|A|6
+ucl-2017-18-basel-mohamedelyounoussi|LW|A-|7
+ucl-2017-18-shakhtar-bernard|LW|A-|8
+ucl-2017-18-bayern-franckribery|LW|A-|9
+ucl-2017-18-roma-diegoperotti|LW|A-|10
+ucl-2017-18-barcelona-lionelmessi|RW|S|1
+ucl-2017-18-liverpool-mohamedsalah|RW|S|2
+ucl-2017-18-psg-kylianmbappe|RW|A+|3
+ucl-2017-18-bayern-thomasmuller|RW|A|4
+ucl-2017-18-mancity-raheemsterling|RW|A|5
+ucl-2017-18-bayern-arjenrobben|RW|A-|6
+ucl-2017-18-realmadrid-garethbale|RW|A-|7
+ucl-2017-18-besiktas-ricardoquaresma|RW|A-|8
+ucl-2017-18-chelsea-willian|RW|A-|9
+ucl-2017-18-shakhtar-marlos|RW|A-|10
+ucl-2017-18-realmadrid-cristianoronaldo|ST|S|1
+ucl-2017-18-liverpool-robertofirmino|ST|S|2
+ucl-2017-18-roma-edindzeko|ST|A+|3
+ucl-2017-18-tottenham-harrykane|ST|A+|4
+ucl-2017-18-bayern-robertlewandowski|ST|A+|5
+ucl-2017-18-psg-edinsoncavani|ST|A+|6
+ucl-2017-18-sevilla-wissambenyedder|ST|A|7
+ucl-2017-18-juventus-gonzalohiguain|ST|A|8
+ucl-2017-18-realmadrid-karimbenzema|ST|A|9
+ucl-2017-18-mancity-sergioaguero|ST|A|10
+ucl-2017-18-barcelona-luissuarez|ST|A|11
+ucl-2017-18-manutd-romelulukaku|ST|A|12
+ucl-2017-18-porto-vincentaboubakar|ST|A-|13
+ucl-2017-18-besiktas-cenktosun|ST|A-|14
+ucl-2017-18-mancity-gabrieljesus|ST|A-|15
+Top Class 진입:
+ucl-2017-18-bayern-svenulreich|B+ -> A-
+ucl-2017-18-basel-manuelakanji|B+ -> A-
+ucl-2017-18-barcelona-nelsonsemedo|new -> A-
+ucl-2017-18-liverpool-jordanhenderson|B+ -> A-
+ucl-2017-18-roma-danielederossi|B+ -> A-
+ucl-2017-18-liverpool-philippecoutinho|new -> A
+ucl-2017-18-liverpool-georginiowijnaldum|B+ -> A-
+ucl-2017-18-roma-kevinstrootman|B+ -> A-
+ucl-2017-18-bayern-franckribery|B+ -> A-
+ucl-2017-18-roma-diegoperotti|B+ -> A-
+ucl-2017-18-bayern-arjenrobben|new -> A-
+Top Class 이탈:
+ucl-2017-18-juventus-wojciechszczesny|A -> B-
+ucl-2017-18-chelsea-andreaschristensen|A- -> B+
+ucl-2017-18-shakhtar-yaroslavrakitskiy|A- -> B+
+ucl-2017-18-psg-presnelkimpembe|A -> B
+ucl-2017-18-tottenham-bendavies|A- -> B+
+ucl-2017-18-mancity-fabiandelph|A- -> B+
+ucl-2017-18-juventus-blaisematuidi|A -> B+
+ucl-2017-18-manutd-paulpogba|A- -> B+
+ucl-2017-18-juventus-douglascosta|A- -> B+
+ucl-2017-18-psg-angeldimaria|A- -> B+
+ucl-2017-18-roma-cengizunder|A- -> B+
+ucl-2017-18-basel-dimitrioberlin|A- -> B+
+World Collection 후보 출처 자격 sync records (worldId null은 자동 생성/추측 금지, canonical master 및 출생일 대조 후 동일인 연결; 타 대회 출처가 남으면 후보 삭제 금지; 기존 World Class, World Best XI, Hall of Fame, 세계 감독 평가 보존. 기존 평가와 연계 상태가 충돌하면 pendingCompetitionCandidateSync.ucl-2017-18에 정확한 source-reference 상태만 기록하고 통합 평가 수정 금지):
+{"sourceId":"ucl-2017-18-realmadrid-keylornavas","nameOriginal":"Keylor Navas","born":"1986-12-15","club":"realmadrid","position":"GK","competitionTier":"A+","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-keylornavas-1986-12-15","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-alissonbecker","nameOriginal":"Alisson Becker","born":"1992-10-02","club":"roma","position":"GK","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-alissonbecker-1992-10-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-marcandreterstegen","nameOriginal":"Marc-André ter Stegen","born":"1992-04-30","club":"barcelona","position":"GK","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-marcandreterstegen-1992-04-30","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-gianluigibuffon","nameOriginal":"Gianluigi Buffon","born":"1978-01-28","club":"juventus","position":"GK","competitionTier":"A+","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-gianluigibuffon-1978-01-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-ederson","nameOriginal":"Ederson","born":"1993-08-17","club":"mancity","position":"GK","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-ederson-1993-08-17","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-manutd-daviddegea","nameOriginal":"David de Gea","born":"1990-11-07","club":"manutd","position":"GK","competitionTier":"A","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-daviddegea-1990-11-07","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-thibautcourtois","nameOriginal":"Thibaut Courtois","born":"1992-05-11","club":"chelsea","position":"GK","competitionTier":"A","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":"world-thibautcourtois-1992-05-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-hugolloris","nameOriginal":"Hugo Lloris","born":"1986-12-26","club":"tottenham","position":"GK","competitionTier":"A","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-alphonseareola","nameOriginal":"Alphonse Areola","born":"1993-02-27","club":"psg","position":"GK","competitionTier":"A","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-svenulreich","nameOriginal":"Sven Ulreich","born":"1988-08-03","club":"bayern","position":"GK","competitionTier":"A-","competitionRank":10,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-wojciechszczesny","nameOriginal":"Wojciech Szczęsny","born":"1990-04-18","club":"juventus","position":"GK","competitionTier":"B-","competitionRank":18,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-sergioramos","nameOriginal":"Sergio Ramos","born":"1986-03-30","club":"realmadrid","position":"CB","competitionTier":"S","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-sergioramos-1986-03-30","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-raphaelvarane","nameOriginal":"Raphaël Varane","born":"1993-04-25","club":"realmadrid","position":"CB","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-raphaelvarane-1993-04-25","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-giorgiochiellini","nameOriginal":"Giorgio Chiellini","born":"1984-08-14","club":"juventus","position":"CB","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-giorgiochiellini-1984-08-14","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-matshummels","nameOriginal":"Mats Hummels","born":"1988-12-16","club":"bayern","position":"CB","competitionTier":"A+","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-matshummels-1988-12-16","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-virgilvandijk","nameOriginal":"Virgil van Dijk","born":"1991-07-08","club":"liverpool","position":"CB","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-virgilvandijk-1991-07-08","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-gerardpique","nameOriginal":"Gerard Piqué","born":"1987-02-02","club":"barcelona","position":"CB","competitionTier":"A","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-gerardpique-1987-02-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-janvertonghen","nameOriginal":"Jan Vertonghen","born":"1987-04-24","club":"tottenham","position":"CB","competitionTier":"A","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":"world-janvertonghen-1987-04-24","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-thiagosilva","nameOriginal":"Thiago Silva","born":"1984-09-22","club":"psg","position":"CB","competitionTier":"A","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":"world-thiagosilva-1984-09-22","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-samuelumtiti","nameOriginal":"Samuel Umtiti","born":"1993-11-14","club":"barcelona","position":"CB","competitionTier":"A","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":"world-samuelumtiti-1993-11-14","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-marquinhos","nameOriginal":"Marquinhos","born":"1994-05-14","club":"psg","position":"CB","competitionTier":"A","competitionRank":10,"qualified":true,"previouslyQualified":true,"worldId":"world-marquinhos-1994-05-14","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-cesarazpilicueta","nameOriginal":"César Azpilicueta","born":"1989-08-28","club":"chelsea","position":"CB","competitionTier":"A","competitionRank":11,"qualified":true,"previouslyQualified":true,"worldId":"world-cesarazpilicueta-1989-08-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-kostasmanolas","nameOriginal":"Kostas Manolas","born":"1991-06-14","club":"roma","position":"CB","competitionTier":"A","competitionRank":12,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-federicofazio","nameOriginal":"Federico Fazio","born":"1987-03-17","club":"roma","position":"CB","competitionTier":"A","competitionRank":13,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-nicolasotamendi","nameOriginal":"Nicolás Otamendi","born":"1988-02-12","club":"mancity","position":"CB","competitionTier":"A","competitionRank":14,"qualified":true,"previouslyQualified":true,"worldId":"world-nicolasotamendi-1988-02-12","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-jeromeboateng","nameOriginal":"Jérôme Boateng","born":"1988-09-03","club":"bayern","position":"CB","competitionTier":"A-","competitionRank":15,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-besiktas-pepe","nameOriginal":"Pepe","born":"1983-02-26","club":"besiktas","position":"CB","competitionTier":"A-","competitionRank":16,"qualified":true,"previouslyQualified":true,"worldId":"world-pepe-1983-02-26","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-sevilla-clementlenglet","nameOriginal":"Clément Lenglet","born":"1995-06-17","club":"sevilla","position":"CB","competitionTier":"A-","competitionRank":17,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-davinsonsanchez","nameOriginal":"Davinson Sánchez","born":"1996-06-12","club":"tottenham","position":"CB","competitionTier":"A-","competitionRank":18,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-medhibenatia","nameOriginal":"Medhi Benatia","born":"1987-04-17","club":"juventus","position":"CB","competitionTier":"A-","competitionRank":19,"qualified":true,"previouslyQualified":true,"worldId":"world-medhibenatia-1987-04-17","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-manutd-chrissmalling","nameOriginal":"Chris Smalling","born":"1989-11-22","club":"manutd","position":"CB","competitionTier":"A-","competitionRank":20,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-basel-manuelakanji","nameOriginal":"Manuel Akanji","born":"1995-07-19","club":"basel","position":"CB","competitionTier":"A-","competitionRank":21,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-andreaschristensen","nameOriginal":"Andreas Christensen","born":"1996-04-10","club":"chelsea","position":"CB","competitionTier":"B+","competitionRank":23,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-yaroslavrakitskiy","nameOriginal":"Yaroslav Rakitskiy","born":"1989-08-03","club":"shakhtar","position":"CB","competitionTier":"B+","competitionRank":24,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-presnelkimpembe","nameOriginal":"Presnel Kimpembe","born":"1995-08-13","club":"psg","position":"CB","competitionTier":"B","competitionRank":37,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-marcelo","nameOriginal":"Marcelo","born":"1988-05-12","club":"realmadrid","position":"LB","competitionTier":"S","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-marcelo-1988-05-12","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-jordialba","nameOriginal":"Jordi Alba","born":"1989-03-21","club":"barcelona","position":"LB","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-jordialba-1989-03-21","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-aleksandarkolarov","nameOriginal":"Aleksandar Kolarov","born":"1985-11-10","club":"roma","position":"LB","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-davidalaba","nameOriginal":"David Alaba","born":"1992-06-24","club":"bayern","position":"LB","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-davidalaba-1992-06-24","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-alexsandro","nameOriginal":"Alex Sandro","born":"1991-01-26","club":"juventus","position":"LB","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-alexsandro-1991-01-26","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-andrewrobertson","nameOriginal":"Andrew Robertson","born":"1994-03-11","club":"liverpool","position":"LB","competitionTier":"A-","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-andrewrobertson-1994-03-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-porto-alextelles","nameOriginal":"Alex Telles","born":"1992-12-15","club":"porto","position":"LB","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-marcosalonso","nameOriginal":"Marcos Alonso","born":"1990-12-28","club":"chelsea","position":"LB","competitionTier":"A-","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":"world-marcosalonso-1990-12-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-ismaily","nameOriginal":"Ismaily","born":"1990-01-11","club":"shakhtar","position":"LB","competitionTier":"A-","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-bendavies","nameOriginal":"Ben Davies","born":"1993-04-24","club":"tottenham","position":"LB","competitionTier":"B+","competitionRank":10,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-fabiandelph","nameOriginal":"Fabian Delph","born":"1989-11-21","club":"mancity","position":"LB","competitionTier":"B+","competitionRank":11,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-joshuakimmich","nameOriginal":"Joshua Kimmich","born":"1995-02-08","club":"bayern","position":"RB","competitionTier":"A+","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-joshuakimmich-1995-02-08","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-danicarvajal","nameOriginal":"Dani Carvajal","born":"1992-01-11","club":"realmadrid","position":"RB","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-danicarvajal-1992-01-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-danialves","nameOriginal":"Dani Alves","born":"1983-05-06","club":"psg","position":"RB","competitionTier":"A","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-danialves-1983-05-06","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-kylewalker","nameOriginal":"Kyle Walker","born":"1990-05-28","club":"mancity","position":"RB","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-kylewalker-1990-05-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-trentalexanderarnold","nameOriginal":"Trent Alexander-Arnold","born":"1998-10-07","club":"liverpool","position":"RB","competitionTier":"A-","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-trentalexanderarnold-1998-10-07","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-basel-michaellang","nameOriginal":"Michael Lang","born":"1991-02-08","club":"basel","position":"RB","competitionTier":"A-","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-sergiroberto","nameOriginal":"Sergi Roberto","born":"1992-02-07","club":"barcelona","position":"RB","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-nelsonsemedo","nameOriginal":"Nélson Semedo","born":"1993-11-16","club":"barcelona","position":"RB","competitionTier":"A-","competitionRank":8,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-casemiro","nameOriginal":"Casemiro","born":"1992-02-23","club":"realmadrid","position":"DM","competitionTier":"A+","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-casemiro-1992-02-23","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-sergiobusquets","nameOriginal":"Sergio Busquets","born":"1988-07-16","club":"barcelona","position":"DM","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-sergiobusquets-1988-07-16","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-miralempjanic","nameOriginal":"Miralem Pjanić","born":"1990-04-02","club":"juventus","position":"DM","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-miralempjanic-1990-04-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-fernandinho","nameOriginal":"Fernandinho","born":"1985-05-04","club":"mancity","position":"DM","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-fernandinho-1985-05-04","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-ngolokante","nameOriginal":"N'Golo Kanté","born":"1991-03-29","club":"chelsea","position":"DM","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-ngolokante-1991-03-29","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-javimartinez","nameOriginal":"Javi Martínez","born":"1988-09-02","club":"bayern","position":"DM","competitionTier":"A","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-javimartinez-1988-09-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-manutd-nemanjamatic","nameOriginal":"Nemanja Matić","born":"1988-08-01","club":"manutd","position":"DM","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":"world-nemanjamatic-1988-08-01","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-adrienrabiot","nameOriginal":"Adrien Rabiot","born":"1995-04-03","club":"psg","position":"DM","competitionTier":"A-","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-jordanhenderson","nameOriginal":"Jordan Henderson","born":"1990-06-17","club":"liverpool","position":"DM","competitionTier":"A-","competitionRank":9,"qualified":true,"previouslyQualified":false,"worldId":"world-jordanhenderson-1990-06-17","action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-sevilla-stevennzonzi","nameOriginal":"Steven Nzonzi","born":"1988-12-15","club":"sevilla","position":"DM","competitionTier":"A-","competitionRank":10,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-porto-danilopereira","nameOriginal":"Danilo Pereira","born":"1991-09-09","club":"porto","position":"DM","competitionTier":"A-","competitionRank":11,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-danielederossi","nameOriginal":"Daniele De Rossi","born":"1983-07-24","club":"roma","position":"DM","competitionTier":"A-","competitionRank":12,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-lukamodric","nameOriginal":"Luka Modrić","born":"1985-09-09","club":"realmadrid","position":"CM","competitionTier":"S","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-lukamodric-1985-09-09","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-tonikroos","nameOriginal":"Toni Kroos","born":"1990-01-04","club":"realmadrid","position":"CM","competitionTier":"S","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-tonikroos-1990-01-04","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-kevindebruyne","nameOriginal":"Kevin De Bruyne","born":"1991-06-28","club":"mancity","position":"CM","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-kevindebruyne-1991-06-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-jamesmilner","nameOriginal":"James Milner","born":"1986-01-04","club":"liverpool","position":"CM","competitionTier":"A+","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-jamesmilner-1986-01-04","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-ivanrakitic","nameOriginal":"Ivan Rakitić","born":"1988-03-10","club":"barcelona","position":"CM","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-ivanrakitic-1988-03-10","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-sevilla-everbanega","nameOriginal":"Éver Banega","born":"1988-06-29","club":"sevilla","position":"CM","competitionTier":"A","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-marcoverratti","nameOriginal":"Marco Verratti","born":"1992-11-05","club":"psg","position":"CM","competitionTier":"A","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-davidsilva","nameOriginal":"David Silva","born":"1986-01-08","club":"mancity","position":"CM","competitionTier":"A","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":"world-davidsilva-1986-01-08","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-radjanainggolan","nameOriginal":"Radja Nainggolan","born":"1988-05-04","club":"roma","position":"CM","competitionTier":"A","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":"world-radjanainggolan-1988-05-04","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-philippecoutinho","nameOriginal":"Philippe Coutinho","born":"1992-06-12","club":"liverpool","position":"CM","competitionTier":"A","competitionRank":10,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-andresiniesta","nameOriginal":"Andrés Iniesta","born":"1984-05-11","club":"barcelona","position":"CM","competitionTier":"A","competitionRank":11,"qualified":true,"previouslyQualified":true,"worldId":"world-andresiniesta-1984-05-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-thiagoalcantara","nameOriginal":"Thiago Alcântara","born":"1991-04-11","club":"bayern","position":"CM","competitionTier":"A","competitionRank":12,"qualified":true,"previouslyQualified":true,"worldId":"world-thiagoalcantara-1991-04-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-fred","nameOriginal":"Fred","born":"1993-03-05","club":"shakhtar","position":"CM","competitionTier":"A-","competitionRank":13,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-georginiowijnaldum","nameOriginal":"Georginio Wijnaldum","born":"1990-11-11","club":"liverpool","position":"CM","competitionTier":"A-","competitionRank":14,"qualified":true,"previouslyQualified":false,"worldId":"world-georginiowijnaldum-1990-11-11","action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-samikhedira","nameOriginal":"Sami Khedira","born":"1987-04-04","club":"juventus","position":"CM","competitionTier":"A-","competitionRank":15,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-mousadembele","nameOriginal":"Mousa Dembélé","born":"1987-07-16","club":"tottenham","position":"CM","competitionTier":"A-","competitionRank":16,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-ilkaygundogan","nameOriginal":"İlkay Gündoğan","born":"1990-10-24","club":"mancity","position":"CM","competitionTier":"A-","competitionRank":17,"qualified":true,"previouslyQualified":true,"worldId":"world-ilkaygundogan-1990-10-24","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-kevinstrootman","nameOriginal":"Kevin Strootman","born":"1990-02-13","club":"roma","position":"CM","competitionTier":"A-","competitionRank":18,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-blaisematuidi","nameOriginal":"Blaise Matuidi","born":"1987-04-09","club":"juventus","position":"CM","competitionTier":"B+","competitionRank":20,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-manutd-paulpogba","nameOriginal":"Paul Pogba","born":"1993-03-15","club":"manutd","position":"CM","competitionTier":"B+","competitionRank":22,"qualified":false,"previouslyQualified":true,"worldId":"world-paulpogba-1993-03-15","action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-jamesrodriguez","nameOriginal":"James Rodríguez","born":"1991-07-12","club":"bayern","position":"CAM","competitionTier":"A+","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-jamesrodriguez-1991-07-12","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-christianeriksen","nameOriginal":"Christian Eriksen","born":"1992-02-14","club":"tottenham","position":"CAM","competitionTier":"A","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-christianeriksen-1992-02-14","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-isco","nameOriginal":"Isco","born":"1992-04-21","club":"realmadrid","position":"CAM","competitionTier":"A","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-besiktas-talisca","nameOriginal":"Talisca","born":"1994-02-01","club":"besiktas","position":"CAM","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-delealli","nameOriginal":"Dele Alli","born":"1996-04-11","club":"tottenham","position":"CAM","competitionTier":"A-","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-delealli-1996-04-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-paulodybala","nameOriginal":"Paulo Dybala","born":"1993-11-15","club":"juventus","position":"CAM","competitionTier":"A-","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-paulodybala-1993-11-15","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-taison","nameOriginal":"Taison","born":"1988-01-13","club":"shakhtar","position":"CAM","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-neymar","nameOriginal":"Neymar","born":"1992-02-05","club":"psg","position":"LW","competitionTier":"A+","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-neymar-1992-02-05","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-sadiomane","nameOriginal":"Sadio Mané","born":"1992-04-10","club":"liverpool","position":"LW","competitionTier":"A+","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-sadiomane-1992-04-10","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-edenhazard","nameOriginal":"Eden Hazard","born":"1991-01-07","club":"chelsea","position":"LW","competitionTier":"A","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-edenhazard-1991-01-07","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-mariomandzukic","nameOriginal":"Mario Mandžukić","born":"1986-05-21","club":"juventus","position":"LW","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-leroysane","nameOriginal":"Leroy Sané","born":"1996-01-11","club":"mancity","position":"LW","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-leroysane-1996-01-11","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-sonheungmin","nameOriginal":"Son Heung-min","born":"1992-07-08","club":"tottenham","position":"LW","competitionTier":"A","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-sonheungmin-1992-07-08","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-basel-mohamedelyounoussi","nameOriginal":"Mohamed Elyounoussi","born":"1994-08-04","club":"basel","position":"LW","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-bernard","nameOriginal":"Bernard","born":"1992-09-08","club":"shakhtar","position":"LW","competitionTier":"A-","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-franckribery","nameOriginal":"Franck Ribéry","born":"1983-04-07","club":"bayern","position":"LW","competitionTier":"A-","competitionRank":9,"qualified":true,"previouslyQualified":false,"worldId":"world-franckribery-1983-04-07","action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-diegoperotti","nameOriginal":"Diego Perotti","born":"1988-07-26","club":"roma","position":"LW","competitionTier":"A-","competitionRank":10,"qualified":true,"previouslyQualified":false,"worldId":null,"action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-lionelmessi","nameOriginal":"Lionel Messi","born":"1987-06-24","club":"barcelona","position":"RW","competitionTier":"S","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-lionelmessi-1987-06-24","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-mohamedsalah","nameOriginal":"Mohamed Salah","born":"1992-06-15","club":"liverpool","position":"RW","competitionTier":"S","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-mohamedsalah-1992-06-15","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-kylianmbappe","nameOriginal":"Kylian Mbappé","born":"1998-12-20","club":"psg","position":"RW","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-kylianmbappe-1998-12-20","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-thomasmuller","nameOriginal":"Thomas Müller","born":"1989-09-13","club":"bayern","position":"RW","competitionTier":"A","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-thomasmuller-1989-09-13","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-raheemsterling","nameOriginal":"Raheem Sterling","born":"1994-12-08","club":"mancity","position":"RW","competitionTier":"A","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-raheemsterling-1994-12-08","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-arjenrobben","nameOriginal":"Arjen Robben","born":"1984-01-23","club":"bayern","position":"RW","competitionTier":"A-","competitionRank":6,"qualified":true,"previouslyQualified":false,"worldId":"world-arjenrobben-1984-01-23","action":"new_eligible_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-garethbale","nameOriginal":"Gareth Bale","born":"1989-07-16","club":"realmadrid","position":"RW","competitionTier":"A-","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":"world-garethbale-1989-07-16","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-besiktas-ricardoquaresma","nameOriginal":"Ricardo Quaresma","born":"1983-09-26","club":"besiktas","position":"RW","competitionTier":"A-","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-chelsea-willian","nameOriginal":"Willian","born":"1988-08-09","club":"chelsea","position":"RW","competitionTier":"A-","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-shakhtar-marlos","nameOriginal":"Marlos","born":"1988-06-07","club":"shakhtar","position":"RW","competitionTier":"A-","competitionRank":10,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-douglascosta","nameOriginal":"Douglas Costa","born":"1990-09-14","club":"juventus","position":"RW","competitionTier":"B+","competitionRank":11,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-angeldimaria","nameOriginal":"Ángel Di María","born":"1988-02-14","club":"psg","position":"RW","competitionTier":"B+","competitionRank":12,"qualified":false,"previouslyQualified":true,"worldId":"world-angeldimaria-1988-02-14","action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-cengizunder","nameOriginal":"Cengiz Ünder","born":"1997-07-14","club":"roma","position":"RW","competitionTier":"B+","competitionRank":17,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-cristianoronaldo","nameOriginal":"Cristiano Ronaldo","born":"1985-02-05","club":"realmadrid","position":"ST","competitionTier":"S","competitionRank":1,"qualified":true,"previouslyQualified":true,"worldId":"world-cristianoronaldo-1985-02-05","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-liverpool-robertofirmino","nameOriginal":"Roberto Firmino","born":"1991-10-02","club":"liverpool","position":"ST","competitionTier":"S","competitionRank":2,"qualified":true,"previouslyQualified":true,"worldId":"world-robertofirmino-1991-10-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-roma-edindzeko","nameOriginal":"Edin Džeko","born":"1986-03-17","club":"roma","position":"ST","competitionTier":"A+","competitionRank":3,"qualified":true,"previouslyQualified":true,"worldId":"world-edindzeko-1986-03-17","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-tottenham-harrykane","nameOriginal":"Harry Kane","born":"1993-07-28","club":"tottenham","position":"ST","competitionTier":"A+","competitionRank":4,"qualified":true,"previouslyQualified":true,"worldId":"world-harrykane-1993-07-28","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-bayern-robertlewandowski","nameOriginal":"Robert Lewandowski","born":"1988-08-21","club":"bayern","position":"ST","competitionTier":"A+","competitionRank":5,"qualified":true,"previouslyQualified":true,"worldId":"world-robertlewandowski-1988-08-21","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-psg-edinsoncavani","nameOriginal":"Edinson Cavani","born":"1987-02-14","club":"psg","position":"ST","competitionTier":"A+","competitionRank":6,"qualified":true,"previouslyQualified":true,"worldId":"world-edinsoncavani-1987-02-14","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-sevilla-wissambenyedder","nameOriginal":"Wissam Ben Yedder","born":"1990-08-12","club":"sevilla","position":"ST","competitionTier":"A","competitionRank":7,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-juventus-gonzalohiguain","nameOriginal":"Gonzalo Higuaín","born":"1987-12-10","club":"juventus","position":"ST","competitionTier":"A","competitionRank":8,"qualified":true,"previouslyQualified":true,"worldId":"world-gonzalohiguain-1987-12-10","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-realmadrid-karimbenzema","nameOriginal":"Karim Benzema","born":"1987-12-19","club":"realmadrid","position":"ST","competitionTier":"A","competitionRank":9,"qualified":true,"previouslyQualified":true,"worldId":"world-karimbenzema-1987-12-19","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-sergioaguero","nameOriginal":"Sergio Agüero","born":"1988-06-02","club":"mancity","position":"ST","competitionTier":"A","competitionRank":10,"qualified":true,"previouslyQualified":true,"worldId":"world-sergioaguero-1988-06-02","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-barcelona-luissuarez","nameOriginal":"Luis Suárez","born":"1987-01-24","club":"barcelona","position":"ST","competitionTier":"A","competitionRank":11,"qualified":true,"previouslyQualified":true,"worldId":"world-luissuarez-1987-01-24","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-manutd-romelulukaku","nameOriginal":"Romelu Lukaku","born":"1993-05-13","club":"manutd","position":"ST","competitionTier":"A","competitionRank":12,"qualified":true,"previouslyQualified":true,"worldId":"world-romelulukaku-1993-05-13","action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-porto-vincentaboubakar","nameOriginal":"Vincent Aboubakar","born":"1992-01-22","club":"porto","position":"ST","competitionTier":"A-","competitionRank":13,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-besiktas-cenktosun","nameOriginal":"Cenk Tosun","born":"1991-06-07","club":"besiktas","position":"ST","competitionTier":"A-","competitionRank":14,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-mancity-gabrieljesus","nameOriginal":"Gabriel Jesus","born":"1997-04-03","club":"mancity","position":"ST","competitionTier":"A-","competitionRank":15,"qualified":true,"previouslyQualified":true,"worldId":null,"action":"refresh_source_reference","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+{"sourceId":"ucl-2017-18-basel-dimitrioberlin","nameOriginal":"Dimitri Oberlin","born":"1997-09-27","club":"basel","position":"ST","competitionTier":"B+","competitionRank":16,"qualified":false,"previouslyQualified":true,"worldId":null,"action":"remove_ucl_eligibility_only","worldRatingPolicy":"preserve independent world rating and other competition sources"}
+
+공통 평가 판단 근거: 호날두 15골과 이전 두 UCL 득점왕, 메시 6골 및 16-17/15-16 최고 수준의 창조·득점, 살라 10골 4도움과 전환의 핵심, 피르미누 10골 8도움 및 전방 압박·연계는 S. 마네 10골 2도움, 네이마르 6골 4도움 및 이전 두 시즌의 창조성은 A+; 네이마르 부상으로 16강 2차전 부재를 고려. 제코 8골 3도움과 로마 공격의 기준점, 케인 7골, 레반도프스키 5골 및 전년 우수성, 카바니 7골로 A+. 벤예데르는 8골 및 교체 영향력에도 과거와 전체 연계에서 상위 공격수보다 낮은 A. 루카쿠 5골 A, 수아레스 1골 5도움 및 과거 활약 A. 베일 결승 멀티골과 이전 시즌에도 기여했지만 전체 296분 및 부상·불규칙성을 고려해 A-. 손흥민 4골 426분과 전년 기여 A. 마네·살라·피르미누의 팀 진출 자체가 아니라 실제 공격 기여 평가. 크로스/모드리치의 지속적인 전개와 3시즌 최상위 중원, 카세미루의 구조적 균형, 데 브라위너의 전진 패스와 창조, 밀너 9도움 반영. 제임스의 토너먼트 기여 A+. 이스코 전년 우수성과 당해 전술 창조 A. 판데이크는 당해 반 시즌과 이전 유럽대회 표본 제한으로 A, 바란·키엘리니보다 후순위. 마르셀루의 공격·전개와 3시즌 지속성이 S. 키미히 4골 3도움 A+, 랑 3골 1도움 A-로 포지션별 기여 인정. 카리우스는 결승 실책만으로 전 대회 부진 처리하지 않되 이전 시즌 안정성과 최종 실수 감점 B. 노이어 90분과 과거 강점은 B-; 단기 로테이션에 장기 명성만으로 상위 티어 부여 금지. 쿠르투아/데 헤아/부폰 등은 실제 대회 기여와 과거 활약으로 구별. 기존 미출전·제한적 출전 선수는 무조건 D로 분류하지 않음. 감독 순위는 클롭의 기대치 대비 공격 구조·전술성과, 지단의 강한 토너먼트 운영, 디프란체스코의 로마 초과 성과 및 중도 부임 헤인케스의 반등을 우선.
+
+실제 확인한 출처 URL (UEFA PDF는 본문 직접 열람 실패, 검색 발췌 및 저장소 집계 확인만):
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/world-index.json
+https://www.uefa.com/uefachampionsleague/news/0253-0d8222ae4584-fc81fa8bf4d6-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0250-0c5117a9d99b-79a2efb59ef3-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/022d-0e948891dc6b-533ac6fffce1-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/history/seasons/2018/statistics/
+https://www.uefa.com/uefachampionsleague/news/0252-0d047f2e3b30-2ef67bde4bc4-1000--all-the-2017-18-champions-league-results/
+https://www.uefa.com/news-media/news/0248-0f8e6263944b-5b16bebd41b2-1000--shortlist-for-2017-18-uefa-club-competition-awards-revealed/
+https://www.uefa.com/uefachampionsleague/news/0253-0d81f637ede0-e08f1eae0c6d-1000--luka-modric-wins-uefa-men-s-player-of-the-year-award/
+https://www.laliga.com/en-ES/news/vincenzo-montella-appointed-sevilla-coach
+https://es.uefa.com/uefachampionsleague/news/0240-0e9829a54e77-3b1671c85a10-1000--el-sevilla-destituye-a-berizzo/
+https://www.uefa.com/uefachampionsleague/news/0252-0d047f322a9d-96a2ab5b74d6-1000--liverpool-porto-sevilla-and-shakhtar-into-last-16/
+https://www.rsssf.org/ec/ec201718.html
+https://www.fotmob.com/en-GB/leagues/42/stats/season/11542/players/mins_played/champions-league-players
+https://www.nbcsports.com/soccer/news/uefa-announce-squad-of-the-season
+https://www.liverpoolfc.com/info/alex-oxlade-chamberlain
+https://dr.statbunker.com/competitions/SeasonAppearances?comp_id=601
+https://www.statbunker.com/players/GetHistoryStats?comps_id=-1&comps_type=UCL&player_id=36179
+https://fbref.com/en/squads/054efa67/2017-2018/c8/Bayern-Munich-Stats-Champions-League
+https://confluence.statbunker.com/competitions/PlayerStandings?comp_id=601
+https://fbref.com/en/squads/206d90db/2017-2018/c8/Barcelona-Stats-Champions-League
+https://fbref.com/en/players/38c7feef/all_comps/Alex-Oxlade-Chamberlain-Stats---All-Competitions
+https://www.uefa.com/MultimediaFiles/Download/Publications/uefaorg/General/02/56/86/48/2568648_DOWNLOAD.pdf (직접 원문 접근 실패, 검색 발췌 확인)
+
+수정 전담 GPT 실행 지시:
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다. 3. 관련 데이터를 기존 파이프라인으로 동기화한다. 4. 기존 정상 데이터 및 다른 대회 보호. 5. 데이터 정합성, 티어, 연속 포지션 순위, Best XI, 감독 및 World 출처 자격 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식으로 배포. 10. 실제 반영 및 배포 확인. 새 후보의 canonical 신원 연결은 기존 마스터를 우선하고, 미확인 도움/신원은 추측하지 않는다. 기존 world 평가값 및 Hall of Fame은 수정하지 않는다. 본 평가 GPT는 저장 브랜치 JSON 외 서비스 수정/테스트/배포를 수행하지 않았다.

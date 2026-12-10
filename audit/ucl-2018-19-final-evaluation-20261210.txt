@@ -1,0 +1,803 @@
+STATUS: COMPLETE
+Competition: UEFA Champions League (ucl)
+Season: 2018-19
+Repository: https://github.com/wjdduddlf112/footballarch
+BaseCommitSha: 575491eb77257c5a318b16f2c7d783a8114ad015
+Scope: 본선 16강 평가 대상 16개 팀, 기존 선수 264명 + 확실한 누락 2명 = 266명, 전원 최종 평가. 임시 감독 2명 별도 제외.
+실제 적용 파일: data/ucl-2018-19.json; data/managers/ucl-2018-19.json; data/manager-assessments.json (editions.ucl-2018-19만); data/world-index.json (해당 시즌 UCL source eligibility/pendingCompetitionCandidateSync만); data/players/ 아래 기존 파생 색인 및 프로필 (scripts/build-player-directory.mjs로 동기화). World Class/Best XI/Hall of Fame 및 World Manager 통합 결과 수정 금지.
+선수: 기존 264, 전체 평가대상 266, 완료 266, 유지 46, 변경 218, 추가 2, 제외 0, 미평가 0. 변경은 position/tier/rank 중 하나 이상 변경된 기존 행.
+감독: 실제 ID 20, 임시대행 제외 2, 적격 18, 완료 18, 신규 local evaluations 18, 기존 통합 edition rankings 변경 10, 유지 8, 미평가 0.
+
+평가 방법 및 한계: 현 시즌 UEFA 본선 기록 및 기술진 20인 선정, 2017-18·2016-17 공식 선정/대회 통계 및 당시 역할을 60/30/10의 정성 가중으로 판단. 이전 2시즌 저장소 UCL/UEL/5대 리그 14개 파일에서 기존 선수 224/264명의 이름+생년 일치 기록을 확인; 40명은 당시 팀 역할과 확보된 자료 및 전문 지식으로 보완. 국내 파일 일부는 세부 기록 누락. 임의 점수/평점 없음. 모든 경기별 주 포지션 실측이나 모든 과거 선수의 개별 통계 확인을 완료했다는 의미는 아님. 출전이 적은 선수는 부진과 구분. 기존 후보의 실제 UEFA 출전 확인을 존중하고 명백한 추가만 시행. 대회 결과 자체에 선수 보너스를 부여하지 않음. 기존 선수 ID는 유지. 포지션 순위는 포지션별 1부터 연속 순위.
+
+[전수 확정 선수 목록: ID | name | club | position | tier | rank | minutes/goals/assists]
+ucl-2018-19-liverpool-alissonbecker | Alisson Becker | liverpool | GK | S | 1 | 1170/0/0
+ucl-2018-19-barcelona-marcandreterstegen | Marc-André ter Stegen | barcelona | GK | A+ | 2 | 990/0/0
+ucl-2018-19-atleti-janoblak | Jan Oblak | atleti | GK | A+ | 3 | 720/0/0
+ucl-2018-19-tottenham-hugolloris | Hugo Lloris | tottenham | GK | A | 4 | 979/0/0
+ucl-2018-19-ajax-andreonana | André Onana | ajax | GK | A | 5 | 1080/0/0
+ucl-2018-19-mancity-ederson | Ederson | mancity | GK | A | 6 | 900/0/1
+ucl-2018-19-juventus-wojciechszczesny | Wojciech Szczęsny | juventus | GK | A | 7 | 900/0/0
+ucl-2018-19-bayern-manuelneuer | Manuel Neuer | bayern | GK | A- | 8 | 720/0/0
+ucl-2018-19-lyon-anthonylopes | Anthony Lopes | lyon | GK | A- | 9 | 664/0/0
+ucl-2018-19-manutd-daviddegea | David de Gea | manutd | GK | A- | 10 | 810/0/0
+ucl-2018-19-porto-ikercasillas | Iker Casillas | porto | GK | A- | 11 | 930/0/0
+ucl-2018-19-dortmund-romanburki | Roman Bürki | dortmund | GK | B+ | 12 | 630/0/0
+ucl-2018-19-realmadrid-thibautcourtois | Thibaut Courtois | realmadrid | GK | B+ | 13 | 450/0/0
+ucl-2018-19-realmadrid-keylornavas | Keylor Navas | realmadrid | GK | B+ | 14 | 270/0/0
+ucl-2018-19-psg-alphonseareola | Alphonse Areola | psg | GK | B+ | 15 | 270/0/0
+ucl-2018-19-schalke-ralffahrmann | Ralf Fährmann | schalke | GK | B | 16 | 540/0/0
+ucl-2018-19-psg-gianluigibuffon | Gianluigi Buffon | psg | GK | B | 17 | 450/0/0
+ucl-2018-19-schalke-alexandernubel | Alexander Nübel | schalke | GK | B | 18 | 180/0/0
+ucl-2018-19-roma-robinolsen | Robin Olsen | roma | GK | B- | 19 | 570/0/0
+ucl-2018-19-liverpool-virgilvandijk | Virgil van Dijk | liverpool | CB | S | 1 | 1080/2/1
+ucl-2018-19-ajax-matthijsdeligt | Matthijs de Ligt | ajax | CB | A+ | 2 | 990/2/0
+ucl-2018-19-tottenham-janvertonghen | Jan Vertonghen | tottenham | CB | A+ | 3 | 849/1/1
+ucl-2018-19-barcelona-gerardpique | Gerard Piqué | barcelona | CB | A+ | 4 | 990/2/0
+ucl-2018-19-tottenham-tobyalderweireld | Toby Alderweireld | tottenham | CB | A+ | 5 | 1080/0/0
+ucl-2018-19-mancity-aymericlaporte | Aymeric Laporte | mancity | CB | A | 6 | 882/2/2
+ucl-2018-19-ajax-daleyblind | Daley Blind | ajax | CB | A | 7 | 1080/0/0
+ucl-2018-19-juventus-giorgiochiellini | Giorgio Chiellini | juventus | CB | A | 8 | 540/0/0
+ucl-2018-19-realmadrid-sergioramos | Sergio Ramos | realmadrid | CB | A | 9 | 419/0/0
+ucl-2018-19-atleti-diegogodin | Diego Godín | atleti | CB | A | 10 | 540/1/0
+ucl-2018-19-porto-edermilitao | Éder Militão | porto | CB | A | 11 | 823/2/0
+ucl-2018-19-liverpool-joelmatip | Joël Matip | liverpool | CB | A | 12 | 720/0/1
+ucl-2018-19-barcelona-clementlenglet | Clément Lenglet | barcelona | CB | A- | 13 | 1000/0/0
+ucl-2018-19-psg-thiagosilva | Thiago Silva | psg | CB | A- | 14 | 616/0/0
+ucl-2018-19-juventus-leonardobonucci | Leonardo Bonucci | juventus | CB | A- | 15 | 900/0/2
+ucl-2018-19-realmadrid-raphaelvarane | Raphaël Varane | realmadrid | CB | A- | 16 | 360/0/0
+ucl-2018-19-atleti-josemariagimenez | José María Giménez | atleti | CB | A- | 17 | 360/2/0
+ucl-2018-19-bayern-matshummels | Mats Hummels | bayern | CB | A- | 18 | 539/1/0
+ucl-2018-19-porto-felipe | Felipe | porto | CB | A- | 19 | 930/1/0
+ucl-2018-19-bayern-niklassule | Niklas Süle | bayern | CB | A- | 20 | 451/0/0
+ucl-2018-19-roma-kostasmanolas | Kostas Manolas | roma | CB | A- | 21 | 660/1/0
+ucl-2018-19-lyon-jasondenayer | Jason Denayer | lyon | CB | A- | 22 | 720/0/0
+ucl-2018-19-dortmund-abdoudiallo | Abdou Diallo | dortmund | CB | B+ | 23 | 620/0/0
+ucl-2018-19-liverpool-joegomez | Joe Gomez | liverpool | CB | B+ | 24 | 525/0/0
+ucl-2018-19-tottenham-davinsonsanchez | Davinson Sánchez | tottenham | CB | B+ | 25 | 631/0/0
+ucl-2018-19-psg-presnelkimpembe | Presnel Kimpembe | psg | CB | B+ | 26 | 647/1/0
+ucl-2018-19-dortmund-manuelakanji | Manuel Akanji | dortmund | CB | B+ | 27 | 450/0/0
+ucl-2018-19-manutd-victorlindelof | Victor Lindelöf | manutd | CB | B+ | 28 | 630/0/0
+ucl-2018-19-porto-pepe | Pepe | porto | CB | B+ | 29 | 300/0/0
+ucl-2018-19-bayern-jeromeboateng | Jérôme Boateng | bayern | CB | B+ | 30 | 450/0/0
+ucl-2018-19-mancity-johnstones | John Stones | mancity | CB | B+ | 31 | 421/0/0
+ucl-2018-19-lyon-marcelo | Marcelo | lyon | CB | B+ | 32 | 720/0/0
+ucl-2018-19-roma-federicofazio | Federico Fazio | roma | CB | B+ | 33 | 540/0/0
+ucl-2018-19-schalke-salifsane | Salif Sané | schalke | CB | B+ | 34 | 540/0/0
+ucl-2018-19-mancity-nicolasotamendi | Nicolás Otamendi | mancity | CB | B+ | 35 | 402/0/0
+ucl-2018-19-schalke-benjaminstambouli | Benjamin Stambouli | schalke | CB | B+ | 36 | 431/0/0
+ucl-2018-19-atleti-stefansavic | Stefan Savić | atleti | CB | B+ | 37 | 82/0/0
+ucl-2018-19-manutd-chrissmalling | Chris Smalling | manutd | CB | B+ | 38 | 720/0/0
+ucl-2018-19-schalke-matijanastasic | Matija Nastasić | schalke | CB | B | 39 | 540/0/0
+ucl-2018-19-dortmund-danaxelzagadou | Dan-Axel Zagadou | dortmund | CB | B | 40 | 347/0/0
+ucl-2018-19-realmadrid-nachofernandez | Nacho Fernández | realmadrid | CB | B | 41 | 450/0/0
+ucl-2018-19-juventus-danielerugani | Daniele Rugani | juventus | CB | B | 42 | 271/0/0
+ucl-2018-19-barcelona-samuelumtiti | Samuel Umtiti | barcelona | CB | B | 43 | 79/0/0
+ucl-2018-19-roma-juanjesus | Juan Jesus | roma | CB | B | 44 | 212/0/0
+ucl-2018-19-manutd-ericbailly | Eric Bailly | manutd | CB | B | 45 | 306/0/0
+ucl-2018-19-lyon-jeremymorel | Jérémy Morel | lyon | CB | B- | 46 | 90/0/0
+ucl-2018-19-schalke-jeffreybruma | Jeffrey Bruma | schalke | CB | B- | 47 | 180/0/0
+ucl-2018-19-liverpool-andyrobertson | Andy Robertson | liverpool | LB | A+ | 1 | 1008/0/2
+ucl-2018-19-barcelona-jordialba | Jordi Alba | barcelona | LB | A+ | 2 | 990/1/5
+ucl-2018-19-ajax-nicolastagliafico | Nicolás Tagliafico | ajax | LB | A | 3 | 900/3/0
+ucl-2018-19-bayern-davidalaba | David Alaba | bayern | LB | A | 4 | 630/0/2
+ucl-2018-19-porto-alextelles | Alex Telles | porto | LB | A | 5 | 930/1/3
+ucl-2018-19-juventus-alexsandro | Alex Sandro | juventus | LB | A | 6 | 742/0/0
+ucl-2018-19-realmadrid-marcelo | Marcelo | realmadrid | LB | A | 7 | 344/1/1
+ucl-2018-19-lyon-ferlandmendy | Ferland Mendy | lyon | LB | A- | 8 | 707/0/1
+ucl-2018-19-psg-juanbernat | Juan Bernat | psg | LB | A- | 9 | 675/3/0
+ucl-2018-19-roma-aleksandarkolarov | Aleksandar Kolarov | roma | LB | A- | 10 | 661/0/1
+ucl-2018-19-dortmund-achrafhakimi | Achraf Hakimi | dortmund | LB | A- | 11 | 370/0/3
+ucl-2018-19-atleti-lucashernandez | Lucas Hernández | atleti | LB | A- | 12 | 450/0/0
+ucl-2018-19-atleti-filipeluis | Filipe Luís | atleti | LB | B+ | 13 | 405/0/1
+ucl-2018-19-manutd-lukeshaw | Luke Shaw | manutd | LB | B+ | 14 | 720/0/0
+ucl-2018-19-tottenham-dannyrose | Danny Rose | tottenham | LB | B+ | 15 | 529/0/0
+ucl-2018-19-mancity-oleksandrzinchenko | Oleksandr Zinchenko | mancity | LB | B+ | 16 | 337/0/1
+ucl-2018-19-realmadrid-sergioreguilon | Sergio Reguilón | realmadrid | LB | B+ | 17 | 360/0/1
+ucl-2018-19-tottenham-bendavies | Ben Davies | tottenham | LB | B | 18 | 567/0/1
+ucl-2018-19-schalke-bastianoczipka | Bastian Oczipka | schalke | LB | B- | 19 | 180/0/0
+ucl-2018-19-liverpool-trentalexanderarnold | Trent Alexander-Arnold | liverpool | RB | A+ | 1 | 921/0/4
+ucl-2018-19-bayern-joshuakimmich | Joshua Kimmich | bayern | RB | A+ | 2 | 630/0/2
+ucl-2018-19-realmadrid-danicarvajal | Dani Carvajal | realmadrid | RB | A | 3 | 419/0/1
+ucl-2018-19-mancity-kylewalker | Kyle Walker | mancity | RB | A | 4 | 746/0/0
+ucl-2018-19-ajax-noussairmazraoui | Noussair Mazraoui | ajax | RB | A- | 5 | 827/2/2
+ucl-2018-19-juventus-joaocancelo | João Cancelo | juventus | RB | A- | 6 | 479/0/2
+ucl-2018-19-barcelona-sergiroberto | Sergi Roberto | barcelona | RB | A- | 7 | 709/0/0
+ucl-2018-19-tottenham-kierantrippier | Kieran Trippier | tottenham | RB | A- | 8 | 626/0/2
+ucl-2018-19-dortmund-ukaszpiszczek | Łukasz Piszczek | dortmund | RB | A- | 9 | 450/0/0
+ucl-2018-19-barcelona-nelsonsemedo | Nélson Semedo | barcelona | RB | A- | 10 | 554/0/0
+ucl-2018-19-schalke-danielcaligiuri | Daniel Caligiuri | schalke | RB | A- | 11 | 512/0/0
+ucl-2018-19-roma-alessandroflorenzi | Alessandro Florenzi | roma | RB | A- | 12 | 618/0/1
+ucl-2018-19-psg-thomasmeunier | Thomas Meunier | psg | RB | B+ | 13 | 363/1/1
+ucl-2018-19-atleti-santiagoarias | Santiago Arias | atleti | RB | B+ | 14 | 347/0/0
+ucl-2018-19-psg-thilokehrer | Thilo Kehrer | psg | RB | B+ | 15 | 488/0/0
+ucl-2018-19-ajax-joelveltman | Joël Veltman | ajax | RB | B+ | 16 | 310/0/0
+ucl-2018-19-lyon-leodubois | Léo Dubois | lyon | RB | B+ | 17 | 285/1/0
+ucl-2018-19-juventus-mattiadesciglio | Mattia De Sciglio | juventus | RB | B+ | 18 | 309/0/0
+ucl-2018-19-atleti-juanfran | Juanfran | atleti | RB | B | 19 | 450/0/0
+ucl-2018-19-porto-maxipereira | Maxi Pereira | porto | RB | B | 20 | 634/0/0
+ucl-2018-19-bayern-rafinha | Rafinha | bayern | RB | B | 21 | 367/0/1
+ucl-2018-19-tottenham-sergeaurier | Serge Aurier | tottenham | RB | B | 22 | 435/0/1
+ucl-2018-19-roma-davidesanton | Davide Santon | roma | RB | B | 23 | 258/0/1
+ucl-2018-19-manutd-ashleyyoung | Ashley Young | manutd | RB | B | 24 | 582/0/1
+ucl-2018-19-manutd-diogodalot | Diogo Dalot | manutd | RB | B- | 25 | 243/0/0
+ucl-2018-19-mancity-danilo | Danilo | mancity | RB | B- | 26 | 119/0/0
+ucl-2018-19-lyon-rafael | Rafael | lyon | RB | B- | 27 | 240/0/0
+ucl-2018-19-ajax-rasmusnissenkristensen | Rasmus Nissen Kristensen | ajax | RB | C- | 28 | 9/0/0
+ucl-2018-19-ajax-frenkiedejong | Frenkie de Jong | ajax | DM | A+ | 1 | 986/0/0
+ucl-2018-19-barcelona-sergiobusquets | Sergio Busquets | barcelona | DM | A+ | 2 | 1033/0/0
+ucl-2018-19-mancity-fernandinho | Fernandinho | mancity | DM | A+ | 3 | 643/0/0
+ucl-2018-19-liverpool-fabinho | Fabinho | liverpool | DM | A | 4 | 727/0/0
+ucl-2018-19-realmadrid-casemiro | Casemiro | realmadrid | DM | A | 5 | 505/1/0
+ucl-2018-19-juventus-miralempjanic | Miralem Pjanić | juventus | DM | A | 6 | 813/2/1
+ucl-2018-19-atleti-rodri | Rodri | atleti | DM | A | 7 | 606/0/0
+ucl-2018-19-psg-marquinhos | Marquinhos | psg | DM | A | 8 | 630/1/1
+ucl-2018-19-dortmund-axelwitsel | Axel Witsel | dortmund | DM | A- | 9 | 629/1/0
+ucl-2018-19-porto-danilopereira | Danilo Pereira | porto | DM | A- | 10 | 930/0/0
+ucl-2018-19-bayern-javimartinez | Javi Martínez | bayern | DM | A- | 11 | 520/1/0
+ucl-2018-19-mancity-ilkaygundogan | İlkay Gündoğan | mancity | DM | A- | 12 | 590/0/1
+ucl-2018-19-tottenham-harrywinks | Harry Winks | tottenham | DM | B+ | 13 | 676/0/0
+ucl-2018-19-schalke-nabilbentaleb | Nabil Bentaleb | schalke | DM | B+ | 14 | 422/3/0
+ucl-2018-19-roma-stevennzonzi | Steven Nzonzi | roma | DM | B+ | 15 | 610/0/0
+ucl-2018-19-lyon-lucastousart | Lucas Tousart | lyon | DM | B+ | 16 | 482/1/0
+ucl-2018-19-manutd-nemanjamatic | Nemanja Matić | manutd | DM | B+ | 17 | 540/0/0
+ucl-2018-19-dortmund-julianweigl | Julian Weigl | dortmund | DM | B | 18 | 289/0/0
+ucl-2018-19-tottenham-ericdier | Eric Dier | tottenham | DM | B | 19 | 267/0/0
+ucl-2018-19-manutd-scottmctominay | Scott McTominay | manutd | DM | B | 20 | 270/0/0
+ucl-2018-19-schalke-sebastianrudy | Sebastian Rudy | schalke | DM | B- | 21 | 240/0/0
+ucl-2018-19-liverpool-georginiowijnaldum | Georginio Wijnaldum | liverpool | CM | A+ | 1 | 971/2/0
+ucl-2018-19-mancity-kevindebruyne | Kevin De Bruyne | mancity | CM | A+ | 2 | 247/0/4
+ucl-2018-19-lyon-tanguyndombele | Tanguy Ndombele | lyon | CM | A+ | 3 | 637/2/0
+ucl-2018-19-mancity-bernardosilva | Bernardo Silva | mancity | CM | A+ | 4 | 578/4/1
+ucl-2018-19-mancity-davidsilva | David Silva | mancity | CM | A+ | 5 | 719/3/1
+ucl-2018-19-liverpool-jordanhenderson | Jordan Henderson | liverpool | CM | A | 6 | 799/0/2
+ucl-2018-19-tottenham-moussasissoko | Moussa Sissoko | tottenham | CM | A | 7 | 730/0/1
+ucl-2018-19-barcelona-ivanrakitic | Ivan Rakitić | barcelona | CM | A | 8 | 1020/1/2
+ucl-2018-19-bayern-thiagoalcantara | Thiago Alcântara | bayern | CM | A | 9 | 388/0/1
+ucl-2018-19-psg-marcoverratti | Marco Verratti | psg | CM | A | 10 | 601/0/0
+ucl-2018-19-realmadrid-lukamodric | Luka Modrić | realmadrid | CM | A | 11 | 467/0/1
+ucl-2018-19-realmadrid-tonikroos | Toni Kroos | realmadrid | CM | A | 12 | 645/1/1
+ucl-2018-19-atleti-saulniguez | Saúl Ñíguez | atleti | CM | A | 13 | 631/1/0
+ucl-2018-19-manutd-paulpogba | Paul Pogba | manutd | CM | A | 14 | 729/2/1
+ucl-2018-19-porto-hectorherrera | Héctor Herrera | porto | CM | A- | 15 | 834/2/1
+ucl-2018-19-ajax-lasseschone | Lasse Schöne | ajax | CM | A- | 16 | 886/1/2
+ucl-2018-19-juventus-blaisematuidi | Blaise Matuidi | juventus | CM | A- | 17 | 683/0/1
+ucl-2018-19-lyon-houssemaouar | Houssem Aouar | lyon | CM | A- | 18 | 630/0/1
+ucl-2018-19-liverpool-jamesmilner | James Milner | liverpool | CM | A- | 19 | 901/2/2
+ucl-2018-19-atleti-thomaspartey | Thomas Partey | atleti | CM | A- | 20 | 418/0/1
+ucl-2018-19-barcelona-arturovidal | Arturo Vidal | barcelona | CM | A- | 21 | 356/0/0
+ucl-2018-19-barcelona-arthurmelo | Arthur Melo | barcelona | CM | B+ | 22 | 566/0/0
+ucl-2018-19-juventus-rodrigobentancur | Rodrigo Bentancur | juventus | CM | B+ | 23 | 550/0/0
+ucl-2018-19-bayern-leongoretzka | Leon Goretzka | bayern | CM | B+ | 24 | 326/0/0
+ucl-2018-19-dortmund-thomasdelaney | Thomas Delaney | dortmund | CM | B+ | 25 | 297/0/0
+ucl-2018-19-porto-otavio | Otávio | porto | CM | B+ | 26 | 516/2/1
+ucl-2018-19-schalke-westonmckennie | Weston McKennie | schalke | CM | B+ | 27 | 373/1/1
+ucl-2018-19-roma-danielederossi | Daniele De Rossi | roma | CM | B+ | 28 | 305/1/0
+ucl-2018-19-roma-bryancristante | Bryan Cristante | roma | CM | B+ | 29 | 515/0/0
+ucl-2018-19-juventus-emrecan | Emre Can | juventus | CM | B+ | 30 | 335/0/0
+ucl-2018-19-porto-olivertorres | Óliver Torres | porto | CM | B | 31 | 351/0/2
+ucl-2018-19-schalke-suatserdar | Suat Serdar | schalke | CM | B | 32 | 503/0/1
+ucl-2018-19-psg-juliandraxler | Julian Draxler | psg | CM | B | 33 | 284/0/1
+ucl-2018-19-liverpool-nabykeita | Naby Keïta | liverpool | CM | B | 34 | 244/1/0
+ucl-2018-19-manutd-anderherrera | Ander Herrera | manutd | CM | B | 35 | 169/0/0
+ucl-2018-19-manutd-fred | Fred | manutd | CM | B | 36 | 461/0/0
+ucl-2018-19-psg-adrienrabiot | Adrien Rabiot | psg | CM | B | 37 | 282/0/0
+ucl-2018-19-realmadrid-daniceballos | Dani Ceballos | realmadrid | CM | B | 38 | 185/0/0
+ucl-2018-19-ajax-careleiting | Carel Eiting | ajax | CM | C+ | 39 | 90/0/1
+ucl-2018-19-tottenham-christianeriksen | Christian Eriksen | tottenham | CAM | A+ | 1 | 1003/2/3
+ucl-2018-19-ajax-donnyvandebeek | Donny van de Beek | ajax | CAM | A+ | 2 | 985/3/2
+ucl-2018-19-lyon-nabilfekir | Nabil Fekir | lyon | CAM | A | 3 | 506/3/2
+ucl-2018-19-dortmund-marcoreus | Marco Reus | dortmund | CAM | A | 4 | 524/1/1
+ucl-2018-19-tottenham-delealli | Dele Alli | tottenham | CAM | A- | 5 | 708/0/3
+ucl-2018-19-bayern-thomasmuller | Thomas Müller | bayern | CAM | A- | 6 | 353/0/0
+ucl-2018-19-bayern-jamesrodriguez | James Rodríguez | bayern | CAM | A- | 7 | 336/0/1
+ucl-2018-19-roma-lorenzopellegrini | Lorenzo Pellegrini | roma | CAM | A- | 8 | 395/1/3
+ucl-2018-19-dortmund-mariogotze | Mario Götze | dortmund | CAM | B+ | 9 | 437/0/0
+ucl-2018-19-schalke-amineharit | Amine Harit | schalke | CAM | B | 10 | 140/0/0
+ucl-2018-19-roma-javierpastore | Javier Pastore | roma | CAM | C+ | 11 | 59/0/0
+ucl-2018-19-ajax-zakarialabyad | Zakaria Labyad | ajax | CAM | C- | 12 | 4/0/0
+ucl-2018-19-juventus-cristianoronaldo | Cristiano Ronaldo | juventus | LW | S | 1 | 749/6/2
+ucl-2018-19-liverpool-sadiomane | Sadio Mané | liverpool | LW | A+ | 2 | 1152/4/1
+ucl-2018-19-psg-neymar | Neymar | psg | LW | A+ | 3 | 532/5/1
+ucl-2018-19-tottenham-sonheungmin | Son Heung-min | tottenham | LW | A+ | 4 | 906/4/1
+ucl-2018-19-mancity-leroysane | Leroy Sané | mancity | LW | A+ | 5 | 395/4/5
+ucl-2018-19-ajax-davidneres | David Neres | ajax | LW | A | 6 | 852/2/2
+ucl-2018-19-barcelona-ousmanedembele | Ousmane Dembélé | barcelona | LW | A | 7 | 417/3/1
+ucl-2018-19-dortmund-raphaelguerreiro | Raphaël Guerreiro | dortmund | LW | A- | 8 | 284/4/0
+ucl-2018-19-lyon-memphisdepay | Memphis Depay | lyon | LW | A- | 9 | 618/1/3
+ucl-2018-19-barcelona-philippecoutinho | Philippe Coutinho | barcelona | LW | A- | 10 | 860/3/2
+ucl-2018-19-manutd-anthonymartial | Anthony Martial | manutd | LW | A- | 11 | 506/1/0
+ucl-2018-19-porto-yacinebrahimi | Yacine Brahimi | porto | LW | B+ | 12 | 624/0/2
+ucl-2018-19-dortmund-christianpulisic | Christian Pulisic | dortmund | LW | B+ | 13 | 454/1/0
+ucl-2018-19-bayern-franckribery | Franck Ribéry | bayern | LW | B+ | 14 | 440/1/0
+ucl-2018-19-bayern-kingsleycoman | Kingsley Coman | bayern | LW | B+ | 15 | 129/1/0
+ucl-2018-19-atleti-thomaslemar | Thomas Lemar | atleti | LW | B+ | 16 | 410/0/1
+ucl-2018-19-realmadrid-viniciusjunior | Vinícius Júnior | realmadrid | LW | B+ | 17 | 234/0/2
+ucl-2018-19-realmadrid-marcoasensio | Marco Asensio | realmadrid | LW | B+ | 18 | 301/2/0
+ucl-2018-19-roma-stephanelshaarawy | Stephan El Shaarawy | roma | LW | B | 19 | 263/0/1
+ucl-2018-19-roma-justinkluivert | Justin Kluivert | roma | LW | B | 20 | 319/1/0
+ucl-2018-19-dortmund-jacobbruunlarsen | Jacob Bruun Larsen | dortmund | LW | B | 21 | 150/1/1
+ucl-2018-19-juventus-douglascosta | Douglas Costa | juventus | LW | B- | 22 | 157/0/0
+ucl-2018-19-manutd-alexissanchez | Alexis Sánchez | manutd | LW | B- | 23 | 211/0/0
+ucl-2018-19-psg-moussadiaby | Moussa Diaby | psg | LW | C- | 24 | 7/0/0
+ucl-2018-19-barcelona-lionelmessi | Lionel Messi | barcelona | RW | S | 1 | 837/12/3
+ucl-2018-19-liverpool-mohamedsalah | Mohamed Salah | liverpool | RW | A+ | 2 | 1058/5/2
+ucl-2018-19-mancity-raheemsterling | Raheem Sterling | mancity | RW | A+ | 3 | 871/5/2
+ucl-2018-19-ajax-hakimziyech | Hakim Ziyech | ajax | RW | A+ | 4 | 985/3/3
+ucl-2018-19-tottenham-lucasmoura | Lucas Moura | tottenham | RW | A+ | 5 | 725/5/0
+ucl-2018-19-psg-angeldimaria | Ángel Di María | psg | RW | A | 6 | 661/2/3
+ucl-2018-19-realmadrid-garethbale | Gareth Bale | realmadrid | RW | A | 7 | 489/3/2
+ucl-2018-19-atleti-koke | Koke | atleti | RW | A | 8 | 562/2/1
+ucl-2018-19-dortmund-jadonsancho | Jadon Sancho | dortmund | RW | A- | 9 | 438/1/1
+ucl-2018-19-porto-jesuscorona | Jesús Corona | porto | RW | A- | 10 | 561/3/2
+ucl-2018-19-bayern-arjenrobben | Arjen Robben | bayern | RW | A- | 11 | 314/2/1
+ucl-2018-19-roma-cengizunder | Cengiz Ünder | roma | RW | A- | 12 | 437/3/2
+ucl-2018-19-bayern-sergegnabry | Serge Gnabry | bayern | RW | A- | 13 | 446/0/2
+ucl-2018-19-mancity-riyadmahrez | Riyad Mahrez | mancity | RW | A- | 14 | 388/1/4
+ucl-2018-19-lyon-maxwelcornet | Maxwel Cornet | lyon | RW | B+ | 15 | 214/3/0
+ucl-2018-19-juventus-federicobernardeschi | Federico Bernardeschi | juventus | RW | B+ | 16 | 552/0/1
+ucl-2018-19-lyon-bertrandtraore | Bertrand Traoré | lyon | RW | B+ | 17 | 320/1/1
+ucl-2018-19-liverpool-xherdanshaqiri | Xherdan Shaqiri | liverpool | RW | B+ | 18 | 176/0/2
+ucl-2018-19-atleti-angelcorrea | Ángel Correa | atleti | RW | B+ | 19 | 353/0/1
+ucl-2018-19-tottenham-eriklamela | Erik Lamela | tottenham | RW | B+ | 20 | 333/1/1
+ucl-2018-19-psg-danialves | Dani Alves | psg | RW | B+ | 21 | 204/0/0
+ucl-2018-19-realmadrid-lucasvazquez | Lucas Vázquez | realmadrid | RW | B+ | 22 | 386/1/1
+ucl-2018-19-manutd-jesselingard | Jesse Lingard | manutd | RW | B | 23 | 296/0/0
+ucl-2018-19-porto-hernani | Hernâni | porto | RW | C+ | 24 | 124/0/1
+ucl-2018-19-barcelona-malcom | Malcom | barcelona | RW | C+ | 25 | 39/1/0
+ucl-2018-19-bayern-robertlewandowski | Robert Lewandowski | bayern | ST | S | 1 | 713/8/0
+ucl-2018-19-ajax-dusantadic | Dušan Tadić | ajax | ST | A+ | 2 | 1080/6/5
+ucl-2018-19-psg-kylianmbappe | Kylian Mbappé | psg | ST | A+ | 3 | 701/4/4
+ucl-2018-19-atleti-antoinegriezmann | Antoine Griezmann | atleti | ST | A+ | 4 | 720/4/2
+ucl-2018-19-tottenham-harrykane | Harry Kane | tottenham | ST | A+ | 5 | 778/5/1
+ucl-2018-19-roma-edindzeko | Edin Džeko | roma | ST | A+ | 6 | 570/5/4
+ucl-2018-19-mancity-sergioaguero | Sergio Agüero | mancity | ST | A+ | 7 | 510/6/1
+ucl-2018-19-liverpool-robertofirmino | Roberto Firmino | liverpool | ST | A+ | 8 | 749/4/1
+ucl-2018-19-porto-moussamarega | Moussa Marega | porto | ST | A | 9 | 840/6/2
+ucl-2018-19-realmadrid-karimbenzema | Karim Benzema | realmadrid | ST | A | 10 | 587/4/2
+ucl-2018-19-barcelona-luissuarez | Luis Suárez | barcelona | ST | A | 11 | 900/1/5
+ucl-2018-19-psg-edinsoncavani | Edinson Cavani | psg | ST | A | 12 | 415/2/0
+ucl-2018-19-juventus-paulodybala | Paulo Dybala | juventus | ST | A | 13 | 518/5/0
+ucl-2018-19-manutd-romelulukaku | Romelu Lukaku | manutd | ST | A- | 14 | 546/2/1
+ucl-2018-19-juventus-mariomandzukic | Mario Mandžukić | juventus | ST | A- | 15 | 579/1/0
+ucl-2018-19-manutd-marcusrashford | Marcus Rashford | manutd | ST | A- | 16 | 724/2/1
+ucl-2018-19-mancity-gabrieljesus | Gabriel Jesus | mancity | ST | A- | 17 | 375/4/0
+ucl-2018-19-liverpool-divockorigi | Divock Origi | liverpool | ST | B+ | 18 | 217/3/0
+ucl-2018-19-dortmund-pacoalcacer | Paco Alcácer | dortmund | ST | B+ | 19 | 356/1/1
+ucl-2018-19-lyon-moussadembele | Moussa Dembélé | lyon | ST | B+ | 20 | 296/1/0
+ucl-2018-19-atleti-diegocosta | Diego Costa | atleti | ST | B+ | 21 | 307/1/1
+ucl-2018-19-atleti-alvaromorata | Álvaro Morata | atleti | ST | B+ | 22 | 122/0/0
+ucl-2018-19-tottenham-fernandollorente | Fernando Llorente | tottenham | ST | B+ | 23 | 235/2/1
+ucl-2018-19-porto-tiquinhosoares | Tiquinho Soares | porto | ST | B | 24 | 275/1/1
+ucl-2018-19-schalke-breelembolo | Breel Embolo | schalke | ST | B | 25 | 385/1/1
+ucl-2018-19-schalke-markuth | Mark Uth | schalke | ST | B | 26 | 395/1/0
+ucl-2018-19-roma-patrikschick | Patrik Schick | roma | ST | B | 27 | 250/0/0
+ucl-2018-19-schalke-guidoburgstaller | Guido Burgstaller | schalke | ST | B | 28 | 231/1/1
+ucl-2018-19-lyon-martinterrier | Martin Terrier | lyon | ST | B | 29 | 159/0/0
+ucl-2018-19-ajax-klaasjanhuntelaar | Klaas-Jan Huntelaar | ajax | ST | B- | 30 | 96/0/2
+ucl-2018-19-dortmund-maximilianphilipp | Maximilian Philipp | dortmund | ST | B- | 31 | 86/0/1
+ucl-2018-19-realmadrid-marianodiaz | Mariano Díaz | realmadrid | ST | C+ | 32 | 73/1/0
+
+[기존값 변경: ID | 이름 | position/tier/rank OLD -> NEW]
+ucl-2018-19-barcelona-marcandreterstegen | Marc-André ter Stegen | GK/A+/3 -> GK/A+/2
+ucl-2018-19-atleti-janoblak | Jan Oblak | GK/A+/5 -> GK/A+/3
+ucl-2018-19-tottenham-hugolloris | Hugo Lloris | GK/A+/4 -> GK/A/4
+ucl-2018-19-ajax-andreonana | André Onana | GK/A+/2 -> GK/A/5
+ucl-2018-19-manutd-daviddegea | David de Gea | GK/B+/11 -> GK/A-/10
+ucl-2018-19-porto-ikercasillas | Iker Casillas | GK/B+/10 -> GK/A-/11
+ucl-2018-19-realmadrid-keylornavas | Keylor Navas | GK/B/16 -> GK/B+/14
+ucl-2018-19-psg-alphonseareola | Alphonse Areola | GK/B+/14 -> GK/B+/15
+ucl-2018-19-schalke-ralffahrmann | Ralf Fährmann | GK/B/15 -> GK/B/16
+ucl-2018-19-psg-gianluigibuffon | Gianluigi Buffon | GK/B-/18 -> GK/B/17
+ucl-2018-19-schalke-alexandernubel | Alexander Nübel | GK/B-/19 -> GK/B/18
+ucl-2018-19-roma-robinolsen | Robin Olsen | GK/B-/17 -> GK/B-/19
+ucl-2018-19-barcelona-gerardpique | Gerard Piqué | CB/A+/6 -> CB/A+/4
+ucl-2018-19-tottenham-tobyalderweireld | Toby Alderweireld | CB/A+/4 -> CB/A+/5
+ucl-2018-19-mancity-aymericlaporte | Aymeric Laporte | CB/A+/7 -> CB/A/6
+ucl-2018-19-ajax-daleyblind | Daley Blind | CB/A+/5 -> CB/A/7
+ucl-2018-19-juventus-giorgiochiellini | Giorgio Chiellini | CB/A/10 -> CB/A/8
+ucl-2018-19-realmadrid-sergioramos | Sergio Ramos | CB/A-/21 -> CB/A/9
+ucl-2018-19-atleti-diegogodin | Diego Godín | CB/A-/17 -> CB/A/10
+ucl-2018-19-porto-edermilitao | Éder Militão | CB/A/8 -> CB/A/11
+ucl-2018-19-liverpool-joelmatip | Joël Matip | CB/A/9 -> CB/A/12
+ucl-2018-19-barcelona-clementlenglet | Clément Lenglet | CB/A-/11 -> CB/A-/13
+ucl-2018-19-psg-thiagosilva | Thiago Silva | CB/A-/16 -> CB/A-/14
+ucl-2018-19-juventus-leonardobonucci | Leonardo Bonucci | CB/A-/13 -> CB/A-/15
+ucl-2018-19-realmadrid-raphaelvarane | Raphaël Varane | CB/B+/34 -> CB/A-/16
+ucl-2018-19-atleti-josemariagimenez | José María Giménez | CB/A-/19 -> CB/A-/17
+ucl-2018-19-porto-felipe | Felipe | CB/A-/12 -> CB/A-/19
+ucl-2018-19-roma-kostasmanolas | Kostas Manolas | CB/A-/14 -> CB/A-/21
+ucl-2018-19-lyon-jasondenayer | Jason Denayer | CB/A-/15 -> CB/A-/22
+ucl-2018-19-dortmund-abdoudiallo | Abdou Diallo | CB/B+/26 -> CB/B+/23
+ucl-2018-19-liverpool-joegomez | Joe Gomez | CB/B+/29 -> CB/B+/24
+ucl-2018-19-tottenham-davinsonsanchez | Davinson Sánchez | CB/B+/24 -> CB/B+/25
+ucl-2018-19-psg-presnelkimpembe | Presnel Kimpembe | CB/B+/23 -> CB/B+/26
+ucl-2018-19-dortmund-manuelakanji | Manuel Akanji | CB/B+/30 -> CB/B+/27
+ucl-2018-19-manutd-victorlindelof | Victor Lindelöf | CB/B+/25 -> CB/B+/28
+ucl-2018-19-porto-pepe | Pepe | CB/B+/35 -> CB/B+/29
+ucl-2018-19-bayern-jeromeboateng | Jérôme Boateng | CB/B+/31 -> CB/B+/30
+ucl-2018-19-mancity-johnstones | John Stones | CB/B+/33 -> CB/B+/31
+ucl-2018-19-lyon-marcelo | Marcelo | CB/B+/22 -> CB/B+/32
+ucl-2018-19-roma-federicofazio | Federico Fazio | CB/B+/27 -> CB/B+/33
+ucl-2018-19-schalke-salifsane | Salif Sané | CB/B+/28 -> CB/B+/34
+ucl-2018-19-mancity-nicolasotamendi | Nicolás Otamendi | CB/B/40 -> CB/B+/35
+ucl-2018-19-schalke-benjaminstambouli | Benjamin Stambouli | CB/B+/32 -> CB/B+/36
+ucl-2018-19-atleti-stefansavic | Stefan Savić | CB/B+/36 -> CB/B+/37
+ucl-2018-19-manutd-chrissmalling | Chris Smalling | CB/B/37 -> CB/B+/38
+ucl-2018-19-schalke-matijanastasic | Matija Nastasić | CB/B/38 -> CB/B/39
+ucl-2018-19-dortmund-danaxelzagadou | Dan-Axel Zagadou | CB/B/41 -> CB/B/40
+ucl-2018-19-realmadrid-nachofernandez | Nacho Fernández | CB/B/39 -> CB/B/41
+ucl-2018-19-juventus-danielerugani | Daniele Rugani | CB/B/43 -> CB/B/42
+ucl-2018-19-barcelona-samuelumtiti | Samuel Umtiti | CB/C+/48 -> CB/B/43
+ucl-2018-19-manutd-ericbailly | Eric Bailly | CB/B-/46 -> CB/B/45
+ucl-2018-19-lyon-jeremymorel | Jérémy Morel | CB/B/45 -> CB/B-/46
+ucl-2018-19-schalke-jeffreybruma | Jeffrey Bruma | CB/C+/47 -> CB/B-/47
+ucl-2018-19-ajax-nicolastagliafico | Nicolás Tagliafico | LB/A+/3 -> LB/A/3
+ucl-2018-19-bayern-davidalaba | David Alaba | LB/A/8 -> LB/A/4
+ucl-2018-19-porto-alextelles | Alex Telles | LB/A/4 -> LB/A/5
+ucl-2018-19-juventus-alexsandro | Alex Sandro | LB/A/7 -> LB/A/6
+ucl-2018-19-realmadrid-marcelo | Marcelo | LB/B+/14 -> LB/A/7
+ucl-2018-19-lyon-ferlandmendy | Ferland Mendy | LB/A/6 -> LB/A-/8
+ucl-2018-19-psg-juanbernat | Juan Bernat | LB/A/5 -> LB/A-/9
+ucl-2018-19-atleti-lucashernandez | Lucas Hernández | LB/B+/17 -> LB/A-/12
+ucl-2018-19-atleti-filipeluis | Filipe Luís | LB/B+/16 -> LB/B+/13
+ucl-2018-19-manutd-lukeshaw | Luke Shaw | LB/B+/13 -> LB/B+/14
+ucl-2018-19-mancity-oleksandrzinchenko | Oleksandr Zinchenko | LB/B+/18 -> LB/B+/16
+ucl-2018-19-realmadrid-sergioreguilon | Sergio Reguilón | LB/A-/12 -> LB/B+/17
+ucl-2018-19-tottenham-bendavies | Ben Davies | LB/B/19 -> LB/B/18
+ucl-2018-19-schalke-bastianoczipka | Bastian Oczipka | LB/C+/20 -> LB/B-/19
+ucl-2018-19-realmadrid-danicarvajal | Dani Carvajal | RB/A-/7 -> RB/A/3
+ucl-2018-19-mancity-kylewalker | Kyle Walker | RB/A-/4 -> RB/A/4
+ucl-2018-19-ajax-noussairmazraoui | Noussair Mazraoui | RB/A-/3 -> RB/A-/5
+ucl-2018-19-barcelona-sergiroberto | Sergi Roberto | RB/A-/5 -> RB/A-/7
+ucl-2018-19-tottenham-kierantrippier | Kieran Trippier | RB/B/17 -> RB/A-/8
+ucl-2018-19-dortmund-ukaszpiszczek | Łukasz Piszczek | RB/B+/12 -> RB/A-/9
+ucl-2018-19-barcelona-nelsonsemedo | Nélson Semedo | RB/B+/9 -> RB/A-/10
+ucl-2018-19-schalke-danielcaligiuri | Daniel Caligiuri | RB/B+/10 -> RB/A-/11
+ucl-2018-19-roma-alessandroflorenzi | Alessandro Florenzi | RB/B+/8 -> RB/A-/12
+ucl-2018-19-psg-thilokehrer | Thilo Kehrer | RB/B+/11 -> RB/B+/15
+ucl-2018-19-ajax-joelveltman | Joël Veltman | CB/B/42 -> RB/B+/16
+ucl-2018-19-lyon-leodubois | Léo Dubois | RB/B+/13 -> RB/B+/17
+ucl-2018-19-juventus-mattiadesciglio | Mattia De Sciglio | RB/B+/15 -> RB/B+/18
+ucl-2018-19-porto-maxipereira | Maxi Pereira | RB/B/18 -> RB/B/20
+ucl-2018-19-bayern-rafinha | Rafinha | RB/B/20 -> RB/B/21
+ucl-2018-19-tottenham-sergeaurier | Serge Aurier | RB/B-/24 -> RB/B/22
+ucl-2018-19-roma-davidesanton | Davide Santon | RB/B/21 -> RB/B/23
+ucl-2018-19-manutd-ashleyyoung | Ashley Young | RB/B-/23 -> RB/B/24
+ucl-2018-19-mancity-danilo | Danilo | RB/B/22 -> RB/B-/26
+ucl-2018-19-lyon-rafael | Rafael | RB/B-/26 -> RB/B-/27
+ucl-2018-19-ajax-rasmusnissenkristensen | Rasmus Nissen Kristensen | RB/C-/27 -> RB/C-/28
+ucl-2018-19-ajax-frenkiedejong | Frenkie de Jong | DM/S/1 -> DM/A+/1
+ucl-2018-19-barcelona-sergiobusquets | Sergio Busquets | DM/A+/3 -> DM/A+/2
+ucl-2018-19-mancity-fernandinho | Fernandinho | DM/A+/4 -> DM/A+/3
+ucl-2018-19-liverpool-fabinho | Fabinho | DM/A+/2 -> DM/A/4
+ucl-2018-19-realmadrid-casemiro | Casemiro | DM/A-/16 -> DM/A/5
+ucl-2018-19-juventus-miralempjanic | Miralem Pjanić | DM/A/5 -> DM/A/6
+ucl-2018-19-psg-marquinhos | Marquinhos | DM/A-/14 -> DM/A/8
+ucl-2018-19-dortmund-axelwitsel | Axel Witsel | DM/A-/12 -> DM/A-/9
+ucl-2018-19-bayern-javimartinez | Javi Martínez | CM/B+/19 -> DM/A-/11
+ucl-2018-19-mancity-ilkaygundogan | İlkay Gündoğan | DM/A-/15 -> DM/A-/12
+ucl-2018-19-tottenham-harrywinks | Harry Winks | DM/A-/13 -> DM/B+/13
+ucl-2018-19-schalke-nabilbentaleb | Nabil Bentaleb | DM/A-/11 -> DM/B+/14
+ucl-2018-19-roma-stevennzonzi | Steven Nzonzi | DM/B+/17 -> DM/B+/15
+ucl-2018-19-lyon-lucastousart | Lucas Tousart | DM/B+/18 -> DM/B+/16
+ucl-2018-19-manutd-nemanjamatic | Nemanja Matić | DM/B/19 -> DM/B+/17
+ucl-2018-19-dortmund-julianweigl | Julian Weigl | DM/B/20 -> DM/B/18
+ucl-2018-19-tottenham-ericdier | Eric Dier | DM/B-/22 -> DM/B/19
+ucl-2018-19-manutd-scottmctominay | Scott McTominay | DM/B/21 -> DM/B/20
+ucl-2018-19-schalke-sebastianrudy | Sebastian Rudy | DM/C+/23 -> DM/B-/21
+ucl-2018-19-mancity-kevindebruyne | Kevin De Bruyne | CM/A-/12 -> CM/A+/2
+ucl-2018-19-mancity-bernardosilva | Bernardo Silva | CM/A+/5 -> CM/A+/4
+ucl-2018-19-mancity-davidsilva | David Silva | CM/A+/6 -> CM/A+/5
+ucl-2018-19-liverpool-jordanhenderson | Jordan Henderson | CM/A+/2 -> CM/A/6
+ucl-2018-19-tottenham-moussasissoko | Moussa Sissoko | CM/A+/4 -> CM/A/7
+ucl-2018-19-barcelona-ivanrakitic | Ivan Rakitić | CM/A/7 -> CM/A/8
+ucl-2018-19-bayern-thiagoalcantara | Thiago Alcântara | DM/A/8 -> CM/A/9
+ucl-2018-19-psg-marcoverratti | Marco Verratti | CM/A-/16 -> CM/A/10
+ucl-2018-19-realmadrid-lukamodric | Luka Modrić | CM/B+/20 -> CM/A/11
+ucl-2018-19-realmadrid-tonikroos | Toni Kroos | CM/A-/15 -> CM/A/12
+ucl-2018-19-atleti-saulniguez | Saúl Ñíguez | CM/A/10 -> CM/A/13
+ucl-2018-19-manutd-paulpogba | Paul Pogba | CM/A-/14 -> CM/A/14
+ucl-2018-19-porto-hectorherrera | Héctor Herrera | CM/A-/13 -> CM/A-/15
+ucl-2018-19-ajax-lasseschone | Lasse Schöne | CM/A/8 -> CM/A-/16
+ucl-2018-19-juventus-blaisematuidi | Blaise Matuidi | CM/A/9 -> CM/A-/17
+ucl-2018-19-lyon-houssemaouar | Houssem Aouar | DM/A/6 -> CM/A-/18
+ucl-2018-19-liverpool-jamesmilner | James Milner | DM/A-/9 -> CM/A-/19
+ucl-2018-19-atleti-thomaspartey | Thomas Partey | CM/B+/23 -> CM/A-/20
+ucl-2018-19-barcelona-arturovidal | Arturo Vidal | CM/B+/26 -> CM/A-/21
+ucl-2018-19-juventus-rodrigobentancur | Rodrigo Bentancur | CM/B+/24 -> CM/B+/23
+ucl-2018-19-bayern-leongoretzka | Leon Goretzka | CM/A/11 -> CM/B+/24
+ucl-2018-19-dortmund-thomasdelaney | Thomas Delaney | CM/B+/28 -> CM/B+/25
+ucl-2018-19-porto-otavio | Otávio | CM/B+/17 -> CM/B+/26
+ucl-2018-19-schalke-westonmckennie | Weston McKennie | CM/B+/18 -> CM/B+/27
+ucl-2018-19-roma-danielederossi | Daniele De Rossi | CM/B+/21 -> CM/B+/28
+ucl-2018-19-roma-bryancristante | Bryan Cristante | CM/B+/25 -> CM/B+/29
+ucl-2018-19-juventus-emrecan | Emre Can | CM/B+/27 -> CM/B+/30
+ucl-2018-19-porto-olivertorres | Óliver Torres | CM/B/29 -> CM/B/31
+ucl-2018-19-schalke-suatserdar | Suat Serdar | CM/B/30 -> CM/B/32
+ucl-2018-19-psg-juliandraxler | Julian Draxler | CM/B/32 -> CM/B/33
+ucl-2018-19-liverpool-nabykeita | Naby Keïta | CM/B/31 -> CM/B/34
+ucl-2018-19-manutd-anderherrera | Ander Herrera | CM/B-/36 -> CM/B/35
+ucl-2018-19-manutd-fred | Fred | CM/B-/35 -> CM/B/36
+ucl-2018-19-psg-adrienrabiot | Adrien Rabiot | CM/B/33 -> CM/B/37
+ucl-2018-19-realmadrid-daniceballos | Dani Ceballos | CM/B/34 -> CM/B/38
+ucl-2018-19-ajax-careleiting | Carel Eiting | CM/C+/37 -> CM/C+/39
+ucl-2018-19-tottenham-christianeriksen | Christian Eriksen | CAM/A+/2 -> CAM/A+/1
+ucl-2018-19-ajax-donnyvandebeek | Donny van de Beek | CAM/A+/1 -> CAM/A+/2
+ucl-2018-19-dortmund-marcoreus | Marco Reus | CAM/A-/5 -> CAM/A/4
+ucl-2018-19-tottenham-delealli | Dele Alli | CAM/B+/7 -> CAM/A-/5
+ucl-2018-19-bayern-jamesrodriguez | James Rodríguez | CAM/B+/8 -> CAM/A-/7
+ucl-2018-19-roma-lorenzopellegrini | Lorenzo Pellegrini | CAM/A-/4 -> CAM/A-/8
+ucl-2018-19-schalke-amineharit | Amine Harit | CAM/C+/10 -> CAM/B/10
+ucl-2018-19-juventus-cristianoronaldo | Cristiano Ronaldo | ST/A+/3 -> LW/S/1
+ucl-2018-19-liverpool-sadiomane | Sadio Mané | LW/A+/1 -> LW/A+/2
+ucl-2018-19-psg-neymar | Neymar | LW/A+/2 -> LW/A+/3
+ucl-2018-19-tottenham-sonheungmin | Son Heung-min | LW/A+/3 -> LW/A+/4
+ucl-2018-19-mancity-leroysane | Leroy Sané | LW/A+/4 -> LW/A+/5
+ucl-2018-19-ajax-davidneres | David Neres | LW/A-/6 -> LW/A/6
+ucl-2018-19-barcelona-ousmanedembele | Ousmane Dembélé | LW/A-/7 -> LW/A/7
+ucl-2018-19-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB/A-/9 -> LW/A-/8
+ucl-2018-19-lyon-memphisdepay | Memphis Depay | LW/A/5 -> LW/A-/9
+ucl-2018-19-barcelona-philippecoutinho | Philippe Coutinho | LW/B+/8 -> LW/A-/10
+ucl-2018-19-manutd-anthonymartial | Anthony Martial | LW/B+/10 -> LW/A-/11
+ucl-2018-19-porto-yacinebrahimi | Yacine Brahimi | LW/B+/9 -> LW/B+/12
+ucl-2018-19-dortmund-christianpulisic | Christian Pulisic | LW/B/16 -> LW/B+/13
+ucl-2018-19-bayern-franckribery | Franck Ribéry | LW/B/17 -> LW/B+/14
+ucl-2018-19-bayern-kingsleycoman | Kingsley Coman | LW/B-/20 -> LW/B+/15
+ucl-2018-19-atleti-thomaslemar | Thomas Lemar | LW/B/19 -> LW/B+/16
+ucl-2018-19-realmadrid-viniciusjunior | Vinícius Júnior | LW/B/15 -> LW/B+/17
+ucl-2018-19-realmadrid-marcoasensio | Marco Asensio | LW/B/12 -> LW/B+/18
+ucl-2018-19-roma-stephanelshaarawy | Stephan El Shaarawy | LW/B-/21 -> LW/B/19
+ucl-2018-19-roma-justinkluivert | Justin Kluivert | LW/B/18 -> LW/B/20
+ucl-2018-19-dortmund-jacobbruunlarsen | Jacob Bruun Larsen | LW/B/11 -> LW/B/21
+ucl-2018-19-juventus-douglascosta | Douglas Costa | LW/C+/23 -> LW/B-/22
+ucl-2018-19-manutd-alexissanchez | Alexis Sánchez | LW/C+/22 -> LW/B-/23
+ucl-2018-19-realmadrid-garethbale | Gareth Bale | RW/A-/9 -> RW/A/7
+ucl-2018-19-atleti-koke | Koke | RW/A/7 -> RW/A/8
+ucl-2018-19-dortmund-jadonsancho | Jadon Sancho | RW/A-/11 -> RW/A-/9
+ucl-2018-19-roma-cengizunder | Cengiz Ünder | RW/A-/8 -> RW/A-/12
+ucl-2018-19-bayern-sergegnabry | Serge Gnabry | RW/B+/17 -> RW/A-/13
+ucl-2018-19-mancity-riyadmahrez | Riyad Mahrez | RW/B+/13 -> RW/A-/14
+ucl-2018-19-lyon-maxwelcornet | Maxwel Cornet | RW/B+/12 -> RW/B+/15
+ucl-2018-19-juventus-federicobernardeschi | Federico Bernardeschi | RW/B+/18 -> RW/B+/16
+ucl-2018-19-lyon-bertrandtraore | Bertrand Traoré | RW/B+/16 -> RW/B+/17
+ucl-2018-19-liverpool-xherdanshaqiri | Xherdan Shaqiri | RW/B+/15 -> RW/B+/18
+ucl-2018-19-tottenham-eriklamela | Erik Lamela | LW/B/13 -> RW/B+/20
+ucl-2018-19-psg-danialves | Dani Alves | RB/B+/16 -> RW/B+/21
+ucl-2018-19-realmadrid-lucasvazquez | Lucas Vázquez | RW/B/20 -> RW/B+/22
+ucl-2018-19-manutd-jesselingard | Jesse Lingard | RW/B/21 -> RW/B/23
+ucl-2018-19-porto-hernani | Hernâni | RW/C+/23 -> RW/C+/24
+ucl-2018-19-barcelona-malcom | Malcom | RW/C+/22 -> RW/C+/25
+ucl-2018-19-bayern-robertlewandowski | Robert Lewandowski | ST/A+/2 -> ST/S/1
+ucl-2018-19-ajax-dusantadic | Dušan Tadić | ST/S/1 -> ST/A+/2
+ucl-2018-19-psg-kylianmbappe | Kylian Mbappé | ST/A+/7 -> ST/A+/3
+ucl-2018-19-atleti-antoinegriezmann | Antoine Griezmann | ST/A+/9 -> ST/A+/4
+ucl-2018-19-tottenham-harrykane | Harry Kane | ST/A+/8 -> ST/A+/5
+ucl-2018-19-roma-edindzeko | Edin Džeko | ST/A+/5 -> ST/A+/6
+ucl-2018-19-mancity-sergioaguero | Sergio Agüero | ST/A+/6 -> ST/A+/7
+ucl-2018-19-liverpool-robertofirmino | Roberto Firmino | ST/A/12 -> ST/A+/8
+ucl-2018-19-porto-moussamarega | Moussa Marega | ST/A+/4 -> ST/A/9
+ucl-2018-19-psg-edinsoncavani | Edinson Cavani | ST/B+/18 -> ST/A/12
+ucl-2018-19-juventus-paulodybala | Paulo Dybala | ST/A-/13 -> ST/A/13
+ucl-2018-19-manutd-romelulukaku | Romelu Lukaku | ST/B+/17 -> ST/A-/14
+ucl-2018-19-juventus-mariomandzukic | Mario Mandžukić | LW/B/14 -> ST/A-/15
+ucl-2018-19-manutd-marcusrashford | Marcus Rashford | RW/B+/14 -> ST/A-/16
+ucl-2018-19-mancity-gabrieljesus | Gabriel Jesus | ST/B+/16 -> ST/A-/17
+ucl-2018-19-liverpool-divockorigi | Divock Origi | ST/B+/15 -> ST/B+/18
+ucl-2018-19-lyon-moussadembele | Moussa Dembélé | ST/A-/14 -> ST/B+/20
+ucl-2018-19-atleti-diegocosta | Diego Costa | ST/B/23 -> ST/B+/21
+ucl-2018-19-atleti-alvaromorata | Álvaro Morata | ST/B+/21 -> ST/B+/22
+ucl-2018-19-tottenham-fernandollorente | Fernando Llorente | ST/B-/25 -> ST/B+/23
+ucl-2018-19-porto-tiquinhosoares | Tiquinho Soares | ST/B/22 -> ST/B/24
+ucl-2018-19-schalke-breelembolo | Breel Embolo | ST/B-/27 -> ST/B/25
+ucl-2018-19-schalke-markuth | Mark Uth | ST/B-/26 -> ST/B/26
+ucl-2018-19-roma-patrikschick | Patrik Schick | ST/B/24 -> ST/B/27
+ucl-2018-19-schalke-guidoburgstaller | Guido Burgstaller | ST/C+/29 -> ST/B/28
+ucl-2018-19-lyon-martinterrier | Martin Terrier | ST/B+/20 -> ST/B/29
+ucl-2018-19-ajax-klaasjanhuntelaar | Klaas-Jan Huntelaar | ST/C+/30 -> ST/B-/30
+ucl-2018-19-dortmund-maximilianphilipp | Maximilian Philipp | ST/B-/28 -> ST/B-/31
+ucl-2018-19-realmadrid-marianodiaz | Mariano Díaz | ST/C+/31 -> ST/C+/32
+
+[포지션 수정]
+ucl-2018-19-ajax-joelveltman | Joël Veltman | CB -> RB | 아약스 녹아웃 우측 풀백 대체.
+ucl-2018-19-bayern-javimartinez | Javi Martínez | CM -> DM | 바이에른 더블 피벗 수비형 역할.
+ucl-2018-19-bayern-thiagoalcantara | Thiago Alcântara | DM -> CM | 전개·조율을 맡는 중앙 미드필더, 피벗 겸임.
+ucl-2018-19-lyon-houssemaouar | Houssem Aouar | DM -> CM | 리옹 중앙/좌측 인테리어, 전담 DM은 투사르.
+ucl-2018-19-liverpool-jamesmilner | James Milner | DM -> CM | 리버풀 4-3-3 인테리어 및 다기능 미드필더; 수비형 전담 아님.
+ucl-2018-19-juventus-cristianoronaldo | Cristiano Ronaldo | ST -> LW | 유벤투스 좌측 인사이드 포워드, 중앙 득점 구역 이동. ST 겸임.
+ucl-2018-19-dortmund-raphaelguerreiro | Raphaël Guerreiro | LB -> LW | 2018-19 도르트문트에서 좌측 미드필드/윙 활용과 득점 기여. LB 이력은 보조.
+ucl-2018-19-tottenham-eriklamela | Erik Lamela | LW -> RW | 왼발잡이 우측 공격/중앙 로테이션.
+ucl-2018-19-psg-danialves | Dani Alves | RB -> RW | PSG의 우측 미드필더/윙백 활용, 특히 맨유전. RB도 가능.
+ucl-2018-19-juventus-mariomandzukic | Mario Mandžukić | LW -> ST | 유벤투스 중앙 9번, 왼쪽 침투 호날두와 공존.
+ucl-2018-19-manutd-marcusrashford | Marcus Rashford | RW -> ST | 맨유 최전방 및 측면 겸임, 특히 후반기 중앙 선발 역할.
+
+[신규 후보 데이터: 추가 행 전체]
+{"id":"ucl-2018-19-psg-thomasmeunier","nameOriginal":"Thomas Meunier","nameKo":"토마 뫼니에","name":"Thomas Meunier","born":"1991-09-12","position":"RB","club":"psg","clubNameOriginal":"Paris Saint-Germain","role":"backup","starts":4,"appearances":5,"minutes":363,"goals":1,"assists":1,"appearanceScope":"UCL group stage and knockout; Opta/StatMuse assist definition (UEFA technical report lists 2 assists)","sources":["https://theanalyst.com/players/3388/thomas-meunier/career","https://www.statmuse.com/fc/player/thomas-meunier-30651/career-stats","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ligue1-2018-19.json"],"tier":"B+","rank":13,"review":"final_evaluation","rankStatus":"final_evaluation","positionReview":"2018-19 UEFA group and knockout representative role","candidateSelectionEvidence":"PSG 4선발 363분; 기존 우측 풀백 후보 누락, Alves 우측 미드필드로 조정"}
+{"id":"ucl-2018-19-bayern-arjenrobben","nameOriginal":"Arjen Robben","nameKo":"아르연 로번","name":"Arjen Robben","born":"1984-01-23","position":"RW","club":"bayern","clubNameOriginal":"FC Bayern München","role":"backup","starts":4,"appearances":4,"minutes":314,"goals":2,"assists":1,"appearanceScope":"UCL group stage and knockout","sources":["https://www.statbunker.com/players/GetHistoryStats?comps_id=-1&comps_type=UCL&player_id=7531","https://www.statmuse.com/fc/player/arjen-robben-505/career-stats","https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2018-19.json"],"tier":"A-","rank":11,"review":"final_evaluation","rankStatus":"final_evaluation","positionReview":"2018-19 UEFA group and knockout representative role","candidateSelectionEvidence":"Bayern 4선발 314분 2골 1도움, 우측 공격 후보 누락"}
+제외 선수: 없음. 새 후보는 해당 구단 22명 이하 유지, 기존 적격 출전 후보 보존.
+
+[감독: ID | name | team | matches | old tier/rank -> new tier/rank | bestManager | 근거]
+m-club-a46c712334218d82 | Erik ten Hag | ajax | 12 | S/1 -> S/1 | true | 예선부터 이어진 아약스의 전방 압박, 위치 교환, 타디치 false nine 활용으로 레알과 유벤투스 원정 승리. 젊은 선수단과 기대 대비 성과 최상. 준결승 후반 대응은 감점.
+m-club-a2e5ad4310bd6613 | Jürgen Klopp | liverpool | 13 | S/2 -> S/2 | false | 강한 압박·풀백 전개, 뮌헨 원정 승리와 바르셀로나전 대역전, 핵심 공격수 결장 대응 및 결승전 운영.
+m-club-8f6fa5cf54f4eea7 | Mauricio Pochettino | tottenham | 13 | S/3 -> S/3 | false | 조별 위기를 탈출하고 케인 부상에도 손흥민과 루카스, 요렌테 등 다양한 전술로 맨시티와 아약스를 제압.
+m-club-f93791d7b95a6fbe | Sérgio Conceição | porto | 10 | A/5 -> A+/4 | false | 제한된 자원으로 조 선두, 마레가 중심 직선적 공격과 로마전 역전. 리버풀전 대응 한계.
+m-club-3870b7abfbd3d914 | Pep Guardiola | mancity | 9 | A+/4 -> A/5 | false | 공간 점유와 공격 생산성 우수, 샬케전 압도. 토트넘 원정 보수적 운영과 두 경기 수비 불안으로 기대 이하.
+m-club-5df32d8787b852d4 | Ernesto Valverde | barcelona | 12 | A/6 -> A/6 | false | 준결승 첫 경기까지 무패, 메시와 풀백 중심 공격, 맨유전 대응. 안필드에서 압박 탈출·교체 및 리드 관리 실패.
+m-club-be303a4225e04ca6 | Bruno Génésio | lyon | 8 | A/7 -> A/7 | false | 맨시티 원정 승리 및 홈 무승부, 조별 무패. 중원 압박 회피와 역습의 완성도; 바르셀로나 원정 대응 한계.
+m-club-91e2357a52b07bf3 | Lucien Favre | dortmund | 8 | B+/11 -> B+/8 | false | 아틀레티코 4-0 등 조 선두, 젊은 공격수 활용. 토트넘전 두 경기 무득점으로 탈락.
+m-club-5f099aa04d24b865 | Massimiliano Allegri | juventus | 10 | B+/8 -> B+/9 | false | 아틀레티코전 전술 전환으로 역전했으나 아약스의 위치 교환과 압박에 대응하지 못함.
+m-club-f6caba19defa53ee | Thomas Tuchel | psg | 8 | B-/15 -> B+/10 | false | 난도 높은 조에서 1위, 맨유 원정 2-0. 홈에서 수비 실수와 운영 실패로 탈락, 기대 대비 감점.
+m-club-162412c160c8bc71 | Ole Gunnar Solskjær | manutd | 4 | B+/10 -> B+/11 | false | 부상과 열세 속 PSG 원정 역전, 바르셀로나 상대 전술적 한계와 표본 4경기.
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | 7 | B+/9 -> B/12 | false | 조별 경쟁력과 유벤투스 홈 2-0 후 원정에서 무너짐. 과도한 후퇴 및 출구 부재.
+m-fjelstul-206 | Niko Kovač | bayern | 8 | B/12 -> B/13 | false | 조별 무패 후 리버풀전에서 공격 생산성과 홈 대응 부족.
+m-club-b66b6977e5e3ad7d | José Mourinho | manutd | 6 | B/13 -> B/14 | false | 유벤투스 원정 역전과 조별 통과, 공격 일관성 부족. 실제 조별 6경기만 평가.
+m-club-4c0aee128a6cdfaa | Julen Lopetegui | realmadrid | 3 | B/14 -> B/15 | false | 로마전 3-0 포함 3경기 중 2승, CSKA 원정 패배. 짧은 표본만 반영.
+m-club-a70fb23cba2a9126 | Eusebio Di Francesco | roma | 8 | B-/16 -> B-/16 | false | 조별 통과 및 포르투 홈 승리에도 원정 연장 탈락. 안정성과 대응 한계.
+m-club-b5760f3d6922a47b | Santiago Solari | realmadrid | 5 | B-/17 -> B-/17 | false | 아약스 원정 승리에도 CSKA 홈 패배와 아약스 홈 대패. 우승 후보 전력 대비 부진.
+m-club-8c65ae6da8243559 | Domenico Tedesco | schalke | 8 | B-/18 -> B-/18 | false | 샬케의 상대적 전력으로 조별 통과했으나 맨시티전 수비 붕괴 및 리드 관리 실패.
+감독 local evaluations 배열은 기존 공란; 위 18개를 신규 생성하고 통합 editions.ucl-2018-19.rankings와 일치. 기존 policy 유지. 실제 matches 및 manager-master 변경 없음.
+감독 제외:
+m-ucl-historical-burgos | Germán Burgos | atleti | 확인된 1경기 임시대행, 순위 및 티어 제외; match attribution 유지.
+m-club-460efec42b0878a2 | Mikel Arteta | mancity | 확인된 1경기 임시대행, 순위 및 티어 제외; match attribution 유지.
+
+[Best XI] formation=4-2-3-1; DM/CM 더블 피벗, CAM 전진, 인사이드 포워드와 중앙 스트라이커. CB 슬롯 RCB/LCB는 저장 position=CB로 호환하되 실제 순서 명시.
+GK | ucl-2018-19-liverpool-alissonbecker | Alisson Becker | primary=GK | S/1
+RB | ucl-2018-19-liverpool-trentalexanderarnold | Trent Alexander-Arnold | primary=RB | A+/1
+RCB | ucl-2018-19-ajax-matthijsdeligt | Matthijs de Ligt | primary=CB | A+/2
+LCB | ucl-2018-19-liverpool-virgilvandijk | Virgil van Dijk | primary=CB | S/1
+LB | ucl-2018-19-liverpool-andyrobertson | Andy Robertson | primary=LB | A+/1
+DM | ucl-2018-19-ajax-frenkiedejong | Frenkie de Jong | primary=DM | A+/1
+CM | ucl-2018-19-liverpool-georginiowijnaldum | Georginio Wijnaldum | primary=CM | A+/1
+CAM | ucl-2018-19-tottenham-christianeriksen | Christian Eriksen | primary=CAM | A+/1
+RW | ucl-2018-19-barcelona-lionelmessi | Lionel Messi | primary=RW | S/1
+LW | ucl-2018-19-juventus-cristianoronaldo | Cristiano Ronaldo | primary=LW | S/1
+ST | ucl-2018-19-bayern-robertlewandowski | Robert Lewandowski | primary=ST | S/1
+Best Manager: m-club-a46c712334218d82 | Erik ten Hag | S/1.
+Best XI 판단: 알리송 선방 및 빌드업, 반다이크와 더리흐트의 좌우 역할 분담, 로버트슨/아놀드의 폭과 창출, 데용-바이날둠의 전진 운반과 커버, 에릭센의 창조성 및 지속성. 호날두는 왼쪽 인사이드 포워드로 선정, 메시 오른쪽 자유 역할, 레반도프스키는 중앙 득점과 연계. 타디치의 현 시즌 6골5도움과 토너먼트 기여는 A+ 최상이나 이전 2시즌 레반도프스키의 우수한 득점 및 당해 8골을 함께 평가. 마네는 최상급이나 호날두 3시즌 결정력 우위. 더브라위너는 247분 제한에도 이전 두 시즌과 당해 창출력으로 A+, 에릭센은 출전 안정성과 CAM 적합성을 이유로 선정.
+
+[Competition Top Class / World Collection source eligibility]
+기존 119 -> 최종 140; 신규 진입 26, 이탈 5. S/A+/A/A-만 qualified=true. 최종 World Class, World Best XI, Hall of Fame, World Manager는 변경하지 않음. World-index 2018-19 sourceEligibilityByCompetition에 UCL 키가 없고 pendingCompetitionCandidateSync.ucl-2018-19도 없음. 기존 시즌 후보 identity는 매칭 가능한 경우 링크, 아니면 pending_world_identity_or_rating_review. 다른 대회 자격이 남을 수 있으므로 UCL 자격 상실을 World 후보 전체 삭제로 처리하지 말 것.
+신규/승격:
+ucl-2018-19-manutd-daviddegea | David de Gea | B+ -> A-
+ucl-2018-19-porto-ikercasillas | Iker Casillas | B+ -> A-
+ucl-2018-19-realmadrid-raphaelvarane | Raphaël Varane | B+ -> A-
+ucl-2018-19-realmadrid-marcelo | Marcelo | B+ -> A
+ucl-2018-19-atleti-lucashernandez | Lucas Hernández | B+ -> A-
+ucl-2018-19-tottenham-kierantrippier | Kieran Trippier | B -> A-
+ucl-2018-19-dortmund-ukaszpiszczek | Łukasz Piszczek | B+ -> A-
+ucl-2018-19-barcelona-nelsonsemedo | Nélson Semedo | B+ -> A-
+ucl-2018-19-schalke-danielcaligiuri | Daniel Caligiuri | B+ -> A-
+ucl-2018-19-roma-alessandroflorenzi | Alessandro Florenzi | B+ -> A-
+ucl-2018-19-bayern-javimartinez | Javi Martínez | B+ -> A-
+ucl-2018-19-realmadrid-lukamodric | Luka Modrić | B+ -> A
+ucl-2018-19-atleti-thomaspartey | Thomas Partey | B+ -> A-
+ucl-2018-19-barcelona-arturovidal | Arturo Vidal | B+ -> A-
+ucl-2018-19-tottenham-delealli | Dele Alli | B+ -> A-
+ucl-2018-19-bayern-jamesrodriguez | James Rodríguez | B+ -> A-
+ucl-2018-19-barcelona-philippecoutinho | Philippe Coutinho | B+ -> A-
+ucl-2018-19-manutd-anthonymartial | Anthony Martial | B+ -> A-
+ucl-2018-19-bayern-arjenrobben | Arjen Robben | NEW -> A-
+ucl-2018-19-bayern-sergegnabry | Serge Gnabry | B+ -> A-
+ucl-2018-19-mancity-riyadmahrez | Riyad Mahrez | B+ -> A-
+ucl-2018-19-psg-edinsoncavani | Edinson Cavani | B+ -> A
+ucl-2018-19-manutd-romelulukaku | Romelu Lukaku | B+ -> A-
+ucl-2018-19-juventus-mariomandzukic | Mario Mandžukić | B -> A-
+ucl-2018-19-manutd-marcusrashford | Marcus Rashford | B+ -> A-
+ucl-2018-19-mancity-gabrieljesus | Gabriel Jesus | B+ -> A-
+자격 상실:
+ucl-2018-19-realmadrid-sergioreguilon | Sergio Reguilón | A- -> B+
+ucl-2018-19-tottenham-harrywinks | Harry Winks | A- -> B+
+ucl-2018-19-schalke-nabilbentaleb | Nabil Bentaleb | A- -> B+
+ucl-2018-19-bayern-leongoretzka | Leon Goretzka | A -> B+
+ucl-2018-19-lyon-moussadembele | Moussa Dembélé | A- -> B+
+최종 UCL 자격 및 World identity link (모든 eligible source row): ID | birth | position/tier/rank | world identity if unique | existing 2018-19 candidate
+ucl-2018-19-liverpool-alissonbecker | 1992-10-02 | GK/S/1 | world-alissonbecker-1992-10-02 | true
+ucl-2018-19-barcelona-marcandreterstegen | 1992-04-30 | GK/A+/2 | world-marcandreterstegen-1992-04-30 | true
+ucl-2018-19-atleti-janoblak | 1993-01-07 | GK/A+/3 | world-janoblak-1993-01-07 | false
+ucl-2018-19-tottenham-hugolloris | 1986-12-26 | GK/A/4 | PENDING | false
+ucl-2018-19-ajax-andreonana | 1996-04-02 | GK/A/5 | PENDING | false
+ucl-2018-19-mancity-ederson | 1993-08-17 | GK/A/6 | world-ederson-1993-08-17 | true
+ucl-2018-19-juventus-wojciechszczesny | 1990-04-18 | GK/A/7 | PENDING | false
+ucl-2018-19-bayern-manuelneuer | 1986-03-27 | GK/A-/8 | world-manuelneuer-1986-03-27 | false
+ucl-2018-19-lyon-anthonylopes | 1990-10-01 | GK/A-/9 | world-anthonylopes-1990-10-01 | false
+ucl-2018-19-manutd-daviddegea | 1990-11-07 | GK/A-/10 | world-daviddegea-1990-11-07 | false
+ucl-2018-19-porto-ikercasillas | 1981-05-20 | GK/A-/11 | world-ikercasillas-1981-05-20 | false
+ucl-2018-19-liverpool-virgilvandijk | 1991-07-08 | CB/S/1 | world-virgilvandijk-1991-07-08 | true
+ucl-2018-19-ajax-matthijsdeligt | 1999-08-12 | CB/A+/2 | world-matthijsdeligt-1999-08-12 | true
+ucl-2018-19-tottenham-janvertonghen | 1987-04-24 | CB/A+/3 | world-janvertonghen-1987-04-24 | true
+ucl-2018-19-barcelona-gerardpique | 1987-02-02 | CB/A+/4 | world-gerardpique-1987-02-02 | true
+ucl-2018-19-tottenham-tobyalderweireld | 1989-03-02 | CB/A+/5 | world-tobyalderweireld-1989-03-02 | false
+ucl-2018-19-mancity-aymericlaporte | 1994-05-27 | CB/A/6 | world-aymericlaporte-1994-05-27 | true
+ucl-2018-19-ajax-daleyblind | 1990-03-09 | CB/A/7 | PENDING | false
+ucl-2018-19-juventus-giorgiochiellini | 1984-08-14 | CB/A/8 | world-giorgiochiellini-1984-08-14 | false
+ucl-2018-19-realmadrid-sergioramos | 1986-03-30 | CB/A/9 | world-sergioramos-1986-03-30 | false
+ucl-2018-19-atleti-diegogodin | 1986-02-16 | CB/A/10 | world-diegogodin-1986-02-16 | false
+ucl-2018-19-porto-edermilitao | 1998-01-18 | CB/A/11 | world-edermilitao-1998-01-18 | false
+ucl-2018-19-liverpool-joelmatip | 1991-08-08 | CB/A/12 | PENDING | false
+ucl-2018-19-barcelona-clementlenglet | 1995-06-17 | CB/A-/13 | PENDING | false
+ucl-2018-19-psg-thiagosilva | 1984-09-22 | CB/A-/14 | world-thiagosilva-1984-09-22 | false
+ucl-2018-19-juventus-leonardobonucci | 1987-05-01 | CB/A-/15 | world-leonardobonucci-1987-05-01 | false
+ucl-2018-19-realmadrid-raphaelvarane | 1993-04-25 | CB/A-/16 | world-raphaelvarane-1993-04-25 | false
+ucl-2018-19-atleti-josemariagimenez | 1995-01-20 | CB/A-/17 | PENDING | false
+ucl-2018-19-bayern-matshummels | 1988-12-16 | CB/A-/18 | world-matshummels-1988-12-16 | false
+ucl-2018-19-porto-felipe | 1989-05-16 | CB/A-/19 | PENDING | false
+ucl-2018-19-bayern-niklassule | 1995-09-03 | CB/A-/20 | PENDING | false
+ucl-2018-19-roma-kostasmanolas | 1991-06-14 | CB/A-/21 | PENDING | false
+ucl-2018-19-lyon-jasondenayer | 1995-06-28 | CB/A-/22 | PENDING | false
+ucl-2018-19-liverpool-andyrobertson | 1994-03-11 | LB/A+/1 | PENDING | false
+ucl-2018-19-barcelona-jordialba | 1989-03-21 | LB/A+/2 | world-jordialba-1989-03-21 | true
+ucl-2018-19-ajax-nicolastagliafico | 1992-08-31 | LB/A/3 | PENDING | false
+ucl-2018-19-bayern-davidalaba | 1992-06-24 | LB/A/4 | world-davidalaba-1992-06-24 | false
+ucl-2018-19-porto-alextelles | 1992-12-15 | LB/A/5 | PENDING | false
+ucl-2018-19-juventus-alexsandro | 1991-01-26 | LB/A/6 | world-alexsandro-1991-01-26 | false
+ucl-2018-19-realmadrid-marcelo | 1988-05-12 | LB/A/7 | world-marcelo-1988-05-12 | false
+ucl-2018-19-lyon-ferlandmendy | 1995-06-08 | LB/A-/8 | PENDING | false
+ucl-2018-19-psg-juanbernat | 1993-03-01 | LB/A-/9 | PENDING | false
+ucl-2018-19-roma-aleksandarkolarov | 1985-11-10 | LB/A-/10 | PENDING | false
+ucl-2018-19-dortmund-achrafhakimi | 1998-11-04 | LB/A-/11 | world-achrafhakimi-1998-11-04 | false
+ucl-2018-19-atleti-lucashernandez | 1996-02-14 | LB/A-/12 | PENDING | false
+ucl-2018-19-liverpool-trentalexanderarnold | 1998-10-07 | RB/A+/1 | world-trentalexanderarnold-1998-10-07 | true
+ucl-2018-19-bayern-joshuakimmich | 1995-02-08 | RB/A+/2 | world-joshuakimmich-1995-02-08 | true
+ucl-2018-19-realmadrid-danicarvajal | 1992-01-11 | RB/A/3 | world-danicarvajal-1992-01-11 | false
+ucl-2018-19-mancity-kylewalker | 1990-05-28 | RB/A/4 | world-kylewalker-1990-05-28 | false
+ucl-2018-19-ajax-noussairmazraoui | 1997-11-14 | RB/A-/5 | PENDING | false
+ucl-2018-19-juventus-joaocancelo | 1994-05-27 | RB/A-/6 | world-joaocancelo-1994-05-27 | true
+ucl-2018-19-barcelona-sergiroberto | 1992-02-07 | RB/A-/7 | PENDING | false
+ucl-2018-19-tottenham-kierantrippier | 1990-09-19 | RB/A-/8 | world-kierantrippier-1990-09-19 | false
+ucl-2018-19-dortmund-ukaszpiszczek | 1985-06-03 | RB/A-/9 | PENDING | false
+ucl-2018-19-barcelona-nelsonsemedo | 1993-11-16 | RB/A-/10 | PENDING | false
+ucl-2018-19-schalke-danielcaligiuri | 1988-01-15 | RB/A-/11 | PENDING | false
+ucl-2018-19-roma-alessandroflorenzi | 1991-03-11 | RB/A-/12 | PENDING | false
+ucl-2018-19-ajax-frenkiedejong | 1997-05-12 | DM/A+/1 | world-frenkiedejong-1997-05-12 | true
+ucl-2018-19-barcelona-sergiobusquets | 1988-07-16 | DM/A+/2 | world-sergiobusquets-1988-07-16 | true
+ucl-2018-19-mancity-fernandinho | 1985-05-04 | DM/A+/3 | world-fernandinho-1985-05-04 | true
+ucl-2018-19-liverpool-fabinho | 1993-10-23 | DM/A/4 | world-fabinho-1993-10-23 | false
+ucl-2018-19-realmadrid-casemiro | 1992-02-23 | DM/A/5 | world-casemiro-1992-02-23 | false
+ucl-2018-19-juventus-miralempjanic | 1990-04-02 | DM/A/6 | world-miralempjanic-1990-04-02 | false
+ucl-2018-19-atleti-rodri | 1996-06-22 | DM/A/7 | world-rodri-1996-06-22 | false
+ucl-2018-19-psg-marquinhos | 1994-05-14 | DM/A/8 | world-marquinhos-1994-05-14 | true
+ucl-2018-19-dortmund-axelwitsel | 1989-01-12 | DM/A-/9 | PENDING | false
+ucl-2018-19-porto-danilopereira | 1991-09-09 | DM/A-/10 | PENDING | false
+ucl-2018-19-bayern-javimartinez | 1988-09-02 | DM/A-/11 | world-javimartinez-1988-09-02 | false
+ucl-2018-19-mancity-ilkaygundogan | 1990-10-24 | DM/A-/12 | world-ilkaygundogan-1990-10-24 | false
+ucl-2018-19-liverpool-georginiowijnaldum | 1990-11-11 | CM/A+/1 | world-georginiowijnaldum-1990-11-11 | true
+ucl-2018-19-mancity-kevindebruyne | 1991-06-28 | CM/A+/2 | world-kevindebruyne-1991-06-28 | false
+ucl-2018-19-lyon-tanguyndombele | 1996-12-28 | CM/A+/3 | world-tanguyndombele-1996-12-28 | true
+ucl-2018-19-mancity-bernardosilva | 1994-08-10 | CM/A+/4 | world-bernardosilva-1994-08-10 | true
+ucl-2018-19-mancity-davidsilva | 1986-01-08 | CM/A+/5 | world-davidsilva-1986-01-08 | true
+ucl-2018-19-liverpool-jordanhenderson | 1990-06-17 | CM/A/6 | world-jordanhenderson-1990-06-17 | false
+ucl-2018-19-tottenham-moussasissoko | 1989-08-16 | CM/A/7 | world-moussasissoko-1989-08-16 | true
+ucl-2018-19-barcelona-ivanrakitic | 1988-03-10 | CM/A/8 | world-ivanrakitic-1988-03-10 | false
+ucl-2018-19-bayern-thiagoalcantara | 1991-04-11 | CM/A/9 | world-thiagoalcantara-1991-04-11 | false
+ucl-2018-19-psg-marcoverratti | 1992-11-05 | CM/A/10 | PENDING | false
+ucl-2018-19-realmadrid-lukamodric | 1985-09-09 | CM/A/11 | world-lukamodric-1985-09-09 | true
+ucl-2018-19-realmadrid-tonikroos | 1990-01-04 | CM/A/12 | world-tonikroos-1990-01-04 | false
+ucl-2018-19-atleti-saulniguez | 1994-11-21 | CM/A/13 | PENDING | false
+ucl-2018-19-manutd-paulpogba | 1993-03-15 | CM/A/14 | world-paulpogba-1993-03-15 | true
+ucl-2018-19-porto-hectorherrera | 1990-04-19 | CM/A-/15 | PENDING | false
+ucl-2018-19-ajax-lasseschone | 1986-05-27 | CM/A-/16 | PENDING | false
+ucl-2018-19-juventus-blaisematuidi | 1987-04-09 | CM/A-/17 | PENDING | false
+ucl-2018-19-lyon-houssemaouar | 1998-06-30 | CM/A-/18 | PENDING | false
+ucl-2018-19-liverpool-jamesmilner | 1986-01-04 | CM/A-/19 | world-jamesmilner-1986-01-04 | false
+ucl-2018-19-atleti-thomaspartey | 1993-06-13 | CM/A-/20 | PENDING | false
+ucl-2018-19-barcelona-arturovidal | 1987-05-22 | CM/A-/21 | world-arturovidal-1987-05-22 | false
+ucl-2018-19-tottenham-christianeriksen | 1992-02-14 | CAM/A+/1 | world-christianeriksen-1992-02-14 | false
+ucl-2018-19-ajax-donnyvandebeek | 1997-04-18 | CAM/A+/2 | PENDING | false
+ucl-2018-19-lyon-nabilfekir | 1993-07-18 | CAM/A/3 | world-nabilfekir-1993-07-18 | false
+ucl-2018-19-dortmund-marcoreus | 1989-05-31 | CAM/A/4 | world-marcoreus-1989-05-31 | true
+ucl-2018-19-tottenham-delealli | 1996-04-11 | CAM/A-/5 | world-delealli-1996-04-11 | false
+ucl-2018-19-bayern-thomasmuller | 1989-09-13 | CAM/A-/6 | world-thomasmuller-1989-09-13 | false
+ucl-2018-19-bayern-jamesrodriguez | 1991-07-12 | CAM/A-/7 | world-jamesrodriguez-1991-07-12 | false
+ucl-2018-19-roma-lorenzopellegrini | 1996-06-19 | CAM/A-/8 | PENDING | false
+ucl-2018-19-juventus-cristianoronaldo | 1985-02-05 | LW/S/1 | world-cristianoronaldo-1985-02-05 | true
+ucl-2018-19-liverpool-sadiomane | 1992-04-10 | LW/A+/2 | world-sadiomane-1992-04-10 | true
+ucl-2018-19-psg-neymar | 1992-02-05 | LW/A+/3 | world-neymar-1992-02-05 | true
+ucl-2018-19-tottenham-sonheungmin | 1992-07-08 | LW/A+/4 | world-sonheungmin-1992-07-08 | true
+ucl-2018-19-mancity-leroysane | 1996-01-11 | LW/A+/5 | world-leroysane-1996-01-11 | false
+ucl-2018-19-ajax-davidneres | 1997-03-03 | LW/A/6 | PENDING | false
+ucl-2018-19-barcelona-ousmanedembele | 1997-05-15 | LW/A/7 | world-ousmanedembele-1997-05-15 | false
+ucl-2018-19-dortmund-raphaelguerreiro | 1993-12-22 | LW/A-/8 | PENDING | false
+ucl-2018-19-lyon-memphisdepay | 1994-02-13 | LW/A-/9 | PENDING | false
+ucl-2018-19-barcelona-philippecoutinho | 1992-06-12 | LW/A-/10 | PENDING | false
+ucl-2018-19-manutd-anthonymartial | 1995-12-05 | LW/A-/11 | PENDING | false
+ucl-2018-19-barcelona-lionelmessi | 1987-06-24 | RW/S/1 | world-lionelmessi-1987-06-24 | true
+ucl-2018-19-liverpool-mohamedsalah | 1992-06-15 | RW/A+/2 | world-mohamedsalah-1992-06-15 | true
+ucl-2018-19-mancity-raheemsterling | 1994-12-08 | RW/A+/3 | world-raheemsterling-1994-12-08 | true
+ucl-2018-19-ajax-hakimziyech | 1993-03-19 | RW/A+/4 | world-hakimziyech-1993-03-19 | true
+ucl-2018-19-tottenham-lucasmoura | 1992-08-13 | RW/A+/5 | world-lucasmoura-1992-08-13 | true
+ucl-2018-19-psg-angeldimaria | 1988-02-14 | RW/A/6 | world-angeldimaria-1988-02-14 | true
+ucl-2018-19-realmadrid-garethbale | 1989-07-16 | RW/A/7 | world-garethbale-1989-07-16 | false
+ucl-2018-19-atleti-koke | 1992-01-08 | RW/A/8 | world-koke-1992-01-08 | false
+ucl-2018-19-dortmund-jadonsancho | 2000-03-25 | RW/A-/9 | world-jadonsancho-2000-03-25 | true
+ucl-2018-19-porto-jesuscorona | 1993-01-06 | RW/A-/10 | PENDING | false
+ucl-2018-19-bayern-arjenrobben | 1984-01-23 | RW/A-/11 | world-arjenrobben-1984-01-23 | false
+ucl-2018-19-roma-cengizunder | 1997-07-14 | RW/A-/12 | PENDING | false
+ucl-2018-19-bayern-sergegnabry | 1995-07-14 | RW/A-/13 | world-sergegnabry-1995-07-14 | false
+ucl-2018-19-mancity-riyadmahrez | 1991-02-21 | RW/A-/14 | world-riyadmahrez-1991-02-21 | false
+ucl-2018-19-bayern-robertlewandowski | 1988-08-21 | ST/S/1 | world-robertlewandowski-1988-08-21 | true
+ucl-2018-19-ajax-dusantadic | 1988-11-20 | ST/A+/2 | world-dusantadic-1988-11-20 | true
+ucl-2018-19-psg-kylianmbappe | 1998-12-20 | ST/A+/3 | world-kylianmbappe-1998-12-20 | true
+ucl-2018-19-atleti-antoinegriezmann | 1991-03-21 | ST/A+/4 | world-antoinegriezmann-1991-03-21 | false
+ucl-2018-19-tottenham-harrykane | 1993-07-28 | ST/A+/5 | world-harrykane-1993-07-28 | false
+ucl-2018-19-roma-edindzeko | 1986-03-17 | ST/A+/6 | world-edindzeko-1986-03-17 | false
+ucl-2018-19-mancity-sergioaguero | 1988-06-02 | ST/A+/7 | world-sergioaguero-1988-06-02 | true
+ucl-2018-19-liverpool-robertofirmino | 1991-10-02 | ST/A+/8 | world-robertofirmino-1991-10-02 | false
+ucl-2018-19-porto-moussamarega | 1991-04-14 | ST/A/9 | PENDING | false
+ucl-2018-19-realmadrid-karimbenzema | 1987-12-19 | ST/A/10 | world-karimbenzema-1987-12-19 | true
+ucl-2018-19-barcelona-luissuarez | 1987-01-24 | ST/A/11 | world-luissuarez-1987-01-24 | false
+ucl-2018-19-psg-edinsoncavani | 1987-02-14 | ST/A/12 | world-edinsoncavani-1987-02-14 | false
+ucl-2018-19-juventus-paulodybala | 1993-11-15 | ST/A/13 | world-paulodybala-1993-11-15 | false
+ucl-2018-19-manutd-romelulukaku | 1993-05-13 | ST/A-/14 | world-romelulukaku-1993-05-13 | false
+ucl-2018-19-juventus-mariomandzukic | 1986-05-21 | ST/A-/15 | PENDING | false
+ucl-2018-19-manutd-marcusrashford | 1997-10-31 | ST/A-/16 | world-marcusrashford-1997-10-31 | false
+ucl-2018-19-mancity-gabrieljesus | 1997-04-03 | ST/A-/17 | PENDING | false
+
+[핵심 판단 근거]
+S: 메시 12골3도움, 3시즌 최상급; 호날두 6골2도움 및 전 두 시즌 UCL 15·12골; 레반도프스키 8골, 직전 5·8골; 반다이크 당시 UEFA 수비수상 및 직전 시즌 기술진 선정; 알리송 당해 1170분 6클린시트와 로마에서의 전년 활약. 당해 비중이 가장 높고 절대적 대체불가능성과 지속성을 결합.
+프렌키 데용은 해당 대회 미드필더상, 볼 전진과 탈압박 최고 수준이나 이전 두 시즌 상대적 경험을 반영하여 A+; 타디치도 마찬가지. 데리흐트는 2016-17 UEL에서의 경험 및 2018-19 후방 전개/수비; A+.
+GK: 테어슈테겐과 오블락은 세 시즌의 안정성을 반영, 오나나/요리스는 대회 활약을 인정하되 상대적으로 실수/기복과 이전 시즌을 고려. 부폰은 당해 450분 및 맨유전 실수에도 과거 기여를 반영하여 B. 노이어는 부상 시즌과 현재를 구분.
+CB: 베르통언의 전진 수비와 빌드업, 피케의 대회 안정성, 알더베이럴트의 꾸준함. 라모스·바란은 당해 탈락 및 불안과 전 두 시즌 최고 수준을 함께 반영.
+풀백: 아놀드/키미히 우측 경쟁에서 아놀드의 당해 활약 우위; 로버트슨/알바는 좌측 공격 전개와 수비, 마르셀루는 전 두 시즌 최정상 기여를 인정하되 당해 가용성 감점. 트리피어는 창출 및 경험을 반영 A-.
+중원: 바이날둠·더브라위너·은돔벨레·베르나르두의 서로 다른 영향력과 출전/이전 시즌 균형. 헨더슨·시소코는 당해 높은 전술 기여를 인정하되 3시즌 가중으로 A. 모드리치·크로스·카세미루의 이전 2시즌 기여 반영, 당해 기복으로 최고 티어 제한.
+공격: 손흥민은 906분 4골1도움 및 전년 4골, 네이마르는 532분 5골1도움 및 전년과 바르셀로나에서의 창출을 인정하되 녹아웃 부상 감점. 살라·마네·스털링·지예흐·루카스 A+; 마레가 6골2도움은 높게 평가하되 장기 비교 A; 제코 전년 8골과 당해 5골4도움 A+. 오리기 217분 3골의 결정적 영향은 B+로 반영. 뫼니에와 로번은 확인된 실제 선발·출전 및 전술 슬롯 누락을 보완.
+전체 16개 구단별 판단은 선수 출전/기록, 실제 역할 및 앞선 두 시즌의 경력과 공동 자료를 바탕으로 적용; 로테이션과 부상자는 표본 부족을 D로 취급하지 않음.
+
+[실제 확인 자료 URL]
+https://www.uefa.com/uefachampionsleague/history/seasons/2019/statistics/
+https://www.uefa.com/uefachampionsleague/news/0252-0e99c3f9c0f4-c762bb0ec7f4-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0254-0e99d2b5ab3f-637f7ec2d60d-1000--champions-league-positional-awards-facts-and-figures/
+https://www.uefa.com/uefachampionsleague/news/0253-0d8222ae4584-fc81fa8bf4d6-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0250-0c5117a9d99b-79a2efb59ef3-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/history/seasons/2018/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2017/statistics/
+https://fbref.com/en/comps/8/2018-2019/stats/2018-2019-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/news/0254-0e99dfdb241e-08a80d2eeb86-1000--lionel-messi-champions-league-forward-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0254-0e99ddf93264-03d009b00c5a-1000--virgil-van-dijk-champions-league-defender-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0252-0e9902dd97ae-bd3c7b568287-1000--champions-league-2018-19-all-the-fixtures-and-results/
+https://www.uefa.com/uefachampionsleague/news/0253-0d800ac7eec6-56d9468ba7a2-1000--champions-league-are-these-the-games-of-the-season?
+https://fbref.com/en/players/048a1cbc/matchlogs/2018-2019/c8/summary/Raphael-Guerreiro-Match-Logs
+https://www.nhnieuws.nl/nieuws/245023/ajax-met-veltman-als-rechtsback-tegen-tottenham
+https://www.uefa.com/uefachampionsleague/match/2026856--juventus-vs-atleti/
+https://fbref.com/en/squads/19c3f8c4/2018-2019/c8/Ajax-Stats-Champions-League
+https://theanalyst.com/players/1413/frenkie-de-jong/career
+https://www.statmuse.com/fc/player/thomas-meunier-30651/career-stats
+https://theanalyst.com/players/3388/thomas-meunier/career
+https://www.statbunker.com/players/GetHistoryStats?comps_id=-1&comps_type=UCL&player_id=7531
+https://www.statmuse.com/fc/player/arjen-robben-505/career-stats
+https://www.fotmob.com/en-GB/leagues/42/stats/teams/teams?season=2018-2019
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/managers/ucl-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/scripts/verify-world-integration.mjs
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/scripts/build-player-directory.mjs
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/docs/FOOTBALL_ARCHIVE_2.md
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ligue1-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ucl-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/uel-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/uel-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/premierleague-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/premierleague-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/laliga-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/laliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/seriea-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/seriea-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/bundesliga-2016-17.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ligue1-2017-18.json
+https://github.com/wjdduddlf112/footballarch/blob/575491eb77257c5a318b16f2c7d783a8114ad015/data/ligue1-2016-17.json
+
+[수정 전담 GPT 실행 지시]
+1. 최신 main과 확정 수정사항을 대조하고 기준 SHA와 충돌 여부 확인.
+2. 확정된 평가값만 반영; 재평가 금지. 기존 ID, 경기 기록, 신원 보존. status/review 및 메타는 기존 schema의 합법 상태로 동기화; 사용자 승인과 별개로 평가 완료 기록.
+3. 관련 선수/감독/Best XI 및 Competition Top Class, World UCL source eligibility와 파생 선수 디렉터리를 동기화. World 통합 평가값은 보존.
+4. 기존 정상 데이터와 다른 대회의 평가를 보호.
+5. 데이터 정합성, 티어, 포지션별 연속 순위, 11인 중복 없는 Best XI, 감독 local/edition 일치 검증.
+6. 테스트 수행.
+7. 커밋 및 PR 생성.
+8. main 병합.
+9. 기존 GitHub Pages 배포 방식으로 배포.
+10. 실제 반영 및 배포 결과 확인.

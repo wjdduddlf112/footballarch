@@ -1,3 +1,4 @@
+import {pinnedFinalErrors} from "./verify-pinned-ucl-final.mjs";
 // Main-phase factual validation; tactical/three-season review remains held.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -58,6 +59,7 @@ export const expected={
   ]
 };
 export function validateUclAudit(d,expected){
+ if(d.meta.status==="approved"&&d.meta.independentFinalEvaluation?.sourceBlobSha){const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+d.meta.season+".json","utf8"));if(f.historical){const prior=validateUclAudit({...d,...f.historical},expected);return {...prior,errors:[...prior.errors,...pinnedFinalErrors(d,f)],finalCandidates:d.players.length};}}
  const s=d.meta.season,[rows,goals,fields,heldCount]=expected[s],errors=[],held=[],check=(v,label)=>{if(!v)errors.push(label)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),unique=a=>new Set(a).size===a.length,sorted=a=>[...a].sort(),eligible=p=>!/^(?:not_eligible|ineligible)/.test(p.eligibilityStatus||"");
  const ids=new Set(d.clubs.map(c=>c.id)),pids=new Map(d.players.map(p=>[p.id,p])),audit=d.audit.uclHistoricalPatch;
  check(d.meta.competitionId==="ucl"&&d.clubs.length===32&&ids.size===32&&d.participants.length===32&&unique(d.participants.map(p=>p.club)),"club/participant count");

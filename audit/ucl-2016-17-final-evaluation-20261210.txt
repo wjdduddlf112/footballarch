@@ -1,0 +1,639 @@
+STATUS: COMPLETE
+UEFA Champions League | ucl | 2016-17
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703
+실제 대상: data/ucl-2016-17.json (players, bestXi, meta, audit); data/manager-assessments.json (editions.ucl-2016-17); data/managers/ucl-2016-17.json (경기 기록 보존); data/manager-master.json (신원 참조, 변경 없음); data/world-index.json (해당 시즌 대회 후보 참조만 동기화, World Class/Best XI/Hall of Fame/World Manager 불변).
+원본 후보 295; 추가 5; 제외 7; 최종 적격 293; 평가 완료 293; 미평가 0; 유지 46; 변경 242; 감독 대상 18, 완료 18. 전수 정성 상대평가 완료. 순위는 포지션별 연속 정수, 티어 우선. 기존 평가 상태는 모두 draft이므로 수치 유지도 승인 대상.
+범위: 실제 16강 진출 16개 구단의 기존 후보군. 2016-17 대회 활약 60%, 2015-16 30%, 2014-15 10% 정성적 적용. 공통 대회 통계, 3시즌 출전 기록(직전 시즌 141명 및 전전 시즌 135명 신원 매칭), UEFA 기술진 선정 및 당대 평가, 포지션 역할·출전 안정성 및 당시 리그/타팀 경기력에 대한 전문 지식 활용. 선수별 임의 수치 생성 없음. 이전 시즌 미매칭은 부진으로 간주하지 않음. 모든 과거 경기를 전수 재검증한 것은 아니며 선수별 자료 깊이 차이 있음. 일부 기존 출전기록은 공급자 차이/불확실성 존재; 본 평가는 티어/순위/역할 중심이고 확인하지 않은 통계 수정 금지.
+주요 판단: 호날두 12골과 토너먼트 결정력, 메시 11골과 창조성, 네이마르 4골 및 도움·드리블과 2014-15/15-16 생산성, 부폰의 8클린시트·수상·이전 시즌 활약, 노이어·오블락의 장기 지속성. 라모스 수상 및 수비/빌드업/리더십, 고딘 수비 조직, 보누치 빌드업, 마르셀루와 알베스 공격 지원 및 이전 2시즌을 종합. 카세미루의 밸런스, 모드리치·크로스의 템포 조절, 티아고·디발라의 창조성, 피아니치의 후방 전개; 파비뉴와 바카요코는 수비·전진 기여. 레반도프스키 8골 및 직전 9골, 그리즈만 6골과 연계·압박·직전 7골, 카바니 8골이지만 3시즌 종합에서 레반도프스키 우위. 음바페 6골은 높게 평가하나 직전 두 시즌 표본 적어 A. 루카스 모우라 7경기 512분 및 높은 대회 평점, 뎀벨레·베르나르두의 창조성, 마레즈의 4골. 팀 진출 자체 가산하지 않음. 감독 기대치 대비 성과 및 실제 대회 지도만 평가. 감독의 선수·팀 발전은 당시 대회에서 드러난 역할 개선으로 판단.
+누락 3명 독립 보완 판단: ucl-2016-17-psg-presnelkimpembe: 바르셀로나전 데뷔에서 뛰어난 중앙 수비, 90분에 불과해 상위 티어는 제한. / ucl-2016-17-benfica-andreassamaris: 4경기 140분 및 직전 시즌 7경기 494분; 수비형 미드필더 로테이션, 당해 영향 제한. / ucl-2016-17-dortmund-raphaelguerreiro: 6선발 501분 1골 1도움, 중앙 미드필더의 전진·연결과 기술, 이전 시즌은 로리앙 측면에서 활약.. 기존 체크포인트 290명 티어 및 상대 순서 유지, 신규 3명 삽입에 따른 연속 순위 재계산.
+[완료 선수: ID | 이름 | 포지션 | tier | rank]
+ucl-2016-17-juventus-gianluigibuffon | Gianluigi Buffon | GK | S | 1
+ucl-2016-17-bayern-manuelneuer | Manuel Neuer | GK | S | 2
+ucl-2016-17-atleti-janoblak | Jan Oblak | GK | S | 3
+ucl-2016-17-leicester-kasperschmeichel | Kasper Schmeichel | GK | A+ | 4
+ucl-2016-17-realmadrid-keylornavas | Keylor Navas | GK | A+ | 5
+ucl-2016-17-barcelona-marcandreterstegen | Marc-André ter Stegen | GK | A+ | 6
+ucl-2016-17-porto-ikercasillas | Iker Casillas | GK | A | 7
+ucl-2016-17-monaco-danijelsubasic | Danijel Subašić | GK | A | 8
+ucl-2016-17-benfica-ederson | Ederson | GK | A- | 9
+ucl-2016-17-napoli-pepereina | Pepe Reina | GK | A- | 10
+ucl-2016-17-arsenal-davidospina | David Ospina | GK | A- | 11
+ucl-2016-17-leverkusen-berndleno | Bernd Leno | GK | A- | 12
+ucl-2016-17-dortmund-romanburki | Roman Bürki | GK | B+ | 13
+ucl-2016-17-sevilla-sergiorico | Sergio Rico | GK | B+ | 14
+ucl-2016-17-psg-kevintrapp | Kevin Trapp | GK | B+ | 15
+ucl-2016-17-mancity-willycaballero | Willy Caballero | GK | B | 16
+ucl-2016-17-psg-alphonseareola | Alphonse Areola | GK | B | 17
+ucl-2016-17-mancity-claudiobravo | Claudio Bravo | GK | B | 18
+ucl-2016-17-realmadrid-kikocasilla | Kiko Casilla | GK | B | 19
+ucl-2016-17-dortmund-romanweidenfeller | Roman Weidenfeller | GK | B- | 20
+ucl-2016-17-atleti-miguelangelmoya | Miguel Ángel Moyá | GK | B- | 21
+ucl-2016-17-juventus-norbertomuraraneto | Norberto Murara Neto | GK | B- | 22
+ucl-2016-17-bayern-svenulreich | Sven Ulreich | GK | B- | 23
+ucl-2016-17-leicester-ronrobertzieler | Ron-Robert Zieler | GK | C+ | 24
+ucl-2016-17-barcelona-jaspercillessen | Jasper Cillessen | GK | C+ | 25
+ucl-2016-17-benfica-juliocesar | Júlio César | GK | C+ | 26
+ucl-2016-17-leverkusen-ramazanozcan | Ramazan Özcan | GK | C+ | 27
+ucl-2016-17-monaco-morgandesanctis | Morgan De Sanctis | GK | C | 28
+ucl-2016-17-realmadrid-sergioramos | Sergio Ramos | CB | S | 1
+ucl-2016-17-atleti-diegogodin | Diego Godín | CB | S | 2
+ucl-2016-17-juventus-leonardobonucci | Leonardo Bonucci | CB | S | 3
+ucl-2016-17-juventus-giorgiochiellini | Giorgio Chiellini | CB | A+ | 4
+ucl-2016-17-psg-thiagosilva | Thiago Silva | CB | A+ | 5
+ucl-2016-17-barcelona-gerardpique | Gerard Piqué | CB | A+ | 6
+ucl-2016-17-bayern-matshummels | Mats Hummels | CB | A+ | 7
+ucl-2016-17-realmadrid-raphaelvarane | Raphaël Varane | CB | A+ | 8
+ucl-2016-17-juventus-andreabarzagli | Andrea Barzagli | CB | A | 9
+ucl-2016-17-psg-marquinhos | Marquinhos | CB | A | 10
+ucl-2016-17-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB | A | 11
+ucl-2016-17-napoli-kalidoukoulibaly | Kalidou Koulibaly | CB | A | 12
+ucl-2016-17-arsenal-laurentkoscielny | Laurent Koscielny | CB | A | 13
+ucl-2016-17-monaco-kamilglik | Kamil Glik | CB | A | 14
+ucl-2016-17-atleti-stefansavic | Stefan Savić | CB | A- | 15
+ucl-2016-17-barcelona-samuelumtiti | Samuel Umtiti | CB | A- | 16
+ucl-2016-17-dortmund-marcbartra | Marc Bartra | CB | A- | 17
+ucl-2016-17-barcelona-javiermascherano | Javier Mascherano | CB | A- | 18
+ucl-2016-17-bayern-javimartinez | Javi Martínez | CB | A- | 19
+ucl-2016-17-monaco-jemerson | Jemerson | CB | A- | 20
+ucl-2016-17-bayern-jeromeboateng | Jérôme Boateng | CB | A- | 21
+ucl-2016-17-porto-felipe | Felipe | CB | B+ | 22
+ucl-2016-17-porto-ivanmarcano | Iván Marcano | CB | B+ | 23
+ucl-2016-17-mancity-nicolasotamendi | Nicolás Otamendi | CB | B+ | 24
+ucl-2016-17-realmadrid-nachofernandez | Nacho Fernández | CB | B+ | 25
+ucl-2016-17-leicester-wesmorgan | Wes Morgan | CB | B+ | 26
+ucl-2016-17-leicester-roberthuth | Robert Huth | CB | B+ | 27
+ucl-2016-17-napoli-raulalbiol | Raúl Albiol | CB | B+ | 28
+ucl-2016-17-sevilla-adilrami | Adil Rami | CB | B+ | 29
+ucl-2016-17-sevilla-nicolaspareja | Nicolás Pareja | CB | B+ | 30
+ucl-2016-17-benfica-victorlindelof | Victor Lindelöf | CB | B+ | 31
+ucl-2016-17-benfica-luisao | Luisão | CB | B+ | 32
+ucl-2016-17-leverkusen-omertoprak | Ömer Toprak | CB | B+ | 33
+ucl-2016-17-arsenal-shkodranmustafi | Shkodran Mustafi | CB | B+ | 34
+ucl-2016-17-atleti-josemariagimenez | José María Giménez | CB | B+ | 35
+ucl-2016-17-sevilla-gabrielmercado | Gabriel Mercado | CB | B+ | 36
+ucl-2016-17-dortmund-matthiasginter | Matthias Ginter | CB | B+ | 37
+ucl-2016-17-mancity-aleksandarkolarov | Aleksandar Kolarov | CB | B+ | 38
+ucl-2016-17-mancity-johnstones | John Stones | CB | B+ | 39
+ucl-2016-17-leverkusen-jonathantah | Jonathan Tah | CB | B | 40
+ucl-2016-17-psg-presnelkimpembe | Presnel Kimpembe | CB | B | 41
+ucl-2016-17-monaco-andrearaggi | Andrea Raggi | CB | B | 42
+ucl-2016-17-benfica-lisandrolopez | Lisandro López | CB | B | 43
+ucl-2016-17-napoli-vladchiriches | Vlad Chiricheș | CB | B | 44
+ucl-2016-17-leverkusen-aleksandardragovic | Aleksandar Dragović | CB | B- | 45
+ucl-2016-17-arsenal-robholding | Rob Holding | CB | B- | 46
+ucl-2016-17-leicester-yohanbenalouane | Yohan Benalouane | CB | B- | 47
+ucl-2016-17-porto-willyboly | Willy Boly | CB | C+ | 48
+ucl-2016-17-mancity-tosinadarabioyo | Tosin Adarabioyo | CB | C+ | 49
+ucl-2016-17-realmadrid-marcelo | Marcelo | LB | S | 1
+ucl-2016-17-atleti-filipeluis | Filipe Luís | LB | A+ | 2
+ucl-2016-17-bayern-davidalaba | David Alaba | LB | A+ | 3
+ucl-2016-17-juventus-alexsandro | Alex Sandro | LB | A+ | 4
+ucl-2016-17-barcelona-jordialba | Jordi Alba | LB | A | 5
+ucl-2016-17-monaco-benjaminmendy | Benjamin Mendy | LB | A | 6
+ucl-2016-17-leicester-christianfuchs | Christian Fuchs | LB | A | 7
+ucl-2016-17-sevilla-sergioescudero | Sergio Escudero | LB | A- | 8
+ucl-2016-17-napoli-faouzighoulam | Faouzi Ghoulam | LB | A- | 9
+ucl-2016-17-juventus-patriceevra | Patrice Evra | LB | A- | 10
+ucl-2016-17-psg-maxwell | Maxwell | LB | B+ | 11
+ucl-2016-17-psg-layvinkurzawa | Layvin Kurzawa | LB | B+ | 12
+ucl-2016-17-dortmund-marcelschmelzer | Marcel Schmelzer | LB | B+ | 13
+ucl-2016-17-porto-alextelles | Alex Telles | LB | B+ | 14
+ucl-2016-17-benfica-alexgrimaldo | Álex Grimaldo | LB | B+ | 15
+ucl-2016-17-arsenal-nachomonreal | Nacho Monreal | LB | B+ | 16
+ucl-2016-17-bayern-juanbernat | Juan Bernat | LB | B+ | 17
+ucl-2016-17-arsenal-kierangibbs | Kieran Gibbs | LB | B | 18
+ucl-2016-17-mancity-gaelclichy | Gaël Clichy | LB | B | 19
+ucl-2016-17-barcelona-lucasdigne | Lucas Digne | LB | B | 20
+ucl-2016-17-leverkusen-wendell | Wendell | LB | B | 21
+ucl-2016-17-atleti-lucashernandez | Lucas Hernández | LB | B | 22
+ucl-2016-17-benfica-eliseu | Eliseu | LB | B | 23
+ucl-2016-17-leicester-benchilwell | Ben Chilwell | LB | B- | 24
+ucl-2016-17-realmadrid-fabiocoentrao | Fábio Coentrão | LB | B- | 25
+ucl-2016-17-juventus-danialves | Dani Alves | RB | A+ | 1
+ucl-2016-17-realmadrid-danicarvajal | Dani Carvajal | RB | A+ | 2
+ucl-2016-17-bayern-philipplahm | Philipp Lahm | RB | A+ | 3
+ucl-2016-17-atleti-juanfran | Juanfran | RB | A | 4
+ucl-2016-17-dortmund-lukaszpiszczek | Łukasz Piszczek | RB | A | 5
+ucl-2016-17-monaco-djibrilsidibe | Djibril Sidibé | RB | A | 6
+ucl-2016-17-psg-sergeaurier | Serge Aurier | RB | A- | 7
+ucl-2016-17-benfica-nelsonsemedo | Nélson Semedo | RB | A- | 8
+ucl-2016-17-psg-thomasmeunier | Thomas Meunier | RB | A- | 9
+ucl-2016-17-barcelona-sergiroberto | Sergi Roberto | RB | A- | 10
+ucl-2016-17-sevilla-marianoferreira | Mariano Ferreira | RB | B+ | 11
+ucl-2016-17-arsenal-hectorbellerin | Héctor Bellerín | RB | B+ | 12
+ucl-2016-17-porto-miguellayun | Miguel Layún | RB | B+ | 13
+ucl-2016-17-napoli-elseidhysaj | Elseid Hysaj | RB | B+ | 14
+ucl-2016-17-leverkusen-benjaminhenrichs | Benjamin Henrichs | RB | B+ | 15
+ucl-2016-17-leicester-dannysimpson | Danny Simpson | RB | B+ | 16
+ucl-2016-17-mancity-pablozabaleta | Pablo Zabaleta | RB | B+ | 17
+ucl-2016-17-atleti-simevrsaljko | Šime Vrsaljko | RB | B | 18
+ucl-2016-17-bayern-rafinha | Rafinha | RB | B | 19
+ucl-2016-17-mancity-bacarysagna | Bacary Sagna | RB | B | 20
+ucl-2016-17-porto-maxipereira | Maxi Pereira | RB | B | 21
+ucl-2016-17-realmadrid-danilo | Danilo | RB | B | 22
+ucl-2016-17-monaco-almamytoure | Almamy Touré | RB | B | 23
+ucl-2016-17-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB | B | 24
+ucl-2016-17-dortmund-erikdurm | Erik Durm | RB | B- | 25
+ucl-2016-17-benfica-andrealmeida | André Almeida | RB | B- | 26
+ucl-2016-17-napoli-christianmaggio | Christian Maggio | RB | B- | 27
+ucl-2016-17-barcelona-aleixvidal | Aleix Vidal | RB | C+ | 28
+ucl-2016-17-realmadrid-casemiro | Casemiro | DM | A+ | 1
+ucl-2016-17-barcelona-sergiobusquets | Sergio Busquets | DM | A+ | 2
+ucl-2016-17-monaco-fabinho | Fabinho | DM | A | 3
+ucl-2016-17-atleti-gabi | Gabi | DM | A | 4
+ucl-2016-17-juventus-miralempjanic | Miralem Pjanić | DM | A | 5
+ucl-2016-17-mancity-fernandinho | Fernandinho | DM | A | 6
+ucl-2016-17-bayern-xabialonso | Xabi Alonso | DM | A- | 7
+ucl-2016-17-sevilla-stevennzonzi | Steven Nzonzi | DM | A- | 8
+ucl-2016-17-psg-thiagomotta | Thiago Motta | DM | A- | 9
+ucl-2016-17-dortmund-julianweigl | Julian Weigl | DM | A- | 10
+ucl-2016-17-porto-danilopereira | Danilo Pereira | DM | A- | 11
+ucl-2016-17-benfica-ljubomirfejsa | Ljubomir Fejsa | DM | B+ | 12
+ucl-2016-17-leverkusen-charlesaranguiz | Charles Aránguiz | DM | B+ | 13
+ucl-2016-17-juventus-claudiomarchisio | Claudio Marchisio | DM | B+ | 14
+ucl-2016-17-napoli-jorginho | Jorginho | DM | B+ | 15
+ucl-2016-17-napoli-amadoudiawara | Amadou Diawara | DM | B+ | 16
+ucl-2016-17-leicester-wilfredndidi | Wilfred Ndidi | DM | B+ | 17
+ucl-2016-17-arsenal-franciscoquelin | Francis Coquelin | DM | B+ | 18
+ucl-2016-17-psg-grzegorzkrychowiak | Grzegorz Krychowiak | DM | B | 19
+ucl-2016-17-leverkusen-larsbender | Lars Bender | DM | B | 20
+ucl-2016-17-leicester-danielamartey | Daniel Amartey | DM | B | 21
+ucl-2016-17-atleti-thomaspartey | Thomas Partey | DM | B | 22
+ucl-2016-17-sevilla-matiaskranevitter | Matías Kranevitter | DM | B- | 23
+ucl-2016-17-benfica-andreassamaris | Andreas Samaris | DM | B- | 24
+ucl-2016-17-arsenal-mohamedelneny | Mohamed Elneny | DM | B- | 25
+ucl-2016-17-mancity-fernando | Fernando | DM | B- | 26
+ucl-2016-17-porto-rubenneves | Rúben Neves | DM | B- | 27
+ucl-2016-17-monaco-kevinndoram | Kévin N'Doram | DM | C+ | 28
+ucl-2016-17-realmadrid-lukamodric | Luka Modrić | CM | S | 1
+ucl-2016-17-realmadrid-tonikroos | Toni Kroos | CM | S | 2
+ucl-2016-17-bayern-arturovidal | Arturo Vidal | CM | A+ | 3
+ucl-2016-17-atleti-koke | Koke | CM | A+ | 4
+ucl-2016-17-psg-marcoverratti | Marco Verratti | CM | A+ | 5
+ucl-2016-17-mancity-kevindebruyne | Kevin De Bruyne | CM | A+ | 6
+ucl-2016-17-mancity-davidsilva | David Silva | CM | A+ | 7
+ucl-2016-17-monaco-tiemouebakayoko | Tiémoué Bakayoko | CM | A | 8
+ucl-2016-17-napoli-marekhamsik | Marek Hamšík | CM | A | 9
+ucl-2016-17-barcelona-andresiniesta | Andrés Iniesta | CM | A | 10
+ucl-2016-17-barcelona-ivanrakitic | Ivan Rakitić | CM | A | 11
+ucl-2016-17-juventus-samikhedira | Sami Khedira | CM | A | 12
+ucl-2016-17-psg-blaisematuidi | Blaise Matuidi | CM | A | 13
+ucl-2016-17-monaco-joaomoutinho | João Moutinho | CM | A- | 14
+ucl-2016-17-dortmund-gonzalocastro | Gonzalo Castro | CM | A- | 15
+ucl-2016-17-mancity-ilkaygundogan | İlkay Gündoğan | CM | A- | 16
+ucl-2016-17-leverkusen-kevinkampl | Kevin Kampl | CM | A- | 17
+ucl-2016-17-dortmund-raphaelguerreiro | Raphaël Guerreiro | CM | A- | 18
+ucl-2016-17-psg-adrienrabiot | Adrien Rabiot | CM | A- | 19
+ucl-2016-17-benfica-pizzi | Pizzi | CM | A- | 20
+ucl-2016-17-leicester-dannydrinkwater | Danny Drinkwater | CM | B+ | 21
+ucl-2016-17-arsenal-granitxhaka | Granit Xhaka | CM | B+ | 22
+ucl-2016-17-napoli-allanmarquesloureiro | Allan Marques Loureiro | CM | B+ | 23
+ucl-2016-17-napoli-piotrzielinski | Piotr Zieliński | CM | B+ | 24
+ucl-2016-17-sevilla-samirnasri | Samir Nasri | CM | B+ | 25
+ucl-2016-17-sevilla-vicenteiborra | Vicente Iborra | CM | B+ | 26
+ucl-2016-17-arsenal-aaronramsey | Aaron Ramsey | CM | B+ | 27
+ucl-2016-17-bayern-joshuakimmich | Joshua Kimmich | CM | B+ | 28
+ucl-2016-17-realmadrid-mateokovacic | Mateo Kovačić | CM | B+ | 29
+ucl-2016-17-porto-olivertorres | Óliver Torres | CM | B+ | 30
+ucl-2016-17-barcelona-andregomes | André Gomes | CM | B | 31
+ucl-2016-17-porto-hectorherrera | Héctor Herrera | CM | B | 32
+ucl-2016-17-atleti-tiagomendes | Tiago Mendes | CM | B- | 33
+ucl-2016-17-leicester-andyking | Andy King | CM | B- | 34
+ucl-2016-17-juventus-stefanosturaro | Stefano Sturaro | CM | B- | 35
+ucl-2016-17-juventus-paulodybala | Paulo Dybala | CAM | A+ | 1
+ucl-2016-17-bayern-thiagoalcantara | Thiago Alcântara | CAM | A+ | 2
+ucl-2016-17-realmadrid-isco | Isco | CAM | A | 3
+ucl-2016-17-arsenal-mesutozil | Mesut Özil | CAM | A | 4
+ucl-2016-17-bayern-thomasmuller | Thomas Müller | CAM | A- | 5
+ucl-2016-17-realmadrid-jamesrodriguez | James Rodríguez | CAM | A- | 6
+ucl-2016-17-dortmund-shinjikagawa | Shinji Kagawa | CAM | B+ | 7
+ucl-2016-17-leverkusen-hakancalhanoglu | Hakan Çalhanoğlu | CAM | B+ | 8
+ucl-2016-17-sevilla-francovazquez | Franco Vázquez | CAM | B+ | 9
+ucl-2016-17-dortmund-mariogotze | Mario Götze | CAM | B | 10
+ucl-2016-17-sevilla-ganso | Ganso | CAM | B- | 11
+ucl-2016-17-leverkusen-kaihavertz | Kai Havertz | CAM | B- | 12
+ucl-2016-17-realmadrid-cristianoronaldo | Cristiano Ronaldo | LW | S | 1
+ucl-2016-17-barcelona-neymar | Neymar | LW | S | 2
+ucl-2016-17-monaco-thomaslemar | Thomas Lemar | LW | A | 3
+ucl-2016-17-napoli-lorenzoinsigne | Lorenzo Insigne | LW | A | 4
+ucl-2016-17-juventus-mariomandzukic | Mario Mandžukić | LW | A | 5
+ucl-2016-17-dortmund-marcoreus | Marco Reus | LW | A- | 6
+ucl-2016-17-bayern-franckribery | Franck Ribéry | LW | A- | 7
+ucl-2016-17-sevilla-vitolo | Vitolo | LW | A- | 8
+ucl-2016-17-atleti-yannickcarrasco | Yannick Carrasco | LW | A- | 9
+ucl-2016-17-mancity-leroysane | Leroy Sané | LW | B+ | 10
+ucl-2016-17-leicester-marcalbrighton | Marc Albrighton | LW | B+ | 11
+ucl-2016-17-bayern-douglascosta | Douglas Costa | LW | B+ | 12
+ucl-2016-17-psg-juliandraxler | Julian Draxler | LW | B+ | 13
+ucl-2016-17-dortmund-christianpulisic | Christian Pulisic | LW | B+ | 14
+ucl-2016-17-leverkusen-julianbrandt | Julian Brandt | LW | B+ | 15
+ucl-2016-17-benfica-francocervi | Franco Cervi | LW | B | 16
+ucl-2016-17-barcelona-ardaturan | Arda Turan | LW | B | 17
+ucl-2016-17-realmadrid-marcoasensio | Marco Asensio | LW | B | 18
+ucl-2016-17-porto-diogojota | Diogo Jota | LW | B | 19
+ucl-2016-17-arsenal-alexiwobi | Alex Iwobi | LW | B | 20
+ucl-2016-17-porto-yacinebrahimi | Yacine Brahimi | LW | B | 21
+ucl-2016-17-mancity-nolito | Nolito | LW | B | 22
+ucl-2016-17-atleti-nicolasgaitan | Nicolás Gaitán | LW | B- | 23
+ucl-2016-17-leverkusen-admirmehmedi | Admir Mehmedi | LW | B- | 24
+ucl-2016-17-leicester-demaraigray | Demarai Gray | LW | B- | 25
+ucl-2016-17-sevilla-joaquincorrea | Joaquín Correa | LW | B- | 26
+ucl-2016-17-monaco-gabrielboschilia | Gabriel Boschilia | LW | C+ | 27
+ucl-2016-17-benfica-andrijazivkovic | Andrija Živković | LW | C+ | 28
+ucl-2016-17-barcelona-lionelmessi | Lionel Messi | RW | S | 1
+ucl-2016-17-bayern-arjenrobben | Arjen Robben | RW | A+ | 2
+ucl-2016-17-psg-angeldimaria | Ángel Di María | RW | A | 3
+ucl-2016-17-monaco-bernardosilva | Bernardo Silva | RW | A | 4
+ucl-2016-17-dortmund-ousmanedembele | Ousmane Dembélé | RW | A | 5
+ucl-2016-17-leicester-riyadmahrez | Riyad Mahrez | RW | A | 6
+ucl-2016-17-realmadrid-garethbale | Gareth Bale | RW | A | 7
+ucl-2016-17-atleti-saulniguez | Saúl Ñíguez | RW | A- | 8
+ucl-2016-17-psg-lucasmoura | Lucas Moura | RW | A- | 9
+ucl-2016-17-juventus-juancuadrado | Juan Cuadrado | RW | A- | 10
+ucl-2016-17-mancity-raheemsterling | Raheem Sterling | RW | A- | 11
+ucl-2016-17-napoli-josecallejon | José Callejón | RW | A- | 12
+ucl-2016-17-benfica-eduardosalvio | Eduardo Salvio | RW | A- | 13
+ucl-2016-17-arsenal-theowalcott | Theo Walcott | RW | B+ | 14
+ucl-2016-17-sevilla-pablosarabia | Pablo Sarabia | RW | B+ | 15
+ucl-2016-17-arsenal-alexoxladechamberlain | Alex Oxlade-Chamberlain | RW | B+ | 16
+ucl-2016-17-leverkusen-karimbellarabi | Karim Bellarabi | RW | B+ | 17
+ucl-2016-17-realmadrid-lucasvazquez | Lucas Vázquez | RW | B+ | 18
+ucl-2016-17-porto-otavio | Otávio | RW | B+ | 19
+ucl-2016-17-dortmund-andreschurrle | André Schürrle | RW | B | 20
+ucl-2016-17-porto-jesuscorona | Jesús Corona | RW | B | 21
+ucl-2016-17-atleti-angelcorrea | Ángel Correa | RW | B | 22
+ucl-2016-17-barcelona-rafinhaalcantara | Rafinha Alcântara | RW | B | 23
+ucl-2016-17-mancity-jesusnavas | Jesús Navas | RW | B | 24
+ucl-2016-17-monaco-nabildirar | Nabil Dirar | RW | B | 25
+ucl-2016-17-bayern-kingsleycoman | Kingsley Coman | RW | B- | 26
+ucl-2016-17-bayern-robertlewandowski | Robert Lewandowski | ST | S | 1
+ucl-2016-17-atleti-antoinegriezmann | Antoine Griezmann | ST | S | 2
+ucl-2016-17-psg-edinsoncavani | Edinson Cavani | ST | A+ | 3
+ucl-2016-17-barcelona-luissuarez | Luis Suárez | ST | A+ | 4
+ucl-2016-17-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST | A+ | 5
+ucl-2016-17-mancity-sergioaguero | Sergio Agüero | ST | A+ | 6
+ucl-2016-17-realmadrid-karimbenzema | Karim Benzema | ST | A | 7
+ucl-2016-17-juventus-gonzalohiguain | Gonzalo Higuaín | ST | A | 8
+ucl-2016-17-monaco-kylianmbappe | Kylian Mbappé | ST | A | 9
+ucl-2016-17-napoli-driesmertens | Dries Mertens | ST | A | 10
+ucl-2016-17-monaco-radamelfalcao | Radamel Falcao | ST | A | 11
+ucl-2016-17-arsenal-alexissanchez | Alexis Sánchez | ST | A | 12
+ucl-2016-17-porto-andresilva | André Silva | ST | A- | 13
+ucl-2016-17-leicester-jamievardy | Jamie Vardy | ST | A- | 14
+ucl-2016-17-realmadrid-alvaromorata | Álvaro Morata | ST | A- | 15
+ucl-2016-17-atleti-kevingameiro | Kévin Gameiro | ST | B+ | 16
+ucl-2016-17-arsenal-oliviergiroud | Olivier Giroud | ST | B+ | 17
+ucl-2016-17-atleti-fernandotorres | Fernando Torres | ST | B+ | 18
+ucl-2016-17-sevilla-wissambenyedder | Wissam Ben Yedder | ST | B+ | 19
+ucl-2016-17-monaco-valeregermain | Valère Germain | ST | B+ | 20
+ucl-2016-17-napoli-arkadiuszmilik | Arkadiusz Milik | ST | B+ | 21
+ucl-2016-17-leverkusen-javierhernandez | Javier Hernández | ST | B+ | 22
+ucl-2016-17-benfica-kostasmitroglou | Kostas Mitroglou | ST | B+ | 23
+ucl-2016-17-leicester-shinjiokazaki | Shinji Okazaki | ST | B | 24
+ucl-2016-17-leicester-islamslimani | Islam Slimani | ST | B | 25
+ucl-2016-17-leverkusen-kevinvolland | Kevin Volland | ST | B | 26
+ucl-2016-17-sevilla-stevanjovetic | Stevan Jovetić | ST | B | 27
+ucl-2016-17-barcelona-pacoalcacer | Paco Alcácer | ST | B | 28
+ucl-2016-17-benfica-rauljimenez | Raúl Jiménez | ST | B | 29
+ucl-2016-17-dortmund-adrianramos | Adrián Ramos | ST | B- | 30
+ucl-2016-17-mancity-kelechiiheanacho | Kelechi Iheanacho | ST | B- | 31
+ucl-2016-17-benfica-jonas | Jonas | ST | B- | 32
+ucl-2016-17-porto-tiquinhosoares | Tiquinho Soares | ST | B- | 33
+ucl-2016-17-psg-jeankevinaugustin | Jean-Kévin Augustin | ST | C+ | 34
+[변경: ID | 이름 | old position/tier/rank -> new position/tier/rank]
+ucl-2016-17-atleti-janoblak | Jan Oblak | GK/A+/3 -> GK/S/3
+ucl-2016-17-realmadrid-keylornavas | Keylor Navas | GK/A+/6 -> GK/A+/5
+ucl-2016-17-barcelona-marcandreterstegen | Marc-André ter Stegen | GK/A+/5 -> GK/A+/6
+ucl-2016-17-porto-ikercasillas | Iker Casillas | GK/B+/10 -> GK/A/7
+ucl-2016-17-monaco-danijelsubasic | Danijel Subašić | GK/A-/8 -> GK/A/8
+ucl-2016-17-benfica-ederson | Ederson | GK/B+/12 -> GK/A-/9
+ucl-2016-17-napoli-pepereina | Pepe Reina | GK/A/7 -> GK/A-/10
+ucl-2016-17-arsenal-davidospina | David Ospina | GK/B+/11 -> GK/A-/11
+ucl-2016-17-leverkusen-berndleno | Bernd Leno | GK/B+/13 -> GK/A-/12
+ucl-2016-17-dortmund-romanburki | Roman Bürki | GK/B+/14 -> GK/B+/13
+ucl-2016-17-sevilla-sergiorico | Sergio Rico | GK/B+/9 -> GK/B+/14
+ucl-2016-17-mancity-claudiobravo | Claudio Bravo | GK/B-/19 -> GK/B/18
+ucl-2016-17-realmadrid-kikocasilla | Kiko Casilla | GK/B/18 -> GK/B/19
+ucl-2016-17-dortmund-romanweidenfeller | Roman Weidenfeller | GK/B-/22 -> GK/B-/20
+ucl-2016-17-atleti-miguelangelmoya | Miguel Ángel Moyá | GK/B-/20 -> GK/B-/21
+ucl-2016-17-juventus-norbertomuraraneto | Norberto Murara Neto | GK/B-/21 -> GK/B-/22
+ucl-2016-17-leicester-ronrobertzieler | Ron-Robert Zieler | GK/C/28 -> GK/C+/24
+ucl-2016-17-benfica-juliocesar | Júlio César | GK/C/27 -> GK/C+/26
+ucl-2016-17-leverkusen-ramazanozcan | Ramazan Özcan | GK/C/29 -> GK/C+/27
+ucl-2016-17-monaco-morgandesanctis | Morgan De Sanctis | GK/C-/30 -> GK/C/28
+ucl-2016-17-atleti-diegogodin | Diego Godín | CB/A+/3 -> CB/S/2
+ucl-2016-17-juventus-leonardobonucci | Leonardo Bonucci | CB/A+/2 -> CB/S/3
+ucl-2016-17-juventus-giorgiochiellini | Giorgio Chiellini | CB/A/15 -> CB/A+/4
+ucl-2016-17-psg-thiagosilva | Thiago Silva | CB/A+/6 -> CB/A+/5
+ucl-2016-17-barcelona-gerardpique | Gerard Piqué | CB/A+/7 -> CB/A+/6
+ucl-2016-17-bayern-matshummels | Mats Hummels | CB/A+/8 -> CB/A+/7
+ucl-2016-17-realmadrid-raphaelvarane | Raphaël Varane | CB/A/14 -> CB/A+/8
+ucl-2016-17-juventus-andreabarzagli | Andrea Barzagli | CB/A-/19 -> CB/A/9
+ucl-2016-17-psg-marquinhos | Marquinhos | CB/A/11 -> CB/A/10
+ucl-2016-17-dortmund-sokratispapastathopoulos | Sokratis Papastathopoulos | CB/A-/17 -> CB/A/11
+ucl-2016-17-napoli-kalidoukoulibaly | Kalidou Koulibaly | CB/A+/5 -> CB/A/12
+ucl-2016-17-arsenal-laurentkoscielny | Laurent Koscielny | CB/A/16 -> CB/A/13
+ucl-2016-17-monaco-kamilglik | Kamil Glik | CB/A+/4 -> CB/A/14
+ucl-2016-17-atleti-stefansavic | Stefan Savić | CB/A/10 -> CB/A-/15
+ucl-2016-17-barcelona-samuelumtiti | Samuel Umtiti | CB/A/13 -> CB/A-/16
+ucl-2016-17-dortmund-marcbartra | Marc Bartra | CB/B+/29 -> CB/A-/17
+ucl-2016-17-barcelona-javiermascherano | Javier Mascherano | CB/B+/36 -> CB/A-/18
+ucl-2016-17-bayern-javimartinez | Javi Martínez | CB/A-/18 -> CB/A-/19
+ucl-2016-17-monaco-jemerson | Jemerson | CB/A/9 -> CB/A-/20
+ucl-2016-17-bayern-jeromeboateng | Jérôme Boateng | CB/B+/39 -> CB/A-/21
+ucl-2016-17-porto-felipe | Felipe | CB/B+/23 -> CB/B+/22
+ucl-2016-17-porto-ivanmarcano | Iván Marcano | CB/B+/25 -> CB/B+/23
+ucl-2016-17-realmadrid-nachofernandez | Nacho Fernández | CB/B+/35 -> CB/B+/25
+ucl-2016-17-leicester-roberthuth | Robert Huth | CB/B+/31 -> CB/B+/27
+ucl-2016-17-napoli-raulalbiol | Raúl Albiol | CB/A/12 -> CB/B+/28
+ucl-2016-17-sevilla-adilrami | Adil Rami | CB/B+/28 -> CB/B+/29
+ucl-2016-17-sevilla-nicolaspareja | Nicolás Pareja | CB/B+/27 -> CB/B+/30
+ucl-2016-17-benfica-victorlindelof | Victor Lindelöf | CB/B+/20 -> CB/B+/31
+ucl-2016-17-benfica-luisao | Luisão | CB/B+/21 -> CB/B+/32
+ucl-2016-17-leverkusen-omertoprak | Ömer Toprak | CB/B+/32 -> CB/B+/33
+ucl-2016-17-arsenal-shkodranmustafi | Shkodran Mustafi | CB/B+/30 -> CB/B+/34
+ucl-2016-17-atleti-josemariagimenez | José María Giménez | CB/B+/38 -> CB/B+/35
+ucl-2016-17-sevilla-gabrielmercado | Gabriel Mercado | CB/B+/33 -> CB/B+/36
+ucl-2016-17-dortmund-matthiasginter | Matthias Ginter | CB/B+/34 -> CB/B+/37
+ucl-2016-17-mancity-aleksandarkolarov | Aleksandar Kolarov | LB/B+/13 -> CB/B+/38
+ucl-2016-17-mancity-johnstones | John Stones | CB/B+/22 -> CB/B+/39
+ucl-2016-17-psg-presnelkimpembe | Presnel Kimpembe | CB/B+/37 -> CB/B/41
+ucl-2016-17-napoli-vladchiriches | Vlad Chiricheș | CB/B/41 -> CB/B/44
+ucl-2016-17-leverkusen-aleksandardragovic | Aleksandar Dragović | CB/B-/44 -> CB/B-/45
+ucl-2016-17-arsenal-robholding | Rob Holding | CB/B/43 -> CB/B-/46
+ucl-2016-17-leicester-yohanbenalouane | Yohan Benalouane | CB/C+/45 -> CB/B-/47
+ucl-2016-17-porto-willyboly | Willy Boly | CB/C-/47 -> CB/C+/48
+ucl-2016-17-mancity-tosinadarabioyo | Tosin Adarabioyo | CB/C/46 -> CB/C+/49
+ucl-2016-17-realmadrid-marcelo | Marcelo | LB/A+/1 -> LB/S/1
+ucl-2016-17-barcelona-jordialba | Jordi Alba | LB/A/7 -> LB/A/5
+ucl-2016-17-monaco-benjaminmendy | Benjamin Mendy | LB/A+/5 -> LB/A/6
+ucl-2016-17-leicester-christianfuchs | Christian Fuchs | LB/A-/8 -> LB/A/7
+ucl-2016-17-sevilla-sergioescudero | Sergio Escudero | LB/B+/10 -> LB/A-/8
+ucl-2016-17-napoli-faouzighoulam | Faouzi Ghoulam | LB/A/6 -> LB/A-/9
+ucl-2016-17-psg-maxwell | Maxwell | LB/B+/14 -> LB/B+/11
+ucl-2016-17-psg-layvinkurzawa | Layvin Kurzawa | LB/B+/11 -> LB/B+/12
+ucl-2016-17-dortmund-marcelschmelzer | Marcel Schmelzer | LB/B+/9 -> LB/B+/13
+ucl-2016-17-porto-alextelles | Alex Telles | LB/B+/16 -> LB/B+/14
+ucl-2016-17-arsenal-nachomonreal | Nacho Monreal | LB/B+/12 -> LB/B+/16
+ucl-2016-17-arsenal-kierangibbs | Kieran Gibbs | LB/B-/23 -> LB/B/18
+ucl-2016-17-leverkusen-wendell | Wendell | LB/B/18 -> LB/B/21
+ucl-2016-17-atleti-lucashernandez | Lucas Hernández | LB/B/21 -> LB/B/22
+ucl-2016-17-benfica-eliseu | Eliseu | LB/B-/24 -> LB/B/23
+ucl-2016-17-leicester-benchilwell | Ben Chilwell | LB/C+/26 -> LB/B-/24
+ucl-2016-17-realmadrid-fabiocoentrao | Fábio Coentrão | LB/C/27 -> LB/B-/25
+ucl-2016-17-juventus-danialves | Dani Alves | RB/A+/2 -> RB/A+/1
+ucl-2016-17-realmadrid-danicarvajal | Dani Carvajal | RB/A+/1 -> RB/A+/2
+ucl-2016-17-bayern-philipplahm | Philipp Lahm | RB/A+/4 -> RB/A+/3
+ucl-2016-17-atleti-juanfran | Juanfran | RB/A-/6 -> RB/A/4
+ucl-2016-17-dortmund-lukaszpiszczek | Łukasz Piszczek | RB/A-/5 -> RB/A/5
+ucl-2016-17-monaco-djibrilsidibe | Djibril Sidibé | RB/A+/3 -> RB/A/6
+ucl-2016-17-psg-sergeaurier | Serge Aurier | RB/A-/8 -> RB/A-/7
+ucl-2016-17-benfica-nelsonsemedo | Nélson Semedo | RB/A-/7 -> RB/A-/8
+ucl-2016-17-psg-thomasmeunier | Thomas Meunier | RB/B+/13 -> RB/A-/9
+ucl-2016-17-barcelona-sergiroberto | Sergi Roberto | RB/B+/11 -> RB/A-/10
+ucl-2016-17-sevilla-marianoferreira | Mariano Ferreira | RB/B+/10 -> RB/B+/11
+ucl-2016-17-arsenal-hectorbellerin | Héctor Bellerín | RB/B+/14 -> RB/B+/12
+ucl-2016-17-porto-miguellayun | Miguel Layún | RB/B/20 -> RB/B+/13
+ucl-2016-17-napoli-elseidhysaj | Elseid Hysaj | RB/B+/9 -> RB/B+/14
+ucl-2016-17-leverkusen-benjaminhenrichs | Benjamin Henrichs | RB/B+/12 -> RB/B+/15
+ucl-2016-17-leicester-dannysimpson | Danny Simpson | RB/B+/15 -> RB/B+/16
+ucl-2016-17-mancity-pablozabaleta | Pablo Zabaleta | RB/B-/24 -> RB/B+/17
+ucl-2016-17-atleti-simevrsaljko | Šime Vrsaljko | RB/B/19 -> RB/B/18
+ucl-2016-17-bayern-rafinha | Rafinha | RB/B/22 -> RB/B/19
+ucl-2016-17-mancity-bacarysagna | Bacary Sagna | RB/B-/25 -> RB/B/20
+ucl-2016-17-porto-maxipereira | Maxi Pereira | RB/B/23 -> RB/B/21
+ucl-2016-17-realmadrid-danilo | Danilo | RB/B/17 -> RB/B/22
+ucl-2016-17-monaco-almamytoure | Almamy Touré | RB/B/18 -> RB/B/23
+ucl-2016-17-juventus-stephanlichtsteiner | Stephan Lichtsteiner | RB/B+/16 -> RB/B/24
+ucl-2016-17-dortmund-erikdurm | Erik Durm | RB/B/21 -> RB/B-/25
+ucl-2016-17-barcelona-sergiobusquets | Sergio Busquets | DM/A+/3 -> DM/A+/2
+ucl-2016-17-monaco-fabinho | Fabinho | DM/A+/2 -> DM/A/3
+ucl-2016-17-atleti-gabi | Gabi | DM/A/6 -> DM/A/4
+ucl-2016-17-juventus-miralempjanic | Miralem Pjanić | DM/A/4 -> DM/A/5
+ucl-2016-17-mancity-fernandinho | Fernandinho | DM/A/5 -> DM/A/6
+ucl-2016-17-bayern-xabialonso | Xabi Alonso | DM/A-/11 -> DM/A-/7
+ucl-2016-17-sevilla-stevennzonzi | Steven Nzonzi | DM/A-/9 -> DM/A-/8
+ucl-2016-17-psg-thiagomotta | Thiago Motta | DM/A-/10 -> DM/A-/9
+ucl-2016-17-dortmund-julianweigl | Julian Weigl | DM/A/8 -> DM/A-/10
+ucl-2016-17-porto-danilopereira | Danilo Pereira | DM/B+/14 -> DM/A-/11
+ucl-2016-17-benfica-ljubomirfejsa | Ljubomir Fejsa | DM/B+/16 -> DM/B+/12
+ucl-2016-17-juventus-claudiomarchisio | Claudio Marchisio | DM/B+/12 -> DM/B+/14
+ucl-2016-17-napoli-jorginho | Jorginho | DM/A/7 -> DM/B+/15
+ucl-2016-17-napoli-amadoudiawara | Amadou Diawara | DM/B+/15 -> DM/B+/16
+ucl-2016-17-leicester-wilfredndidi | Wilfred Ndidi | DM/B/18 -> DM/B+/17
+ucl-2016-17-arsenal-franciscoquelin | Francis Coquelin | DM/B/17 -> DM/B+/18
+ucl-2016-17-psg-grzegorzkrychowiak | Grzegorz Krychowiak | DM/B-/20 -> DM/B/19
+ucl-2016-17-leverkusen-larsbender | Lars Bender | DM/C+/25 -> DM/B/20
+ucl-2016-17-leicester-danielamartey | Daniel Amartey | DM/C+/23 -> DM/B/21
+ucl-2016-17-atleti-thomaspartey | Thomas Partey | DM/B-/21 -> DM/B/22
+ucl-2016-17-sevilla-matiaskranevitter | Matías Kranevitter | DM/B-/19 -> DM/B-/23
+ucl-2016-17-benfica-andreassamaris | Andreas Samaris | DM/C+/28 -> DM/B-/24
+ucl-2016-17-arsenal-mohamedelneny | Mohamed Elneny | DM/B-/22 -> DM/B-/25
+ucl-2016-17-mancity-fernando | Fernando | DM/C+/24 -> DM/B-/26
+ucl-2016-17-porto-rubenneves | Rúben Neves | DM/C+/27 -> DM/B-/27
+ucl-2016-17-monaco-kevinndoram | Kévin N'Doram | DM/C+/26 -> DM/C+/28
+ucl-2016-17-realmadrid-tonikroos | Toni Kroos | CM/A+/2 -> CM/S/2
+ucl-2016-17-bayern-arturovidal | Arturo Vidal | CM/A/10 -> CM/A+/3
+ucl-2016-17-atleti-koke | Koke | CM/A+/6 -> CM/A+/4
+ucl-2016-17-psg-marcoverratti | Marco Verratti | CM/A+/7 -> CM/A+/5
+ucl-2016-17-mancity-kevindebruyne | Kevin De Bruyne | CM/A+/4 -> CM/A+/6
+ucl-2016-17-mancity-davidsilva | David Silva | CM/A+/3 -> CM/A+/7
+ucl-2016-17-monaco-tiemouebakayoko | Tiémoué Bakayoko | CM/A-/11 -> CM/A/8
+ucl-2016-17-napoli-marekhamsik | Marek Hamšík | CM/A+/5 -> CM/A/9
+ucl-2016-17-barcelona-andresiniesta | Andrés Iniesta | CM/A-/16 -> CM/A/10
+ucl-2016-17-barcelona-ivanrakitic | Ivan Rakitić | CM/A/9 -> CM/A/11
+ucl-2016-17-juventus-samikhedira | Sami Khedira | CM/A/8 -> CM/A/12
+ucl-2016-17-psg-blaisematuidi | Blaise Matuidi | CM/A-/12 -> CM/A/13
+ucl-2016-17-monaco-joaomoutinho | João Moutinho | CM/B+/24 -> CM/A-/14
+ucl-2016-17-dortmund-gonzalocastro | Gonzalo Castro | CM/B+/20 -> CM/A-/15
+ucl-2016-17-mancity-ilkaygundogan | İlkay Gündoğan | CM/B+/26 -> CM/A-/16
+ucl-2016-17-leverkusen-kevinkampl | Kevin Kampl | CM/A-/13 -> CM/A-/17
+ucl-2016-17-dortmund-raphaelguerreiro | Raphaël Guerreiro | CM/A-/15 -> CM/A-/18
+ucl-2016-17-psg-adrienrabiot | Adrien Rabiot | CM/B+/21 -> CM/A-/19
+ucl-2016-17-benfica-pizzi | Pizzi | CM/B+/22 -> CM/A-/20
+ucl-2016-17-leicester-dannydrinkwater | Danny Drinkwater | CM/B+/19 -> CM/B+/21
+ucl-2016-17-arsenal-granitxhaka | Granit Xhaka | CM/B+/18 -> CM/B+/22
+ucl-2016-17-napoli-piotrzielinski | Piotr Zieliński | CM/A-/14 -> CM/B+/24
+ucl-2016-17-sevilla-samirnasri | Samir Nasri | CM/B+/17 -> CM/B+/25
+ucl-2016-17-sevilla-vicenteiborra | Vicente Iborra | CM/B+/29 -> CM/B+/26
+ucl-2016-17-arsenal-aaronramsey | Aaron Ramsey | CM/B+/30 -> CM/B+/27
+ucl-2016-17-realmadrid-mateokovacic | Mateo Kovačić | CM/B+/27 -> CM/B+/29
+ucl-2016-17-porto-olivertorres | Óliver Torres | CM/B+/25 -> CM/B+/30
+ucl-2016-17-porto-hectorherrera | Héctor Herrera | CM/B/33 -> CM/B/32
+ucl-2016-17-atleti-tiagomendes | Tiago Mendes | CM/B-/34 -> CM/B-/33
+ucl-2016-17-leicester-andyking | Andy King | CM/C+/35 -> CM/B-/34
+ucl-2016-17-juventus-stefanosturaro | Stefano Sturaro | CM/B/32 -> CM/B-/35
+ucl-2016-17-arsenal-mesutozil | Mesut Özil | CAM/A-/6 -> CAM/A/4
+ucl-2016-17-bayern-thomasmuller | Thomas Müller | CAM/A/4 -> CAM/A-/5
+ucl-2016-17-leverkusen-hakancalhanoglu | Hakan Çalhanoğlu | CAM/B/8 -> CAM/B+/8
+ucl-2016-17-sevilla-francovazquez | Franco Vázquez | CAM/A-/5 -> CAM/B+/9
+ucl-2016-17-dortmund-mariogotze | Mario Götze | CAM/B/9 -> CAM/B/10
+ucl-2016-17-sevilla-ganso | Ganso | CAM/C+/10 -> CAM/B-/11
+ucl-2016-17-leverkusen-kaihavertz | Kai Havertz | CAM/C+/11 -> CAM/B-/12
+ucl-2016-17-barcelona-neymar | Neymar | LW/A+/2 -> LW/S/2
+ucl-2016-17-monaco-thomaslemar | Thomas Lemar | LW/A+/3 -> LW/A/3
+ucl-2016-17-napoli-lorenzoinsigne | Lorenzo Insigne | LW/A-/6 -> LW/A/4
+ucl-2016-17-juventus-mariomandzukic | Mario Mandžukić | LW/A/4 -> LW/A/5
+ucl-2016-17-dortmund-marcoreus | Marco Reus | LW/A-/10 -> LW/A-/6
+ucl-2016-17-bayern-franckribery | Franck Ribéry | LW/A-/11 -> LW/A-/7
+ucl-2016-17-atleti-yannickcarrasco | Yannick Carrasco | LW/A-/7 -> LW/A-/9
+ucl-2016-17-mancity-leroysane | Leroy Sané | LW/A-/5 -> LW/B+/10
+ucl-2016-17-leicester-marcalbrighton | Marc Albrighton | LW/B+/12 -> LW/B+/11
+ucl-2016-17-bayern-douglascosta | Douglas Costa | LW/B+/16 -> LW/B+/12
+ucl-2016-17-benfica-francocervi | Franco Cervi | LW/B+/19 -> LW/B/16
+ucl-2016-17-barcelona-ardaturan | Arda Turan | LW/B/23 -> LW/B/17
+ucl-2016-17-realmadrid-marcoasensio | Marco Asensio | LW/B+/17 -> LW/B/18
+ucl-2016-17-porto-diogojota | Diogo Jota | LW/B/25 -> LW/B/19
+ucl-2016-17-mancity-nolito | Nolito | LW/B-/26 -> LW/B/22
+ucl-2016-17-atleti-nicolasgaitan | Nicolás Gaitán | LW/B/24 -> LW/B-/23
+ucl-2016-17-leverkusen-admirmehmedi | Admir Mehmedi | LW/B-/27 -> LW/B-/24
+ucl-2016-17-leicester-demaraigray | Demarai Gray | LW/C+/28 -> LW/B-/25
+ucl-2016-17-sevilla-joaquincorrea | Joaquín Correa | LW/B/22 -> LW/B-/26
+ucl-2016-17-monaco-gabrielboschilia | Gabriel Boschilia | LW/B+/18 -> LW/C+/27
+ucl-2016-17-benfica-andrijazivkovic | Andrija Živković | LW/C-/29 -> LW/C+/28
+ucl-2016-17-bayern-arjenrobben | Arjen Robben | RW/A+/4 -> RW/A+/2
+ucl-2016-17-psg-angeldimaria | Ángel Di María | LW/A-/9 -> RW/A/3
+ucl-2016-17-monaco-bernardosilva | Bernardo Silva | RW/A+/3 -> RW/A/4
+ucl-2016-17-dortmund-ousmanedembele | Ousmane Dembélé | RW/A+/2 -> RW/A/5
+ucl-2016-17-leicester-riyadmahrez | Riyad Mahrez | RW/A/5 -> RW/A/6
+ucl-2016-17-realmadrid-garethbale | Gareth Bale | RW/A-/10 -> RW/A/7
+ucl-2016-17-atleti-saulniguez | Saúl Ñíguez | RW/A/6 -> RW/A-/8
+ucl-2016-17-juventus-juancuadrado | Juan Cuadrado | RW/A/7 -> RW/A-/10
+ucl-2016-17-mancity-raheemsterling | Raheem Sterling | RW/A-/9 -> RW/A-/11
+ucl-2016-17-napoli-josecallejon | José Callejón | RW/B+/11 -> RW/A-/12
+ucl-2016-17-benfica-eduardosalvio | Eduardo Salvio | RW/A-/8 -> RW/A-/13
+ucl-2016-17-arsenal-theowalcott | Theo Walcott | RW/B+/13 -> RW/B+/14
+ucl-2016-17-sevilla-pablosarabia | Pablo Sarabia | RW/B+/12 -> RW/B+/15
+ucl-2016-17-leverkusen-karimbellarabi | Karim Bellarabi | RW/C+/24 -> RW/B+/17
+ucl-2016-17-realmadrid-lucasvazquez | Lucas Vázquez | RW/B+/14 -> RW/B+/18
+ucl-2016-17-porto-otavio | Otávio | RW/B/20 -> RW/B+/19
+ucl-2016-17-dortmund-andreschurrle | André Schürrle | RW/B/21 -> RW/B/20
+ucl-2016-17-porto-jesuscorona | Jesús Corona | RW/B/19 -> RW/B/21
+ucl-2016-17-atleti-angelcorrea | Ángel Correa | RW/B/18 -> RW/B/22
+ucl-2016-17-barcelona-rafinhaalcantara | Rafinha Alcântara | RW/B/17 -> RW/B/23
+ucl-2016-17-mancity-jesusnavas | Jesús Navas | RW/B-/23 -> RW/B/24
+ucl-2016-17-monaco-nabildirar | Nabil Dirar | RW/B/22 -> RW/B/25
+ucl-2016-17-bayern-kingsleycoman | Kingsley Coman | RW/B+/15 -> RW/B-/26
+ucl-2016-17-atleti-antoinegriezmann | Antoine Griezmann | ST/A+/8 -> ST/S/2
+ucl-2016-17-psg-edinsoncavani | Edinson Cavani | ST/S/2 -> ST/A+/3
+ucl-2016-17-dortmund-pierreemerickaubameyang | Pierre-Emerick Aubameyang | ST/A+/3 -> ST/A+/5
+ucl-2016-17-mancity-sergioaguero | Sergio Agüero | ST/A+/9 -> ST/A+/6
+ucl-2016-17-realmadrid-karimbenzema | Karim Benzema | ST/A/12 -> ST/A/7
+ucl-2016-17-juventus-gonzalohiguain | Gonzalo Higuaín | ST/A+/5 -> ST/A/8
+ucl-2016-17-monaco-kylianmbappe | Kylian Mbappé | ST/A+/7 -> ST/A/9
+ucl-2016-17-napoli-driesmertens | Dries Mertens | ST/A+/6 -> ST/A/10
+ucl-2016-17-monaco-radamelfalcao | Radamel Falcao | ST/A+/10 -> ST/A/11
+ucl-2016-17-arsenal-alexissanchez | Alexis Sánchez | ST/A+/11 -> ST/A/12
+ucl-2016-17-leicester-jamievardy | Jamie Vardy | ST/B+/19 -> ST/A-/14
+ucl-2016-17-realmadrid-alvaromorata | Álvaro Morata | ST/A-/16 -> ST/A-/15
+ucl-2016-17-atleti-kevingameiro | Kévin Gameiro | ST/A-/14 -> ST/B+/16
+ucl-2016-17-arsenal-oliviergiroud | Olivier Giroud | ST/B+/21 -> ST/B+/17
+ucl-2016-17-sevilla-wissambenyedder | Wissam Ben Yedder | ST/B+/17 -> ST/B+/19
+ucl-2016-17-monaco-valeregermain | Valère Germain | ST/A-/15 -> ST/B+/20
+ucl-2016-17-napoli-arkadiuszmilik | Arkadiusz Milik | ST/B+/20 -> ST/B+/21
+ucl-2016-17-leverkusen-javierhernandez | Javier Hernández | ST/B/22 -> ST/B+/22
+ucl-2016-17-benfica-kostasmitroglou | Kostas Mitroglou | ST/B/25 -> ST/B+/23
+ucl-2016-17-leicester-islamslimani | Islam Slimani | ST/B-/28 -> ST/B/25
+ucl-2016-17-leverkusen-kevinvolland | Kevin Volland | ST/B-/29 -> ST/B/26
+ucl-2016-17-sevilla-stevanjovetic | Stevan Jovetić | ST/B/23 -> ST/B/27
+ucl-2016-17-barcelona-pacoalcacer | Paco Alcácer | ST/B-/26 -> ST/B/28
+ucl-2016-17-benfica-rauljimenez | Raúl Jiménez | ST/C+/32 -> ST/B/29
+ucl-2016-17-dortmund-adrianramos | Adrián Ramos | ST/B-/27 -> ST/B-/30
+ucl-2016-17-mancity-kelechiiheanacho | Kelechi Iheanacho | ST/C+/33 -> ST/B-/31
+ucl-2016-17-benfica-jonas | Jonas | ST/C+/31 -> ST/B-/32
+ucl-2016-17-porto-tiquinhosoares | Tiquinho Soares | ST/C+/34 -> ST/B-/33
+ucl-2016-17-psg-jeankevinaugustin | Jean-Kévin Augustin | ST/C+/30 -> ST/C+/34
+[포지션 변경]
+ucl-2016-17-psg-angeldimaria LW -> RW (PSG 오른쪽 공격 및 로벤형 인버티드 윙 역할; 드락슬러 왼쪽)
+ucl-2016-17-mancity-aleksandarkolarov LB -> CB (시티 실제 중앙 수비 출전 및 왼발 CB 빌드업)
+[추가 선수 JSON]
+{"id":"ucl-2016-17-psg-lucasmoura","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","name":"Lucas Moura","nameOriginal":"Lucas Moura","nameKo":"루카스 모우라","born":"1992-08-13","position":"RW","role":"backup","appearances":7,"starts":6,"minutes":512,"goals":1,"assists":2,"appearanceScope":"2016-17 UEFA Champions League main stage only","sources":["https://fbref.com/en/squads/e2d8892c/2016-2017/c8/Paris-Saint-Germain-Stats-Champions-League"],"tier":"A-","rank":9}
+{"id":"ucl-2016-17-benfica-alexgrimaldo","club":"benfica","clubNameOriginal":"SL Benfica","name":"Álex Grimaldo","nameOriginal":"Álex Grimaldo","nameKo":"알렉스 그리말도","born":"1995-09-20","position":"LB","role":"starter","appearances":4,"starts":4,"minutes":360,"goals":0,"assists":0,"appearanceScope":"2016-17 UEFA Champions League main stage only","sources":["https://fbref.com/en/players/b1f4086c/matchlogs/2016-2017/c8/summary/Alex-Grimaldo-Match-Logs"],"tier":"B+","rank":15}
+{"id":"ucl-2016-17-benfica-lisandrolopez","club":"benfica","clubNameOriginal":"SL Benfica","name":"Lisandro López","nameOriginal":"Lisandro López","nameKo":"리산드로 로페스","born":"1989-09-01","position":"CB","role":"backup","appearances":2,"starts":2,"minutes":180,"goals":1,"assists":0,"appearanceScope":"2016-17 UEFA Champions League main stage only","sources":["https://fbref.com/en/squads/a77c513e/2016-2017/c8/Benfica-Stats-Champions-League"],"tier":"B","rank":43}
+{"id":"ucl-2016-17-realmadrid-jamesrodriguez","club":"realmadrid","clubNameOriginal":"Real Madrid CF","name":"James Rodríguez","nameOriginal":"James Rodríguez","nameKo":"하메스 로드리게스","born":"1991-07-12","position":"CAM","role":"backup","appearances":6,"starts":4,"minutes":318,"goals":0,"assists":2,"appearanceScope":"2016-17 UEFA Champions League main stage only","sources":["https://theanalyst.com/players/1510/james-rodriguez/career"],"tier":"A-","rank":6}
+{"id":"ucl-2016-17-juventus-patriceevra","club":"juventus","clubNameOriginal":"Juventus FC","name":"Patrice Evra","nameOriginal":"Patrice Evra","nameKo":"파트리스 에브라","born":"1981-05-15","position":"LB","role":"backup","appearances":6,"starts":6,"minutes":500,"goals":0,"assists":0,"appearanceScope":"2016-17 UEFA Champions League main stage only","sources":["https://fbref.com/en/squads/e0652b02/2016-2017/c8/Juventus-Stats-Champions-League"],"tier":"A-","rank":10}
+[제외: ID | 이름 | 사유]
+ucl-2016-17-benfica-jardel | Jardel | 본선 0경기; 리산드로 로페스 실출전 후보로 대체
+ucl-2016-17-napoli-rafaelcabral | Rafael Cabral | 본선 무출전
+ucl-2016-17-napoli-ivanstrinic | Ivan Strinić | 본선 무출전(국내·컵 출전만 확인)
+ucl-2016-17-monaco-jorge | Jorge | 본선 무출전
+ucl-2016-17-sevilla-salvatoresirigu | Salvatore Sirigu | 본선 무출전
+ucl-2016-17-porto-josesa | José Sá | 본선 무출전
+ucl-2016-17-juventus-kwadwoasamoah | Kwadwo Asamoah | LB 경쟁에서 알렉스 산드루와 에브라 우선; 160분, 독립 평가 B-, 후보 슬롯 초과
+[감독: ID | 이름 | 팀 | old tier/rank -> final tier/rank | 판단]
+m-club-63ed8022cafb3a1e | Leonardo Jardim | monaco | S/1 -> S/1 | 자르딤: 4-4-2의 빠른 전환과 양쪽 풀백, 파비뉴·바카요코 및 음바페 활용; 기대치 대비 맨시티·도르트문트 제압.
+m-club-3398cf8449646112 | Zinédine Zidane | realmadrid | S/2 -> S/2 | 지단: 4-3-3/다이아몬드 전환, 이스코와 중원 조합, 결승 후반 대응 및 강한 상대 연속 제압; 높은 사전 기대 고려.
+m-club-5f099aa04d24b865 | Massimiliano Allegri | juventus | S/3 -> S/3 | 알레그리: 3백/4백 전환과 만주키치 측면, 피아니치 배급, 바르셀로나 봉쇄; 결승 후반 대처 한계.
+m-club-14d5e71c6ee94e04 | Diego Simeone | atleti | A+/4 -> A+/4 | 시메오네: 압축 4-4-2, 강한 수비 블록 및 조별 성과; 레알 원정에서 전환 방어 한계.
+m-club-f6caba19defa53ee | Thomas Tuchel | dortmund | A/7 -> A/5 | 투헬: 조별 최다 득점과 레알을 넘은 조 1위, 유연한 공격 전개·뎀벨레 육성; 모나코전 수비 문제.
+m-club-c5c7e10942082e2b | Claudio Ranieri | leicester | A/5 -> A/6 | 라니에리: 7경기 한정, 첫 본선에서 조 1위, 기존 조직 활용; 세비야 원정 열세.
+m-club-40bc55dc4b9af5b4 | Craig Shakespeare | leicester | A/6 -> A-/7 | 셰익스피어: 3경기 한정, 세비야 역전과 아틀레티코전 경쟁; 짧은 표본. 시즌 종료까지 정식 지휘.
+m-club-c00fa57f15411785 | Carlo Ancelotti | bayern | A-/9 -> A-/8 | 안첼로티: 아스널전 공격 완성도, 레알과 연장 경쟁; 조별 두 패와 자원 대비 8강.
+m-club-8a9ae4ae753784b4 | Maurizio Sarri | napoli | A-/8 -> A-/9 | 사리: 메르턴스 중앙 활용 및 빠른 4-3-3 조 1위, 레알 상대 전환 수비 한계.
+m-club-56a048ae10268ee2 | Roger Schmidt | leverkusen | B+/13 -> B+/10 | 슈미트: 조별 무패·토트넘 상대로 경쟁, 강한 압박; 아틀레티코 1차전 실점.
+m-club-e5f8eaf9613cb28c | Nuno Espírito Santo | porto | B+/12 -> B+/11 | 누누: 조직 수비와 16강 진출; 유벤투스전 공격 전개 제한.
+m-club-191e15540b2ddbdd | Rui Vitória | benfica | B+/11 -> B+/12 | 비토리아: 제한된 자원에서 조 통과, 도르트문트 1차전 승리, 원정 대응 실패.
+m-fjelstul-116 | Luis Enrique | barcelona | B+/10 -> B+/13 | 엔리케: 홈 경기 압도와 PSG전 역전 전술, 원정 변동성과 유벤투스전 무득점; 높은 기대.
+m-fjelstul-370 | Jorge Sampaoli | sevilla | B/14 -> B/14 | 삼파올리: 유연한 점유·압박과 조 통과, 레스터전 기회 활용·원정 운영 부족.
+m-club-3870b7abfbd3d914 | Pep Guardiola | mancity | B/15 -> B/15 | 과르디올라: 바르셀로나전 전진 압박과 모나코전 공격력, 전환 방어와 리드 관리 부족.
+m-club-35634173c3db28c9 | Unai Emery | psg | B-/17 -> B-/16 | 에메리: 바르셀로나 1차전 조직적 압박, 2차전 리드 관리 실패; 조 2위 및 기대 이하.
+m-club-7d0a7c3ff476edac | Tayfun Korkut | leverkusen | B/16 -> B-/17 | 코르쿠트: 아틀레티코 원정 0-0 1경기, 기존 열세와 준비시간 감안; 단일 경기 근거의 제한, 시즌 말까지 부임.
+m-club-2ef183724fd883c1 | Arsène Wenger | arsenal | B-/18 -> B-/18 | 벵거: 조 1위와 득점력, 바이에른전 합계 2-10 수비·경기 운영 실패.
+Best Manager: m-club-63ed8022cafb3a1e | Leonardo Jardim | S | rank 1
+대표 포메이션: 4-3-3 (1DM,2CM; 측면 폭과 하프스페이스; 호날두·메시 안쪽 이동과 양 풀백 지원). 최종 Best XI (전술 슬롯 | ID | 주포지션)
+GK | ucl-2016-17-juventus-gianluigibuffon | GK
+RB | ucl-2016-17-juventus-danialves | RB
+CB | ucl-2016-17-realmadrid-sergioramos | CB
+CB | ucl-2016-17-atleti-diegogodin | CB
+LB | ucl-2016-17-realmadrid-marcelo | LB
+DM | ucl-2016-17-realmadrid-casemiro | DM
+CM | ucl-2016-17-realmadrid-lukamodric | CM
+CM | ucl-2016-17-realmadrid-tonikroos | CM
+LW | ucl-2016-17-realmadrid-cristianoronaldo | LW
+RW | ucl-2016-17-barcelona-lionelmessi | RW
+ST | ucl-2016-17-bayern-robertlewandowski | ST
+Best XI 근거: 알베스의 유벤투스 측면 전개·공격 지원과 직전 2시즌 경쟁력, 카르바할의 직접적 대회 기여는 근소 차. 고딘의 3시즌 안정성 및 조직력과 라모스의 전진/경합 역할 상호보완; 보누치도 최상위. 크로스·모드리치·카세미루 삼각형으로 균형. 레반도프스키는 중앙 공격수로서 득점 및 연계와 3시즌 성과.
+[Competition Top Class 및 World Collection 후보 자격] S/A+/A/A- 최종 127명. 아래 승격/신규는 해당 UCL 대회 source qualification만 추가, 하락/제외는 이 대회 source qualification만 제거. 다른 리그/대회 자격이 남으면 World 후보 삭제 금지; canonical ID는 기존 alias 및 생년월일로 대조. 최종 World 평가 및 선정 변경 금지.
+진입 21: ucl-2016-17-porto-ikercasillas=A, ucl-2016-17-benfica-ederson=A-, ucl-2016-17-arsenal-davidospina=A-, ucl-2016-17-leverkusen-berndleno=A-, ucl-2016-17-dortmund-marcbartra=A-, ucl-2016-17-barcelona-javiermascherano=A-, ucl-2016-17-bayern-jeromeboateng=A-, ucl-2016-17-sevilla-sergioescudero=A-, ucl-2016-17-juventus-patriceevra=A-, ucl-2016-17-psg-thomasmeunier=A-, ucl-2016-17-barcelona-sergiroberto=A-, ucl-2016-17-porto-danilopereira=A-, ucl-2016-17-monaco-joaomoutinho=A-, ucl-2016-17-dortmund-gonzalocastro=A-, ucl-2016-17-mancity-ilkaygundogan=A-, ucl-2016-17-psg-adrienrabiot=A-, ucl-2016-17-benfica-pizzi=A-, ucl-2016-17-realmadrid-jamesrodriguez=A-, ucl-2016-17-psg-lucasmoura=A-, ucl-2016-17-napoli-josecallejon=A-, ucl-2016-17-leicester-jamievardy=A-
+이탈 7: ucl-2016-17-napoli-raulalbiol=B+, ucl-2016-17-napoli-jorginho=B+, ucl-2016-17-napoli-piotrzielinski=B+, ucl-2016-17-mancity-leroysane=B+, ucl-2016-17-monaco-valeregermain=B+, ucl-2016-17-atleti-kevingameiro=B+, ucl-2016-17-sevilla-francovazquez=B+
+전체 Top Class: ucl-2016-17-juventus-gianluigibuffon=S, ucl-2016-17-bayern-manuelneuer=S, ucl-2016-17-atleti-janoblak=S, ucl-2016-17-leicester-kasperschmeichel=A+, ucl-2016-17-realmadrid-keylornavas=A+, ucl-2016-17-barcelona-marcandreterstegen=A+, ucl-2016-17-porto-ikercasillas=A, ucl-2016-17-monaco-danijelsubasic=A, ucl-2016-17-benfica-ederson=A-, ucl-2016-17-napoli-pepereina=A-, ucl-2016-17-arsenal-davidospina=A-, ucl-2016-17-leverkusen-berndleno=A-, ucl-2016-17-realmadrid-sergioramos=S, ucl-2016-17-atleti-diegogodin=S, ucl-2016-17-juventus-leonardobonucci=S, ucl-2016-17-juventus-giorgiochiellini=A+, ucl-2016-17-psg-thiagosilva=A+, ucl-2016-17-barcelona-gerardpique=A+, ucl-2016-17-bayern-matshummels=A+, ucl-2016-17-realmadrid-raphaelvarane=A+, ucl-2016-17-juventus-andreabarzagli=A, ucl-2016-17-psg-marquinhos=A, ucl-2016-17-dortmund-sokratispapastathopoulos=A, ucl-2016-17-napoli-kalidoukoulibaly=A, ucl-2016-17-arsenal-laurentkoscielny=A, ucl-2016-17-monaco-kamilglik=A, ucl-2016-17-atleti-stefansavic=A-, ucl-2016-17-barcelona-samuelumtiti=A-, ucl-2016-17-dortmund-marcbartra=A-, ucl-2016-17-barcelona-javiermascherano=A-, ucl-2016-17-bayern-javimartinez=A-, ucl-2016-17-monaco-jemerson=A-, ucl-2016-17-bayern-jeromeboateng=A-, ucl-2016-17-realmadrid-marcelo=S, ucl-2016-17-atleti-filipeluis=A+, ucl-2016-17-bayern-davidalaba=A+, ucl-2016-17-juventus-alexsandro=A+, ucl-2016-17-barcelona-jordialba=A, ucl-2016-17-monaco-benjaminmendy=A, ucl-2016-17-leicester-christianfuchs=A, ucl-2016-17-sevilla-sergioescudero=A-, ucl-2016-17-napoli-faouzighoulam=A-, ucl-2016-17-juventus-patriceevra=A-, ucl-2016-17-juventus-danialves=A+, ucl-2016-17-realmadrid-danicarvajal=A+, ucl-2016-17-bayern-philipplahm=A+, ucl-2016-17-atleti-juanfran=A, ucl-2016-17-dortmund-lukaszpiszczek=A, ucl-2016-17-monaco-djibrilsidibe=A, ucl-2016-17-psg-sergeaurier=A-, ucl-2016-17-benfica-nelsonsemedo=A-, ucl-2016-17-psg-thomasmeunier=A-, ucl-2016-17-barcelona-sergiroberto=A-, ucl-2016-17-realmadrid-casemiro=A+, ucl-2016-17-barcelona-sergiobusquets=A+, ucl-2016-17-monaco-fabinho=A, ucl-2016-17-atleti-gabi=A, ucl-2016-17-juventus-miralempjanic=A, ucl-2016-17-mancity-fernandinho=A, ucl-2016-17-bayern-xabialonso=A-, ucl-2016-17-sevilla-stevennzonzi=A-, ucl-2016-17-psg-thiagomotta=A-, ucl-2016-17-dortmund-julianweigl=A-, ucl-2016-17-porto-danilopereira=A-, ucl-2016-17-realmadrid-lukamodric=S, ucl-2016-17-realmadrid-tonikroos=S, ucl-2016-17-bayern-arturovidal=A+, ucl-2016-17-atleti-koke=A+, ucl-2016-17-psg-marcoverratti=A+, ucl-2016-17-mancity-kevindebruyne=A+, ucl-2016-17-mancity-davidsilva=A+, ucl-2016-17-monaco-tiemouebakayoko=A, ucl-2016-17-napoli-marekhamsik=A, ucl-2016-17-barcelona-andresiniesta=A, ucl-2016-17-barcelona-ivanrakitic=A, ucl-2016-17-juventus-samikhedira=A, ucl-2016-17-psg-blaisematuidi=A, ucl-2016-17-monaco-joaomoutinho=A-, ucl-2016-17-dortmund-gonzalocastro=A-, ucl-2016-17-mancity-ilkaygundogan=A-, ucl-2016-17-leverkusen-kevinkampl=A-, ucl-2016-17-dortmund-raphaelguerreiro=A-, ucl-2016-17-psg-adrienrabiot=A-, ucl-2016-17-benfica-pizzi=A-, ucl-2016-17-juventus-paulodybala=A+, ucl-2016-17-bayern-thiagoalcantara=A+, ucl-2016-17-realmadrid-isco=A, ucl-2016-17-arsenal-mesutozil=A, ucl-2016-17-bayern-thomasmuller=A-, ucl-2016-17-realmadrid-jamesrodriguez=A-, ucl-2016-17-realmadrid-cristianoronaldo=S, ucl-2016-17-barcelona-neymar=S, ucl-2016-17-monaco-thomaslemar=A, ucl-2016-17-napoli-lorenzoinsigne=A, ucl-2016-17-juventus-mariomandzukic=A, ucl-2016-17-dortmund-marcoreus=A-, ucl-2016-17-bayern-franckribery=A-, ucl-2016-17-sevilla-vitolo=A-, ucl-2016-17-atleti-yannickcarrasco=A-, ucl-2016-17-barcelona-lionelmessi=S, ucl-2016-17-bayern-arjenrobben=A+, ucl-2016-17-psg-angeldimaria=A, ucl-2016-17-monaco-bernardosilva=A, ucl-2016-17-dortmund-ousmanedembele=A, ucl-2016-17-leicester-riyadmahrez=A, ucl-2016-17-realmadrid-garethbale=A, ucl-2016-17-atleti-saulniguez=A-, ucl-2016-17-psg-lucasmoura=A-, ucl-2016-17-juventus-juancuadrado=A-, ucl-2016-17-mancity-raheemsterling=A-, ucl-2016-17-napoli-josecallejon=A-, ucl-2016-17-benfica-eduardosalvio=A-, ucl-2016-17-bayern-robertlewandowski=S, ucl-2016-17-atleti-antoinegriezmann=S, ucl-2016-17-psg-edinsoncavani=A+, ucl-2016-17-barcelona-luissuarez=A+, ucl-2016-17-dortmund-pierreemerickaubameyang=A+, ucl-2016-17-mancity-sergioaguero=A+, ucl-2016-17-realmadrid-karimbenzema=A, ucl-2016-17-juventus-gonzalohiguain=A, ucl-2016-17-monaco-kylianmbappe=A, ucl-2016-17-napoli-driesmertens=A, ucl-2016-17-monaco-radamelfalcao=A, ucl-2016-17-arsenal-alexissanchez=A, ucl-2016-17-porto-andresilva=A-, ucl-2016-17-leicester-jamievardy=A-, ucl-2016-17-realmadrid-alvaromorata=A-
+[미평가 및 매핑 오류] 없음; []
+[확인한 출처 URL]
+https://www.uefa.com/uefachampionsleague/history/seasons/2017/statistics/
+https://www.uefa.com/uefachampionsleague/news/0250-0c5117a9d99b-79a2efb59ef3-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/022d-0e948891dc6b-533ac6fffce1-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0253-0d802a501f23-68765bf409b3-1000--uefa-champions-league-squad-of-the-season/
+https://www.uefa.com/uefachampionsleague/news/0250-0c51172718fe-118f4ac920eb-1000--uefa-champions-league-positional-awards-shortlists/
+https://www.fotmob.com/en-GB/leagues/42/stats/season/10436/players/rating/champions-league
+https://fbref.com/en/comps/8/2016-2017/stats/2016-2017-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/news/023a-0e973d27db45-53ff96f293f4-1000--the-story-of-the-2016-17-uefa-champions-league/
+https://www.uefa.com/uefachampionsleague/news/0238-0e96d0f39f85-be700a587e94-1000--leonardo-jardim-why-monaco-s-coach-is-hot-property/
+https://www.uefa.com/uefachampionsleague/news/0237-0e96772944c0-971673be154a-1000--shakespeare-retains-leicester-role-until-end-of-season/
+https://www.uefa.com/uefachampionsleague/news/0237-0e967c9c88c4-4b6c67594052-1000--how-leicester-s-hounding-paid-off/
+https://sa.statbunker.com/competitions/SeasonAppearances?comp_id=571
+https://en.wikipedia.org/wiki/2016%E2%80%9317_SSC_Napoli_season
+https://dr.statbunker.com/competitions/SeasonAppearances?club_id=290&comp_id=571
+https://fbref.com/en/players/eda40760/matchlogs/2016-2017/c8/summary/Aleksandar-Kolarov-Match-Logs
+https://fbref.com/en/squads/e2d8892c/2016-2017/c8/Paris-Saint-Germain-Stats-Champions-League
+https://fbref.com/en/players/b1f4086c/matchlogs/2016-2017/c8/summary/Alex-Grimaldo-Match-Logs
+https://fbref.com/en/squads/a77c513e/2016-2017/c8/Benfica-Stats-Champions-League
+https://theanalyst.com/players/1510/james-rodriguez/career
+https://fbref.com/en/squads/e0652b02/2016-2017/c8/Juventus-Stats-Champions-League
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/ucl-2015-16.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/ucl-2014-15.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/docs/WORLD_ARCHIVE_SCHEMA.md
+https://www.uefa.com/uefachampionsleague/news/0236-0e9635fa685b-efff5032af1c-1000--meet-the-defender-making-his-debut-against-barcelona/
+https://fbref.com/en/players/048a1cbc/matchlogs/2016-2017/c8/summary/Raphael-Guerreiro-Match-Logs
+https://fbref.com/en/squads/a77c513e/2016-2017/c8/Benfica-Stats-Champions-League
+[수정 전담 GPT 실행 지시] 최신 main의 기존값과 대조 후 확정값만 적용.
+1. 최신 main과 확정 수정사항 대조.
+2. 확정된 선수 티어/순위/포지션, 감독 티어/순위, 추가/제외, Best XI/Manager만 반영. 추가 데이터 신원 및 기존 필드 구조와 정합성 확인. 역할: 그리말도 LB starter, 엘리세우 backup; PSG 디 마리아 RW starter/루카스 RW backup (동일 포지션 두 후보, 디 마리아의 출전 시간과 영향력 우선); 유벤투스 에브라 backup. 기존 출전 통계와 타 시즌 보존.
+3. 관련 Competition Top Class 및 World Collection source 자격 동기화. 다른 대회 자격 및 통합 평가 보존.
+4. 기존 정상 데이터와 다른 대회 보호.
+5. 데이터 정합성, 티어·순위·XI·감독 및 팀별 최대 22명 검증.
+6. 테스트 수행.
+7. 커밋 및 PR 생성.
+8. main 병합.
+9. 기존 GitHub Pages 배포.
+10. 실제 반영 및 배포 검증.

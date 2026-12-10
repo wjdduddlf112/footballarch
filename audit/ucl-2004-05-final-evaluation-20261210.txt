@@ -1,0 +1,797 @@
+STATUS: COMPLETE
+대회: UEFA Champions League (ucl) | 시즌: 2004-05
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+수정 대상: data/ucl-2004-05.json (players, bestXi, meta/audit); data/managers/ucl-2004-05.json (evaluations); data/manager-assessments.json (editions.ucl-2004-05); data/world-index.json (meta.pendingCompetitionCandidateSync 및 sourceEligibilityByCompetition의 UCL 2004-05 근거행만); data/players/ 파생 디렉터리 (scripts/build-player-directory.mjs의 기존 방식). data/manager-master.json은 신원 참조, 변경 없음.
+선수 원본 246명 전원 판단 + 신규 30명 판단 = 276명 검토; 최종 적격 272명 평가 완료 272명; 유지 19명, 변경 223명(표기 정규화 포함), 추가 30명, 제외 4명, 미평가 0명.
+감독 기록 20명 중 정식 적격 19명 전원 평가, 임시 대행 1명 제외, 미평가 0명. 통합 기존값 유지(티어·순위 기준) 4명, 변경 15명; 경기파일 평가 배열 최초 19명 생성.
+최종 구단별 인원: {"chelsea":19,"juventus":18,"milan":17,"realmadrid":17,"bayern":17,"psv":16,"lyon":15,"liverpool":18,"porto":19,"arsenal":18,"barcelona":16,"inter":18,"monaco":15,"leverkusen":16,"werder":16,"manutd":17} | 티어 분포 {"S":14,"A+":28,"A":28,"A-":41,"B+":61,"B":63,"B-":30,"C+":6,"C":1} | 최종 Top Class 111명.
+방법: UEFA 2004/05 기술보고서 16개 구단의 전술 및 출전표, 대회 기술위원 선정 21명, UEFA 공식 시상 및 현재·직전 2시즌 공식 통계, RSSSF 경기기록을 공동 근거로 사용. 60/30/10은 정성 가중(현재 대회 우선, 2003-04 및 2002-03 유럽 활약을 보완); 실제 자료 없는 평점 및 점수 미생성. 국내 이전 활약은 알려진 경우 보완했으며 모든 개별 국내 경기 평점을 전수 조사한 것은 아님. 개인 티어에 팀 진출 단계 자체를 가산하지 않음. 신규 및 기존 기록의 분 단위 차이는 집계방식 차이로 원본 유지; 신규 불확실 수치는 null. 순위는 포지션별 연속 정수. 기존 후보 범위인 본선 16강 진출 16개 구단만 평가, 기존의 주요 교체 후보를 보존하고 명백한 누락만 보충. 표기 A/B/C 정규화.
+전체 최종 평가 — ID | 이름 | 구단 | 주포지션 | 최종 티어 | 포지션 순위 (원문 전체)
+
+GK
+ucl-2004-05-chelsea-petr-cech | Petr Čech | chelsea | GK | S | 1
+ucl-2004-05-juventus-gianluigi-buffon | Gianluigi Buffon | juventus | GK | S | 2
+ucl-2004-05-milan-dida | Dida | milan | GK | A+ | 3
+ucl-2004-05-realmadrid-iker-casillas | Iker Casillas | realmadrid | GK | A+ | 4
+ucl-2004-05-bayern-oliver-kahn | Oliver Kahn | bayern | GK | A | 5
+ucl-2004-05-psv-heurelho-gomes | Heurelho Gomes | psv | GK | A | 6
+ucl-2004-05-lyon-gregory-coupet | Grégory Coupet | lyon | GK | A | 7
+ucl-2004-05-liverpool-jerzy-dudek | Jerzy Dudek | liverpool | GK | A- | 8
+ucl-2004-05-porto-vitor-baia | Vítor Baía | porto | GK | A- | 9
+ucl-2004-05-arsenal-jens-lehmann | Jens Lehmann | arsenal | GK | B+ | 10
+ucl-2004-05-barcelona-victor-valdes | Víctor Valdés | barcelona | GK | B+ | 11
+ucl-2004-05-inter-francesco-toldo | Francesco Toldo | inter | GK | B+ | 12
+ucl-2004-05-monaco-flavio-roma | Flavio Roma | monaco | GK | B | 13
+ucl-2004-05-leverkusen-hans-jorg-butt | Hans-Jörg Butt | leverkusen | GK | B | 14
+ucl-2004-05-werder-andreas-reinke | Andreas Reinke | werder | GK | B | 15
+ucl-2004-05-manutd-roy-carroll | Roy Carroll | manutd | GK | B | 16
+ucl-2004-05-manutd-tim-howard | Tim Howard | manutd | GK | B- | 17
+ucl-2004-05-liverpool-chris-kirkland | Chris Kirkland | liverpool | GK | B- | 18
+ucl-2004-05-psv-edwin-zoetebier | Edwin Zoetebier | psv | GK | C+ | 19
+ucl-2004-05-porto-nuno-espirito-santo | Nuno Espírito Santo | porto | GK | C+ | 20
+ucl-2004-05-chelsea-carlo-cudicini | Carlo Cudicini | chelsea | GK | C+ | 21
+
+CB
+ucl-2004-05-chelsea-john-terry | John Terry | chelsea | CB | S | 1
+ucl-2004-05-milan-alessandro-nesta | Alessandro Nesta | milan | CB | S | 2
+ucl-2004-05-liverpool-jamie-carragher | Jamie Carragher | liverpool | CB | A+ | 3
+ucl-2004-05-juventus-fabio-cannavaro | Fabio Cannavaro | juventus | CB | A+ | 4
+ucl-2004-05-juventus-lilian-thuram | Lilian Thuram | juventus | CB | A+ | 5
+ucl-2004-05-barcelona-carles-puyol | Carles Puyol | barcelona | CB | A+ | 6
+ucl-2004-05-chelsea-ricardo-carvalho | Ricardo Carvalho | chelsea | CB | A+ | 7
+ucl-2004-05-liverpool-sami-hyypia | Sami Hyypiä | liverpool | CB | A | 8
+ucl-2004-05-bayern-lucio | Lúcio | bayern | CB | A | 9
+ucl-2004-05-manutd-rio-ferdinand | Rio Ferdinand | manutd | CB | A | 10
+ucl-2004-05-psv-alex | Alex | psv | CB | A | 11
+ucl-2004-05-milan-jaap-stam | Jaap Stam | milan | CB | A | 12
+ucl-2004-05-arsenal-sol-campbell | Sol Campbell | arsenal | CB | A- | 13
+ucl-2004-05-arsenal-kolo-toure | Kolo Touré | arsenal | CB | A- | 14
+ucl-2004-05-lyon-cris | Cris | lyon | CB | A- | 15
+ucl-2004-05-inter-ivan-cordoba | Iván Córdoba | inter | CB | A- | 16
+ucl-2004-05-werder-valerien-ismael | Valérien Ismaël | werder | CB | B+ | 17
+ucl-2004-05-realmadrid-walter-samuel | Walter Samuel | realmadrid | CB | B+ | 18
+ucl-2004-05-leverkusen-juan | Juan | leverkusen | CB | B+ | 19
+ucl-2004-05-realmadrid-ivan-helguera | Iván Helguera | realmadrid | CB | B+ | 20
+ucl-2004-05-psv-wilfred-bouma | Wilfred Bouma | psv | CB | B+ | 21
+ucl-2004-05-bayern-robert-kovac | Robert Kovač | bayern | CB | B+ | 22
+ucl-2004-05-porto-jorge-costa | Jorge Costa | porto | CB | B+ | 23
+ucl-2004-05-monaco-gael-givet | Gaël Givet | monaco | CB | B+ | 24
+ucl-2004-05-monaco-sebastien-squillaci | Sébastien Squillaci | monaco | CB | B+ | 25
+ucl-2004-05-leverkusen-jens-nowotny | Jens Nowotny | leverkusen | CB | B+ | 26
+ucl-2004-05-lyon-claudio-cacapa | Cláudio Caçapa | lyon | CB | B | 27
+ucl-2004-05-manutd-wes-brown | Wes Brown | manutd | CB | B | 28
+ucl-2004-05-manutd-mikael-silvestre | Mikaël Silvestre | manutd | CB | B | 29
+ucl-2004-05-leverkusen-roque-junior | Roque Júnior | leverkusen | CB | B | 30
+ucl-2004-05-porto-pedro-emanuel | Pedro Emanuel | porto | CB | B | 31
+ucl-2004-05-monaco-julien-rodriguez | Julien Rodriguez | monaco | CB | B | 32
+ucl-2004-05-inter-marco-materazzi | Marco Materazzi | inter | CB | B | 33
+ucl-2004-05-barcelona-oleguer | Oleguer | barcelona | CB | B | 34
+ucl-2004-05-inter-sinisa-mihajlovic | Siniša Mihajlović | inter | CB | B | 35
+ucl-2004-05-bayern-thomas-linke | Thomas Linke | bayern | CB | B- | 36
+ucl-2004-05-porto-pepe | Pepe | porto | CB | B- | 37
+ucl-2004-05-realmadrid-francisco-pavon | Francisco Pavón | realmadrid | CB | B- | 38
+ucl-2004-05-werder-frank-fahrenhorst | Frank Fahrenhorst | werder | CB | B- | 39
+ucl-2004-05-arsenal-pascal-cygan | Pascal Cygan | arsenal | CB | B- | 40
+
+LB
+ucl-2004-05-juventus-gianluca-zambrotta | Gianluca Zambrotta | juventus | LB | S | 1
+ucl-2004-05-milan-paolo-maldini | Paolo Maldini | milan | LB | S | 2
+ucl-2004-05-arsenal-ashley-cole | Ashley Cole | arsenal | LB | A+ | 3
+ucl-2004-05-realmadrid-roberto-carlos | Roberto Carlos | realmadrid | LB | A+ | 4
+ucl-2004-05-psv-lee-young-pyo | Lee Young-pyo | psv | LB | A | 5
+ucl-2004-05-chelsea-william-gallas | William Gallas | chelsea | LB | A | 6
+ucl-2004-05-lyon-eric-abidal | Éric Abidal | lyon | LB | A- | 7
+ucl-2004-05-monaco-patrice-evra | Patrice Evra | monaco | LB | A- | 8
+ucl-2004-05-manutd-gabriel-heinze | Gabriel Heinze | manutd | LB | A- | 9
+ucl-2004-05-barcelona-giovanni-van-bronckhorst | Giovanni van Bronckhorst | barcelona | LB | B+ | 10
+ucl-2004-05-inter-giuseppe-favalli | Giuseppe Favalli | inter | LB | B+ | 11
+ucl-2004-05-porto-nuno-valente | Nuno Valente | porto | LB | B+ | 12
+ucl-2004-05-bayern-bixente-lizarazu | Bixente Lizarazu | bayern | LB | B+ | 13
+ucl-2004-05-chelsea-wayne-bridge | Wayne Bridge | chelsea | LB | B+ | 14
+ucl-2004-05-liverpool-djimi-traore | Djimi Traoré | liverpool | LB | B | 15
+ucl-2004-05-leverkusen-diego-placente | Diego Placente | leverkusen | LB | B | 16
+ucl-2004-05-milan-kakha-kaladze | Kakha Kaladze | milan | LB | B | 17
+ucl-2004-05-werder-christian-schulz | Christian Schulz | werder | LB | B | 18
+ucl-2004-05-porto-ricardo-costa | Ricardo Costa | porto | LB | B | 19
+ucl-2004-05-werder-ludovic-magnin | Ludovic Magnin | werder | LB | B- | 20
+ucl-2004-05-barcelona-sylvinho | Sylvinho | barcelona | LB | B- | 21
+ucl-2004-05-arsenal-gael-clichy | Gaël Clichy | arsenal | LB | B- | 22
+ucl-2004-05-liverpool-stephen-warnock | Stephen Warnock | liverpool | LB | B- | 23
+ucl-2004-05-bayern-tobias-rau | Tobias Rau | bayern | LB | C+ | 24
+ucl-2004-05-porto-areias | Areias | porto | LB | C+ | 25
+
+RB
+ucl-2004-05-milan-cafu | Cafu | milan | RB | S | 1
+ucl-2004-05-inter-javier-zanetti | Javier Zanetti | inter | RB | A+ | 2
+ucl-2004-05-bayern-willy-sagnol | Willy Sagnol | bayern | RB | A | 3
+ucl-2004-05-realmadrid-michel-salgado | Míchel Salgado | realmadrid | RB | A | 4
+ucl-2004-05-liverpool-steve-finnan | Steve Finnan | liverpool | RB | A- | 5
+ucl-2004-05-chelsea-paulo-ferreira | Paulo Ferreira | chelsea | RB | A- | 6
+ucl-2004-05-leverkusen-bernd-schneider | Bernd Schneider | leverkusen | RB | A- | 7
+ucl-2004-05-manutd-gary-neville | Gary Neville | manutd | RB | A- | 8
+ucl-2004-05-psv-andre-ooijer | André Ooijer | psv | RB | B+ | 9
+ucl-2004-05-monaco-maicon | Maicon | monaco | RB | B+ | 10
+ucl-2004-05-lyon-anthony-reveillere | Anthony Réveillère | lyon | RB | B+ | 11
+ucl-2004-05-arsenal-lauren | Lauren | arsenal | RB | B+ | 12
+ucl-2004-05-porto-giourkas-seitaridis | Giourkas Seitaridis | porto | RB | B+ | 13
+ucl-2004-05-barcelona-juliano-belletti | Juliano Belletti | barcelona | RB | B+ | 14
+ucl-2004-05-juventus-jonathan-zebina | Jonathan Zebina | juventus | RB | B+ | 15
+ucl-2004-05-werder-paul-stalteri | Paul Stalteri | werder | RB | B | 16
+ucl-2004-05-werder-petri-pasanen | Petri Pasanen | werder | RB | B | 17
+ucl-2004-05-porto-jose-bosingwa | José Bosingwa | porto | RB | B | 18
+ucl-2004-05-chelsea-glen-johnson | Glen Johnson | chelsea | RB | B | 19
+ucl-2004-05-psv-theo-lucius | Theo Lucius | psv | RB | B | 20
+ucl-2004-05-manutd-john-o-shea | John O'Shea | manutd | RB | B | 21
+ucl-2004-05-inter-ze-maria | Zé Maria | inter | RB | B | 22
+ucl-2004-05-juventus-gianluca-pessotto | Gianluca Pessotto | juventus | RB | B | 23
+ucl-2004-05-manutd-phil-neville | Phil Neville | manutd | RB | B | 24
+ucl-2004-05-liverpool-josemi | Josemi | liverpool | RB | B- | 25
+ucl-2004-05-juventus-alessandro-birindelli | Alessandro Birindelli | juventus | RB | B- | 26
+
+DM
+ucl-2004-05-chelsea-claude-makelele | Claude Makélélé | chelsea | DM | S | 1
+ucl-2004-05-milan-andrea-pirlo | Andrea Pirlo | milan | DM | A+ | 2
+ucl-2004-05-juventus-emerson | Emerson | juventus | DM | A+ | 3
+ucl-2004-05-lyon-mahamadou-diarra | Mahamadou Diarra | lyon | DM | A | 4
+ucl-2004-05-inter-esteban-cambiasso | Esteban Cambiasso | inter | DM | A | 5
+ucl-2004-05-manutd-roy-keane | Roy Keane | manutd | DM | A- | 6
+ucl-2004-05-psv-johann-vogel | Johann Vogel | psv | DM | A- | 7
+ucl-2004-05-barcelona-rafael-marquez | Rafael Márquez | barcelona | DM | A- | 8
+ucl-2004-05-porto-costinha | Costinha | porto | DM | A- | 9
+ucl-2004-05-monaco-akis-zikos | Akis Zikos | monaco | DM | B+ | 10
+ucl-2004-05-liverpool-dietmar-hamann | Dietmar Hamann | liverpool | DM | B+ | 11
+ucl-2004-05-liverpool-igor-biscan | Igor Bišćan | liverpool | DM | B+ | 12
+ucl-2004-05-bayern-martin-demichelis | Martín Demichelis | bayern | DM | B+ | 13
+ucl-2004-05-leverkusen-carsten-ramelow | Carsten Ramelow | leverkusen | DM | B+ | 14
+ucl-2004-05-arsenal-gilberto-silva | Gilberto Silva | arsenal | DM | B+ | 15
+ucl-2004-05-realmadrid-thomas-gravesen | Thomas Gravesen | realmadrid | DM | B+ | 16
+ucl-2004-05-juventus-manuele-blasi | Manuele Blasi | juventus | DM | B | 17
+ucl-2004-05-monaco-lucas-bernardi | Lucas Bernardi | monaco | DM | B | 18
+ucl-2004-05-werder-frank-baumann | Frank Baumann | werder | DM | B | 19
+ucl-2004-05-werder-fabian-ernst | Fabian Ernst | werder | DM | B | 20
+ucl-2004-05-inter-cristiano-zanetti | Cristiano Zanetti | inter | DM | B | 21
+ucl-2004-05-juventus-alessio-tacchinardi | Alessio Tacchinardi | juventus | DM | B | 22
+ucl-2004-05-monaco-diego-perez | Diego Pérez | monaco | DM | B- | 23
+ucl-2004-05-leverkusen-hanno-balitsch | Hanno Balitsch | leverkusen | DM | B- | 24
+ucl-2004-05-manutd-eric-djemba-djemba | Eric Djemba-Djemba | manutd | DM | B- | 25
+ucl-2004-05-barcelona-edmilson | Edmílson | barcelona | DM | C+ | 26
+
+CM
+ucl-2004-05-liverpool-steven-gerrard | Steven Gerrard | liverpool | CM | S | 1
+ucl-2004-05-chelsea-frank-lampard | Frank Lampard | chelsea | CM | S | 2
+ucl-2004-05-lyon-michael-essien | Michael Essien | lyon | CM | A+ | 3
+ucl-2004-05-lyon-juninho-pernambucano | Juninho Pernambucano | lyon | CM | A+ | 4
+ucl-2004-05-psv-mark-van-bommel | Mark van Bommel | psv | CM | A+ | 5
+ucl-2004-05-psv-phillip-cocu | Phillip Cocu | psv | CM | A+ | 6
+ucl-2004-05-barcelona-deco | Deco | barcelona | CM | A+ | 7
+ucl-2004-05-barcelona-xavi-hernandez | Xavi Hernández | barcelona | CM | A+ | 8
+ucl-2004-05-liverpool-xabi-alonso | Xabi Alonso | liverpool | CM | A | 9
+ucl-2004-05-arsenal-patrick-vieira | Patrick Vieira | arsenal | CM | A | 10
+ucl-2004-05-manutd-paul-scholes | Paul Scholes | manutd | CM | A | 11
+ucl-2004-05-milan-gennaro-gattuso | Gennaro Gattuso | milan | CM | A | 12
+ucl-2004-05-milan-clarence-seedorf | Clarence Seedorf | milan | CM | A | 13
+ucl-2004-05-porto-maniche | Maniche | porto | CM | A | 14
+ucl-2004-05-realmadrid-david-beckham | David Beckham | realmadrid | CM | A- | 15
+ucl-2004-05-inter-juan-sebastian-veron | Juan Sebastián Verón | inter | CM | A- | 16
+ucl-2004-05-bayern-torsten-frings | Torsten Frings | bayern | CM | A- | 17
+ucl-2004-05-arsenal-cesc-fabregas | Cesc Fàbregas | arsenal | CM | A- | 18
+ucl-2004-05-bayern-owen-hargreaves | Owen Hargreaves | bayern | CM | B+ | 19
+ucl-2004-05-werder-tim-borowski | Tim Borowski | werder | CM | B+ | 20
+ucl-2004-05-realmadrid-guti | Guti | realmadrid | CM | B+ | 21
+ucl-2004-05-chelsea-tiago-mendes | Tiago Mendes | chelsea | CM | B+ | 22
+ucl-2004-05-milan-massimo-ambrosini | Massimo Ambrosini | milan | CM | B+ | 23
+ucl-2004-05-arsenal-edu | Edu | arsenal | CM | B+ | 24
+ucl-2004-05-inter-emre-belozoglu | Emre Belözoğlu | inter | CM | B | 25
+ucl-2004-05-chelsea-alexei-smertin | Alexei Smertin | chelsea | CM | B | 26
+ucl-2004-05-milan-vikash-dhorasoo | Vikash Dhorasoo | milan | CM | B | 27
+ucl-2004-05-arsenal-mathieu-flamini | Mathieu Flamini | arsenal | CM | B | 28
+ucl-2004-05-werder-daniel-jensen | Daniel Jensen | werder | CM | B | 29
+ucl-2004-05-barcelona-gerard-lopez | Gerard López | barcelona | CM | B | 30
+ucl-2004-05-barcelona-andres-iniesta | Andrés Iniesta | barcelona | CM | B | 31
+ucl-2004-05-monaco-pontus-farnerud | Pontus Farnerud | monaco | CM | B- | 32
+ucl-2004-05-realmadrid-albert-celades | Albert Celades | realmadrid | CM | B- | 33
+ucl-2004-05-juventus-stephen-appiah | Stephen Appiah | juventus | CM | B- | 34
+ucl-2004-05-lyon-jeremy-clement | Jérémy Clément | lyon | CM | B- | 35
+ucl-2004-05-leverkusen-daniel-bierofka | Daniel Bierofka | leverkusen | CM | B- | 36
+
+CAM
+ucl-2004-05-milan-kaka | Kaká | milan | CAM | A+ | 1
+ucl-2004-05-bayern-michael-ballack | Michael Ballack | bayern | CAM | A+ | 2
+ucl-2004-05-realmadrid-zinedine-zidane | Zinédine Zidane | realmadrid | CAM | A+ | 3
+ucl-2004-05-werder-johan-micoud | Johan Micoud | werder | CAM | A- | 4
+ucl-2004-05-arsenal-dennis-bergkamp | Dennis Bergkamp | arsenal | CAM | B+ | 5
+ucl-2004-05-porto-diego | Diego | porto | CAM | B+ | 6
+ucl-2004-05-milan-rui-costa | Rui Costa | milan | CAM | B+ | 7
+ucl-2004-05-leverkusen-robson-ponte | Robson Ponte | leverkusen | CAM | B+ | 8
+ucl-2004-05-inter-alvaro-recoba | Álvaro Recoba | inter | CAM | B | 9
+ucl-2004-05-psv-john-de-jong | John de Jong | psv | CAM | B | 10
+ucl-2004-05-porto-carlos-alberto | Carlos Alberto | porto | CAM | B | 11
+
+LW
+ucl-2004-05-barcelona-ronaldinho | Ronaldinho | barcelona | LW | S | 1
+ucl-2004-05-juventus-pavel-nedved | Pavel Nedvěd | juventus | LW | A+ | 2
+ucl-2004-05-psv-park-ji-sung | Park Ji-sung | psv | LW | A | 3
+ucl-2004-05-arsenal-robert-pires | Robert Pirès | arsenal | LW | A | 4
+ucl-2004-05-chelsea-damien-duff | Damien Duff | chelsea | LW | A | 5
+ucl-2004-05-liverpool-john-arne-riise | John Arne Riise | liverpool | LW | A- | 6
+ucl-2004-05-lyon-florent-malouda | Florent Malouda | lyon | LW | A- | 7
+ucl-2004-05-bayern-ze-roberto | Zé Roberto | bayern | LW | A- | 8
+ucl-2004-05-manutd-ryan-giggs | Ryan Giggs | manutd | LW | A- | 9
+ucl-2004-05-chelsea-arjen-robben | Arjen Robben | chelsea | LW | A- | 10
+ucl-2004-05-leverkusen-jacek-krzynowek | Jacek Krzynówek | leverkusen | LW | B+ | 11
+ucl-2004-05-inter-dejan-stankovic | Dejan Stanković | inter | LW | B+ | 12
+ucl-2004-05-arsenal-jose-antonio-reyes | José Antonio Reyes | arsenal | LW | B+ | 13
+ucl-2004-05-liverpool-harry-kewell | Harry Kewell | liverpool | LW | B+ | 14
+ucl-2004-05-psv-damarcus-beasley | DaMarcus Beasley | psv | LW | B+ | 15
+ucl-2004-05-monaco-jaroslav-plasil | Jaroslav Plašil | monaco | LW | B | 16
+ucl-2004-05-bayern-bastian-schweinsteiger | Bastian Schweinsteiger | bayern | LW | B | 17
+ucl-2004-05-leverkusen-marko-babic | Marko Babić | leverkusen | LW | B | 18
+ucl-2004-05-realmadrid-santiago-solari | Santiago Solari | realmadrid | LW | B | 19
+ucl-2004-05-milan-serginho | Serginho | milan | LW | B | 20
+ucl-2004-05-lyon-hatem-ben-arfa | Hatem Ben Arfa | lyon | LW | C | 21
+
+RW
+ucl-2004-05-liverpool-luis-garcia | Luis García | liverpool | RW | A+ | 1
+ucl-2004-05-realmadrid-luis-figo | Luís Figo | realmadrid | RW | A+ | 2
+ucl-2004-05-juventus-mauro-camoranesi | Mauro Camoranesi | juventus | RW | A | 3
+ucl-2004-05-arsenal-fredrik-ljungberg | Fredrik Ljungberg | arsenal | RW | A- | 4
+ucl-2004-05-manutd-cristiano-ronaldo | Cristiano Ronaldo | manutd | RW | A- | 5
+ucl-2004-05-psv-jefferson-farfan | Jefferson Farfán | psv | RW | A- | 6
+ucl-2004-05-chelsea-joe-cole | Joe Cole | chelsea | RW | A- | 7
+ucl-2004-05-lyon-sidney-govou | Sidney Govou | lyon | RW | B+ | 8
+ucl-2004-05-bayern-hasan-salihamidzic | Hasan Salihamidžić | bayern | RW | B+ | 9
+ucl-2004-05-barcelona-ludovic-giuly | Ludovic Giuly | barcelona | RW | B+ | 10
+ucl-2004-05-porto-ricardo-quaresma | Ricardo Quaresma | porto | RW | B+ | 11
+ucl-2004-05-monaco-mohamed-kallon | Mohamed Kallon | monaco | RW | B+ | 12
+ucl-2004-05-leverkusen-paul-freier | Paul Freier | leverkusen | RW | B | 13
+ucl-2004-05-inter-andy-van-der-meyde | Andy van der Meyde | inter | RW | B | 14
+ucl-2004-05-bayern-sebastian-deisler | Sebastian Deisler | bayern | RW | B | 15
+ucl-2004-05-liverpool-vladimir-smicer | Vladimír Šmicer | liverpool | RW | B | 16
+ucl-2004-05-juventus-ruben-olivera | Rubén Olivera | juventus | RW | B- | 17
+ucl-2004-05-chelsea-geremi | Geremi | chelsea | RW | B- | 18
+
+ST
+ucl-2004-05-milan-andriy-shevchenko | Andriy Shevchenko | milan | ST | S | 1
+ucl-2004-05-manutd-ruud-van-nistelrooy | Ruud van Nistelrooy | manutd | ST | S | 2
+ucl-2004-05-arsenal-thierry-henry | Thierry Henry | arsenal | ST | S | 3
+ucl-2004-05-inter-adriano | Adriano | inter | ST | A+ | 4
+ucl-2004-05-bayern-roy-makaay | Roy Makaay | bayern | ST | A+ | 5
+ucl-2004-05-barcelona-samuel-eto-o | Samuel Eto'o | barcelona | ST | A+ | 6
+ucl-2004-05-chelsea-didier-drogba | Didier Drogba | chelsea | ST | A+ | 7
+ucl-2004-05-milan-hernan-crespo | Hernán Crespo | milan | ST | A | 8
+ucl-2004-05-realmadrid-ronaldo-nazario | Ronaldo Nazário | realmadrid | ST | A | 9
+ucl-2004-05-realmadrid-raul-gonzalez-blanco | Raúl González Blanco | realmadrid | ST | A | 10
+ucl-2004-05-bayern-claudio-pizarro | Claudio Pizarro | bayern | ST | A | 11
+ucl-2004-05-lyon-sylvain-wiltord | Sylvain Wiltord | lyon | ST | A- | 12
+ucl-2004-05-juventus-zlatan-ibrahimovic | Zlatan Ibrahimović | juventus | ST | A- | 13
+ucl-2004-05-juventus-alessandro-del-piero | Alessandro Del Piero | juventus | ST | A- | 14
+ucl-2004-05-monaco-javier-saviola | Javier Saviola | monaco | ST | A- | 15
+ucl-2004-05-realmadrid-fernando-morientes | Fernando Morientes | realmadrid | ST | A- | 16
+ucl-2004-05-inter-obafemi-martins | Obafemi Martins | inter | ST | A- | 17
+ucl-2004-05-leverkusen-dimitar-berbatov | Dimitar Berbatov | leverkusen | ST | A- | 18
+ucl-2004-05-chelsea-ei-ur-gu-johnsen | Eiður Guðjohnsen | chelsea | ST | A- | 19
+ucl-2004-05-porto-benni-mccarthy | Benni McCarthy | porto | ST | A- | 20
+ucl-2004-05-juventus-david-trezeguet | David Trezeguet | juventus | ST | A- | 21
+ucl-2004-05-manutd-wayne-rooney | Wayne Rooney | manutd | ST | B+ | 22
+ucl-2004-05-werder-ivan-klasnic | Ivan Klasnić | werder | ST | B+ | 23
+ucl-2004-05-psv-jan-vennegoor-of-hesselink | Jan Vennegoor of Hesselink | psv | ST | B+ | 24
+ucl-2004-05-liverpool-milan-baros | Milan Baroš | liverpool | ST | B+ | 25
+ucl-2004-05-porto-derlei | Derlei | porto | ST | B+ | 26
+ucl-2004-05-werder-miroslav-klose | Miroslav Klose | werder | ST | B+ | 27
+ucl-2004-05-leverkusen-franca | França | leverkusen | ST | B+ | 28
+ucl-2004-05-leverkusen-andriy-voronin | Andriy Voronin | leverkusen | ST | B+ | 29
+ucl-2004-05-monaco-ernesto-chevanton | Ernesto Chevantón | monaco | ST | B+ | 30
+ucl-2004-05-lyon-nilmar | Nilmar | lyon | ST | B | 31
+ucl-2004-05-realmadrid-michael-owen | Michael Owen | realmadrid | ST | B | 32
+ucl-2004-05-inter-christian-vieri | Christian Vieri | inter | ST | B | 33
+ucl-2004-05-milan-jon-dahl-tomasson | Jon Dahl Tomasson | milan | ST | B | 34
+ucl-2004-05-werder-nelson-valdez | Nelson Valdez | werder | ST | B | 35
+ucl-2004-05-lyon-pierre-alain-frau | Pierre-Alain Frau | lyon | ST | B | 36
+ucl-2004-05-juventus-marcelo-zalayeta | Marcelo Zalayeta | juventus | ST | B | 37
+ucl-2004-05-monaco-emmanuel-adebayor | Emmanuel Adebayor | monaco | ST | B | 38
+ucl-2004-05-barcelona-henrik-larsson | Henrik Larsson | barcelona | ST | B | 39
+ucl-2004-05-liverpool-djibril-cisse | Djibril Cissé | liverpool | ST | B | 40
+ucl-2004-05-inter-julio-ricardo-cruz | Julio Ricardo Cruz | inter | ST | B | 41
+ucl-2004-05-werder-angelos-charisteas | Angelos Charisteas | werder | ST | B- | 42
+ucl-2004-05-porto-helder-postiga | Hélder Postiga | porto | ST | B- | 43
+ucl-2004-05-chelsea-mateja-kezman | Mateja Kežman | chelsea | ST | B- | 44
+ucl-2004-05-porto-luis-fabiano | Luís Fabiano | porto | ST | B- | 45
+ucl-2004-05-manutd-alan-smith | Alan Smith | manutd | ST | B- | 46
+ucl-2004-05-arsenal-robin-van-persie | Robin van Persie | arsenal | ST | B- | 47
+ucl-2004-05-psv-gerald-sibon | Gerald Sibon | psv | ST | B- | 48
+
+변경 기존 선수 (이름 | ID | 기존 포지션/티어/순위/표시티어 → 최종 포지션/티어/순위/표시티어)
+Gianluigi Buffon | ucl-2004-05-juventus-gianluigi-buffon | GK/A+/4/A+ → GK/S/2/S
+Dida | ucl-2004-05-milan-dida | GK/A+/2/A+ → GK/A+/3/A+
+Iker Casillas | ucl-2004-05-realmadrid-iker-casillas | GK/A+/3/A+ → GK/A+/4/A+
+Oliver Kahn | ucl-2004-05-bayern-oliver-kahn | GK/A+/5/A+ → GK/A/5/A
+Heurelho Gomes | ucl-2004-05-psv-heurelho-gomes | GK/A/7/A0 → GK/A/6/A
+Grégory Coupet | ucl-2004-05-lyon-gregory-coupet | GK/A/8/A0 → GK/A/7/A
+Jerzy Dudek | ucl-2004-05-liverpool-jerzy-dudek | GK/A/6/A0 → GK/A-/8/A-
+Vítor Baía | ucl-2004-05-porto-vitor-baia | GK/A/9/A0 → GK/A-/9/A-
+Jens Lehmann | ucl-2004-05-arsenal-jens-lehmann | GK/B+/11/B+ → GK/B+/10/B+
+Víctor Valdés | ucl-2004-05-barcelona-victor-valdes | GK/B+/14/B+ → GK/B+/11/B+
+Flavio Roma | ucl-2004-05-monaco-flavio-roma | GK/A-/10/A- → GK/B/13/B
+Hans-Jörg Butt | ucl-2004-05-leverkusen-hans-jorg-butt | GK/B+/13/B+ → GK/B/14/B
+Andreas Reinke | ucl-2004-05-werder-andreas-reinke | GK/B/16/B0 → GK/B/15/B
+Roy Carroll | ucl-2004-05-manutd-roy-carroll | GK/B/17/B0 → GK/B/16/B
+Tim Howard | ucl-2004-05-manutd-tim-howard | GK/B/15/B0 → GK/B-/17/B-
+Edwin Zoetebier | ucl-2004-05-psv-edwin-zoetebier | GK/B-/18/B- → GK/C+/19/C+
+Alessandro Nesta | ucl-2004-05-milan-alessandro-nesta | CB/A+/3/A+ → CB/S/2/S
+Jamie Carragher | ucl-2004-05-liverpool-jamie-carragher | CB/A+/2/A+ → CB/A+/3/A+
+Fabio Cannavaro | ucl-2004-05-juventus-fabio-cannavaro | CB/A+/5/A+ → CB/A+/4/A+
+Lilian Thuram | ucl-2004-05-juventus-lilian-thuram | CB/A+/8/A+ → CB/A+/5/A+
+Ricardo Carvalho | ucl-2004-05-chelsea-ricardo-carvalho | CB/A+/4/A+ → CB/A+/7/A+
+Sami Hyypiä | ucl-2004-05-liverpool-sami-hyypia | CB/A/9/A0 → CB/A/8/A
+Lúcio | ucl-2004-05-bayern-lucio | CB/A+/7/A+ → CB/A/9/A
+Rio Ferdinand | ucl-2004-05-manutd-rio-ferdinand | CB/A/12/A0 → CB/A/10/A
+Alex | ucl-2004-05-psv-alex | CB/A/10/A0 → CB/A/11/A
+Jaap Stam | ucl-2004-05-milan-jaap-stam | CB/A-/15/A- → CB/A/12/A
+Kolo Touré | ucl-2004-05-arsenal-kolo-toure | CB/A/11/A0 → CB/A-/14/A-
+Cris | ucl-2004-05-lyon-cris | CB/A/14/A0 → CB/A-/15/A-
+Iván Córdoba | ucl-2004-05-inter-ivan-cordoba | CB/B+/25/B+ → CB/A-/16/A-
+Valérien Ismaël | ucl-2004-05-werder-valerien-ismael | CB/B+/26/B+ → CB/B+/17/B+
+Walter Samuel | ucl-2004-05-realmadrid-walter-samuel | CB/B+/21/B+ → CB/B+/18/B+
+Juan | ucl-2004-05-leverkusen-juan | CB/B+/20/B+ → CB/B+/19/B+
+Iván Helguera | ucl-2004-05-realmadrid-ivan-helguera | DM/B+/12/B+ → CB/B+/20/B+
+Wilfred Bouma | ucl-2004-05-psv-wilfred-bouma | CB/B+/24/B+ → CB/B+/21/B+
+Robert Kovač | ucl-2004-05-bayern-robert-kovac | CB/B/36/B0 → CB/B+/22/B+
+Jorge Costa | ucl-2004-05-porto-jorge-costa | CB/B+/27/B+ → CB/B+/23/B+
+Gaël Givet | ucl-2004-05-monaco-gael-givet | CB/B+/17/B+ → CB/B+/24/B+
+Sébastien Squillaci | ucl-2004-05-monaco-sebastien-squillaci | CB/B+/18/B+ → CB/B+/25/B+
+Cláudio Caçapa | ucl-2004-05-lyon-claudio-cacapa | CB/B+/22/B+ → CB/B/27/B
+Wes Brown | ucl-2004-05-manutd-wes-brown | CB/B/31/B0 → CB/B/28/B
+Mikaël Silvestre | ucl-2004-05-manutd-mikael-silvestre | CB/B+/23/B+ → CB/B/29/B
+Roque Júnior | ucl-2004-05-leverkusen-roque-junior | CB/B/29/B0 → CB/B/30/B
+Julien Rodriguez | ucl-2004-05-monaco-julien-rodriguez | CB/B+/19/B+ → CB/B/32/B
+Marco Materazzi | ucl-2004-05-inter-marco-materazzi | CB/B+/16/B+ → CB/B/33/B
+Oleguer | ucl-2004-05-barcelona-oleguer | CB/B+/28/B+ → CB/B/34/B
+Thomas Linke | ucl-2004-05-bayern-thomas-linke | CB/B/30/B0 → CB/B-/36/B-
+Pepe | ucl-2004-05-porto-pepe | CB/B/34/B0 → CB/B-/37/B-
+Francisco Pavón | ucl-2004-05-realmadrid-francisco-pavon | CB/B-/37/B- → CB/B-/38/B-
+Frank Fahrenhorst | ucl-2004-05-werder-frank-fahrenhorst | CB/B/33/B0 → CB/B-/39/B-
+Pascal Cygan | ucl-2004-05-arsenal-pascal-cygan | CB/B/32/B0 → CB/B-/40/B-
+Gianluca Zambrotta | ucl-2004-05-juventus-gianluca-zambrotta | LB/A+/1/A+ → LB/S/1/S
+Paolo Maldini | ucl-2004-05-milan-paolo-maldini | LB/A+/4/A+ → LB/S/2/S
+Ashley Cole | ucl-2004-05-arsenal-ashley-cole | LB/A+/2/A+ → LB/A+/3/A+
+Roberto Carlos | ucl-2004-05-realmadrid-roberto-carlos | LB/A+/3/A+ → LB/A+/4/A+
+Lee Young-pyo | ucl-2004-05-psv-lee-young-pyo | LB/A/5/A0 → LB/A/5/A
+William Gallas | ucl-2004-05-chelsea-william-gallas | RB/A+/3/A+ → LB/A/6/A
+Patrice Evra | ucl-2004-05-monaco-patrice-evra | LB/A/6/A0 → LB/A-/8/A-
+Gabriel Heinze | ucl-2004-05-manutd-gabriel-heinze | LB/A-/8/A- → LB/A-/9/A-
+Giovanni van Bronckhorst | ucl-2004-05-barcelona-giovanni-van-bronckhorst | LB/B+/11/B+ → LB/B+/10/B+
+Giuseppe Favalli | ucl-2004-05-inter-giuseppe-favalli | LB/B+/12/B+ → LB/B+/11/B+
+Wayne Bridge | ucl-2004-05-chelsea-wayne-bridge | LB/B/15/B0 → LB/B+/14/B+
+Djimi Traoré | ucl-2004-05-liverpool-djimi-traore | LB/B+/13/B+ → LB/B/15/B
+Diego Placente | ucl-2004-05-leverkusen-diego-placente | LB/B+/10/B+ → LB/B/16/B
+Ludovic Magnin | ucl-2004-05-werder-ludovic-magnin | LB/B/16/B0 → LB/B-/20/B-
+Stephen Warnock | ucl-2004-05-liverpool-stephen-warnock | LW/B-/16/B- → LB/B-/23/B-
+Tobias Rau | ucl-2004-05-bayern-tobias-rau | LB/C+/18/C+ → LB/C+/24/C+
+Areias | ucl-2004-05-porto-areias | LB/B-/17/B- → LB/C+/25/C+
+Cafu | ucl-2004-05-milan-cafu | RB/A+/1/A+ → RB/S/1/S
+Míchel Salgado | ucl-2004-05-realmadrid-michel-salgado | RB/B+/10/B+ → RB/A/4/A
+Steve Finnan | ucl-2004-05-liverpool-steve-finnan | RB/B+/9/B+ → RB/A-/5/A-
+Paulo Ferreira | ucl-2004-05-chelsea-paulo-ferreira | RB/A-/4/A- → RB/A-/6/A-
+Gary Neville | ucl-2004-05-manutd-gary-neville | RB/A-/6/A- → RB/A-/8/A-
+André Ooijer | ucl-2004-05-psv-andre-ooijer | RB/A-/5/A- → RB/B+/9/B+
+Maicon | ucl-2004-05-monaco-maicon | RB/B+/11/B+ → RB/B+/10/B+
+Anthony Réveillère | ucl-2004-05-lyon-anthony-reveillere | RB/B+/8/B+ → RB/B+/11/B+
+Lauren | ucl-2004-05-arsenal-lauren | RB/B+/13/B+ → RB/B+/12/B+
+Giourkas Seitaridis | ucl-2004-05-porto-giourkas-seitaridis | RB/B+/15/B+ → RB/B+/13/B+
+Paul Stalteri | ucl-2004-05-werder-paul-stalteri | LB/B/14/B0 → RB/B/16/B
+Petri Pasanen | ucl-2004-05-werder-petri-pasanen | RB/B/18/B0 → RB/B/17/B
+José Bosingwa | ucl-2004-05-porto-jose-bosingwa | RB/B/21/B0 → RB/B/18/B
+John O'Shea | ucl-2004-05-manutd-john-o-shea | RB/B/17/B0 → RB/B/21/B
+Zé Maria | ucl-2004-05-inter-ze-maria | RW/B/16/B0 → RB/B/22/B
+Gianluca Pessotto | ucl-2004-05-juventus-gianluca-pessotto | RB/B/19/B0 → RB/B/23/B
+Phil Neville | ucl-2004-05-manutd-phil-neville | RB/B/20/B0 → RB/B/24/B
+Josemi | ucl-2004-05-liverpool-josemi | RB/B-/22/B- → RB/B-/25/B-
+Alessandro Birindelli | ucl-2004-05-juventus-alessandro-birindelli | RB/B/16/B0 → RB/B-/26/B-
+Claude Makélélé | ucl-2004-05-chelsea-claude-makelele | DM/A+/1/A+ → DM/S/1/S
+Emerson | ucl-2004-05-juventus-emerson | CM/A+/7/A+ → DM/A+/3/A+
+Mahamadou Diarra | ucl-2004-05-lyon-mahamadou-diarra | DM/A-/7/A- → DM/A/4/A
+Esteban Cambiasso | ucl-2004-05-inter-esteban-cambiasso | DM/A/5/A0 → DM/A/5/A
+Roy Keane | ucl-2004-05-manutd-roy-keane | DM/A/4/A0 → DM/A-/6/A-
+Johann Vogel | ucl-2004-05-psv-johann-vogel | DM/B+/9/B+ → DM/A-/7/A-
+Rafael Márquez | ucl-2004-05-barcelona-rafael-marquez | CB/A/13/A0 → DM/A-/8/A-
+Costinha | ucl-2004-05-porto-costinha | DM/A/6/A0 → DM/A-/9/A-
+Dietmar Hamann | ucl-2004-05-liverpool-dietmar-hamann | DM/A-/8/A- → DM/B+/11/B+
+Igor Bišćan | ucl-2004-05-liverpool-igor-biscan | DM/B+/16/B+ → DM/B+/12/B+
+Carsten Ramelow | ucl-2004-05-leverkusen-carsten-ramelow | DM/B+/11/B+ → DM/B+/14/B+
+Gilberto Silva | ucl-2004-05-arsenal-gilberto-silva | DM/B+/13/B+ → DM/B+/15/B+
+Manuele Blasi | ucl-2004-05-juventus-manuele-blasi | DM/B/18/B0 → DM/B/17/B
+Lucas Bernardi | ucl-2004-05-monaco-lucas-bernardi | DM/B+/15/B+ → DM/B/18/B
+Frank Baumann | ucl-2004-05-werder-frank-baumann | DM/B+/14/B+ → DM/B/19/B
+Fabian Ernst | ucl-2004-05-werder-fabian-ernst | CM/B+/18/B+ → DM/B/20/B
+Diego Pérez | ucl-2004-05-monaco-diego-perez | DM/B/17/B0 → DM/B-/23/B-
+Hanno Balitsch | ucl-2004-05-leverkusen-hanno-balitsch | CM/B/24/B0 → DM/B-/24/B-
+Eric Djemba-Djemba | ucl-2004-05-manutd-eric-djemba-djemba | CM/C+/31/C+ → DM/B-/25/B-
+Edmílson | ucl-2004-05-barcelona-edmilson | DM/B/19/B0 → DM/C+/26/C+
+Juninho Pernambucano | ucl-2004-05-lyon-juninho-pernambucano | CAM/A+/2/A+ → CM/A+/4/A+
+Phillip Cocu | ucl-2004-05-psv-phillip-cocu | CM/A/10/A0 → CM/A+/6/A+
+Deco | ucl-2004-05-barcelona-deco | CAM/A+/3/A+ → CM/A+/7/A+
+Xavi Hernández | ucl-2004-05-barcelona-xavi-hernandez | CM/A+/6/A+ → CM/A+/8/A+
+Xabi Alonso | ucl-2004-05-liverpool-xabi-alonso | CM/A/9/A0 → CM/A/9/A
+Patrick Vieira | ucl-2004-05-arsenal-patrick-vieira | CM/A+/4/A+ → CM/A/10/A
+Paul Scholes | ucl-2004-05-manutd-paul-scholes | CAM/A-/8/A- → CM/A/11/A
+Gennaro Gattuso | ucl-2004-05-milan-gennaro-gattuso | DM/A/3/A0 → CM/A/12/A
+Clarence Seedorf | ucl-2004-05-milan-clarence-seedorf | CM/A/8/A0 → CM/A/13/A
+Maniche | ucl-2004-05-porto-maniche | CM/A/11/A0 → CM/A/14/A
+David Beckham | ucl-2004-05-realmadrid-david-beckham | CM/A-/13/A- → CM/A-/15/A-
+Juan Sebastián Verón | ucl-2004-05-inter-juan-sebastian-veron | CM/A/12/A0 → CM/A-/16/A-
+Torsten Frings | ucl-2004-05-bayern-torsten-frings | CM/B+/15/B+ → CM/A-/17/A-
+Cesc Fàbregas | ucl-2004-05-arsenal-cesc-fabregas | CAM/B+/9/B+ → CM/A-/18/A-
+Owen Hargreaves | ucl-2004-05-bayern-owen-hargreaves | CM/B+/14/B+ → CM/B+/19/B+
+Tim Borowski | ucl-2004-05-werder-tim-borowski | CM/B+/17/B+ → CM/B+/20/B+
+Tiago Mendes | ucl-2004-05-chelsea-tiago-mendes | CM/B+/19/B+ → CM/B+/22/B+
+Edu | ucl-2004-05-arsenal-edu | CM/B+/20/B+ → CM/B+/24/B+
+Emre Belözoğlu | ucl-2004-05-inter-emre-belozoglu | CM/B+/16/B+ → CM/B/25/B
+Vikash Dhorasoo | ucl-2004-05-milan-vikash-dhorasoo | CM/B-/30/B- → CM/B/27/B
+Gerard López | ucl-2004-05-barcelona-gerard-lopez | CM/B/23/B0 → CM/B/30/B
+Andrés Iniesta | ucl-2004-05-barcelona-andres-iniesta | CM/B+/21/B+ → CM/B/31/B
+Pontus Farnerud | ucl-2004-05-monaco-pontus-farnerud | CM/B/22/B0 → CM/B-/32/B-
+Albert Celades | ucl-2004-05-realmadrid-albert-celades | CM/B-/29/B- → CM/B-/33/B-
+Stephen Appiah | ucl-2004-05-juventus-stephen-appiah | CM/B/25/B0 → CM/B-/34/B-
+Jérémy Clément | ucl-2004-05-lyon-jeremy-clement | CM/B/26/B0 → CM/B-/35/B-
+Daniel Bierofka | ucl-2004-05-leverkusen-daniel-bierofka | CM/B-/28/B- → CM/B-/36/B-
+Kaká | ucl-2004-05-milan-kaka | CAM/S/1/S → CAM/A+/1/A+
+Michael Ballack | ucl-2004-05-bayern-michael-ballack | CAM/A+/5/A+ → CAM/A+/2/A+
+Zinédine Zidane | ucl-2004-05-realmadrid-zinedine-zidane | CAM/A+/4/A+ → CAM/A+/3/A+
+Johan Micoud | ucl-2004-05-werder-johan-micoud | CAM/A/6/A0 → CAM/A-/4/A-
+Dennis Bergkamp | ucl-2004-05-arsenal-dennis-bergkamp | CAM/B+/11/B+ → CAM/B+/5/B+
+Diego | ucl-2004-05-porto-diego | CAM/B+/12/B+ → CAM/B+/6/B+
+Rui Costa | ucl-2004-05-milan-rui-costa | CAM/B+/13/B+ → CAM/B+/7/B+
+Robson Ponte | ucl-2004-05-leverkusen-robson-ponte | CAM/B+/10/B+ → CAM/B+/8/B+
+Álvaro Recoba | ucl-2004-05-inter-alvaro-recoba | CAM/B+/14/B+ → CAM/B/9/B
+John de Jong | ucl-2004-05-psv-john-de-jong | CAM/B/15/B0 → CAM/B/10/B
+Carlos Alberto | ucl-2004-05-porto-carlos-alberto | RW/B/15/B0 → CAM/B/11/B
+Pavel Nedvěd | ucl-2004-05-juventus-pavel-nedved | LW/A+/4/A+ → LW/A+/2/A+
+Park Ji-sung | ucl-2004-05-psv-park-ji-sung | RW/A/3/A0 → LW/A/3/A
+Robert Pirès | ucl-2004-05-arsenal-robert-pires | LW/A/5/A0 → LW/A/4/A
+Damien Duff | ucl-2004-05-chelsea-damien-duff | LW/A+/2/A+ → LW/A/5/A
+John Arne Riise | ucl-2004-05-liverpool-john-arne-riise | LB/A-/9/A- → LW/A-/6/A-
+Florent Malouda | ucl-2004-05-lyon-florent-malouda | LW/A-/8/A- → LW/A-/7/A-
+Zé Roberto | ucl-2004-05-bayern-ze-roberto | LW/A/7/A0 → LW/A-/8/A-
+Ryan Giggs | ucl-2004-05-manutd-ryan-giggs | LW/A/6/A0 → LW/A-/9/A-
+Arjen Robben | ucl-2004-05-chelsea-arjen-robben | LW/A+/3/A+ → LW/A-/10/A-
+Jacek Krzynówek | ucl-2004-05-leverkusen-jacek-krzynowek | LW/B+/10/B+ → LW/B+/11/B+
+Dejan Stanković | ucl-2004-05-inter-dejan-stankovic | LW/A-/9/A- → LW/B+/12/B+
+José Antonio Reyes | ucl-2004-05-arsenal-jose-antonio-reyes | RW/B+/9/B+ → LW/B+/13/B+
+Harry Kewell | ucl-2004-05-liverpool-harry-kewell | LW/B-/15/B- → LW/B+/14/B+
+DaMarcus Beasley | ucl-2004-05-psv-damarcus-beasley | LW/B+/11/B+ → LW/B+/15/B+
+Bastian Schweinsteiger | ucl-2004-05-bayern-bastian-schweinsteiger | RW/B+/11/B+ → LW/B/17/B
+Marko Babić | ucl-2004-05-leverkusen-marko-babic | LW/B/14/B0 → LW/B/18/B
+Santiago Solari | ucl-2004-05-realmadrid-santiago-solari | LW/B+/12/B+ → LW/B/19/B
+Serginho | ucl-2004-05-milan-serginho | LW/B+/13/B+ → LW/B/20/B
+Hatem Ben Arfa | ucl-2004-05-lyon-hatem-ben-arfa | LW/C+/17/C+ → LW/C/21/C
+Luis García | ucl-2004-05-liverpool-luis-garcia | RW/A/2/A0 → RW/A+/1/A+
+Luís Figo | ucl-2004-05-realmadrid-luis-figo | RW/A+/1/A+ → RW/A+/2/A+
+Mauro Camoranesi | ucl-2004-05-juventus-mauro-camoranesi | RW/B+/7/B+ → RW/A/3/A
+Cristiano Ronaldo | ucl-2004-05-manutd-cristiano-ronaldo | RW/A/4/A0 → RW/A-/5/A-
+Jefferson Farfán | ucl-2004-05-psv-jefferson-farfan | ST/B+/36/B+ → RW/A-/6/A-
+Joe Cole | ucl-2004-05-chelsea-joe-cole | CAM/A/7/A0 → RW/A-/7/A-
+Sidney Govou | ucl-2004-05-lyon-sidney-govou | RW/A/5/A0 → RW/B+/8/B+
+Hasan Salihamidžić | ucl-2004-05-bayern-hasan-salihamidzic | RB/B+/12/B+ → RW/B+/9/B+
+Ludovic Giuly | ucl-2004-05-barcelona-ludovic-giuly | RW/A/6/A0 → RW/B+/10/B+
+Ricardo Quaresma | ucl-2004-05-porto-ricardo-quaresma | RW/B+/8/B+ → RW/B+/11/B+
+Mohamed Kallon | ucl-2004-05-monaco-mohamed-kallon | ST/B+/23/B+ → RW/B+/12/B+
+Paul Freier | ucl-2004-05-leverkusen-paul-freier | RW/B/12/B0 → RW/B/13/B
+Andy van der Meyde | ucl-2004-05-inter-andy-van-der-meyde | RW/B/14/B0 → RW/B/14/B
+Sebastian Deisler | ucl-2004-05-bayern-sebastian-deisler | RW/B/13/B0 → RW/B/15/B
+Vladimír Šmicer | ucl-2004-05-liverpool-vladimir-smicer | RW/B+/10/B+ → RW/B/16/B
+Rubén Olivera | ucl-2004-05-juventus-ruben-olivera | CM/C+/33/C+ → RW/B-/17/B-
+Geremi | ucl-2004-05-chelsea-geremi | RW/B/17/B0 → RW/B-/18/B-
+Ruud van Nistelrooy | ucl-2004-05-manutd-ruud-van-nistelrooy | ST/A+/3/A+ → ST/S/2/S
+Thierry Henry | ucl-2004-05-arsenal-thierry-henry | ST/S/2/S → ST/S/3/S
+Didier Drogba | ucl-2004-05-chelsea-didier-drogba | ST/A/12/A0 → ST/A+/7/A+
+Hernán Crespo | ucl-2004-05-milan-hernan-crespo | ST/A+/9/A+ → ST/A/8/A
+Ronaldo Nazário | ucl-2004-05-realmadrid-ronaldo-nazario | ST/A+/7/A+ → ST/A/9/A
+Raúl González Blanco | ucl-2004-05-realmadrid-raul-gonzalez-blanco | ST/A/13/A0 → ST/A/10/A
+Claudio Pizarro | ucl-2004-05-bayern-claudio-pizarro | ST/B+/33/B+ → ST/A/11/A
+Sylvain Wiltord | ucl-2004-05-lyon-sylvain-wiltord | ST/A/11/A0 → ST/A-/12/A-
+Zlatan Ibrahimović | ucl-2004-05-juventus-zlatan-ibrahimovic | ST/A/15/A0 → ST/A-/13/A-
+Alessandro Del Piero | ucl-2004-05-juventus-alessandro-del-piero | ST/A-/17/A- → ST/A-/14/A-
+Javier Saviola | ucl-2004-05-monaco-javier-saviola | ST/B+/29/B+ → ST/A-/15/A-
+Fernando Morientes | ucl-2004-05-realmadrid-fernando-morientes | ST/B-/47/B- → ST/A-/16/A-
+Obafemi Martins | ucl-2004-05-inter-obafemi-martins | ST/A-/20/A- → ST/A-/17/A-
+Dimitar Berbatov | ucl-2004-05-leverkusen-dimitar-berbatov | ST/A-/16/A- → ST/A-/18/A-
+Eiður Guðjohnsen | ucl-2004-05-chelsea-ei-ur-gu-johnsen | ST/A-/18/A- → ST/A-/19/A-
+Benni McCarthy | ucl-2004-05-porto-benni-mccarthy | ST/B+/38/B+ → ST/A-/20/A-
+David Trezeguet | ucl-2004-05-juventus-david-trezeguet | ST/A-/19/A- → ST/A-/21/A-
+Wayne Rooney | ucl-2004-05-manutd-wayne-rooney | ST/A+/8/A+ → ST/B+/22/B+
+Ivan Klasnić | ucl-2004-05-werder-ivan-klasnic | ST/A/10/A0 → ST/B+/23/B+
+Jan Vennegoor of Hesselink | ucl-2004-05-psv-jan-vennegoor-of-hesselink | ST/B+/35/B+ → ST/B+/24/B+
+Milan Baroš | ucl-2004-05-liverpool-milan-baros | ST/B+/21/B+ → ST/B+/25/B+
+Derlei | ucl-2004-05-porto-derlei | ST/B+/37/B+ → ST/B+/26/B+
+Miroslav Klose | ucl-2004-05-werder-miroslav-klose | ST/A/14/A0 → ST/B+/27/B+
+França | ucl-2004-05-leverkusen-franca | ST/B+/25/B+ → ST/B+/28/B+
+Andriy Voronin | ucl-2004-05-leverkusen-andriy-voronin | ST/B+/30/B+ → ST/B+/29/B+
+Ernesto Chevantón | ucl-2004-05-monaco-ernesto-chevanton | ST/B+/28/B+ → ST/B+/30/B+
+Nilmar | ucl-2004-05-lyon-nilmar | ST/B/43/B0 → ST/B/31/B
+Michael Owen | ucl-2004-05-realmadrid-michael-owen | ST/B+/31/B+ → ST/B/32/B
+Christian Vieri | ucl-2004-05-inter-christian-vieri | ST/B+/22/B+ → ST/B/33/B
+Jon Dahl Tomasson | ucl-2004-05-milan-jon-dahl-tomasson | ST/B+/27/B+ → ST/B/34/B
+Nelson Valdez | ucl-2004-05-werder-nelson-valdez | ST/B/40/B0 → ST/B/35/B
+Pierre-Alain Frau | ucl-2004-05-lyon-pierre-alain-frau | ST/B+/26/B+ → ST/B/36/B
+Marcelo Zalayeta | ucl-2004-05-juventus-marcelo-zalayeta | ST/B+/32/B+ → ST/B/37/B
+Emmanuel Adebayor | ucl-2004-05-monaco-emmanuel-adebayor | ST/B+/24/B+ → ST/B/38/B
+Henrik Larsson | ucl-2004-05-barcelona-henrik-larsson | ST/B/45/B0 → ST/B/39/B
+Djibril Cissé | ucl-2004-05-liverpool-djibril-cisse | ST/B/39/B0 → ST/B/40/B
+Angelos Charisteas | ucl-2004-05-werder-angelos-charisteas | ST/B-/48/B- → ST/B-/42/B-
+Hélder Postiga | ucl-2004-05-porto-helder-postiga | ST/B/41/B0 → ST/B-/43/B-
+Mateja Kežman | ucl-2004-05-chelsea-mateja-kezman | ST/B-/49/B- → ST/B-/44/B-
+Luís Fabiano | ucl-2004-05-porto-luis-fabiano | ST/B-/50/B- → ST/B-/45/B-
+Alan Smith | ucl-2004-05-manutd-alan-smith | ST/B/44/B0 → ST/B-/46/B-
+Robin van Persie | ucl-2004-05-arsenal-robin-van-persie | ST/B+/34/B+ → ST/B-/47/B-
+Gerald Sibon | ucl-2004-05-psv-gerald-sibon | ST/B-/46/B- → ST/B-/48/B-
+
+포지션 변경
+ucl-2004-05-realmadrid-ivan-helguera Iván Helguera DM → CB
+ucl-2004-05-chelsea-william-gallas William Gallas RB → LB
+ucl-2004-05-liverpool-stephen-warnock Stephen Warnock LW → LB
+ucl-2004-05-werder-paul-stalteri Paul Stalteri LB → RB
+ucl-2004-05-inter-ze-maria Zé Maria RW → RB
+ucl-2004-05-juventus-emerson Emerson CM → DM
+ucl-2004-05-barcelona-rafael-marquez Rafael Márquez CB → DM
+ucl-2004-05-werder-fabian-ernst Fabian Ernst CM → DM
+ucl-2004-05-leverkusen-hanno-balitsch Hanno Balitsch CM → DM
+ucl-2004-05-manutd-eric-djemba-djemba Eric Djemba-Djemba CM → DM
+ucl-2004-05-lyon-juninho-pernambucano Juninho Pernambucano CAM → CM
+ucl-2004-05-barcelona-deco Deco CAM → CM
+ucl-2004-05-manutd-paul-scholes Paul Scholes CAM → CM
+ucl-2004-05-milan-gennaro-gattuso Gennaro Gattuso DM → CM
+ucl-2004-05-arsenal-cesc-fabregas Cesc Fàbregas CAM → CM
+ucl-2004-05-porto-carlos-alberto Carlos Alberto RW → CAM
+ucl-2004-05-psv-park-ji-sung Park Ji-sung RW → LW
+ucl-2004-05-liverpool-john-arne-riise John Arne Riise LB → LW
+ucl-2004-05-arsenal-jose-antonio-reyes José Antonio Reyes RW → LW
+ucl-2004-05-bayern-bastian-schweinsteiger Bastian Schweinsteiger RW → LW
+ucl-2004-05-psv-jefferson-farfan Jefferson Farfán ST → RW
+ucl-2004-05-chelsea-joe-cole Joe Cole CAM → RW
+ucl-2004-05-bayern-hasan-salihamidzic Hasan Salihamidžić RB → RW
+ucl-2004-05-monaco-mohamed-kallon Mohamed Kallon ST → RW
+ucl-2004-05-juventus-ruben-olivera Rubén Olivera CM → RW
+
+신규 후보 데이터 (JSON Lines; 이름, 생년월일, 대회 소속, 실제 슬롯, 출전자료와 최종 평가). sources는 공동 기술보고서 및 라인업. 출전 수치와 생년월일은 별도 자동 검증 시 충돌하면 사실 기록만 확인하고 평가값은 재평가 금지.
+{"id":"ucl-2004-05-liverpool-chris-kirkland","name":"Chris Kirkland","nameOriginal":"Chris Kirkland","nameKo":"크리스 커클랜드","born":"1981-05-02","club":"liverpool","clubNameOriginal":"Liverpool FC","position":"GK","appearances":4,"minutes":360,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B-","rank":18,"displayTier":"B-","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-porto-nuno-espirito-santo","name":"Nuno Espírito Santo","nameOriginal":"Nuno Espírito Santo","nameKo":"누누 에스피리투 산투","born":"1974-01-25","club":"porto","clubNameOriginal":"FC Porto","position":"GK","appearances":2,"minutes":180,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"C+","rank":20,"displayTier":"C+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-chelsea-carlo-cudicini","name":"Carlo Cudicini","nameOriginal":"Carlo Cudicini","nameKo":"카를로 쿠디치니","born":"1973-09-06","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"GK","appearances":1,"minutes":90,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"C+","rank":21,"displayTier":"C+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-arsenal-sol-campbell","name":"Sol Campbell","nameOriginal":"Sol Campbell","nameKo":"솔 캠벨","born":"1974-09-18","club":"arsenal","clubNameOriginal":"Arsenal FC","position":"CB","appearances":4,"minutes":360,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"A-","rank":13,"displayTier":"A-","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-leverkusen-jens-nowotny","name":"Jens Nowotny","nameOriginal":"Jens Nowotny","nameKo":"옌스 노보트니","born":"1974-01-11","club":"leverkusen","clubNameOriginal":"Bayer 04 Leverkusen","position":"CB","appearances":5,"minutes":402,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":26,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-porto-pedro-emanuel","name":"Pedro Emanuel","nameOriginal":"Pedro Emanuel","nameKo":"페드루 에마누엘","born":"1975-02-11","club":"porto","clubNameOriginal":"FC Porto","position":"CB","appearances":5,"minutes":439,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":31,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-inter-sinisa-mihajlovic","name":"Siniša Mihajlović","nameOriginal":"Siniša Mihajlović","nameKo":"시니샤 미하일로비치","born":"1969-02-20","club":"inter","clubNameOriginal":"FC Internazionale Milano","position":"CB","appearances":4,"minutes":315,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":35,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-porto-nuno-valente","name":"Nuno Valente","nameOriginal":"Nuno Valente","nameKo":"누누 발렌트","born":"1974-09-12","club":"porto","clubNameOriginal":"FC Porto","position":"LB","appearances":2,"minutes":180,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":12,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-bayern-bixente-lizarazu","name":"Bixente Lizarazu","nameOriginal":"Bixente Lizarazu","nameKo":"비셴테 리자라쥐","born":"1969-12-09","club":"bayern","clubNameOriginal":"FC Bayern München","position":"LB","appearances":4,"minutes":347,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":13,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-milan-kakha-kaladze","name":"Kakha Kaladze","nameOriginal":"Kakha Kaladze","nameKo":"카하 칼라제","born":"1978-02-27","club":"milan","clubNameOriginal":"AC Milan","position":"LB","appearances":5,"minutes":335,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":17,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-werder-christian-schulz","name":"Christian Schulz","nameOriginal":"Christian Schulz","nameKo":"크리스티안 슐츠","born":"1983-04-01","club":"werder","clubNameOriginal":"SV Werder Bremen","position":"LB","appearances":3,"minutes":215,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":18,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-porto-ricardo-costa","name":"Ricardo Costa","nameOriginal":"Ricardo Costa","nameKo":"히카르두 코스타","born":"1981-05-16","club":"porto","clubNameOriginal":"FC Porto","position":"LB","appearances":6,"minutes":515,"goals":1,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":19,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-barcelona-sylvinho","name":"Sylvinho","nameOriginal":"Sylvinho","nameKo":"실비뉴","born":"1974-04-12","club":"barcelona","clubNameOriginal":"FC Barcelona","position":"LB","appearances":3,"minutes":180,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B-","rank":21,"displayTier":"B-","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-arsenal-gael-clichy","name":"Gaël Clichy","nameOriginal":"Gaël Clichy","nameKo":"가엘 클리시","born":"1985-07-26","club":"arsenal","clubNameOriginal":"Arsenal FC","position":"LB","appearances":2,"minutes":101,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B-","rank":22,"displayTier":"B-","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-bayern-willy-sagnol","name":"Willy Sagnol","nameOriginal":"Willy Sagnol","nameKo":"윌리 사뇰","born":"1977-03-18","club":"bayern","clubNameOriginal":"FC Bayern München","position":"RB","appearances":7,"minutes":540,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"A","rank":3,"displayTier":"A","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-juventus-jonathan-zebina","name":"Jonathan Zebina","nameOriginal":"Jonathan Zebina","nameKo":"조나탕 제비나","born":"1978-07-19","club":"juventus","clubNameOriginal":"Juventus FC","position":"RB","appearances":6,"minutes":560,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":15,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-chelsea-glen-johnson","name":"Glen Johnson","nameOriginal":"Glen Johnson","nameKo":"글렌 존슨","born":"1984-08-23","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"RB","appearances":6,"minutes":395,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":19,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-psv-theo-lucius","name":"Theo Lucius","nameOriginal":"Theo Lucius","nameKo":"테오 루시우스","born":"1976-12-19","club":"psv","clubNameOriginal":"PSV Eindhoven","position":"RB","appearances":5,"minutes":405,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":20,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-bayern-martin-demichelis","name":"Martín Demichelis","nameOriginal":"Martín Demichelis","nameKo":"마르틴 데미첼리스","born":"1980-12-20","club":"bayern","clubNameOriginal":"FC Bayern München","position":"DM","appearances":5,"minutes":326,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":13,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-realmadrid-thomas-gravesen","name":"Thomas Gravesen","nameOriginal":"Thomas Gravesen","nameKo":"토마스 그라베센","born":"1976-03-11","club":"realmadrid","clubNameOriginal":"Real Madrid CF","position":"DM","appearances":3,"minutes":208,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":16,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-inter-cristiano-zanetti","name":"Cristiano Zanetti","nameOriginal":"Cristiano Zanetti","nameKo":"크리스티아노 자네티","born":"1977-04-14","club":"inter","clubNameOriginal":"FC Internazionale Milano","position":"DM","appearances":7,"minutes":385,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":21,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-juventus-alessio-tacchinardi","name":"Alessio Tacchinardi","nameOriginal":"Alessio Tacchinardi","nameKo":"알레시오 타키나르디","born":"1975-07-23","club":"juventus","clubNameOriginal":"Juventus FC","position":"DM","appearances":4,"minutes":272,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":22,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-realmadrid-guti","name":"Guti","nameOriginal":"Guti","nameKo":"구티","born":"1976-10-31","club":"realmadrid","clubNameOriginal":"Real Madrid CF","position":"CM","appearances":6,"minutes":434,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":21,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-milan-massimo-ambrosini","name":"Massimo Ambrosini","nameOriginal":"Massimo Ambrosini","nameKo":"마시모 암브로시니","born":"1977-05-29","club":"milan","clubNameOriginal":"AC Milan","position":"CM","appearances":11,"minutes":456,"goals":1,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B+","rank":23,"displayTier":"B+","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-chelsea-alexei-smertin","name":"Alexei Smertin","nameOriginal":"Alexei Smertin","nameKo":"알렉세이 스메르틴","born":"1975-05-01","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"CM","appearances":5,"minutes":329,"goals":1,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":26,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-arsenal-mathieu-flamini","name":"Mathieu Flamini","nameOriginal":"Mathieu Flamini","nameKo":"마티외 플라미니","born":"1984-03-07","club":"arsenal","clubNameOriginal":"Arsenal FC","position":"CM","appearances":4,"minutes":217,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":28,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-werder-daniel-jensen","name":"Daniel Jensen","nameOriginal":"Daniel Jensen","nameKo":"다니엘 옌센","born":"1979-06-25","club":"werder","clubNameOriginal":"SV Werder Bremen","position":"CM","appearances":4,"minutes":248,"goals":1,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":29,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-monaco-jaroslav-plasil","name":"Jaroslav Plašil","nameOriginal":"Jaroslav Plašil","nameKo":"야로슬라프 플라실","born":"1982-01-05","club":"monaco","clubNameOriginal":"AS Monaco FC","position":"LW","appearances":5,"minutes":347,"goals":0,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":16,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-arsenal-fredrik-ljungberg","name":"Fredrik Ljungberg","nameOriginal":"Fredrik Ljungberg","nameKo":"프레드리크 융베리","born":"1977-04-16","club":"arsenal","clubNameOriginal":"Arsenal FC","position":"RW","appearances":6,"minutes":506,"goals":2,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"A-","rank":4,"displayTier":"A-","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+{"id":"ucl-2004-05-inter-julio-ricardo-cruz","name":"Julio Ricardo Cruz","nameOriginal":"Julio Ricardo Cruz","nameKo":"훌리오 리카르도 크루스","born":"1974-10-10","club":"inter","clubNameOriginal":"FC Internazionale Milano","position":"ST","appearances":7,"minutes":347,"goals":null,"starts":null,"assists":null,"role":"confirmed_season_rotation_or_starter","sources":["https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html","https://www.rsssf.org/ec/ec200405det.html"],"review":"approved","tier":"B","rank":41,"displayTier":"B","positionReview":"final_reviewed","tierReview":"final_reviewed"}
+
+제외 후보 (사실 경기기록·신원 보존, 평가 후보에서 제외; 기존값 명시)
+ucl-2004-05-monaco-hassan-el-fakiri | Hassan El-Fakiri | CB/B/35 | 본선 1경기 11분, Maicon 및 기존 대체자 대비 독립 슬롯 후보 아님.
+ucl-2004-05-monaco-jimmy-juan | Jimmy Juan | CM/C+/32 | 본선 1경기 약 2분의 단순 교체 출전, 중원 정규 대체자 아님.
+ucl-2004-05-monaco-souleymane-camara | Souleymane Camara | ST/B/42 | 본선 1경기 45분, 기존 공격진 후보가 충분하여 전술 슬롯의 주전급 후보 아님.
+ucl-2004-05-porto-hugo-leal | Hugo Leal | CM/B/27 | 본선 1경기 18분, 중원 정규 대체자 아님.
+
+감독 — 19명 최종 순위 (JSON Lines; 데이터 통합 시 approved/finalDecision=true로 설정, 기존 경기기록 보존)
+{"id":"m-club-3c642ee6594eb715","name":"Rafael Benítez","team":"liverpool","tier":"S","rank":1,"oldTier":"S","oldRank":1,"reason":"결승 중앙 수비 보호를 위한 하만 투입과 구조 전환, 유벤투스 원정의 압축 수비 및 첼시 상대 무실점. 전력 대비 압도적 성과.","bestManager":true}
+{"id":"m-fjelstul-168","name":"Guus Hiddink","team":"psv","tier":"S","rank":2,"oldTier":"A+","oldRank":2,"reason":"PSV의 4-3-3, Vogel의 수비 보호와 Cocu·Van Bommel의 전환, 두 윙의 압박으로 밀란에 원정골 차이로 패배. 제한 자원 대비 탁월.","bestManager":false}
+{"id":"m-club-c00fa57f15411785","name":"Carlo Ancelotti","team":"milan","tier":"A+","rank":3,"oldTier":"A+","oldRank":3,"reason":"Pirlo 중심 다이아몬드의 빌드업과 Cafu·Maldini의 폭, 13경기 결승 진출. PSV전의 고전과 결승 3골 리드 관리 실패 반영.","bestManager":false}
+{"id":"m-club-b66b6977e5e3ad7d","name":"José Mourinho","team":"chelsea","tier":"A+","rank":4,"oldTier":"A","oldRank":4,"reason":"4-3-3/다이아몬드 전환, Makelele 보호·Lampard 침투·빠른 측면 역습. 바르셀로나와 바이에른 격파; 리버풀전 공격 해법 부재.","bestManager":false}
+{"id":"m-fjelstul-218","name":"Paul Le Guen","team":"lyon","tier":"A+","rank":5,"oldTier":"A","oldRank":5,"reason":"리옹의 4-3-3, 세트피스·빠른 전환·중원 득점 가담으로 대회 최다 득점 29골, PSV에 승부차기 탈락. 전력 대비 큰 성과.","bestManager":false}
+{"id":"m-fjelstul-071","name":"Fabio Capello","team":"juventus","tier":"A-","rank":6,"oldTier":"B+","oldRank":6,"reason":"Emerson 보호, 견고한 4백, Zambrotta 폭과 공격수 연결로 10경기 4실점. 리버풀전 공격 해법 부족.","bestManager":false}
+{"id":"m-bundesliga-history-felixmagath","name":"Felix Magath","team":"bayern","tier":"A-","rank":7,"oldTier":"B+","oldRank":7,"reason":"다이아몬드와 Demichelis 수비 보호·Ballack 침투로 아스널 격파, 첼시 상대 수비 전환 한계.","bestManager":false}
+{"id":"m-bundesliga-history-klausaugenthaler","name":"Klaus Augenthaler","team":"leverkusen","tier":"B+","rank":8,"oldTier":"B+","oldRank":9,"reason":"조별리그 레알·로마·키이우 상대 경쟁력, Ramelow 중심의 균형과 중거리 공격. 리버풀에 두 경기 모두 패배.","bestManager":false}
+{"id":"m-club-b86076b00f339a62","name":"Roberto Mancini","team":"inter","tier":"B+","rank":9,"oldTier":"B+","oldRank":8,"reason":"Verón의 배급과 Adriano의 위력, 공격 전환으로 8강. 밀란과의 대결에서 공격 해결 부족; 관중 소요에 따른 행정패배 자체는 개인 감점으로 쓰지 않음.","bestManager":false}
+{"id":"m-fjelstul-097","name":"Didier Deschamps","team":"monaco","tier":"B+","rank":10,"oldTier":"B","oldRank":10,"reason":"전년 핵심 공격수 이탈 후 Saviola·Chevanton과 풀백 전진으로 조 1위. PSV 상대 무득점 두 경기.","bestManager":false}
+{"id":"m-bdfutbol-3179","name":"Frank Rijkaard","team":"barcelona","tier":"B+","rank":11,"oldTier":"B","oldRank":13,"reason":"4-3-3 점유, Ronaldinho·Deco·Xavi 연결과 Eto’o 침투. 첼시 원정의 전환 수비 취약; 조별 성과와 전술 발전 반영.","bestManager":false}
+{"id":"m-dfb-thomas-schaaf-1961-04-30","name":"Thomas Schaaf","team":"werder","tier":"B","rank":12,"oldTier":"B","oldRank":11,"reason":"조별 4승, Micoud 중심 다이아몬드와 크로스 생산. 리옹전 2-10 총합으로 전술 대응 한계.","bestManager":false}
+{"id":"m-club-2ef183724fd883c1","name":"Arsène Wenger","team":"arsenal","tier":"B","rank":13,"oldTier":"B","oldRank":12,"reason":"기술적 연계와 Henry 중심 공격, 젊은 중원 활용. 조별 무승부 반복과 바이에른 상대 16강 탈락.","bestManager":false}
+{"id":"m-bdfutbol-3659","name":"Mariano García Remón","team":"realmadrid","tier":"B","rank":14,"oldTier":"B","oldRank":14,"reason":"레알의 개막 패배 이후 5경기 무패로 조별 통과. 단기 재건의 성과는 인정하되 토너먼트 성과 미가산.","bestManager":false}
+{"id":"m-laliga-victor-fernandez","name":"Víctor Fernández","team":"porto","tier":"B","rank":15,"oldTier":"B","oldRank":16,"reason":"주요 이탈 이후 포르투 조별 통과, Maniche 중심 전개. 6경기 4득점의 낮은 생산성.","bestManager":false}
+{"id":"m-bdfutbol-6491","name":"Vanderlei Luxemburgo","team":"realmadrid","tier":"B-","rank":16,"oldTier":"B","oldRank":15,"reason":"정식 부임 뒤 유벤투스와 16강 1승 1패, 연장 탈락. 단기 전술 조정은 있었으나 결정력과 대응 한계.","bestManager":false}
+{"id":"m-club-f42203d1c64eb984","name":"Alex Ferguson","team":"manutd","tier":"B-","rank":17,"oldTier":"B-","oldRank":18,"reason":"젊은 Rooney·Ronaldo 활용과 조별 공격 생산에도 밀란 상대 두 경기 무득점, 높은 기대 대비 미흡.","bestManager":false}
+{"id":"m-ucl-historical-josecouceiro","name":"José Couceiro","team":"porto","tier":"B-","rank":18,"oldTier":"B-","oldRank":17,"reason":"정식 부임 후 인테르 상대 1무 1패, 2득점 4실점. 두 경기의 실제 지도 범위만 평가.","bestManager":false}
+{"id":"m-fjelstul-069","name":"José Antonio Camacho","team":"realmadrid","tier":"C+","rank":19,"oldTier":"C+","oldRank":19,"reason":"정식 감독의 본선 첫 경기 레버쿠젠전 0-3 패배 및 사임. 단일 경기의 제한된 근거로 평가.","bestManager":false}
+감독 제외 m-ucl-historical-baltemarbrito | Baltemar Brito | Chelsea | Mourinho 징계 2경기 임시 대행; 경기 귀속 보존, 독립 순위 없음.
+
+대표 포메이션: 4-3-3 (수비형 MF 1명 + 중앙 MF 2명, 좌우 윙과 센터포워드). UEFA 기술보고서상 리옹, PSV, 바르셀로나, 첼시 등에서 널리 사용. 정확한 전체 경기 최빈 포메이션 통계로 주장하지 않음.
+Best XI
+{"slot":"GK","playerId":"ucl-2004-05-chelsea-petr-cech","name":"Petr Čech","primaryPosition":"GK"}
+{"slot":"RB","playerId":"ucl-2004-05-milan-cafu","name":"Cafu","primaryPosition":"RB"}
+{"slot":"RCB","playerId":"ucl-2004-05-chelsea-john-terry","name":"John Terry","primaryPosition":"CB"}
+{"slot":"LCB","playerId":"ucl-2004-05-milan-alessandro-nesta","name":"Alessandro Nesta","primaryPosition":"CB"}
+{"slot":"LB","playerId":"ucl-2004-05-juventus-gianluca-zambrotta","name":"Gianluca Zambrotta","primaryPosition":"LB"}
+{"slot":"DM","playerId":"ucl-2004-05-chelsea-claude-makelele","name":"Claude Makélélé","primaryPosition":"DM"}
+{"slot":"RCM","playerId":"ucl-2004-05-liverpool-steven-gerrard","name":"Steven Gerrard","primaryPosition":"CM"}
+{"slot":"LCM","playerId":"ucl-2004-05-chelsea-frank-lampard","name":"Frank Lampard","primaryPosition":"CM"}
+{"slot":"RW","playerId":"ucl-2004-05-liverpool-luis-garcia","name":"Luis García","primaryPosition":"RW"}
+{"slot":"LW","playerId":"ucl-2004-05-barcelona-ronaldinho","name":"Ronaldinho","primaryPosition":"LW"}
+{"slot":"ST","playerId":"ucl-2004-05-milan-andriy-shevchenko","name":"Andriy Shevchenko","primaryPosition":"ST"}
+Best Manager: m-club-3c642ee6594eb715 | Rafael Benítez
+
+Competition Top Class / World Collection 후보 자격: S/A+/A/A- 전원. 신규 자격 15명, 기존 자격 상실 9명. 후보 자격은 대회 출처별이며 다른 대회 자격과 독립. World 통합 티어·순위·Best XI·Hall of Fame·World Manager는 불변. 새 후보는 기존 World identity를 name+born 및 검증 alias로 연결하고 없는 경우 pending으로 기록(통합평가 생성 금지). 자격 상실은 해당 대회 source만 제거/비적격 표시; 통합 후보 및 기존 World Class 자체를 삭제하지 않음.
+승격/신규 적격
+ucl-2004-05-arsenal-sol-campbell | Sol Campbell | NEW → A- | CB/13
+ucl-2004-05-inter-ivan-cordoba | Iván Córdoba | B+ → A- | CB/16
+ucl-2004-05-bayern-willy-sagnol | Willy Sagnol | NEW → A | RB/3
+ucl-2004-05-realmadrid-michel-salgado | Míchel Salgado | B+ → A | RB/4
+ucl-2004-05-liverpool-steve-finnan | Steve Finnan | B+ → A- | RB/5
+ucl-2004-05-psv-johann-vogel | Johann Vogel | B+ → A- | DM/7
+ucl-2004-05-bayern-torsten-frings | Torsten Frings | B+ → A- | CM/17
+ucl-2004-05-arsenal-cesc-fabregas | Cesc Fàbregas | B+ → A- | CM/18
+ucl-2004-05-juventus-mauro-camoranesi | Mauro Camoranesi | B+ → A | RW/3
+ucl-2004-05-arsenal-fredrik-ljungberg | Fredrik Ljungberg | NEW → A- | RW/4
+ucl-2004-05-psv-jefferson-farfan | Jefferson Farfán | B+ → A- | RW/6
+ucl-2004-05-bayern-claudio-pizarro | Claudio Pizarro | B+ → A | ST/11
+ucl-2004-05-monaco-javier-saviola | Javier Saviola | B+ → A- | ST/15
+ucl-2004-05-realmadrid-fernando-morientes | Fernando Morientes | B- → A- | ST/16
+ucl-2004-05-porto-benni-mccarthy | Benni McCarthy | B+ → A- | ST/20
+자격 상실
+ucl-2004-05-monaco-flavio-roma | Flavio Roma | A- → B
+ucl-2004-05-psv-andre-ooijer | André Ooijer | A- → B+
+ucl-2004-05-liverpool-dietmar-hamann | Dietmar Hamann | A- → B+
+ucl-2004-05-inter-dejan-stankovic | Dejan Stanković | A- → B+
+ucl-2004-05-lyon-sidney-govou | Sidney Govou | A → B+
+ucl-2004-05-barcelona-ludovic-giuly | Ludovic Giuly | A → B+
+ucl-2004-05-manutd-wayne-rooney | Wayne Rooney | A+ → B+
+ucl-2004-05-werder-ivan-klasnic | Ivan Klasnić | A → B+
+ucl-2004-05-werder-miroslav-klose | Miroslav Klose | A → B+
+최종 적격 출처행 전체
+ucl-2004-05-chelsea-petr-cech|Petr Čech|1982-05-20|chelsea|GK|S|1
+ucl-2004-05-juventus-gianluigi-buffon|Gianluigi Buffon|1978-01-28|juventus|GK|S|2
+ucl-2004-05-milan-dida|Dida|1973-10-07|milan|GK|A+|3
+ucl-2004-05-realmadrid-iker-casillas|Iker Casillas|1981-05-20|realmadrid|GK|A+|4
+ucl-2004-05-bayern-oliver-kahn|Oliver Kahn|1969-06-15|bayern|GK|A|5
+ucl-2004-05-psv-heurelho-gomes|Heurelho Gomes|1981-02-15|psv|GK|A|6
+ucl-2004-05-lyon-gregory-coupet|Grégory Coupet|1972-12-31|lyon|GK|A|7
+ucl-2004-05-liverpool-jerzy-dudek|Jerzy Dudek|1973-03-23|liverpool|GK|A-|8
+ucl-2004-05-porto-vitor-baia|Vítor Baía|1969-10-15|porto|GK|A-|9
+ucl-2004-05-chelsea-john-terry|John Terry|1980-12-07|chelsea|CB|S|1
+ucl-2004-05-milan-alessandro-nesta|Alessandro Nesta|1976-03-19|milan|CB|S|2
+ucl-2004-05-liverpool-jamie-carragher|Jamie Carragher|1978-01-28|liverpool|CB|A+|3
+ucl-2004-05-juventus-fabio-cannavaro|Fabio Cannavaro|1973-09-13|juventus|CB|A+|4
+ucl-2004-05-juventus-lilian-thuram|Lilian Thuram|1972-01-01|juventus|CB|A+|5
+ucl-2004-05-barcelona-carles-puyol|Carles Puyol|1978-04-13|barcelona|CB|A+|6
+ucl-2004-05-chelsea-ricardo-carvalho|Ricardo Carvalho|1978-05-18|chelsea|CB|A+|7
+ucl-2004-05-liverpool-sami-hyypia|Sami Hyypiä|1973-10-07|liverpool|CB|A|8
+ucl-2004-05-bayern-lucio|Lúcio|1978-05-08|bayern|CB|A|9
+ucl-2004-05-manutd-rio-ferdinand|Rio Ferdinand|1978-11-07|manutd|CB|A|10
+ucl-2004-05-psv-alex|Alex|1982-06-17|psv|CB|A|11
+ucl-2004-05-milan-jaap-stam|Jaap Stam|1972-07-17|milan|CB|A|12
+ucl-2004-05-arsenal-sol-campbell|Sol Campbell|1974-09-18|arsenal|CB|A-|13
+ucl-2004-05-arsenal-kolo-toure|Kolo Touré|1981-03-19|arsenal|CB|A-|14
+ucl-2004-05-lyon-cris|Cris|1977-06-03|lyon|CB|A-|15
+ucl-2004-05-inter-ivan-cordoba|Iván Córdoba|1976-08-11|inter|CB|A-|16
+ucl-2004-05-juventus-gianluca-zambrotta|Gianluca Zambrotta|1977-02-19|juventus|LB|S|1
+ucl-2004-05-milan-paolo-maldini|Paolo Maldini|1968-06-26|milan|LB|S|2
+ucl-2004-05-arsenal-ashley-cole|Ashley Cole|1980-12-20|arsenal|LB|A+|3
+ucl-2004-05-realmadrid-roberto-carlos|Roberto Carlos|1973-04-10|realmadrid|LB|A+|4
+ucl-2004-05-psv-lee-young-pyo|Lee Young-pyo|1977-04-23|psv|LB|A|5
+ucl-2004-05-chelsea-william-gallas|William Gallas|1977-08-17|chelsea|LB|A|6
+ucl-2004-05-lyon-eric-abidal|Éric Abidal|1979-09-11|lyon|LB|A-|7
+ucl-2004-05-monaco-patrice-evra|Patrice Evra|1981-05-15|monaco|LB|A-|8
+ucl-2004-05-manutd-gabriel-heinze|Gabriel Heinze|1978-04-19|manutd|LB|A-|9
+ucl-2004-05-milan-cafu|Cafu|1970-06-07|milan|RB|S|1
+ucl-2004-05-inter-javier-zanetti|Javier Zanetti|1973-08-10|inter|RB|A+|2
+ucl-2004-05-bayern-willy-sagnol|Willy Sagnol|1977-03-18|bayern|RB|A|3
+ucl-2004-05-realmadrid-michel-salgado|Míchel Salgado|1975-10-22|realmadrid|RB|A|4
+ucl-2004-05-liverpool-steve-finnan|Steve Finnan|1976-04-24|liverpool|RB|A-|5
+ucl-2004-05-chelsea-paulo-ferreira|Paulo Ferreira|1979-01-18|chelsea|RB|A-|6
+ucl-2004-05-leverkusen-bernd-schneider|Bernd Schneider|1973-11-17|leverkusen|RB|A-|7
+ucl-2004-05-manutd-gary-neville|Gary Neville|1975-02-18|manutd|RB|A-|8
+ucl-2004-05-chelsea-claude-makelele|Claude Makélélé|1973-02-18|chelsea|DM|S|1
+ucl-2004-05-milan-andrea-pirlo|Andrea Pirlo|1979-05-19|milan|DM|A+|2
+ucl-2004-05-juventus-emerson|Emerson|1976-04-04|juventus|DM|A+|3
+ucl-2004-05-lyon-mahamadou-diarra|Mahamadou Diarra|1981-05-18|lyon|DM|A|4
+ucl-2004-05-inter-esteban-cambiasso|Esteban Cambiasso|1980-08-18|inter|DM|A|5
+ucl-2004-05-manutd-roy-keane|Roy Keane|1971-08-10|manutd|DM|A-|6
+ucl-2004-05-psv-johann-vogel|Johann Vogel|1977-03-08|psv|DM|A-|7
+ucl-2004-05-barcelona-rafael-marquez|Rafael Márquez|1979-02-13|barcelona|DM|A-|8
+ucl-2004-05-porto-costinha|Costinha|1974-12-01|porto|DM|A-|9
+ucl-2004-05-liverpool-steven-gerrard|Steven Gerrard|1980-05-30|liverpool|CM|S|1
+ucl-2004-05-chelsea-frank-lampard|Frank Lampard|1978-06-20|chelsea|CM|S|2
+ucl-2004-05-lyon-michael-essien|Michael Essien|1982-12-03|lyon|CM|A+|3
+ucl-2004-05-lyon-juninho-pernambucano|Juninho Pernambucano|1975-01-30|lyon|CM|A+|4
+ucl-2004-05-psv-mark-van-bommel|Mark van Bommel|1977-04-22|psv|CM|A+|5
+ucl-2004-05-psv-phillip-cocu|Phillip Cocu|1970-10-29|psv|CM|A+|6
+ucl-2004-05-barcelona-deco|Deco|1977-08-27|barcelona|CM|A+|7
+ucl-2004-05-barcelona-xavi-hernandez|Xavi Hernández|1980-01-25|barcelona|CM|A+|8
+ucl-2004-05-liverpool-xabi-alonso|Xabi Alonso|1981-11-25|liverpool|CM|A|9
+ucl-2004-05-arsenal-patrick-vieira|Patrick Vieira|1976-06-23|arsenal|CM|A|10
+ucl-2004-05-manutd-paul-scholes|Paul Scholes|1974-11-16|manutd|CM|A|11
+ucl-2004-05-milan-gennaro-gattuso|Gennaro Gattuso|1978-01-09|milan|CM|A|12
+ucl-2004-05-milan-clarence-seedorf|Clarence Seedorf|1976-04-01|milan|CM|A|13
+ucl-2004-05-porto-maniche|Maniche|1977-11-11|porto|CM|A|14
+ucl-2004-05-realmadrid-david-beckham|David Beckham|1975-05-02|realmadrid|CM|A-|15
+ucl-2004-05-inter-juan-sebastian-veron|Juan Sebastián Verón|1975-03-09|inter|CM|A-|16
+ucl-2004-05-bayern-torsten-frings|Torsten Frings|1976-11-22|bayern|CM|A-|17
+ucl-2004-05-arsenal-cesc-fabregas|Cesc Fàbregas|1987-05-04|arsenal|CM|A-|18
+ucl-2004-05-milan-kaka|Kaká|1982-04-22|milan|CAM|A+|1
+ucl-2004-05-bayern-michael-ballack|Michael Ballack|1976-09-26|bayern|CAM|A+|2
+ucl-2004-05-realmadrid-zinedine-zidane|Zinédine Zidane|1972-06-23|realmadrid|CAM|A+|3
+ucl-2004-05-werder-johan-micoud|Johan Micoud|1973-07-24|werder|CAM|A-|4
+ucl-2004-05-barcelona-ronaldinho|Ronaldinho|1980-03-21|barcelona|LW|S|1
+ucl-2004-05-juventus-pavel-nedved|Pavel Nedvěd|1972-08-30|juventus|LW|A+|2
+ucl-2004-05-psv-park-ji-sung|Park Ji-sung|1981-02-25|psv|LW|A|3
+ucl-2004-05-arsenal-robert-pires|Robert Pirès|1973-10-29|arsenal|LW|A|4
+ucl-2004-05-chelsea-damien-duff|Damien Duff|1979-03-02|chelsea|LW|A|5
+ucl-2004-05-liverpool-john-arne-riise|John Arne Riise|1980-09-24|liverpool|LW|A-|6
+ucl-2004-05-lyon-florent-malouda|Florent Malouda|1980-06-13|lyon|LW|A-|7
+ucl-2004-05-bayern-ze-roberto|Zé Roberto|1974-07-06|bayern|LW|A-|8
+ucl-2004-05-manutd-ryan-giggs|Ryan Giggs|1973-11-29|manutd|LW|A-|9
+ucl-2004-05-chelsea-arjen-robben|Arjen Robben|1984-01-23|chelsea|LW|A-|10
+ucl-2004-05-liverpool-luis-garcia|Luis García|1978-06-24|liverpool|RW|A+|1
+ucl-2004-05-realmadrid-luis-figo|Luís Figo|1972-11-04|realmadrid|RW|A+|2
+ucl-2004-05-juventus-mauro-camoranesi|Mauro Camoranesi|1976-10-04|juventus|RW|A|3
+ucl-2004-05-arsenal-fredrik-ljungberg|Fredrik Ljungberg|1977-04-16|arsenal|RW|A-|4
+ucl-2004-05-manutd-cristiano-ronaldo|Cristiano Ronaldo|1985-02-05|manutd|RW|A-|5
+ucl-2004-05-psv-jefferson-farfan|Jefferson Farfán|1984-10-26|psv|RW|A-|6
+ucl-2004-05-chelsea-joe-cole|Joe Cole|1981-11-08|chelsea|RW|A-|7
+ucl-2004-05-milan-andriy-shevchenko|Andriy Shevchenko|1976-09-29|milan|ST|S|1
+ucl-2004-05-manutd-ruud-van-nistelrooy|Ruud van Nistelrooy|1976-07-01|manutd|ST|S|2
+ucl-2004-05-arsenal-thierry-henry|Thierry Henry|1977-08-17|arsenal|ST|S|3
+ucl-2004-05-inter-adriano|Adriano|1982-02-17|inter|ST|A+|4
+ucl-2004-05-bayern-roy-makaay|Roy Makaay|1975-03-09|bayern|ST|A+|5
+ucl-2004-05-barcelona-samuel-eto-o|Samuel Eto'o|1981-03-10|barcelona|ST|A+|6
+ucl-2004-05-chelsea-didier-drogba|Didier Drogba|1978-03-11|chelsea|ST|A+|7
+ucl-2004-05-milan-hernan-crespo|Hernán Crespo|1975-07-05|milan|ST|A|8
+ucl-2004-05-realmadrid-ronaldo-nazario|Ronaldo Nazário|1976-09-18|realmadrid|ST|A|9
+ucl-2004-05-realmadrid-raul-gonzalez-blanco|Raúl González Blanco|1977-06-27|realmadrid|ST|A|10
+ucl-2004-05-bayern-claudio-pizarro|Claudio Pizarro|1978-10-03|bayern|ST|A|11
+ucl-2004-05-lyon-sylvain-wiltord|Sylvain Wiltord|1974-05-10|lyon|ST|A-|12
+ucl-2004-05-juventus-zlatan-ibrahimovic|Zlatan Ibrahimović|1981-10-03|juventus|ST|A-|13
+ucl-2004-05-juventus-alessandro-del-piero|Alessandro Del Piero|1974-11-09|juventus|ST|A-|14
+ucl-2004-05-monaco-javier-saviola|Javier Saviola|1981-12-11|monaco|ST|A-|15
+ucl-2004-05-realmadrid-fernando-morientes|Fernando Morientes|1976-04-05|realmadrid|ST|A-|16
+ucl-2004-05-inter-obafemi-martins|Obafemi Martins|1984-10-28|inter|ST|A-|17
+ucl-2004-05-leverkusen-dimitar-berbatov|Dimitar Berbatov|1981-01-30|leverkusen|ST|A-|18
+ucl-2004-05-chelsea-ei-ur-gu-johnsen|Eiður Guðjohnsen|1978-09-15|chelsea|ST|A-|19
+ucl-2004-05-porto-benni-mccarthy|Benni McCarthy|1977-11-12|porto|ST|A-|20
+ucl-2004-05-juventus-david-trezeguet|David Trezeguet|1977-10-15|juventus|ST|A-|21
+
+주요 판단 근거
+GK: Čech의 2005 UEFA GK상과 11경기, Buffon의 3시즌 안정성과 840분, Dida 2004-05 8클린시트와 2002-03 성과. Gomes의 PSV 승부차기와 준결승 선방, Dudek 결승 결정적 기여를 높이되 8경기 및 과거 변동성 반영. CB: Terry 득점 4개·수비 리더십, Nesta의 12경기 및 이전 시즌, Carragher·Hyypiä의 수비 기여, Cannavaro·Thuram·Carvalho·Puyol의 경기 영향력. LB/RB: Maldini와 Zambrotta의 전술적 역할 및 3년 일관성, Cole·Roberto Carlos, Lee의 전 경기 수준 활동, Gallas는 Chelsea의 좌측 커버와 CB 능력 중 현 대회 좌측 우선. Cafu의 전진과 공급, Zanetti의 안정성, Sagnol 누락 보정. Riise는 Traoré와 동시 출전한 경기에서 좌측 미드필드 역할 다수. PSV Park와 Farfán은 측면 교대 가능하나 준결승 및 주된 동시 배치 기준 Park LW, Farfán RW. Helguera는 CB 겸 DM 중 수비 중앙, Márquez는 Barça 수비형 중원, Gattuso는 Milan 다이아몬드 우측 CM, Deco·Juninho는 4-3-3 내부 CM으로 분류. Schneider의 본선 RB 역할 유지. FW: Gerrard와 Lampard의 중원 영향, Essien(5골), Juninho의 세트피스(5도움 공동 1위), Van Bommel·Cocu의 중원 통제. 2004-05 UEFA 기술위원 베스트팀에 Gerrard·Kaká·Lampard·Ballack·Van Bommel·Pirlo·Juninho 및 Park 포함. Ronaldinho의 기회 창출, Luis García의 5골과 결정적 움직임, Figo의 4골 및 이전 시즌 영향력. Shevchenko의 6골과 3시즌 종합성, Van Nistelrooy 8골 득점왕(2002-03 12골, 2003-04 4골), Henry의 5골 및 지속성; Adriano 7골과 Makaay 7골, Eto’o 4골, Drogba 5골 및 Marseille 이전 유럽 활약. Morientes의 2003-04 9골은 고려하되 현재 본선 92분 및 Liverpool 이적 후 출전불가 반영. Best XI: 4-3-3 균형을 위해 Makelele 앵커, Gerrard/Lampard 전진 역할, Luis García 우측 안쪽 움직임과 Cafu 오버랩, Ronaldinho 좌측 창조, Shevchenko 중앙 결정력. Nesta·Terry의 상호 보완과 Zambrotta의 폭. S급 득점왕 Van Nistelrooy와 Henry는 전술 슬롯 경쟁으로 제외. 감독은 전력 대비 PSV의 Hiddink와 Liverpool Benítez가 최상위; Benítez의 상대별 조정과 결승 구조 변화로 1위. 실제 출전분/포지션 수치는 공동 기술자료의 범위 내 정성판정이며 모든 후보의 개별 경기별 정량 평가까지 확보하지는 않음. 기술보고서 사본은 비공식 호스팅이므로 공식 UEFA·RSSSF와 교차 사용. 모든 선수 후보를 직접 명단별로 비교하여 정성 상대순위를 확정.
+
+확인한 출처 URL
+https://www.uefa.com/uefachampionsleague/history/seasons/2004/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2003/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2002/statistics/
+https://www.rsssf.org/ec/ec200405det.html
+https://www.rsssf.org/ec/ec200405.html
+https://pdfcoffee.com/uefa-champions-league-2004-05-technical-report-pdf-free.html
+https://www.uefa.com/uefasupercup/news/0250-0c50f2685494-fcd8fe2dcb5b-1000--gerrard-gains-european-acclaim/
+https://www.uefa.com/uefachampionsleague/news/0253-0d7b89fe7b7f-c91716d11bdf-1000--2004-05-liverpool-belief-defies-milan/
+https://www.uefa.com/uefachampionsleague/news/01a8-0ea7a6ea2749-c2d518108525-1000--plucky-psv-take-the-initiative/
+https://www.uefa.com/uefachampionsleague/news/01a9-0ea7b6b2ced2-61e553ae25e8-1000--psv-take-the-press-plaudits/
+https://www.uefa.com/uefachampionsleague/news/01a8-0ea7aa7d4845-7bcff76f72cd-1000--a-night-to-rank-with-the-greatest/
+https://fbref.com/en/comps/8/2004-2005/2004-2005-Champions-League-Stats
+https://www.rsssf.org/tablesd/duitec-bayern05.html
+https://www.theguardian.com/football/2005/may/04/minutebyminute.psveindhoven
+https://www.uefa.com/uefachampionsleague/news/01a1-0e6c4a8ac36f-fc242b6b0338-1000--mourinho-s-men-hurt-holders/
+https://fbref.com/en/squads/62add3bf/2004-2005/c8/Werder-Bremen-Stats-Champions-League
+https://fbref.com/en/squads/5e876ee6/2004-2005/c8/Porto-Stats-Champions-League
+https://www.uefa.com/uefachampionsleague/news/025a-0eaa1ab15336-c5b7d9b344f0-1000--madrid-complete-gravesen-deal/
+기준 저장소 이전 시즌 출전 원자료: https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2003-04.json
+
+수정 전담 GPT 실행 지시
+1. 최신 main과 확정 수정사항을 대조한다. 2. 확정된 평가값만 반영한다. 3. 관련 데이터를 동기화한다. 4. 기존 정상 데이터와 다른 대회의 평가를 보호한다. 5. 데이터 정합성, 티어, 순위, Best XI 및 감독 데이터를 검증한다. 6. 테스트를 수행한다. 7. 커밋 및 PR을 생성한다. 8. main에 병합한다. 9. 기존 GitHub Pages 배포 방식을 통해 배포한다. 10. 실제 반영 및 배포 결과를 확인한다. 원본 경기·출전·신원은 별도 근거 없이 덮어쓰지 말고 A0/B0/C0의 표시 필드를 포함하여 정규화한다. 새 후보의 출전·골 등 null 값은 추정 생성 금지. Best XI 슬롯 RCB/LCB 및 RCM/LCM은 저장소 배열에서 CB/CM 반복 슬롯으로 매핑 가능. 선수 티어 및 순위는 이 원문대로 적용. World 통합 등급 및 World XI, Hall of Fame은 변경 금지.

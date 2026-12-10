@@ -1,0 +1,594 @@
+STATUS: COMPLETE
+Competition: ucl | UEFA Champions League | Season: 2008-09
+Repository: https://github.com/wjdduddlf112/footballarch | baseCommitSha: d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703
+수정 대상: data/ucl-2008-09.json (players, bestXi, meta/audit), data/managers/ucl-2008-09.json (evaluations), data/manager-assessments.json (editions.ucl-2008-09), data/managers/index.json; 파생 data/players/search.json, data/players/profiles/*.json, data/players/aliases/*.json, data/players/coverage.json, data/world-index.json 후보 동기화만. manager-master 신원 참조만; World 최종 등급/순위/XI/HOF 및 World Manager 보존.
+선수 기존 292명 전수 평가, 신규 3명 평가, 최종 294명; 유지 82, 변경 209, 추가 3, 제외 1, 미평가 0. 기존 제외도 적격성 판단 완료. 감독 적격 19/19명 완료, 임시대행 제외 2명; 로컬 evaluations 배열 신규 19명, 통합 기존 19명 재평가.
+방법: 본선 16개 16강 진출 구단 대표 주전/대체 후보 범위. 2008-09 60%, 2007-08 30%, 2006-07 10%를 정성적으로 적용. UEFA 당해 기술보고서와 공식 선수 통계/동시대 감독 투표, 기존 출전 기록 및 이전 시즌 참고, 전술 역할·동시대 전문 지식에 의한 개별 상대평가. 팀 진출 자체는 선수 등급 가산하지 않음. 개별 경기 평점과 모든 이전 리그 출전 기록의 독립 확인은 하지 않았으며 정량 점수는 생성하지 않음. 기존 분 단위 기록은 재작성하지 않음(신규는 FBref 정규 경기시간 기준).
+최종 전체 선수 ID | 이름 | 포지션 | 티어 | 포지션내 순위 (신규 포함)
+ucl-2008-09-manutd-edwinvandersar | Edwin van der Sar | GK | A+ | 1
+ucl-2008-09-chelsea-petrcech | Petr Čech | GK | A+ | 2
+ucl-2008-09-liverpool-pepereina | Pepe Reina | GK | A+ | 3
+ucl-2008-09-inter-juliocesar | Júlio César | GK | A+ | 4
+ucl-2008-09-barcelona-victorvaldes | Víctor Valdés | GK | A | 5
+ucl-2008-09-realmadrid-ikercasillas | Iker Casillas | GK | A | 6
+ucl-2008-09-juventus-gianluigibuffon | Gianluigi Buffon | GK | A- | 7
+ucl-2008-09-villarreal-diegolopez | Diego López | GK | A- | 8
+ucl-2008-09-lyon-hugolloris | Hugo Lloris | GK | A- | 9
+ucl-2008-09-arsenal-manuelalmunia | Manuel Almunia | GK | A- | 10
+ucl-2008-09-porto-helton | Helton | GK | B+ | 11
+ucl-2008-09-roma-doni | Doni | GK | B+ | 12
+ucl-2008-09-sporting-ruipatricio | Rui Patrício | GK | B+ | 13
+ucl-2008-09-juventus-alexandermanninger | Alexander Manninger | GK | B+ | 14
+ucl-2008-09-bayern-michaelrensing | Michael Rensing | GK | B+ | 15
+ucl-2008-09-panathinaikos-mariogalinovic | Mario Galinović | GK | B | 16
+ucl-2008-09-atleti-leofranco | Leo Franco | GK | B | 17
+ucl-2008-09-bayern-hansjorgbutt | Hans-Jörg Butt | GK | B | 18
+ucl-2008-09-atleti-gregorycoupet | Grégory Coupet | GK | B- | 19
+ucl-2008-09-manutd-tomaszkuszczak | Tomasz Kuszczak | GK | B- | 20
+ucl-2008-09-inter-francescotoldo | Francesco Toldo | GK | B- | 21
+ucl-2008-09-arsenal-ukaszfabianski | Łukasz Fabiański | GK | B- | 22
+ucl-2008-09-liverpool-diegocavalieri | Diego Cavalieri | GK | B- | 23
+ucl-2008-09-realmadrid-jerzydudek | Jerzy Dudek | GK | B- | 24
+ucl-2008-09-villarreal-sebastianviera | Sebastián Viera | GK | B- | 25
+ucl-2008-09-sporting-tiago | Tiago | GK | C+ | 26
+ucl-2008-09-panathinaikos-alexandrostzorvas | Alexandros Tzorvas | GK | C+ | 27
+ucl-2008-09-barcelona-albertjorquera | Albert Jorquera | GK | C | 28
+ucl-2008-09-chelsea-johnterry | John Terry | CB | S | 1
+ucl-2008-09-manutd-nemanjavidic | Nemanja Vidić | CB | S | 2
+ucl-2008-09-manutd-rioferdinand | Rio Ferdinand | CB | A+ | 3
+ucl-2008-09-barcelona-gerardpique | Gerard Piqué | CB | A+ | 4
+ucl-2008-09-barcelona-carlespuyol | Carles Puyol | CB | A+ | 5
+ucl-2008-09-liverpool-jamiecarragher | Jamie Carragher | CB | A+ | 6
+ucl-2008-09-bayern-lucio | Lúcio | CB | A+ | 7
+ucl-2008-09-juventus-giorgiochiellini | Giorgio Chiellini | CB | A+ | 8
+ucl-2008-09-porto-brunoalves | Bruno Alves | CB | A | 9
+ucl-2008-09-chelsea-alex | Alex | CB | A | 10
+ucl-2008-09-barcelona-rafaelmarquez | Rafael Márquez | CB | A | 11
+ucl-2008-09-bayern-martindemichelis | Martín Demichelis | CB | A | 12
+ucl-2008-09-roma-philippemexes | Philippe Mexès | CB | A- | 13
+ucl-2008-09-chelsea-ricardocarvalho | Ricardo Carvalho | CB | A- | 14
+ucl-2008-09-arsenal-williamgallas | William Gallas | CB | A- | 15
+ucl-2008-09-arsenal-kolotoure | Kolo Touré | CB | A- | 16
+ucl-2008-09-inter-ivancordoba | Iván Córdoba | CB | A- | 17
+ucl-2008-09-villarreal-diegogodin | Diego Godín | CB | A- | 18
+ucl-2008-09-realmadrid-pepe | Pepe | CB | A- | 19
+ucl-2008-09-lyon-cris | Cris | CB | A- | 20
+ucl-2008-09-juventus-nicolalegrottaglie | Nicola Legrottaglie | CB | A- | 21
+ucl-2008-09-porto-rolando | Rolando | CB | B+ | 22
+ucl-2008-09-villarreal-gonzalorodriguez | Gonzalo Rodríguez | CB | B+ | 23
+ucl-2008-09-manutd-jonnyevans | Jonny Evans | CB | B+ | 24
+ucl-2008-09-chelsea-branislavivanovic | Branislav Ivanović | CB | B+ | 25
+ucl-2008-09-liverpool-danielagger | Daniel Agger | CB | B+ | 26
+ucl-2008-09-liverpool-martinskrtel | Martin Škrtel | CB | B+ | 27
+ucl-2008-09-sporting-andersonpolga | Anderson Polga | CB | B+ | 28
+ucl-2008-09-juventus-olofmellberg | Olof Mellberg | CB | B+ | 29
+ucl-2008-09-lyon-jeanalainboumsong | Jean-Alain Boumsong | CB | B+ | 30
+ucl-2008-09-realmadrid-fabiocannavaro | Fabio Cannavaro | CB | B+ | 31
+ucl-2008-09-bayern-danielvanbuyten | Daniel van Buyten | CB | B+ | 32
+ucl-2008-09-roma-christianpanucci | Christian Panucci | CB | B+ | 33
+ucl-2008-09-arsenal-johandjourou | Johan Djourou | CB | B+ | 34
+ucl-2008-09-roma-juan | Juan | CB | B+ | 35
+ucl-2008-09-atleti-johnheitinga | John Heitinga | CB | B+ | 36
+ucl-2008-09-panathinaikos-josesarriegi | José Sarriegi | CB | B | 37
+ucl-2008-09-atleti-luisamarantoperea | Luis Amaranto Perea | CB | B | 38
+ucl-2008-09-villarreal-fabriciofuentes | Fabricio Fuentes | CB | B | 39
+ucl-2008-09-panathinaikos-giannisgoumas | Giannis Goumas | CB | B | 40
+ucl-2008-09-sporting-tonel | Tonel | CB | B | 41
+ucl-2008-09-lyon-johnmensah | John Mensah | CB | B | 42
+ucl-2008-09-inter-marcomaterazzi | Marco Materazzi | CB | B | 43
+ucl-2008-09-atleti-pabloibanez | Pablo Ibáñez | CB | B | 44
+ucl-2008-09-inter-nicolasburdisso | Nicolás Burdisso | CB | B | 45
+ucl-2008-09-porto-pedroemanuel | Pedro Emanuel | CB | B | 46
+ucl-2008-09-realmadrid-christophmetzelder | Christoph Metzelder | CB | B- | 47
+ucl-2008-09-sporting-danielcarrico | Daniel Carriço | CB | C+ | 48
+ucl-2008-09-manutd-patriceevra | Patrice Evra | LB | A+ | 1
+ucl-2008-09-chelsea-ashleycole | Ashley Cole | LB | A+ | 2
+ucl-2008-09-bayern-philipplahm | Philipp Lahm | LB | A+ | 3
+ucl-2008-09-villarreal-joancapdevila | Joan Capdevila | LB | A | 4
+ucl-2008-09-arsenal-gaelclichy | Gaël Clichy | LB | A- | 5
+ucl-2008-09-barcelona-ericabidal | Éric Abidal | LB | A- | 6
+ucl-2008-09-liverpool-fabioaurelio | Fábio Aurélio | LB | B+ | 7
+ucl-2008-09-roma-johnarneriise | John Arne Riise | LB | B+ | 8
+ucl-2008-09-lyon-fabiogrosso | Fabio Grosso | LB | B+ | 9
+ucl-2008-09-juventus-cristianmolinaro | Cristian Molinaro | LB | B+ | 10
+ucl-2008-09-porto-alycissokho | Aly Cissokho | LB | B+ | 11
+ucl-2008-09-barcelona-sylvinho | Sylvinho | LB | B+ | 12
+ucl-2008-09-inter-maxwell | Maxwell | LB | B+ | 13
+ucl-2008-09-realmadrid-gabrielheinze | Gabriel Heinze | LB | B | 14
+ucl-2008-09-atleti-antoniolopez | Antonio López | LB | B | 15
+ucl-2008-09-panathinaikos-nikosspiropoulos | Nikos Spiropoulos | LB | B | 16
+ucl-2008-09-sporting-marcocaneira | Marco Caneira | LB | B | 17
+ucl-2008-09-realmadrid-marcelo | Marcelo | LB | B | 18
+ucl-2008-09-inter-davidesanton | Davide Santon | LB | B | 19
+ucl-2008-09-liverpool-andreadossena | Andrea Dossena | LB | B | 20
+ucl-2008-09-roma-maxtonetto | Max Tonetto | LB | B | 21
+ucl-2008-09-chelsea-waynebridge | Wayne Bridge | LB | B | 22
+ucl-2008-09-juventus-paolodeceglie | Paolo De Ceglie | LB | B | 23
+ucl-2008-09-sporting-leandrogrimi | Leandro Grimi | LB | B- | 24
+ucl-2008-09-atleti-marianopernia | Mariano Pernía | LB | B- | 25
+ucl-2008-09-arsenal-kierangibbs | Kieran Gibbs | LB | B- | 26
+ucl-2008-09-porto-lino | Lino | LB | B- | 27
+ucl-2008-09-barcelona-danialves | Dani Alves | RB | S | 1
+ucl-2008-09-inter-maicon | Maicon | RB | A+ | 2
+ucl-2008-09-chelsea-josebosingwa | José Bosingwa | RB | A | 3
+ucl-2008-09-realmadrid-sergioramos | Sergio Ramos | RB | A | 4
+ucl-2008-09-arsenal-bacarysagna | Bacary Sagna | RB | A | 5
+ucl-2008-09-liverpool-alvaroarbeloa | Álvaro Arbeloa | RB | A- | 6
+ucl-2008-09-manutd-johnoshea | John O'Shea | RB | A- | 7
+ucl-2008-09-villarreal-angellopez | Ángel López | RB | B+ | 8
+ucl-2008-09-panathinaikos-loukasvyntra | Loukas Vyntra | RB | B+ | 9
+ucl-2008-09-atleti-tomasujfalusi | Tomáš Ujfaluši | RB | B+ | 10
+ucl-2008-09-porto-cristiansapunaru | Cristian Săpunaru | RB | B+ | 11
+ucl-2008-09-juventus-zdenekgrygera | Zdeněk Grygera | RB | B+ | 12
+ucl-2008-09-lyon-anthonyreveillere | Anthony Réveillère | RB | B+ | 13
+ucl-2008-09-bayern-massimooddo | Massimo Oddo | RB | B | 14
+ucl-2008-09-panathinaikos-mikaelnilsson | Mikael Nilsson | RB | B | 15
+ucl-2008-09-bayern-christianlell | Christian Lell | RB | B | 16
+ucl-2008-09-sporting-abel | Abel | RB | B | 17
+ucl-2008-09-roma-cicinho | Cicinho | RB | B | 18
+ucl-2008-09-atleti-georgiosseitaridis | Georgios Seitaridis | RB | B | 19
+ucl-2008-09-villarreal-javiventa | Javi Venta | RB | B | 20
+ucl-2008-09-porto-jorgefucile | Jorge Fucile | RB | B | 21
+ucl-2008-09-roma-marcocassetti | Marco Cassetti | RB | B | 22
+ucl-2008-09-manutd-rafaeldasilva | Rafael da Silva | RB | B | 23
+ucl-2008-09-chelsea-julianobelletti | Juliano Belletti | RB | B | 24
+ucl-2008-09-panathinaikos-brycemoon | Bryce Moon | RB | B- | 25
+ucl-2008-09-lyon-francoisclerc | François Clerc | RB | B- | 26
+ucl-2008-09-realmadrid-michelsalgado | Míchel Salgado | RB | B- | 27
+ucl-2008-09-sporting-pedrosilva | Pedro Silva | RB | C+ | 28
+ucl-2008-09-barcelona-yayatoure | Yaya Touré | DM | A+ | 1
+ucl-2008-09-inter-estebancambiasso | Esteban Cambiasso | DM | A+ | 2
+ucl-2008-09-villarreal-marcossenna | Marcos Senna | DM | A+ | 3
+ucl-2008-09-manutd-michaelcarrick | Michael Carrick | DM | A+ | 4
+ucl-2008-09-chelsea-michaelessien | Michael Essien | DM | A+ | 5
+ucl-2008-09-liverpool-javiermascherano | Javier Mascherano | DM | A+ | 6
+ucl-2008-09-roma-danielederossi | Daniele De Rossi | DM | A | 7
+ucl-2008-09-lyon-jeremytoulalan | Jérémy Toulalan | DM | A | 8
+ucl-2008-09-bayern-markvanbommel | Mark van Bommel | DM | A | 9
+ucl-2008-09-chelsea-johnobimikel | John Obi Mikel | DM | A- | 10
+ucl-2008-09-barcelona-sergiobusquets | Sergio Busquets | DM | A- | 11
+ucl-2008-09-juventus-mohamedsissoko | Mohamed Sissoko | DM | A- | 12
+ucl-2008-09-porto-fernando | Fernando | DM | A- | 13
+ucl-2008-09-panathinaikos-gilbertosilva | Gilberto Silva | DM | B+ | 14
+ucl-2008-09-arsenal-alexandresong | Alexandre Song | DM | B+ | 15
+ucl-2008-09-arsenal-denilson | Denílson | DM | B+ | 16
+ucl-2008-09-atleti-pauloassuncao | Paulo Assunção | DM | B+ | 17
+ucl-2008-09-sporting-miguelveloso | Miguel Veloso | DM | B+ | 18
+ucl-2008-09-panathinaikos-simaomatejunior | Simão Mate Junior | DM | B+ | 19
+ucl-2008-09-manutd-anderson | Anderson | DM | B | 20
+ucl-2008-09-sporting-fabiorochemback | Fábio Rochemback | DM | B | 21
+ucl-2008-09-liverpool-lucasleiva | Lucas Leiva | DM | B | 22
+ucl-2008-09-realmadrid-fernandogago | Fernando Gago | DM | B | 23
+ucl-2008-09-villarreal-brunosoriano | Bruno Soriano | DM | B | 24
+ucl-2008-09-realmadrid-lassanadiarra | Lassana Diarra | DM | B | 25
+ucl-2008-09-bayern-andreasottl | Andreas Ottl | DM | B- | 26
+ucl-2008-09-panathinaikos-alexandrostziolis | Alexandros Tziolis | DM | B- | 27
+ucl-2008-09-atleti-everbanega | Éver Banega | DM | B- | 28
+ucl-2008-09-juventus-christianpoulsen | Christian Poulsen | DM | B- | 29
+ucl-2008-09-sporting-adriensilva | Adrien Silva | DM | C+ | 30
+ucl-2008-09-barcelona-xavihernandez | Xavi Hernández | CM | S | 1
+ucl-2008-09-barcelona-andresiniesta | Andrés Iniesta | CM | S | 2
+ucl-2008-09-chelsea-franklampard | Frank Lampard | CM | S | 3
+ucl-2008-09-liverpool-xabialonso | Xabi Alonso | CM | A+ | 4
+ucl-2008-09-arsenal-cescfabregas | Cesc Fàbregas | CM | A+ | 5
+ucl-2008-09-manutd-ryangiggs | Ryan Giggs | CM | A | 6
+ucl-2008-09-manutd-darrenfletcher | Darren Fletcher | CM | A | 7
+ucl-2008-09-bayern-zeroberto | Zé Roberto | CM | A | 8
+ucl-2008-09-inter-javierzanetti | Javier Zanetti | CM | A | 9
+ucl-2008-09-chelsea-michaelballack | Michael Ballack | CM | A | 10
+ucl-2008-09-porto-luchogonzalez | Lucho González | CM | A | 11
+ucl-2008-09-lyon-juninhopernambucano | Juninho Pernambucano | CM | A | 12
+ucl-2008-09-manutd-paulscholes | Paul Scholes | CM | A- | 13
+ucl-2008-09-sporting-joaomoutinho | João Moutinho | CM | A- | 14
+ucl-2008-09-porto-raulmeireles | Raul Meireles | CM | A- | 15
+ucl-2008-09-lyon-jeaniimakoun | Jean II Makoun | CM | A- | 16
+ucl-2008-09-barcelona-seydoukeita | Seydou Keita | CM | A- | 17
+ucl-2008-09-roma-matteobrighi | Matteo Brighi | CM | A- | 18
+ucl-2008-09-villarreal-sebastianeguren | Sebastián Eguren | CM | B+ | 19
+ucl-2008-09-inter-sulleymuntari | Sulley Muntari | CM | B+ | 20
+ucl-2008-09-roma-davidpizarro | David Pizarro | CM | B+ | 21
+ucl-2008-09-atleti-raulgarcia | Raúl García | CM | B+ | 22
+ucl-2008-09-atleti-maniche | Maniche | CM | B+ | 23
+ucl-2008-09-villarreal-arielibagaza | Ariel Ibagaza | CM | B+ | 24
+ucl-2008-09-chelsea-deco | Deco | CM | B+ | 25
+ucl-2008-09-realmadrid-guti | Guti | CM | B+ | 26
+ucl-2008-09-juventus-claudiomarchisio | Claudio Marchisio | CM | B+ | 27
+ucl-2008-09-lyon-kimkallstrom | Kim Källström | CM | B+ | 28
+ucl-2008-09-arsenal-aboudiaby | Abou Diaby | CM | B | 29
+ucl-2008-09-bayern-timborowski | Tim Borowski | CM | B | 30
+ucl-2008-09-sporting-brunopereirinha | Bruno Pereirinha | CM | B | 31
+ucl-2008-09-porto-tomascosta | Tomás Costa | CM | B | 32
+ucl-2008-09-juventus-tiago | Tiago | CM | B | 33
+ucl-2008-09-inter-patrickvieira | Patrick Vieira | CM | B | 34
+ucl-2008-09-realmadrid-rubendelared | Rubén de la Red | CM | B | 35
+ucl-2008-09-panathinaikos-cleyton | Cleyton | CM | B- | 36
+ucl-2008-09-liverpool-stevengerrard | Steven Gerrard | CAM | S | 1
+ucl-2008-09-roma-juliobaptista | Júlio Baptista | CAM | A- | 2
+ucl-2008-09-roma-simoneperrotta | Simone Perrotta | CAM | B+ | 3
+ucl-2008-09-inter-dejanstankovic | Dejan Stanković | CAM | B+ | 4
+ucl-2008-09-sporting-maratizmailov | Marat Izmailov | CAM | B+ | 5
+ucl-2008-09-realmadrid-wesleysneijder | Wesley Sneijder | CAM | B+ | 6
+ucl-2008-09-realmadrid-rafaelvandervaart | Rafael van der Vaart | CAM | B | 7
+ucl-2008-09-sporting-leandroromagnoli | Leandro Romagnoli | CAM | B | 8
+ucl-2008-09-inter-luisfigo | Luís Figo | CAM | B- | 9
+ucl-2008-09-bayern-franckribery | Franck Ribéry | LW | A+ | 1
+ucl-2008-09-barcelona-thierryhenry | Thierry Henry | LW | A+ | 2
+ucl-2008-09-roma-mirkovucinic | Mirko Vučinić | LW | A | 3
+ucl-2008-09-chelsea-florentmalouda | Florent Malouda | LW | A- | 4
+ucl-2008-09-arsenal-samirnasri | Samir Nasri | LW | A- | 5
+ucl-2008-09-atleti-simaosabrosa | Simão Sabrosa | LW | A- | 6
+ucl-2008-09-juventus-pavelnedved | Pavel Nedvěd | LW | A- | 7
+ucl-2008-09-panathinaikos-giorgoskaragounis | Giorgos Karagounis | LW | A- | 8
+ucl-2008-09-manutd-parkjisung | Park Ji-sung | LW | B+ | 9
+ucl-2008-09-villarreal-robertpires | Robert Pirès | LW | B+ | 10
+ucl-2008-09-porto-cristianrodriguez | Cristian Rodríguez | LW | B+ | 11
+ucl-2008-09-liverpool-albertriera | Albert Riera | LW | B+ | 12
+ucl-2008-09-chelsea-joecole | Joe Cole | LW | B+ | 13
+ucl-2008-09-lyon-ederson | Ederson | LW | B+ | 14
+ucl-2008-09-liverpool-ryanbabel | Ryan Babel | LW | B+ | 15
+ucl-2008-09-manutd-nani | Nani | LW | B | 16
+ucl-2008-09-panathinaikos-andreasivanschitz | Andreas Ivanschitz | LW | B | 17
+ucl-2008-09-juventus-sebastiangiovinco | Sebastian Giovinco | LW | B | 18
+ucl-2008-09-roma-jeremymenez | Jérémy Ménez | LW | B | 19
+ucl-2008-09-porto-marianogonzalez | Mariano González | LW | B | 20
+ucl-2008-09-arsenal-carlosvela | Carlos Vela | LW | B | 21
+ucl-2008-09-barcelona-alexanderhleb | Alexander Hleb | LW | B- | 22
+ucl-2008-09-atleti-luisgarcia | Luis García | LW | B- | 23
+ucl-2008-09-realmadrid-roystondrenthe | Royston Drenthe | LW | B- | 24
+ucl-2008-09-lyon-anthonymounier | Anthony Mounier | LW | B- | 25
+ucl-2008-09-barcelona-lionelmessi | Lionel Messi | RW | S | 1
+ucl-2008-09-manutd-cristianoronaldo | Cristiano Ronaldo | RW | S | 2
+ucl-2008-09-liverpool-dirkkuyt | Dirk Kuyt | RW | A | 3
+ucl-2008-09-bayern-bastianschweinsteiger | Bastian Schweinsteiger | RW | A | 4
+ucl-2008-09-villarreal-santicazorla | Santi Cazorla | RW | A- | 5
+ucl-2008-09-realmadrid-arjenrobben | Arjen Robben | RW | A- | 6
+ucl-2008-09-atleti-maxirodriguez | Maxi Rodríguez | RW | A- | 7
+ucl-2008-09-liverpool-yossibenayoun | Yossi Benayoun | RW | B+ | 8
+ucl-2008-09-arsenal-theowalcott | Theo Walcott | RW | B+ | 9
+ucl-2008-09-porto-hulk | Hulk | RW | B+ | 10
+ucl-2008-09-chelsea-salomonkalou | Salomon Kalou | RW | B+ | 11
+ucl-2008-09-juventus-maurocamoranesi | Mauro Camoranesi | RW | B+ | 12
+ucl-2008-09-arsenal-emmanueleboue | Emmanuel Eboué | RW | B | 13
+ucl-2008-09-juventus-marcomarchionni | Marco Marchionni | RW | B | 14
+ucl-2008-09-roma-rodrigotaddei | Rodrigo Taddei | RW | B | 15
+ucl-2008-09-panathinaikos-gabriel | Gabriel | RW | B | 16
+ucl-2008-09-lyon-sidneygovou | Sidney Govou | RW | B | 17
+ucl-2008-09-lyon-abdulkaderkeita | Abdul Kader Keïta | RW | B | 18
+ucl-2008-09-villarreal-cani | Cani | RW | B | 19
+ucl-2008-09-bayern-hamitaltntop | Hamit Altıntop | RW | B | 20
+ucl-2008-09-porto-tariksektioui | Tarik Sektioui | RW | B- | 21
+ucl-2008-09-panathinaikos-lazaroschristodoulopoulos | Lazaros Christodoulopoulos | RW | B- | 22
+ucl-2008-09-barcelona-pedrorodriguez | Pedro Rodríguez | RW | C+ | 23
+ucl-2008-09-barcelona-samueletoo | Samuel Eto'o | ST | S | 1
+ucl-2008-09-manutd-waynerooney | Wayne Rooney | ST | A+ | 2
+ucl-2008-09-chelsea-didierdrogba | Didier Drogba | ST | A+ | 3
+ucl-2008-09-bayern-miroslavklose | Miroslav Klose | ST | A+ | 4
+ucl-2008-09-juventus-alessandrodelpiero | Alessandro Del Piero | ST | A+ | 5
+ucl-2008-09-liverpool-fernandotorres | Fernando Torres | ST | A+ | 6
+ucl-2008-09-lyon-karimbenzema | Karim Benzema | ST | A+ | 7
+ucl-2008-09-arsenal-robinvanpersie | Robin van Persie | ST | A+ | 8
+ucl-2008-09-porto-lisandrolopez | Lisandro López | ST | A+ | 9
+ucl-2008-09-inter-zlatanibrahimovic | Zlatan Ibrahimović | ST | A | 10
+ucl-2008-09-roma-francescototti | Francesco Totti | ST | A | 11
+ucl-2008-09-manutd-dimitarberbatov | Dimitar Berbatov | ST | A | 12
+ucl-2008-09-atleti-sergioaguero | Sergio Agüero | ST | A | 13
+ucl-2008-09-atleti-diegoforlan | Diego Forlán | ST | A | 14
+ucl-2008-09-arsenal-emmanueladebayor | Emmanuel Adebayor | ST | A | 15
+ucl-2008-09-chelsea-nicolasanelka | Nicolas Anelka | ST | A | 16
+ucl-2008-09-realmadrid-raulgonzalez | Raúl González | ST | A- | 17
+ucl-2008-09-bayern-lucatoni | Luca Toni | ST | A- | 18
+ucl-2008-09-realmadrid-ruudvannistelrooy | Ruud van Nistelrooy | ST | A- | 19
+ucl-2008-09-villarreal-giusepperossi | Giuseppe Rossi | ST | A- | 20
+ucl-2008-09-sporting-liedson | Liedson | ST | A- | 21
+ucl-2008-09-villarreal-joseballorente | Joseba Llorente | ST | B+ | 22
+ucl-2008-09-panathinaikos-vangelismantzios | Vangelis Mantzios | ST | B+ | 23
+ucl-2008-09-realmadrid-gonzalohiguain | Gonzalo Higuaín | ST | B+ | 24
+ucl-2008-09-juventus-vincenzoiaquinta | Vincenzo Iaquinta | ST | B+ | 25
+ucl-2008-09-inter-mariobalotelli | Mario Balotelli | ST | B+ | 26
+ucl-2008-09-juventus-amauri | Amauri | ST | B+ | 27
+ucl-2008-09-panathinaikos-dimitrissalpingidis | Dimitris Salpingidis | ST | B+ | 28
+ucl-2008-09-liverpool-robbiekeane | Robbie Keane | ST | B+ | 29
+ucl-2008-09-arsenal-nicklasbendtner | Nicklas Bendtner | ST | B+ | 30
+ucl-2008-09-bayern-lukaspodolski | Lukas Podolski | ST | B+ | 31
+ucl-2008-09-inter-adriano | Adriano | ST | B | 32
+ucl-2008-09-sporting-derlei | Derlei | ST | B | 33
+ucl-2008-09-barcelona-bojankrkic | Bojan Krkić | ST | B | 34
+ucl-2008-09-sporting-yannickdjalo | Yannick Djaló | ST | B | 35
+ucl-2008-09-atleti-florentsinamapongolle | Florent Sinama-Pongolle | ST | B | 36
+ucl-2008-09-lyon-fred | Fred | ST | B | 37
+ucl-2008-09-villarreal-nihatkahveci | Nihat Kahveci | ST | B- | 38
+ucl-2008-09-panathinaikos-anterukavina | Ante Rukavina | ST | C+ | 39
+ucl-2008-09-porto-ernestofarias | Ernesto Farías | ST | C+ | 40
+변경 상세: 이름 | ID | 기존 포지션/티어/순위 -> 최종 포지션/티어/순위
+Júlio César | ucl-2008-09-inter-juliocesar | GK/A+/5 -> GK/A+/4
+Víctor Valdés | ucl-2008-09-barcelona-victorvaldes | GK/A/7 -> GK/A/5
+Iker Casillas | ucl-2008-09-realmadrid-ikercasillas | GK/A+/4 -> GK/A/6
+Gianluigi Buffon | ucl-2008-09-juventus-gianluigibuffon | GK/A+/6 -> GK/A-/7
+Diego López | ucl-2008-09-villarreal-diegolopez | GK/A/8 -> GK/A-/8
+Hugo Lloris | ucl-2008-09-lyon-hugolloris | GK/A/9 -> GK/A-/9
+Manuel Almunia | ucl-2008-09-arsenal-manuelalmunia | GK/B+/10 -> GK/A-/10
+Michael Rensing | ucl-2008-09-bayern-michaelrensing | GK/B/15 -> GK/B+/15
+Grégory Coupet | ucl-2008-09-atleti-gregorycoupet | GK/B-/20 -> GK/B-/19
+Tomasz Kuszczak | ucl-2008-09-manutd-tomaszkuszczak | GK/B-/21 -> GK/B-/20
+Francesco Toldo | ucl-2008-09-inter-francescotoldo | GK/B-/23 -> GK/B-/21
+Łukasz Fabiański | ucl-2008-09-arsenal-ukaszfabianski | GK/B-/19 -> GK/B-/22
+Diego Cavalieri | ucl-2008-09-liverpool-diegocavalieri | GK/B-/22 -> GK/B-/23
+John Terry | ucl-2008-09-chelsea-johnterry | CB/A+/1 -> CB/S/1
+Nemanja Vidić | ucl-2008-09-manutd-nemanjavidic | CB/A+/5 -> CB/S/2
+Rio Ferdinand | ucl-2008-09-manutd-rioferdinand | CB/A+/2 -> CB/A+/3
+Gerard Piqué | ucl-2008-09-barcelona-gerardpique | CB/A+/3 -> CB/A+/4
+Carles Puyol | ucl-2008-09-barcelona-carlespuyol | CB/A+/6 -> CB/A+/5
+Jamie Carragher | ucl-2008-09-liverpool-jamiecarragher | CB/A+/4 -> CB/A+/6
+Alex | ucl-2008-09-chelsea-alex | CB/A-/13 -> CB/A/10
+Rafael Márquez | ucl-2008-09-barcelona-rafaelmarquez | CB/A-/14 -> CB/A/11
+Martín Demichelis | ucl-2008-09-bayern-martindemichelis | CB/A/10 -> CB/A/12
+Philippe Mexès | ucl-2008-09-roma-philippemexes | CB/A-/18 -> CB/A-/13
+William Gallas | ucl-2008-09-arsenal-williamgallas | CB/A-/16 -> CB/A-/15
+Kolo Touré | ucl-2008-09-arsenal-kolotoure | CB/A-/12 -> CB/A-/16
+Diego Godín | ucl-2008-09-villarreal-diegogodin | CB/A-/15 -> CB/A-/18
+Cris | ucl-2008-09-lyon-cris | CB/A/11 -> CB/A-/20
+Nicola Legrottaglie | ucl-2008-09-juventus-nicolalegrottaglie | CB/A-/20 -> CB/A-/21
+Jonny Evans | ucl-2008-09-manutd-jonnyevans | CB/B+/28 -> CB/B+/24
+Branislav Ivanović | ucl-2008-09-chelsea-branislavivanovic | CB/A-/21 -> CB/B+/25
+Daniel Agger | ucl-2008-09-liverpool-danielagger | CB/B+/33 -> CB/B+/26
+Anderson Polga | ucl-2008-09-sporting-andersonpolga | CB/B+/24 -> CB/B+/28
+Jean-Alain Boumsong | ucl-2008-09-lyon-jeanalainboumsong | CB/B+/25 -> CB/B+/30
+Fabio Cannavaro | ucl-2008-09-realmadrid-fabiocannavaro | CB/B+/26 -> CB/B+/31
+Christian Panucci | ucl-2008-09-roma-christianpanucci | CB/B+/31 -> CB/B+/33
+Johan Djourou | ucl-2008-09-arsenal-johandjourou | CB/B+/30 -> CB/B+/34
+John Heitinga | ucl-2008-09-atleti-johnheitinga | CB/B+/34 -> CB/B+/36
+José Sarriegi | ucl-2008-09-panathinaikos-josesarriegi | CB/B/36 -> CB/B/37
+Luis Amaranto Perea | ucl-2008-09-atleti-luisamarantoperea | CB/B/37 -> CB/B/38
+Fabricio Fuentes | ucl-2008-09-villarreal-fabriciofuentes | CB/B/38 -> CB/B/39
+Tonel | ucl-2008-09-sporting-tonel | CB/B/39 -> CB/B/41
+John Mensah | ucl-2008-09-lyon-johnmensah | CB/B/41 -> CB/B/42
+Marco Materazzi | ucl-2008-09-inter-marcomaterazzi | CB/B/42 -> CB/B/43
+Pablo Ibáñez | ucl-2008-09-atleti-pabloibanez | CB/B/43 -> CB/B/44
+Pedro Emanuel | ucl-2008-09-porto-pedroemanuel | CB/B/44 -> CB/B/46
+Christoph Metzelder | ucl-2008-09-realmadrid-christophmetzelder | CB/B-/46 -> CB/B-/47
+Daniel Carriço | ucl-2008-09-sporting-danielcarrico | CB/C+/47 -> CB/C+/48
+Patrice Evra | ucl-2008-09-manutd-patriceevra | LB/A+/2 -> LB/A+/1
+Ashley Cole | ucl-2008-09-chelsea-ashleycole | LB/A+/1 -> LB/A+/2
+Fábio Aurélio | ucl-2008-09-liverpool-fabioaurelio | LB/B+/8 -> LB/B+/7
+John Arne Riise | ucl-2008-09-roma-johnarneriise | LB/B+/10 -> LB/B+/8
+Cristian Molinaro | ucl-2008-09-juventus-cristianmolinaro | LB/B+/7 -> LB/B+/10
+Aly Cissokho | ucl-2008-09-porto-alycissokho | LB/B+/12 -> LB/B+/11
+Sylvinho | ucl-2008-09-barcelona-sylvinho | LB/B+/11 -> LB/B+/12
+Gabriel Heinze | ucl-2008-09-realmadrid-gabrielheinze | LB/B/15 -> LB/B/14
+Antonio López | ucl-2008-09-atleti-antoniolopez | LB/B/16 -> LB/B/15
+Nikos Spiropoulos | ucl-2008-09-panathinaikos-nikosspiropoulos | LB/B/18 -> LB/B/16
+Marco Caneira | ucl-2008-09-sporting-marcocaneira | LB/B/19 -> LB/B/17
+Marcelo | ucl-2008-09-realmadrid-marcelo | LB/B/20 -> LB/B/18
+Davide Santon | ucl-2008-09-inter-davidesanton | LB/B+/14 -> LB/B/19
+Andrea Dossena | ucl-2008-09-liverpool-andreadossena | LB/B/21 -> LB/B/20
+Max Tonetto | ucl-2008-09-roma-maxtonetto | LB/B/22 -> LB/B/21
+Wayne Bridge | ucl-2008-09-chelsea-waynebridge | LB/B/23 -> LB/B/22
+Paolo De Ceglie | ucl-2008-09-juventus-paolodeceglie | LB/B/24 -> LB/B/23
+Leandro Grimi | ucl-2008-09-sporting-leandrogrimi | LB/B-/25 -> LB/B-/24
+Mariano Pernía | ucl-2008-09-atleti-marianopernia | LB/B-/26 -> LB/B-/25
+Kieran Gibbs | ucl-2008-09-arsenal-kierangibbs | LB/B-/27 -> LB/B-/26
+Lino | ucl-2008-09-porto-lino | LB/B-/28 -> LB/B-/27
+John O'Shea | ucl-2008-09-manutd-johnoshea | RB/B+/7 -> RB/A-/7
+Ángel López | ucl-2008-09-villarreal-angellopez | RB/B+/10 -> RB/B+/8
+Loukas Vyntra | ucl-2008-09-panathinaikos-loukasvyntra | RB/B+/8 -> RB/B+/9
+Tomáš Ujfaluši | ucl-2008-09-atleti-tomasujfalusi | RB/B+/12 -> RB/B+/10
+Cristian Săpunaru | ucl-2008-09-porto-cristiansapunaru | RB/B+/9 -> RB/B+/11
+Zdeněk Grygera | ucl-2008-09-juventus-zdenekgrygera | RB/B+/11 -> RB/B+/12
+Mikael Nilsson | ucl-2008-09-panathinaikos-mikaelnilsson | LB/B/17 -> RB/B/15
+Abel | ucl-2008-09-sporting-abel | RB/B/15 -> RB/B/17
+Cicinho | ucl-2008-09-roma-cicinho | RB/B/17 -> RB/B/18
+Georgios Seitaridis | ucl-2008-09-atleti-georgiosseitaridis | RB/B/18 -> RB/B/19
+Javi Venta | ucl-2008-09-villarreal-javiventa | RB/B/19 -> RB/B/20
+Jorge Fucile | ucl-2008-09-porto-jorgefucile | RB/B/20 -> RB/B/21
+Marco Cassetti | ucl-2008-09-roma-marcocassetti | RB/B/21 -> RB/B/22
+Rafael da Silva | ucl-2008-09-manutd-rafaeldasilva | RB/B/22 -> RB/B/23
+Bryce Moon | ucl-2008-09-panathinaikos-brycemoon | RB/B-/23 -> RB/B-/25
+François Clerc | ucl-2008-09-lyon-francoisclerc | RB/B-/24 -> RB/B-/26
+Míchel Salgado | ucl-2008-09-realmadrid-michelsalgado | RB/C+/26 -> RB/B-/27
+Pedro Silva | ucl-2008-09-sporting-pedrosilva | RB/C/27 -> RB/C+/28
+Esteban Cambiasso | ucl-2008-09-inter-estebancambiasso | DM/A+/3 -> DM/A+/2
+Marcos Senna | ucl-2008-09-villarreal-marcossenna | DM/A+/4 -> DM/A+/3
+Michael Carrick | ucl-2008-09-manutd-michaelcarrick | DM/A/7 -> DM/A+/4
+Michael Essien | ucl-2008-09-chelsea-michaelessien | DM/A/9 -> DM/A+/5
+Javier Mascherano | ucl-2008-09-liverpool-javiermascherano | DM/A/8 -> DM/A+/6
+Daniele De Rossi | ucl-2008-09-roma-danielederossi | DM/A+/5 -> DM/A/7
+Jérémy Toulalan | ucl-2008-09-lyon-jeremytoulalan | DM/A+/2 -> DM/A/8
+Mark van Bommel | ucl-2008-09-bayern-markvanbommel | DM/A/6 -> DM/A/9
+John Obi Mikel | ucl-2008-09-chelsea-johnobimikel | DM/B+/14 -> DM/A-/10
+Sergio Busquets | ucl-2008-09-barcelona-sergiobusquets | DM/A-/10 -> DM/A-/11
+Mohamed Sissoko | ucl-2008-09-juventus-mohamedsissoko | DM/A-/11 -> DM/A-/12
+Fernando | ucl-2008-09-porto-fernando | DM/B+/13 -> DM/A-/13
+Gilberto Silva | ucl-2008-09-panathinaikos-gilbertosilva | DM/B+/16 -> DM/B+/14
+Denílson | ucl-2008-09-arsenal-denilson | DM/B+/12 -> DM/B+/16
+Miguel Veloso | ucl-2008-09-sporting-miguelveloso | CM/B+/21 -> DM/B+/18
+Simão Mate Junior | ucl-2008-09-panathinaikos-simaomatejunior | CM/B/30 -> DM/B+/19
+Anderson | ucl-2008-09-manutd-anderson | DM/B/19 -> DM/B/20
+Fábio Rochemback | ucl-2008-09-sporting-fabiorochemback | DM/B/20 -> DM/B/21
+Fernando Gago | ucl-2008-09-realmadrid-fernandogago | DM/B/21 -> DM/B/23
+Bruno Soriano | ucl-2008-09-villarreal-brunosoriano | DM/B/23 -> DM/B/24
+Lassana Diarra | ucl-2008-09-realmadrid-lassanadiarra | DM/B+/18 -> DM/B/25
+Andreas Ottl | ucl-2008-09-bayern-andreasottl | DM/B-/24 -> DM/B-/26
+Alexandros Tziolis | ucl-2008-09-panathinaikos-alexandrostziolis | DM/B-/25 -> DM/B-/27
+Éver Banega | ucl-2008-09-atleti-everbanega | DM/B-/26 -> DM/B-/28
+Christian Poulsen | ucl-2008-09-juventus-christianpoulsen | DM/B-/27 -> DM/B-/29
+Adrien Silva | ucl-2008-09-sporting-adriensilva | DM/C+/28 -> DM/C+/30
+Xabi Alonso | ucl-2008-09-liverpool-xabialonso | CM/A+/5 -> CM/A+/4
+Cesc Fàbregas | ucl-2008-09-arsenal-cescfabregas | CM/A+/4 -> CM/A+/5
+Ryan Giggs | ucl-2008-09-manutd-ryangiggs | CM/A+/6 -> CM/A/6
+Darren Fletcher | ucl-2008-09-manutd-darrenfletcher | CM/A/10 -> CM/A/7
+Javier Zanetti | ucl-2008-09-inter-javierzanetti | CM/A/7 -> CM/A/9
+Michael Ballack | ucl-2008-09-chelsea-michaelballack | CM/A-/11 -> CM/A/10
+Lucho González | ucl-2008-09-porto-luchogonzalez | CM/A/9 -> CM/A/11
+Juninho Pernambucano | ucl-2008-09-lyon-juninhopernambucano | CM/A-/15 -> CM/A/12
+Paul Scholes | ucl-2008-09-manutd-paulscholes | CM/A-/18 -> CM/A-/13
+João Moutinho | ucl-2008-09-sporting-joaomoutinho | CM/A-/13 -> CM/A-/14
+Raul Meireles | ucl-2008-09-porto-raulmeireles | CM/A-/12 -> CM/A-/15
+Jean II Makoun | ucl-2008-09-lyon-jeaniimakoun | CM/A-/14 -> CM/A-/16
+Matteo Brighi | ucl-2008-09-roma-matteobrighi | CM/A-/16 -> CM/A-/18
+Sulley Muntari | ucl-2008-09-inter-sulleymuntari | CM/B+/22 -> CM/B+/20
+David Pizarro | ucl-2008-09-roma-davidpizarro | CM/B+/28 -> CM/B+/21
+Raúl García | ucl-2008-09-atleti-raulgarcia | CM/B+/20 -> CM/B+/22
+Deco | ucl-2008-09-chelsea-deco | CM/B+/26 -> CM/B+/25
+Guti | ucl-2008-09-realmadrid-guti | CM/B+/25 -> CM/B+/26
+Kim Källström | ucl-2008-09-lyon-kimkallstrom | CM/B+/29 -> CM/B+/28
+Abou Diaby | ucl-2008-09-arsenal-aboudiaby | CM/B/31 -> CM/B/29
+Tim Borowski | ucl-2008-09-bayern-timborowski | CM/B/33 -> CM/B/30
+Bruno Pereirinha | ucl-2008-09-sporting-brunopereirinha | CM/B/32 -> CM/B/31
+Tomás Costa | ucl-2008-09-porto-tomascosta | CM/B/34 -> CM/B/32
+Tiago | ucl-2008-09-juventus-tiago | CM/B/35 -> CM/B/33
+Patrick Vieira | ucl-2008-09-inter-patrickvieira | CM/B/36 -> CM/B/34
+Rubén de la Red | ucl-2008-09-realmadrid-rubendelared | CM/B/37 -> CM/B/35
+Cleyton | ucl-2008-09-panathinaikos-cleyton | CM/B-/38 -> CM/B-/36
+Dejan Stanković | ucl-2008-09-inter-dejanstankovic | CAM/B+/5 -> CAM/B+/4
+Marat Izmailov | ucl-2008-09-sporting-maratizmailov | CAM/B+/4 -> CAM/B+/5
+Rafael van der Vaart | ucl-2008-09-realmadrid-rafaelvandervaart | CAM/B/8 -> CAM/B/7
+Leandro Romagnoli | ucl-2008-09-sporting-leandroromagnoli | CAM/B/7 -> CAM/B/8
+Franck Ribéry | ucl-2008-09-bayern-franckribery | LW/A+/2 -> LW/A+/1
+Thierry Henry | ucl-2008-09-barcelona-thierryhenry | LW/A+/1 -> LW/A+/2
+Florent Malouda | ucl-2008-09-chelsea-florentmalouda | LW/A-/5 -> LW/A-/4
+Samir Nasri | ucl-2008-09-arsenal-samirnasri | LW/A-/4 -> LW/A-/5
+Simão Sabrosa | ucl-2008-09-atleti-simaosabrosa | LW/A-/7 -> LW/A-/6
+Pavel Nedvěd | ucl-2008-09-juventus-pavelnedved | LW/A-/6 -> LW/A-/7
+Park Ji-sung | ucl-2008-09-manutd-parkjisung | LW/B+/13 -> LW/B+/9
+Robert Pirès | ucl-2008-09-villarreal-robertpires | LW/B+/12 -> LW/B+/10
+Cristian Rodríguez | ucl-2008-09-porto-cristianrodriguez | LW/B+/9 -> LW/B+/11
+Albert Riera | ucl-2008-09-liverpool-albertriera | LW/B+/10 -> LW/B+/12
+Joe Cole | ucl-2008-09-chelsea-joecole | LW/B+/14 -> LW/B+/13
+Ederson | ucl-2008-09-lyon-ederson | LW/B+/11 -> LW/B+/14
+Ryan Babel | ucl-2008-09-liverpool-ryanbabel | LW/B/17 -> LW/B+/15
+Andreas Ivanschitz | ucl-2008-09-panathinaikos-andreasivanschitz | LW/B/20 -> LW/B/17
+Sebastian Giovinco | ucl-2008-09-juventus-sebastiangiovinco | LW/B+/15 -> LW/B/18
+Mariano González | ucl-2008-09-porto-marianogonzalez | LW/B/18 -> LW/B/20
+Carlos Vela | ucl-2008-09-arsenal-carlosvela | LW/B-/23 -> LW/B/21
+Luis García | ucl-2008-09-atleti-luisgarcia | LW/B-/25 -> LW/B-/23
+Anthony Mounier | ucl-2008-09-lyon-anthonymounier | LW/B-/26 -> LW/B-/25
+Dirk Kuyt | ucl-2008-09-liverpool-dirkkuyt | RW/A-/4 -> RW/A/3
+Bastian Schweinsteiger | ucl-2008-09-bayern-bastianschweinsteiger | RW/A/3 -> RW/A/4
+Maxi Rodríguez | ucl-2008-09-atleti-maxirodriguez | RW/B+/10 -> RW/A-/7
+Yossi Benayoun | ucl-2008-09-liverpool-yossibenayoun | RW/B+/12 -> RW/B+/8
+Hulk | ucl-2008-09-porto-hulk | RW/B+/8 -> RW/B+/10
+Mauro Camoranesi | ucl-2008-09-juventus-maurocamoranesi | RW/A-/7 -> RW/B+/12
+Emmanuel Eboué | ucl-2008-09-arsenal-emmanueleboue | RW/B/16 -> RW/B/13
+Marco Marchionni | ucl-2008-09-juventus-marcomarchionni | RW/B+/13 -> RW/B/14
+Gabriel | ucl-2008-09-panathinaikos-gabriel | RW/B/17 -> RW/B/16
+Sidney Govou | ucl-2008-09-lyon-sidneygovou | RW/B/19 -> RW/B/17
+Cani | ucl-2008-09-villarreal-cani | RW/B+/14 -> RW/B/19
+Hamit Altıntop | ucl-2008-09-bayern-hamitaltntop | LW/B/21 -> RW/B/20
+Lazaros Christodoulopoulos | ucl-2008-09-panathinaikos-lazaroschristodoulopoulos | RW/B-/20 -> RW/B-/22
+Pedro Rodríguez | ucl-2008-09-barcelona-pedrorodriguez | RW/C+/22 -> RW/C+/23
+Didier Drogba | ucl-2008-09-chelsea-didierdrogba | ST/A+/6 -> ST/A+/3
+Miroslav Klose | ucl-2008-09-bayern-miroslavklose | ST/A+/8 -> ST/A+/4
+Alessandro Del Piero | ucl-2008-09-juventus-alessandrodelpiero | ST/A+/7 -> ST/A+/5
+Fernando Torres | ucl-2008-09-liverpool-fernandotorres | ST/A+/10 -> ST/A+/6
+Karim Benzema | ucl-2008-09-lyon-karimbenzema | ST/A+/3 -> ST/A+/7
+Robin van Persie | ucl-2008-09-arsenal-robinvanpersie | ST/A+/4 -> ST/A+/8
+Lisandro López | ucl-2008-09-porto-lisandrolopez | ST/A/11 -> ST/A+/9
+Zlatan Ibrahimović | ucl-2008-09-inter-zlatanibrahimovic | ST/A+/5 -> ST/A/10
+Francesco Totti | ucl-2008-09-roma-francescototti | ST/A+/9 -> ST/A/11
+Emmanuel Adebayor | ucl-2008-09-arsenal-emmanueladebayor | ST/A-/18 -> ST/A/15
+Nicolas Anelka | ucl-2008-09-chelsea-nicolasanelka | ST/A-/15 -> ST/A/16
+Raúl González | ucl-2008-09-realmadrid-raulgonzalez | ST/A-/19 -> ST/A-/17
+Luca Toni | ucl-2008-09-bayern-lucatoni | ST/A-/16 -> ST/A-/18
+Ruud van Nistelrooy | ucl-2008-09-realmadrid-ruudvannistelrooy | ST/A-/20 -> ST/A-/19
+Giuseppe Rossi | ucl-2008-09-villarreal-giusepperossi | ST/A-/17 -> ST/A-/20
+Joseba Llorente | ucl-2008-09-villarreal-joseballorente | ST/B+/25 -> ST/B+/22
+Vangelis Mantzios | ucl-2008-09-panathinaikos-vangelismantzios | ST/B+/22 -> ST/B+/23
+Vincenzo Iaquinta | ucl-2008-09-juventus-vincenzoiaquinta | ST/B+/30 -> ST/B+/25
+Mario Balotelli | ucl-2008-09-inter-mariobalotelli | ST/B+/27 -> ST/B+/26
+Amauri | ucl-2008-09-juventus-amauri | ST/B+/26 -> ST/B+/27
+Dimitris Salpingidis | ucl-2008-09-panathinaikos-dimitrissalpingidis | ST/B+/23 -> ST/B+/28
+Robbie Keane | ucl-2008-09-liverpool-robbiekeane | ST/B+/28 -> ST/B+/29
+Nicklas Bendtner | ucl-2008-09-arsenal-nicklasbendtner | ST/B+/24 -> ST/B+/30
+Lukas Podolski | ucl-2008-09-bayern-lukaspodolski | ST/B+/29 -> ST/B+/31
+Adriano | ucl-2008-09-inter-adriano | ST/B/33 -> ST/B/32
+Derlei | ucl-2008-09-sporting-derlei | ST/B/31 -> ST/B/33
+Bojan Krkić | ucl-2008-09-barcelona-bojankrkic | ST/B/35 -> ST/B/34
+Yannick Djaló | ucl-2008-09-sporting-yannickdjalo | ST/B/34 -> ST/B/35
+Florent Sinama-Pongolle | ucl-2008-09-atleti-florentsinamapongolle | ST/B/32 -> ST/B/36
+Fred | ucl-2008-09-lyon-fred | ST/B-/36 -> ST/B/37
+Nihat Kahveci | ucl-2008-09-villarreal-nihatkahveci | ST/B-/37 -> ST/B-/38
+Ante Rukavina | ucl-2008-09-panathinaikos-anterukavina | ST/C+/38 -> ST/C+/39
+Ernesto Farías | ucl-2008-09-porto-ernestofarias | ST/C+/39 -> ST/C+/40
+포지션 변경:
+ucl-2008-09-panathinaikos-mikaelnilsson LB -> RB : 오른쪽 풀백/측면 역할
+ucl-2008-09-sporting-miguelveloso CM -> DM : 스포르팅 중원 수비형 축
+ucl-2008-09-panathinaikos-simaomatejunior CM -> DM : 중앙 수비형 미드필더
+ucl-2008-09-bayern-hamitaltntop LW -> RW : 우측 측면 미드필더
+신규 후보 데이터 (정규시간 출전 집계 기준; 기존 후보와 동일 스키마로 매핑, 미확인 필드 null):
+{"id":"ucl-2008-09-chelsea-ricardocarvalho","name":"Ricardo Carvalho","nameOriginal":"Ricardo Carvalho","nameKo":"히카르두 카르발류","born":"1978-05-18","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"CB","role":"backup","appearances":4,"starts":3,"minutes":271,"goals":0,"assists":0,"sources":["https://fbref.com/en/squads/cff3d9bb/2008-2009/c8/Chelsea-Stats-Champions-League","https://www.uefa.com/uefachampionsleague/news/01d2-0e703901d399-c91f2df00ccc-1000--chelsea-confirm-carvalho-absence/"],"tier":"A-","rank":14}
+{"id":"ucl-2008-09-chelsea-julianobelletti","name":"Juliano Belletti","nameOriginal":"Juliano Belletti","nameKo":"줄리아누 벨레치","born":"1976-06-20","club":"chelsea","clubNameOriginal":"Chelsea FC","position":"RB","role":"backup","appearances":8,"starts":0,"minutes":213,"goals":0,"assists":2,"sources":["https://fbref.com/en/squads/cff3d9bb/2008-2009/c8/Chelsea-Stats-Champions-League","https://fbref.com/en/squads/cff3d9bb/2007-2008/Chelsea-Stats"],"tier":"B","rank":24}
+{"id":"ucl-2008-09-realmadrid-gonzalohiguain","name":"Gonzalo Higuaín","nameOriginal":"Gonzalo Higuaín","nameKo":"곤살로 이과인","born":"1987-12-10","club":"realmadrid","clubNameOriginal":"Real Madrid CF","position":"ST","role":"backup","appearances":7,"starts":5,"minutes":459,"goals":0,"assists":0,"sources":["https://fbref.com/en/squads/53a2f082/2008-2009/c8/Real-Madrid-Stats-Champions-League","https://www.statmuse.com/fc/ask/higuain-appearances?l=ucl"],"tier":"B+","rank":24}
+신규 사유: 카르발류는 부상에도 선발 3경기와 직전 두 시즌 최정상 수비 역할; 벨레치는 8경기 교체 출전과 측면/중원 활용, 07-08 주전 경험으로 페헤이라보다 실질적 대체 후보; 이과인은 7경기 5선발, 판 니스텔로이 부상 이후 공격 로테이션 핵심, 2공격수 전술 슬롯으로 포함.
+제외: ucl-2008-09-chelsea-pauloferreira | Paulo Ferreira | 기존 RB/B-/25 | 9분 출전의 후보를 8경기 실질적 대체자 벨레치로 교체. 실제 출전 기록 자체는 삭제 금지.
+대표 포메이션 4-3-3; 기술보고서의 널리 사용된 형태. Best XI 전술 슬롯과 등록 포지션 구별:
+GK | ucl-2008-09-manutd-edwinvandersar | Edwin van der Sar | registered=GK | A+ #1
+RB | ucl-2008-09-barcelona-danialves | Dani Alves | registered=RB | S #1
+CB | ucl-2008-09-chelsea-johnterry | John Terry | registered=CB | S #1
+CB | ucl-2008-09-manutd-nemanjavidic | Nemanja Vidić | registered=CB | S #2
+LB | ucl-2008-09-manutd-patriceevra | Patrice Evra | registered=LB | A+ #1
+DM | ucl-2008-09-barcelona-yayatoure | Yaya Touré | registered=DM | A+ #1
+CM | ucl-2008-09-barcelona-xavihernandez | Xavi Hernández | registered=CM | S #1
+CM | ucl-2008-09-barcelona-andresiniesta | Andrés Iniesta | registered=CM | S #2
+LW | ucl-2008-09-bayern-franckribery | Franck Ribéry | registered=LW | A+ #1
+RW | ucl-2008-09-barcelona-lionelmessi | Lionel Messi | registered=RW | S #1
+ST | ucl-2008-09-manutd-cristianoronaldo | Cristiano Ronaldo | registered=RW | S #2
+Best XI 근거: 판데르사르 UEFA GK상 및 선방/무실점; 알베스의 폭과 전진, 테리(UEFA 수비수상)·비디치(후보) 중앙 수비, 에브라의 반복 전진과 복귀, 투레의 연결·커버 및 결승 CB 대체 수행; 사비의 대회 공식 도움 7 및 템포, 이니에스타의 압박 탈출과 준결승 득점. 리베리는 4골 6도움 창출, 앙리는 근소한 차이. 메시 9골과 5도움, 호날두 직전 대회 8골 및 당해 토너먼트 결정력. 호날두는 실제 결승 및 준결승에서 중앙 공격수로 기용되어 ST 전술 슬롯 배치(등록 RW 유지), 에투는 등록 ST 1위이나 전술 XI에서 근소하게 제외.
+주요 경계: 에투의 결승 선제골·연계·직전 두 시즌과 메시/호날두의 독보적 위협을 S로 평가. 램퍼드는 2008-09 UEFA 3골 5도움 및 07-08 결승 득점·중원 기여로 S; 사비·이니에스타·제라드는 경기 전개 및 고레버리지 기여. GK 수상 후보 3명 외 레이나·줄리우 세자르의 실제 수비 기여 및 전년도 지속성 반영. 카시야스·부폰은 명성만으로 A+를 부여하지 않음. 클로제 7골, 리산드로 6골, 델 피에로 5골, 드로그바 5골의 대회 기여와 이전 시즌 차등. 상위 DM은 커버, 빌드업, 압박 저항 및 지속 출전을 함께 비교. 저출전 선수는 이전 시즌 역할을 고려하되 현재 기여 제한을 등급에 반영; D 임의 배정 없음. 이외 후보는 실제 출전·선발 역할과 상대적 기여를 정성 평가. 순위는 동티어 내에서도 전술·경기력 차이를 판단해 명시.
+감독 최종 (ID | 팀 | 이름 | 기존 통합 티어/순위 -> 확정 티어/순위 | 판단 근거). 시즌 로컬 evaluations 신규, 통합 값 교체:
+m-club-3870b7abfbd3d914 | barcelona | Pep Guardiola | S/1 -> S/1 | 점유·전방 압박 및 포지셔널 플레이 정착, 결승의 중앙 장악과 시즌 내 공격 패턴 발전.
+m-fjelstul-168 | chelsea | Guus Hiddink | A+/3 -> A+/2 | 중도 부임 후 유벤투스·리버풀 상대 맞춤 대응, 바르셀로나 상대로 공간 차단과 역습 설계. 6경기 무패.
+m-club-f42203d1c64eb984 | manutd | Alex Ferguson | A+/2 -> A+/3 | 유연한 4-3-3/4-4-2, 로테이션과 전환으로 결승까지 무패; 결승에서 중원 대응 실패.
+m-ucl-historical-jesualdoferreira | porto | Jesualdo Ferreira | A/6 -> A/4 | 전력 대비 조 1위, 리산드로·헐크·로드리게스의 전환과 압박, 맨유 원정에서 2-2.
+m-club-3c642ee6594eb715 | liverpool | Rafael Benítez | A/5 -> A/5 | 제라드-토레스 축과 중원 압박으로 레알에 합계 5-0, 첼시전 수비 관리 아쉬움.
+m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | A/4 -> A/6 | 젊은 선수 중심 공격 전개, 로마·비야레알 격파; 준결승 맨유 상대 운영 열세.
+m-club-b58012053fbca744 | villarreal | Manuel Pellegrini | A/7 -> A/7 | 좁은 4-4-2와 세나 중심 패스·블록, 제한된 자원으로 8강; 아스널 원정 대응 한계.
+m-ucl-historical-henktencate | panathinaikos | Henk ten Cate | A-/8 -> A-/8 | 인테르와 브레멘을 제치고 조 1위, 조직적 수비와 전환으로 16강 경쟁.
+m-fjelstul-204 | bayern | Jürgen Klinsmann | A-/9 -> A-/9 | 리베리 중심 측면 공격과 클로제·토니 활용, 스포르팅 합계 12-1; 바르셀로나전 수비 붕괴.
+m-club-77d65880ec332c35 | roma | Luciano Spalletti | B+/10 -> B+/10 | 토티와 중원 연계로 첼시전 반전 및 조 1위, 아스널과 승부차기까지 경쟁.
+m-club-c5c7e10942082e2b | juventus | Claudio Ranieri | B+/11 -> B+/11 | 델 피에로·아마우리와 측면 활용, 레알 두 차례 승리; 첼시 상대 근소한 탈락.
+m-fjelstul-006 | atleti | Javier Aguirre | B+/12 -> B+/12 | 공격진 상호보완과 전환으로 조별리그 무패; 실제 지휘 6경기만 평가.
+m-club-71cbef14cf230c08 | lyon | Claude Puel | B/15 -> B/13 | 벤제마·주니뉴 활용, 바르셀로나와 홈 무승부 후 원정 대응 실패.
+m-fjelstul-389 | chelsea | Luiz Felipe Scolari | B/13 -> B/14 | 강한 스쿼드로 조별 통과했으나 원정 및 공격 효율 불안, 토너먼트 성과 제외.
+m-club-b66b6977e5e3ad7d | inter | José Mourinho | B/14 -> B/15 | 수비 블록과 이브라히모비치 중심 운영, 조 2위 및 맨유전 무득점; 기대 대비 낮음.
+m-bdfutbol-316 | realmadrid | Bernd Schuster | B/16 -> B-/16 | 조별 5경기에서 유벤투스 상대 연패; 전력 대비 불안정한 운영.
+m-bdfutbol-3 | atleti | Abel Resino | B-/18 -> B-/17 | 포르투와 두 차례 무승부, 원정 다득점 탈락; 2경기 실제 지도만 평가.
+m-fjelstul-036 | sporting | Paulo Bento | B-/19 -> B-/18 | 조별 통과 긍정적이나 바이에른 상대 1-12로 대응에 큰 한계.
+m-club-147ee918d20cc3a7 | realmadrid | Juande Ramos | B-/17 -> B-/19 | 제니트전 승리 후 리버풀에 합계 0-5; 수비·공격 전환 모두 기대 미달.
+감독 제외: m-club-f6279273610d7c0d | Tito Vilanova | barcelona | 단기 임시·대리 지휘: 독립 감독 평가 대상 제외. 경기 기록 보존.
+감독 제외: m-ucl-historical-josegomes | José Gomes | porto | 단기 임시·대리 지휘: 독립 감독 평가 대상 제외. 경기 기록 보존.
+Best Manager: m-club-3870b7abfbd3d914 | Pep Guardiola | S #1
+Competition Top Class: 기존 109명 -> 최종 113명; 전체 확정 리스트의 S/A+/A/A-가 대상. 신규 자격/승격 6명, 자격 제외 2명.
+Top Class ADD ucl-2008-09-arsenal-manuelalmunia | B+ -> A-
+Top Class ADD ucl-2008-09-chelsea-ricardocarvalho | NEW -> A-
+Top Class ADD ucl-2008-09-manutd-johnoshea | B+ -> A-
+Top Class ADD ucl-2008-09-chelsea-johnobimikel | B+ -> A-
+Top Class ADD ucl-2008-09-porto-fernando | B+ -> A-
+Top Class ADD ucl-2008-09-atleti-maxirodriguez | B+ -> A-
+Top Class REMOVE ucl-2008-09-chelsea-branislavivanovic | A- -> B+
+Top Class REMOVE ucl-2008-09-juventus-maurocamoranesi | A- -> B+
+World Collection 후보 자격: 위 Top Class ADD/REMOVE와 동일한 해당 대회 출처의 자격 변동(다른 대회 적격 근거가 있으면 전체 후보에서 제외하지 않음). 확정된 World Class/World Best XI/Hall of Fame/World Manager 및 독립 World 등급은 변경 금지. data/world-index.json pendingCompetitionCandidateSync에 해당 소스 ID·이름·생년월일·팀·포지션·티어·순위/qualified를 정확히 연결하고 기존 World ID와 다른 출처 보존. 신규 후보는 이름/생년월일 식별, 중복 생성 금지.
+출처 (공통 자료 및 기준 저장소):
+https://www.uefa.com/uefachampionsleague/history/seasons/2009/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2009/
+https://doczz.net/doc/5821074/2008-09-uefa-champions-league-technical-report
+https://www.uefa.com/news-media/news/01dc-0f85c80f3478-d66f25d5531c-1000--uefa-announces-club-football-awards-nominees/
+https://www.uefa.com/news-media/news/0250-0c50f41f3c36-73a920d50345-1000--uefa-club-football-awards/
+https://www.uefa.com/uefachampionsleague/news/01d9-0e723dd3eb57-c7e9dd3389f1-1000--stylish-barcelona-take-united-s-crown/?iv=true
+https://www.uefa.com/uefachampionsleague/history/seasons/2008/statistics/
+https://doczz.net/doc/6118471/2007-08-uefa-champions-league-technical-report
+https://en.wikipedia.org/wiki/2007%E2%80%9308_UEFA_Champions_League
+https://www.uefa.com/uefachampionsleague/history/seasons/2006/
+https://www.rsssf.org/ec/ec200809det.html
+https://fbref.com/en/comps/8/2008-2009/stats/2008-2009-Champions-League-Stats
+https://www.uefa.com/uefachampionsleague/match/302702--barcelona-vs-sporting-cp/lineups/
+https://fbref.com/en/squads/cff3d9bb/2008-2009/c8/Chelsea-Stats-Champions-League
+https://www.uefa.com/uefachampionsleague/news/01d2-0e703901d399-c91f2df00ccc-1000--chelsea-confirm-carvalho-absence/
+https://fbref.com/en/squads/cff3d9bb/2007-2008/Chelsea-Stats
+https://fbref.com/en/squads/53a2f082/2008-2009/c8/Real-Madrid-Stats-Champions-League
+https://www.statmuse.com/fc/ask/higuain-appearances?l=ucl
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/ucl-2008-09.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/managers/ucl-2008-09.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/d5a555f0c97e8f551a74c6d5ce4e7ce9a3b34703/data/world-index.json
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영. 3. 관련 데이터 동기화. 4. 기존 정상 데이터와 다른 대회 평가 보호. 5. 데이터 정합성, 티어, 순위, Best XI, 감독 데이터 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 확인. 평가 전담은 해당 브랜치 지정 JSON 외 변경 없음.

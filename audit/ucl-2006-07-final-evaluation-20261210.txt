@@ -1,0 +1,725 @@
+STATUS: COMPLETE
+COMPETITION: ucl | UEFA Champions League
+SEASON: 2006-07
+REPOSITORY: https://github.com/wjdduddlf112/footballarch
+BASE_COMMIT_SHA: a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5
+수정 대상: data/ucl-2006-07.json; data/managers/ucl-2006-07.json; data/manager-assessments.json (editions.ucl-2006-07만); data/managers/index.json; data/player-master.json 및 data/players/ 관련 신원/alias/경력 인덱스; data/world-index.json 및 data/world-candidate-ratings.json.gz (대회 후보 출처 연결만, 기존 통합 평가 보존). 실제 인덱스 구조에 맞춰 동기화.
+본선 16강 16구단 범위. 기존 후보 전수 심사, 명백한 누락·부적격 및 동일 슬롯 초과 후보 정리. 팀 성적 자체는 선수 평가에 가산하지 않음. 60/30/10 및 30/25/20/15/10 가중 정성 적용. UEFA 당해 기술보고서·통계와 2005-06, 2004-05 UEFA 통계·시대 지식 및 역할 종합. 직전 두 시즌 전원 개별 로그/평점 미확인, 허구 점수 없음. 순위는 포지션 내 독립 상대평가. 주 포지션과 Best XI 슬롯 구분. 등록 무출전 GK는 백업 신분과 제한된 기여 반영.
+독립 포지션별 명시적 순위 결정 이후 기존값 비교.
+기존 후보 278 전수 검토; 최종 적격 선수 288 / 평가완료 288; 기존 유지 22, 변경 250, 추가 16, 제외 6, 미평가 0. 감독 17/17, 미평가 0. 기존 manager-assessments draft 17명 및 대회 감독 파일 evaluations 빈 배열: 최종 신규 edition 배열 17개 생성 및 기존 통합 draft 대체.
+구단별 최종 후보수: {"milan":19,"liverpool":20,"chelsea":18,"manutd":19,"bayern":18,"psv":17,"roma":16,"valencia":19,"celtic":17,"arsenal":19,"lille":16,"realmadrid":17,"porto":16,"inter":19,"barcelona":20,"lyon":18}
+
+[ALL FINAL PLAYERS — id | name | club | position | tier | rank | role]
+ucl-2006-07-chelsea-petrcech | Petr Čech | chelsea | GK | A+ | 1 | starter
+ucl-2006-07-liverpool-pepereina | Pepe Reina | liverpool | GK | A+ | 2 | starter
+ucl-2006-07-milan-dida | Dida | milan | GK | A+ | 3 | starter
+ucl-2006-07-manutd-edwinvandersar | Edwin van der Sar | manutd | GK | A | 4 | starter
+ucl-2006-07-realmadrid-ikercasillas | Iker Casillas | realmadrid | GK | A | 5 | starter
+ucl-2006-07-lyon-gregorycoupet | Grégory Coupet | lyon | GK | A | 6 | starter
+ucl-2006-07-psv-heurelhogomes | Heurelho Gomes | psv | GK | A | 7 | starter
+ucl-2006-07-celtic-arturboruc | Artur Boruc | celtic | GK | A | 8 | starter
+ucl-2006-07-bayern-oliverkahn | Oliver Kahn | bayern | GK | A- | 9 | starter
+ucl-2006-07-valencia-santiagocanizares | Santiago Cañizares | valencia | GK | A- | 10 | starter
+ucl-2006-07-arsenal-jenslehmann | Jens Lehmann | arsenal | GK | A- | 11 | starter
+ucl-2006-07-barcelona-victorvaldes | Víctor Valdés | barcelona | GK | A- | 12 | starter
+ucl-2006-07-inter-juliocesar | Júlio César | inter | GK | A- | 13 | starter
+ucl-2006-07-porto-helton | Helton | porto | GK | B+ | 14 | starter
+ucl-2006-07-roma-doni | Doni | roma | GK | B+ | 15 | starter
+ucl-2006-07-lille-tonysylva | Tony Sylva | lille | GK | B+ | 16 | starter
+ucl-2006-07-inter-francescotoldo | Francesco Toldo | inter | GK | B | 17 | backup
+ucl-2006-07-milan-zeljkokalac | Željko Kalac | milan | GK | B- | 18 | backup
+ucl-2006-07-liverpool-jerzydudek | Jerzy Dudek | liverpool | GK | B- | 19 | backup
+ucl-2006-07-chelsea-henriquehilario | Henrique Hilário | chelsea | GK | B- | 20 | backup
+ucl-2006-07-lyon-remyvercoutre | Rémy Vercoutre | lyon | GK | C+ | 21 | backup
+ucl-2006-07-bayern-michaelrensing | Michael Rensing | bayern | GK | C+ | 22 | backup
+ucl-2006-07-realmadrid-diegolopez | Diego López | realmadrid | GK | C+ | 23 | backup
+ucl-2006-07-valencia-ludovicbutelle | Ludovic Butelle | valencia | GK | C+ | 24 | backup
+ucl-2006-07-manutd-tomaszkuszczak | Tomasz Kuszczak | manutd | GK | C | 25 | backup
+ucl-2006-07-arsenal-manuelalmunia | Manuel Almunia | arsenal | GK | C | 26 | backup
+ucl-2006-07-roma-gianlucacurci | Gianluca Curci | roma | GK | C | 27 | backup
+ucl-2006-07-barcelona-albertjorquera | Albert Jorquera | barcelona | GK | C | 28 | backup
+ucl-2006-07-chelsea-ricardocarvalho | Ricardo Carvalho | chelsea | CB | A+ | 1 | starter
+ucl-2006-07-milan-alessandronesta | Alessandro Nesta | milan | CB | A+ | 2 | starter
+ucl-2006-07-liverpool-jamiecarragher | Jamie Carragher | liverpool | CB | A+ | 3 | starter
+ucl-2006-07-chelsea-johnterry | John Terry | chelsea | CB | A+ | 4 | starter
+ucl-2006-07-milan-paolomaldini | Paolo Maldini | milan | CB | A+ | 5 | starter
+ucl-2006-07-manutd-nemanjavidic | Nemanja Vidić | manutd | CB | A+ | 6 | starter
+ucl-2006-07-manutd-rioferdinand | Rio Ferdinand | manutd | CB | A+ | 7 | starter
+ucl-2006-07-barcelona-carlespuyol | Carles Puyol | barcelona | CB | A+ | 8 | starter
+ucl-2006-07-valencia-robertoayala | Roberto Ayala | valencia | CB | A | 9 | starter
+ucl-2006-07-psv-alex | Alex | psv | CB | A | 10 | starter
+ucl-2006-07-bayern-lucio | Lúcio | bayern | CB | A | 11 | starter
+ucl-2006-07-arsenal-kolotoure | Kolo Touré | arsenal | CB | A | 12 | starter
+ucl-2006-07-lyon-cris | Cris | lyon | CB | A | 13 | starter
+ucl-2006-07-liverpool-danielagger | Daniel Agger | liverpool | CB | A | 14 | starter
+ucl-2006-07-roma-cristianchivu | Cristian Chivu | roma | CB | A | 15 | starter
+ucl-2006-07-porto-pepe | Pepe | porto | CB | A- | 16 | starter
+ucl-2006-07-inter-marcomaterazzi | Marco Materazzi | inter | CB | A- | 17 | starter
+ucl-2006-07-realmadrid-fabiocannavaro | Fabio Cannavaro | realmadrid | CB | A- | 18 | starter
+ucl-2006-07-arsenal-williamgallas | William Gallas | arsenal | CB | A- | 19 | starter
+ucl-2006-07-bayern-danielvanbuyten | Daniel van Buyten | bayern | CB | A- | 20 | starter
+ucl-2006-07-valencia-raulalbiol | Raúl Albiol | valencia | CB | A- | 21 | starter
+ucl-2006-07-barcelona-rafaelmarquez | Rafael Márquez | barcelona | CB | A- | 22 | starter
+ucl-2006-07-roma-philippemexes | Philippe Mexès | roma | CB | A- | 23 | starter
+ucl-2006-07-inter-ivancordoba | Iván Córdoba | inter | CB | A- | 24 | starter
+ucl-2006-07-psv-carlossalcido | Carlos Salcido | psv | CB | A- | 25 | starter
+ucl-2006-07-porto-brunoalves | Bruno Alves | porto | CB | B+ | 26 | starter
+ucl-2006-07-lyon-sebastiensquillaci | Sébastien Squillaci | lyon | CB | B+ | 27 | starter
+ucl-2006-07-milan-kakhakaladze | Kakha Kaladze | milan | CB | B+ | 28 | backup
+ucl-2006-07-manutd-wesbrown | Wes Brown | manutd | CB | B+ | 29 | backup
+ucl-2006-07-liverpool-samihyypia | Sami Hyypiä | liverpool | CB | B+ | 30 | backup
+ucl-2006-07-lille-nicolasplestan | Nicolas Plestan | lille | CB | B+ | 31 | starter
+ucl-2006-07-celtic-stephenmcmanus | Stephen McManus | celtic | CB | B+ | 32 | starter
+ucl-2006-07-roma-matteoferrari | Matteo Ferrari | roma | CB | B | 33 | backup
+ucl-2006-07-realmadrid-ivanhelguera | Iván Helguera | realmadrid | CB | B | 34 | starter
+ucl-2006-07-valencia-carlosmarchena | Carlos Marchena | valencia | CB | B | 35 | backup
+ucl-2006-07-lille-efstathiostavlaridis | Efstathios Tavlaridis | lille | CB | B | 36 | starter
+ucl-2006-07-inter-waltersamuel | Walter Samuel | inter | CB | B | 37 | backup
+ucl-2006-07-milan-danielebonera | Daniele Bonera | milan | CB | B | 38 | backup
+ucl-2006-07-inter-nicolasburdisso | Nicolás Burdisso | inter | CB | B | 39 | backup
+ucl-2006-07-psv-michaelreiziger | Michael Reiziger | psv | CB | B- | 40 | starter
+ucl-2006-07-celtic-garycaldwell | Gary Caldwell | celtic | CB | B- | 41 | starter
+ucl-2006-07-barcelona-lilianthuram | Lilian Thuram | barcelona | CB | B- | 42 | backup
+ucl-2006-07-barcelona-oleguerpresas | Oleguer Presas | barcelona | CB | B- | 43 | backup
+ucl-2006-07-celtic-darrenodea | Darren O'Dea | celtic | CB | C+ | 44 | backup
+ucl-2006-07-lyon-patrickmuller | Patrick Müller | lyon | CB | C+ | 45 | backup
+ucl-2006-07-porto-ricardo-costa | Ricardo Costa | porto | CB | C+ | 46 | backup
+ucl-2006-07-arsenal-philippesenderos | Philippe Senderos | arsenal | CB | C+ | 47 | backup
+ucl-2006-07-psv-manueldacosta | Manuel da Costa | psv | CB | C+ | 48 | backup
+ucl-2006-07-bayern-philipplahm | Philipp Lahm | bayern | LB | A+ | 1 | starter
+ucl-2006-07-liverpool-johnarneriise | John Arne Riise | liverpool | LB | A | 2 | starter
+ucl-2006-07-chelsea-ashleycole | Ashley Cole | chelsea | LB | A | 3 | starter
+ucl-2006-07-milan-marekjankulovski | Marek Jankulovski | milan | LB | A | 4 | starter
+ucl-2006-07-lyon-ericabidal | Eric Abidal | lyon | LB | A | 5 | starter
+ucl-2006-07-realmadrid-robertocarlos | Roberto Carlos | realmadrid | LB | A- | 6 | starter
+ucl-2006-07-manutd-gabrielheinze | Gabriel Heinze | manutd | LB | A- | 7 | backup
+ucl-2006-07-manutd-patriceevra | Patrice Evra | manutd | LB | A- | 8 | starter
+ucl-2006-07-valencia-emilianomoretti | Emiliano Moretti | valencia | LB | B+ | 9 | starter
+ucl-2006-07-roma-maxtonetto | Max Tonetto | roma | LB | B+ | 10 | starter
+ucl-2006-07-arsenal-gaelclichy | Gaël Clichy | arsenal | LB | B+ | 11 | starter
+ucl-2006-07-porto-fucile | Fucile | porto | LB | B+ | 12 | backup
+ucl-2006-07-celtic-leenaylor | Lee Naylor | celtic | LB | B+ | 13 | starter
+ucl-2006-07-barcelona-giovannivanbronckhorst | Giovanni van Bronckhorst | barcelona | LB | B+ | 14 | starter
+ucl-2006-07-chelsea-waynebridge | Wayne Bridge | chelsea | LB | B | 15 | backup
+ucl-2006-07-inter-fabiogrosso | Fabio Grosso | inter | LB | B | 16 | backup
+ucl-2006-07-lille-gregorytafforeau | Grégory Tafforeau | lille | LB | B | 17 | starter
+ucl-2006-07-porto-marekcech | Marek Čech | porto | LB | B | 18 | starter
+ucl-2006-07-liverpool-alvaroarbeloa | Álvaro Arbeloa | liverpool | LB | B | 19 | backup
+ucl-2006-07-valencia-asierdelhorno | Asier del Horno | valencia | LB | B- | 20 | backup
+ucl-2006-07-barcelona-sylvinho | Sylvinho | barcelona | LB | B- | 21 | backup
+ucl-2006-07-inter-maxwell | Maxwell | inter | LB | B- | 22 | starter
+ucl-2006-07-liverpool-fabioaurelio | Fábio Aurélio | liverpool | LB | B- | 23 | backup
+ucl-2006-07-realmadrid-migueltorres | Miguel Torres | realmadrid | LB | B- | 24 | backup
+ucl-2006-07-psv-sunxiang | Sun Xiang | psv | LB | C+ | 25 | backup
+ucl-2006-07-milan-giuseppefavalli | Giuseppe Favalli | milan | LB | C | 26 | backup
+ucl-2006-07-liverpool-stevefinnan | Steve Finnan | liverpool | RB | A | 1 | starter
+ucl-2006-07-bayern-willysagnol | Willy Sagnol | bayern | RB | A | 2 | starter
+ucl-2006-07-inter-maicon | Maicon | inter | RB | A | 3 | backup
+ucl-2006-07-realmadrid-sergioramos | Sergio Ramos | realmadrid | RB | A | 4 | starter
+ucl-2006-07-valencia-miguel | Miguel | valencia | RB | A- | 5 | starter
+ucl-2006-07-roma-christianpanucci | Christian Panucci | roma | RB | A- | 6 | starter
+ucl-2006-07-manutd-garyneville | Gary Neville | manutd | RB | A- | 7 | starter
+ucl-2006-07-barcelona-gianlucazambrotta | Gianluca Zambrotta | barcelona | RB | A- | 8 | starter
+ucl-2006-07-milan-massimooddo | Massimo Oddo | milan | RB | A- | 9 | starter
+ucl-2006-07-manutd-johnoshea | John O'Shea | manutd | RB | B+ | 10 | backup
+ucl-2006-07-arsenal-emmanueleboue | Emmanuel Eboué | arsenal | RB | B+ | 11 | starter
+ucl-2006-07-porto-josebosingwa | José Bosingwa | porto | RB | B+ | 12 | starter
+ucl-2006-07-psv-jankromkamp | Jan Kromkamp | psv | RB | B+ | 13 | starter
+ucl-2006-07-lyon-francoisclerc | François Clerc | lyon | RB | B | 14 | backup
+ucl-2006-07-lyon-anthonyreveillere | Anthony Réveillère | lyon | RB | B | 15 | starter
+ucl-2006-07-lille-matthieuchalme | Matthieu Chalmé | lille | RB | B | 16 | starter
+ucl-2006-07-roma-marcocassetti | Marco Cassetti | roma | RB | B | 17 | backup
+ucl-2006-07-celtic-paultelfer | Paul Telfer | celtic | RB | B | 18 | starter
+ucl-2006-07-chelsea-pauloferreira | Paulo Ferreira | chelsea | RB | B | 19 | starter
+ucl-2006-07-chelsea-khalidboulahrouz | Khalid Boulahrouz | chelsea | RB | B- | 20 | backup
+ucl-2006-07-milan-cafu | Cafu | milan | RB | B- | 21 | backup
+ucl-2006-07-lille-mathieudebuchy | Mathieu Debuchy | lille | RB | B- | 22 | backup
+ucl-2006-07-arsenal-justinhoyte | Justin Hoyte | arsenal | RB | B- | 23 | backup
+ucl-2006-07-celtic-markwilson | Mark Wilson | celtic | RB | C+ | 24 | backup
+ucl-2006-07-realmadrid-michelsalgado | Míchel Salgado | realmadrid | RB | C+ | 25 | backup
+ucl-2006-07-barcelona-julianobelletti | Juliano Belletti | barcelona | RB | C+ | 26 | backup
+ucl-2006-07-bayern-christianlell | Christian Lell | bayern | RB | C+ | 27 | backup
+ucl-2006-07-psv-csabafeher | Csaba Fehér | psv | RB | C+ | 28 | backup
+ucl-2006-07-milan-andreapirlo | Andrea Pirlo | milan | DM | A+ | 1 | starter
+ucl-2006-07-chelsea-claudemakelele | Claude Makélélé | chelsea | DM | A+ | 2 | starter
+ucl-2006-07-roma-danielederossi | Daniele De Rossi | roma | DM | A+ | 3 | starter
+ucl-2006-07-manutd-michaelcarrick | Michael Carrick | manutd | DM | A | 4 | starter
+ucl-2006-07-arsenal-gilbertosilva | Gilberto Silva | arsenal | DM | A | 5 | starter
+ucl-2006-07-psv-timmysimons | Timmy Simons | psv | DM | A- | 6 | starter
+ucl-2006-07-valencia-davidalbelda | David Albelda | valencia | DM | A- | 7 | starter
+ucl-2006-07-bayern-owenhargreaves | Owen Hargreaves | bayern | DM | A- | 8 | starter
+ucl-2006-07-lille-jeaniimakoun | Jean II Makoun | lille | DM | A- | 9 | starter
+ucl-2006-07-lyon-jeremytoulalan | Jérémy Toulalan | lyon | DM | A- | 10 | starter
+ucl-2006-07-liverpool-javiermascherano | Javier Mascherano | liverpool | DM | A- | 11 | starter
+ucl-2006-07-porto-pauloassuncao | Paulo Assunção | porto | DM | B+ | 12 | starter
+ucl-2006-07-realmadrid-mahamadoudiarra | Mahamadou Diarra | realmadrid | DM | B+ | 13 | starter
+ucl-2006-07-liverpool-mohamedsissoko | Mohamed Sissoko | liverpool | DM | B+ | 14 | backup
+ucl-2006-07-celtic-neillennon | Neil Lennon | celtic | DM | B+ | 15 | starter
+ucl-2006-07-inter-olivierdacourt | Olivier Dacourt | inter | DM | B+ | 16 | backup
+ucl-2006-07-realmadrid-emerson | Emerson | realmadrid | DM | B+ | 17 | backup
+ucl-2006-07-chelsea-johnobimikel | John Obi Mikel | chelsea | DM | B+ | 18 | backup
+ucl-2006-07-inter-estebancambiasso | Esteban Cambiasso | inter | DM | B+ | 19 | starter
+ucl-2006-07-bayern-martindemichelis | Martín Demichelis | bayern | DM | B | 20 | backup
+ucl-2006-07-bayern-andreasottl | Andreas Ottl | bayern | DM | B | 21 | backup
+ucl-2006-07-barcelona-thiagomotta | Thiago Motta | barcelona | DM | B | 22 | backup
+ucl-2006-07-milan-cristianbrocchi | Cristian Brocchi | milan | DM | B- | 23 | backup
+ucl-2006-07-barcelona-edmilson | Edmílson | barcelona | DM | B- | 24 | starter
+ucl-2006-07-celtic-evandersno | Evander Sno | celtic | DM | B- | 25 | backup
+ucl-2006-07-chelsea-franklampard | Frank Lampard | chelsea | CM | A+ | 1 | starter
+ucl-2006-07-manutd-paulscholes | Paul Scholes | manutd | CM | A+ | 2 | starter
+ucl-2006-07-chelsea-michaelessien | Michael Essien | chelsea | CM | A+ | 3 | starter
+ucl-2006-07-milan-gennarogattuso | Gennaro Gattuso | milan | CM | A+ | 4 | starter
+ucl-2006-07-liverpool-xabialonso | Xabi Alonso | liverpool | CM | A+ | 5 | starter
+ucl-2006-07-barcelona-deco | Deco | barcelona | CM | A+ | 6 | starter
+ucl-2006-07-lyon-juninhopernambucano | Juninho Pernambucano | lyon | CM | A+ | 7 | starter
+ucl-2006-07-arsenal-cescfabregas | Cesc Fàbregas | arsenal | CM | A | 8 | starter
+ucl-2006-07-inter-javierzanetti | Javier Zanetti | inter | CM | A | 9 | starter
+ucl-2006-07-porto-luchogonzalez | Lucho González | porto | CM | A | 10 | starter
+ucl-2006-07-psv-phillipcocu | Phillip Cocu | psv | CM | A | 11 | starter
+ucl-2006-07-inter-dejanstankovic | Dejan Stanković | inter | CM | A- | 12 | starter
+ucl-2006-07-chelsea-michaelballack | Michael Ballack | chelsea | CM | A- | 13 | starter
+ucl-2006-07-barcelona-andresiniesta | Andrés Iniesta | barcelona | CM | A- | 14 | backup
+ucl-2006-07-barcelona-xavihernandez | Xavi Hernández | barcelona | CM | A- | 15 | starter
+ucl-2006-07-milan-massimoambrosini | Massimo Ambrosini | milan | CM | A- | 16 | starter
+ucl-2006-07-bayern-markvanbommel | Mark van Bommel | bayern | CM | A- | 17 | starter
+ucl-2006-07-roma-davidpizarro | David Pizarro | roma | CM | B+ | 18 | starter
+ucl-2006-07-realmadrid-guti | Guti | realmadrid | CM | B+ | 19 | starter
+ucl-2006-07-lyon-tiago | Tiago | lyon | CM | B+ | 20 | starter
+ucl-2006-07-lille-mathieubodmer | Mathieu Bodmer | lille | CM | B+ | 21 | starter
+ucl-2006-07-porto-raulmeireles | Raul Meireles | porto | CM | B+ | 22 | starter
+ucl-2006-07-manutd-darrenfletcher | Darren Fletcher | manutd | CM | B+ | 23 | backup
+ucl-2006-07-inter-patrickvieira | Patrick Vieira | inter | CM | B+ | 24 | starter
+ucl-2006-07-valencia-rubenbaraja | Rubén Baraja | valencia | CM | B | 25 | starter
+ucl-2006-07-psv-jasonculina | Jason Culina | psv | CM | B | 26 | starter
+ucl-2006-07-psv-ibrahimafellay | Ibrahim Afellay | psv | CM | B | 27 | backup
+ucl-2006-07-lille-yohancabaye | Yohan Cabaye | lille | CM | B | 28 | starter
+ucl-2006-07-roma-albertoaquilani | Alberto Aquilani | roma | CM | B | 29 | backup
+ucl-2006-07-valencia-edu | Edu | valencia | CM | B | 30 | backup
+ucl-2006-07-celtic-thomasgravesen | Thomas Gravesen | celtic | CM | B | 31 | starter
+ucl-2006-07-lyon-kimkallstrom | Kim Källström | lyon | CM | B | 32 | backup
+ucl-2006-07-milan-yoanngourcuff | Yoann Gourcuff | milan | CM | B | 33 | backup
+ucl-2006-07-arsenal-mathieuflamini | Mathieu Flamini | arsenal | CM | B- | 34 | backup
+ucl-2006-07-celtic-jirijarosik | Jiří Jarošík | celtic | CM | B- | 35 | backup
+ucl-2006-07-porto-ibson | Ibson | porto | CM | C | 36 | backup
+ucl-2006-07-bayern-alikarimi | Ali Karimi | bayern | CM | C | 37 | backup
+ucl-2006-07-arsenal-aboudiaby | Abou Diaby | arsenal | CM | C | 38 | backup
+ucl-2006-07-lille-stephanedumont | Stéphane Dumont | lille | CM | C | 39 | backup
+ucl-2006-07-milan-kaka | Kaká | milan | CAM | S | 1 | starter
+ucl-2006-07-milan-clarenceseedorf | Clarence Seedorf | milan | CAM | A+ | 2 | starter
+ucl-2006-07-liverpool-stevengerrard | Steven Gerrard | liverpool | CAM | A+ | 3 | starter
+ucl-2006-07-roma-simoneperrotta | Simone Perrotta | roma | CAM | A- | 4 | starter
+ucl-2006-07-psv-edisonmendez | Edison Méndez | psv | CAM | A- | 5 | starter
+ucl-2006-07-porto-anderson | Anderson | porto | CAM | B- | 6 | backup
+ucl-2006-07-valencia-hugoviana | Hugo Viana | valencia | CAM | B- | 7 | backup
+ucl-2006-07-bayern-mehmetscholl | Mehmet Scholl | bayern | CAM | C+ | 8 | backup
+ucl-2006-07-psv-ismailaissati | Ismaïl Aissati | psv | CAM | C+ | 9 | backup
+ucl-2006-07-barcelona-ronaldinho | Ronaldinho | barcelona | LW | A+ | 1 | starter
+ucl-2006-07-manutd-ryangiggs | Ryan Giggs | manutd | LW | A+ | 2 | starter
+ucl-2006-07-lyon-florentmalouda | Florent Malouda | lyon | LW | A | 3 | starter
+ucl-2006-07-porto-ricardoquaresma | Ricardo Quaresma | porto | LW | A | 4 | starter
+ucl-2006-07-roma-mancini | Mancini | roma | LW | A | 5 | starter
+ucl-2006-07-valencia-davidsilva | David Silva | valencia | LW | A | 6 | starter
+ucl-2006-07-bayern-bastianschweinsteiger | Bastian Schweinsteiger | bayern | LW | A- | 7 | starter
+ucl-2006-07-chelsea-arjenrobben | Arjen Robben | chelsea | LW | A- | 8 | backup
+ucl-2006-07-arsenal-tomasrosicky | Tomáš Rosický | arsenal | LW | B+ | 9 | starter
+ucl-2006-07-realmadrid-robinho | Robinho | realmadrid | LW | B+ | 10 | starter
+ucl-2006-07-liverpool-boudewijnzenden | Boudewijn Zenden | liverpool | LW | B+ | 11 | starter
+ucl-2006-07-lille-peterodemwingie | Peter Odemwingie | lille | LW | B+ | 12 | starter
+ucl-2006-07-celtic-aidenmcgeady | Aiden McGeady | celtic | LW | B | 13 | starter
+ucl-2006-07-valencia-vicenterodriguez | Vicente Rodríguez | valencia | LW | B | 14 | backup
+ucl-2006-07-arsenal-fredrikljungberg | Fredrik Ljungberg | arsenal | LW | B | 15 | backup
+ucl-2006-07-celtic-shaunmaloney | Shaun Maloney | celtic | LW | B | 16 | backup
+ucl-2006-07-liverpool-harrykewell | Harry Kewell | liverpool | LW | B- | 17 | backup
+ucl-2006-07-valencia-marioregueiro | Mario Regueiro | valencia | LW | C+ | 18 | backup
+ucl-2006-07-lille-michelbastos | Michel Bastos | lille | LW | C+ | 19 | backup
+ucl-2006-07-inter-santiagosolari | Santiago Solari | inter | LW | C+ | 20 | backup
+ucl-2006-07-manutd-parkjisung | Park Ji-sung | manutd | LW | C+ | 21 | backup
+ucl-2006-07-lyon-hatembenarfa | Hatem Ben Arfa | lyon | LW | C+ | 22 | backup
+ucl-2006-07-manutd-cristianoronaldo | Cristiano Ronaldo | manutd | RW | S | 1 | starter
+ucl-2006-07-celtic-shunsukenakamura | Shunsuke Nakamura | celtic | RW | A | 2 | starter
+ucl-2006-07-barcelona-lionelmessi | Lionel Messi | barcelona | RW | A- | 3 | backup
+ucl-2006-07-psv-jeffersonfarfan | Jefferson Farfán | psv | RW | A- | 4 | starter
+ucl-2006-07-arsenal-aleksandrhleb | Aleksandr Hleb | arsenal | RW | A- | 5 | starter
+ucl-2006-07-bayern-hasansalihamidzic | Hasan Salihamidžić | bayern | RW | B+ | 6 | starter
+ucl-2006-07-roma-rodrigotaddei | Rodrigo Taddei | roma | RW | B+ | 7 | starter
+ucl-2006-07-valencia-miguelangelangulo | Miguel Ángel Angulo | valencia | RW | B+ | 8 | backup
+ucl-2006-07-lille-kaderkeita | Kader Keïta | lille | RW | B+ | 9 | starter
+ucl-2006-07-liverpool-jermainepennant | Jermaine Pennant | liverpool | RW | B+ | 10 | starter
+ucl-2006-07-chelsea-joecole | Joe Cole | chelsea | RW | B+ | 11 | backup
+ucl-2006-07-liverpool-luisgarcia | Luis García | liverpool | RW | B+ | 12 | backup
+ucl-2006-07-porto-lisandrolopez | Lisandro López | porto | RW | B+ | 13 | starter
+ucl-2006-07-barcelona-ludovicgiuly | Ludovic Giuly | barcelona | RW | B+ | 14 | starter
+ucl-2006-07-inter-luisfigo | Luís Figo | inter | RW | B+ | 15 | starter
+ucl-2006-07-realmadrid-davidbeckham | David Beckham | realmadrid | RW | B+ | 16 | starter
+ucl-2006-07-valencia-joaquin | Joaquín | valencia | RW | B | 17 | starter
+ucl-2006-07-lyon-sidneygovou | Sidney Govou | lyon | RW | B | 18 | starter
+ucl-2006-07-lyon-sylvainwiltord | Sylvain Wiltord | lyon | RW | B | 19 | backup
+ucl-2006-07-lille-ludovicobraniak | Ludovic Obraniak | lille | RW | B- | 20 | backup
+ucl-2006-07-realmadrid-joseantonioreyes | José Antonio Reyes | realmadrid | RW | B- | 21 | backup
+ucl-2006-07-arsenal-theowalcott | Theo Walcott | arsenal | RW | C+ | 22 | backup
+ucl-2006-07-chelsea-didierdrogba | Didier Drogba | chelsea | ST | S | 1 | starter
+ucl-2006-07-roma-francescototti | Francesco Totti | roma | ST | A+ | 2 | starter
+ucl-2006-07-realmadrid-ruudvannistelrooy | Ruud van Nistelrooy | realmadrid | ST | A+ | 3 | starter
+ucl-2006-07-valencia-davidvilla | David Villa | valencia | ST | A+ | 4 | starter
+ucl-2006-07-manutd-waynerooney | Wayne Rooney | manutd | ST | A+ | 5 | starter
+ucl-2006-07-arsenal-thierryhenry | Thierry Henry | arsenal | ST | A+ | 6 | starter
+ucl-2006-07-valencia-fernandomorientes | Fernando Morientes | valencia | ST | A+ | 7 | starter
+ucl-2006-07-realmadrid-raulgonzalez | Raúl González | realmadrid | ST | A | 8 | starter
+ucl-2006-07-liverpool-petercrouch | Peter Crouch | liverpool | ST | A | 9 | backup
+ucl-2006-07-milan-filippoinzaghi | Filippo Inzaghi | milan | ST | A | 10 | starter
+ucl-2006-07-chelsea-andriyshevchenko | Andriy Shevchenko | chelsea | ST | A- | 11 | starter
+ucl-2006-07-manutd-louissaha | Louis Saha | manutd | ST | A- | 12 | starter
+ucl-2006-07-bayern-roymakaay | Roy Makaay | bayern | ST | A- | 13 | starter
+ucl-2006-07-bayern-claudiopizarro | Claudio Pizarro | bayern | ST | A- | 14 | starter
+ucl-2006-07-barcelona-samueletoo | Samuel Eto'o | barcelona | ST | A- | 15 | backup
+ucl-2006-07-inter-zlatanibrahimovic | Zlatan Ibrahimović | inter | ST | B+ | 16 | starter
+ucl-2006-07-inter-hernancrespo | Hernán Crespo | inter | ST | B+ | 17 | starter
+ucl-2006-07-liverpool-dirkkuyt | Dirk Kuyt | liverpool | ST | B+ | 18 | starter
+ucl-2006-07-psv-arounakone | Arouna Koné | psv | ST | B+ | 19 | starter
+ucl-2006-07-arsenal-robinvanpersie | Robin van Persie | arsenal | ST | B+ | 20 | backup
+ucl-2006-07-milan-albertogilardino | Alberto Gilardino | milan | ST | B+ | 21 | backup
+ucl-2006-07-barcelona-eiurgujohnsen | Eiður Guðjohnsen | barcelona | ST | B+ | 22 | starter
+ucl-2006-07-inter-juliocruz | Julio Cruz | inter | ST | B+ | 23 | backup
+ucl-2006-07-arsenal-emmanueladebayor | Emmanuel Adebayor | arsenal | ST | B | 24 | starter
+ucl-2006-07-celtic-kennymiller | Kenny Miller | celtic | ST | B | 25 | starter
+ucl-2006-07-bayern-lukaspodolski | Lukas Podolski | bayern | ST | B | 26 | backup
+ucl-2006-07-lyon-fred | Fred | lyon | ST | B | 27 | starter
+ucl-2006-07-celtic-janvennegoorofhesselink | Jan Vennegoor of Hesselink | celtic | ST | B | 28 | starter
+ucl-2006-07-porto-helderpostiga | Hélder Postiga | porto | ST | B | 29 | starter
+ucl-2006-07-liverpool-craigbellamy | Craig Bellamy | liverpool | ST | B | 30 | backup
+ucl-2006-07-manutd-olegunnarsolskjaer | Ole Gunnar Solskjær | manutd | ST | B | 31 | backup
+ucl-2006-07-chelsea-salomonkalou | Salomon Kalou | chelsea | ST | B- | 32 | backup
+ucl-2006-07-manutd-henriklarsson | Henrik Larsson | manutd | ST | B- | 33 | backup
+ucl-2006-07-roma-mirkovucinic | Mirko Vučinić | roma | ST | B- | 34 | backup
+ucl-2006-07-porto-adriano | Adriano | porto | ST | B- | 35 | backup
+ucl-2006-07-lille-nicolasfauvergue | Nicolas Fauvergue | lille | ST | B- | 36 | starter
+ucl-2006-07-celtic-maciejzurawski | Maciej Żurawski | celtic | ST | B- | 37 | backup
+ucl-2006-07-lyon-karimbenzema | Karim Benzema | lyon | ST | B- | 38 | backup
+ucl-2006-07-realmadrid-gonzalohiguain | Gonzalo Higuaín | realmadrid | ST | C+ | 39 | backup
+ucl-2006-07-psv-patrickkluivert | Patrick Kluivert | psv | ST | C+ | 40 | backup
+ucl-2006-07-lille-kevinmirallas | Kevin Mirallas | lille | ST | C | 41 | backup
+
+[CHANGED EXISTING PLAYERS — id | name | old position/tier/rank → new position/tier/rank]
+ucl-2006-07-liverpool-pepereina | Pepe Reina | GK/A+/5 -> GK/A+/2
+ucl-2006-07-milan-dida | Dida | GK/A/8 -> GK/A+/3
+ucl-2006-07-manutd-edwinvandersar | Edwin van der Sar | GK/A+/2 -> GK/A/4
+ucl-2006-07-realmadrid-ikercasillas | Iker Casillas | GK/A+/3 -> GK/A/5
+ucl-2006-07-lyon-gregorycoupet | Grégory Coupet | GK/A+/6 -> GK/A/6
+ucl-2006-07-psv-heurelhogomes | Heurelho Gomes | GK/A/9 -> GK/A/7
+ucl-2006-07-celtic-arturboruc | Artur Boruc | GK/A/10 -> GK/A/8
+ucl-2006-07-bayern-oliverkahn | Oliver Kahn | GK/A+/7 -> GK/A-/9
+ucl-2006-07-valencia-santiagocanizares | Santiago Cañizares | GK/A/12 -> GK/A-/10
+ucl-2006-07-arsenal-jenslehmann | Jens Lehmann | GK/A/11 -> GK/A-/11
+ucl-2006-07-barcelona-victorvaldes | Víctor Valdés | GK/A/13 -> GK/A-/12
+ucl-2006-07-inter-juliocesar | Júlio César | GK/A+/4 -> GK/A-/13
+ucl-2006-07-porto-helton | Helton | GK/B+/15 -> GK/B+/14
+ucl-2006-07-roma-doni | Doni | GK/B+/14 -> GK/B+/15
+ucl-2006-07-inter-francescotoldo | Francesco Toldo | GK/B+/17 -> GK/B/17
+ucl-2006-07-milan-zeljkokalac | Željko Kalac | GK/B/18 -> GK/B-/18
+ucl-2006-07-lyon-remyvercoutre | Rémy Vercoutre | GK/B-/26 -> GK/C+/21
+ucl-2006-07-bayern-michaelrensing | Michael Rensing | GK/B-/23 -> GK/C+/22
+ucl-2006-07-realmadrid-diegolopez | Diego López | GK/B-/24 -> GK/C+/23
+ucl-2006-07-manutd-tomaszkuszczak | Tomasz Kuszczak | GK/B/20 -> GK/C/25
+ucl-2006-07-arsenal-manuelalmunia | Manuel Almunia | GK/B/22 -> GK/C/26
+ucl-2006-07-roma-gianlucacurci | Gianluca Curci | GK/B/21 -> GK/C/27
+ucl-2006-07-barcelona-albertjorquera | Albert Jorquera | GK/B-/25 -> GK/C/28
+ucl-2006-07-chelsea-ricardocarvalho | Ricardo Carvalho | CB/A+/8 -> CB/A+/1
+ucl-2006-07-milan-alessandronesta | Alessandro Nesta | CB/A+/1 -> CB/A+/2
+ucl-2006-07-liverpool-jamiecarragher | Jamie Carragher | CB/A+/7 -> CB/A+/3
+ucl-2006-07-milan-paolomaldini | Paolo Maldini | CB/A+/2 -> CB/A+/5
+ucl-2006-07-manutd-nemanjavidic | Nemanja Vidić | CB/A+/5 -> CB/A+/6
+ucl-2006-07-manutd-rioferdinand | Rio Ferdinand | CB/A+/6 -> CB/A+/7
+ucl-2006-07-barcelona-carlespuyol | Carles Puyol | CB/A+/3 -> CB/A+/8
+ucl-2006-07-valencia-robertoayala | Roberto Ayala | CB/A+/12 -> CB/A/9
+ucl-2006-07-psv-alex | Alex | CB/A+/9 -> CB/A/10
+ucl-2006-07-bayern-lucio | Lúcio | CB/A+/11 -> CB/A/11
+ucl-2006-07-arsenal-kolotoure | Kolo Touré | CB/A/16 -> CB/A/12
+ucl-2006-07-lyon-cris | Cris | CB/A+/10 -> CB/A/13
+ucl-2006-07-roma-cristianchivu | Cristian Chivu | CB/A/13 -> CB/A/15
+ucl-2006-07-porto-pepe | Pepe | CB/A/18 -> CB/A-/16
+ucl-2006-07-inter-marcomaterazzi | Marco Materazzi | CB/A/17 -> CB/A-/17
+ucl-2006-07-realmadrid-fabiocannavaro | Fabio Cannavaro | CB/A/15 -> CB/A-/18
+ucl-2006-07-arsenal-williamgallas | William Gallas | CB/A/21 -> CB/A-/19
+ucl-2006-07-bayern-danielvanbuyten | Daniel van Buyten | CB/A-/23 -> CB/A-/20
+ucl-2006-07-valencia-raulalbiol | Raúl Albiol | CB/A-/26 -> CB/A-/21
+ucl-2006-07-barcelona-rafaelmarquez | Rafael Márquez | CB/A/20 -> CB/A-/22
+ucl-2006-07-roma-philippemexes | Philippe Mexès | CB/A/19 -> CB/A-/23
+ucl-2006-07-psv-carlossalcido | Carlos Salcido | LB/A/6 -> CB/A-/25
+ucl-2006-07-porto-brunoalves | Bruno Alves | CB/A-/22 -> CB/B+/26
+ucl-2006-07-lyon-sebastiensquillaci | Sébastien Squillaci | CB/A-/28 -> CB/B+/27
+ucl-2006-07-milan-kakhakaladze | Kakha Kaladze | CB/A-/25 -> CB/B+/28
+ucl-2006-07-manutd-wesbrown | Wes Brown | CB/B+/38 -> CB/B+/29
+ucl-2006-07-liverpool-samihyypia | Sami Hyypiä | CB/A-/27 -> CB/B+/30
+ucl-2006-07-lille-nicolasplestan | Nicolas Plestan | CB/B+/35 -> CB/B+/31
+ucl-2006-07-celtic-stephenmcmanus | Stephen McManus | CB/B+/36 -> CB/B+/32
+ucl-2006-07-roma-matteoferrari | Matteo Ferrari | CB/B+/40 -> CB/B/33
+ucl-2006-07-realmadrid-ivanhelguera | Iván Helguera | CB/B+/33 -> CB/B/34
+ucl-2006-07-valencia-carlosmarchena | Carlos Marchena | CB/B+/29 -> CB/B/35
+ucl-2006-07-lille-efstathiostavlaridis | Efstathios Tavlaridis | CB/B+/31 -> CB/B/36
+ucl-2006-07-inter-waltersamuel | Walter Samuel | CB/B+/41 -> CB/B/37
+ucl-2006-07-psv-michaelreiziger | Michael Reiziger | CB/B+/37 -> CB/B-/40
+ucl-2006-07-celtic-garycaldwell | Gary Caldwell | CB/B+/32 -> CB/B-/41
+ucl-2006-07-barcelona-lilianthuram | Lilian Thuram | CB/B+/42 -> CB/B-/42
+ucl-2006-07-celtic-darrenodea | Darren O'Dea | CB/B+/30 -> CB/C+/44
+ucl-2006-07-lyon-patrickmuller | Patrick Müller | CB/B/45 -> CB/C+/45
+ucl-2006-07-porto-ricardo-costa | Ricardo Costa | CB/B/44 -> CB/C+/46
+ucl-2006-07-arsenal-philippesenderos | Philippe Senderos | CB/B/43 -> CB/C+/47
+ucl-2006-07-bayern-philipplahm | Philipp Lahm | LB/A+/2 -> LB/A+/1
+ucl-2006-07-liverpool-johnarneriise | John Arne Riise | LB/A/7 -> LB/A/2
+ucl-2006-07-milan-marekjankulovski | Marek Jankulovski | LB/A+/1 -> LB/A/4
+ucl-2006-07-lyon-ericabidal | Eric Abidal | LB/A/4 -> LB/A/5
+ucl-2006-07-realmadrid-robertocarlos | Roberto Carlos | LB/A/8 -> LB/A-/6
+ucl-2006-07-manutd-gabrielheinze | Gabriel Heinze | LB/B+/20 -> LB/A-/7
+ucl-2006-07-manutd-patriceevra | Patrice Evra | LB/A/5 -> LB/A-/8
+ucl-2006-07-valencia-emilianomoretti | Emiliano Moretti | LB/B+/12 -> LB/B+/9
+ucl-2006-07-roma-maxtonetto | Max Tonetto | LB/B+/17 -> LB/B+/10
+ucl-2006-07-arsenal-gaelclichy | Gaël Clichy | LB/A-/9 -> LB/B+/11
+ucl-2006-07-porto-fucile | Fucile | LB/B+/13 -> LB/B+/12
+ucl-2006-07-celtic-leenaylor | Lee Naylor | LB/B+/15 -> LB/B+/13
+ucl-2006-07-barcelona-giovannivanbronckhorst | Giovanni van Bronckhorst | LB/A-/10 -> LB/B+/14
+ucl-2006-07-chelsea-waynebridge | Wayne Bridge | LB/B+/19 -> LB/B/15
+ucl-2006-07-inter-fabiogrosso | Fabio Grosso | LB/B+/22 -> LB/B/16
+ucl-2006-07-lille-gregorytafforeau | Grégory Tafforeau | LB/B+/14 -> LB/B/17
+ucl-2006-07-porto-marekcech | Marek Čech | LB/B+/16 -> LB/B/18
+ucl-2006-07-liverpool-alvaroarbeloa | Álvaro Arbeloa | RB/B+/18 -> LB/B/19
+ucl-2006-07-valencia-asierdelhorno | Asier del Horno | LB/B-/25 -> LB/B-/20
+ucl-2006-07-barcelona-sylvinho | Sylvinho | LB/B+/23 -> LB/B-/21
+ucl-2006-07-inter-maxwell | Maxwell | LB/A-/11 -> LB/B-/22
+ucl-2006-07-psv-sunxiang | Sun Xiang | LB/B-/24 -> LB/C+/25
+ucl-2006-07-milan-giuseppefavalli | Giuseppe Favalli | LB/B+/18 -> LB/C/26
+ucl-2006-07-liverpool-stevefinnan | Steve Finnan | RB/A+/1 -> RB/A/1
+ucl-2006-07-bayern-willysagnol | Willy Sagnol | RB/A/5 -> RB/A/2
+ucl-2006-07-inter-maicon | Maicon | RB/A-/10 -> RB/A/3
+ucl-2006-07-realmadrid-sergioramos | Sergio Ramos | RB/A/3 -> RB/A/4
+ucl-2006-07-valencia-miguel | Miguel | RB/A/7 -> RB/A-/5
+ucl-2006-07-roma-christianpanucci | Christian Panucci | RB/A-/9 -> RB/A-/6
+ucl-2006-07-manutd-garyneville | Gary Neville | RB/A-/8 -> RB/A-/7
+ucl-2006-07-barcelona-gianlucazambrotta | Gianluca Zambrotta | RB/A/6 -> RB/A-/8
+ucl-2006-07-milan-massimooddo | Massimo Oddo | RB/A-/11 -> RB/A-/9
+ucl-2006-07-manutd-johnoshea | John O'Shea | RB/B+/20 -> RB/B+/10
+ucl-2006-07-arsenal-emmanueleboue | Emmanuel Eboué | RB/B+/12 -> RB/B+/11
+ucl-2006-07-porto-josebosingwa | José Bosingwa | RB/A/4 -> RB/B+/12
+ucl-2006-07-lyon-francoisclerc | François Clerc | RB/B+/23 -> RB/B/14
+ucl-2006-07-lyon-anthonyreveillere | Anthony Réveillère | RB/B+/16 -> RB/B/15
+ucl-2006-07-lille-matthieuchalme | Matthieu Chalmé | RB/B+/14 -> RB/B/16
+ucl-2006-07-roma-marcocassetti | Marco Cassetti | RB/B+/21 -> RB/B/17
+ucl-2006-07-celtic-paultelfer | Paul Telfer | RB/B/24 -> RB/B/18
+ucl-2006-07-chelsea-pauloferreira | Paulo Ferreira | RB/B+/15 -> RB/B/19
+ucl-2006-07-chelsea-khalidboulahrouz | Khalid Boulahrouz | CB/B-/46 -> RB/B-/20
+ucl-2006-07-milan-cafu | Cafu | RB/B+/17 -> RB/B-/21
+ucl-2006-07-lille-mathieudebuchy | Mathieu Debuchy | RB/B/28 -> RB/B-/22
+ucl-2006-07-celtic-markwilson | Mark Wilson | RB/B/27 -> RB/C+/24
+ucl-2006-07-realmadrid-michelsalgado | Míchel Salgado | RB/B+/22 -> RB/C+/25
+ucl-2006-07-barcelona-julianobelletti | Juliano Belletti | RB/B/29 -> RB/C+/26
+ucl-2006-07-bayern-christianlell | Christian Lell | RB/B/25 -> RB/C+/27
+ucl-2006-07-psv-csabafeher | Csaba Fehér | RB/B/26 -> RB/C+/28
+ucl-2006-07-roma-danielederossi | Daniele De Rossi | DM/A/5 -> DM/A+/3
+ucl-2006-07-arsenal-gilbertosilva | Gilberto Silva | DM/A/7 -> DM/A/5
+ucl-2006-07-psv-timmysimons | Timmy Simons | DM/A-/13 -> DM/A-/6
+ucl-2006-07-valencia-davidalbelda | David Albelda | DM/A/6 -> DM/A-/7
+ucl-2006-07-bayern-owenhargreaves | Owen Hargreaves | DM/A-/12 -> DM/A-/8
+ucl-2006-07-lille-jeaniimakoun | Jean II Makoun | DM/A-/11 -> DM/A-/9
+ucl-2006-07-lyon-jeremytoulalan | Jérémy Toulalan | DM/A/9 -> DM/A-/10
+ucl-2006-07-liverpool-javiermascherano | Javier Mascherano | DM/A/8 -> DM/A-/11
+ucl-2006-07-porto-pauloassuncao | Paulo Assunção | DM/B+/17 -> DM/B+/12
+ucl-2006-07-realmadrid-mahamadoudiarra | Mahamadou Diarra | DM/A/10 -> DM/B+/13
+ucl-2006-07-liverpool-mohamedsissoko | Mohamed Sissoko | CM/B+/27 -> DM/B+/14
+ucl-2006-07-celtic-neillennon | Neil Lennon | DM/B+/16 -> DM/B+/15
+ucl-2006-07-inter-olivierdacourt | Olivier Dacourt | CM/B+/30 -> DM/B+/16
+ucl-2006-07-realmadrid-emerson | Emerson | DM/B+/15 -> DM/B+/17
+ucl-2006-07-chelsea-johnobimikel | John Obi Mikel | CM/B+/23 -> DM/B+/18
+ucl-2006-07-inter-estebancambiasso | Esteban Cambiasso | DM/A+/3 -> DM/B+/19
+ucl-2006-07-bayern-martindemichelis | Martín Demichelis | CB/B+/34 -> DM/B/20
+ucl-2006-07-bayern-andreasottl | Andreas Ottl | DM/B+/20 -> DM/B/21
+ucl-2006-07-milan-cristianbrocchi | Cristian Brocchi | DM/B+/19 -> DM/B-/23
+ucl-2006-07-barcelona-edmilson | Edmílson | DM/B+/18 -> DM/B-/24
+ucl-2006-07-celtic-evandersno | Evander Sno | DM/B+/21 -> DM/B-/25
+ucl-2006-07-chelsea-franklampard | Frank Lampard | CAM/A+/4 -> CM/A+/1
+ucl-2006-07-manutd-paulscholes | Paul Scholes | CM/A+/4 -> CM/A+/2
+ucl-2006-07-milan-gennarogattuso | Gennaro Gattuso | CM/A+/1 -> CM/A+/4
+ucl-2006-07-liverpool-xabialonso | Xabi Alonso | CM/A+/2 -> CM/A+/5
+ucl-2006-07-barcelona-deco | Deco | CM/A+/5 -> CM/A+/6
+ucl-2006-07-lyon-juninhopernambucano | Juninho Pernambucano | CAM/A+/5 -> CM/A+/7
+ucl-2006-07-arsenal-cescfabregas | Cesc Fàbregas | CM/A+/6 -> CM/A/8
+ucl-2006-07-inter-javierzanetti | Javier Zanetti | RB/A+/2 -> CM/A/9
+ucl-2006-07-porto-luchogonzalez | Lucho González | CAM/A/6 -> CM/A/10
+ucl-2006-07-inter-dejanstankovic | Dejan Stanković | LW/A-/9 -> CM/A-/12
+ucl-2006-07-chelsea-michaelballack | Michael Ballack | CM/A/9 -> CM/A-/13
+ucl-2006-07-barcelona-andresiniesta | Andrés Iniesta | CM/A-/19 -> CM/A-/14
+ucl-2006-07-barcelona-xavihernandez | Xavi Hernández | CM/A/13 -> CM/A-/15
+ucl-2006-07-milan-massimoambrosini | Massimo Ambrosini | CM/A/8 -> CM/A-/16
+ucl-2006-07-bayern-markvanbommel | Mark van Bommel | CM/A/7 -> CM/A-/17
+ucl-2006-07-roma-davidpizarro | David Pizarro | CM/A-/14 -> CM/B+/18
+ucl-2006-07-realmadrid-guti | Guti | CM/A-/15 -> CM/B+/19
+ucl-2006-07-lyon-tiago | Tiago | CM/A/12 -> CM/B+/20
+ucl-2006-07-lille-mathieubodmer | Mathieu Bodmer | CM/A-/17 -> CM/B+/21
+ucl-2006-07-porto-raulmeireles | Raul Meireles | CM/B+/24 -> CM/B+/22
+ucl-2006-07-manutd-darrenfletcher | Darren Fletcher | CM/B+/20 -> CM/B+/23
+ucl-2006-07-inter-patrickvieira | Patrick Vieira | CM/A/10 -> CM/B+/24
+ucl-2006-07-valencia-rubenbaraja | Rubén Baraja | CM/A-/18 -> CM/B/25
+ucl-2006-07-psv-jasonculina | Jason Culina | CM/B+/22 -> CM/B/26
+ucl-2006-07-psv-ibrahimafellay | Ibrahim Afellay | CM/B+/21 -> CM/B/27
+ucl-2006-07-lille-yohancabaye | Yohan Cabaye | CM/B+/26 -> CM/B/28
+ucl-2006-07-roma-albertoaquilani | Alberto Aquilani | DM/B+/14 -> CM/B/29
+ucl-2006-07-valencia-edu | Edu | CM/B+/28 -> CM/B/30
+ucl-2006-07-celtic-thomasgravesen | Thomas Gravesen | CM/B+/25 -> CM/B/31
+ucl-2006-07-lyon-kimkallstrom | Kim Källström | CM/A-/16 -> CM/B/32
+ucl-2006-07-milan-yoanngourcuff | Yoann Gourcuff | CM/B-/34 -> CM/B/33
+ucl-2006-07-arsenal-mathieuflamini | Mathieu Flamini | LB/B+/21 -> CM/B-/34
+ucl-2006-07-celtic-jirijarosik | Jiří Jarošík | LW/B/21 -> CM/B-/35
+ucl-2006-07-porto-ibson | Ibson | CM/B+/29 -> CM/C/36
+ucl-2006-07-bayern-alikarimi | Ali Karimi | CM/B-/35 -> CM/C/37
+ucl-2006-07-arsenal-aboudiaby | Abou Diaby | CM/B/32 -> CM/C/38
+ucl-2006-07-lille-stephanedumont | Stéphane Dumont | CM/B/33 -> CM/C/39
+ucl-2006-07-roma-simoneperrotta | Simone Perrotta | CAM/A-/7 -> CAM/A-/4
+ucl-2006-07-psv-edisonmendez | Edison Méndez | LW/B+/14 -> CAM/A-/5
+ucl-2006-07-porto-anderson | Anderson | CAM/B+/9 -> CAM/B-/6
+ucl-2006-07-bayern-mehmetscholl | Mehmet Scholl | RW/B-/22 -> CAM/C+/8
+ucl-2006-07-psv-ismailaissati | Ismaïl Aissati | CAM/C+/10 -> CAM/C+/9
+ucl-2006-07-barcelona-ronaldinho | Ronaldinho | LW/A+/2 -> LW/A+/1
+ucl-2006-07-manutd-ryangiggs | Ryan Giggs | LW/A+/1 -> LW/A+/2
+ucl-2006-07-lyon-florentmalouda | Florent Malouda | LW/A/4 -> LW/A/3
+ucl-2006-07-porto-ricardoquaresma | Ricardo Quaresma | LW/A/5 -> LW/A/4
+ucl-2006-07-roma-mancini | Mancini | LW/A-/7 -> LW/A/5
+ucl-2006-07-valencia-davidsilva | David Silva | LW/A/3 -> LW/A/6
+ucl-2006-07-bayern-bastianschweinsteiger | Bastian Schweinsteiger | LW/A/6 -> LW/A-/7
+ucl-2006-07-arsenal-tomasrosicky | Tomáš Rosický | LW/A-/12 -> LW/B+/9
+ucl-2006-07-realmadrid-robinho | Robinho | LW/A-/11 -> LW/B+/10
+ucl-2006-07-liverpool-boudewijnzenden | Boudewijn Zenden | LW/B/19 -> LW/B+/11
+ucl-2006-07-lille-peterodemwingie | Peter Odemwingie | LW/A-/10 -> LW/B+/12
+ucl-2006-07-celtic-aidenmcgeady | Aiden McGeady | LW/B+/13 -> LW/B/13
+ucl-2006-07-valencia-vicenterodriguez | Vicente Rodríguez | LW/B+/17 -> LW/B/14
+ucl-2006-07-liverpool-harrykewell | Harry Kewell | LW/B-/22 -> LW/B-/17
+ucl-2006-07-valencia-marioregueiro | Mario Regueiro | ST/B-/38 -> LW/C+/18
+ucl-2006-07-lille-michelbastos | Michel Bastos | LW/B+/15 -> LW/C+/19
+ucl-2006-07-inter-santiagosolari | Santiago Solari | RW/B/21 -> LW/C+/20
+ucl-2006-07-manutd-parkjisung | Park Ji-sung | LW/B/20 -> LW/C+/21
+ucl-2006-07-lyon-hatembenarfa | Hatem Ben Arfa | LW/B+/18 -> LW/C+/22
+ucl-2006-07-celtic-shunsukenakamura | Shunsuke Nakamura | RW/A-/5 -> RW/A/2
+ucl-2006-07-barcelona-lionelmessi | Lionel Messi | RW/A/2 -> RW/A-/3
+ucl-2006-07-psv-jeffersonfarfan | Jefferson Farfán | RW/A-/9 -> RW/A-/4
+ucl-2006-07-arsenal-aleksandrhleb | Aleksandr Hleb | RW/A-/7 -> RW/A-/5
+ucl-2006-07-bayern-hasansalihamidzic | Hasan Salihamidžić | RW/A-/8 -> RW/B+/6
+ucl-2006-07-roma-rodrigotaddei | Rodrigo Taddei | RW/A-/13 -> RW/B+/7
+ucl-2006-07-valencia-miguelangelangulo | Miguel Ángel Angulo | RW/B+/16 -> RW/B+/8
+ucl-2006-07-lille-kaderkeita | Kader Keïta | RW/A-/11 -> RW/B+/9
+ucl-2006-07-liverpool-jermainepennant | Jermaine Pennant | RW/B+/15 -> RW/B+/10
+ucl-2006-07-chelsea-joecole | Joe Cole | CAM/B+/8 -> RW/B+/11
+ucl-2006-07-liverpool-luisgarcia | Luis García | RW/B+/17 -> RW/B+/12
+ucl-2006-07-porto-lisandrolopez | Lisandro López | RW/A-/6 -> RW/B+/13
+ucl-2006-07-barcelona-ludovicgiuly | Ludovic Giuly | RW/A-/3 -> RW/B+/14
+ucl-2006-07-inter-luisfigo | Luís Figo | RW/A-/12 -> RW/B+/15
+ucl-2006-07-realmadrid-davidbeckham | David Beckham | RW/A-/4 -> RW/B+/16
+ucl-2006-07-valencia-joaquin | Joaquín | RW/A-/10 -> RW/B/17
+ucl-2006-07-lyon-sidneygovou | Sidney Govou | RW/A-/14 -> RW/B/18
+ucl-2006-07-lille-ludovicobraniak | Ludovic Obraniak | RW/B/20 -> RW/B-/20
+ucl-2006-07-realmadrid-joseantonioreyes | José Antonio Reyes | RW/B+/18 -> RW/B-/21
+ucl-2006-07-arsenal-theowalcott | Theo Walcott | RW/B/19 -> RW/C+/22
+ucl-2006-07-roma-francescototti | Francesco Totti | ST/A+/8 -> ST/A+/2
+ucl-2006-07-realmadrid-ruudvannistelrooy | Ruud van Nistelrooy | ST/A+/2 -> ST/A+/3
+ucl-2006-07-valencia-davidvilla | David Villa | ST/A+/3 -> ST/A+/4
+ucl-2006-07-valencia-fernandomorientes | Fernando Morientes | ST/A+/4 -> ST/A+/7
+ucl-2006-07-realmadrid-raulgonzalez | Raúl González | ST/A/10 -> ST/A/8
+ucl-2006-07-milan-filippoinzaghi | Filippo Inzaghi | ST/A+/7 -> ST/A/10
+ucl-2006-07-chelsea-andriyshevchenko | Andriy Shevchenko | ST/B+/23 -> ST/A-/11
+ucl-2006-07-manutd-louissaha | Louis Saha | ST/A-/13 -> ST/A-/12
+ucl-2006-07-bayern-roymakaay | Roy Makaay | ST/A/11 -> ST/A-/13
+ucl-2006-07-bayern-claudiopizarro | Claudio Pizarro | ST/A-/15 -> ST/A-/14
+ucl-2006-07-barcelona-samueletoo | Samuel Eto'o | ST/A-/21 -> ST/A-/15
+ucl-2006-07-inter-zlatanibrahimovic | Zlatan Ibrahimović | ST/A/12 -> ST/B+/16
+ucl-2006-07-inter-hernancrespo | Hernán Crespo | ST/A-/19 -> ST/B+/17
+ucl-2006-07-liverpool-dirkkuyt | Dirk Kuyt | ST/A-/16 -> ST/B+/18
+ucl-2006-07-psv-arounakone | Arouna Koné | ST/B+/24 -> ST/B+/19
+ucl-2006-07-arsenal-robinvanpersie | Robin van Persie | ST/A-/20 -> ST/B+/20
+ucl-2006-07-milan-albertogilardino | Alberto Gilardino | ST/A-/14 -> ST/B+/21
+ucl-2006-07-barcelona-eiurgujohnsen | Eiður Guðjohnsen | ST/B+/25 -> ST/B+/22
+ucl-2006-07-inter-juliocruz | Julio Cruz | ST/B+/32 -> ST/B+/23
+ucl-2006-07-arsenal-emmanueladebayor | Emmanuel Adebayor | ST/B+/26 -> ST/B/24
+ucl-2006-07-celtic-kennymiller | Kenny Miller | ST/B+/22 -> ST/B/25
+ucl-2006-07-bayern-lukaspodolski | Lukas Podolski | ST/B+/30 -> ST/B/26
+ucl-2006-07-lyon-fred | Fred | ST/A-/17 -> ST/B/27
+ucl-2006-07-celtic-janvennegoorofhesselink | Jan Vennegoor of Hesselink | ST/B+/28 -> ST/B/28
+ucl-2006-07-porto-helderpostiga | Hélder Postiga | ST/B+/27 -> ST/B/29
+ucl-2006-07-chelsea-salomonkalou | Salomon Kalou | ST/B+/31 -> ST/B-/32
+ucl-2006-07-manutd-henriklarsson | Henrik Larsson | ST/A-/18 -> ST/B-/33
+ucl-2006-07-roma-mirkovucinic | Mirko Vučinić | LW/B+/16 -> ST/B-/34
+ucl-2006-07-porto-adriano | Adriano | ST/B/36 -> ST/B-/35
+ucl-2006-07-lille-nicolasfauvergue | Nicolas Fauvergue | ST/B/33 -> ST/B-/36
+ucl-2006-07-celtic-maciejzurawski | Maciej Żurawski | ST/B/34 -> ST/B-/37
+ucl-2006-07-lyon-karimbenzema | Karim Benzema | ST/B+/29 -> ST/B-/38
+ucl-2006-07-realmadrid-gonzalohiguain | Gonzalo Higuaín | ST/B/35 -> ST/C+/39
+ucl-2006-07-psv-patrickkluivert | Patrick Kluivert | ST/B-/37 -> ST/C+/40
+ucl-2006-07-lille-kevinmirallas | Kevin Mirallas | ST/B-/39 -> ST/C/41
+
+[POSITION CHANGES]
+ucl-2006-07-psv-carlossalcido | Carlos Salcido | LB -> CB
+ucl-2006-07-liverpool-alvaroarbeloa | Álvaro Arbeloa | RB -> LB
+ucl-2006-07-chelsea-khalidboulahrouz | Khalid Boulahrouz | CB -> RB
+ucl-2006-07-liverpool-mohamedsissoko | Mohamed Sissoko | CM -> DM
+ucl-2006-07-inter-olivierdacourt | Olivier Dacourt | CM -> DM
+ucl-2006-07-chelsea-johnobimikel | John Obi Mikel | CM -> DM
+ucl-2006-07-bayern-martindemichelis | Martín Demichelis | CB -> DM
+ucl-2006-07-chelsea-franklampard | Frank Lampard | CAM -> CM
+ucl-2006-07-lyon-juninhopernambucano | Juninho Pernambucano | CAM -> CM
+ucl-2006-07-inter-javierzanetti | Javier Zanetti | RB -> CM
+ucl-2006-07-porto-luchogonzalez | Lucho González | CAM -> CM
+ucl-2006-07-inter-dejanstankovic | Dejan Stanković | LW -> CM
+ucl-2006-07-roma-albertoaquilani | Alberto Aquilani | DM -> CM
+ucl-2006-07-arsenal-mathieuflamini | Mathieu Flamini | LB -> CM
+ucl-2006-07-celtic-jirijarosik | Jiří Jarošík | LW -> CM
+ucl-2006-07-psv-edisonmendez | Edison Méndez | LW -> CAM
+ucl-2006-07-bayern-mehmetscholl | Mehmet Scholl | RW -> CAM
+ucl-2006-07-valencia-marioregueiro | Mario Regueiro | ST -> LW
+ucl-2006-07-inter-santiagosolari | Santiago Solari | RW -> LW
+ucl-2006-07-chelsea-joecole | Joe Cole | CAM -> RW
+ucl-2006-07-roma-mirkovucinic | Mirko Vučinić | LW -> ST
+
+[NEW CANDIDATES — JSON per row]
+{"id":"ucl-2006-07-liverpool-jerzydudek","name":"Jerzy Dudek","nameOriginal":"Jerzy Dudek","nameKo":"예지 두데크","born":"1973-03-23","position":"GK","club":"liverpool","clubNameOriginal":"Liverpool FC","role":"backup","appearances":1,"minutes":90,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=80"],"tier":"B-","rank":19,"domesticIdentityRef":"pl-2006-07-fresh-liverpool-02","review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-chelsea-henriquehilario","name":"Henrique Hilário","nameOriginal":"Henrique Hilário","nameKo":"엔히크 힐라리우","born":"1975-10-21","position":"GK","club":"chelsea","clubNameOriginal":"Chelsea FC","role":"backup","appearances":3,"minutes":270,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=78"],"tier":"B-","rank":20,"domesticIdentityRef":null,"review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-valencia-ludovicbutelle","name":"Ludovic Butelle","nameOriginal":"Ludovic Butelle","nameKo":"뤼도빅 뷔텔","born":"1983-04-03","position":"GK","club":"valencia","clubNameOriginal":"Valencia CF","role":"backup","appearances":1,"minutes":90,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=89"],"tier":"C+","rank":24,"domesticIdentityRef":"laliga-200607-valencia-12","review":"approved","displayTier":"C+","proposedTier":"C+","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-milan-danielebonera","name":"Daniele Bonera","nameOriginal":"Daniele Bonera","nameKo":"다니엘레 보네라","born":"1981-05-31","position":"CB","club":"milan","clubNameOriginal":"AC Milan","role":"backup","appearances":6,"minutes":419,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=83"],"tier":"B","rank":38,"domesticIdentityRef":"seriea-2006-07-milan-danielebonera","review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-inter-nicolasburdisso","name":"Nicolás Burdisso","nameOriginal":"Nicolás Burdisso","nameKo":"니콜라스 부르디소","born":"1981-04-12","position":"CB","club":"inter","clubNameOriginal":"FC Internazionale Milano","role":"backup","appearances":5,"minutes":304,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=79"],"tier":"B","rank":39,"domesticIdentityRef":"seriea-2006-07-inter-nicolasburdisso","review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-barcelona-oleguerpresas","name":"Oleguer Presas","nameOriginal":"Oleguer Presas","nameKo":"올레게르 프레사스","born":"1980-02-02","position":"CB","club":"barcelona","clubNameOriginal":"FC Barcelona","role":"backup","appearances":5,"minutes":236,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=75"],"tier":"B-","rank":43,"domesticIdentityRef":"laliga-200607-barca-16","review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-psv-manueldacosta","name":"Manuel da Costa","nameOriginal":"Manuel da Costa","nameKo":"마누엘 다 코스타","born":"1986-05-06","position":"CB","club":"psv","clubNameOriginal":"PSV Eindhoven","role":"backup","appearances":4,"minutes":335,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=86"],"tier":"C+","rank":48,"domesticIdentityRef":null,"review":"approved","displayTier":"C+","proposedTier":"C+","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-liverpool-fabioaurelio","name":"Fábio Aurélio","nameOriginal":"Fábio Aurélio","nameKo":"파비우 아우렐리우","born":"1979-09-24","position":"LB","club":"liverpool","clubNameOriginal":"Liverpool FC","role":"backup","appearances":4,"minutes":259,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=80"],"tier":"B-","rank":23,"domesticIdentityRef":null,"review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-realmadrid-migueltorres","name":"Miguel Torres","nameOriginal":"Miguel Torres","nameKo":"미겔 토레스","born":"1986-01-28","position":"LB","club":"realmadrid","clubNameOriginal":"Real Madrid CF","role":"backup","appearances":3,"minutes":270,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=87"],"tier":"B-","rank":24,"domesticIdentityRef":"laliga-200607-madrid-14","review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-arsenal-justinhoyte","name":"Justin Hoyte","nameOriginal":"Justin Hoyte","nameKo":"저스틴 호이트","born":"1984-11-20","position":"RB","club":"arsenal","clubNameOriginal":"Arsenal FC","role":"backup","appearances":4,"minutes":332,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=74"],"tier":"B-","rank":23,"domesticIdentityRef":"pl-2006-07-fresh-arsenal-09","review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-valencia-hugoviana","name":"Hugo Viana","nameOriginal":"Hugo Viana","nameKo":"우구 비아나","born":"1983-01-15","position":"CAM","club":"valencia","clubNameOriginal":"Valencia CF","role":"backup","appearances":7,"minutes":190,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=89"],"tier":"B-","rank":7,"domesticIdentityRef":null,"review":"approved","displayTier":"B-","proposedTier":"B-","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-arsenal-fredrikljungberg","name":"Fredrik Ljungberg","nameOriginal":"Fredrik Ljungberg","nameKo":"프레디 융베리","born":"1977-04-16","position":"LW","club":"arsenal","clubNameOriginal":"Arsenal FC","role":"backup","appearances":4,"minutes":256,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=74"],"tier":"B","rank":15,"domesticIdentityRef":"pl-2006-07-fresh-arsenal-15","review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-celtic-shaunmaloney","name":"Shaun Maloney","nameOriginal":"Shaun Maloney","nameKo":"숀 멀로니","born":"1983-01-24","position":"LW","club":"celtic","clubNameOriginal":"Celtic FC","role":"backup","appearances":5,"minutes":229,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=77"],"tier":"B","rank":16,"domesticIdentityRef":null,"review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-lyon-sylvainwiltord","name":"Sylvain Wiltord","nameOriginal":"Sylvain Wiltord","nameKo":"실뱅 윌토르","born":"1974-05-10","position":"RW","club":"lyon","clubNameOriginal":"Olympique Lyonnais","role":"backup","appearances":6,"minutes":280,"goals":0,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=84"],"tier":"B","rank":19,"domesticIdentityRef":"ligue1-2006-07-lyon-sylvainwiltord","review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-liverpool-craigbellamy","name":"Craig Bellamy","nameOriginal":"Craig Bellamy","nameKo":"크레이그 벨러미","born":"1979-07-13","position":"ST","club":"liverpool","clubNameOriginal":"Liverpool FC","role":"backup","appearances":10,"minutes":472,"goals":1,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=80"],"tier":"B","rank":30,"domesticIdentityRef":"pl-2006-07-fresh-liverpool-20","review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+{"id":"ucl-2006-07-manutd-olegunnarsolskjaer","name":"Ole Gunnar Solskjær","nameOriginal":"Ole Gunnar Solskjær","nameKo":"올레 군나르 솔샤르","born":"1973-02-26","position":"ST","club":"manutd","clubNameOriginal":"Manchester United FC","role":"backup","appearances":6,"minutes":292,"goals":1,"starts":null,"assists":null,"sources":["https://www.uefa.com/newsfiles/614019.pdf#page=82"],"tier":"B","rank":31,"domesticIdentityRef":null,"review":"approved","displayTier":"B","proposedTier":"B","rankStatus":"approved","reason":"UEFA 공식 2006-07 기술보고서 구단 출전표 및 대표 슬롯 누락 보완; master/alias 동일 인물 대조 후 연결."}
+
+[EXCLUSIONS]
+ucl-2006-07-bayern-bixentelizarazu | Bixente Lizarazu | old LB/null/null | REMOVE from evaluation roster | 2005-06 종료 후 은퇴, 해당 대회 참가 불가.
+ucl-2006-07-celtic-paulhartley | Paul Hartley | old CM/B/31 | REMOVE from evaluation roster | Hearts 동일 시즌 유럽대항전 참가로 Celtic UCL 출전 자격 없음. 당시 보도·UEFA 기술보고서 명단 확인.
+ucl-2006-07-realmadrid-marcelo | Marcelo | old LB/B-/26 | REMOVE from evaluation roster | 동시기 이적했으나 공식 본선 출전표에 없음. 실제 3경기 270분 미겔 토레스로 측면 후보 슬롯 교체.
+ucl-2006-07-chelsea-carlocudicini | Carlo Cudicini | old GK/B/19 | REMOVE from evaluation roster | 1경기 90분 출전 인정. 주전 체흐와 힐라리우(3경기 270분)로 GK 1+1 범위 선정; 부진 판정 아님.
+ucl-2006-07-chelsea-geremi | Geremi | old RB/B+/19 | REMOVE from evaluation roster | 2경기 93분 출전 인정. 페헤이라와 불라루즈가 RB 후보 범위를 충족하여 중복 백업 슬롯 제외.
+ucl-2006-07-psv-ericaddo | Eric Addo | old CB/B+/39 | REMOVE from evaluation roster | 4경기 149분 출전 인정, 센터백 두 슬롯 4명 한도에서 다 코스타(335분)로 교체.
+
+[MANAGERS — id | name | team | old tier/rank -> final tier/rank | actual W-D-L | tactic | reason]
+m-club-c00fa57f15411785 | Carlo Ancelotti | milan | A+/1 -> A+/1 | 13 games 7-3-3 | 4-3-2-1/4-3-1-2 | 카카·세도르프 전진과 피를로 후방 배급, 가투소·암브로시니 커버. 바이에른 원정, 맨유 홈 역전 및 결승 인자기 선택까지 전술·운영 우세. | approved | bestManager=true
+m-club-3c642ee6594eb715 | Rafael Benítez | liverpool | A+/2 -> A+/2 | 13 games 8-1-4 | 4-4-2/4-4-1-1 | 바르셀로나 원정 승리, 첼시전 세트피스와 수비 블록, 공격 조합 다양화로 전력 대비 결승 진출. 결승 득점 효율 한계. | approved | bestManager=false
+m-club-dab4ccc67276bdd4 | Ronald Koeman | psv | A/5 -> A/3 | 10 games 4-2-4 | 4-3-3/4-4-2 다이아몬드 | 알렉스·고메스·코쿠 수비 블록과 전환으로 아스널 제압. 리버풀전 한계에도 전력 대비 우수. | approved | bestManager=false
+m-club-f42203d1c64eb984 | Alex Ferguson | manutd | A/3 -> A/4 | 12 games 8-0-4 | 4-2-3-1/4-4-2 | 호날두·루니·긱스, 스콜스·캐릭의 전환 및 전개로 23골. 밀란 원정 압박 대응 실패. | approved | bestManager=false
+m-bdfutbol-692 | Quique Sánchez Flores | valencia | B+/6 -> A/5 | 10 games 4-4-2 | 4-4-2 | 비야·모리엔테스 투톱, 실바·앙굴로 측면, 아얄라 중심 조직. 인테르 탈락 및 첼시와 접전. | approved | bestManager=false
+m-club-b66b6977e5e3ad7d | José Mourinho | chelsea | A/4 -> A/6 | 12 games 7-3-2 | 4-4-2 다이아몬드/4-3-3 | 드로그바 활용, 압박·전환, 부상에 따른 수비 재편. 4강까지 안정적이나 높은 전력 기대 및 리버풀 2차전 해결력 감안. | approved | bestManager=false
+m-club-77d65880ec332c35 | Luciano Spalletti | roma | B+/7 -> A-/7 | 10 games 5-2-3 | 4-2-3-1 | 토티 가짜 9번과 페로타·만시니·타데이 침투, 리옹 원정 승리. 맨유 원정 대패로 감점. | approved | bestManager=false
+m-club-18bb70293326a2e6 | Gordon Strachan | celtic | B+/11 -> A-/8 | 8 games 3-1-4 | 4-4-2 | 나카무라 세트피스, 보루츠 선방과 컴팩트한 수비, 맨유 홈 승리·밀란 연장 접전. 전력 대비 높은 성과. | approved | bestManager=false
+m-club-71cbef14cf230c08 | Claude Puel | lille | B+/10 -> A-/9 | 8 games 2-3-3 | 4-5-1/4-3-3 | 조직적 수비와 측면 역습, 밀란 원정 승리 및 맨유전 접전. 제한된 자원 대비 경쟁력. | approved | bestManager=false
+m-bundesliga-history-felixmagath | Felix Magath | bayern | B+/9 -> B+/10 | 6 games 3-3-0 | 4-4-2 | 조별리그 무패, 인테르 포함 조에서 안정적 수비·전환. 토너먼트 성과는 후임 귀속. | approved | bestManager=false
+m-ucl-historical-jesualdoferreira | Jesualdo Ferreira | porto | B+/12 -> B+/11 | 8 games 3-3-2 | 4-3-3/4-4-2 다이아몬드 | 콰레스마·루초의 전환 및 창조성, 수비 블록, 첼시전 접전. | approved | bestManager=false
+m-fjelstul-170 | Ottmar Hitzfeld | bayern | B+/8 -> B+/12 | 4 games 1-1-2 | 4-4-2 | 마드리드 원정 후반 변화와 2차전 역전 진출. 밀란 8강 한계. 실제 4경기만 반영. | approved | bestManager=false
+m-club-4479d918cbdff9f7 | Gérard Houllier | lyon | B/13 -> B/13 | 8 games 4-3-1 | 4-3-3 | 조별리그 무패, 주니뉴 전개·압박과 말루다 측면. 로마전 홈 탈락으로 높은 기대 미달. | approved | bestManager=false
+m-fjelstul-071 | Fabio Capello | realmadrid | B/14 -> B/14 | 8 games 4-2-2 | 4-4-2/4-3-3 | 반 니스텔로이 중심 득점은 높았으나 중원 균형과 수비 전환 불안, 바이에른에 원정 다득점 탈락. | approved | bestManager=false
+m-bdfutbol-3179 | Frank Rijkaard | barcelona | B-/17 -> B-/15 | 8 games 4-2-2 | 4-3-3 | 점유와 기술적 우위 유지했으나 리버풀 블록·전환 대응 부족, 높은 기대 대비 16강 탈락. | approved | bestManager=false
+m-club-2ef183724fd883c1 | Arsène Wenger | arsenal | B-/15 -> B-/16 | 8 games 3-3-2 | 4-4-2/4-5-1 | 파브레가스 전개와 안정적 수비, PSV전 점유 대비 결정력·세트피스 대응 부족. | approved | bestManager=false
+m-club-b86076b00f339a62 | Roberto Mancini | inter | B-/16 -> B-/17 | 8 games 3-3-2 | 4-4-2/4-3-3 | 마이콘·피구·공격 자원 활용에도 8경기 7골, 발렌시아전 무승부 탈락. 높은 기대 대비 부족. | approved | bestManager=false
+감독 W-D-L은 저장소 본선 귀속 경기(승부차기 별도); 당해 대회 전술·기대 대비 성과만 적용. 임시 대행 없음. World Manager 통합 평가 변경 금지.
+
+[FORMATION AND BEST XI]
+대표 포메이션 4-4-1-1 (공격 시 4-2-3-1): UEFA 기술보고서의 4-4-2 계열 및 홀딩 미드필더·단독 스트라이커 경향에 근거.
+GK | ucl-2006-07-chelsea-petrcech | Petr Čech | primary=GK | A+ #1
+RB | ucl-2006-07-liverpool-stevefinnan | Steve Finnan | primary=RB | A #1
+CB | ucl-2006-07-chelsea-ricardocarvalho | Ricardo Carvalho | primary=CB | A+ #1
+CB | ucl-2006-07-milan-alessandronesta | Alessandro Nesta | primary=CB | A+ #2
+LB | ucl-2006-07-bayern-philipplahm | Philipp Lahm | primary=LB | A+ #1
+DM | ucl-2006-07-milan-andreapirlo | Andrea Pirlo | primary=DM | A+ #1
+CM | ucl-2006-07-milan-gennarogattuso | Gennaro Gattuso | primary=CM | A+ #4
+LW | ucl-2006-07-manutd-ryangiggs | Ryan Giggs | primary=LW | A+ #2
+RW | ucl-2006-07-manutd-cristianoronaldo | Cristiano Ronaldo | primary=RW | S #1
+CAM | ucl-2006-07-milan-kaka | Kaká | primary=CAM | S #1
+ST | ucl-2006-07-chelsea-didierdrogba | Didier Drogba | primary=ST | S #1
+Best Manager: m-club-c00fa57f15411785 | Carlo Ancelotti | A+ | #1
+
+[COMPETITION TOP CLASS AND WORLD COLLECTION]
+Competition Top Class 149 -> 116; entrant=3, exit=36
+TOP CLASS ADD ucl-2006-07-manutd-gabrielheinze
+TOP CLASS ADD ucl-2006-07-psv-edisonmendez
+TOP CLASS ADD ucl-2006-07-chelsea-andriyshevchenko
+TOP CLASS REMOVE ucl-2006-07-liverpool-dirkkuyt
+TOP CLASS REMOVE ucl-2006-07-bayern-hasansalihamidzic
+TOP CLASS REMOVE ucl-2006-07-roma-davidpizarro
+TOP CLASS REMOVE ucl-2006-07-roma-rodrigotaddei
+TOP CLASS REMOVE ucl-2006-07-valencia-rubenbaraja
+TOP CLASS REMOVE ucl-2006-07-valencia-joaquin
+TOP CLASS REMOVE ucl-2006-07-arsenal-gaelclichy
+TOP CLASS REMOVE ucl-2006-07-arsenal-tomasrosicky
+TOP CLASS REMOVE ucl-2006-07-barcelona-giovannivanbronckhorst
+TOP CLASS REMOVE ucl-2006-07-barcelona-ludovicgiuly
+TOP CLASS REMOVE ucl-2006-07-inter-maxwell
+TOP CLASS REMOVE ucl-2006-07-inter-estebancambiasso
+TOP CLASS REMOVE ucl-2006-07-inter-patrickvieira
+TOP CLASS REMOVE ucl-2006-07-inter-luisfigo
+TOP CLASS REMOVE ucl-2006-07-inter-zlatanibrahimovic
+TOP CLASS REMOVE ucl-2006-07-inter-hernancrespo
+TOP CLASS REMOVE ucl-2006-07-lille-mathieubodmer
+TOP CLASS REMOVE ucl-2006-07-lille-peterodemwingie
+TOP CLASS REMOVE ucl-2006-07-lille-kaderkeita
+TOP CLASS REMOVE ucl-2006-07-lyon-sebastiensquillaci
+TOP CLASS REMOVE ucl-2006-07-lyon-tiago
+TOP CLASS REMOVE ucl-2006-07-lyon-sidneygovou
+TOP CLASS REMOVE ucl-2006-07-lyon-fred
+TOP CLASS REMOVE ucl-2006-07-porto-josebosingwa
+TOP CLASS REMOVE ucl-2006-07-porto-brunoalves
+TOP CLASS REMOVE ucl-2006-07-porto-lisandrolopez
+TOP CLASS REMOVE ucl-2006-07-realmadrid-mahamadoudiarra
+TOP CLASS REMOVE ucl-2006-07-realmadrid-guti
+TOP CLASS REMOVE ucl-2006-07-realmadrid-robinho
+TOP CLASS REMOVE ucl-2006-07-realmadrid-davidbeckham
+TOP CLASS REMOVE ucl-2006-07-milan-kakhakaladze
+TOP CLASS REMOVE ucl-2006-07-milan-albertogilardino
+TOP CLASS REMOVE ucl-2006-07-liverpool-samihyypia
+TOP CLASS REMOVE ucl-2006-07-manutd-henriklarsson
+TOP CLASS REMOVE ucl-2006-07-arsenal-robinvanpersie
+TOP CLASS REMOVE ucl-2006-07-lyon-kimkallstrom
+World Collection: S/A+/A/A- 대회 Top Class를 후보 근거로 연결. 대회 S/A+는 기존 고우선 후보 표시이나 World tier/World Class 선정 아님. 해당 대회 근거 제거 후 다른 대회 적격 근거 있으면 통합 후보 삭제 금지. World Class, World Best XI, Hall of Fame, World Manager 확정값 유지. 원천 후보 변경은 위 Top Class ADD/REMOVE 적용; 아래 S/A+ 원천 플래그 역시 대회 근거로만 적용.
+S/A+ SOURCE ADD ucl-2006-07-milan-dida
+S/A+ SOURCE ADD ucl-2006-07-roma-danielederossi
+S/A+ SOURCE REMOVE ucl-2006-07-milan-marekjankulovski
+S/A+ SOURCE REMOVE ucl-2006-07-milan-filippoinzaghi
+S/A+ SOURCE REMOVE ucl-2006-07-liverpool-stevefinnan
+S/A+ SOURCE REMOVE ucl-2006-07-manutd-edwinvandersar
+S/A+ SOURCE REMOVE ucl-2006-07-bayern-oliverkahn
+S/A+ SOURCE REMOVE ucl-2006-07-bayern-lucio
+S/A+ SOURCE REMOVE ucl-2006-07-psv-alex
+S/A+ SOURCE REMOVE ucl-2006-07-valencia-robertoayala
+S/A+ SOURCE REMOVE ucl-2006-07-arsenal-cescfabregas
+S/A+ SOURCE REMOVE ucl-2006-07-inter-juliocesar
+S/A+ SOURCE REMOVE ucl-2006-07-inter-javierzanetti
+S/A+ SOURCE REMOVE ucl-2006-07-inter-estebancambiasso
+S/A+ SOURCE REMOVE ucl-2006-07-lyon-gregorycoupet
+S/A+ SOURCE REMOVE ucl-2006-07-lyon-cris
+S/A+ SOURCE REMOVE ucl-2006-07-realmadrid-ikercasillas
+
+[KEY REASONS]
+카카 13경기 10골, UEFA 선수상·득점왕, 결승 득점 과정 관여: CAM S 1위. 드로그바 12경기 6골, 중앙 타깃·전환 핵심, 호날두 3골 5도움 및 당대 보고서 최상급 윙어: S. 피를로·세도르프·가투소·스콜스·제라드·램파드 등 공식 기술팀 선정과 3시즌 전술 기여 A+. 세도르프는 공식 최우수 미드필더, CAM 2위. 카르발류·네스타 대응력, 캐러거·테리·말디니·비디치 기술팀 선정과 과거 기량 비교. 카르발류 900분, 네스타 649분 및 중요 녹아웃 기여. 체흐 공식 GK상, 레이나·디다 기술팀 선정; 반데르사르 빌드업, 보루츠·고메스 선방 영향력. LB 람 좌측 공수 전환, 리세 2골·크로스, 얀쿨롭스키 지속성을 비교. RB 피넌 4도움·10경기, 사뇰의 세트피스·오버랩, 마이콘 8경기 720분. 긱스 7도움 및 연결 능력으로 Best XI LW: 호나우지뉴의 직전 시즌 포함 최고 개인기량을 인정해 LW 1위지만 06-07 조합과 균형 우선. 토티·비야·루니·반 니스텔로이·모리엔테스 상위 공격수 비교. 크라우치 6골은 우수하나 전술적 자립성과 이전 두 시즌 가중 고려 A. 이브라히모비치는 당해 본선 무득점, 국내 명성만으로 A+ 부여하지 않음. 앙리·에토는 당해 부상·출전 제한을 60%에 반영하되 직전 성과 보존. 나카무라 프리킥과 창출, PSV 코쿠·알렉스·고메스, 포르투 콰레스마·루초, 릴 마쿤·보드메르, 리옹 주니뉴의 개인 역할과 영향력 평가. 하위권 공개 평점 부족은 출전 및 전술 역할·동시대 경력 정성 비교로 보완, D 없음. 전 경기 모달 위치 계량 확정은 아님.
+공식 기술보고서 출전표 기준, minutes는 소스 간 추가시간 집계 차이 가능. 기존 경기 기록은 별도 정정 지시 없는 한 보존. P12 Vercoutre 1경기 90분, I14 Evander Sno 5경기 389분 공식 확인: 기존 null 출전/분 필드만 정정. 신규 선수 선발 수 및 도움 미확인 null 유지. 기존 국내리그 및 master 신원 연결, 중복 ID 방지. 평가와 무관한 출생일 기존 잠정 오류는 이번 작업에서 일괄 수정하지 않음.
+
+[SOURCES — retrieved/checked]
+https://www.uefa.com/newsfiles/614019.pdf
+https://www.uefa.com/uefachampionsleague/history/seasons/2006/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2005/statistics/
+https://www.uefa.com/uefachampionsleague/history/seasons/2004/statistics/
+https://www.uefa.com/uefasupercup/news/0250-0c50f2622044-e9cb8111e628-1000--kaka-the-cream-of-europe-s-finest/
+https://www.rsssf.org/ec/ec200607det.html
+https://www.rsssf.org/ec/ec200607.html
+https://www.soccerphile.webchoicetest.com/soccerphile/news/scot-premier/scottish-premier-3.html
+https://datencenter.dfb.de/en/competitions/champions-league/seasons/2006-2007/teams/celtic-fc
+https://datencenter.dfb.de/en/competitions/champions-league/seasons/2006-2007/teams/real-madrid?datacenter_name=data-center
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ucl-2006-07.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/managers/ucl-2006-07.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/docs/WORLD_ARCHIVE_SCHEMA.md
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/seriea-2006-07.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/premierleague-2006-07.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/laliga-2006-07.json
+https://github.com/wjdduddlf112/footballarch/blob/a5b03e9a7eeec40d48f183804e9bf09e2e28c6e5/data/ligue1-2006-07.json
+
+[IMPLEMENTATION INSTRUCTIONS]
+1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영; tier/displayTier/proposedTier/rank/position/review 정합성 및 DRAFT 설명 정리. 3. 관련 데이터 동기화(신규 선수, 감독 인덱스, 대회 후보 근거, master ID 재사용). 4. 정상 데이터와 다른 대회 보호. 5. 데이터 정합성·티어·포지션별 연속 순위·Best XI 11명·감독·후보 수 검증. 6. 테스트 수행. 7. 커밋·PR 생성. 8. main 병합. 9. 기존 GitHub Pages 방식 배포. 10. 실제 반영 및 배포 검증. 수정 전담 GPT는 경기력 재평가 금지. 평가 GPT는 main·서비스 데이터·PR·배포 변경 금지.
