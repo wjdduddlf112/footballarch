@@ -422,7 +422,7 @@ def adapt_final_edition_test(season,path):
  js=path.read_text()
  if path.suffix==".py":
   if season=="2009-10":
-   js=js.replace('    meta = doc.get("meta", {})','    meta = doc.get("meta", {})\n    final = verify_final_source(doc, ROOT) ')
+   js=js.replace('    meta = doc.get("meta", {})','    meta = doc.get("meta", {})\n    final = verify_final_source(doc, ROOT)')
    js=js.replace('elif item.get("position") != p.get("position"):','elif item.get("actualPosition" if final else "position") != p.get("position"):')
   else:
    js=js.replace('    src=json.loads(ARCHIVE','    final=verify_final_source(d, ROOT)\n    src=json.loads(ARCHIVE')
