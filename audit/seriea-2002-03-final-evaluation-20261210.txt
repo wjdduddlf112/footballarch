@@ -1,0 +1,433 @@
+STATUS: COMPLETE
+Competition: seriea | Serie A | Season: 2002-03
+Repository: https://github.com/wjdduddlf112/footballarch
+Base commit SHA: a0581bb45914cabb65169b83f5e9566788335aa5
+기준 main과 SHA 동일 확인. 실제 적격팀 9: juventus, inter, milan, lazio (UCL); parma, udinese, roma (UEFA Cup; Roma Coppa Italia 준우승 승계); brescia, perugia (Intertoto; Perugia UEFA Cup 진출). Chievo 제외. UECL 당시 미존재.
+수정 대상: data/seriea-2002-03.json (선수·포지션·순위·role·Best XI·meta·qualifiers); data/managers/seriea-2002-03.json (evaluations); data/manager-assessments.json (editions.seriea-2002-03); data/managers/index.json (파생 인덱스); data/player-master.json 및 data/players/{aliases,profiles,coverage.json,search.json} (신규 후보 identity/파생 동기화 필요한 경우만); data/world-index.json (2002-03 source eligibility 및 pending candidate updates만), audit/world-candidate-evidence-summary-2-1-0.json 및 audit/world-candidate-evidence-2-1-0.json.gz (후보 근거 파생 동기화 필요시). 파일 경로는 직전 완료 병합의 실제 변경 구조에 근거함. World 최종 평가값, 타 대회 수정 금지.
+선수: 원본 145 / 최종 대상 146 / 완료 146 / 유지 20 / 변경 125 (티어 변경 62, 순위·포지션·role 포함) / 추가 1 / 제외 0 / 미평가 0.
+감독: 9/9 완료; 시즌 파일 evaluations 최초 9건 생성; 통합 기존 순위 9건 대비 유지·변경은 아래 기재; 미평가 0. 전원 해당 팀 34경기.
+평가 방법: 2002-03 60%, 2001-02 30%, 2000-01 10% 정성 적용. 경기력·포지션별 기록·역할·언론·출전 안정성을 30/25/20/15/10 기준으로 비교. 개인 티어에 팀 성적 직접 가산 없음. 기록 부족은 낮은 티어의 독립 근거가 아님. 경기별 평점·세 시즌 전수 외부 재검증은 하지 않았으며 공통 자료와 기준 데이터에 저장된 출전·기록 및 시대별 역할 지식 활용. 기존 순위는 새 판단 뒤 비교. 미확인 수치는 생성하지 않음. 34경기별 전술 슬롯 빈도는 확인하지 못해 실제 전술 사례와 주 역할을 종합. 출처 간 득점·도움 불일치(무투 17/18, 아드리아누 15/16, 네드베드 8/9 등)는 원본 수치 임의 변경하지 않으며 상대평가에 큰 영향 없음.
+=== ALL FINAL PLAYERS (ID | name | club | position | tier | rank | role) ===
+seriea-2002-03-juventus-gianluigibuffon | Gianluigi Buffon | juventus | GK | S | 1 | starter
+seriea-2002-03-inter-francescotoldo | Francesco Toldo | inter | GK | A+ | 2 | starter
+seriea-2002-03-milan-dida | Dida | milan | GK | A+ | 3 | starter
+seriea-2002-03-parma-sebastienfrey | Sébastien Frey | parma | GK | A | 4 | starter
+seriea-2002-03-lazio-angeloperuzzi | Angelo Peruzzi | lazio | GK | A | 5 | starter
+seriea-2002-03-udinese-morgandesanctis | Morgan De Sanctis | udinese | GK | B+ | 6 | starter
+seriea-2002-03-brescia-matteosereni | Matteo Sereni | brescia | GK | B+ | 7 | starter
+seriea-2002-03-roma-francescoantonioli | Francesco Antonioli | roma | GK | B+ | 8 | backup
+seriea-2002-03-roma-ivanpelizzoli | Ivan Pelizzoli | roma | GK | B | 9 | starter
+seriea-2002-03-perugia-zeljkokalac | Željko Kalac | perugia | GK | B | 10 | starter
+seriea-2002-03-milan-christianabbiati | Christian Abbiati | milan | GK | B | 11 | backup
+seriea-2002-03-juventus-antoniochimenti | Antonio Chimenti | juventus | GK | B- | 12 | backup
+seriea-2002-03-lazio-lucamarchegiani | Luca Marchegiani | lazio | GK | C+ | 13 | backup
+seriea-2002-03-perugia-sebastianorossi | Sebastiano Rossi | perugia | GK | C+ | 14 | backup
+seriea-2002-03-inter-albertofontana | Alberto Fontana | inter | GK | C | 15 | backup
+seriea-2002-03-brescia-davidemicillo | Davide Micillo | brescia | GK | C | 16 | backup
+seriea-2002-03-milan-alessandronesta | Alessandro Nesta | milan | CB | S | 1 | starter
+seriea-2002-03-milan-paolomaldini | Paolo Maldini | milan | CB | A+ | 2 | starter
+seriea-2002-03-inter-fabiocannavaro | Fabio Cannavaro | inter | CB | A+ | 3 | starter
+seriea-2002-03-roma-waltersamuel | Walter Samuel | roma | CB | A+ | 4 | starter
+seriea-2002-03-lazio-jaapstam | Jaap Stam | lazio | CB | A+ | 5 | starter
+seriea-2002-03-inter-ivancordoba | Iván Córdoba | inter | CB | A | 6 | starter
+seriea-2002-03-juventus-ciroferrara | Ciro Ferrara | juventus | CB | A- | 7 | starter
+seriea-2002-03-juventus-paolomontero | Paolo Montero | juventus | CB | A- | 8 | starter
+seriea-2002-03-inter-marcomaterazzi | Marco Materazzi | inter | CB | A- | 9 | backup
+seriea-2002-03-udinese-robertosensini | Roberto Sensini | udinese | CB | A- | 10 | starter
+seriea-2002-03-lazio-sinisamihajlovic | Siniša Mihajlović | lazio | CB | A- | 11 | starter
+seriea-2002-03-roma-christianpanucci | Christian Panucci | roma | CB | A- | 12 | starter
+seriea-2002-03-parma-matteoferrari | Matteo Ferrari | parma | CB | B+ | 13 | starter
+seriea-2002-03-juventus-markiuliano | Mark Iuliano | juventus | CB | B+ | 14 | backup
+seriea-2002-03-perugia-marcodiloreto | Marco Di Loreto | perugia | CB | B+ | 15 | starter
+seriea-2002-03-brescia-fabiopetruzzi | Fabio Petruzzi | brescia | CB | B+ | 16 | starter
+seriea-2002-03-brescia-gilbertomartinez | Gilberto Martínez | brescia | CB | B+ | 17 | starter
+seriea-2002-03-lazio-fernandocouto | Fernando Couto | lazio | CB | B+ | 18 | backup
+seriea-2002-03-udinese-valeriobertotto | Valerio Bertotto | udinese | CB | B+ | 19 | starter
+seriea-2002-03-brescia-dariodainelli | Dario Dainelli | brescia | CB | B | 20 | starter
+seriea-2002-03-udinese-perkrldrup | Per Krøldrup | udinese | CB | B | 21 | starter
+seriea-2002-03-perugia-mauromilanese | Mauro Milanese | perugia | CB | B | 22 | starter
+seriea-2002-03-roma-jonathanzebina | Jonathan Zebina | roma | CB | B | 23 | starter
+seriea-2002-03-milan-alessandrocostacurta | Alessandro Costacurta | milan | CB | B | 24 | backup
+seriea-2002-03-parma-giuseppecardone | Giuseppe Cardone | parma | CB | B | 25 | starter
+seriea-2002-03-udinese-thomasmanfredini | Thomas Manfredini | udinese | CB | B | 26 | backup
+seriea-2002-03-perugia-rahmanrezaei | Rahman Rezaei | perugia | CB | B | 27 | backup
+seriea-2002-03-parma-paolocannavaro | Paolo Cannavaro | parma | CB | B- | 28 | backup
+seriea-2002-03-roma-aldair | Aldair | roma | CB | B- | 29 | backup
+seriea-2002-03-perugia-seansogliano | Sean Sogliano | perugia | CB | B- | 30 | starter
+seriea-2002-03-brescia-fabiobilica | Fábio Bilica | brescia | CB | C+ | 31 | backup
+seriea-2002-03-juventus-gianlucazambrotta | Gianluca Zambrotta | juventus | LB | A+ | 1 | starter
+seriea-2002-03-udinese-marekjankulovski | Marek Jankulovski | udinese | LB | A- | 2 | starter
+seriea-2002-03-roma-vincentcandela | Vincent Candela | roma | LB | A- | 3 | starter
+seriea-2002-03-milan-kakhakaladze | Kakha Kaladze | milan | LB | A- | 4 | starter
+seriea-2002-03-perugia-fabiogrosso | Fabio Grosso | perugia | LB | A- | 5 | starter
+seriea-2002-03-lazio-giuseppefavalli | Giuseppe Favalli | lazio | LB | B+ | 6 | starter
+seriea-2002-03-parma-junior | Júnior | parma | LB | B+ | 7 | starter
+seriea-2002-03-inter-francescococo | Francesco Coco | inter | LB | B | 8 | starter
+seriea-2002-03-brescia-anthonyseric | Anthony Šerić | brescia | LB | B | 9 | starter
+seriea-2002-03-juventus-gianlucapessotto | Gianluca Pessotto | juventus | LB | B | 10 | backup
+seriea-2002-03-udinese-mirkopieri | Mirko Pieri | udinese | LB | B | 11 | backup
+seriea-2002-03-inter-giovannipasquale | Giovanni Pasquale | inter | LB | B- | 12 | backup
+seriea-2002-03-brescia-marcopisano | Marco Pisano | brescia | LB | C+ | 13 | backup
+seriea-2002-03-inter-javierzanetti | Javier Zanetti | inter | RB | A+ | 1 | starter
+seriea-2002-03-juventus-lilianthuram | Lilian Thuram | juventus | RB | A+ | 2 | starter
+seriea-2002-03-roma-cafu | Cafú | roma | RB | A | 3 | starter
+seriea-2002-03-perugia-zemaria | Zé Maria | perugia | RB | A | 4 | starter
+seriea-2002-03-milan-dariosimic | Dario Šimić | milan | RB | B+ | 5 | starter
+seriea-2002-03-lazio-massimooddo | Massimo Oddo | lazio | RB | B+ | 6 | starter
+seriea-2002-03-parma-danielebonera | Daniele Bonera | parma | RB | B+ | 7 | starter
+seriea-2002-03-lazio-paolonegro | Paolo Negro | lazio | RB | B+ | 8 | backup
+seriea-2002-03-brescia-antoniofilippini | Antonio Filippini | brescia | RB | B | 9 | starter
+seriea-2002-03-udinese-albertovalentim | Alberto Valentim | udinese | RB | B | 10 | starter
+seriea-2002-03-juventus-alessandrobirindelli | Alessandro Birindelli | juventus | RB | B | 11 | backup
+seriea-2002-03-parma-antoniobenarrivo | Antonio Benarrivo | parma | RB | B- | 12 | backup
+seriea-2002-03-roma-emerson | Emerson | roma | DM | A+ | 1 | starter
+seriea-2002-03-milan-andreapirlo | Andrea Pirlo | milan | DM | A+ | 2 | starter
+seriea-2002-03-udinese-davidpizarro | David Pizarro | udinese | DM | A | 3 | starter
+seriea-2002-03-juventus-alessiotacchinardi | Alessio Tacchinardi | juventus | DM | A- | 4 | starter
+seriea-2002-03-inter-luigidibiagio | Luigi Di Biagio | inter | DM | A- | 5 | starter
+seriea-2002-03-inter-cristianozanetti | Cristiano Zanetti | inter | DM | B+ | 6 | starter
+seriea-2002-03-lazio-giulianogiannichedda | Giuliano Giannichedda | lazio | DM | B+ | 7 | starter
+seriea-2002-03-brescia-matuzalem | Matuzalém | brescia | DM | B+ | 8 | starter
+seriea-2002-03-perugia-manueleblasi | Manuele Blasi | perugia | DM | B+ | 9 | starter
+seriea-2002-03-parma-simonebarone | Simone Barone | parma | DM | B | 10 | starter
+seriea-2002-03-lazio-fabioliverani | Fabio Liverani | lazio | DM | B | 11 | backup
+seriea-2002-03-inter-matiasalmeyda | Matías Almeyda | inter | DM | B | 12 | backup
+seriea-2002-03-brescia-pepguardiola | Pep Guardiola | brescia | DM | B | 13 | backup
+seriea-2002-03-juventus-edgardavids | Edgar Davids | juventus | CM | A+ | 1 | starter
+seriea-2002-03-lazio-dejanstankovic | Dejan Stanković | lazio | CM | A | 2 | starter
+seriea-2002-03-milan-clarenceseedorf | Clarence Seedorf | milan | CM | A | 3 | starter
+seriea-2002-03-milan-gennarogattuso | Gennaro Gattuso | milan | CM | A- | 4 | starter
+seriea-2002-03-brescia-stephenappiah | Stephen Appiah | brescia | CM | A- | 5 | starter
+seriea-2002-03-parma-sabrilamouchi | Sabri Lamouchi | parma | CM | B+ | 6 | starter
+seriea-2002-03-udinese-giampieropinzi | Giampiero Pinzi | udinese | CM | B+ | 7 | starter
+seriea-2002-03-lazio-diegosimeone | Diego Simeone | lazio | CM | B+ | 8 | backup
+seriea-2002-03-roma-franciscolima | Francisco Lima | roma | CM | B+ | 9 | starter
+seriea-2002-03-roma-olivierdacourt | Olivier Dacourt | roma | CM | B+ | 10 | backup
+seriea-2002-03-parma-emanuelefilippini | Emanuele Filippini | parma | CM | B+ | 11 | starter
+seriea-2002-03-perugia-giovannitedesco | Giovanni Tedesco | perugia | CM | B+ | 12 | starter
+seriea-2002-03-inter-emrebelozoglu | Emre Belözoğlu | inter | CM | B+ | 13 | starter
+seriea-2002-03-milan-massimoambrosini | Massimo Ambrosini | milan | CM | B | 14 | backup
+seriea-2002-03-parma-matteobrighi | Matteo Brighi | parma | CM | B | 15 | backup
+seriea-2002-03-juventus-antonioconte | Antonio Conte | juventus | CM | B | 16 | backup
+seriea-2002-03-perugia-christianobodo | Christian Obodo | perugia | CM | B | 17 | starter
+seriea-2002-03-perugia-massimilianofusani | Massimiliano Fusani | perugia | CM | C+ | 18 | backup
+seriea-2002-03-roma-francescototti | Francesco Totti | roma | CAM | S | 1 | starter
+seriea-2002-03-brescia-robertobaggio | Roberto Baggio | brescia | CAM | A+ | 2 | starter
+seriea-2002-03-inter-alvarorecoba | Álvaro Recoba | inter | CAM | A | 3 | starter
+seriea-2002-03-milan-ruicosta | Rui Costa | milan | CAM | A- | 4 | starter
+seriea-2002-03-milan-rivaldo | Rivaldo | milan | CAM | B+ | 5 | backup
+seriea-2002-03-inter-domenicomorfeo | Domenico Morfeo | inter | CAM | B- | 6 | backup
+seriea-2002-03-juventus-pavelnedved | Pavel Nedvěd | juventus | LW | S | 1 | starter
+seriea-2002-03-lazio-cesar | César | lazio | LW | B+ | 2 | starter
+seriea-2002-03-milan-serginho | Serginho | milan | LW | B+ | 3 | backup
+seriea-2002-03-brescia-jonathanbachini | Jonathan Bachini | brescia | LW | B | 4 | backup
+seriea-2002-03-udinese-giuseppegemiti | Giuseppe Gemiti | udinese | LW | B- | 5 | backup
+seriea-2002-03-lazio-stefanofiore | Stefano Fiore | lazio | RW | A- | 1 | starter
+seriea-2002-03-juventus-maurocamoranesi | Mauro Camoranesi | juventus | RW | A- | 2 | starter
+seriea-2002-03-parma-hidetoshinakata | Hidetoshi Nakata | parma | RW | A- | 3 | starter
+seriea-2002-03-udinese-martinjrgensen | Martin Jørgensen | udinese | RW | B+ | 4 | starter
+seriea-2002-03-inter-sergioconceicao | Sérgio Conceição | inter | RW | B | 5 | backup
+seriea-2002-03-lazio-lucascastroman | Lucas Castromán | lazio | RW | C+ | 6 | backup
+seriea-2002-03-inter-christianvieri | Christian Vieri | inter | ST | S | 1 | starter
+seriea-2002-03-juventus-alessandrodelpiero | Alessandro Del Piero | juventus | ST | A+ | 2 | starter
+seriea-2002-03-parma-adrianmutu | Adrian Mutu | parma | ST | A+ | 3 | starter
+seriea-2002-03-lazio-claudiolopez | Claudio López | lazio | ST | A+ | 4 | starter
+seriea-2002-03-milan-filippoinzaghi | Filippo Inzaghi | milan | ST | A+ | 5 | starter
+seriea-2002-03-juventus-davidtrezeguet | David Trezeguet | juventus | ST | A | 6 | starter
+seriea-2002-03-inter-hernancrespo | Hernán Crespo | inter | ST | A | 7 | starter
+seriea-2002-03-parma-adriano | Adriano | parma | ST | A | 8 | starter
+seriea-2002-03-milan-andriyshevchenko | Andriy Shevchenko | milan | ST | A- | 9 | starter
+seriea-2002-03-roma-vincenzomontella | Vincenzo Montella | roma | ST | A- | 10 | starter
+seriea-2002-03-perugia-fabriziomiccoli | Fabrizio Miccoli | perugia | ST | A- | 11 | starter
+seriea-2002-03-roma-antoniocassano | Antonio Cassano | roma | ST | B+ | 12 | starter
+seriea-2002-03-juventus-marcodivaio | Marco Di Vaio | juventus | ST | B+ | 13 | backup
+seriea-2002-03-lazio-bernardocorradi | Bernardo Corradi | lazio | ST | B+ | 14 | starter
+seriea-2002-03-udinese-robertomuzzi | Roberto Muzzi | udinese | ST | B+ | 15 | starter
+seriea-2002-03-brescia-lucatoni | Luca Toni | brescia | ST | B | 16 | starter
+seriea-2002-03-roma-marcodelvecchio | Marco Delvecchio | roma | ST | B | 17 | backup
+seriea-2002-03-udinese-vincenzoiaquinta | Vincenzo Iaquinta | udinese | ST | B | 18 | starter
+seriea-2002-03-perugia-zisisvryzas | Zisis Vryzas | perugia | ST | B | 19 | starter
+seriea-2002-03-brescia-iglitare | Igli Tare | brescia | ST | B | 20 | starter
+seriea-2002-03-inter-gabrielbatistuta | Gabriel Batistuta | inter | ST | B- | 21 | backup
+seriea-2002-03-milan-jondahltomasson | Jon Dahl Tomasson | milan | ST | B- | 22 | backup
+seriea-2002-03-lazio-simoneinzaghi | Simone Inzaghi | lazio | ST | B- | 23 | backup
+seriea-2002-03-parma-albertogilardino | Alberto Gilardino | parma | ST | C+ | 24 | backup
+seriea-2002-03-udinese-carstenjancker | Carsten Jancker | udinese | ST | C+ | 25 | backup
+seriea-2002-03-perugia-andreacaracciolo | Andrea Caracciolo | perugia | ST | C+ | 26 | backup
+=== CHANGES (ID | name | old position/tier/rank/role -> final position/tier/rank/role) ===
+seriea-2002-03-inter-francescotoldo | Francesco Toldo | GK/A/4/starter -> GK/A+/2/starter
+seriea-2002-03-milan-dida | Dida | GK/A+/2/starter -> GK/A+/3/starter
+seriea-2002-03-parma-sebastienfrey | Sébastien Frey | GK/A/3/starter -> GK/A/4/starter
+seriea-2002-03-udinese-morgandesanctis | Morgan De Sanctis | GK/A-/6/starter -> GK/B+/6/starter
+seriea-2002-03-roma-francescoantonioli | Francesco Antonioli | GK/B+/10/backup -> GK/B+/8/backup
+seriea-2002-03-roma-ivanpelizzoli | Ivan Pelizzoli | GK/B+/9/starter -> GK/B/9/starter
+seriea-2002-03-perugia-zeljkokalac | Željko Kalac | GK/B+/8/starter -> GK/B/10/starter
+seriea-2002-03-milan-christianabbiati | Christian Abbiati | GK/B-/15/backup -> GK/B/11/backup
+seriea-2002-03-juventus-antoniochimenti | Antonio Chimenti | GK/B-/16/backup -> GK/B-/12/backup
+seriea-2002-03-lazio-lucamarchegiani | Luca Marchegiani | GK/B-/14/backup -> GK/C+/13/backup
+seriea-2002-03-perugia-sebastianorossi | Sebastiano Rossi | GK/B/11/backup -> GK/C+/14/backup
+seriea-2002-03-inter-albertofontana | Alberto Fontana | GK/B/12/backup -> GK/C/15/backup
+seriea-2002-03-brescia-davidemicillo | Davide Micillo | GK/B-/13/backup -> GK/C/16/backup
+seriea-2002-03-milan-paolomaldini | Paolo Maldini | CB/A+/3/starter -> CB/A+/2/starter
+seriea-2002-03-inter-fabiocannavaro | Fabio Cannavaro | CB/A/5/starter -> CB/A+/3/starter
+seriea-2002-03-roma-waltersamuel | Walter Samuel | CB/A+/2/starter -> CB/A+/4/starter
+seriea-2002-03-lazio-jaapstam | Jaap Stam | CB/A/4/starter -> CB/A+/5/starter
+seriea-2002-03-juventus-ciroferrara | Ciro Ferrara | CB/A-/8/starter -> CB/A-/7/starter
+seriea-2002-03-juventus-paolomontero | Paolo Montero | CB/A-/10/starter -> CB/A-/8/starter
+seriea-2002-03-inter-marcomaterazzi | Marco Materazzi | CB/B+/24/backup -> CB/A-/9/backup
+seriea-2002-03-udinese-robertosensini | Roberto Sensini | CB/A-/7/starter -> CB/A-/10/starter
+seriea-2002-03-lazio-sinisamihajlovic | Siniša Mihajlović | CB/A-/9/starter -> CB/A-/11/starter
+seriea-2002-03-roma-christianpanucci | Christian Panucci | CB/B+/17/starter -> CB/A-/12/starter
+seriea-2002-03-parma-matteoferrari | Matteo Ferrari | CB/B+/14/starter -> CB/B+/13/starter
+seriea-2002-03-juventus-markiuliano | Mark Iuliano | CB/B+/22/backup -> CB/B+/14/backup
+seriea-2002-03-perugia-marcodiloreto | Marco Di Loreto | CB/B+/13/starter -> CB/B+/15/starter
+seriea-2002-03-brescia-fabiopetruzzi | Fabio Petruzzi | CB/B+/15/starter -> CB/B+/16/starter
+seriea-2002-03-brescia-gilbertomartinez | Gilberto Martínez | CB/B+/11/starter -> CB/B+/17/starter
+seriea-2002-03-lazio-fernandocouto | Fernando Couto | CB/B/26/backup -> CB/B+/18/backup
+seriea-2002-03-udinese-valeriobertotto | Valerio Bertotto | CB/B+/20/starter -> CB/B+/19/starter
+seriea-2002-03-brescia-dariodainelli | Dario Dainelli | CB/B+/19/starter -> CB/B/20/starter
+seriea-2002-03-udinese-perkrldrup | Per Krøldrup | CB/B+/18/starter -> CB/B/21/starter
+seriea-2002-03-perugia-mauromilanese | Mauro Milanese | CB/B+/16/starter -> CB/B/22/starter
+seriea-2002-03-roma-jonathanzebina | Jonathan Zebina | CB/B+/23/starter -> CB/B/23/starter
+seriea-2002-03-milan-alessandrocostacurta | Alessandro Costacurta | CB/B/28/backup -> CB/B/24/backup
+seriea-2002-03-parma-giuseppecardone | Giuseppe Cardone | CB/B/27/backup -> CB/B/25/starter
+seriea-2002-03-udinese-thomasmanfredini | Thomas Manfredini | CB/B+/21/backup -> CB/B/26/backup
+seriea-2002-03-perugia-rahmanrezaei | Rahman Rezaei | CB/B/29/backup -> CB/B/27/backup
+seriea-2002-03-roma-aldair | Aldair | CB/B-/30/backup -> CB/B-/29/backup
+seriea-2002-03-perugia-seansogliano | Sean Sogliano | CB/B/25/starter -> CB/B-/30/starter
+seriea-2002-03-brescia-fabiobilica | Fábio Bilica | CB/B-/31/backup -> CB/C+/31/backup
+seriea-2002-03-juventus-gianlucazambrotta | Gianluca Zambrotta | LB/A/1/starter -> LB/A+/1/starter
+seriea-2002-03-udinese-marekjankulovski | Marek Jankulovski | LB/A-/6/starter -> LB/A-/2/starter
+seriea-2002-03-roma-vincentcandela | Vincent Candela | LB/A-/5/starter -> LB/A-/3/starter
+seriea-2002-03-perugia-fabiogrosso | Fabio Grosso | LB/A-/2/starter -> LB/A-/5/starter
+seriea-2002-03-lazio-giuseppefavalli | Giuseppe Favalli | LB/A-/3/starter -> LB/B+/6/starter
+seriea-2002-03-parma-junior | Júnior | LB/B+/8/starter -> LB/B+/7/starter
+seriea-2002-03-inter-francescococo | Francesco Coco | LB/B+/9/starter -> LB/B/8/starter
+seriea-2002-03-brescia-anthonyseric | Anthony Šerić | LB/B+/7/starter -> LB/B/9/starter
+seriea-2002-03-juventus-gianlucapessotto | Gianluca Pessotto | LB/B/12/backup -> LB/B/10/backup
+seriea-2002-03-udinese-mirkopieri | Mirko Pieri | LB/B/10/backup -> LB/B/11/backup
+seriea-2002-03-inter-giovannipasquale | Giovanni Pasquale | LB/B/11/backup -> LB/B-/12/backup
+seriea-2002-03-brescia-marcopisano | Marco Pisano | LB/B-/13/backup -> LB/C+/13/backup
+seriea-2002-03-juventus-lilianthuram | Lilian Thuram | RB/A/3/starter -> RB/A+/2/starter
+seriea-2002-03-roma-cafu | Cafú | RB/A-/5/starter -> RB/A/3/starter
+seriea-2002-03-perugia-zemaria | Zé Maria | RB/A/2/starter -> RB/A/4/starter
+seriea-2002-03-milan-dariosimic | Dario Šimić | RB/A-/4/starter -> RB/B+/5/starter
+seriea-2002-03-lazio-massimooddo | Massimo Oddo | RB/A-/6/starter -> RB/B+/6/starter
+seriea-2002-03-parma-danielebonera | Daniele Bonera | CB/B+/12/starter -> RB/B+/7/starter
+seriea-2002-03-lazio-paolonegro | Paolo Negro | RB/B/9/backup -> RB/B+/8/backup
+seriea-2002-03-brescia-antoniofilippini | Antonio Filippini | RB/B+/7/starter -> RB/B/9/starter
+seriea-2002-03-udinese-albertovalentim | Alberto Valentim | RB/B/8/starter -> RB/B/10/starter
+seriea-2002-03-parma-antoniobenarrivo | Antonio Benarrivo | RB/B/10/starter -> RB/B-/12/backup
+seriea-2002-03-milan-andreapirlo | Andrea Pirlo | DM/A/3/starter -> DM/A+/2/starter
+seriea-2002-03-udinese-davidpizarro | David Pizarro | DM/A/2/starter -> DM/A/3/starter
+seriea-2002-03-inter-luigidibiagio | Luigi Di Biagio | DM/B+/8/starter -> DM/A-/5/starter
+seriea-2002-03-inter-cristianozanetti | Cristiano Zanetti | CM/B+/15/starter -> DM/B+/6/starter
+seriea-2002-03-lazio-giulianogiannichedda | Giuliano Giannichedda | DM/B+/9/starter -> DM/B+/7/starter
+seriea-2002-03-brescia-matuzalem | Matuzalém | DM/B+/5/starter -> DM/B+/8/starter
+seriea-2002-03-perugia-manueleblasi | Manuele Blasi | DM/B+/6/starter -> DM/B+/9/starter
+seriea-2002-03-parma-simonebarone | Simone Barone | DM/B+/7/starter -> DM/B/10/starter
+seriea-2002-03-lazio-fabioliverani | Fabio Liverani | DM/B+/10/backup -> DM/B/11/backup
+seriea-2002-03-inter-matiasalmeyda | Matías Almeyda | CM/B/19/backup -> DM/B/12/backup
+seriea-2002-03-brescia-pepguardiola | Pep Guardiola | CM/B/18/backup -> DM/B/13/backup
+seriea-2002-03-lazio-dejanstankovic | Dejan Stanković | RW/A/1/starter -> CM/A/2/starter
+seriea-2002-03-milan-gennarogattuso | Gennaro Gattuso | CM/B/17/starter -> CM/A-/4/starter
+seriea-2002-03-brescia-stephenappiah | Stephen Appiah | CM/A-/4/starter -> CM/A-/5/starter
+seriea-2002-03-parma-sabrilamouchi | Sabri Lamouchi | CM/B+/7/starter -> CM/B+/6/starter
+seriea-2002-03-udinese-giampieropinzi | Giampiero Pinzi | CM/A-/5/starter -> CM/B+/7/starter
+seriea-2002-03-lazio-diegosimeone | Diego Simeone | CM/B+/13/backup -> CM/B+/8/backup
+seriea-2002-03-roma-franciscolima | Francisco Lima | CM/B+/8/starter -> CM/B+/9/starter
+seriea-2002-03-roma-olivierdacourt | Olivier Dacourt | CM/B+/14/backup -> CM/B+/10/backup
+seriea-2002-03-parma-emanuelefilippini | Emanuele Filippini | CM/B+/6/starter -> CM/B+/11/starter
+seriea-2002-03-perugia-giovannitedesco | Giovanni Tedesco | CM/B+/9/starter -> CM/B+/12/starter
+seriea-2002-03-inter-emrebelozoglu | Emre Belözoğlu | CM/B+/11/starter -> CM/B+/13/starter
+seriea-2002-03-milan-massimoambrosini | Massimo Ambrosini | CM/B-/21/backup -> CM/B/14/backup
+seriea-2002-03-parma-matteobrighi | Matteo Brighi | CM/B/20/backup -> CM/B/15/backup
+seriea-2002-03-juventus-antonioconte | Antonio Conte | CM/B+/16/backup -> CM/B/16/backup
+seriea-2002-03-perugia-christianobodo | Christian Obodo | CM/B+/12/starter -> CM/B/17/starter
+seriea-2002-03-perugia-massimilianofusani | Massimiliano Fusani | CM/B-/22/backup -> CM/C+/18/backup
+seriea-2002-03-milan-ruicosta | Rui Costa | CAM/A-/5/starter -> CAM/A-/4/starter
+seriea-2002-03-milan-rivaldo | Rivaldo | CAM/B+/6/backup -> CAM/B+/5/backup
+seriea-2002-03-inter-domenicomorfeo | Domenico Morfeo | CAM/B-/7/backup -> CAM/B-/6/backup
+seriea-2002-03-lazio-cesar | César | LW/B/3/starter -> LW/B+/2/starter
+seriea-2002-03-milan-serginho | Serginho | LW/B+/2/backup -> LW/B+/3/backup
+seriea-2002-03-brescia-jonathanbachini | Jonathan Bachini | RW/B/4/backup -> LW/B/4/backup
+seriea-2002-03-udinese-giuseppegemiti | Giuseppe Gemiti | LW/B-/4/backup -> LW/B-/5/backup
+seriea-2002-03-lazio-stefanofiore | Stefano Fiore | CM/A/2/starter -> RW/A-/1/starter
+seriea-2002-03-parma-hidetoshinakata | Hidetoshi Nakata | CAM/A-/4/starter -> RW/A-/3/starter
+seriea-2002-03-udinese-martinjrgensen | Martin Jørgensen | CM/B+/10/starter -> RW/B+/4/starter
+seriea-2002-03-inter-sergioconceicao | Sérgio Conceição | RW/B+/3/backup -> RW/B/5/backup
+seriea-2002-03-lazio-lucascastroman | Lucas Castromán | RW/C+/5/backup -> RW/C+/6/backup
+seriea-2002-03-juventus-alessandrodelpiero | Alessandro Del Piero | ST/A+/6/starter -> ST/A+/2/starter
+seriea-2002-03-parma-adrianmutu | Adrian Mutu | ST/S/2/starter -> ST/A+/3/starter
+seriea-2002-03-lazio-claudiolopez | Claudio López | ST/S/3/starter -> ST/A+/4/starter
+seriea-2002-03-juventus-davidtrezeguet | David Trezeguet | ST/A-/10/starter -> ST/A/6/starter
+seriea-2002-03-parma-adriano | Adriano | ST/A+/4/starter -> ST/A/8/starter
+seriea-2002-03-milan-andriyshevchenko | Andriy Shevchenko | ST/B+/16/starter -> ST/A-/9/starter
+seriea-2002-03-roma-vincenzomontella | Vincenzo Montella | ST/B+/14/starter -> ST/A-/10/starter
+seriea-2002-03-perugia-fabriziomiccoli | Fabrizio Miccoli | ST/A-/8/starter -> ST/A-/11/starter
+seriea-2002-03-roma-antoniocassano | Antonio Cassano | ST/A-/9/starter -> ST/B+/12/starter
+seriea-2002-03-juventus-marcodivaio | Marco Di Vaio | ST/B/19/backup -> ST/B+/13/backup
+seriea-2002-03-lazio-bernardocorradi | Bernardo Corradi | ST/B+/11/starter -> ST/B+/14/starter
+seriea-2002-03-udinese-robertomuzzi | Roberto Muzzi | ST/B+/12/starter -> ST/B+/15/starter
+seriea-2002-03-brescia-lucatoni | Luca Toni | ST/B-/23/starter -> ST/B/16/starter
+seriea-2002-03-roma-marcodelvecchio | Marco Delvecchio | ST/B/20/backup -> ST/B/17/backup
+seriea-2002-03-udinese-vincenzoiaquinta | Vincenzo Iaquinta | ST/B+/17/starter -> ST/B/18/starter
+seriea-2002-03-perugia-zisisvryzas | Zisis Vryzas | ST/B+/13/starter -> ST/B/19/starter
+seriea-2002-03-brescia-iglitare | Igli Tare | ST/B+/15/starter -> ST/B/20/starter
+seriea-2002-03-inter-gabrielbatistuta | Gabriel Batistuta | ST/B-/24/backup -> ST/B-/21/backup
+seriea-2002-03-milan-jondahltomasson | Jon Dahl Tomasson | ST/B+/18/backup -> ST/B-/22/backup
+seriea-2002-03-lazio-simoneinzaghi | Simone Inzaghi | ST/B-/25/backup -> ST/B-/23/backup
+seriea-2002-03-parma-albertogilardino | Alberto Gilardino | ST/C+/26/backup -> ST/C+/24/backup
+seriea-2002-03-udinese-carstenjancker | Carsten Jancker | ST/B/21/backup -> ST/C+/25/backup
+seriea-2002-03-perugia-andreacaracciolo | Andrea Caracciolo | ST/B/22/backup -> ST/C+/26/backup
+=== POSITION / TACTICAL SLOT REVISIONS ===
+Bonera CB→RB: 12월/3월/4월 사례에서 우측 풀백, 중앙수비도 수행. Benarrivo RB backup, Cardone CB starter(후반기 주전)로 조정; Paolo Cannavaro CB backup 추가(전반기 중앙수비 로테이션).
+Cristiano Zanetti, Almeyda CM→DM: 수비형 중앙 역할; Di Biagio와 2중원/3중원 기능 구분. Guardiola CM→DM: 후방 레지스타. 등록 주 포지션과 선발 전술 슬롯은 분리, DM+CM 결합 배치 가능.
+Stanković RW→CM, Fiore CM→RW: 2003-03-21 Eurosport, 2002-10-27 Lazio-Roma에서 우측 Fiore, 중앙 Stanković 명시. Stanković의 왼쪽/우측 활용은 보조 역할.
+Bachini RW→LW: 왼쪽 미드필더 및 안쪽 지원. Nakata CAM→RW: Parma 4-4-2의 우측 미드필더 및 안쪽 플레이메이커; 4-3-1-2의 CAM은 보조 역할.
+Jørgensen CM→RW: Jankulovski의 반대 측면 공격 역할; 3-4-3에서 좌우 전환 가능. Nedvěd LW 유지: 2003 UEFA 기사에서 좌측 출발·자유 이동 명시. Stam CB 유지(우측 풀백 겸용, Lazio에서는 많은 RB 경기; 시즌 주역할 빈도 전수 확인 불가). Zambrotta LB 유지(시즌 중 좌측 수비 전환 및 이전 측면 기여 포함). Zé Maria/Grosso/Jankulovski/Antonio Filippini 등 윙백은 사이트 기존 LB/RB 분류로 평가, 풀백/윙백 구별을 전술 역할에 병기.
+=== ADD (new candidate data) ===
+{"id":"seriea-2002-03-parma-paolocannavaro","name":"Paolo Cannavaro","nameKo":"파올로 칸나바로","nameOriginal":"Paolo Cannavaro","originalName":"Paolo Cannavaro","born":"1981-06-26","club":"parma","clubId":"parma","clubName":"Parma AC","clubNameOriginal":"Parma Associazione Calcio","position":"CB","originalTacticalRole":"CB","role":"backup","starts":9,"leagueStarts":9,"leagueAppearances":14,"leagueMinutes":915,"leagueGoals":0,"leagueAssists":0,"statsScope":"Serie A league matches only, 2002-03","sources":["https://www.bdfutbol.com/en/j/j96225.html","https://fbref.com/en/players/46ed55b6/all_comps/Paolo-Cannavaro-Stats---All-Competitions","https://www.rsssf.org/players/pcannavarodata.html","https://parma1913.com/tabellino_storia.php?id1=16030&id2=16036"],"threeSeasonReview":{"records":{"2002-03":{"club":"Parma","appearances":14,"starts":9,"minutes":915,"goals":0,"assists":0},"2001-02":{"club":"Hellas Verona","appearances":24,"starts":23,"minutes":2101,"goals":1,"assists":2},"2000-01":{"club":"Parma","appearances":null}}},"identifiers":{"fbref":"46ed55b6","bdfutbol":"96225"},"tierReason":"베로나 24경기 주전 경험은 긍정적이나 파르마 9선발의 제한적 역할을 60%로 반영; 후대 명성 미반영.","tier":"B-","rank":28,"review":"final","evaluationStatus":"final","rankStatus":"final"}
+Paolo Cannavaro는 파르마의 실제 중앙수비 로테이션으로 보네라 RB 재분류에 따른 명백한 누락. 신규 source ID는 기존 팀/이름 규칙으로 확정; player-master 기존 동일인과 연결, 중복 신원 생성 금지. 2000-01 확인되지 않은 값 null 유지. 제외 없음. 기존 후보는 전원 실제 평가.
+=== MANAGERS ===
+m-club-b86076b00f339a62 | Roberto Mancini | lazio | 34 matches | old A+/2 -> S/1 | bestManager=true | 핵심 네스타·크레스포 이탈 및 Cirio 임금 위기에도 60점 4위, 4패, 피오레·스탄코비치·세자르와 투톱의 4-4-2 전술 재구성. 기대 대비 가장 큰 성과.
+m-fjelstul-225 | Marcello Lippi | juventus | 34 matches | old S/1 -> A+/2 | bestManager=false | 72점 1위, 64득점 29실점. 네드베드 자유 역할과 측면·중원 균형, 부상 공격수 대체 운영. 강한 기존 선수단 기대치를 고려해 2위.
+m-club-77d65880ec332c35 | Luciano Spalletti | udinese | 34 matches | old A/4 -> A+/3 | bestManager=false | 전년 14위에서 56점 6위; 대규모 보강 없이 3-5-2 및 피사로 레지스타, 양 측면 활용. 마지막 7경기 5승 2무.
+m-fjelstul-334 | Cesare Prandelli | parma | 34 matches | old A+/3 -> A+/4 | bestManager=false | 주축 이탈 후 젊은 선수단으로 56점 5위. 무투·아드리아누 투톱, 나카타의 측면/안쪽 역할과 유연한 4-4-2/4-3-1-2.
+m-fjelstul-088 | Héctor Cúper | inter | 34 matches | old A/5 -> A/5 | bestManager=false | 65점 2위, 64득점. 비에리 중심 공격과 조직적인 4-4-2, 다만 주요 공격수 부상 및 38실점, 우승 경쟁 지속성 한계.
+m-club-c00fa57f15411785 | Carlo Ancelotti | milan | 34 matches | old A-/6 -> A/6 | bestManager=false | 61점 3위, 30실점. 피를로 레지스타와 가투소·세도르프·루이 코스타의 중원 재구성. 국내 리그 후반 기복으로 우승권 대비 부족, 컵 성적 미가산.
+m-seriea-carlo-mazzone | Carlo Mazzone | brescia | 34 matches | old B+/7 -> B+/7 | bestManager=false | 42점 9위, 38실점. 바조의 창의성과 아피아·마투잘렘, 3백·윙백을 활용한 안정적인 중위권 운영.
+m-seriea-serse-cosmi | Serse Cosmi | perugia | 34 matches | old B+/8 -> B+/8 | bestManager=false | 42점 10위. 3-5-2 그로소·제 마리아 윙백과 미콜리의 창의성. 제한된 선수층으로 중위권 유지, 48실점 한계.
+m-fjelstul-071 | Fabio Capello | roma | 34 matches | old B-/9 -> B-/9 | bestManager=false | 49점 8위, 46실점. 토티와 공격 자원 활용에도 전년 준우승 전력 대비 큰 성적 하락, 수비 안정성과 일관성 부족.
+감독 통합 유지 4, 변경 5; 시즌 평가 신규 9. Best Manager: m-club-b86076b00f339a62 Roberto Mancini S rank 1. World Manager 변경 금지.
+=== BEST XI ===
+대표 포메이션: 4-3-1-2 (당시 밀란·인테르·파르마가 활용한 다이아몬드/좁은 중원; 4-4-2 역시 널리 사용. 리그 전체 빈도 최다라고 주장하지 않음). RCB/LCB, RCM/LCM, SS는 전술 슬롯; 실제 저장용 position은 CB,CM,ST의 허용 값에 맞추고 displayPosition에 전술 슬롯을 기재. LW Nedvěd는 왼쪽 중앙 자유 역할로 배치. Totti와 두 공격수 연결, Emerson 균형·Davids 압박, Zambrotta와 Zanetti 폭 확보.
+GK | seriea-2002-03-juventus-gianluigibuffon | Gianluigi Buffon | primary GK | S rank 1
+RB | seriea-2002-03-inter-javierzanetti | Javier Zanetti | primary RB | A+ rank 1
+RCB | seriea-2002-03-milan-alessandronesta | Alessandro Nesta | primary CB | S rank 1
+LCB | seriea-2002-03-milan-paolomaldini | Paolo Maldini | primary CB | A+ rank 2
+LB | seriea-2002-03-juventus-gianlucazambrotta | Gianluca Zambrotta | primary LB | A+ rank 1
+DM | seriea-2002-03-roma-emerson | Emerson | primary DM | A+ rank 1
+RCM | seriea-2002-03-juventus-edgardavids | Edgar Davids | primary CM | A+ rank 1
+LCM | seriea-2002-03-juventus-pavelnedved | Pavel Nedvěd | primary LW | S rank 1
+CAM | seriea-2002-03-roma-francescototti | Francesco Totti | primary CAM | S rank 1
+SS | seriea-2002-03-juventus-alessandrodelpiero | Alessandro Del Piero | primary ST | A+ rank 2
+ST | seriea-2002-03-inter-christianvieri | Christian Vieri | primary ST | S rank 1
+선정 근거: 부폰·네스타·말디니 수비 중심, 사네티/튀람 모두 A+이나 사네티의 34경기 가용성과 공수 균형 선택. 잠브로타 좌측 전환. 에메르송은 3시즌 수비·배급 지속성으로 피를로보다 우선; 다비즈는 압박과 탈압박, 네드베드는 좌측 자유 역할. 토티 CAM, 비에리 최전방, 델 피에로 세 시즌 득점·창조성으로 SS. 무투는 Gazzetta 시즌 최우수 평균 평가 및 31경기 18골, 강력한 대안이나 이전 2시즌 포함 델 피에로를 근소하게 앞세움. 11명 중복 없음.
+=== COMPETITION TOP CLASS / WORLD SOURCE ELIGIBILITY ===
+최종 Top Class 55, 기존 55; 신규 자격 6, 제외 자격 6. World Collection 후보 자격은 source-level A- 이상만 변경; 다른 대회의 자격을 보존하고 전체 World Class/Best XI/Hall of Fame/rank/tier 값은 유지. 기존 world identity 일치 또는 aliases로 연결하고, 없으면 독립 World 평가 대기 후보로 등록. World 후보 자체의 자동 등급 부여·삭제 금지.
+신규 진입:
+seriea-2002-03-inter-marcomaterazzi | Marco Materazzi | B+ -> A- | world-marcomaterazzi-1973-08-19
+seriea-2002-03-roma-christianpanucci | Christian Panucci | B+ -> A- | world-christianpanucci-1973-04-12
+seriea-2002-03-inter-luigidibiagio | Luigi Di Biagio | B+ -> A- | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-gennarogattuso | Gennaro Gattuso | B -> A- | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-andriyshevchenko | Andriy Shevchenko | B+ -> A- | world-andriyshevchenko-1976-09-29
+seriea-2002-03-roma-vincenzomontella | Vincenzo Montella | B+ -> A- | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+자격 이탈:
+seriea-2002-03-udinese-morgandesanctis | Morgan De Sanctis | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-lazio-giuseppefavalli | Giuseppe Favalli | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-dariosimic | Dario Šimić | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-lazio-massimooddo | Massimo Oddo | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-udinese-giampieropinzi | Giampiero Pinzi | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-roma-antoniocassano | Antonio Cassano | A- -> B+ | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+최종 자격 전원:
+seriea-2002-03-juventus-gianluigibuffon | GK S/1 | world-gianluigibuffon-1978-01-28
+seriea-2002-03-inter-francescotoldo | GK A+/2 | world-francescotoldo-1971-12-02
+seriea-2002-03-milan-dida | GK A+/3 | world-dida-1973-10-07
+seriea-2002-03-parma-sebastienfrey | GK A/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-lazio-angeloperuzzi | GK A/5 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-alessandronesta | CB S/1 | world-alessandronesta-1976-03-19
+seriea-2002-03-milan-paolomaldini | CB A+/2 | world-paolomaldini-1968-06-26
+seriea-2002-03-inter-fabiocannavaro | CB A+/3 | world-fabiocannavaro-1973-09-13
+seriea-2002-03-roma-waltersamuel | CB A+/4 | world-waltersamuel-1978-03-23
+seriea-2002-03-lazio-jaapstam | CB A+/5 | world-jaapstam-1972-07-17
+seriea-2002-03-inter-ivancordoba | CB A/6 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-juventus-ciroferrara | CB A-/7 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-juventus-paolomontero | CB A-/8 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-inter-marcomaterazzi | CB A-/9 | world-marcomaterazzi-1973-08-19
+seriea-2002-03-udinese-robertosensini | CB A-/10 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-lazio-sinisamihajlovic | CB A-/11 | world-sinisamihajlovic-1969-02-20
+seriea-2002-03-roma-christianpanucci | CB A-/12 | world-christianpanucci-1973-04-12
+seriea-2002-03-juventus-gianlucazambrotta | LB A+/1 | world-gianlucazambrotta-1977-02-19
+seriea-2002-03-udinese-marekjankulovski | LB A-/2 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-roma-vincentcandela | LB A-/3 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-kakhakaladze | LB A-/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-perugia-fabiogrosso | LB A-/5 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-inter-javierzanetti | RB A+/1 | world-javierzanetti-1973-08-10
+seriea-2002-03-juventus-lilianthuram | RB A+/2 | world-lilianthuram-1972-01-01
+seriea-2002-03-roma-cafu | RB A/3 | world-cafu-1970-06-07
+seriea-2002-03-perugia-zemaria | RB A/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-roma-emerson | DM A+/1 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-andreapirlo | DM A+/2 | world-andreapirlo-1979-05-19
+seriea-2002-03-udinese-davidpizarro | DM A/3 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-juventus-alessiotacchinardi | DM A-/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-inter-luigidibiagio | DM A-/5 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-juventus-edgardavids | CM A+/1 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-lazio-dejanstankovic | CM A/2 | world-dejanstankovic-1978-09-11
+seriea-2002-03-milan-clarenceseedorf | CM A/3 | world-clarenceseedorf-1976-04-01
+seriea-2002-03-milan-gennarogattuso | CM A-/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-brescia-stephenappiah | CM A-/5 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-roma-francescototti | CAM S/1 | world-francescototti-1976-09-27
+seriea-2002-03-brescia-robertobaggio | CAM A+/2 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-inter-alvarorecoba | CAM A/3 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-ruicosta | CAM A-/4 | world-ruicosta-1972-03-29
+seriea-2002-03-juventus-pavelnedved | LW S/1 | world-pavelnedved-1972-08-30
+seriea-2002-03-lazio-stefanofiore | RW A-/1 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-juventus-maurocamoranesi | RW A-/2 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-parma-hidetoshinakata | RW A-/3 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-inter-christianvieri | ST S/1 | world-christianvieri-1973-07-12
+seriea-2002-03-juventus-alessandrodelpiero | ST A+/2 | world-alessandrodelpiero-1974-11-09
+seriea-2002-03-parma-adrianmutu | ST A+/3 | world-adrianmutu-1979-01-08
+seriea-2002-03-lazio-claudiolopez | ST A+/4 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-milan-filippoinzaghi | ST A+/5 | world-filippoinzaghi-1973-08-09
+seriea-2002-03-juventus-davidtrezeguet | ST A/6 | world-davidtrezeguet-1977-10-15
+seriea-2002-03-inter-hernancrespo | ST A/7 | world-hernancrespo-1975-07-05
+seriea-2002-03-parma-adriano | ST A/8 | world-adriano-1982-02-17
+seriea-2002-03-milan-andriyshevchenko | ST A-/9 | world-andriyshevchenko-1976-09-29
+seriea-2002-03-roma-vincenzomontella | ST A-/10 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+seriea-2002-03-perugia-fabriziomiccoli | ST A-/11 | 정확 이름+DOB 일치 없음; player-master/alias 대조 후 후보 연결
+=== 주요 독립 판단 및 자료 ===
+Buffon S: 32경기와 전 두 시즌 34경기씩, 동시대 최고 GK 평가. Toldo A+는 장기간 상위권 선방, Dida A+는 현재 시즌 발군이나 이전 두 시즌 Serie A 표본 제한. Frey와 Peruzzi A: 주전 안정성과 꾸준함. De Sanctis B+: 첫 주전 시즌 34경기, 이전 표본 제한.
+Nesta S: 라치오에서 밀란 이동 후에도 상위 수비 경기력 유지. Maldini, Cannavaro, Samuel, Stam A+: 최상위 대인 수비·읽기·리더십, 단 해당 시즌 및 이전 2년 가용성/기복 반영. Cordoba A, Ferrara/Montero/Materazzi/Sensini/Mihajlovic/Panucci A-: 역할과 경험에 가치를 두되 출전 변동 및 현재 폼 감안. Grosso A-와 Ze Maria A는 윙백의 공격·수비 복합 기여. Kaladze/Candela/Jankulovski A-; Simic B+ 안정적인 풀백, A- 기준 대비 독립적 영향력 제한.
+Nedvěd S: 2002/03 Guerin d’Oro, 29경기 및 창조성, 이전 Lazio/Juve 두 시즌 상급. Totti S: 24경기 14골, Roma 성적과 분리하여 공격 창조성과 결정력 최고급. Vieri S: 23경기 24골, 직전 25경기 22골 및 이전 27경기 18골. Del Piero A+: 24경기 16골과 이전 시즌 16골, 출전 공백 고려. Mutu A+: Gazzetta 선정 시즌 최고, 18골, 전년 Verona 12골; S는 지속 최고급 기준으로 유보. Claudio López A+: 34경기 15골과 창조, 이전 시즌 10골 및 그 전 부상 표본. Inzaghi A+: 29경기 16골, 오프볼 움직임. Trezeguet A: 전년 24골, 현재 17경기 9골의 가용성. Crespo A: 현재 18경기 7골과 Lazio 이전 득점력. Adriano A: 현재 15~16골, 초기 커리어 표본 제한. Shevchenko A-: 이전 최정상이나 이번 시즌 5골. Miccoli A-: 34경기 9골 및 공격 연결, 이전 자료 부족으로 과대평가하지 않음. Montella A-: 3시즌 득점 생산성. Cassano B+: 9골, 출전 및 역할 변동. Jancker C+: 20경기 1골, 전년 득점 감소와 현 시즌 실제 기대 미달이나 D로 과도 강등하지 않음.
+Emerson A+와 Pirlo A+: 수비 균형·후방 배급에서 탁월. 피를로는 새 레지스타 역할 27경기/9골/6도움(원본), 전년 역할/출전 차이 반영. Pizarro A: 32경기 7골, Spalletti의 후방 플레이메이커 핵심. Davids A+: 지속 압박/운반. Stanković/Seedorf A: 양방향 중원 및 기술. Gattuso/Appiah A-: 수비·활동량 및 31경기 7골 등 역할 대비 기여. Baggio A+: 32경기 12골, 2001/02 부상 속 12경기 11골 및 2000/01 Guerin d’Oro. Recoba A: 9골 9도움과 역할, 기복 고려. Rui Costa A-: 연결·창의성은 유지, 리그 득점/출전 및 이전 성과 차이. Rivaldo B+: 22경기 5골, 이전 Barcelona 활약 반영, Milan 현재 역할 제한. Fiore/Camoranesi/Nakata A-는 폭·창조성과 출전, 이전 기록 종합.
+하위권 공통 판단: 후보 GK 및 낮은 출전의 후보는 C~B-로 가용성 및 이전 역할을 반영. 이전 주전 경험 있는 Abbiati/Chimenti 등은 단순 현 출전수로 강등하지 않음. 안정적 팀 핵심·주전 B/B+, 상위권 경쟁력 A-; 수비 역할은 득점과 무관. 신인 Pasquale/Obodo/Gilardino/Caracciolo 등은 이후 명성 배제. 이전 기록 부족은 임의 수치·D 등급으로 처리하지 않음. 감독 평가 100% 해당 리그; 타 대회 성과 직접 가산 없음.
+실제 확인한 외부 URL:
+https://www.rsssf.org/tablesi/ital03.html — 순위·득점·Coppa Italia
+https://www.rsssf.org/tablesu/uic03.html — Intertoto 참가 및 Perugia 진출
+https://www.rsssf.org/tablesi/ital-ec.html — 실제 유럽 참가
+https://www.uefa.com/news-media/news/025e-0f90882b163e-57a08a7b4ce5-1000--italy-round-up-parma-and-udinese-into-uefa-cup/ — 2003 동시대 참가 확정
+https://fbref.com/en/comps/11/2002-2003/stats/2002-2003-Serie-A-Stats — 리그 기록 공통 자료 (개별 구단 전체 표 재접근 제한, 원본 출전/득점 사용)
+https://www.rsssf.org/miscellaneous/italpoy.html — Guerin d’Oro
+https://www.gazzetta.it/Foto-Gallery/calcio/fantanews/14-04-2015/i-migliori-anno-anno-2000-oggi-110451368958.shtml — Mutu 2002-03
+https://forzaitalianfootball.com/2020/06/serie-a-team-of-the-season-2002-03/amp/ — 시대 결산 상위권
+https://www.eurosport.it/calcio/campionato-italiano/2002-2003/_sto409994/story.shtml — 2003-03-21 당시 예상 선발, 포메이션 표본
+https://www.uefa.com/uefaeuropaleague/news/025a-0eaaeec2e1d5-43e1bebcb02c-1000--mancini-making-strides/ — Lazio 재정 위기와 감독
+https://www.sslazio.it/en/club/storia-del-club/storia — 위기 배경
+https://www.almanaccogiallorosso.it/2002-2003/Campionato/7Giornata/Lazio-Roma.html — Lazio 전술·선발
+https://www.uefa.com/uefachampionsleague/news/0191-0e6aab9ed308-444fc7863e72-1000--madrid-maestro-faces-czech-mate/ — Nedved 좌측 자유 역할
+https://sport.sky.it/calcio/serie-a/2020/11/13/udinese-2002-2003 — Spalletti 및 개별 선수 역할
+https://parma1913.com/Serie_A_2002-2003 — Parma 시즌·경기별 기록
+https://parma1913.com/tabellino_storia.php?id1=16030&id2=16036 — Bonera/Nakata/Paolo Cannavaro 배치
+https://www.transfermarkt.com/brescia-calcio/kader/verein/19/saison_id/2002 — Bachini 측면 신원
+https://www.transfermarkt.com/brescia-calcio_piacenza-fc/index/spielbericht/1022419 — Brescia 측면 배치
+https://www.bdfutbol.com/en/j/j96225.html — Paolo Cannavaro
+https://fbref.com/en/players/46ed55b6/all_comps/Paolo-Cannavaro-Stats---All-Competitions — 신규 후보 출전
+https://www.rsssf.org/players/pcannavarodata.html — 신규 후보 시즌별 출전
+기준 저장소 출처:
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/seriea-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/managers/seriea-2002-03.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/a0581bb45914cabb65169b83f5e9566788335aa5/data/world-index.json
+=== 수정 전담 GPT 실행 지시 ===
+1. 최신 main과 기준 SHA·확정 수정사항을 대조; ID 충돌 및 기존 변경 검증.
+2. 위 모든 확정 평가값만 반영. 선수 position별 rank 연속값, tiers, role 및 신규 후보를 확정. 기존 상세 출전 및 출처 유지. Best XI 및 meta 상태 최종화.
+3. manager evaluations와 editions, 인덱스 및 관련 후보 자격 파생 데이터 동기화.
+4. 정상 데이터 및 다른 대회·World 최종 평가 보호.
+5. 데이터 정합성·티어·순위·Best XI 11명 및 감독 9명 검증. 후보 정원은 실제 전술 슬롯 기준(등록 주 포지션과 팀 전술 슬롯 분리), 기계적 채움 금지.
+6. 테스트 수행.
+7. 커밋 및 PR 생성.
+8. main 병합.
+9. 기존 GitHub Pages 방식 배포.
+10. 실제 반영·배포 결과 및 영수증 확인. 이 보관 브랜치는 평가 원문만 저장하며 여기서는 실행하지 않음.

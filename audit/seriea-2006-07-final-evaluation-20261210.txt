@@ -1,0 +1,395 @@
+STATUS: COMPLETE
+Competition: Serie A (seriea) / season: 2006-07
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: a0581bb45914cabb65169b83f5e9566788335aa5
+실제 원본 및 수정 경로: data/seriea-2006-07.json; data/managers/seriea-2006-07.json (evaluations); data/manager-assessments.json (editions.seriea-2006-07); data/world-index.json (sourceEligibilityByCompetition 및 meta.pendingCompetitionCandidateSync만); data/player-master.json 및 data/players/ 파생 색인 (기존 identity/빌드 규칙에 따른 추가·동기화만). data/manager-master.json은 신원 확인용이며 기존 identity 변경 없음. World 통합 평가와 world-candidate-ratings.json.gz, Hall of Fame, 타 시즌·대회 변경 금지.
+기존 후보 140명 전수 검토; 신규 6명 평가; 제외 1명(검토 완료); 최종 적격 선수 145명 / 평가 완료 145명 / 미평가 0. 기존 유지(티어·포지션·순위 모두 동일) 30 / 변경 109 / 추가 6 / 제외 1. 감독 적격 8 / 평가 완료 8 / 미평가 0 / 감독 경기 파일 evaluations 신규 8 / 통합 기존값 대조 완료, 단기 제외 2명. 적격 구단 inter, roma, lazio, milan (UCL), palermo, fiorentina, empoli (UEFA Cup), sampdoria (Intertoto→UEFA Cup). 기존 구단 및 승점 삭감 보존.
+평가 방식: 2006-07/2005-06/2004-05 60/30/10의 정성 가중. 경기력/포지션 기록/전술 기여/동시대 평가/꾸준함 30/25/20/15/10. 기존 후보별 출전·선발·분·골 및 확보된 이전 시즌 기록을 확인하고 독립 순위를 부여. 이전 기록 불완전 선수는 알려진 당시 역할·경력의 정성 판단으로 보완; 개인 경기별 평점 전수 확인 또는 모든 이전 시즌 수치 검증은 수행하지 않았음. Fantacalcio 보조 집계의 P는 평가된 경기 수와 차이가 있어 출전 수에 직접 사용하지 않음. 2004-05 보조 평점 페이지 원문 접근 실패; 해당 시즌 기존 기록과 당시 지식 활용. 컵·유럽대항전 우승 가산 없음, AIC 시상은 해당 시즌 후보·동시대 평판만 보조 활용. 아래 순위는 포지션별 연속 정수.
+FINAL PLAYER VALUES (id | name | position | tier | rank; 전수, 기존 유지 포함)
+seriea-2006-07-fiorentina-sebastienfrey | Sébastien Frey | GK | A+ | 1
+seriea-2006-07-lazio-angeloperuzzi | Angelo Peruzzi | GK | A+ | 2
+seriea-2006-07-inter-juliocesar | Júlio César | GK | A+ | 3
+seriea-2006-07-roma-doni | Doni | GK | A- | 4
+seriea-2006-07-milan-dida | Dida | GK | A- | 5
+seriea-2006-07-palermo-albertofontana | Alberto Fontana | GK | A- | 6
+seriea-2006-07-empoli-danieleballi | Daniele Balli | GK | B+ | 7
+seriea-2006-07-sampdoria-lucacastellazzi | Luca Castellazzi | GK | B+ | 8
+seriea-2006-07-inter-francescotoldo | Francesco Toldo | GK | C+ | 9
+seriea-2006-07-lazio-marcoballotta | Marco Ballotta | GK | C+ | 10
+seriea-2006-07-milan-zeljkokalac | Željko Kalac | GK | C+ | 11
+seriea-2006-07-sampdoria-gianlucaberti | Gianluca Berti | GK | C+ | 12
+seriea-2006-07-empoli-davidebassi | Davide Bassi | GK | C+ | 13
+seriea-2006-07-roma-gianlucacurci | Gianluca Curci | GK | C | 14
+seriea-2006-07-palermo-federicoagliardi | Federico Agliardi | GK | C | 15
+seriea-2006-07-inter-marcomaterazzi | Marco Materazzi | CB | A+ | 1
+seriea-2006-07-roma-philippemexes | Philippe Mexès | CB | A+ | 2
+seriea-2006-07-inter-ivancordoba | Iván Córdoba | CB | A | 3
+seriea-2006-07-roma-cristianchivu | Cristian Chivu | CB | A | 4
+seriea-2006-07-palermo-andreabarzagli | Andrea Barzagli | CB | A | 5
+seriea-2006-07-fiorentina-alessandrogamberini | Alessandro Gamberini | CB | A- | 6
+seriea-2006-07-palermo-cristianzaccardo | Cristian Zaccardo | CB | A- | 7
+seriea-2006-07-milan-alessandronesta | Alessandro Nesta | CB | A- | 8
+seriea-2006-07-milan-paolomaldini | Paolo Maldini | CB | A- | 9
+seriea-2006-07-fiorentina-dariodainelli | Dario Dainelli | CB | A- | 10
+seriea-2006-07-lazio-sebastianosiviglia | Sebastiano Siviglia | CB | B+ | 11
+seriea-2006-07-inter-nicolasburdisso | Nicolás Burdisso | CB | B+ | 12
+seriea-2006-07-milan-kakhakaladze | Kakha Kaladze | CB | B+ | 13
+seriea-2006-07-milan-danielebonera | Daniele Bonera | CB | B+ | 14
+seriea-2006-07-roma-matteoferrari | Matteo Ferrari | CB | B+ | 15
+seriea-2006-07-inter-waltersamuel | Walter Samuel | CB | B+ | 16
+seriea-2006-07-lazio-emilsoncribari | Emílson Cribari | CB | B+ | 17
+seriea-2006-07-lazio-guglielmostendardo | Guglielmo Stendardo | CB | B+ | 18
+seriea-2006-07-empoli-francescopratali | Francesco Pratali | CB | B+ | 19
+seriea-2006-07-palermo-giuseppebiava | Giuseppe Biava | CB | B | 20
+seriea-2006-07-sampdoria-giuliofalcone | Giulio Falcone | CB | B | 21
+seriea-2006-07-sampdoria-pietroaccardi | Pietro Accardi | CB | B | 22
+seriea-2006-07-fiorentina-perkrldrup | Per Krøldrup | CB | B | 23
+seriea-2006-07-empoli-linomarzorati | Lino Marzorati | CB | B | 24
+seriea-2006-07-milan-dariosimic | Dario Šimić | CB | B | 25
+seriea-2006-07-sampdoria-luigisala | Luigi Sala | CB | B | 26
+seriea-2006-07-empoli-danieleadani | Daniele Adani | CB | C+ | 27
+seriea-2006-07-fiorentina-manuelpasqual | Manuel Pasqual | LB | A | 1
+seriea-2006-07-roma-maxtonetto | Max Tonetto | LB | A- | 2
+seriea-2006-07-milan-marekjankulovski | Marek Jankulovski | LB | A- | 3
+seriea-2006-07-inter-fabiogrosso | Fabio Grosso | LB | A- | 4
+seriea-2006-07-lazio-lucianozauri | Luciano Zauri | LB | A- | 5
+seriea-2006-07-palermo-marcopisano | Marco Pisano | LB | B+ | 6
+seriea-2006-07-empoli-stefanolucchini | Stefano Lucchini | LB | B+ | 7
+seriea-2006-07-inter-maxwell | Maxwell | LB | B | 8
+seriea-2006-07-empoli-vittoriotosto | Vittorio Tosto | LB | B | 9
+seriea-2006-07-sampdoria-mirkopieri | Mirko Pieri | LB | B | 10
+seriea-2006-07-milan-giuseppefavalli | Giuseppe Favalli | LB | B | 11
+seriea-2006-07-sampdoria-retoziegler | Reto Ziegler | LB | C+ | 12
+seriea-2006-07-lazio-riccardobonetto | Riccardo Bonetto | LB | C | 13
+seriea-2006-07-palermo-cirocapuano | Ciro Capuano | LB | C | 14
+seriea-2006-07-inter-maicon | Maicon | RB | A+ | 1
+seriea-2006-07-lazio-massimooddo | Massimo Oddo | RB | A | 2
+seriea-2006-07-roma-christianpanucci | Christian Panucci | RB | A | 3
+seriea-2006-07-fiorentina-tomasujfalusi | Tomáš Ujfaluši | RB | A | 4
+seriea-2006-07-milan-cafu | Cafu | RB | A- | 5
+seriea-2006-07-empoli-andrearaggi | Andrea Raggi | RB | B+ | 6
+seriea-2006-07-sampdoria-christianmaggio | Christian Maggio | RB | B+ | 7
+seriea-2006-07-sampdoria-cristianzenoni | Cristian Zenoni | RB | B+ | 8
+seriea-2006-07-palermo-mattiacassani | Mattia Cassani | RB | B | 9
+seriea-2006-07-roma-marcocassetti | Marco Cassetti | RB | B | 10
+seriea-2006-07-lazio-valonbehrami | Valon Behrami | RB | B | 11
+seriea-2006-07-fiorentina-alessandropotenza | Alessandro Potenza | RB | C+ | 12
+seriea-2006-07-roma-danielederossi | Daniele De Rossi | DM | A+ | 1
+seriea-2006-07-milan-andreapirlo | Andrea Pirlo | DM | A+ | 2
+seriea-2006-07-inter-estebancambiasso | Esteban Cambiasso | DM | A+ | 3
+seriea-2006-07-palermo-eugeniocorini | Eugenio Corini | DM | A | 4
+seriea-2006-07-empoli-sergioalmiron | Sergio Almirón | DM | A | 5
+seriea-2006-07-sampdoria-angelopalombo | Angelo Palombo | DM | A- | 6
+seriea-2006-07-fiorentina-fabioliverani | Fabio Liverani | DM | A- | 7
+seriea-2006-07-inter-olivierdacourt | Olivier Dacourt | DM | B+ | 8
+seriea-2006-07-palermo-robertoguana | Roberto Guana | DM | B+ | 9
+seriea-2006-07-lazio-gabymudingayi | Gaby Mudingayi | DM | B+ | 10
+seriea-2006-07-fiorentina-michelepazienza | Michele Pazienza | DM | B | 11
+seriea-2006-07-lazio-robertobaronio | Roberto Baronio | DM | C+ | 12
+seriea-2006-07-inter-javierzanetti | Javier Zanetti | CM | A+ | 1
+seriea-2006-07-inter-dejanstankovic | Dejan Stanković | CM | A+ | 2
+seriea-2006-07-inter-patrickvieira | Patrick Vieira | CM | A | 3
+seriea-2006-07-milan-gennarogattuso | Gennaro Gattuso | CM | A | 4
+seriea-2006-07-milan-clarenceseedorf | Clarence Seedorf | CM | A | 5
+seriea-2006-07-roma-davidpizarro | David Pizarro | CM | A | 6
+seriea-2006-07-lazio-cristianledesma | Cristian Ledesma | CM | A- | 7
+seriea-2006-07-palermo-fabiosimplicio | Fábio Simplício | CM | A- | 8
+seriea-2006-07-fiorentina-riccardomontolivo | Riccardo Montolivo | CM | A- | 9
+seriea-2006-07-empoli-antoniobusce | Antonio Buscè | CM | B+ | 10
+seriea-2006-07-sampdoria-sergiovolpi | Sergio Volpi | CM | B+ | 11
+seriea-2006-07-empoli-davidemoro | Davide Moro | CM | B+ | 12
+seriea-2006-07-milan-cristianbrocchi | Cristian Brocchi | CM | B+ | 13
+seriea-2006-07-sampdoria-gennarodelvecchio | Gennaro Delvecchio | CM | B+ | 14
+seriea-2006-07-lazio-massimomutarelli | Massimo Mutarelli | CM | B+ | 15
+seriea-2006-07-fiorentina-marcodonadel | Marco Donadel | CM | B+ | 16
+seriea-2006-07-fiorentina-manueleblasi | Manuele Blasi | CM | B | 17
+seriea-2006-07-milan-massimoambrosini | Massimo Ambrosini | CM | B | 18
+seriea-2006-07-roma-albertoaquilani | Alberto Aquilani | CM | B | 19
+seriea-2006-07-lazio-christianmanfredini | Christian Manfredini | CM | B | 20
+seriea-2006-07-empoli-francescomarianini | Francesco Marianini | CM | B | 21
+seriea-2006-07-palermo-giovannitedesco | Giovanni Tedesco | CM | C+ | 22
+seriea-2006-07-milan-kaka | Kaká | CAM | A+ | 1
+seriea-2006-07-roma-simoneperrotta | Simone Perrotta | CAM | A | 2
+seriea-2006-07-inter-luisfigo | Luís Figo | CAM | A | 3
+seriea-2006-07-lazio-stefanomauri | Stefano Mauri | CAM | A | 4
+seriea-2006-07-empoli-ighlivannucchi | Ighli Vannucchi | CAM | A- | 5
+seriea-2006-07-fiorentina-martinjrgensen | Martin Jørgensen | CAM | B+ | 6
+seriea-2006-07-inter-santiagosolari | Santiago Solari | CAM | C+ | 7
+seriea-2006-07-lazio-luisjimenez | Luis Jiménez | CAM | C+ | 8
+seriea-2006-07-milan-yoanngourcuff | Yoann Gourcuff | CAM | C+ | 9
+seriea-2006-07-roma-mancini | Mancini | LW | A | 1
+seriea-2006-07-palermo-markbresciano | Mark Bresciano | LW | A- | 2
+seriea-2006-07-sampdoria-danielefranceschini | Daniele Franceschini | LW | B+ | 3
+seriea-2006-07-palermo-francobrienza | Franco Brienza | LW | B | 4
+seriea-2006-07-roma-christianwilhelmsson | Christian Wilhelmsson | LW | B- | 5
+seriea-2006-07-sampdoria-massimobonanni | Massimo Bonanni | LW | C | 6
+seriea-2006-07-roma-rodrigotaddei | Rodrigo Taddei | RW | A- | 1
+seriea-2006-07-palermo-aimodiana | Aimo Diana | RW | B+ | 2
+seriea-2006-07-sampdoria-rubenolivera | Rubén Olivera | RW | C | 3
+seriea-2006-07-roma-francescototti | Francesco Totti | ST | S | 1
+seriea-2006-07-fiorentina-lucatoni | Luca Toni | ST | S | 2
+seriea-2006-07-inter-zlatanibrahimovic | Zlatan Ibrahimović | ST | A+ | 3
+seriea-2006-07-fiorentina-adrianmutu | Adrian Mutu | ST | A+ | 4
+seriea-2006-07-inter-hernancrespo | Hernán Crespo | ST | A | 5
+seriea-2006-07-lazio-tommasorocchi | Tommaso Rocchi | ST | A | 6
+seriea-2006-07-milan-albertogilardino | Alberto Gilardino | ST | A | 7
+seriea-2006-07-sampdoria-fabioquagliarella | Fabio Quagliarella | ST | A- | 8
+seriea-2006-07-lazio-goranpandev | Goran Pandev | ST | A- | 9
+seriea-2006-07-milan-ronaldo | Ronaldo | ST | A- | 10
+seriea-2006-07-palermo-amauri | Amauri | ST | A- | 11
+seriea-2006-07-inter-juliocruz | Julio Ricardo Cruz | ST | A- | 12
+seriea-2006-07-palermo-daviddimichele | David Di Michele | ST | B+ | 13
+seriea-2006-07-empoli-lucasaudati | Luca Saudati | ST | B+ | 14
+seriea-2006-07-inter-adriano | Adriano | ST | B+ | 15
+seriea-2006-07-fiorentina-giampaolopazzini | Giampaolo Pazzini | ST | B+ | 16
+seriea-2006-07-palermo-andreacaracciolo | Andrea Caracciolo | ST | B | 17
+seriea-2006-07-roma-mirkovucinic | Mirko Vučinić | ST | B | 18
+seriea-2006-07-sampdoria-francescoflachi | Francesco Flachi | ST | B | 19
+seriea-2006-07-milan-filippoinzaghi | Filippo Inzaghi | ST | B | 20
+seriea-2006-07-sampdoria-emilianobonazzoli | Emiliano Bonazzoli | ST | B | 21
+seriea-2006-07-empoli-nicolapozzi | Nicola Pozzi | ST | B | 22
+seriea-2006-07-empoli-davidematteini | Davide Matteini | ST | B- | 23
+seriea-2006-07-milan-ricardooliveira | Ricardo Oliveira | ST | B- | 24
+seriea-2006-07-lazio-stephenmakinwa | Stephen Makinwa | ST | C+ | 25
+CHANGED EXISTING PLAYERS (id | name | old pos/tier/rank -> final pos/tier/rank)
+seriea-2006-07-fiorentina-sebastienfrey | Sébastien Frey | GK/A+/3 -> GK/A+/1
+seriea-2006-07-inter-juliocesar | Júlio César | GK/A+/1 -> GK/A+/3
+seriea-2006-07-roma-doni | Doni | GK/A/4 -> GK/A-/4
+seriea-2006-07-milan-dida | Dida | GK/A/5 -> GK/A-/5
+seriea-2006-07-inter-francescotoldo | Francesco Toldo | GK/B/11 -> GK/C+/9
+seriea-2006-07-lazio-marcoballotta | Marco Ballotta | GK/B/12 -> GK/C+/10
+seriea-2006-07-milan-zeljkokalac | Željko Kalac | GK/B/9 -> GK/C+/11
+seriea-2006-07-sampdoria-gianlucaberti | Gianluca Berti | GK/B-/15 -> GK/C+/12
+seriea-2006-07-empoli-davidebassi | Davide Bassi | GK/B/10 -> GK/C+/13
+seriea-2006-07-roma-gianlucacurci | Gianluca Curci | GK/B-/14 -> GK/C/14
+seriea-2006-07-palermo-federicoagliardi | Federico Agliardi | GK/B-/13 -> GK/C/15
+seriea-2006-07-roma-philippemexes | Philippe Mexès | CB/A/4 -> CB/A+/2
+seriea-2006-07-inter-ivancordoba | Iván Córdoba | CB/A+/2 -> CB/A/3
+seriea-2006-07-roma-cristianchivu | Cristian Chivu | CB/A/5 -> CB/A/4
+seriea-2006-07-palermo-andreabarzagli | Andrea Barzagli | CB/A/3 -> CB/A/5
+seriea-2006-07-fiorentina-alessandrogamberini | Alessandro Gamberini | CB/A/6 -> CB/A-/6
+seriea-2006-07-milan-alessandronesta | Alessandro Nesta | CB/A-/9 -> CB/A-/8
+seriea-2006-07-milan-paolomaldini | Paolo Maldini | CB/A-/8 -> CB/A-/9
+seriea-2006-07-fiorentina-dariodainelli | Dario Dainelli | CB/A-/11 -> CB/A-/10
+seriea-2006-07-lazio-sebastianosiviglia | Sebastiano Siviglia | CB/A-/10 -> CB/B+/11
+seriea-2006-07-inter-nicolasburdisso | Nicolás Burdisso | CB/B+/14 -> CB/B+/12
+seriea-2006-07-milan-danielebonera | Daniele Bonera | RB/B+/7 -> CB/B+/14
+seriea-2006-07-roma-matteoferrari | Matteo Ferrari | CB/B+/13 -> CB/B+/15
+seriea-2006-07-lazio-emilsoncribari | Emílson Cribari | CB/B+/18 -> CB/B+/17
+seriea-2006-07-lazio-guglielmostendardo | Guglielmo Stendardo | CB/B+/17 -> CB/B+/18
+seriea-2006-07-empoli-francescopratali | Francesco Pratali | CB/B+/12 -> CB/B+/19
+seriea-2006-07-palermo-giuseppebiava | Giuseppe Biava | CB/B+/15 -> CB/B/20
+seriea-2006-07-sampdoria-giuliofalcone | Giulio Falcone | CB/B+/20 -> CB/B/21
+seriea-2006-07-sampdoria-pietroaccardi | Pietro Accardi | CB/B+/21 -> CB/B/22
+seriea-2006-07-fiorentina-perkrldrup | Per Krøldrup | CB/B+/19 -> CB/B/23
+seriea-2006-07-empoli-linomarzorati | Lino Marzorati | CB/B+/16 -> CB/B/24
+seriea-2006-07-milan-dariosimic | Dario Šimić | CB/B/22 -> CB/B/25
+seriea-2006-07-sampdoria-luigisala | Luigi Sala | CB/B/24 -> CB/B/26
+seriea-2006-07-empoli-danieleadani | Daniele Adani | CB/B/23 -> CB/C+/27
+seriea-2006-07-fiorentina-manuelpasqual | Manuel Pasqual | LB/A/3 -> LB/A/1
+seriea-2006-07-roma-maxtonetto | Max Tonetto | LB/A/2 -> LB/A-/2
+seriea-2006-07-milan-marekjankulovski | Marek Jankulovski | LB/A/1 -> LB/A-/3
+seriea-2006-07-inter-maxwell | Maxwell | LB/B+/8 -> LB/B/8
+seriea-2006-07-sampdoria-mirkopieri | Mirko Pieri | LB/B/11 -> LB/B/10
+seriea-2006-07-milan-giuseppefavalli | Giuseppe Favalli | LB/B/10 -> LB/B/11
+seriea-2006-07-sampdoria-retoziegler | Reto Ziegler | LB/B-/13 -> LB/C+/12
+seriea-2006-07-lazio-riccardobonetto | Riccardo Bonetto | LB/B-/14 -> LB/C/13
+seriea-2006-07-palermo-cirocapuano | Ciro Capuano | LB/B-/12 -> LB/C/14
+seriea-2006-07-lazio-massimooddo | Massimo Oddo | RB/A-/5 -> RB/A/2
+seriea-2006-07-roma-christianpanucci | Christian Panucci | RB/A/2 -> RB/A/3
+seriea-2006-07-fiorentina-tomasujfalusi | Tomáš Ujfaluši | RB/A/3 -> RB/A/4
+seriea-2006-07-milan-cafu | Cafu | RB/B+/8 -> RB/A-/5
+seriea-2006-07-empoli-andrearaggi | Andrea Raggi | RB/A-/4 -> RB/B+/6
+seriea-2006-07-sampdoria-christianmaggio | Christian Maggio | RB/B+/9 -> RB/B+/7
+seriea-2006-07-sampdoria-cristianzenoni | Cristian Zenoni | RB/B+/11 -> RB/B+/8
+seriea-2006-07-palermo-mattiacassani | Mattia Cassani | RB/B+/6 -> RB/B/9
+seriea-2006-07-roma-marcocassetti | Marco Cassetti | RB/B+/10 -> RB/B/10
+seriea-2006-07-lazio-valonbehrami | Valon Behrami | RB/B/13 -> RB/B/11
+seriea-2006-07-fiorentina-alessandropotenza | Alessandro Potenza | RB/B/12 -> RB/C+/12
+seriea-2006-07-inter-estebancambiasso | Esteban Cambiasso | CM/A+/3 -> DM/A+/3
+seriea-2006-07-palermo-eugeniocorini | Eugenio Corini | DM/A/5 -> DM/A/4
+seriea-2006-07-empoli-sergioalmiron | Sergio Almirón | DM/A/4 -> DM/A/5
+seriea-2006-07-inter-olivierdacourt | Olivier Dacourt | DM/B+/9 -> DM/B+/8
+seriea-2006-07-palermo-robertoguana | Roberto Guana | DM/B+/8 -> DM/B+/9
+seriea-2006-07-lazio-robertobaronio | Roberto Baronio | DM/B/12 -> DM/C+/12
+seriea-2006-07-inter-patrickvieira | Patrick Vieira | DM/A+/3 -> CM/A/3
+seriea-2006-07-milan-gennarogattuso | Gennaro Gattuso | CM/A/6 -> CM/A/4
+seriea-2006-07-roma-davidpizarro | David Pizarro | CM/A/4 -> CM/A/6
+seriea-2006-07-lazio-cristianledesma | Cristian Ledesma | CM/A/7 -> CM/A-/7
+seriea-2006-07-palermo-fabiosimplicio | Fábio Simplício | CM/A-/10 -> CM/A-/8
+seriea-2006-07-fiorentina-riccardomontolivo | Riccardo Montolivo | CM/A/8 -> CM/A-/9
+seriea-2006-07-empoli-antoniobusce | Antonio Buscè | CM/A-/9 -> CM/B+/10
+seriea-2006-07-sampdoria-sergiovolpi | Sergio Volpi | CM/B+/14 -> CM/B+/11
+seriea-2006-07-empoli-davidemoro | Davide Moro | CM/B+/11 -> CM/B+/12
+seriea-2006-07-milan-cristianbrocchi | Cristian Brocchi | CM/B+/12 -> CM/B+/13
+seriea-2006-07-sampdoria-gennarodelvecchio | Gennaro Delvecchio | CM/B+/13 -> CM/B+/14
+seriea-2006-07-lazio-massimomutarelli | Massimo Mutarelli | CM/B+/16 -> CM/B+/15
+seriea-2006-07-fiorentina-marcodonadel | Marco Donadel | CM/B+/18 -> CM/B+/16
+seriea-2006-07-fiorentina-manueleblasi | Manuele Blasi | CM/B+/17 -> CM/B/17
+seriea-2006-07-roma-albertoaquilani | Alberto Aquilani | CM/B+/15 -> CM/B/19
+seriea-2006-07-lazio-christianmanfredini | Christian Manfredini | CM/B/21 -> CM/B/20
+seriea-2006-07-empoli-francescomarianini | Francesco Marianini | CM/B/19 -> CM/B/21
+seriea-2006-07-palermo-giovannitedesco | Giovanni Tedesco | CM/B/20 -> CM/C+/22
+seriea-2006-07-roma-simoneperrotta | Simone Perrotta | CAM/A/3 -> CAM/A/2
+seriea-2006-07-inter-luisfigo | Luís Figo | CAM/A/4 -> CAM/A/3
+seriea-2006-07-lazio-stefanomauri | Stefano Mauri | CAM/A/5 -> CAM/A/4
+seriea-2006-07-empoli-ighlivannucchi | Ighli Vannucchi | CAM/A/2 -> CAM/A-/5
+seriea-2006-07-lazio-luisjimenez | Luis Jiménez | CAM/B/7 -> CAM/C+/8
+seriea-2006-07-milan-yoanngourcuff | Yoann Gourcuff | CAM/B-/8 -> CAM/C+/9
+seriea-2006-07-palermo-francobrienza | Franco Brienza | LW/B-/4 -> LW/B/4
+seriea-2006-07-sampdoria-massimobonanni | Massimo Bonanni | LW/B-/6 -> LW/C/6
+seriea-2006-07-roma-rodrigotaddei | Rodrigo Taddei | RW/A/1 -> RW/A-/1
+seriea-2006-07-sampdoria-rubenolivera | Rubén Olivera | RW/B/3 -> RW/C/3
+seriea-2006-07-fiorentina-lucatoni | Luca Toni | ST/A+/5 -> ST/S/2
+seriea-2006-07-inter-zlatanibrahimovic | Zlatan Ibrahimović | ST/S/2 -> ST/A+/3
+seriea-2006-07-inter-hernancrespo | Hernán Crespo | ST/A+/3 -> ST/A/5
+seriea-2006-07-lazio-tommasorocchi | Tommaso Rocchi | ST/A/7 -> ST/A/6
+seriea-2006-07-milan-albertogilardino | Alberto Gilardino | ST/A/6 -> ST/A/7
+seriea-2006-07-sampdoria-fabioquagliarella | Fabio Quagliarella | ST/A/8 -> ST/A-/8
+seriea-2006-07-lazio-goranpandev | Goran Pandev | ST/A/9 -> ST/A-/9
+seriea-2006-07-milan-ronaldo | Ronaldo | ST/A-/13 -> ST/A-/10
+seriea-2006-07-palermo-amauri | Amauri | ST/A-/12 -> ST/A-/11
+seriea-2006-07-palermo-daviddimichele | David Di Michele | ST/A-/11 -> ST/B+/13
+seriea-2006-07-empoli-lucasaudati | Luca Saudati | ST/A-/10 -> ST/B+/14
+seriea-2006-07-inter-adriano | Adriano | ST/B/19 -> ST/B+/15
+seriea-2006-07-fiorentina-giampaolopazzini | Giampaolo Pazzini | ST/B+/15 -> ST/B+/16
+seriea-2006-07-palermo-andreacaracciolo | Andrea Caracciolo | ST/B/18 -> ST/B/17
+seriea-2006-07-roma-mirkovucinic | Mirko Vučinić | ST/B/23 -> ST/B/18
+seriea-2006-07-sampdoria-francescoflachi | Francesco Flachi | ST/B/21 -> ST/B/19
+seriea-2006-07-sampdoria-emilianobonazzoli | Emiliano Bonazzoli | ST/B+/16 -> ST/B/21
+seriea-2006-07-empoli-nicolapozzi | Nicola Pozzi | ST/B/17 -> ST/B/22
+seriea-2006-07-empoli-davidematteini | Davide Matteini | ST/B+/14 -> ST/B-/23
+seriea-2006-07-milan-ricardooliveira | Ricardo Oliveira | ST/B/20 -> ST/B-/24
+seriea-2006-07-lazio-stephenmakinwa | Stephen Makinwa | ST/B/22 -> ST/C+/25
+POSITION CHANGES: seriea-2006-07-inter-patrickvieira DM→CM (우측 14선발, 중앙 pivot 5); seriea-2006-07-inter-estebancambiasso CM→DM (중앙 pivot 12선발 vs 측면 6); seriea-2006-07-milan-danielebonera RB→CB (CB 16선발, RB 7; RB 대안 역할 자체는 유지). Zanetti CM(중앙 우측), Totti ST(false nine), Zaccardo CB(센터백 합계 17선발 vs RB 16), Maggio RB(17 RB 선발 vs RM 9), Lucchini LB(14 LB 선발), Behrami RB(해당 시즌 오른쪽 수비 역할), Ujfaluši RB 유지. Oddo Lazio ID 유지(당해 Milan 10경기 별도 참조, 동일 시즌 중복 추가 금지).
+ADD PLAYER ROWS (기존 데이터 스키마 유지, 아래 명시값 확정; source minute는 Adamoli MC, FBref 차이 있으면 기존 기준 적용):
+{"id":"seriea-2006-07-milan-kakhakaladze","name":"Kakha Kaladze","nameOriginal":"Kakha Kaladze","originalName":"Kakha Kaladze","nameKo":"카하 칼라제","born":"1978-02-27","club":"milan","clubId":"milan","clubName":"Associazione Calcio Milan","clubNameOriginal":"Associazione Calcio Milan","position":"CB","originalTacticalRole":"CB","role":"backup","leagueAppearances":18,"leagueStarts":14,"starts":14,"leagueMinutes":1365,"leagueGoals":1,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Milan.html","https://fbref.com/en/squads/dc56fe14/2006-2007/c11/Milan-Stats-Serie-A"],"reason":"좌측 CB 14선발; 말디니 대안","tier":"B+","displayTier":"B+","rank":13}
+{"id":"seriea-2006-07-inter-waltersamuel","name":"Walter Samuel","nameOriginal":"Walter Samuel","originalName":"Walter Samuel","nameKo":"왈테르 사무엘","born":"1978-03-23","club":"inter","clubId":"inter","clubName":"Football Club Internazionale Milano","clubNameOriginal":"Football Club Internazionale Milano","position":"CB","originalTacticalRole":"CB","role":"backup","leagueAppearances":18,"leagueStarts":12,"starts":12,"leagueMinutes":1064,"leagueGoals":3,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Inter.html","https://fbref.com/en/squads/d609edc0/2006-2007/Internazionale-Stats"],"reason":"좌측 CB 마테라치의 직접 백업; 12선발·3골, 이전 시즌 주전 수비수","tier":"B+","displayTier":"B+","rank":16}
+{"id":"seriea-2006-07-milan-massimoambrosini","name":"Massimo Ambrosini","nameOriginal":"Massimo Ambrosini","originalName":"Massimo Ambrosini","nameKo":"마시모 암브로시니","born":"1977-05-29","club":"milan","clubId":"milan","clubName":"Associazione Calcio Milan","clubNameOriginal":"Associazione Calcio Milan","position":"CM","originalTacticalRole":"CM","role":"backup","leagueAppearances":19,"leagueStarts":10,"starts":10,"leagueMinutes":941,"leagueGoals":2,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Milan.html","https://fbref.com/en/squads/dc56fe14/2006-2007/c11/Milan-Stats-Serie-A"],"reason":"좌측 CM 7선발 및 중앙 수비형 역할; 공중볼·수비 균형","tier":"B","displayTier":"B","rank":18}
+{"id":"seriea-2006-07-inter-santiagosolari","name":"Santiago Solari","nameOriginal":"Santiago Solari","originalName":"Santiago Solari","nameKo":"산티아고 솔라리","born":"1976-10-07","club":"inter","clubId":"inter","clubName":"Football Club Internazionale Milano","clubNameOriginal":"Football Club Internazionale Milano","position":"CAM","originalTacticalRole":"CAM","role":"backup","leagueAppearances":21,"leagueStarts":12,"starts":12,"leagueMinutes":973,"leagueGoals":1,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Inter.html","https://fbref.com/en/squads/d609edc0/2006-2007/Internazionale-Stats"],"reason":"당해 다이아몬드 10번 7선발, 좌우 CM도 수행; 레코바 대신 실제 공격형 슬롯 백업","tier":"C+","displayTier":"C+","rank":7}
+{"id":"seriea-2006-07-inter-juliocruz","name":"Julio Ricardo Cruz","nameOriginal":"Julio Ricardo Cruz","originalName":"Julio Ricardo Cruz","nameKo":"훌리오 크루스","born":"1974-10-10","club":"inter","clubId":"inter","clubName":"Football Club Internazionale Milano","clubNameOriginal":"Football Club Internazionale Milano","position":"ST","originalTacticalRole":"ST","role":"backup","leagueAppearances":15,"leagueStarts":8,"starts":8,"leagueMinutes":797,"leagueGoals":7,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Inter.html","https://fbref.com/en/squads/d609edc0/2006-2007/Internazionale-Stats"],"reason":"교체 포함 7골, 직전 리그 15골; 투톱의 효율적인 후보","tier":"A-","displayTier":"A-","rank":12}
+{"id":"seriea-2006-07-milan-filippoinzaghi","name":"Filippo Inzaghi","nameOriginal":"Filippo Inzaghi","originalName":"Filippo Inzaghi","nameKo":"필리포 인자기","born":"1973-08-09","club":"milan","clubId":"milan","clubName":"Associazione Calcio Milan","clubNameOriginal":"Associazione Calcio Milan","position":"ST","originalTacticalRole":"ST","role":"backup","leagueAppearances":20,"leagueStarts":11,"starts":11,"leagueMinutes":1055,"leagueGoals":2,"leagueAssists":null,"statsScope":"2006-07 Serie A league only","sources":["https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Milan.html","https://fbref.com/en/squads/dc56fe14/2006-2007/c11/Milan-Stats-Serie-A"],"reason":"투톱 후보; 이전 리그 12골 반영, 당해 리그 득점 부진으로 제한","tier":"B","displayTier":"B","rank":20}
+EXCLUDED: seriea-2006-07-inter-alvarorecoba | Álvaro Recoba | 기존 CAM B- rank 9 | 실제 선발 6회 중 CAM 1, ST 5(양 투톱 슬롯)로 제한; 공격수 4명 Ibrahimović/Crespo/Adriano/Cruz가 우선. CAM 백업은 7선발의 Solari. 후보 범위 제외이며 D 부진 판정 아님. 기존 기록 및 통합 신원 삭제 금지.
+MANAGER FINAL (id | name | team | tier | rank | matches | old integrated tier/rank | reason)
+m-club-b86076b00f339a62 | Roberto Mancini | inter | S | 1 | 38 | S/1 | 97점 30승 7무 1패, 17연승. 우승 전력 감안해도 압도적인 승점 생산, 다이아몬드/4-4-2 변주와 교체 공격수 운용, 후반 역전 능력.
+m-fjelstul-334 | Cesare Prandelli | fiorentina | A+ | 2 | 38 | A+/2 | 승점 삭감 전 73점, 31실점 최저; 토니-무투 조합과 수비 조직을 구축하고 몬톨리보·감베리니 발전. 동료 감독상 수상 근거는 보조.
+m-club-77d65880ec332c35 | Luciano Spalletti | roma | A+ | 3 | 38 | A+/4 | 75점·74득점. 토티 false nine과 페로타 침투, 피사로-데 로시의 조합을 통해 창의적인 4-2-3-1 운용; 동료 평가와 AIC 수상 보조.
+m-seriea-luigi-cagni | Luigi Cagni | empoli | A+ | 4 | 38 | A+/3 | 54점 7위, 제한된 전력으로 구단 첫 유럽권. 알미론·반누키 중심 압축된 구조와 사우다티 부활.
+m-seriea-delio-rossi | Delio Rossi | lazio | A | 5 | 38 | A/5 | 공식 62점, 경기상 65점. 제한된 자원에서 로키-판데프, 레데스마-마우리 중심 전술과 수비 안정으로 3위.
+m-club-c00fa57f15411785 | Carlo Ancelotti | milan | A- | 6 | 38 | A-/6 | 경기상 69점, 공식 61점. 셰브첸코 이탈과 부상, 후반 회복; 리그 성적은 전력 대비 아쉬움. UCL 우승 제외.
+m-club-4bdb73a378d56441 | Francesco Guidolin | palermo | B+ | 7 | 35 | B+/7 | 초반 우승권 경쟁과 중반 이후 하락, 아마우리 부상 및 전술 균형 악화. 35경기 두 재임 구간을 합산.
+m-seriea-walter-novellino | Walter Novellino | sampdoria | B | 8 | 38 | B+/8 | 49점 9위. 4-4-2에서 콸리아렐라와 팔롬보 활용, 그러나 15패 및 전력 대비 중위권.
+감독 제외: m-seriea-renzo-gobbo / m-seriea-rosario-pergolizzi 각각 Palermo 3경기 공동 지휘, 국내 11경기 미달. 기존 경기 기록 보존. 감독 평가 정책 100% 당해 시즌, 기대치30/성적25/전술20/발전15/운영10; 숫자 점수 임의 작성 금지.
+FORMATION: 4-3-1-2 (당대 대표적인 다이아몬드, 전체 경기의 통계적 최빈이라고 단정하지 않음). Best XI 슬롯과 실제 주 포지션 구별:
+GK | seriea-2006-07-fiorentina-sebastienfrey | Sébastien Frey | primary=GK
+RB | seriea-2006-07-inter-maicon | Maicon | primary=RB
+RCB | seriea-2006-07-inter-marcomaterazzi | Marco Materazzi | primary=CB
+LCB | seriea-2006-07-roma-philippemexes | Philippe Mexès | primary=CB
+LB | seriea-2006-07-fiorentina-manuelpasqual | Manuel Pasqual | primary=LB
+DM | seriea-2006-07-roma-danielederossi | Daniele De Rossi | primary=DM
+RCM | seriea-2006-07-inter-javierzanetti | Javier Zanetti | primary=CM
+LCM | seriea-2006-07-inter-dejanstankovic | Dejan Stanković | primary=CM
+CAM | seriea-2006-07-milan-kaka | Kaká | primary=CAM
+SS | seriea-2006-07-roma-francescototti | Francesco Totti | primary=ST
+ST | seriea-2006-07-fiorentina-lucatoni | Luca Toni | primary=ST
+BEST MANAGER: m-club-b86076b00f339a62 Roberto Mancini
+BEST XI 판단: Frey 38경기 안정성과 이전 Parma 시절 기량, Peruzzi·Júlio César와 접전. Materazzi 10골 및 AIC 수비수상, Mexès의 빌드업과 대인 수비. Maicon 전진 및 폭, Pasqual 연속 주전 및 측면 서비스. De Rossi 피벗의 수비 커버·전개, Zanetti 우측 왕복, Stanković 좌측 침투 및 중거리, Kaká 전진 운반. Totti 자유로운 second striker와 Toni 타깃형 ST의 보완; Ibrahimović·Mutu도 A+지만 3시즌 종합에서 Toni의 16/31/20골을 우선. Pirlo 역시 A+이나 이 조합의 전환 수비 균형상 De Rossi 선택.
+COMPETITION TOP CLASS: 62명 (S/A+/A/A-). 이전 65명. 신규 진입 2 / 이탈 5.
+진입: seriea-2006-07-milan-cafu A-/5; seriea-2006-07-inter-juliocruz A-/12
+이탈: seriea-2006-07-lazio-sebastianosiviglia A-->B+; seriea-2006-07-empoli-andrearaggi A-->B+; seriea-2006-07-empoli-antoniobusce A-->B+; seriea-2006-07-palermo-daviddimichele A-->B+; seriea-2006-07-empoli-lucasaudati A-->B+
+WORLD COLLECTION: 대회 출처 후보 자격만 아래 확정. 기존 독립 World Tier/Rank, World Class, Best XI, World Manager, Hall of Fame 불변. 현 시즌 World 후보에서 정확 원어명+생년월일 일치 시 기존 ID만 연결, 불일치/모호는 기존 sync 정책의 pending; 다른 대회 출처 자격 삭제 금지.
+{"sourceId":"seriea-2006-07-fiorentina-sebastienfrey","nameOriginal":"Sébastien Frey","born":"1980-03-18","club":"fiorentina","position":"GK","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-angeloperuzzi","nameOriginal":"Angelo Peruzzi","born":"1970-02-16","club":"lazio","position":"GK","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-juliocesar","nameOriginal":"Júlio César","born":"1979-09-03","club":"inter","position":"GK","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-doni","nameOriginal":"Doni","born":"1979-10-22","club":"roma","position":"GK","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-dida","nameOriginal":"Dida","born":"1973-10-07","club":"milan","position":"GK","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-albertofontana","nameOriginal":"Alberto Fontana","born":"1967-01-23","club":"palermo","position":"GK","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-marcomaterazzi","nameOriginal":"Marco Materazzi","born":"1973-08-19","club":"inter","position":"CB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-marcomaterazzi-1973-08-19","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-roma-philippemexes","nameOriginal":"Philippe Mexès","born":"1982-03-30","club":"roma","position":"CB","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-ivancordoba","nameOriginal":"Iván Córdoba","born":"1976-08-11","club":"inter","position":"CB","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-cristianchivu","nameOriginal":"Cristian Chivu","born":"1980-10-26","club":"roma","position":"CB","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-andreabarzagli","nameOriginal":"Andrea Barzagli","born":"1981-05-08","club":"palermo","position":"CB","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-alessandrogamberini","nameOriginal":"Alessandro Gamberini","born":"1981-08-27","club":"fiorentina","position":"CB","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-cristianzaccardo","nameOriginal":"Cristian Zaccardo","born":"1981-12-21","club":"palermo","position":"CB","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-alessandronesta","nameOriginal":"Alessandro Nesta","born":"1976-03-19","club":"milan","position":"CB","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"worldId":"world-alessandronesta-1976-03-19","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-milan-paolomaldini","nameOriginal":"Paolo Maldini","born":"1968-06-26","club":"milan","position":"CB","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-dariodainelli","nameOriginal":"Dario Dainelli","born":"1979-06-09","club":"fiorentina","position":"CB","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-manuelpasqual","nameOriginal":"Manuel Pasqual","born":"1982-03-13","club":"fiorentina","position":"LB","competitionTier":"A","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-maxtonetto","nameOriginal":"Max Tonetto","born":"1974-11-18","club":"roma","position":"LB","competitionTier":"A-","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-marekjankulovski","nameOriginal":"Marek Jankulovski","born":"1977-05-09","club":"milan","position":"LB","competitionTier":"A-","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-fabiogrosso","nameOriginal":"Fabio Grosso","born":"1977-11-28","club":"inter","position":"LB","competitionTier":"A-","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-lucianozauri","nameOriginal":"Luciano Zauri","born":"1978-01-20","club":"lazio","position":"LB","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-maicon","nameOriginal":"Maicon","born":"1981-07-26","club":"inter","position":"RB","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-maicon-1981-07-26","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-lazio-massimooddo","nameOriginal":"Massimo Oddo","born":"1976-06-14","club":"lazio","position":"RB","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-christianpanucci","nameOriginal":"Christian Panucci","born":"1973-04-12","club":"roma","position":"RB","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-tomasujfalusi","nameOriginal":"Tomáš Ujfaluši","born":"1978-03-24","club":"fiorentina","position":"RB","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-cafu","nameOriginal":"Cafu","born":"1970-06-07","club":"milan","position":"RB","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-danielederossi","nameOriginal":"Daniele De Rossi","born":"1983-07-24","club":"roma","position":"DM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-andreapirlo","nameOriginal":"Andrea Pirlo","born":"1979-05-19","club":"milan","position":"DM","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-andreapirlo-1979-05-19","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-inter-estebancambiasso","nameOriginal":"Esteban Cambiasso","born":"1980-08-18","club":"inter","position":"DM","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-eugeniocorini","nameOriginal":"Eugenio Corini","born":"1970-07-30","club":"palermo","position":"DM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-empoli-sergioalmiron","nameOriginal":"Sergio Almirón","born":"1980-11-07","club":"empoli","position":"DM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-sampdoria-angelopalombo","nameOriginal":"Angelo Palombo","born":"1981-09-25","club":"sampdoria","position":"DM","competitionTier":"A-","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-fabioliverani","nameOriginal":"Fabio Liverani","born":"1976-04-29","club":"fiorentina","position":"DM","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-javierzanetti","nameOriginal":"Javier Zanetti","born":"1973-08-10","club":"inter","position":"CM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-dejanstankovic","nameOriginal":"Dejan Stanković","born":"1978-09-11","club":"inter","position":"CM","competitionTier":"A+","competitionRank":2,"qualified":true,"newlyEligible":false,"worldId":"world-dejanstankovic-1978-09-11","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-inter-patrickvieira","nameOriginal":"Patrick Vieira","born":"1976-06-23","club":"inter","position":"CM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-gennarogattuso","nameOriginal":"Gennaro Gattuso","born":"1978-01-09","club":"milan","position":"CM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-clarenceseedorf","nameOriginal":"Clarence Seedorf","born":"1976-04-01","club":"milan","position":"CM","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"worldId":"world-clarenceseedorf-1976-04-01","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-roma-davidpizarro","nameOriginal":"David Pizarro","born":"1979-09-11","club":"roma","position":"CM","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-cristianledesma","nameOriginal":"Cristian Ledesma","born":"1982-09-24","club":"lazio","position":"CM","competitionTier":"A-","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-fabiosimplicio","nameOriginal":"Fábio Simplício","born":"1979-09-23","club":"palermo","position":"CM","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-fiorentina-riccardomontolivo","nameOriginal":"Riccardo Montolivo","born":"1985-01-18","club":"fiorentina","position":"CM","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-kaka","nameOriginal":"Kaká","born":"1982-04-22","club":"milan","position":"CAM","competitionTier":"A+","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-kaka-1982-04-22","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-roma-simoneperrotta","nameOriginal":"Simone Perrotta","born":"1977-09-17","club":"roma","position":"CAM","competitionTier":"A","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-luisfigo","nameOriginal":"Luís Figo","born":"1972-11-04","club":"inter","position":"CAM","competitionTier":"A","competitionRank":3,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-stefanomauri","nameOriginal":"Stefano Mauri","born":"1980-01-08","club":"lazio","position":"CAM","competitionTier":"A","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-empoli-ighlivannucchi","nameOriginal":"Ighli Vannucchi","born":"1977-08-05","club":"empoli","position":"CAM","competitionTier":"A-","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-mancini","nameOriginal":"Mancini","born":"1980-08-01","club":"roma","position":"LW","competitionTier":"A","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-markbresciano","nameOriginal":"Mark Bresciano","born":"1980-02-11","club":"palermo","position":"LW","competitionTier":"A-","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-rodrigotaddei","nameOriginal":"Rodrigo Taddei","born":"1980-03-06","club":"roma","position":"RW","competitionTier":"A-","competitionRank":1,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-roma-francescototti","nameOriginal":"Francesco Totti","born":"1976-09-27","club":"roma","position":"ST","competitionTier":"S","competitionRank":1,"qualified":true,"newlyEligible":false,"worldId":"world-francescototti-1976-09-27","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-fiorentina-lucatoni","nameOriginal":"Luca Toni","born":"1977-05-26","club":"fiorentina","position":"ST","competitionTier":"S","competitionRank":2,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-zlatanibrahimovic","nameOriginal":"Zlatan Ibrahimović","born":"1981-10-03","club":"inter","position":"ST","competitionTier":"A+","competitionRank":3,"qualified":true,"newlyEligible":false,"worldId":"world-zlatanibrahimovic-1981-10-03","status":"linked_existing_world_rating_unchanged"}
+{"sourceId":"seriea-2006-07-fiorentina-adrianmutu","nameOriginal":"Adrian Mutu","born":"1979-01-08","club":"fiorentina","position":"ST","competitionTier":"A+","competitionRank":4,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-hernancrespo","nameOriginal":"Hernán Crespo","born":"1975-07-05","club":"inter","position":"ST","competitionTier":"A","competitionRank":5,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-tommasorocchi","nameOriginal":"Tommaso Rocchi","born":"1977-09-19","club":"lazio","position":"ST","competitionTier":"A","competitionRank":6,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-albertogilardino","nameOriginal":"Alberto Gilardino","born":"1982-07-05","club":"milan","position":"ST","competitionTier":"A","competitionRank":7,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-sampdoria-fabioquagliarella","nameOriginal":"Fabio Quagliarella","born":"1983-01-31","club":"sampdoria","position":"ST","competitionTier":"A-","competitionRank":8,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-lazio-goranpandev","nameOriginal":"Goran Pandev","born":"1983-07-27","club":"lazio","position":"ST","competitionTier":"A-","competitionRank":9,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-milan-ronaldo","nameOriginal":"Ronaldo","born":"1976-09-18","club":"milan","position":"ST","competitionTier":"A-","competitionRank":10,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-palermo-amauri","nameOriginal":"Amauri","born":"1980-06-03","club":"palermo","position":"ST","competitionTier":"A-","competitionRank":11,"qualified":true,"newlyEligible":false,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"seriea-2006-07-inter-juliocruz","nameOriginal":"Julio Ricardo Cruz","born":"1974-10-10","club":"inter","position":"ST","competitionTier":"A-","competitionRank":12,"qualified":true,"newlyEligible":true,"status":"pending_world_identity_or_rating_review"}
+World source eligibility removed: {"sourceId":"seriea-2006-07-lazio-sebastianosiviglia","nameOriginal":"Sebastiano Siviglia","born":"1973-03-29","club":"lazio","position":"CB","competitionTier":"B+","competitionRank":11,"qualified":false}
+{"sourceId":"seriea-2006-07-empoli-andrearaggi","nameOriginal":"Andrea Raggi","born":"1984-06-24","club":"empoli","position":"RB","competitionTier":"B+","competitionRank":6,"qualified":false}
+{"sourceId":"seriea-2006-07-empoli-antoniobusce","nameOriginal":"Antonio Buscè","born":"1975-12-12","club":"empoli","position":"CM","competitionTier":"B+","competitionRank":10,"qualified":false}
+{"sourceId":"seriea-2006-07-palermo-daviddimichele","nameOriginal":"David Di Michele","born":"1976-01-06","club":"palermo","position":"ST","competitionTier":"B+","competitionRank":13,"qualified":false}
+{"sourceId":"seriea-2006-07-empoli-lucasaudati","nameOriginal":"Luca Saudati","born":"1978-01-18","club":"empoli","position":"ST","competitionTier":"B+","competitionRank":14,"qualified":false}
+핵심 근거: Totti 35경기 26골, 직전 15·12골로 S. Toni 16골에 직전 31·20골로 S; Ibrahimović 15골 및 창조성 탁월하나 직전 7골과 출전량 감안 A+. Mutu 16골 및 연계 창조성 A+. Kaká 8골과 전 시즌 14골, UCL 성과와 분리하여 A+. De Rossi, Pirlo, Zanetti, Stanković의 역할·지속성 중시. Vieira, Crespo는 높은 질에도 당해 출전량 및 직전 비교로 A. Barzagli, Chivu, Córdoba A, Nesta·Maldini 부상으로 A-. Gamberini 성장 및 시즌 수비 기여 A-. Oddo의 Lazio/Milan 기간 합산 질적 평가로 A. Corini 10골, Almirón 6골 및 중원 구조 A. Rocchi의 16/16/13골은 A, Quagliarella의 13골은 이전 시즌 3골 고려 A-. Saudati 14골의 당해 성과는 높으나 이전 두 시즌 4·5경기의 기여 제한으로 B+. Adriano의 당해 하락은 이전 13·16골로 일부 보정 B+. 골키퍼 백업은 제한된 출전과 기존 활약을 구분하여 C~C+. 감독 Mancini는 단순 우승이 아니라 독보적 경기 운영 및 시즌 결과로 1위; Prandelli/Spalletti/Cagni 기대치 대비 성과 근접. 개별 평점 및 모든 2004-05/05-06 기록이 완전하지 않아 정확한 계량 점수 주장하지 않음.
+실제 확인 출처 URL (공통, 일부 출처의 수치 차이 및 평가 경기수 차이 보존):
+https://www.rsssf.org/tablesi/ital07.html
+https://rsssf.org/tablesi/ital-ec.html
+https://en.wikipedia.org/wiki/2007%E2%80%9308_UEFA_Cup
+https://fbref.com/en/comps/11/2006-2007/2006-2007-Serie-A-Stats
+https://legafciaccia.altervista.org/statistiche-serie-a/fantacalcio-2006-2007/
+https://legafciaccia.altervista.org/statistiche-serie-a/fantacalcio-2005-2006/
+https://www.eurosport.it/calcio/serie-a/2007-2008/_sto1461231/story.shtml
+https://www.romanews.eu/stasera-a-milano-gli-oscar-del-calcio_88ac89/
+https://sport.sky.it/calcio/serie-a/2020/05/06/classifica-marcatori-serie-a-2006-2007
+https://www.adamoli.org/almanacco/serie-a-2006-2007-andamento.html
+https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Inter.html
+https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Milan.html
+https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Palermo.html
+https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Empoli.html
+https://www.adamoli.org/almanacco/serie-a-2006-2007-marcatori-Sampdoria.html
+https://fbref.com/en/squads/d609edc0/2006-2007/Internazionale-Stats
+https://fbref.com/en/squads/dc56fe14/2006-2007/c11/Milan-Stats-Serie-A
+https://www.magliarossonera.it/statistiche/generalStatsMatches.php?seasons=2006-2007
+https://fbref.com/en/players/57feb553/Ronaldo
+https://www.weltfussball.de/wettbewerb/co111/italien-serie-a/se4136/2005-2006/statistik-torjaeger/
+https://sport.sky.it/calcio/serie-a/2017/05/26/totti-evoluzione-tattica-adani?social=facebook_skysport
+https://www.gentlemanultra.com/2021/06/17/roma-2001-2021-part-ii-the-bridesmaid-years-2006-2010/
+https://www.uefa.com/news-media/news/01c7-0f84bc34cf08-ebf11954ec13-1000--malesani-comes-in-for-cagni-at-empoli/
+https://it.wikipedia.org/wiki/Serie_A_2006-2007
+https://github.com/datasets/football-datasets/blob/main/datasets/serie-a/season-0607.csv
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 대조. 2. 확정값만 반영. 3. 관련 데이터 동기화(기존 승인·공개 정책 준수, 월드 출처 후보 자격만). 4. 정상 데이터와 타 대회 보호. 5. 데이터 정합성, 티어, 순위, XI 및 감독 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 확인. 평가 전담은 해당 작업을 수행하지 않음.
