@@ -1,4 +1,4 @@
-name: Verify Ligue 1 2012-13 DRAFT (structure and browsers)
+name: Verify Ligue 1 2012-13 (structure and browsers)
 on:
   push:
     paths:
@@ -35,12 +35,12 @@ jobs:
         run: |
           for attempt in $(seq 1 50); do
             if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "https://wjdduddlf112.github.io/footballarch/data/ligue1-2012-13.json?v=2012-13" |
-              node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>{try{const d=JSON.parse(s);process.exit(d.meta?.status==="draft"&&d.players?.length===114?0:1)}catch(e){process.exit(1)}})'; then
-              echo "Public Pages currently serves 114-player 2012-13 DRAFT"; exit 0
+              cmp -s "data/ligue1-2012-13.json" -; then
+              echo "Public Pages JSON exactly matches checked-out season"; exit 0
             fi
             sleep 10
           done
-          echo "Published DRAFT JSON not yet confirmed"; exit 1
+          echo "Public Pages JSON did not match checked-out season"; exit 1
       - name: Check public browser
         env:
           TARGET_URL: https://wjdduddlf112.github.io/footballarch/?league=ligue1&season=2012-13
