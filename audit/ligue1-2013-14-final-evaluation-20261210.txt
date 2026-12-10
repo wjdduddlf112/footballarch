@@ -1,0 +1,268 @@
+STATUS: COMPLETE
+Competition: ligue1 / Ligue 1 | Season: 2013-14
+Repository: https://github.com/wjdduddlf112/footballarch
+Base commit SHA: f47b49b77d0e8bfaced8838111db5287b1b4d08a
+실제 수정 파일: data/ligue1-2013-14.json; data/managers/ligue1-2013-14.json; data/manager-assessments.json (editions.ligue1-2013-14만); data/world-index.json (seasons.2013-14.sourceEligibilityByCompetition.ligue1 및 관련 source qualification만); data/player-master.json (필요한 신규 신원 연결만), 기존 파생 선수 색인은 scripts/build-player-directory.mjs의 기존 방식으로 동기화. World Class, World Best XI, Hall of Fame, World Manager 및 타 대회는 불변. 실제 후보 소스 규칙 확인: scripts/verify-world-integration.mjs. 기존 2013-14 다른 대회와 동일한 sourceEligibilityByCompetition 구조로 작성.
+선수 전체 평가 117/117; 원래 113, 추가 4, 제외 0, 유지 27, 변경 86 (tier/rank/position 중 하나 이상), 미평가 0. 감독 6/6, season evaluations 신규 6, integrated 기존 5 유지·1 티어변경, 미평가 0. 선수 구단별 {"psg":19,"lille":19,"saintetienne":21,"monaco":20,"lyon":19,"guingamp":19}. 유지/변경 집계는 평가 필드 기준이며 승인 상태 전환은 별개.
+자격: PSG, Monaco, Lille(2014-15 UCL 예선 포함); Saint-Étienne, Lyon(예선 탈락 포함), Guingamp(Coupe de France 우승) UEL. Lille UCL 탈락 후 UEL 이동. Marseille 등 비적격 구단 제외. Intertoto/UECL 당시 미존재.
+평가: 현재 60%, 직전 30%, 전전 10% 정성 반영; 자료 없는 수치 미창작. 전체 기존 선수의 당해 선발·분·득점 및 저장소 threeSeasonReview 확인, 전 시즌 공백은 상위 경합·이적자 중심 외부 확인과 당시 역할 지식으로 보완. 현 시즌 타 리그 성적 직접 가산 금지; 이전 두 시즌 타리그 반영. 현 시즌 실제 대회만 중심. 개인 경기별 평점 일괄 확보하지 못했으며 실제 확인 사실과 정성 판정 구분. 포지션은 실제 전술·대표 역할 기반, 전 경기 포지션 횟수 완전 확인은 아님. 백업 GK는 제로 출전을 D로 간주하지 않고 직전 주전 이력·후보 역할 고려.
+FINAL PLAYER LIST — id | position | tier | positional rank (모든 행 approved 최종 적용, displayTier=tier; 기존 ID 유지).
+ligue1-2013-14-psg-salvatoresirigu | GK | A+ | 1
+ligue1-2013-14-lille-vincentenyeama | GK | A+ | 2
+ligue1-2013-14-saintetienne-stephaneruffier | GK | A+ | 3
+ligue1-2013-14-monaco-danijelsubasic | GK | A- | 4
+ligue1-2013-14-lyon-anthonylopes | GK | A- | 5
+ligue1-2013-14-guingamp-guyndyassembe | GK | B | 6
+ligue1-2013-14-guingamp-mamadousamassa | GK | B | 7
+ligue1-2013-14-lyon-remyvercoutre | GK | B- | 8
+ligue1-2013-14-lille-steeveelana | GK | C+ | 9
+ligue1-2013-14-monaco-sergioromero | GK | C+ | 10
+ligue1-2013-14-psg-nicolasdouchez | GK | C | 11
+ligue1-2013-14-saintetienne-jessymoulin | GK | C- | 12
+ligue1-2013-14-psg-thiagosilva | CB | S | 1
+ligue1-2013-14-saintetienne-loicperrin | CB | A+ | 2
+ligue1-2013-14-lille-markobasa | CB | A | 3
+ligue1-2013-14-lille-simonkjr | CB | A | 4
+ligue1-2013-14-psg-alex | CB | A | 5
+ligue1-2013-14-monaco-ricardocarvalho | CB | A | 6
+ligue1-2013-14-saintetienne-moustaphabayalsall | CB | A- | 7
+ligue1-2013-14-lyon-samuelumtiti | CB | A- | 8
+ligue1-2013-14-lyon-milanbisevac | CB | B+ | 9
+ligue1-2013-14-guingamp-jeremysorbon | CB | B+ | 10
+ligue1-2013-14-guingamp-christophekerbrat | CB | B+ | 11
+ligue1-2013-14-monaco-ericabidal | CB | B+ | 12
+ligue1-2013-14-psg-marquinhos | CB | B+ | 13
+ligue1-2013-14-saintetienne-kurtzouma | CB | B+ | 14
+ligue1-2013-14-monaco-aymenabdennour | CB | B+ | 15
+ligue1-2013-14-lille-davidrozehnal | CB | B | 16
+ligue1-2013-14-lyon-bakarykone | CB | B | 17
+ligue1-2013-14-lyon-henribedimo | LB | A | 1
+ligue1-2013-14-monaco-layvinkurzawa | LB | A | 2
+ligue1-2013-14-psg-maxwell | LB | A | 3
+ligue1-2013-14-lille-papendiayesouare | LB | A- | 4
+ligue1-2013-14-saintetienne-faouzighoulam | LB | B+ | 5
+ligue1-2013-14-saintetienne-benoittremoulinas | LB | B+ | 6
+ligue1-2013-14-psg-lucasdigne | LB | B+ | 7
+ligue1-2013-14-saintetienne-jonathanbrison | LB | B | 8
+ligue1-2013-14-guingamp-reynaldlemaitre | LB | B | 9
+ligue1-2013-14-guingamp-dorianleveque | LB | B | 10
+ligue1-2013-14-lyon-mouhamadoudabo | LB | B- | 11
+ligue1-2013-14-monaco-eldersonechiejile | LB | C+ | 12
+ligue1-2013-14-saintetienne-francoisclerc | RB | A- | 1
+ligue1-2013-14-psg-gregoryvanderwiel | RB | A- | 2
+ligue1-2013-14-lille-franckberia | RB | B+ | 3
+ligue1-2013-14-monaco-fabinho | RB | B+ | 4
+ligue1-2013-14-monaco-andrearaggi | RB | B+ | 5
+ligue1-2013-14-psg-christophejallet | RB | B+ | 6
+ligue1-2013-14-lille-djibrilsidibe | RB | B | 7
+ligue1-2013-14-guingamp-jonathanmartinspereira | RB | B | 8
+ligue1-2013-14-lyon-miguellopes | RB | B | 9
+ligue1-2013-14-guingamp-laurentdossantos | RB | C+ | 10
+ligue1-2013-14-guingamp-baissamasankoh | RB | C+ | 11
+ligue1-2013-14-lyon-mehdizeffane | RB | C+ | 12
+ligue1-2013-14-psg-thiagomotta | DM | A+ | 1
+ligue1-2013-14-monaco-jeremytoulalan | DM | A+ | 2
+ligue1-2013-14-lyon-maximegonalons | DM | A | 3
+ligue1-2013-14-lille-riomavuba | DM | A | 4
+ligue1-2013-14-saintetienne-jeremyclement | DM | B+ | 5
+ligue1-2013-14-guingamp-lionelmathis | DM | B+ | 6
+ligue1-2013-14-monaco-geoffreykondogbia | DM | B+ | 7
+ligue1-2013-14-saintetienne-josuhaguilavogui | DM | B | 8
+ligue1-2013-14-guingamp-moustaphadiallo | DM | B | 9
+ligue1-2013-14-lille-soualihomeite | DM | C+ | 10
+ligue1-2013-14-saintetienne-ismaeldiomande | DM | C+ | 11
+ligue1-2013-14-psg-blaisematuidi | CM | A+ | 1
+ligue1-2013-14-psg-marcoverratti | CM | A+ | 2
+ligue1-2013-14-monaco-joaomoutinho | CM | A | 3
+ligue1-2013-14-lille-idrissagueye | CM | A- | 4
+ligue1-2013-14-lille-florentbalmont | CM | A- | 5
+ligue1-2013-14-saintetienne-fabienlemoine | CM | A- | 6
+ligue1-2013-14-psg-yohancabaye | CM | B+ | 7
+ligue1-2013-14-lyon-gueidafofana | CM | B+ | 8
+ligue1-2013-14-guingamp-younoussesankhare | CM | B+ | 9
+ligue1-2013-14-monaco-mounirobbadi | CM | B+ | 10
+ligue1-2013-14-saintetienne-renaudcohade | CM | B+ | 11
+ligue1-2013-14-lyon-jordanferri | CM | B | 12
+ligue1-2013-14-lyon-steedmalbranque | CM | B | 13
+ligue1-2013-14-psg-adrienrabiot | CM | B | 14
+ligue1-2013-14-lille-jonathandelaplace | CM | B- | 15
+ligue1-2013-14-monaco-jamesrodriguez | CAM | A+ | 1
+ligue1-2013-14-lyon-clementgrenier | CAM | A- | 2
+ligue1-2013-14-psg-javierpastore | CAM | B+ | 3
+ligue1-2013-14-saintetienne-benjamincorgnet | CAM | B+ | 4
+ligue1-2013-14-lyon-yoanngourcuff | CAM | B+ | 5
+ligue1-2013-14-lille-marvinmartin | CAM | B | 6
+ligue1-2013-14-psg-ezequiellavezzi | LW | A- | 1
+ligue1-2013-14-saintetienne-francktabanou | LW | B+ | 2
+ligue1-2013-14-saintetienne-maxgradel | LW | B+ | 3
+ligue1-2013-14-guingamp-thibaultgiresse | LW | B | 4
+ligue1-2013-14-monaco-lucasocampos | LW | B | 5
+ligue1-2013-14-saintetienne-yohanmollo | LW | B | 6
+ligue1-2013-14-guingamp-fatihatik | LW | B | 7
+ligue1-2013-14-lille-ryanmendes | LW | C+ | 8
+ligue1-2013-14-psg-edinsoncavani | RW | A+ | 1
+ligue1-2013-14-saintetienne-romainhamouma | RW | A- | 2
+ligue1-2013-14-psg-lucasmoura | RW | A- | 3
+ligue1-2013-14-guingamp-claudiobeauvue | RW | B+ | 4
+ligue1-2013-14-monaco-yannickferreiracarrasco | RW | B | 5
+ligue1-2013-14-lyon-jimmybriand | RW | B | 6
+ligue1-2013-14-lille-ronnyrodelin | RW | B- | 7
+ligue1-2013-14-guingamp-steevenlangil | RW | C+ | 8
+ligue1-2013-14-psg-zlatanibrahimovic | ST | S | 1
+ligue1-2013-14-monaco-radamelfalcao | ST | A+ | 2
+ligue1-2013-14-lille-salomonkalou | ST | A | 3
+ligue1-2013-14-lyon-bafetimbigomis | ST | A | 4
+ligue1-2013-14-lyon-alexandrelacazette | ST | A | 5
+ligue1-2013-14-monaco-dimitarberbatov | ST | A- | 6
+ligue1-2013-14-lille-nolanroux | ST | B+ | 7
+ligue1-2013-14-saintetienne-mevluterdinc | ST | B+ | 8
+ligue1-2013-14-guingamp-mustaphayatabare | ST | B+ | 9
+ligue1-2013-14-monaco-emmanuelriviere | ST | B+ | 10
+ligue1-2013-14-saintetienne-brandao | ST | B | 11
+ligue1-2013-14-monaco-valeregermain | ST | B | 12
+ligue1-2013-14-lille-divockorigi | ST | B | 13
+ligue1-2013-14-guingamp-christophemandanne | ST | B- | 14
+ligue1-2013-14-guingamp-rachidalioui | ST | C+ | 15
+ligue1-2013-14-lyon-yassinebenzia | ST | C+ | 16
+CHANGED PLAYERS — name | id | old position/tier/rank -> final position/tier/rank
+Danijel Subašić | ligue1-2013-14-monaco-danijelsubasic | GK/A-/5 -> GK/A-/4
+Anthony Lopes | ligue1-2013-14-lyon-anthonylopes | GK/A-/4 -> GK/A-/5
+Guy N'Dy Assembé | ligue1-2013-14-guingamp-guyndyassembe | GK/B/7 -> GK/B/6
+Mamadou Samassa | ligue1-2013-14-guingamp-mamadousamassa | GK/B/6 -> GK/B/7
+Steeve Elana | ligue1-2013-14-lille-steeveelana | GK/null/null -> GK/C+/9
+Sergio Romero | ligue1-2013-14-monaco-sergioromero | GK/C+/9 -> GK/C+/10
+Nicolas Douchez | ligue1-2013-14-psg-nicolasdouchez | GK/C-/10 -> GK/C/11
+Jessy Moulin | ligue1-2013-14-saintetienne-jessymoulin | GK/null/null -> GK/C-/12
+Thiago Silva | ligue1-2013-14-psg-thiagosilva | CB/A+/1 -> CB/S/1
+Marko Baša | ligue1-2013-14-lille-markobasa | CB/A-/5 -> CB/A/3
+Simon Kjær | ligue1-2013-14-lille-simonkjr | CB/A-/4 -> CB/A/4
+Alex | ligue1-2013-14-psg-alex | CB/A-/7 -> CB/A/5
+Ricardo Carvalho | ligue1-2013-14-monaco-ricardocarvalho | CB/A/3 -> CB/A/6
+Moustapha Bayal Sall | ligue1-2013-14-saintetienne-moustaphabayalsall | CB/A-/6 -> CB/A-/7
+Milan Biševac | ligue1-2013-14-lyon-milanbisevac | CB/B+/11 -> CB/B+/9
+Jérémy Sorbon | ligue1-2013-14-guingamp-jeremysorbon | CB/B+/9 -> CB/B+/10
+Christophe Kerbrat | ligue1-2013-14-guingamp-christophekerbrat | CB/B+/10 -> CB/B+/11
+Marquinhos | ligue1-2013-14-psg-marquinhos | CB/B+/14 -> CB/B+/13
+Kurt Zouma | ligue1-2013-14-saintetienne-kurtzouma | CB/B+/13 -> CB/B+/14
+Aymen Abdennour | ligue1-2013-14-monaco-aymenabdennour | CB/B/17 -> CB/B+/15
+Bakary Koné | ligue1-2013-14-lyon-bakarykone | CB/B/15 -> CB/B/17
+Henri Bedimo | ligue1-2013-14-lyon-henribedimo | LB/A-/2 -> LB/A/1
+Layvin Kurzawa | ligue1-2013-14-monaco-layvinkurzawa | LB/A+/1 -> LB/A/2
+Maxwell | ligue1-2013-14-psg-maxwell | LB/A-/3 -> LB/A/3
+Pape N'Diaye Souaré | ligue1-2013-14-lille-papendiayesouare | LB/B+/4 -> LB/A-/4
+Faouzi Ghoulam | ligue1-2013-14-saintetienne-faouzighoulam | LB/B+/6 -> LB/B+/5
+Benoît Trémoulinas | ligue1-2013-14-saintetienne-benoittremoulinas | LB/B+/7 -> LB/B+/6
+Lucas Digne | ligue1-2013-14-psg-lucasdigne | LB/B/9 -> LB/B+/7
+Reynald Lemaître | ligue1-2013-14-guingamp-reynaldlemaitre | LB/B/8 -> LB/B/9
+François Clerc | ligue1-2013-14-saintetienne-francoisclerc | RB/B+/1 -> RB/A-/1
+Gregory van der Wiel | ligue1-2013-14-psg-gregoryvanderwiel | RB/B+/2 -> RB/A-/2
+Franck Béria | ligue1-2013-14-lille-franckberia | LB/B+/5 -> RB/B+/3
+Andrea Raggi | ligue1-2013-14-monaco-andrearaggi | RB/B+/3 -> RB/B+/5
+Christophe Jallet | ligue1-2013-14-psg-christophejallet | RB/B+/5 -> RB/B+/6
+Djibril Sidibé | ligue1-2013-14-lille-djibrilsidibe | RB/B/8 -> RB/B/7
+Jonathan Martins Pereira | ligue1-2013-14-guingamp-jonathanmartinspereira | RB/B/6 -> RB/B/8
+Miguel Lopes | ligue1-2013-14-lyon-miguellopes | RB/B/7 -> RB/B/9
+Baïssama Sankoh | ligue1-2013-14-guingamp-baissamasankoh | CB/B/18 -> RB/C+/11
+Mehdi Zeffane | ligue1-2013-14-lyon-mehdizeffane | RB/C+/9 -> RB/C+/12
+Jérémy Toulalan | ligue1-2013-14-monaco-jeremytoulalan | DM/A/2 -> DM/A+/2
+Maxime Gonalons | ligue1-2013-14-lyon-maximegonalons | DM/A-/3 -> DM/A/3
+Rio Mavuba | ligue1-2013-14-lille-riomavuba | DM/A-/4 -> DM/A/4
+Jérémy Clément | ligue1-2013-14-saintetienne-jeremyclement | DM/B+/6 -> DM/B+/5
+Lionel Mathis | ligue1-2013-14-guingamp-lionelmathis | DM/B+/5 -> DM/B+/6
+Josuha Guilavogui | ligue1-2013-14-saintetienne-josuhaguilavogui | CM/B/14 -> DM/B/8
+Moustapha Diallo | ligue1-2013-14-guingamp-moustaphadiallo | DM/B/8 -> DM/B/9
+Ismaël Diomandé | ligue1-2013-14-saintetienne-ismaeldiomande | DM/C+/9 -> DM/C+/11
+Blaise Matuidi | ligue1-2013-14-psg-blaisematuidi | CM/A+/2 -> CM/A+/1
+Marco Verratti | ligue1-2013-14-psg-marcoverratti | CM/A+/1 -> CM/A+/2
+João Moutinho | ligue1-2013-14-monaco-joaomoutinho | CM/A-/6 -> CM/A/3
+Idrissa Gueye | ligue1-2013-14-lille-idrissagueye | CM/A-/3 -> CM/A-/4
+Florent Balmont | ligue1-2013-14-lille-florentbalmont | CM/A-/4 -> CM/A-/5
+Fabien Lemoine | ligue1-2013-14-saintetienne-fabienlemoine | CM/A-/5 -> CM/A-/6
+Gueïda Fofana | ligue1-2013-14-lyon-gueidafofana | CM/B+/9 -> CM/B+/8
+Younousse Sankharé | ligue1-2013-14-guingamp-younoussesankhare | CM/B+/7 -> CM/B+/9
+Mounir Obbadi | ligue1-2013-14-monaco-mounirobbadi | CM/B+/8 -> CM/B+/10
+Renaud Cohade | ligue1-2013-14-saintetienne-renaudcohade | CAM/B+/4 -> CM/B+/11
+Jordan Ferri | ligue1-2013-14-lyon-jordanferri | CM/B+/10 -> CM/B/12
+Steed Malbranque | ligue1-2013-14-lyon-steedmalbranque | CM/B/11 -> CM/B/13
+Adrien Rabiot | ligue1-2013-14-psg-adrienrabiot | CM/B/13 -> CM/B/14
+Javier Pastore | ligue1-2013-14-psg-javierpastore | CAM/B+/5 -> CAM/B+/3
+Benjamin Corgnet | ligue1-2013-14-saintetienne-benjamincorgnet | CAM/B+/3 -> CAM/B+/4
+Yoann Gourcuff | ligue1-2013-14-lyon-yoanngourcuff | CAM/B/6 -> CAM/B+/5
+Marvin Martin | ligue1-2013-14-lille-marvinmartin | CM/B/12 -> CAM/B/6
+Ezequiel Lavezzi | ligue1-2013-14-psg-ezequiellavezzi | LW/A-/2 -> LW/A-/1
+Franck Tabanou | ligue1-2013-14-saintetienne-francktabanou | LW/B+/3 -> LW/B+/2
+Max Gradel | ligue1-2013-14-saintetienne-maxgradel | RW/B+/5 -> LW/B+/3
+Lucas Moura | ligue1-2013-14-psg-lucasmoura | RW/B+/4 -> RW/A-/3
+Claudio Beauvue | ligue1-2013-14-guingamp-claudiobeauvue | RW/B+/3 -> RW/B+/4
+Yannick Ferreira Carrasco | ligue1-2013-14-monaco-yannickferreiracarrasco | RW/B/6 -> RW/B/5
+Jimmy Briand | ligue1-2013-14-lyon-jimmybriand | RW/B/8 -> RW/B/6
+Ronny Rodelin | ligue1-2013-14-lille-ronnyrodelin | RW/B/7 -> RW/B-/7
+Steeven Langil | ligue1-2013-14-guingamp-steevenlangil | RW/B/9 -> RW/C+/8
+Radamel Falcao | ligue1-2013-14-monaco-radamelfalcao | ST/A-/4 -> ST/A+/2
+Salomon Kalou | ligue1-2013-14-lille-salomonkalou | LW/A+/1 -> ST/A/3
+Bafétimbi Gomis | ligue1-2013-14-lyon-bafetimbigomis | ST/A-/3 -> ST/A/4
+Alexandre Lacazette | ligue1-2013-14-lyon-alexandrelacazette | ST/A+/2 -> ST/A/5
+Nolan Roux | ligue1-2013-14-lille-nolanroux | ST/B+/6 -> ST/B+/7
+Mustapha Yatabaré | ligue1-2013-14-guingamp-mustaphayatabare | ST/B+/5 -> ST/B+/9
+Emmanuel Rivière | ligue1-2013-14-monaco-emmanuelriviere | ST/B+/7 -> ST/B+/10
+Brandão | ligue1-2013-14-saintetienne-brandao | ST/B/10 -> ST/B/11
+Valère Germain | ligue1-2013-14-monaco-valeregermain | ST/B/11 -> ST/B/12
+Divock Origi | ligue1-2013-14-lille-divockorigi | ST/B/12 -> ST/B/13
+Christophe Mandanne | ligue1-2013-14-guingamp-christophemandanne | ST/B/9 -> ST/B-/14
+Rachid Alioui | ligue1-2013-14-guingamp-rachidalioui | ST/C+/14 -> ST/C+/15
+Yassine Benzia | ligue1-2013-14-lyon-yassinebenzia | ST/C+/13 -> ST/C+/16
+POSITION CHANGES — Franck Béria ligue1-2013-14-lille-franckberia LB->RB; Baïssama Sankoh ligue1-2013-14-guingamp-baissamasankoh CB->RB; Josuha Guilavogui ligue1-2013-14-saintetienne-josuhaguilavogui CM->DM; Renaud Cohade ligue1-2013-14-saintetienne-renaudcohade CAM->CM; Marvin Martin ligue1-2013-14-lille-marvinmartin CM->CAM; Max Gradel ligue1-2013-14-saintetienne-maxgradel RW->LW; Salomon Kalou ligue1-2013-14-lille-salomonkalou LW->ST
+ROLE ADJUSTMENTS — [{"id":"ligue1-2013-14-lille-franckberia","role":"starter"},{"id":"ligue1-2013-14-lille-djibrilsidibe","role":"backup"},{"id":"ligue1-2013-14-lille-marvinmartin","role":"starter"},{"id":"ligue1-2013-14-guingamp-baissamasankoh","role":"backup"},{"id":"ligue1-2013-14-lille-salomonkalou","role":"starter"}]
+ADDITIONS — 확정 데이터 JSON (identityMatches는 참고, 생년월일·원어명으로 기존 canonical ID를 재사용; 불필요한 중복 신원 생성 금지)
+{"id":"ligue1-2013-14-monaco-dimitarberbatov","position":"ST","tier":"A-","rank":6,"name":"Dimitar Berbatov","nameOriginal":"Dimitar Berbatov","nameKo":"디미타르 베르바토프","born":"1981-01-30","club":"monaco","clubNameOriginal":"AS Monaco FC","role":"backup","season":"2013-14","leagueAppearances":12,"leagueStarts":9,"starts":9,"leagueMinutes":763,"leagueGoals":6,"leagueAssists":4,"appearanceScope":"domestic_league_only","displayTier":"A-","sources":["https://fbref.com/en/players/f5781978/Dimitar-Berbatov"],"identityMatches":[],"assessmentRationale":"Fulham 2012-13 33경기 15골, 2013-14 모나코 12경기 6골 4도움; 팔카오 부상 후 실제 전술적 대체자."}
+{"id":"ligue1-2013-14-psg-yohancabaye","position":"CM","tier":"B+","rank":7,"name":"Yohan Cabaye","nameOriginal":"Yohan Cabaye","nameKo":"요앙 카바예","born":"1986-01-14","club":"psg","clubNameOriginal":"Paris Saint-Germain FC","role":"backup","season":"2013-14","leagueAppearances":15,"leagueStarts":9,"starts":9,"leagueMinutes":818,"leagueGoals":0,"leagueAssists":2,"appearanceScope":"domestic_league_only","displayTier":"B+","sources":["https://www.bdfutbol.com/j/j95535.html"],"identityMatches":[],"assessmentRationale":"뉴캐슬 2011-12 핵심, 2012-13 26경기 6골, PSG 겨울 이적 후 6/8번 교대; 중원 2슬롯 후보."}
+{"id":"ligue1-2013-14-lille-jonathandelaplace","position":"CM","tier":"B-","rank":15,"name":"Jonathan Delaplace","nameOriginal":"Jonathan Delaplace","nameKo":"조나탕 들라플라스","born":"1986-03-20","club":"lille","clubNameOriginal":"Lille OSC","role":"backup","season":"2013-14","leagueAppearances":18,"leagueStarts":7,"starts":7,"leagueMinutes":850,"leagueGoals":1,"leagueAssists":1,"appearanceScope":"domestic_league_only","displayTier":"B-","sources":["https://fbref.com/en/players/79685569/all_comps/Jonathan-Delaplace-Stats---All-Competitions"],"identityMatches":[],"assessmentRationale":"2012-13 Zulte Waregem 39경기 37선발(플레이오프 포함, LOSC 공식 발표); Lille 중원 실제 교대 선수."}
+{"id":"ligue1-2013-14-saintetienne-jonathanbrison","position":"LB","tier":"B","rank":8,"name":"Jonathan Brison","nameOriginal":"Jonathan Brison","nameKo":"조나탕 브리송","born":"1983-02-07","club":"saintetienne","clubNameOriginal":"AS Saint-Étienne","role":"backup","season":"2013-14","leagueAppearances":17,"leagueStarts":14,"starts":14,"leagueMinutes":1244,"leagueGoals":0,"leagueAssists":null,"appearanceScope":"domestic_league_only","displayTier":"B","sources":["https://www.bdfutbol.com/en/t/t2013-144008.html"],"identityMatches":[],"assessmentRationale":"왼쪽 수비 14선발, 굴람 이적과 트레물리나스 합류 전후 실질적인 시즌 교대 후보. 단일 슬롯의 시즌 중 이적 예외로 포함."}
+EXCLUSIONS: 없음. 기존 무출전 Elana/Moulin은 GK 지정 후보 자격 유지; C+/C-는 실제 해당 시즌 기여·이전 역할 반영. 추가는 실제 교대 핵심 네 명에 한정. 시즌 중 동일 슬롯 이적 교대(특히 Monaco ST, Saint-Étienne LB) 포함. 원래 정원을 채우기 위해 신규 후보를 추가하지 않음.
+MANAGER FINAL — id | name | team | appearances | tier | rank | bestManager | reason
+m-club-515e1b81956b01ee | René Girard | lille | 38 | A+ | 1 | true | 71점 3위, 26실점, 4-3-1-2 중심 저비용 전력 효율과 수비 조직. UNFP 감독상.
+m-club-524577fe2fb72d6c | Laurent Blanc | psg | 38 | A+ | 2 | false | 89점, 84득점 23실점, 4-3-3 점유 전술과 중원 구조 정착. 전력 우위 감안.
+m-club-c5c7e10942082e2b | Claudio Ranieri | monaco | 38 | A | 3 | false | 승격 첫 해 80점 2위. 대규모 보강 감안해도 팔카오 이탈 이후 다이아몬드 조정과 공격 전환 우수.
+m-club-13ebf893702cf361 | Christophe Galtier | saintetienne | 38 | A | 4 | false | 69점 4위, 오바메양 이탈 후 조직적 압박과 측면 전환, 56득점 34실점.
+m-club-c56cb029553a3ece | Rémi Garde | lyon | 38 | B+ | 5 | false | 61점 5위. 라카제트 중앙 배치와 유소년 중원 활용, 수비 기복.
+m-club-f846b54290e22651 | Jocelyn Gourvennec | guingamp | 38 | B+ | 6 | false | 42점 16위, 승격팀 생존, 42실점은 경쟁력; 득점 34로 공격 한계. 컵 성적 미가산.
+감독 기존값: season evaluations=[]; integrated rankings 기존 Girard A+1 Blanc A+2 Ranieri A3 Galtier A4 Garde B+5 Gourvennec B6. Gourvennec B→B+; 기존 순위 유지. 6명 모두 38경기, 국내 11경기 기준 충족. 기존 match/source 데이터 유지; 각 manager evaluation 및 integrated ranking 동일 tier/rank/status approved, Best Manager Girard.
+FORMATION: 4-3-3 (DM 1, CM 2, 좌우 공격수). PSG 4-3-3 및 다른 팀의 변형 사용에 기반한 대표 포메이션; 리그 전 구단 최빈 통계라고 주장하지 않음. Best XI slots (JSON): [{"position":"GK","playerId":"ligue1-2013-14-psg-salvatoresirigu"},{"position":"RB","playerId":"ligue1-2013-14-saintetienne-francoisclerc"},{"position":"CB","playerId":"ligue1-2013-14-psg-thiagosilva"},{"position":"CB","playerId":"ligue1-2013-14-saintetienne-loicperrin"},{"position":"LB","playerId":"ligue1-2013-14-lyon-henribedimo"},{"position":"DM","playerId":"ligue1-2013-14-psg-thiagomotta"},{"position":"CM","playerId":"ligue1-2013-14-psg-marcoverratti"},{"position":"CM","playerId":"ligue1-2013-14-psg-blaisematuidi"},{"position":"RW","playerId":"ligue1-2013-14-psg-edinsoncavani"},{"position":"ST","playerId":"ligue1-2013-14-psg-zlatanibrahimovic"},{"position":"LW","playerId":"ligue1-2013-14-monaco-jamesrodriguez"}]
+Best Manager: m-club-515e1b81956b01ee René Girard.
+Competition Top Class / World Collection source qualification: 36 -> 41; S/A+/A/A- 전원만. 최종 적격 목록: ligue1-2013-14-psg-salvatoresirigu GK/A+/1; ligue1-2013-14-lille-vincentenyeama GK/A+/2; ligue1-2013-14-saintetienne-stephaneruffier GK/A+/3; ligue1-2013-14-monaco-danijelsubasic GK/A-/4; ligue1-2013-14-lyon-anthonylopes GK/A-/5; ligue1-2013-14-psg-thiagosilva CB/S/1; ligue1-2013-14-saintetienne-loicperrin CB/A+/2; ligue1-2013-14-lille-markobasa CB/A/3; ligue1-2013-14-lille-simonkjr CB/A/4; ligue1-2013-14-psg-alex CB/A/5; ligue1-2013-14-monaco-ricardocarvalho CB/A/6; ligue1-2013-14-saintetienne-moustaphabayalsall CB/A-/7; ligue1-2013-14-lyon-samuelumtiti CB/A-/8; ligue1-2013-14-lyon-henribedimo LB/A/1; ligue1-2013-14-monaco-layvinkurzawa LB/A/2; ligue1-2013-14-psg-maxwell LB/A/3; ligue1-2013-14-lille-papendiayesouare LB/A-/4; ligue1-2013-14-saintetienne-francoisclerc RB/A-/1; ligue1-2013-14-psg-gregoryvanderwiel RB/A-/2; ligue1-2013-14-psg-thiagomotta DM/A+/1; ligue1-2013-14-monaco-jeremytoulalan DM/A+/2; ligue1-2013-14-lyon-maximegonalons DM/A/3; ligue1-2013-14-lille-riomavuba DM/A/4; ligue1-2013-14-psg-blaisematuidi CM/A+/1; ligue1-2013-14-psg-marcoverratti CM/A+/2; ligue1-2013-14-monaco-joaomoutinho CM/A/3; ligue1-2013-14-lille-idrissagueye CM/A-/4; ligue1-2013-14-lille-florentbalmont CM/A-/5; ligue1-2013-14-saintetienne-fabienlemoine CM/A-/6; ligue1-2013-14-monaco-jamesrodriguez CAM/A+/1; ligue1-2013-14-lyon-clementgrenier CAM/A-/2; ligue1-2013-14-psg-ezequiellavezzi LW/A-/1; ligue1-2013-14-psg-edinsoncavani RW/A+/1; ligue1-2013-14-saintetienne-romainhamouma RW/A-/2; ligue1-2013-14-psg-lucasmoura RW/A-/3; ligue1-2013-14-psg-zlatanibrahimovic ST/S/1; ligue1-2013-14-monaco-radamelfalcao ST/A+/2; ligue1-2013-14-lille-salomonkalou ST/A/3; ligue1-2013-14-lyon-bafetimbigomis ST/A/4; ligue1-2013-14-lyon-alexandrelacazette ST/A/5; ligue1-2013-14-monaco-dimitarberbatov ST/A-/6
+Newly qualified source IDs: ligue1-2013-14-lille-papendiayesouare, ligue1-2013-14-saintetienne-francoisclerc, ligue1-2013-14-psg-gregoryvanderwiel, ligue1-2013-14-psg-lucasmoura, ligue1-2013-14-monaco-dimitarberbatov
+No longer qualified source IDs: 없음
+World sourceEligibilityByCompetition.ligue1에는 위 확정 자격·position/tier/rank 전원을 기록. 다른 대회 적격은 보존; 이 대회 자격 상실이 선수 전체 World 후보 삭제를 의미하지 않음. 통합 World 등급, 최종 XI, HOF 및 World Manager 변경 금지. 기존 world-index 후보 저장 방식과 pending sync 보존.
+주요 판단: Ibrahimović 26골·직전 30골, 두 시즌 압도적 경기력 S; Thiago Silva는 당시 밀란과 PSG에서 세계 최고 수준의 수비·빌드업 지속 S. Cavani 16골과 우측의 무볼 수비 및 Napoli 전 시즌 29골 A+; Falcao 전전 24·직전 28골과 모나코 17경기 9골, 장기 부상으로 S는 배제하되 40% 이전 평가로 A+; Gomis 세 시즌 연속 두 자릿수 14/16/14골, Lacazette 15골과 이전 득점 제한 감안 A; Kalou 16골과 직전 14골로 A, Lille 다이아몬드 공격수 ST; Berbatov 겨울 합류 후 12경기 6골 4도움과 전 시즌 Fulham 15골 A-. Sirigu 당해 UNFP 골키퍼상, 직전 PSG 안정성으로 Enyeama보다 근소 우위; Enyeama 1062분 무실점 및 이스라엘 임대 기여 A+, Ruffier 세 시즌 주전 지속 A+. Perrin 득점 6과 조직 리더십 A+; Basa/Kjaer/Alex/Carvalho 수비 기여 A. Bedimo 36경기 및 공격 지원·이전 Montpellier 주전 이력으로 Kurzawa보다 앞섬; Kurzawa 5골과 UNFP XI에도 이전 두 시즌 제한으로 A. Maxwell 이전 33선발과 안정적 공수 A. Clerc 3시즌 안정성 및 29선발, Van der Wiel 공격 지원 A-. Béria는 우측 주전, Sidibé 교대; Sankoh는 Sorbon/Kerbrat 중앙 고정 상황의 측면 수비 교대 RB(DF/MF 겸업). Martin은 10번; Cohade는 중앙 연결, Guilavogui는 수비형 중원, Gradel 좌측을 주포지션으로 분류하되 오른쪽 기용도 있었음. Matuidi 36경기와 전년 37경기, 압박/커버와 전진 A+; Verratti UNFP 영플레이어 및 탈압박 A+, Motta 6번 조율 A+, Toulalan 동시대 결산 인정 A+. Gonalons/Mavuba 3년 중원 핵심 A; Gueye/Balmont/Lemoine 지속성 A-. Moutinho 이전 Porto 중심성과 Monaco 경기 운영 A. James 9골·FBref 13도움(다른 집계 12), Porto 활약까지 A+; 대표 XI의 LW는 전술적 좌측 플레이메이커 슬롯이지 원래 CAM 변경 아님. Lucas 36경기·5골과 창출 A-; Hamouma 9골과 꾸준한 측면 기여 A-. Falcao의 ST 순위는 이전 40% 포함이며 XI는 전술 적합성을 우선하여 Zlatan 단독 ST, James 좌측 인사이드 플레이메이커, Bedimo 오버랩, Cavani 우측 침투, PSG 중원 세 명의 실제 역할 조합. Aurier는 Toulouse로 부적격. 감독 Girard는 기대 대비 성과와 전술 안정, Blanc은 역대급 리그 운영이지만 전력 우위, Ranieri와 Galtier 근소 비교, Garde/Gourvennec는 리그 내 기여만.
+공동 외부 확인 URL (선수·감독 상위 경합, 구단 자격, 누락, 전술 근거):
+https://www.uefa.com/uefachampionsleague/news/0253-0d7f49a4e5e9-77f4a120c8cc-1000--2014-15-uefa-champions-league-participants/
+https://www.uefa.com/uefaeuropaleague/news/0253-0d7f49a4da6e-eefc39d036ea-1000--2014-15-uefa-europa-league-list-of-participants/
+https://fbref.com/en/comps/13/2013-2014/stats/2013-2014-Ligue-1-Stats
+https://www.bdfutbol.com/t/tfra2013-14.html
+https://www.bdfutbol.com/en/t/t2013-144009.html
+https://www.bdfutbol.com/en/t/t2013-144008.html
+https://www.bdfutbol.com/en/t/t2013-144007.html
+https://www.eurosport.fr/football/ligue-1/2013-2014/trophees-unfp-ibra-et-le-psg-sur-presque-toute-la-ligne_sto4245430/story.shtml
+https://m.maxifoot.fr/football/article-21825.htm
+https://www.footmercato.net/a2515790895156876099-ligue-1-voici-notre-equipe-type-de-la-saison
+https://www.sofoot.com/articles/les-notes-de-la-ligue-1-2013-2014
+https://www.rtl.fr/sport/football/trophees-unfp-rene-girard-meilleur-entraineur-de-la-saison-7771901178
+https://fbref.com/en/players/527f063d/Edinson-Cavani
+https://www.bdfutbol.com/en/j/j13729.html
+https://fbref.com/en/players/86e7deaf/Thiago-Silva
+https://fbref.com/en/players/715bf047/James-Rodriguez
+https://www.maccabi-tlv.co.il/en/2013/05/mta-keeper-vincent-enyeama-takes-his-leave/
+https://www.losc.fr/en/node/3797
+https://fbref.com/en/squads/cb188c0c/2013-2014/c13/Lille-Stats-Ligue-1
+https://www.leparisien.fr/sports/lille-n-avance-plus-25-01-2014-3525665.php
+https://www.losc.fr/actualites-foot-lille/jonathan-delaplace-est-lillois-pour-trois-ans
+https://fbref.com/en/squads/d298ef2c/2013-2014/Saint-Etienne-Stats
+https://national-football-teams.com/club/861/2013_1/As_Saint_Etienne.html
+https://www.staderennais.com/actualites/articles/finale-cdf-le-groupe-guingampais
+https://www.eaguingamp.com/toutes-les-saisons/2010-2016-2/les-13-saisons-de-ligue-1/saison-2013-2014-ligue-1/
+Fulham 2012-13 33경기 15골, 2013-14 모나코 12경기 6골 4도움; 팔카오 부상 후 실제 전술적 대체자.
+뉴캐슬 2011-12 핵심, 2012-13 26경기 6골, PSG 겨울 이적 후 6/8번 교대; 중원 2슬롯 후보.
+2012-13 Zulte Waregem 39경기 37선발(플레이오프 포함, LOSC 공식 발표); Lille 중원 실제 교대 선수.
+왼쪽 수비 14선발, 굴람 이적과 트레물리나스 합류 전후 실질적인 시즌 교대 후보. 단일 슬롯의 시즌 중 이적 예외로 포함.
+기준 원본의 3시즌 기록과 실제 경기 출전 수, 기존 통합값: https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/ligue1-2013-14.json ; https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/managers/ligue1-2013-14.json ; https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/data/manager-assessments.json ; https://github.com/wjdduddlf112/footballarch/blob/f47b49b77d0e8bfaced8838111db5287b1b4d08a/scripts/verify-world-integration.mjs
+수정 전담 GPT 지시: 1 최신 main과 확정 수정사항 대조. 2 확정값만 반영, 기존 정규 ID 보존. 3 관련 데이터 및 파생 인덱스 동기화, meta count 및 bestXi 형식 기존 구조에 맞춤. 4 기존 정상 데이터와 타 대회 보호. 5 정합성, tier, position별 연속 rank, XI 11인 유일, 감독 데이터 검증. 6 테스트. 7 커밋 및 PR. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 반영 및 배포 확인. 평가 GPT는 main 수정·PR·테스트·배포 수행하지 않음.

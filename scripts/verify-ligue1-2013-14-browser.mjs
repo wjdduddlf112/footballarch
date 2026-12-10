@@ -1,3 +1,3 @@
 import {verifyLigue1Season} from "./verify-ligue1-live.mjs";
 
-await verifyLigue1Season("2013-14",113,6,20);
+await verifyLigue1Season("2013-14",117,6,20);

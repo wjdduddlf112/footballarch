@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {verifyFinalLigue1Season} from './verify-ligue1-final.mjs';
+if(verifyFinalLigue1Season('2010-11'))process.exit(0);
 import {readFileSync} from "node:fs";
 const x=JSON.parse(readFileSync(new URL("../data/ligue1-2010-11.json",import.meta.url)));
 const eligible=["lille","marseille","lyon","psg","sochaux","rennes"];
