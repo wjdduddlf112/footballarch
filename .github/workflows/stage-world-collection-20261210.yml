@@ -1,0 +1,35 @@
+name: Rebuild World Collection staging
+on:
+  push:
+    branches: [rebuild/world-collection-20261210]
+    paths:
+      - scripts/rebuild-world-collection.mjs
+      - .github/workflows/stage-world-collection-20261210.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and validate against fixed main
+        run: |
+          node scripts/rebuild-world-collection.mjs
+          node scripts/rebuild-world-collection.mjs --verify
+      - name: Stage generated data on work branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/world-collection audit/world-collection-rebuild-20261210.json
+          git diff --cached --quiet || git commit -m "Generate World Collection candidate evidence for 27 seasons"
+          git push origin HEAD:refs/heads/rebuild/world-collection-20261210
+      - name: Existing tests (no changes to published evaluations)
+        run: |
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/verify-world-integration.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- audit/world-candidate-evidence-summary-2-1-0.json
