@@ -331,6 +331,9 @@ def apply(season,spec):
  for key in ("tierSummary","tierDistribution"):
   if key in d["meta"]:
    dist=collections.Counter(x["tier"] for x in players);d["meta"][key]={k:dist.get({"A0":"A","B0":"B","C0":"C"}.get(k,k),0) for k in d["meta"][key]}
+ history=d["meta"].get("verificationSummary",{}).get("priorSeasonRecordCounts")
+ if isinstance(history,dict):
+  for y in history:history[y]=sum(x.get("threeSeasonReview",{}).get("records",{}).get(y,{}).get("appearances") is not None for x in players)
  if "uniquePhysicalPlayersCount" in d["meta"]:d["meta"]["uniquePhysicalPlayersCount"]=len({(x.get("nameOriginal"),x.get("born")) for x in players})
  if "updatedCandidateCount" in d.get("candidateAudit",{}):d["candidateAudit"]["updatedCandidateCount"]=count
  if season=="2007-08":
@@ -519,6 +522,7 @@ def main():
    if s in ("2009-10","2010-11","2011-12","2012-13"):
     legacy=Path("scripts/validate_bundesliga_"+s.replace("-","_")+".py")
    check(legacy.exists(),"existing edition verifier missing")
+   adapt_final_edition_test(s,legacy)
    ptest=cmd("python3" if legacy.suffix==".py" else "node",str(legacy),check=False)
    print(ptest.stdout[-6000:],flush=True)
    check(ptest.returncode==0,"existing edition verifier failed "+s+": "+ptest.stdout[-4000:])
