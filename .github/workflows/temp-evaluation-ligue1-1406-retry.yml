@@ -1,0 +1,33 @@
+name: Reconcile pinned Ligue 1 final results (all 18 seasons)
+on:
+  push:
+    branches: ['apply/evaluation-batch-20261210-1415-all-ligue1']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 45
+    env:
+      SITE_URL: http://127.0.0.1:8879/
+      PLAYWRIGHT_MODULE: /tmp/football-archive-browser/node_modules/playwright/index.mjs
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency outside repository
+        run: npm install --prefix /tmp/football-archive-browser --no-save --no-package-lock playwright@1.56.1
+      - name: Start local site
+        shell: bash
+        run: |
+          python3 -m http.server 8879 --bind 127.0.0.1 > /tmp/football-archive-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8879/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Reconcile exact pinned results and execute existing tests
+        run: python3 scripts/temp-evaluation-ligue1-1406-retry.py

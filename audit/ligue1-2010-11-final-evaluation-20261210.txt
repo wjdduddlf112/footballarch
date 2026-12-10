@@ -1,0 +1,242 @@
+STATUS: COMPLETE
+대회: ligue1 / Ligue 1 | 시즌: 2010-11
+저장소: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: f47b49b77d0e8bfaced8838111db5287b1b4d08a
+수정 대상: data/ligue1-2010-11.json (players, meta, bestXi); data/managers/ligue1-2010-11.json (evaluations); data/manager-assessments.json (editions.ligue1-2010-11); data/world-index.json (해당 시즌 competition 후보 연결/메타데이터만). data/player-master.json 및 data/players/의 기존 해당 ID 연결 데이터가 있다면 해당 평가·후보 필드만 동기화; 신원 및 통합 World ratings/World XI/HOF/World Manager 불변. data/manager-master.json 조회만.
+대상: 기존 117명 전수 검토, 적격 115명 전원 평가, 신규 0, 제외 2, 미평가 0. 유지 52, 변경 63 (tier/rank/position 중 하나 이상; 기존 draft 상태는 전원 승인). 감독 적격 6/6, 신규 match evaluations 6, 기존 통합 edition 순위 6 재검토, 미평가 0. 구단별 최종 인원 {"marseille":18,"lyon":20,"lille":18,"rennes":20,"sochaux":19,"psg":20}
+적격: Lille, Marseille, Lyon UCL; PSG, Sochaux, Rennes UEL. 릴·마르세유의 국내 컵 우승에 따른 자격 승계. Lorient의 Gameiro는 UNFP XI라도 대상 밖. Fanni Rennes/Marseille 시즌 합산 30경기, Marseille ID 단일 유지. 팀당 22명 이하, 기존 전술 슬롯 후보 우선. 백업 GK가 실제 리그에 전혀 출전하지 않은 두 명은 평가 대상에서 제외; 경기 출전한 희소 백업은 C- 등 기여도 기준으로 평가.
+평가 방법: 2010-11 60%, 2009-10 30%, 2008-09 10%의 정성 상대평가. 기록·전술 기여·당시 상·지속성을 조합, 임의 수치 없음. 과거 기록은 pinned main의 threeSeasonReview와 당시 상 자료를 참고했으며 모든 선수의 경기별 평점과 이전 두 시즌 독립 원문을 일일이 검증하지 않았음. 순위는 포지션별 1부터 연속.
+전체 최종 평가 (position | rank | tier | full id | name):
+GK | 1 | A+ | ligue1-2010-11-marseille-stevemandanda | Steve Mandanda
+GK | 2 | A+ | ligue1-2010-11-lyon-hugolloris | Hugo Lloris
+GK | 3 | A | ligue1-2010-11-lille-mickaellandreau | Mickaël Landreau
+GK | 4 | A- | ligue1-2010-11-rennes-nicolasdouchez | Nicolas Douchez
+GK | 5 | B+ | ligue1-2010-11-sochaux-teddyrichert | Teddy Richert
+GK | 6 | B- | ligue1-2010-11-psg-apoulaedel | Apoula Edel
+GK | 7 | B- | ligue1-2010-11-psg-gregorycoupet | Grégory Coupet
+GK | 8 | C+ | ligue1-2010-11-sochaux-pierrickcros | Pierrick Cros
+GK | 9 | C- | ligue1-2010-11-lyon-remyvercoutre | Rémy Vercoutre
+GK | 10 | C- | ligue1-2010-11-rennes-johanncarrasso | Johann Carrasso
+CB | 1 | A+ | ligue1-2010-11-psg-mamadousakho | Mamadou Sakho
+CB | 2 | A+ | ligue1-2010-11-lille-adilrami | Adil Rami
+CB | 3 | A | ligue1-2010-11-marseille-souleymanediawara | Souleymane Diawara
+CB | 4 | A | ligue1-2010-11-lille-aurelienchedjou | Aurélien Chedjou
+CB | 5 | A- | ligue1-2010-11-marseille-stephanembia | Stéphane Mbia
+CB | 6 | A- | ligue1-2010-11-rennes-kadermangane | Kader Mangane
+CB | 7 | A- | ligue1-2010-11-sochaux-damienperquis | Damien Perquis
+CB | 8 | A- | ligue1-2010-11-psg-sylvainarmand | Sylvain Armand
+CB | 9 | A- | ligue1-2010-11-marseille-gabrielheinze | Gabriel Heinze
+CB | 10 | B+ | ligue1-2010-11-lyon-cris | Cris
+CB | 11 | B+ | ligue1-2010-11-rennes-jeanarmelkanabiyik | Jean-Armel Kana-Biyik
+CB | 12 | B | ligue1-2010-11-lyon-dejanlovren | Dejan Lovren
+CB | 13 | B | ligue1-2010-11-lyon-papediakhate | Pape Diakhaté
+CB | 14 | B | ligue1-2010-11-sochaux-jacquesfaty | Jacques Faty
+CB | 15 | B | ligue1-2010-11-sochaux-jeremiebrechet | Jérémie Bréchet
+CB | 16 | B- | ligue1-2010-11-psg-zoumanacamara | Zoumana Camara
+CB | 17 | C+ | ligue1-2010-11-lille-davidrozehnal | David Rozehnal
+CB | 18 | C+ | ligue1-2010-11-rennes-johnboye | John Boye
+LB | 1 | A | ligue1-2010-11-marseille-tayetaiwo | Taye Taiwo
+LB | 2 | A- | ligue1-2010-11-lyon-alycissokho | Aly Cissokho
+LB | 3 | A- | ligue1-2010-11-lille-franckberia | Franck Béria
+LB | 4 | B+ | ligue1-2010-11-psg-siakatiene | Siaka Tiéné
+LB | 5 | B+ | ligue1-2010-11-rennes-kevintheophilecatherine | Kévin Théophile-Catherine
+LB | 6 | B | ligue1-2010-11-sochaux-boukarydrame | Boukary Dramé
+LB | 7 | B | ligue1-2010-11-lille-emersonconceicao | Émerson Conceição
+LB | 8 | B- | ligue1-2010-11-sochaux-yassinmikari | Yassin Mikari
+LB | 9 | B- | ligue1-2010-11-rennes-samuelsouprayen | Samuel Souprayen
+LB | 10 | C | ligue1-2010-11-lyon-timotheekolodziejczak | Timothée Kolodziejczak
+LB | 11 | C- | ligue1-2010-11-psg-tripymakonda | Tripy Makonda
+RB | 1 | A | ligue1-2010-11-lille-mathieudebuchy | Mathieu Debuchy
+RB | 2 | A | ligue1-2010-11-lyon-anthonyreveillere | Anthony Réveillère
+RB | 3 | A- | ligue1-2010-11-marseille-rodfanni | Rod Fanni
+RB | 4 | A- | ligue1-2010-11-psg-christophejallet | Christophe Jallet
+RB | 5 | B+ | ligue1-2010-11-rennes-romaindanze | Romain Danzé
+RB | 6 | B+ | ligue1-2010-11-sochaux-davidsauget | David Sauget
+RB | 7 | B | ligue1-2010-11-marseille-cesarazpilicueta | César Azpilicueta
+RB | 8 | B | ligue1-2010-11-psg-marcosceara | Marcos Ceará
+RB | 9 | C | ligue1-2010-11-sochaux-maximejosse | Maxime Josse
+RB | 10 | C | ligue1-2010-11-rennes-yassinejebbour | Yassine Jebbour
+RB | 11 | C- | ligue1-2010-11-lyon-laminegassama | Lamine Gassama
+RB | 12 | C- | ligue1-2010-11-lille-jerryvandam | Jerry Vandam
+DM | 1 | A+ | ligue1-2010-11-rennes-yannmvila | Yann M'Vila
+DM | 2 | A+ | ligue1-2010-11-lille-riomavuba | Rio Mavuba
+DM | 3 | A | ligue1-2010-11-lyon-jeremytoulalan | Jérémy Toulalan
+DM | 4 | A- | ligue1-2010-11-psg-claudemakelele | Claude Makélélé
+DM | 5 | B+ | ligue1-2010-11-sochaux-kevinanin | Kévin Anin
+DM | 6 | B+ | ligue1-2010-11-marseille-charleskabore | Charles Kaboré
+DM | 7 | B | ligue1-2010-11-marseille-edouardcisse | Édouard Cissé
+DM | 8 | B | ligue1-2010-11-psg-jeremyclement | Jérémy Clément
+DM | 9 | B | ligue1-2010-11-lyon-maximegonalons | Maxime Gonalons
+DM | 10 | B | ligue1-2010-11-sochaux-carlao | Carlão
+DM | 11 | B- | ligue1-2010-11-rennes-georgesmandjeck | Georges Mandjeck
+DM | 12 | C+ | ligue1-2010-11-lille-stephanedumont | Stéphane Dumont
+CM | 1 | A+ | ligue1-2010-11-lille-yohancabaye | Yohan Cabaye
+CM | 2 | A | ligue1-2010-11-marseille-luchogonzalez | Lucho González
+CM | 3 | A | ligue1-2010-11-marseille-benoitcheyrou | Benoît Cheyrou
+CM | 4 | A- | ligue1-2010-11-lille-florentbalmont | Florent Balmont
+CM | 5 | A- | ligue1-2010-11-psg-clementchantome | Clément Chantôme
+CM | 6 | B+ | ligue1-2010-11-lyon-kimkallstrom | Kim Källström
+CM | 7 | B+ | ligue1-2010-11-rennes-jeromeleroy | Jérôme Leroy
+CM | 8 | B | ligue1-2010-11-lyon-miralempjanic | Miralem Pjanić
+CM | 9 | B | ligue1-2010-11-rennes-stephanedalmat | Stéphane Dalmat
+CM | 10 | B | ligue1-2010-11-rennes-alexandertettey | Alexander Tettey
+CM | 11 | B- | ligue1-2010-11-marseille-fabriceabriel | Fabrice Abriel
+CM | 12 | C+ | ligue1-2010-11-sochaux-vincentnogueira | Vincent Nogueira
+CM | 13 | C+ | ligue1-2010-11-lille-idrissagueye | Idrissa Gueye
+CAM | 1 | A+ | ligue1-2010-11-sochaux-marvinmartin | Marvin Martin
+CAM | 2 | A- | ligue1-2010-11-lyon-yoanngourcuff | Yoann Gourcuff
+CAM | 3 | B+ | ligue1-2010-11-psg-mathieubodmer | Mathieu Bodmer
+LW | 1 | A+ | ligue1-2010-11-lille-edenhazard | Eden Hazard
+LW | 2 | A+ | ligue1-2010-11-psg-nene | Nenê
+LW | 3 | A | ligue1-2010-11-marseille-andreayew | André Ayew
+LW | 4 | A | ligue1-2010-11-lyon-michelbastos | Michel Bastos
+LW | 5 | B+ | ligue1-2010-11-sochaux-nicolasmauricebelay | Nicolas Maurice-Belay
+LW | 6 | B+ | ligue1-2010-11-marseille-andrepierregignac | André-Pierre Gignac
+LW | 7 | B+ | ligue1-2010-11-rennes-razakboukari | Razak Boukari
+LW | 8 | B | ligue1-2010-11-rennes-sylvainmarveaux | Sylvain Marveaux
+LW | 9 | B- | ligue1-2010-11-lyon-cesardelgado | César Delgado
+LW | 10 | C+ | ligue1-2010-11-psg-jeanchristophebahebeck | Jean-Christophe Bahebeck
+RW | 1 | A+ | ligue1-2010-11-lille-gervinho | Gervinho
+RW | 2 | A | ligue1-2010-11-marseille-loicremy | Loïc Rémy
+RW | 3 | A | ligue1-2010-11-sochaux-ryadboudebouz | Ryad Boudebouz
+RW | 4 | A- | ligue1-2010-11-marseille-mathieuvalbuena | Mathieu Valbuena
+RW | 5 | B+ | ligue1-2010-11-psg-ludovicgiuly | Ludovic Giuly
+RW | 6 | B+ | ligue1-2010-11-lyon-jimmybriand | Jimmy Briand
+RW | 7 | B | ligue1-2010-11-lille-ludovicobraniak | Ludovic Obraniak
+RW | 8 | B | ligue1-2010-11-psg-stephanesessegnon | Stéphane Sessègnon
+RW | 9 | B | ligue1-2010-11-rennes-yacinebrahimi | Yacine Brahimi
+RW | 10 | B | ligue1-2010-11-rennes-jireskemboekoko | Jirès Kembo Ekoko
+RW | 11 | C+ | ligue1-2010-11-lyon-jeremypied | Jérémy Pied
+RW | 12 | C | ligue1-2010-11-sochaux-geoffreytulasne | Geoffrey Tulasne
+ST | 1 | A+ | ligue1-2010-11-lyon-lisandrolopez | Lisandro López
+ST | 2 | A+ | ligue1-2010-11-lille-moussasow | Moussa Sow
+ST | 3 | A | ligue1-2010-11-sochaux-modibomaiga | Modibo Maïga
+ST | 4 | A | ligue1-2010-11-sochaux-brownideye | Brown Ideye
+ST | 5 | B+ | ligue1-2010-11-lyon-bafetimbigomis | Bafétimbi Gomis
+ST | 6 | B+ | ligue1-2010-11-psg-guillaumehoarau | Guillaume Hoarau
+ST | 7 | B+ | ligue1-2010-11-psg-mevluterdinc | Mevlüt Erdinç
+ST | 8 | B+ | ligue1-2010-11-rennes-victormontano | Víctor Montaño
+ST | 9 | B | ligue1-2010-11-lille-pierrealainfrau | Pierre-Alain Frau
+ST | 10 | B- | ligue1-2010-11-marseille-brandao | Brandão
+ST | 11 | C+ | ligue1-2010-11-psg-peguyluyindula | Péguy Luyindula
+ST | 12 | C+ | ligue1-2010-11-marseille-jordanayew | Jordan Ayew
+ST | 13 | C+ | ligue1-2010-11-sochaux-edouardbutin | Édouard Butin
+ST | 14 | C | ligue1-2010-11-rennes-johnverhoek | John Verhoek
+변경 목록 (name | id | old position/tier/rank -> final):
+Mickaël Landreau | ligue1-2010-11-lille-mickaellandreau | GK/A-/3 -> GK/A/3
+Adil Rami | ligue1-2010-11-lille-adilrami | CB/A/2 -> CB/A+/2
+Aurélien Chedjou | ligue1-2010-11-lille-aurelienchedjou | CB/A-/5 -> CB/A/4
+Stéphane Mbia | ligue1-2010-11-marseille-stephanembia | CB/A-/8 -> CB/A-/5
+Kader Mangane | ligue1-2010-11-rennes-kadermangane | CB/A-/7 -> CB/A-/6
+Damien Perquis | ligue1-2010-11-sochaux-damienperquis | CB/A-/4 -> CB/A-/7
+Sylvain Armand | ligue1-2010-11-psg-sylvainarmand | CB/A-/6 -> CB/A-/8
+Gabriel Heinze | ligue1-2010-11-marseille-gabrielheinze | CB/B+/9 -> CB/A-/9
+Cris | ligue1-2010-11-lyon-cris | CB/B+/12 -> CB/B+/10
+Jean-Armel Kana-Biyik | ligue1-2010-11-rennes-jeanarmelkanabiyik | CB/B+/10 -> CB/B+/11
+Dejan Lovren | ligue1-2010-11-lyon-dejanlovren | CB/B+/11 -> CB/B/12
+Zoumana Camara | ligue1-2010-11-psg-zoumanacamara | CB/B/16 -> CB/B-/16
+Aly Cissokho | ligue1-2010-11-lyon-alycissokho | LB/B+/2 -> LB/A-/2
+Franck Béria | ligue1-2010-11-lille-franckberia | LB/B+/4 -> LB/A-/3
+Siaka Tiéné | ligue1-2010-11-psg-siakatiene | LB/B+/3 -> LB/B+/4
+Yassin Mikari | ligue1-2010-11-sochaux-yassinmikari | LB/C+/9 -> LB/B-/8
+Samuel Souprayen | ligue1-2010-11-rennes-samuelsouprayen | LB/B-/8 -> LB/B-/9
+Mathieu Debuchy | ligue1-2010-11-lille-mathieudebuchy | RB/A-/2 -> RB/A/1
+Anthony Réveillère | ligue1-2010-11-lyon-anthonyreveillere | RB/A-/1 -> RB/A/2
+Christophe Jallet | ligue1-2010-11-psg-christophejallet | RB/B+/6 -> RB/A-/4
+David Sauget | ligue1-2010-11-sochaux-davidsauget | RB/B+/4 -> RB/B+/6
+César Azpilicueta | ligue1-2010-11-marseille-cesarazpilicueta | RB/B/8 -> RB/B/7
+Marcos Ceará | ligue1-2010-11-psg-marcosceara | RB/B/7 -> RB/B/8
+Rio Mavuba | ligue1-2010-11-lille-riomavuba | DM/A/2 -> DM/A+/2
+Jérémy Toulalan | ligue1-2010-11-lyon-jeremytoulalan | DM/A-/4 -> DM/A/3
+Claude Makélélé | ligue1-2010-11-psg-claudemakelele | DM/A-/3 -> DM/A-/4
+Charles Kaboré | ligue1-2010-11-marseille-charleskabore | DM/B/6 -> DM/B+/6
+Jérémy Clément | ligue1-2010-11-psg-jeremyclement | DM/B/10 -> DM/B/8
+Carlão | ligue1-2010-11-sochaux-carlao | DM/B/8 -> DM/B/10
+Stéphane Dumont | ligue1-2010-11-lille-stephanedumont | DM/C/12 -> DM/C+/12
+Yohan Cabaye | ligue1-2010-11-lille-yohancabaye | CM/A/1 -> CM/A+/1
+Benoît Cheyrou | ligue1-2010-11-marseille-benoitcheyrou | CM/A-/3 -> CM/A/3
+Miralem Pjanić | ligue1-2010-11-lyon-miralempjanic | CM/B/10 -> CM/B/8
+Alexander Tettey | ligue1-2010-11-rennes-alexandertettey | CM/B/11 -> CM/B/10
+Fabrice Abriel | ligue1-2010-11-marseille-fabriceabriel | CM/C+/13 -> CM/B-/11
+Idrissa Gueye | ligue1-2010-11-lille-idrissagueye | CM/C+/14 -> CM/C+/13
+Yoann Gourcuff | ligue1-2010-11-lyon-yoanngourcuff | CM/B+/8 -> CAM/A-/2
+Mathieu Bodmer | ligue1-2010-11-psg-mathieubodmer | CAM/B+/2 -> CAM/B+/3
+André Ayew | ligue1-2010-11-marseille-andreayew | LW/A-/3 -> LW/A/3
+Michel Bastos | ligue1-2010-11-lyon-michelbastos | LW/A-/4 -> LW/A/4
+André-Pierre Gignac | ligue1-2010-11-marseille-andrepierregignac | LW/B/7 -> LW/B+/6
+Razak Boukari | ligue1-2010-11-rennes-razakboukari | LW/B+/6 -> LW/B+/7
+Sylvain Marveaux | ligue1-2010-11-rennes-sylvainmarveaux | LW/B-/8 -> LW/B/8
+César Delgado | ligue1-2010-11-lyon-cesardelgado | LW/C+/9 -> LW/B-/9
+Loïc Rémy | ligue1-2010-11-marseille-loicremy | ST/A/5 -> RW/A/2
+Ryad Boudebouz | ligue1-2010-11-sochaux-ryadboudebouz | RW/A-/2 -> RW/A/3
+Mathieu Valbuena | ligue1-2010-11-marseille-mathieuvalbuena | RW/A-/3 -> RW/A-/4
+Ludovic Giuly | ligue1-2010-11-psg-ludovicgiuly | RW/B+/4 -> RW/B+/5
+Jimmy Briand | ligue1-2010-11-lyon-jimmybriand | RW/B+/5 -> RW/B+/6
+Ludovic Obraniak | ligue1-2010-11-lille-ludovicobraniak | RW/C+/10 -> RW/B/7
+Stéphane Sessègnon | ligue1-2010-11-psg-stephanesessegnon | RW/B-/8 -> RW/B/8
+Yacine Brahimi | ligue1-2010-11-rennes-yacinebrahimi | RW/B/7 -> RW/B/9
+Jirès Kembo Ekoko | ligue1-2010-11-rennes-jireskemboekoko | RW/B/6 -> RW/B/10
+Jérémy Pied | ligue1-2010-11-lyon-jeremypied | RW/C+/9 -> RW/C+/11
+Lisandro López | ligue1-2010-11-lyon-lisandrolopez | ST/A+/2 -> ST/A+/1
+Moussa Sow | ligue1-2010-11-lille-moussasow | ST/A+/1 -> ST/A+/2
+Bafétimbi Gomis | ligue1-2010-11-lyon-bafetimbigomis | ST/B+/8 -> ST/B+/5
+Mevlüt Erdinç | ligue1-2010-11-psg-mevluterdinc | ST/B/9 -> ST/B+/7
+Víctor Montaño | ligue1-2010-11-rennes-victormontano | ST/B+/7 -> ST/B+/8
+Pierre-Alain Frau | ligue1-2010-11-lille-pierrealainfrau | ST/B-/11 -> ST/B/9
+Péguy Luyindula | ligue1-2010-11-psg-peguyluyindula | ST/C+/13 -> ST/C+/11
+Jordan Ayew | ligue1-2010-11-marseille-jordanayew | RW/C+/11 -> ST/C+/12
+Édouard Butin | ligue1-2010-11-sochaux-edouardbutin | ST/C+/12 -> ST/C+/13
+포지션 변경: Gourcuff CM→CAM (리옹 10번 역할); Rémy ST→RW (2011년 1월 당시 감독의 오른쪽 배치 발언, 시즌 말 중앙 이동도 기록); Jordan Ayew RW→ST (중앙 공격수 백업, 측면 병행; 정확한 선발 위치 빈도 미검증). Gignac LW 유지(당시 좌측 재배치), Brahimi RW 유지(렌 공식 경기 선발), Pied RW 유지, Carlão DM 유지(복수 역할), Jebbour RB 유지(양쪽 가능). 기존 ID 변경 금지. 포지션 슬롯의 복수 역할은 구단별 실제 대형에 따라 유지, 기계적 충원 금지.
+추가: 없음. Lille Frau가 De Melo보다 선발·득점 우세로 ST 후보 유지. Sochaux Richert/Cros가 Dreyer보다 선발 수 우세. Rennes Mandjeck/Doumbia/Lemoine는 출전량 차이가 작아 기존 후보를 교체할 정도로 명백한 오류 아님.
+제외: Barel Mouko | ligue1-2010-11-lille-barelmouko | 2010-11 리그 0경기·0선발, 실제 평가할 경기 기여 없음; 역사적 등록 기록은 보존하되 competition 후보·순위·World 후보 연동 제외. 기존 tier/rank null
+Elinton Andrade | ligue1-2010-11-marseille-elintonandrade | 2010-11 리그 0경기·0선발, 실제 평가할 경기 기여 없음; 역사적 등록 기록은 보존하되 competition 후보·순위·World 후보 연동 제외. 기존 tier/rank null
+감독 최종 평가 (모두 38경기, match 파일 evaluations 최초 생성; 통합 edition 기존값 비교):
+m-club-09ed24bf1978051d | lille | Rudi Garcia | old=A+/1 -> A+/1 | bestManager=true | 76점, 68득점 36실점, 4-3-3의 Mavuba 중심 균형, 양쪽 윙어와 중앙 공격수의 유기적 연결 및 젊은 선수 발전. UNFP 감독상.
+m-club-ace308a9c9c5a616 | sochaux | Francis Gillot | old=A/2 -> A+/2 | bestManager=false | 58점 5위, 60득점. 4-1-2-1-2를 통한 Martin의 창조성과 두 공격수 및 측면 자원 활용, 제한된 전력 대비 두드러진 성과. 수비 안정성에서 Garcia보다 열세.
+m-fjelstul-097 | marseille | Didier Deschamps | old=A-/3 -> A/3 | bestManager=false | 68점 2위, 6패. 4-3-3/4-2-3-1 전환과 Rémy 등 공격진 재배치, 안정적인 경쟁력. 디펜딩 챔피언 기대 대비 우승 경쟁에서 뒤처짐.
+m-club-44b7853e80ac699e | psg | Antoine Kombouaré | old=B+/5 -> A-/4 | bestManager=false | 60점 4위. 4-4-2 중심 Nenê와 Giuly 활용, 이전 리그 13위 수준의 기대 대비 개선. 15무로 UCL 진출 실패.
+m-club-c13dd1a385df602c | rennes | Frédéric Antonetti | old=A-/4 -> A-/5 | bestManager=false | 56점 6위, 35실점. M’Vila 및 젊은 중원 중심 4-2-3-1 구조의 수비 안정성과 성장. 38득점 및 후반기 부진 제한.
+m-club-71cbef14cf230c08 | lyon | Claude Puel | old=B/6 -> B/6 | bestManager=false | 64점 3위, 61득점. 4-2-3-1/4-3-3 활용, UCL 자격 확보했으나 높은 선수단 전력 대비 우승 경쟁력 및 경기 일관성 부족.
+감독 정책: 국내 11경기 이상; 모두 38경기 확인. 해당 시즌만 100%, 컵 및 유럽 성적 가산하지 않음. 경기별 포메이션은 기존 match source에 기록된 범위 활용; 대행/경기 중 미세조정 전수 확인 아님. 승인 상태 approved, finalDecision=true; match 기록 자체 변경 금지. World manager 불변.
+대표 포메이션: 4-2-3-1 (당시 실제 쓰인 4-3-3/4-2-3-1 계열; 매치별 리그 전체 최빈이라고 주장하지 않음). Best XI (전술 슬롯 | full ID | name):
+GK | ligue1-2010-11-marseille-stevemandanda | Steve Mandanda
+RB | ligue1-2010-11-lille-mathieudebuchy | Mathieu Debuchy
+CB | ligue1-2010-11-lille-adilrami | Adil Rami
+CB | ligue1-2010-11-psg-mamadousakho | Mamadou Sakho
+LB | ligue1-2010-11-marseille-tayetaiwo | Taye Taiwo
+DM | ligue1-2010-11-rennes-yannmvila | Yann M'Vila
+CM | ligue1-2010-11-lille-yohancabaye | Yohan Cabaye
+CAM | ligue1-2010-11-sochaux-marvinmartin | Marvin Martin
+RW | ligue1-2010-11-lille-gervinho | Gervinho
+LW | ligue1-2010-11-lille-edenhazard | Eden Hazard
+ST | ligue1-2010-11-lyon-lisandrolopez | Lisandro López
+Best Manager: Rudi Garcia | m-club-09ed24bf1978051d | lille
+Competition Top Class: 43명; 기존 38명. 신규 자격 5, 제거 0. 모든 A-/A/A+/S만 자격.
+신규 자격 ID: ligue1-2010-11-marseille-gabrielheinze, ligue1-2010-11-lyon-alycissokho, ligue1-2010-11-lille-franckberia, ligue1-2010-11-psg-christophejallet, ligue1-2010-11-lyon-yoanngourcuff
+제거 자격 ID: 없음
+최종 자격 전체: ligue1-2010-11-marseille-stevemandanda, ligue1-2010-11-lyon-hugolloris, ligue1-2010-11-lille-mickaellandreau, ligue1-2010-11-rennes-nicolasdouchez, ligue1-2010-11-psg-mamadousakho, ligue1-2010-11-lille-adilrami, ligue1-2010-11-marseille-souleymanediawara, ligue1-2010-11-lille-aurelienchedjou, ligue1-2010-11-marseille-stephanembia, ligue1-2010-11-rennes-kadermangane, ligue1-2010-11-sochaux-damienperquis, ligue1-2010-11-psg-sylvainarmand, ligue1-2010-11-marseille-gabrielheinze, ligue1-2010-11-marseille-tayetaiwo, ligue1-2010-11-lyon-alycissokho, ligue1-2010-11-lille-franckberia, ligue1-2010-11-lille-mathieudebuchy, ligue1-2010-11-lyon-anthonyreveillere, ligue1-2010-11-marseille-rodfanni, ligue1-2010-11-psg-christophejallet, ligue1-2010-11-rennes-yannmvila, ligue1-2010-11-lille-riomavuba, ligue1-2010-11-lyon-jeremytoulalan, ligue1-2010-11-psg-claudemakelele, ligue1-2010-11-lille-yohancabaye, ligue1-2010-11-marseille-luchogonzalez, ligue1-2010-11-marseille-benoitcheyrou, ligue1-2010-11-lille-florentbalmont, ligue1-2010-11-psg-clementchantome, ligue1-2010-11-sochaux-marvinmartin, ligue1-2010-11-lyon-yoanngourcuff, ligue1-2010-11-lille-edenhazard, ligue1-2010-11-psg-nene, ligue1-2010-11-marseille-andreayew, ligue1-2010-11-lyon-michelbastos, ligue1-2010-11-lille-gervinho, ligue1-2010-11-marseille-loicremy, ligue1-2010-11-sochaux-ryadboudebouz, ligue1-2010-11-marseille-mathieuvalbuena, ligue1-2010-11-lyon-lisandrolopez, ligue1-2010-11-lille-moussasow, ligue1-2010-11-sochaux-modibomaiga, ligue1-2010-11-sochaux-brownideye
+World Collection: 위 신규/제거 및 모든 최종 포지션·competition tier/rank를 identity 기준으로 해당 시즌 source link에 반영. 이미 별도 대회 경로로 자격인 선수는 제거하지 말 것. 신규 world identity가 필요한 경우 기존 선수 마스터 이름·생년월일로 정확히 대조 후 candidate-only pending link 생성. 독립 World rating, World Best XI, HOF, world-candidate-ratings.json.gz의 기존 World 평가값 및 World Manager는 수정하지 않는다.
+주요 판단: Mandanda 현 시즌 UNFP GK상, Lloris의 이전 두 시즌 우수한 평가로 동급; Landreau의 38경기 및 안정성 A. Rami와 Sakho는 당대 UNFP XI, Sakho 영플레이어상. Debuchy는 35선발 및 3시즌 지속성으로 Réveillère와 A, 전진 기여에 근소 우위. Mavuba 38선발 및 중원 수비·전개 연결, M'Vila 37선발 및 당대 XI. Cabaye 36선발에 직전 13골, 활동량·전개. Lucho 8골과 직전 창조적 역할. Martin 17도움 37선발로 A+; Gourcuff 현 시즌 부진에도 직전 2시즌 Bordeaux에서 29경기 6골/37경기 12골과 높은 동시대 평가를 40% 반영하여 A-. Hazard 당대 MVP, 38경기 7골 및 창조성; Nenê 2시즌 연속 14골, Gervinho 15골 및 직전 13골. Boudebouz 38경기 8골·공격 기여. Lisandro 27경기 17골, 직전 33경기 15골 및 2009-10 MVP로 Sow(25골 득점왕)보다 3시즌 가중 평가 근소 우위. S는 세계 최정상 대체불가 기준 미충족. 팀 성적 직접 가산 없음.
+자료 한계: 세 시즌 모든 원문·경기별 포지션 빈도·평점 미확인; 후보별 정성 판단이며 특히 복수 포지션의 정확한 사용 빈도와 일부 이전 타 리그 기록은 제한적. 이번 독립 상대평가는 전원 완료했으나 역사 통계 전수 감사 완료를 의미하지 않음.
+실제 확인 자료 URL:
+https://fr.uefa.com/news-media/news/01f1-0e78824bc34b-b417be221d53-1000--hazard-meilleur-joueur-de-la-saison-en-france/
+https://www.europe1.fr/sport/L1-les-tops-et-les-flops-de-la-saison-319006
+https://www.europe1.fr/sport/Le-bilan-de-la-Ligue-1-319596
+https://fbref.com/en/comps/13/2010-2011/2010-2011-Ligue-1-Stats
+https://www.lequipe.fr/Football/ligue-1/saison-2010-2011/page-classement-individuel/passeurs
+https://ligue1.com/en/articles/l1_article_2586-history-and-records-of-the-ligue-1-mc-donald-s-assist-leader-rankings
+https://www.bdfutbol.com/en/t/t2010-114009.html
+https://www.bdfutbol.com/en/t/t2010-114004.html
+https://www.bdfutbol.com/en/t/t2010-114017.html
+https://www.bdfutbol.com/en/t/t2010-114002.html
+https://www.bdfutbol.com/en/t/t2010-114024.html
+https://www.bdfutbol.com/en/t/t2010-114020.html
+https://en.wikipedia.org/wiki/2009%E2%80%9310_Ligue_1
+https://www.sofoot.com/breves/deschamps-voit-remy-a-droite
+https://www.footmarseille.com/69495-deschamps-penche-pour-remy-dans-laxe
+https://www.20minutes.fr/sport/709161-20110419-marseille-l-om-cherche-autre-formule
+https://fbref.com/en/squads/b9cd3c9a/2010-2011/c13/Sochaux-Stats-Ligue-1
+https://www.staderennais.com/actualites/equipe-pro/j9-lens-srfc-les-compos
+https://www.stade-rennais-online.com/Tongo-Hamed-Doumbia.html
+https://backpagefootball.com/ligue-1-201011-season-review/19882/
+수정 전담 GPT 지시: 1 최신 main 대조. 2 확정값만 반영(전체 ID 행 기준, 기존값 충돌 시 최종 결정 우선, 새로운 ID·신원 추정 금지). 3 관련 데이터 동기화. 4 타 대회 및 정상 데이터 보호. 5 데이터 정합성, 티어/포지션별 연속 순위, Best XI 11명, 감독 6명 검증. 6 테스트. 7 커밋 및 PR. 8 main 병합. 9 기존 GitHub Pages 배포. 10 실제 반영 및 배포 확인. 본 평가 브랜치에서는 서비스 파일 변경, 테스트, PR, 병합 및 배포 금지.
