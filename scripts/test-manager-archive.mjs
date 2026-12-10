@@ -331,7 +331,12 @@ test("All competition editions and populated world seasons obey manager assessme
     const selected=entry.rankings, rejected=entry.notSelected || [], held=entry.held || [];
     const all=[...selected,...rejected,...held];
     assert.equal(new Set(all.map(r=>r.id)).size,all.length,season+" duplicate candidate");
-    assert.deepEqual(all.map(r=>r.id).sort(),[...candidates].sort(),season+" candidate coverage");
+    const retained=entry.retainedIndependentSourceEligibility||{};
+    for(const [id,record] of Object.entries(retained)){
+      assert(!candidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
+      assert([...selected,...rejected,...held].some(r=>r.id===id),season+" retained independent record missing");
+    }
+    assert.deepEqual(all.map(r=>r.id).sort(),[...candidates,...Object.keys(retained)].sort(),season+" candidate coverage");
     assert.equal(selected.filter(r=>r.bestManager).length,1,season);
     assert(selected[0].bestManager,season);
     assert(selected.every(r=>top.has(r.tier)),season);

@@ -1,6 +1,8 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2014-15 DRAFT structural verification (NOT independent historical performance validation).
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot} from "./verify-pl-external-audit.mjs"; import {readFileSync} from "node:fs";
+if(hasFinalSource("2014-15")){verifyFinalSource("2014-15");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2014-15.json","utf8"));
 const clubs=["chelsea","mancity","arsenal","manutd","tottenham","liverpool","southampton","westham"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],grades=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],cap={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3},xi={"GK":1,"CB":2,"LB":1,"RB":1,"DM":1,"CM":1,"CAM":1,"LW":1,"RW":1,"ST":1};
 assert.equal(d.meta.season,"2014-15");assert.equal(d.meta.qualifyingSeason,"2015-16");

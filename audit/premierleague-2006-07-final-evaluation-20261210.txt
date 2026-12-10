@@ -1,0 +1,419 @@
+STATUS: COMPLETE
+Football Archive — Premier League 2006-07 독립 최종 평가
+repository: https://github.com/wjdduddlf112/footballarch
+competition: premierleague
+season: 2006-07
+baseCommitSha: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+실제 원본/연동 경로: data/premierleague-2006-07.json (players, bestXi, meta); data/managers/premierleague-2006-07.json (matches, evaluations); data/manager-assessments.json (editions.premierleague-2006-07); data/manager-master.json (신원 참조); data/world-index.json (후보 출처); data/players/profiles/, data/players/aliases/, data/players/search.json, data/players/coverage.json 및 audit/world-candidate-evidence-2-1-0.json.gz, audit/world-candidate-evidence-summary-2-1-0.json (기존 적용 영수증에서 확인된 파생 출력 경로; 수정 시 기존 빌더로 동기화).
+기존 선수 151명 전원 평가, 신규 2명, 최종 153/153, 유지 37, 변경 114, 추가 2, 제외 0, 미평가 0. 변경은 position/tier/rank 중 하나라도 변경. 감독 8/8, 기존 통합 순위/티어 유지 3, 변경 5, 시즌 evaluations 신규 8, 단기 지휘 제외 1, 미평가 0.
+자격: 2007-08 실제 유럽 참가 8팀 Manchester United, Chelsea, Liverpool, Arsenal(UCL), Tottenham, Everton, Bolton(UEFA Cup), Blackburn(2007 Intertoto→UEFA Cup). 국내 컵 자격 승계 포함. 다음 시즌 경기력 미반영. 팀별 최종 인원 {"chelsea":21,"manutd":19,"liverpool":20,"bolton":16,"blackburn":19,"arsenal":20,"everton":19,"tottenham":19}. 팀당 22 이하. CB 복수 슬롯 및 복수 역할(첼시 오른쪽 풀백/중원, 에버턴 중앙, 볼턴 측면 공격 등) 허용. 정원 강제 채우지 않음.
+평가 방법: 2006-07 60%, 2005-06 30%, 2004-05 10%. 기존 파일 출전 기록은 사실 자료로 이용하고 기존 평가값을 답으로 사용하지 않음. 가동률, 포지션별 생산성, 전술 역할, 당시 평가를 정성 비교; 미확인 개별 평점/정량 가중 합계는 생성하지 않음. 이전 시즌 외국 리그 기록은 확보된 상위 후보 및 알려진 역할 중심으로 정성 반영. 모든 선수의 경기별 실제 위치/과거 출전량을 독립적으로 확인한 것은 아니며 복합 포지션의 확정은 정성 판단. 순위는 주포지션별 연속 순위.
+전원 최종 평가 (id | name | club | primaryPosition | tier | positionalRank):
+pl-2006-07-fresh-chelsea-01 | Petr Čech | chelsea | GK | A+ | 1
+pl-2006-07-fresh-manutd-01 | Edwin van der Sar | manutd | GK | A+ | 2
+pl-2006-07-fresh-liverpool-01 | Pepe Reina | liverpool | GK | A | 3
+pl-2006-07-fresh-bolton-01 | Jussi Jääskeläinen | bolton | GK | A | 4
+pl-2006-07-fresh-blackburn-01 | Brad Friedel | blackburn | GK | A | 5
+pl-2006-07-fresh-arsenal-01 | Jens Lehmann | arsenal | GK | A | 6
+pl-2006-07-fresh-everton-01 | Tim Howard | everton | GK | A- | 7
+pl-2006-07-fresh-tottenham-01 | Paul Robinson | tottenham | GK | B+ | 8
+pl-2006-07-new-chelsea-hilario | Henrique Hilário | chelsea | GK | B | 9
+pl-2006-07-fresh-manutd-02 | Tomasz Kuszczak | manutd | GK | B- | 10
+pl-2006-07-fresh-liverpool-02 | Jerzy Dudek | liverpool | GK | C+ | 11
+pl-2006-07-fresh-arsenal-02 | Manuel Almunia | arsenal | GK | C+ | 12
+pl-2006-07-fresh-everton-02 | Richard Wright | everton | GK | C | 13
+pl-2006-07-fresh-blackburn-02 | Jason Brown | blackburn | GK | C | 14
+pl-2006-07-fresh-manutd-03 | Rio Ferdinand | manutd | CB | A+ | 1
+pl-2006-07-fresh-chelsea-03 | John Terry | chelsea | CB | A+ | 2
+pl-2006-07-fresh-chelsea-04 | Ricardo Carvalho | chelsea | CB | A+ | 3
+pl-2006-07-fresh-liverpool-03 | Jamie Carragher | liverpool | CB | A+ | 4
+pl-2006-07-fresh-manutd-04 | Nemanja Vidić | manutd | CB | A | 5
+pl-2006-07-fresh-arsenal-03 | Kolo Touré | arsenal | CB | A | 6
+pl-2006-07-fresh-arsenal-04 | William Gallas | arsenal | CB | A- | 7
+pl-2006-07-fresh-liverpool-05 | Sami Hyypiä | liverpool | CB | A- | 8
+pl-2006-07-fresh-liverpool-04 | Daniel Agger | liverpool | CB | A- | 9
+pl-2006-07-fresh-everton-04 | Joleon Lescott | everton | CB | A- | 10
+pl-2006-07-fresh-tottenham-03 | Ledley King | tottenham | CB | A- | 11
+pl-2006-07-fresh-everton-03 | Joseph Yobo | everton | CB | B+ | 12
+pl-2006-07-fresh-tottenham-04 | Michael Dawson | tottenham | CB | B+ | 13
+pl-2006-07-fresh-bolton-03 | Tal Ben Haim | bolton | CB | B+ | 14
+pl-2006-07-fresh-bolton-02 | Abdoulaye Méïté | bolton | CB | B+ | 15
+pl-2006-07-fresh-bolton-04 | Abdoulaye Faye | bolton | CB | B+ | 16
+pl-2006-07-fresh-blackburn-05 | Ryan Nelsen | blackburn | CB | B+ | 17
+pl-2006-07-new-blackburn-ooijer | André Ooijer | blackburn | CB | B+ | 18
+pl-2006-07-fresh-manutd-05 | Wes Brown | manutd | CB | B+ | 19
+pl-2006-07-fresh-blackburn-03 | Christopher Samba | blackburn | CB | B | 20
+pl-2006-07-audit-proposed-blackburn-9013 | Zurab Khizanishvili | blackburn | CB | B | 21
+pl-2006-07-fresh-everton-05 | Alan Stubbs | everton | CB | B | 22
+pl-2006-07-fresh-arsenal-johandjourou | Johan Djourou | arsenal | CB | B | 23
+pl-2006-07-new-arsenal-senderos | Philippe Senderos | arsenal | CB | B | 24
+pl-2006-07-fresh-tottenham-ricardorocha | Ricardo Rocha | tottenham | CB | B- | 25
+pl-2006-07-fresh-chelsea-05 | Khalid Boulahrouz | chelsea | CB | B- | 26
+pl-2006-07-fresh-arsenal-06 | Gaël Clichy | arsenal | LB | A | 1
+pl-2006-07-fresh-manutd-06 | Patrice Evra | manutd | LB | A | 2
+pl-2006-07-fresh-chelsea-06 | Ashley Cole | chelsea | LB | A | 3
+pl-2006-07-fresh-liverpool-06 | John Arne Riise | liverpool | LB | A- | 4
+pl-2006-07-fresh-manutd-07 | Gabriel Heinze | manutd | LB | A- | 5
+pl-2006-07-fresh-tottenham-06 | Lee Young-pyo | tottenham | LB | B+ | 6
+pl-2006-07-fresh-chelsea-07 | Wayne Bridge | chelsea | LB | B+ | 7
+pl-2006-07-fresh-bolton-05 | Ricardo Gardner | bolton | LB | B+ | 8
+pl-2006-07-fresh-blackburn-07 | Stephen Warnock | blackburn | LB | B+ | 9
+pl-2006-07-fresh-everton-06 | Nuno Valente | everton | LB | B | 10
+pl-2006-07-fresh-liverpool-07 | Fábio Aurélio | liverpool | LB | B | 11
+pl-2006-07-fresh-blackburn-06 | Michael Gray | blackburn | LB | B | 12
+pl-2006-07-fresh-everton-07 | Gary Naysmith | everton | LB | B- | 13
+pl-2006-07-fresh-tottenham-07 | Benoît Assou-Ekotto | tottenham | LB | B- | 14
+pl-2006-07-fresh-manutd-08 | Gary Neville | manutd | RB | A+ | 1
+pl-2006-07-fresh-liverpool-08 | Steve Finnan | liverpool | RB | A | 2
+pl-2006-07-fresh-tottenham-08 | Pascal Chimbonda | tottenham | RB | A | 3
+pl-2006-07-fresh-blackburn-08 | Brett Emerton | blackburn | RB | A- | 4
+pl-2006-07-fresh-blackburn-09 | Lucas Neill | blackburn | RB | A- | 5
+pl-2006-07-fresh-arsenal-08 | Emmanuel Eboué | arsenal | RB | B+ | 6
+pl-2006-07-fresh-manutd-09 | John O'Shea | manutd | RB | B+ | 7
+pl-2006-07-fresh-chelsea-08 | Paulo Ferreira | chelsea | RB | B+ | 8
+pl-2006-07-fresh-everton-08 | Tony Hibbert | everton | RB | B+ | 9
+pl-2006-07-fresh-bolton-06 | Nicky Hunt | bolton | RB | B | 10
+pl-2006-07-fresh-arsenal-09 | Justin Hoyte | arsenal | RB | B | 11
+pl-2006-07-fresh-chelsea-09 | Geremi | chelsea | RB | B | 12
+pl-2006-07-fresh-liverpool-09 | Álvaro Arbeloa | liverpool | RB | B- | 13
+pl-2006-07-fresh-tottenham-09 | Paul Stalteri | tottenham | RB | B- | 14
+pl-2006-07-fresh-arsenal-10 | Gilberto Silva | arsenal | DM | A+ | 1
+pl-2006-07-fresh-chelsea-10 | Claude Makélélé | chelsea | DM | A+ | 2
+pl-2006-07-fresh-manutd-10 | Michael Carrick | manutd | DM | A | 3
+pl-2006-07-fresh-liverpool-10 | Xabi Alonso | liverpool | DM | A | 4
+pl-2006-07-fresh-everton-09 | Lee Carsley | everton | DM | A- | 5
+pl-2006-07-fresh-bolton-07 | Iván Campo | bolton | DM | B+ | 6
+pl-2006-07-fresh-liverpool-13 | Mohamed Sissoko | liverpool | DM | B+ | 7
+pl-2006-07-fresh-blackburn-10 | Robbie Savage | blackburn | DM | B+ | 8
+pl-2006-07-fresh-tottenham-10 | Didier Zokora | tottenham | DM | B | 9
+pl-2006-07-fresh-tottenham-11 | Tom Huddlestone | tottenham | DM | B | 10
+pl-2006-07-fresh-arsenal-11 | Mathieu Flamini | arsenal | DM | B | 11
+pl-2006-07-fresh-chelsea-11 | John Obi Mikel | chelsea | DM | B | 12
+pl-2006-07-fresh-liverpool-11 | Javier Mascherano | liverpool | DM | B | 13
+pl-2006-07-fresh-bolton-08 | Andranik Teymourian | bolton | DM | C+ | 14
+pl-2006-07-fresh-chelsea-14 | Lassana Diarra | chelsea | DM | C+ | 15
+pl-2006-07-fresh-chelsea-12 | Frank Lampard | chelsea | CM | S | 1
+pl-2006-07-fresh-manutd-12 | Paul Scholes | manutd | CM | A+ | 2
+pl-2006-07-fresh-liverpool-12 | Steven Gerrard | liverpool | CM | A+ | 3
+pl-2006-07-fresh-chelsea-13 | Michael Essien | chelsea | CM | A+ | 4
+pl-2006-07-fresh-arsenal-12 | Cesc Fàbregas | arsenal | CM | A+ | 5
+pl-2006-07-fresh-chelsea-15 | Michael Ballack | chelsea | CM | A | 6
+pl-2006-07-fresh-bolton-09 | Gary Speed | bolton | CM | A- | 7
+pl-2006-07-fresh-tottenham-12 | Jermaine Jenas | tottenham | CM | B+ | 8
+pl-2006-07-fresh-everton-10 | Phil Neville | everton | CM | B+ | 9
+pl-2006-07-fresh-blackburn-11 | Tugay Kerimoğlu | blackburn | CM | B+ | 10
+pl-2006-07-fresh-manutd-11 | Darren Fletcher | manutd | CM | B+ | 11
+pl-2006-07-new-everton-manuel-fernandes | Manuel Fernandes | everton | CM | B | 12
+pl-2006-07-fresh-blackburn-12 | David Dunn | blackburn | CM | B | 13
+pl-2006-07-fresh-tottenham-15 | Teemu Tainio | tottenham | CM | B | 14
+pl-2006-07-fresh-liverpool-14 | Boudewijn Zenden | liverpool | CM | B | 15
+pl-2006-07-fresh-everton-11 | Simon Davies | everton | CM | B | 16
+pl-2006-07-fresh-tottenham-13 | Danny Murphy | tottenham | CM | B- | 17
+pl-2006-07-fresh-arsenal-13 | Denílson | arsenal | CM | B- | 18
+pl-2006-07-fresh-bolton-10 | Idan Tal | bolton | CM | B- | 19
+pl-2006-07-fresh-everton-12 | Tim Cahill | everton | CAM | A- | 1
+pl-2006-07-fresh-bolton-11 | Kevin Nolan | bolton | CAM | B+ | 2
+pl-2006-07-fresh-manutd-13 | Ryan Giggs | manutd | LW | A+ | 1
+pl-2006-07-fresh-blackburn-13 | Morten Gamst Pedersen | blackburn | LW | A | 2
+pl-2006-07-fresh-chelsea-16 | Arjen Robben | chelsea | LW | A | 3
+pl-2006-07-fresh-arsenal-14 | Tomáš Rosický | arsenal | LW | A- | 4
+pl-2006-07-fresh-bolton-12 | El Hadji Diouf | bolton | LW | B+ | 5
+pl-2006-07-fresh-tottenham-14 | Steed Malbranque | tottenham | LW | B+ | 6
+pl-2006-07-fresh-everton-13 | Leon Osman | everton | LW | B+ | 7
+pl-2006-07-fresh-arsenal-15 | Fredrik Ljungberg | arsenal | LW | B | 8
+pl-2006-07-fresh-everton-14 | James McFadden | everton | LW | B | 9
+pl-2006-07-fresh-liverpool-15 | Mark González | liverpool | LW | B- | 10
+pl-2006-07-fresh-bolton-13 | Henrik Pedersen | bolton | LW | B- | 11
+pl-2006-07-fresh-manutd-14 | Kieran Richardson | manutd | LW | C+ | 12
+pl-2006-07-fresh-manutd-15 | Cristiano Ronaldo | manutd | RW | S | 1
+pl-2006-07-fresh-everton-15 | Mikel Arteta | everton | RW | A+ | 2
+pl-2006-07-fresh-blackburn-14 | David Bentley | blackburn | RW | A | 3
+pl-2006-07-fresh-arsenal-16 | Aliaksandr Hleb | arsenal | RW | A- | 4
+pl-2006-07-fresh-tottenham-16 | Aaron Lennon | tottenham | RW | A- | 5
+pl-2006-07-fresh-chelsea-17 | Joe Cole | chelsea | RW | A- | 6
+pl-2006-07-fresh-bolton-14 | Kevin Davies | bolton | RW | A- | 7
+pl-2006-07-fresh-liverpool-16 | Jermaine Pennant | liverpool | RW | B+ | 8
+pl-2006-07-fresh-manutd-16 | Park Ji-sung | manutd | RW | B+ | 9
+pl-2006-07-fresh-liverpool-17 | Luis García | liverpool | RW | B+ | 10
+pl-2006-07-fresh-chelsea-18 | Shaun Wright-Phillips | chelsea | RW | B | 11
+pl-2006-07-fresh-tottenham-17 | Hossam Ghaly | tottenham | RW | B | 12
+pl-2006-07-fresh-bolton-15 | Stelios Giannakopoulos | bolton | RW | B- | 13
+pl-2006-07-fresh-arsenal-17 | Theo Walcott | arsenal | RW | B- | 14
+pl-2006-07-fresh-everton-16 | Andy van der Meyde | everton | RW | C | 15
+pl-2006-07-fresh-chelsea-19 | Didier Drogba | chelsea | ST | S | 1
+pl-2006-07-fresh-manutd-17 | Wayne Rooney | manutd | ST | A+ | 2
+pl-2006-07-fresh-arsenal-20 | Thierry Henry | arsenal | ST | A+ | 3
+pl-2006-07-fresh-tottenham-18 | Dimitar Berbatov | tottenham | ST | A+ | 4
+pl-2006-07-fresh-blackburn-15 | Benni McCarthy | blackburn | ST | A | 5
+pl-2006-07-fresh-tottenham-19 | Robbie Keane | tottenham | ST | A | 6
+pl-2006-07-fresh-bolton-16 | Nicolas Anelka | bolton | ST | A- | 7
+pl-2006-07-fresh-arsenal-19 | Robin van Persie | arsenal | ST | A- | 8
+pl-2006-07-fresh-everton-17 | Andrew Johnson | everton | ST | A- | 9
+pl-2006-07-fresh-liverpool-18 | Dirk Kuyt | liverpool | ST | A- | 10
+pl-2006-07-fresh-chelsea-20 | Andriy Shevchenko | chelsea | ST | A- | 11
+pl-2006-07-fresh-liverpool-20 | Craig Bellamy | liverpool | ST | B+ | 12
+pl-2006-07-fresh-manutd-18 | Louis Saha | manutd | ST | B+ | 13
+pl-2006-07-fresh-tottenham-20 | Jermain Defoe | tottenham | ST | B+ | 14
+pl-2006-07-fresh-liverpool-19 | Peter Crouch | liverpool | ST | B+ | 15
+pl-2006-07-fresh-arsenal-18 | Emmanuel Adebayor | arsenal | ST | B+ | 16
+pl-2006-07-fresh-chelsea-21 | Salomon Kalou | chelsea | ST | B+ | 17
+pl-2006-07-fresh-manutd-19 | Ole Gunnar Solskjær | manutd | ST | B | 18
+pl-2006-07-fresh-blackburn-16 | Shabani Nonda | blackburn | ST | B | 19
+pl-2006-07-fresh-blackburn-17 | Matt Derbyshire | blackburn | ST | B | 20
+pl-2006-07-new-blackburn-roberts | Jason Roberts | blackburn | ST | B | 21
+pl-2006-07-new-everton-beattie | James Beattie | everton | ST | B- | 22
+기존값 변경 (id | name | old position/tier/rank -> new position/tier/rank):
+pl-2006-07-fresh-chelsea-01 | Petr Čech | GK/A+/3 -> GK/A+/1
+pl-2006-07-fresh-manutd-01 | Edwin van der Sar | GK/A+/1 -> GK/A+/2
+pl-2006-07-fresh-liverpool-01 | Pepe Reina | GK/A+/2 -> GK/A/3
+pl-2006-07-fresh-bolton-01 | Jussi Jääskeläinen | GK/A+/4 -> GK/A/4
+pl-2006-07-fresh-blackburn-01 | Brad Friedel | GK/A+/5 -> GK/A/5
+pl-2006-07-fresh-everton-01 | Tim Howard | GK/A/7 -> GK/A-/7
+pl-2006-07-fresh-manutd-02 | Tomasz Kuszczak | GK/B/10 -> GK/B-/10
+pl-2006-07-fresh-liverpool-02 | Jerzy Dudek | GK/C+/13 -> GK/C+/11
+pl-2006-07-fresh-arsenal-02 | Manuel Almunia | GK/C+/11 -> GK/C+/12
+pl-2006-07-fresh-everton-02 | Richard Wright | GK/C+/14 -> GK/C/13
+pl-2006-07-fresh-blackburn-02 | Jason Brown | GK/C+/12 -> GK/C/14
+pl-2006-07-fresh-chelsea-03 | John Terry | CB/A+/3 -> CB/A+/2
+pl-2006-07-fresh-chelsea-04 | Ricardo Carvalho | CB/A+/2 -> CB/A+/3
+pl-2006-07-fresh-liverpool-03 | Jamie Carragher | CB/A+/5 -> CB/A+/4
+pl-2006-07-fresh-manutd-04 | Nemanja Vidić | CB/A+/4 -> CB/A/5
+pl-2006-07-fresh-arsenal-03 | Kolo Touré | CB/A+/6 -> CB/A/6
+pl-2006-07-fresh-arsenal-04 | William Gallas | CB/A/9 -> CB/A-/7
+pl-2006-07-fresh-liverpool-05 | Sami Hyypiä | CB/A/8 -> CB/A-/8
+pl-2006-07-fresh-liverpool-04 | Daniel Agger | CB/A/7 -> CB/A-/9
+pl-2006-07-fresh-everton-03 | Joseph Yobo | CB/B+/15 -> CB/B+/12
+pl-2006-07-fresh-tottenham-04 | Michael Dawson | CB/B+/16 -> CB/B+/13
+pl-2006-07-fresh-bolton-03 | Tal Ben Haim | CB/B+/18 -> CB/B+/14
+pl-2006-07-fresh-bolton-02 | Abdoulaye Méïté | CB/B+/12 -> CB/B+/15
+pl-2006-07-fresh-bolton-04 | Abdoulaye Faye | CB/B+/13 -> CB/B+/16
+pl-2006-07-fresh-blackburn-03 | Christopher Samba | CB/B+/14 -> CB/B/20
+pl-2006-07-audit-proposed-blackburn-9013 | Zurab Khizanishvili | CB/B/20 -> CB/B/21
+pl-2006-07-fresh-everton-05 | Alan Stubbs | CB/B/23 -> CB/B/22
+pl-2006-07-fresh-arsenal-johandjourou | Johan Djourou | CB/B/21 -> CB/B/23
+pl-2006-07-new-arsenal-senderos | Philippe Senderos | CB/B/22 -> CB/B/24
+pl-2006-07-fresh-tottenham-ricardorocha | Ricardo Rocha | CB/B-/24 -> CB/B-/25
+pl-2006-07-fresh-chelsea-05 | Khalid Boulahrouz | CB/B-/25 -> CB/B-/26
+pl-2006-07-fresh-arsenal-06 | Gaël Clichy | LB/A-/3 -> LB/A/1
+pl-2006-07-fresh-manutd-06 | Patrice Evra | LB/A+/1 -> LB/A/2
+pl-2006-07-fresh-chelsea-06 | Ashley Cole | LB/A/2 -> LB/A/3
+pl-2006-07-fresh-manutd-07 | Gabriel Heinze | LB/B+/5 -> LB/A-/5
+pl-2006-07-fresh-tottenham-06 | Lee Young-pyo | LB/B+/10 -> LB/B+/6
+pl-2006-07-fresh-chelsea-07 | Wayne Bridge | LB/B+/9 -> LB/B+/7
+pl-2006-07-fresh-bolton-05 | Ricardo Gardner | LB/B+/7 -> LB/B+/8
+pl-2006-07-fresh-blackburn-07 | Stephen Warnock | LB/B+/8 -> LB/B+/9
+pl-2006-07-fresh-everton-06 | Nuno Valente | LB/B+/6 -> LB/B/10
+pl-2006-07-fresh-everton-07 | Gary Naysmith | LB/B-/14 -> LB/B-/13
+pl-2006-07-fresh-tottenham-07 | Benoît Assou-Ekotto | LB/B-/13 -> LB/B-/14
+pl-2006-07-fresh-liverpool-08 | Steve Finnan | RB/A+/2 -> RB/A/2
+pl-2006-07-fresh-tottenham-08 | Pascal Chimbonda | RB/A-/3 -> RB/A/3
+pl-2006-07-fresh-blackburn-08 | Brett Emerton | RB/B+/4 -> RB/A-/4
+pl-2006-07-fresh-blackburn-09 | Lucas Neill | RB/B/11 -> RB/A-/5
+pl-2006-07-fresh-arsenal-08 | Emmanuel Eboué | RB/B+/5 -> RB/B+/6
+pl-2006-07-fresh-manutd-09 | John O'Shea | RB/B+/6 -> RB/B+/7
+pl-2006-07-fresh-chelsea-08 | Paulo Ferreira | RB/B+/7 -> RB/B+/8
+pl-2006-07-fresh-everton-08 | Tony Hibbert | RB/B/14 -> RB/B+/9
+pl-2006-07-fresh-bolton-06 | Nicky Hunt | RB/B/12 -> RB/B/10
+pl-2006-07-fresh-arsenal-09 | Justin Hoyte | RB/B/10 -> RB/B/11
+pl-2006-07-fresh-chelsea-09 | Geremi | RB/B/9 -> RB/B/12
+pl-2006-07-fresh-liverpool-09 | Álvaro Arbeloa | RB/B/8 -> RB/B-/13
+pl-2006-07-fresh-tottenham-09 | Paul Stalteri | RB/B/13 -> RB/B-/14
+pl-2006-07-fresh-manutd-10 | Michael Carrick | DM/A+/3 -> DM/A/3
+pl-2006-07-fresh-bolton-07 | Iván Campo | DM/B+/8 -> DM/B+/6
+pl-2006-07-fresh-liverpool-13 | Mohamed Sissoko | CM/B+/8 -> DM/B+/7
+pl-2006-07-fresh-blackburn-10 | Robbie Savage | DM/B+/12 -> DM/B+/8
+pl-2006-07-fresh-tottenham-10 | Didier Zokora | DM/B+/7 -> DM/B/9
+pl-2006-07-fresh-tottenham-11 | Tom Huddlestone | DM/B+/13 -> DM/B/10
+pl-2006-07-fresh-arsenal-11 | Mathieu Flamini | DM/B+/11 -> DM/B/11
+pl-2006-07-fresh-chelsea-11 | John Obi Mikel | DM/B+/10 -> DM/B/12
+pl-2006-07-fresh-liverpool-11 | Javier Mascherano | DM/B+/9 -> DM/B/13
+pl-2006-07-fresh-bolton-08 | Andranik Teymourian | DM/B-/14 -> DM/C+/14
+pl-2006-07-fresh-chelsea-14 | Lassana Diarra | CM/B-/16 -> DM/C+/15
+pl-2006-07-fresh-chelsea-12 | Frank Lampard | CM/S/2 -> CM/S/1
+pl-2006-07-fresh-manutd-12 | Paul Scholes | CM/S/1 -> CM/A+/2
+pl-2006-07-fresh-chelsea-13 | Michael Essien | CM/A+/5 -> CM/A+/4
+pl-2006-07-fresh-arsenal-12 | Cesc Fàbregas | CM/A+/4 -> CM/A+/5
+pl-2006-07-fresh-chelsea-15 | Michael Ballack | CAM/A/1 -> CM/A/6
+pl-2006-07-fresh-bolton-09 | Gary Speed | CM/A-/6 -> CM/A-/7
+pl-2006-07-fresh-tottenham-12 | Jermaine Jenas | CM/B+/7 -> CM/B+/8
+pl-2006-07-fresh-manutd-11 | Darren Fletcher | DM/B+/6 -> CM/B+/11
+pl-2006-07-fresh-blackburn-12 | David Dunn | CM/B/11 -> CM/B/13
+pl-2006-07-fresh-tottenham-15 | Teemu Tainio | LW/B/10 -> CM/B/14
+pl-2006-07-fresh-liverpool-14 | Boudewijn Zenden | CM/B-/12 -> CM/B/15
+pl-2006-07-fresh-everton-11 | Simon Davies | CM/B-/17 -> CM/B/16
+pl-2006-07-fresh-tottenham-13 | Danny Murphy | CM/B-/13 -> CM/B-/17
+pl-2006-07-fresh-arsenal-13 | Denílson | CM/B-/14 -> CM/B-/18
+pl-2006-07-fresh-bolton-10 | Idan Tal | CM/B-/15 -> CM/B-/19
+pl-2006-07-fresh-everton-12 | Tim Cahill | CAM/A-/2 -> CAM/A-/1
+pl-2006-07-fresh-bolton-11 | Kevin Nolan | CAM/B+/3 -> CAM/B+/2
+pl-2006-07-fresh-chelsea-16 | Arjen Robben | LW/A-/3 -> LW/A/3
+pl-2006-07-fresh-tottenham-14 | Steed Malbranque | LW/B+/7 -> LW/B+/6
+pl-2006-07-fresh-everton-13 | Leon Osman | LW/B+/6 -> LW/B+/7
+pl-2006-07-fresh-arsenal-15 | Fredrik Ljungberg | LW/B-/11 -> LW/B/8
+pl-2006-07-fresh-liverpool-15 | Mark González | LW/B-/12 -> LW/B-/10
+pl-2006-07-fresh-bolton-13 | Henrik Pedersen | LW/B/8 -> LW/B-/11
+pl-2006-07-fresh-manutd-14 | Kieran Richardson | LW/C+/13 -> LW/C+/12
+pl-2006-07-fresh-chelsea-17 | Joe Cole | RW/B+/10 -> RW/A-/6
+pl-2006-07-fresh-bolton-14 | Kevin Davies | RW/B+/7 -> RW/A-/7
+pl-2006-07-fresh-liverpool-16 | Jermaine Pennant | RW/B+/6 -> RW/B+/8
+pl-2006-07-fresh-liverpool-17 | Luis García | RW/B+/8 -> RW/B+/10
+pl-2006-07-fresh-chelsea-18 | Shaun Wright-Phillips | RW/B/12 -> RW/B/11
+pl-2006-07-fresh-tottenham-17 | Hossam Ghaly | RW/B/11 -> RW/B/12
+pl-2006-07-fresh-everton-16 | Andy van der Meyde | RW/C+/15 -> RW/C/15
+pl-2006-07-fresh-manutd-17 | Wayne Rooney | ST/A+/3 -> ST/A+/2
+pl-2006-07-fresh-arsenal-20 | Thierry Henry | ST/A+/5 -> ST/A+/3
+pl-2006-07-fresh-tottenham-18 | Dimitar Berbatov | ST/A+/2 -> ST/A+/4
+pl-2006-07-fresh-blackburn-15 | Benni McCarthy | ST/A+/4 -> ST/A/5
+pl-2006-07-fresh-arsenal-19 | Robin van Persie | ST/A-/11 -> ST/A-/8
+pl-2006-07-fresh-everton-17 | Andrew Johnson | ST/A-/8 -> ST/A-/9
+pl-2006-07-fresh-liverpool-18 | Dirk Kuyt | ST/A-/9 -> ST/A-/10
+pl-2006-07-fresh-chelsea-20 | Andriy Shevchenko | ST/B+/12 -> ST/A-/11
+pl-2006-07-fresh-liverpool-20 | Craig Bellamy | ST/B+/13 -> ST/B+/12
+pl-2006-07-fresh-manutd-18 | Louis Saha | ST/A-/10 -> ST/B+/13
+pl-2006-07-fresh-tottenham-20 | Jermain Defoe | ST/B+/15 -> ST/B+/14
+pl-2006-07-fresh-liverpool-19 | Peter Crouch | ST/B+/18 -> ST/B+/15
+pl-2006-07-fresh-arsenal-18 | Emmanuel Adebayor | ST/B+/14 -> ST/B+/16
+pl-2006-07-fresh-chelsea-21 | Salomon Kalou | ST/B+/19 -> ST/B+/17
+pl-2006-07-fresh-manutd-19 | Ole Gunnar Solskjær | ST/B+/17 -> ST/B/18
+pl-2006-07-fresh-blackburn-16 | Shabani Nonda | ST/B/20 -> ST/B/19
+pl-2006-07-fresh-blackburn-17 | Matt Derbyshire | ST/B+/16 -> ST/B/20
+포지션 변경:
+pl-2006-07-fresh-liverpool-13 | Mohamed Sissoko | CM -> DM
+pl-2006-07-fresh-chelsea-14 | Lassana Diarra | CM -> DM
+pl-2006-07-fresh-chelsea-15 | Michael Ballack | CAM -> CM
+pl-2006-07-fresh-manutd-11 | Darren Fletcher | DM -> CM
+pl-2006-07-fresh-tottenham-15 | Teemu Tainio | LW -> CM
+신규 후보 데이터 (tier/rank는 최종 평가 목록의 확정값 사용; 미확인 수치 생성 금지; canonical identity는 이름/DOB 기준 대조):
+{"id":"pl-2006-07-new-blackburn-ooijer","name":"André Ooijer","nameOriginal":"André Ooijer","nameKo":"안드레 오이여르","born":"1974-07-11","club":"blackburn","season":"2006-07","position":"CB","role":"rotation","leagueAppearances":20,"sources":["https://www.uefa.com/uefaeuropaleague/news/01bd-0e6e204e41fb-70dd400d667e-1000--leg-break-ends-ooijer-s-season/","https://en.wikipedia.org/wiki/Andr%C3%A9_Ooijer"],"candidateRationale":"여름 이적 이후 20경기, 1월 중상 이전 중앙수비 주전; PSV 시절 수비 경험까지 반영. CB 네 번째 후보로 추가."}
+{"id":"pl-2006-07-new-everton-manuel-fernandes","name":"Manuel Fernandes","nameOriginal":"Manuel Fernandes","nameKo":"마누엘 페르난데스","born":"1986-02-05","club":"everton","season":"2006-07","position":"CM","role":"rotation","leagueAppearances":9,"leagueGoals":2,"sources":["https://www.sporting-heroes.net/football/everton-fc/manuel-fernandes-8483/premiership-appearances_a14459/","https://www.uefa.com/uefaeuropaleague/news/01c9-0e6eead7aef0-b4f8dd8d1e9c-1000--fernandes-back-at-everton-on-loan/"],"candidateRationale":"겨울 이적 후 9경기 2골 및 포츠머스 전반기 10경기, 중앙 전개 기여. 실제 에버턴 중원 로테이션 후보."}
+제외 선수 없음. 기존 시즌 중 이적 선수도 해당 시즌 적격 구단 소속으로 실제 기여했으므로 유지. Lescott은 CB/LB 양쪽을 실제 수행; 정확한 다수 위치는 미확인으로 CB 유지, LB 가능 역할 명시. Gerrard는 전반기 오른쪽, 중반 중앙, 후반 일부 우측 복귀로 CM 유지(정확한 다수 위치 미확인). Kevin Davies는 Bolton의 3톱 오른쪽 타깃 역할 RW 유지, 전통 윙어와 다름. Fletcher는 박스투박스 CM, Sissoko는 수비형 DM, Ballack은 중앙 CM, Diarra는 수비형 DM/우측 풀백 겸임, Tainio는 중앙 CM(좌측 겸임)으로 평가. 새 후보 추가 외 전체 선수단 확대 금지.
+감독 최종 평가 (id | name | club | tier | rank | reason):
+m-club-f42203d1c64eb984 | Alex Ferguson | manutd | S | 1 | 38경기 89점 83득점 27실점. 반 니스텔로이 이탈 후 호날두·루니의 유기적 공격, 캐릭·스콜스의 전개와 수비 균형을 재구축해 기대 대비 뛰어난 우승.
+m-club-94fa6a65d88ceda0 | David Moyes | everton | A+ | 2 | 38경기 58점 36실점. 존슨과 레스콧 편입, 아르테타·케이힐 창조성 및 카슬리 중심 중원 보호로 제한된 자원 대비 뛰어난 개선.
+m-club-e185d4710d0d18d2 | Sam Allardyce | bolton | A+ | 3 | 36경기 55점. 아넬카·데이비스·디오프 공격 조합, 공중볼과 세컨드볼, 캄포·스피드 중원으로 상위권 경쟁. 후반기 하락 감안.
+m-club-b66b6977e5e3ad7d | José Mourinho | chelsea | A | 4 | 38경기 83점 24실점 3패. 체흐·테리 부상에도 경쟁 유지, 에시앙 다역할 활용. 대형 영입 및 공격 전술 조화 한계, 전력 대비 우승 실패.
+m-club-1da07c9719411df2 | Martin Jol | tottenham | A- | 5 | 38경기 60점 57득점. 베르바토프·킨 조합과 레넌 활용, 두 시즌 연속 5위. 수비 54실점과 원정 기복.
+m-club-3c642ee6594eb715 | Rafael Benítez | liverpool | B+ | 6 | 38경기 68점 27실점. 안정된 수비와 전술적 역할 분담, 그러나 원정 부진과 공격 일관성·리그 우승 경쟁 한계. 유럽 결과 미가산.
+m-club-2ef183724fd883c1 | Arsène Wenger | arsenal | B+ | 7 | 38경기 68점 63득점. 파브레가스 성장과 젊은 선수 전환, 앙리 결장 대응. 11무승부, 마무리 및 원정 경기 운영의 한계.
+m-club-630b206aa0acfe91 | Mark Hughes | blackburn | B+ | 8 | 38경기 52점. 맥카시 영입과 벤틀리·페데르센 활용, 수비 부상 악재 대응. 중위권과 54실점으로 상위 티어는 제한.
+Best Manager: m-club-f42203d1c64eb984 | Alex Ferguson | S | 1. Sammy Lee m-club-492b38e66836ead5 2경기 제외. 시즌 파일 evaluations 8건 최초 생성, manager-assessments.editions.premierleague-2006-07 rankings와 동기화. 기존 경기 기록 및 manager-master 신원 유지. World Manager 독립 평가 변경 금지.
+대표 포메이션 4-4-2 (4백, 중앙 2명, 좌우 측면, 2 ST; 내부 UI 슬롯 호환 형식 사용).
+최종 Best XI (tacticalSlot | id | name | primaryPosition):
+GK | pl-2006-07-fresh-chelsea-01 | Petr Čech | GK
+RB | pl-2006-07-fresh-manutd-08 | Gary Neville | RB
+RCB | pl-2006-07-fresh-manutd-03 | Rio Ferdinand | CB
+LCB | pl-2006-07-fresh-chelsea-03 | John Terry | CB
+LB | pl-2006-07-fresh-manutd-06 | Patrice Evra | LB
+RM | pl-2006-07-fresh-manutd-15 | Cristiano Ronaldo | RW
+RCM | pl-2006-07-fresh-chelsea-12 | Frank Lampard | CM
+LCM | pl-2006-07-fresh-manutd-12 | Paul Scholes | CM
+LM | pl-2006-07-fresh-manutd-13 | Ryan Giggs | LW
+ST | pl-2006-07-fresh-chelsea-19 | Didier Drogba | ST
+ST | pl-2006-07-fresh-manutd-17 | Wayne Rooney | ST
+XI 이유: 체흐의 2004-06 최고 수준 선방 및 2006-07 부상 복귀 후 영향력을 고려해 가중 평가 GK 1위. Ferdinand/Terry의 상호 보완, Evra의 현재 시즌 전진성과 Neville의 우측 안정성. Ronaldo/Giggs의 폭과 돌파, Scholes의 깊은 배급, Lampard의 전진과 득점, Drogba의 경합·마무리와 Rooney의 하강 연계·득점 창출. Berbatov의 PFA 선정과 뛰어난 연계에도 Rooney의 당해 14골 11도움 및 이전 시즌 지속성을 우선. XI 전술 좌표에서 CM 한 명을 DM으로 표시할 필요가 있으면 Scholes를 깊은 CM 슬롯으로만 배치하고 실제 주포지션 CM 보존. RCB/LCB는 CB 두 자리, RM/LM은 RW/LW 좌표와 매핑.
+Competition Top Class 총 63명 (S,A+,A,A- 전원):
+pl-2006-07-fresh-chelsea-01 | Petr Čech | chelsea | GK | A+ | 1
+pl-2006-07-fresh-manutd-01 | Edwin van der Sar | manutd | GK | A+ | 2
+pl-2006-07-fresh-liverpool-01 | Pepe Reina | liverpool | GK | A | 3
+pl-2006-07-fresh-bolton-01 | Jussi Jääskeläinen | bolton | GK | A | 4
+pl-2006-07-fresh-blackburn-01 | Brad Friedel | blackburn | GK | A | 5
+pl-2006-07-fresh-arsenal-01 | Jens Lehmann | arsenal | GK | A | 6
+pl-2006-07-fresh-everton-01 | Tim Howard | everton | GK | A- | 7
+pl-2006-07-fresh-manutd-03 | Rio Ferdinand | manutd | CB | A+ | 1
+pl-2006-07-fresh-chelsea-03 | John Terry | chelsea | CB | A+ | 2
+pl-2006-07-fresh-chelsea-04 | Ricardo Carvalho | chelsea | CB | A+ | 3
+pl-2006-07-fresh-liverpool-03 | Jamie Carragher | liverpool | CB | A+ | 4
+pl-2006-07-fresh-manutd-04 | Nemanja Vidić | manutd | CB | A | 5
+pl-2006-07-fresh-arsenal-03 | Kolo Touré | arsenal | CB | A | 6
+pl-2006-07-fresh-arsenal-04 | William Gallas | arsenal | CB | A- | 7
+pl-2006-07-fresh-liverpool-05 | Sami Hyypiä | liverpool | CB | A- | 8
+pl-2006-07-fresh-liverpool-04 | Daniel Agger | liverpool | CB | A- | 9
+pl-2006-07-fresh-everton-04 | Joleon Lescott | everton | CB | A- | 10
+pl-2006-07-fresh-tottenham-03 | Ledley King | tottenham | CB | A- | 11
+pl-2006-07-fresh-arsenal-06 | Gaël Clichy | arsenal | LB | A | 1
+pl-2006-07-fresh-manutd-06 | Patrice Evra | manutd | LB | A | 2
+pl-2006-07-fresh-chelsea-06 | Ashley Cole | chelsea | LB | A | 3
+pl-2006-07-fresh-liverpool-06 | John Arne Riise | liverpool | LB | A- | 4
+pl-2006-07-fresh-manutd-07 | Gabriel Heinze | manutd | LB | A- | 5
+pl-2006-07-fresh-manutd-08 | Gary Neville | manutd | RB | A+ | 1
+pl-2006-07-fresh-liverpool-08 | Steve Finnan | liverpool | RB | A | 2
+pl-2006-07-fresh-tottenham-08 | Pascal Chimbonda | tottenham | RB | A | 3
+pl-2006-07-fresh-blackburn-08 | Brett Emerton | blackburn | RB | A- | 4
+pl-2006-07-fresh-blackburn-09 | Lucas Neill | blackburn | RB | A- | 5
+pl-2006-07-fresh-arsenal-10 | Gilberto Silva | arsenal | DM | A+ | 1
+pl-2006-07-fresh-chelsea-10 | Claude Makélélé | chelsea | DM | A+ | 2
+pl-2006-07-fresh-manutd-10 | Michael Carrick | manutd | DM | A | 3
+pl-2006-07-fresh-liverpool-10 | Xabi Alonso | liverpool | DM | A | 4
+pl-2006-07-fresh-everton-09 | Lee Carsley | everton | DM | A- | 5
+pl-2006-07-fresh-chelsea-12 | Frank Lampard | chelsea | CM | S | 1
+pl-2006-07-fresh-manutd-12 | Paul Scholes | manutd | CM | A+ | 2
+pl-2006-07-fresh-liverpool-12 | Steven Gerrard | liverpool | CM | A+ | 3
+pl-2006-07-fresh-chelsea-13 | Michael Essien | chelsea | CM | A+ | 4
+pl-2006-07-fresh-arsenal-12 | Cesc Fàbregas | arsenal | CM | A+ | 5
+pl-2006-07-fresh-chelsea-15 | Michael Ballack | chelsea | CM | A | 6
+pl-2006-07-fresh-bolton-09 | Gary Speed | bolton | CM | A- | 7
+pl-2006-07-fresh-everton-12 | Tim Cahill | everton | CAM | A- | 1
+pl-2006-07-fresh-manutd-13 | Ryan Giggs | manutd | LW | A+ | 1
+pl-2006-07-fresh-blackburn-13 | Morten Gamst Pedersen | blackburn | LW | A | 2
+pl-2006-07-fresh-chelsea-16 | Arjen Robben | chelsea | LW | A | 3
+pl-2006-07-fresh-arsenal-14 | Tomáš Rosický | arsenal | LW | A- | 4
+pl-2006-07-fresh-manutd-15 | Cristiano Ronaldo | manutd | RW | S | 1
+pl-2006-07-fresh-everton-15 | Mikel Arteta | everton | RW | A+ | 2
+pl-2006-07-fresh-blackburn-14 | David Bentley | blackburn | RW | A | 3
+pl-2006-07-fresh-arsenal-16 | Aliaksandr Hleb | arsenal | RW | A- | 4
+pl-2006-07-fresh-tottenham-16 | Aaron Lennon | tottenham | RW | A- | 5
+pl-2006-07-fresh-chelsea-17 | Joe Cole | chelsea | RW | A- | 6
+pl-2006-07-fresh-bolton-14 | Kevin Davies | bolton | RW | A- | 7
+pl-2006-07-fresh-chelsea-19 | Didier Drogba | chelsea | ST | S | 1
+pl-2006-07-fresh-manutd-17 | Wayne Rooney | manutd | ST | A+ | 2
+pl-2006-07-fresh-arsenal-20 | Thierry Henry | arsenal | ST | A+ | 3
+pl-2006-07-fresh-tottenham-18 | Dimitar Berbatov | tottenham | ST | A+ | 4
+pl-2006-07-fresh-blackburn-15 | Benni McCarthy | blackburn | ST | A | 5
+pl-2006-07-fresh-tottenham-19 | Robbie Keane | tottenham | ST | A | 6
+pl-2006-07-fresh-bolton-16 | Nicolas Anelka | bolton | ST | A- | 7
+pl-2006-07-fresh-arsenal-19 | Robin van Persie | arsenal | ST | A- | 8
+pl-2006-07-fresh-everton-17 | Andrew Johnson | everton | ST | A- | 9
+pl-2006-07-fresh-liverpool-18 | Dirk Kuyt | liverpool | ST | A- | 10
+pl-2006-07-fresh-chelsea-20 | Andriy Shevchenko | chelsea | ST | A- | 11
+World Collection PL 출처 자격 진입 6명:
+pl-2006-07-fresh-manutd-07 | Gabriel Heinze | manutd | LB | A- | 5
+pl-2006-07-fresh-blackburn-08 | Brett Emerton | blackburn | RB | A- | 4
+pl-2006-07-fresh-blackburn-09 | Lucas Neill | blackburn | RB | A- | 5
+pl-2006-07-fresh-chelsea-17 | Joe Cole | chelsea | RW | A- | 6
+pl-2006-07-fresh-bolton-14 | Kevin Davies | bolton | RW | A- | 7
+pl-2006-07-fresh-chelsea-20 | Andriy Shevchenko | chelsea | ST | A- | 11
+World Collection PL 출처 자격 상실 1명:
+pl-2006-07-fresh-manutd-18 | Louis Saha | manutd | ST | B+ | 13
+기존 적격자도 position/tier/rank의 PL 출처를 갱신. world-index.json 해당 시즌 후보 동기화 기존 구조를 사용. 신규 자격은 독립 World grade가 없다면 pending; 상실은 PL 출처만 제거하고 다른 대회 자격 및 독립 World Class/World XI/Hall of Fame/World Manager 평가 보존. 독립 평가 world-candidate-ratings.json.gz 변경 금지.
+주요 근거:
+GK 체흐는 직전 두 시즌의 일관성과 부상 복귀 후 선방을 반영해 A+; van der Sar는 PFA XI, Reina는 19클린시트, Jääskeläinen/Friedel은 출전 안정성과 수비 부담, Lehmann은 이전 시즌까지 반영. Howard는 36선발·안정적 첫 Everton 시즌. 후보 GK는 실제 출전 제한으로 C~B.
+CB Ferdinand는 전개·대인·커버, Terry는 부상에도 이전 두 시즌과 지휘, Carvalho는 31선발과 결장 공백 보완, Carragher는 장기간 수비 리더십. Vidic의 당해 PFA 선정은 인정하나 직전 시즌 제한적 PL 노출로 A. Touré의 안정성, Gallas·Hyypiä·Agger·King의 기여와 가동률을 비교. Lescott의 양 포지션 기여와 36선발, Yobo의 전 경기 선발. Ooijer 부상 전 20경기 및 PSV 전력, Nelsen/Samba 후반기 분담. Boulahrouz는 10선발과 적응 한계.
+LB Cole은 이전 아스널 활약과 현재 부상·적응 감안, Evra는 PFA XI 및 오버랩, Clichy는 26선발과 전환 수비로 A(여기서는 포지션 순위 1위이지만 XI는 Evra의 공격 역할 적합성과 당시 전문가 평가를 선택). Riise와 Heinze의 안정성 및 이전 시즌. RB Neville은 당대 PFA와 이전 시즌 일관성, Finnan은 32선발과 수비 균형, Chimbonda는 Wigan에서의 PFA 및 Spurs의 33선발. Emerton의 역할 전환과 Neill의 이전 안정성을 평가.
+DM Gilberto 34선발 10골과 수비 보호, Makélélé의 압박 회피·커버 및 이전 두 시즌, Carrick의 전개와 Alonso의 패스·수비 보호. Carsley 38선발, Campo 31선발 4골 4도움. Sissoko는 압박과 공 회수. Mascherano는 리버풀 7선발 및 이전 남미/국가대표 수준을 정성적으로 고려하되 PL 가동률 제한.
+CM Lampard의 36선발 11골 10도움과 이전 두 시즌의 리그 최정상급 공격 기여로 S. Scholes는 PFA·템포 조율, Gerrard는 2005-06 PFA 선수상과 해당 시즌 역할 변동·7골, Essien은 중앙/수비 여러 슬롯에서의 경기 영향, Fàbregas 11도움 및 성장. Ballack은 당해 적응·5골과 Bayern에서의 이전 두 시즌 개인 영향력 A. Speed의 38선발 8골 및 중원 조직. Fernandes는 에버턴 겨울 합류 뒤 9경기 2골 및 포츠머스 전반기 경험, B.
+CAM Cahill은 17선발 5골 및 직전 시즌 제공권·침투, Nolan은 31선발·세컨드볼과 전진 기여. LW Giggs의 25선발 4골 7도움과 장기적 최근 3년 기여, Pedersen의 36선발 6골 6도움, Robben의 이전 시즌 돌파력과 현재 제한된 가동률, Rosický의 전개와 이전 Dortmund 활약. RW Ronaldo의 17골 및 PFA/FWA와 압도적인 돌파 생산성 S. Arteta 35선발 9골 9도움 및 Everton 당해 최우수 선수 수준, Bentley 36선발 4골 8도움, Lennon의 7도움 및 돌파, Hleb의 탈압박, Joe Cole의 3선발에도 2004-06 수준을 고려 A-. Davies는 우측 타깃 역할의 30선발 8골 5도움 및 이전 꾸준함. 부상·제한 출전은 낮은 티어에 반영하되 D 판정에 충분한 근거는 없다고 판단.
+ST Drogba 20골 득점왕·전방 경합과 이전 시즌 기여 S. Rooney 33선발 14골 11도움·연계, Henry 16선발 10골과 직전 두 시즌 최정상 득점, Berbatov 12골 9도움과 이전 두 시즌 Leverkusen에서 각각 20·21골 A+. McCarthy 18골 및 Porto 이전 기여, Keane 11골·연계 A. Anelka 11골 5도움, van Persie 17선발 11골, Johnson 11골과 Crystal Palace 기여, Kuyt 12골 및 Feyenoord 이전 득점, Shevchenko는 Chelsea 4골이라는 부진을 강하게 반영하나 Milan 이전 두 시즌의 탁월함으로 A-. 나머지는 실제 역할·가동률 및 이전 성과 비교.
+출처 URL (실제 조회한 공통·쟁점 자료; 개별 수치 중 일부는 기준 main의 기재값, 별도 경기별 전수 검증 아님):
+https://www.premierleague.com/en/news/693634
+https://fbref.com/en/comps/9/2006-2007/stats/2006-2007-Premier-League-Stats
+https://fbref.com/en/comps/9/2006-2007/2006-2007-Premier-League-Stats
+https://fbref.com/en/comps/9/2005-2006/stats/2005-2006-Premier-League-Stats
+https://fbref.com/en/comps/9/2004-2005/2004-2005-Premier-League-Stats
+https://www.theguardian.com/football/2007/apr/23/newsstory.sport5
+https://www.theguardian.com/football/2007/apr/23/newsstory.premierleague200607
+https://www.11v11.com/competitions/premier-league/2007/
+https://www.uefa.com/uefaeuropaleague/news/01c3-0ea8db48e666-f56e57cd702a-1000--intertoto-eleven-to-enter-uefa-cup/
+https://www.rsssf.org/tablesu/uic07.html
+https://www.theguardian.com/football/2006/sep/20/newsstory.sport3
+https://www.theguardian.com/football/2007/mar/31/newsstory.sport7
+https://www.thisisanfield.com/2020/05/dirk-kuyts-arrival-a-season-of-screamers-fowler-gets-his-goodbye-in-liverpools-2006-07-campaign//
+https://evertonencyclopedia.com/players/311/joleon-lescott/
+https://www.toffeeweb.com/season/06-07/reports/Tottenham%28h%29.php
+https://www.toffeeweb.com/season/06-07/reports/Bolton%28h%29.php
+https://fbref.com/en/squads/361ca564/2006-2007/Tottenham-Hotspur-Stats
+https://www.uefa.com/uefaeuropaleague/news/01bd-0e6e204e41fb-70dd400d667e-1000--leg-break-ends-ooijer-s-season/
+https://www.uefa.com/uefaeuropaleague/news/01bd-0e6e1f669c7d-d0003f83c399-1000--savage-setback-for-blackburn/
+https://en.wikipedia.org/wiki/Andr%C3%A9_Ooijer
+https://www.sporting-heroes.net/football/everton-fc/manuel-fernandes-8483/premiership-appearances_a14459/
+https://www.uefa.com/uefaeuropaleague/news/01c9-0e6eead7aef0-b4f8dd8d1e9c-1000--fernandes-back-at-everton-on-loan/
+수정 전담 GPT 실행 지시: 1. 최신 main과 기준 SHA/확정 수정사항 대조. 2. 여기의 확정값만 반영하고 재평가 금지. 3. 관련 선수, 감독 edition, Best XI, 신원/파생 데이터 및 후보 자격 동기화. 4. 기존 정상 데이터·다른 대회 및 독립 World 평가 보호. 5. 티어, 포지션별 연속 순위, 중복 없는 Best XI, 감독 및 데이터 정합성 검증. 6. 기존 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 증거 확인. 이 평가 브랜치는 결과 보관 전용.
