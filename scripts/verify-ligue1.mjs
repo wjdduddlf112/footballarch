@@ -33,7 +33,8 @@ for(let y=1999;y<=2025;y++){
   if(j.meta?.europeanQualificationVerified)verifiedEuropean++;
   report.push({season,rows:t.length,qualifierEntries:q.length,linkedModernCrests:crests,euVerifiedFlag:!!j.meta?.europeanQualificationVerified});
 }
-if(rows!==528||entries!==185)errors.push("Expected 528 rows / 185 European mappings");
+// 2004 Nice Intertoto entry restored by ecb69ea5; 185 + 1.
+if(rows!==528||entries!==186)errors.push("Expected 528 rows / 186 European mappings");
 warnings.push("Historical European participant evidence is not fully independently certified: some season flags explicitly mark review.");
 warnings.push("Modern reference crest URLs require HTTP/browser loading and period-correct emblem audit; URL existence is not successful rendering.");
 warnings.push("GitHub Pages browser screenshots, champion C and stripped-title cross-league behavior are separate checks.");

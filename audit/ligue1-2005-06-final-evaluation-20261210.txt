@@ -1,0 +1,392 @@
+STATUS: COMPLETE
+Competition: ligue1 / Ligue 1
+Season: 2005-06
+Repository: https://github.com/wjdduddlf112/footballarch
+Base main commit SHA: 859e5a23170a53b6cf44c426d805724b2c2b4208
+Actual modification paths: data/ligue1-2005-06.json (players, meta, bestXi); data/managers/ligue1-2005-06.json (evaluations); data/manager-assessments.json (editions.ligue1-2005-06 only); data/world-index.json (seasons.2005-06.sourceEligibilityByCompetition.ligue1 and pendingCompetitionCandidateSync source metadata only). data/manager-master.json identity read only. Preserve independent World ratings, World Class, World Best XI, Hall of Fame, World Manager and other editions.
+Scope: 2006-07 actual participants Lyon Bordeaux Lille (UCL), Lens PSG Nancy (UEFA Cup), Marseille Auxerre (Intertoto to UEFA Cup). PSG Coupe de France, Nancy Coupe de la Ligue. No UECL in this period; Rennes/Nice not actual entrants. All 142 existing candidates considered; final 143 including one clear missing Lille DM backup. Existing unchanged 38, changed 104, added 1, excluded 0, unevaluated 0. Total eligible/evaluated 143/143; clubs {"lyon":20,"bordeaux":18,"marseille":17,"nancy":17,"auxerre":17,"lille":19,"lens":18,"psg":17}. No automatic quota fill. Candidate roles preserve original slot allocations; where a primary position is corrected do not overwrite historical originalTacticalRole merely to match a category. No identity fabrication.
+Managers 9 eligible/9 evaluated; existing season evaluations empty, create 9 rows. Integrated existing 9: 8 unchanged tier/rank, 1 changed tier; all reasons reviewed. No exclusions or missing managers. Manager master IDs verified.
+Tier distribution: {"S":1,"A+":9,"A":19,"A-":21,"B+":34,"B":39,"B-":2,"C+":10,"C":7,"C-":1,"D":0}. Top Class 50; S/A+ subset 10. Rank ordinal within primary position. Current season 60%, prior 30/10%; no fabricated numerical scores. Manager 100% current league tenure; no cup results or European results credited.
+Method: qualitative 30/25/20/15/10 player dimensions and 60/30/10 seasons, current domestic league contribution, role, playing time and prior records as available. All existing rows individually judged from pinned current/prior appearance/start/minute/goal records, contemporary season summaries and specialist knowledge; some prior seasons or foreign records are sparse, not zero, and exact positional minute shares not independently reconstructed. Current data sources include BDFutbol records previously embedded in main; external cross-check selected for significant cases. No subsequent career performance considered. Position labels reflect season role, not later reputation; close cases retain existing slot where evidence supports multiple roles. No invented ratings.
+Major decisions: Juninho S, clear contemporaneous player of year with 9/13/10 league goals over assessment span and unmatched set-piece/creative control. Cris and Yepes A+; Cris 36 starts and contemporary Maxifoot joint top player, Yepes dominant duels and 4 goals. Coupet A+ (UNFP keeper and 3-season stability); Ramé A for consistent goalkeeping and individual contemporary recognition rather than team standing. Barthez A, reduced season availability. Bracigliano A- (contemporary praise for promoted-team keeper), Cool and Sylva A- for strong sustained performance. Abidal A despite 14 starts, prior full seasons and quality; Tafforeau A for current 32 starts and Maxifoot XI, Assou-Ekotto/Armand A-. Jemmali A UNFP XI; Beye and Demont A- sustained contributions. Clerc promising excellent short stretch, 13 starts and limited prior evidence cap B; Réveillère prior stability but injury. Planus A; Coulibaly, Hilton and Rozehnal judged on individual defensive work; Caçapa limited availability, not team title. Makoun A for pressing and five goals, Diarra A+ as elite defensive anchor, Alou Diarra A; Mavuba A- for prior stability and shielding. Keita A and Tiago A (Chelsea 34 league matches prior year; immediate quality at Lyon); Benoît Cheyrou A for 34 starts and control. Fernando A- strong first part and reduced second half. Bodmer and Kahlenberg A for creation and output; Kahlenberg also had established Brondby contribution. Malouda A+ recurring width, ball retention and progression; Ribéry A+ breakout, UNFP young player, not later career credit. Wiltord A+ 12 goals and creative movement, contemporary senior award nominee. Niang A for 10/12/9 scoring plus wide threat; Rothen A- prior creation and current injury effect. Thomert A- for steady 6/6/5 goals and direct wide play. Pauleta A+ 21/14/18 league goals and irreplaceable league striker; not S because world absolute top threshold is higher. Fred A+ 14 in 20 starts and productive prior Brazilian period; Odemwingie A (14 goals but 17 starts and limited previous sample); Cousin A, Luyindula A and Kalou A for sustained production. Pieroni A- due 12 goals with less consistent previous minutes. Pagis B+ despite 6 in 13 Marseille games and 15 previous, current-season split and limited local sample; Maoulida B+ strong second half. Moussilou B because current production dipped despite 12 prior goals. Giménez C- limited local contribution, not D as previous Basel record relevant. Backup grades reflect role and limited actual availability, not punishment for absent statistics.
+ALL FINAL PLAYER VALUES (position|rank|tier|ID|name; apply exactly; displayTier=tier):
+GK|1|A+|ligue1-2005-06-lyon-gregorycoupet|Grégory Coupet
+GK|2|A|ligue1-2005-06-bordeaux-ulrichrame|Ulrich Ramé
+GK|3|A|ligue1-2005-06-marseille-fabienbarthez|Fabien Barthez
+GK|4|A-|ligue1-2005-06-nancy-gennarobracigliano|Gennaro Bracigliano
+GK|5|A-|ligue1-2005-06-auxerre-fabiencool|Fabien Cool
+GK|6|A-|ligue1-2005-06-lille-tonysylva|Tony Sylva
+GK|7|B+|ligue1-2005-06-lens-charlesitandje|Charles Itandje
+GK|8|B|ligue1-2005-06-psg-lionelletizi|Lionel Letizi
+GK|9|B|ligue1-2005-06-marseille-cedriccarrasso|Cédric Carrasso
+GK|10|B|ligue1-2005-06-psg-jeromealonzo|Jérôme Alonzo
+GK|11|C+|ligue1-2005-06-lille-gregorymalicki|Grégory Malicki
+GK|12|C+|ligue1-2005-06-nancy-oliviersorin|Olivier Sorin
+GK|13|C|ligue1-2005-06-bordeaux-fredericroux|Frédéric Roux
+GK|14|C|ligue1-2005-06-lyon-remyvercoutre|Rémy Vercoutre
+GK|15|C|ligue1-2005-06-lens-sebastienchabbert|Sébastien Chabbert
+GK|16|C|ligue1-2005-06-auxerre-sebastienhamel|Sébastien Hamel
+CB|1|A+|ligue1-2005-06-lyon-cris|Cris
+CB|2|A+|ligue1-2005-06-psg-marioyepes|Mario Yepes
+CB|3|A|ligue1-2005-06-bordeaux-marcplanus|Marc Planus
+CB|4|A|ligue1-2005-06-lens-vitorinohilton|Vitorino Hilton
+CB|5|A-|ligue1-2005-06-lens-adamacoulibaly|Adama Coulibaly
+CB|6|A-|ligue1-2005-06-psg-davidrozehnal|David Rozehnal
+CB|7|A-|ligue1-2005-06-lyon-claudiocacapa|Cláudio Caçapa
+CB|8|A-|ligue1-2005-06-nancy-papediakhate|Pape Diakhaté
+CB|9|A-|ligue1-2005-06-lille-rafaelschmitz|Rafael Schmitz
+CB|10|B+|ligue1-2005-06-marseille-fredericdehu|Frédéric Déhu
+CB|11|B+|ligue1-2005-06-auxerre-jeanpascalmignot|Jean-Pascal Mignot
+CB|12|B+|ligue1-2005-06-lille-stathistavlaridis|Stathis Tavlaridis
+CB|13|B+|ligue1-2005-06-nancy-sebastienpuygrenier|Sébastien Puygrenier
+CB|14|B+|ligue1-2005-06-nancy-cedriclecluse|Cédric Lecluse
+CB|15|B+|ligue1-2005-06-auxerre-stephanegrichting|Stéphane Grichting
+CB|16|B+|ligue1-2005-06-nancy-andreluiz|André Luiz
+CB|17|B|ligue1-2005-06-bordeaux-henrique|Henrique
+CB|18|B|ligue1-2005-06-lyon-sylvainmonsoreau|Sylvain Monsoreau
+CB|19|B|ligue1-2005-06-bordeaux-kodjoafanou|Kodjo Afanou
+CB|20|B|ligue1-2005-06-lens-nicolasgillet|Nicolas Gillet
+CB|21|B|ligue1-2005-06-lille-nicolasplestan|Nicolas Plestan
+CB|22|B|ligue1-2005-06-marseille-bostjancesar|Boštjan Cesar
+CB|23|B-|ligue1-2005-06-auxerre-renebolf|René Bolf
+CB|24|C+|ligue1-2005-06-marseille-renatocivelli|Renato Civelli
+LB|1|A|ligue1-2005-06-lyon-ericabidal|Éric Abidal
+LB|2|A|ligue1-2005-06-lille-gregorytafforeau|Grégory Tafforeau
+LB|3|A-|ligue1-2005-06-lens-benoitassouekotto|Benoît Assou-Ekotto
+LB|4|A-|ligue1-2005-06-psg-sylvainarmand|Sylvain Armand
+LB|5|B+|ligue1-2005-06-marseille-tayetaiwo|Taye Taiwo
+LB|6|B+|ligue1-2005-06-bordeaux-franckjurietti|Franck Jurietti
+LB|7|B|ligue1-2005-06-nancy-fredericbiancalani|Frédéric Biancalani
+LB|8|B|ligue1-2005-06-auxerre-jeansebastienjaures|Jean-Sébastien Jaurès
+LB|9|B|ligue1-2005-06-lyon-jeremyberthod|Jérémy Berthod
+LB|10|C+|ligue1-2005-06-bordeaux-florianmarange|Florian Marange
+LB|11|C+|ligue1-2005-06-psg-paulocesar|Paulo César
+LB|12|C|ligue1-2005-06-lens-yoannlachor|Yoann Lachor
+RB|1|A|ligue1-2005-06-bordeaux-davidjemmali|David Jemmali
+RB|2|A-|ligue1-2005-06-marseille-habibbeye|Habib Beye
+RB|3|A-|ligue1-2005-06-lens-yohandemont|Yohan Demont
+RB|4|B+|ligue1-2005-06-lyon-anthonyreveillere|Anthony Réveillère
+RB|5|B+|ligue1-2005-06-psg-bernardmendy|Bernard Mendy
+RB|6|B+|ligue1-2005-06-auxerre-bacarysagna|Bacary Sagna
+RB|7|B+|ligue1-2005-06-auxerre-johanradet|Johan Radet
+RB|8|B+|ligue1-2005-06-lille-matthieuchalme|Matthieu Chalmé
+RB|9|B+|ligue1-2005-06-nancy-michaelchretien|Michaël Chrétien
+RB|10|B|ligue1-2005-06-lille-stephanlichtsteiner|Stephan Lichtsteiner
+RB|11|B|ligue1-2005-06-lyon-francoisclerc|François Clerc
+RB|12|B|ligue1-2005-06-psg-stephanepichot|Stéphane Pichot
+RB|13|B|ligue1-2005-06-marseille-demetriusferreira|Demetrius Ferreira
+RB|14|C+|ligue1-2005-06-lens-patrickbarul|Patrick Barul
+DM|1|A+|ligue1-2005-06-lyon-mahamadoudiarra|Mahamadou Diarra
+DM|2|A|ligue1-2005-06-lille-jeaniimakoun|Jean II Makoun
+DM|3|A|ligue1-2005-06-lens-aloudiarra|Alou Diarra
+DM|4|A-|ligue1-2005-06-marseille-lorikcana|Lorik Cana
+DM|5|A-|ligue1-2005-06-bordeaux-riomavuba|Rio Mavuba
+DM|6|B+|ligue1-2005-06-psg-modestembami|Modeste M'Bami
+DM|7|B+|ligue1-2005-06-auxerre-philippevioleau|Philippe Violeau
+DM|8|B|ligue1-2005-06-nancy-pascalberenguer|Pascal Berenguer
+DM|9|B|ligue1-2005-06-auxerre-mathieuberson|Mathieu Berson
+DM|10|B|ligue1-2005-06-lille-stephanedumont|Stéphane Dumont
+DM|11|C+|ligue1-2005-06-nancy-landrynguemo|Landry N'Guémo
+DM|12|C+|ligue1-2005-06-lyon-jeremyclement|Jérémy Clément
+CM|1|S|ligue1-2005-06-lyon-juninhopernambucano|Juninho Pernambucano
+CM|2|A|ligue1-2005-06-lens-seydoukeita|Seydou Keita
+CM|3|A|ligue1-2005-06-lyon-tiago|Tiago
+CM|4|A|ligue1-2005-06-auxerre-benoitcheyrou|Benoît Cheyrou
+CM|5|A-|ligue1-2005-06-bordeaux-fernandomenegazzo|Fernando Menegazzo
+CM|6|B+|ligue1-2005-06-marseille-sabrilamouchi|Sabri Lamouchi
+CM|7|B+|ligue1-2005-06-lyon-benoitpedretti|Benoît Pedretti
+CM|8|B+|ligue1-2005-06-psg-edouardcisse|Édouard Cissé
+CM|9|B+|ligue1-2005-06-marseille-wilsonoruma|Wilson Oruma
+CM|10|B|ligue1-2005-06-nancy-benjamingavanon|Benjamin Gavanon
+CM|11|B|ligue1-2005-06-nancy-emmanuelduchemin|Emmanuel Duchemin
+CM|12|B|ligue1-2005-06-lille-yohancabaye|Yohan Cabaye
+CM|13|B|ligue1-2005-06-bordeaux-brunocheyrou|Bruno Cheyrou
+CM|14|B|ligue1-2005-06-psg-christophelandrin|Christophe Landrin
+CM|15|B|ligue1-2005-06-auxerre-lionelmathis|Lionel Mathis
+CAM|1|A|ligue1-2005-06-lille-mathieubodmer|Mathieu Bodmer
+CAM|2|A|ligue1-2005-06-auxerre-thomaskahlenberg|Thomas Kahlenberg
+CAM|3|B+|ligue1-2005-06-lens-ericcarriere|Éric Carrière
+CAM|4|B|ligue1-2005-06-bordeaux-vladimirsmicer|Vladimír Šmicer
+CAM|5|B|ligue1-2005-06-lille-milenkoacimovic|Milenko Ačimović
+CAM|6|B|ligue1-2005-06-marseille-samirnasri|Samir Nasri
+LW|1|A+|ligue1-2005-06-lyon-florentmalouda|Florent Malouda
+LW|2|A|ligue1-2005-06-marseille-mamadouniang|Mamadou Niang
+LW|3|A-|ligue1-2005-06-psg-jeromerothen|Jérôme Rothen
+LW|4|A-|ligue1-2005-06-lens-olivierthomert|Olivier Thomert
+LW|5|B+|ligue1-2005-06-auxerre-kangaakale|Kanga Akalé
+LW|6|B|ligue1-2005-06-bordeaux-denilson|Denílson
+LW|7|B|ligue1-2005-06-nancy-jonathanbrison|Jonathan Brison
+LW|8|B|ligue1-2005-06-lille-geoffreydernis|Geoffrey Dernis
+LW|9|B|ligue1-2005-06-nancy-carlossarkissian|Carlos Sarkissian
+LW|10|C+|ligue1-2005-06-lille-hichamaboucherouane|Hicham Aboucherouane
+LW|11|C|ligue1-2005-06-lyon-hatembenarfa|Hatem Ben Arfa
+LW|12|C|ligue1-2005-06-psg-cristianrodriguez|Cristian Rodríguez
+RW|1|A+|ligue1-2005-06-marseille-franckribery|Franck Ribéry
+RW|2|A+|ligue1-2005-06-lyon-sylvainwiltord|Sylvain Wiltord
+RW|3|A-|ligue1-2005-06-lyon-sidneygovou|Sidney Govou
+RW|4|A-|ligue1-2005-06-bordeaux-julienfaubert|Julien Faubert
+RW|5|A-|ligue1-2005-06-lens-jussie|Jussiê
+RW|6|B+|ligue1-2005-06-lille-kaderkeita|Kader Keïta
+RW|7|B+|ligue1-2005-06-lille-mathieudebuchy|Mathieu Debuchy
+RW|8|B+|ligue1-2005-06-auxerre-yannlachuer|Yann Lachuer
+RW|9|B+|ligue1-2005-06-psg-vikashdhorasoo|Vikash Dhorasoo
+RW|10|B+|ligue1-2005-06-marseille-toifiloumaoulida|Toifilou Maoulida
+RW|11|B|ligue1-2005-06-lens-jeromeleroy|Jérôme Leroy
+RW|12|B|ligue1-2005-06-psg-fabricepancrate|Fabrice Pancrate
+RW|13|C+|ligue1-2005-06-bordeaux-alejandroalonso|Alejandro Alonso
+ST|1|A+|ligue1-2005-06-psg-pauleta|Pauleta
+ST|2|A+|ligue1-2005-06-lyon-fred|Fred
+ST|3|A|ligue1-2005-06-lille-peterodemwingie|Peter Odemwingie
+ST|4|A|ligue1-2005-06-lens-danielcousin|Daniel Cousin
+ST|5|A|ligue1-2005-06-auxerre-peguyluyindula|Péguy Luyindula
+ST|6|A|ligue1-2005-06-psg-bonaventurekalou|Bonaventure Kalou
+ST|7|A-|ligue1-2005-06-auxerre-luigipieroni|Luigi Pieroni
+ST|8|B+|ligue1-2005-06-bordeaux-jeanclaudedarcheville|Jean-Claude Darcheville
+ST|9|B+|ligue1-2005-06-bordeaux-marouanechamakh|Marouane Chamakh
+ST|10|B+|ligue1-2005-06-marseille-mickaelpagis|Mickaël Pagis
+ST|11|B+|ligue1-2005-06-lyon-johncarew|John Carew
+ST|12|B+|ligue1-2005-06-lens-pierrealainfrau|Pierre-Alain Frau
+ST|13|B|ligue1-2005-06-lens-arunadindane|Aruna Dindane
+ST|14|B|ligue1-2005-06-nancy-elikroupi|Éli Kroupi
+ST|15|B|ligue1-2005-06-lille-mattmoussilou|Matt Moussilou
+ST|16|B|ligue1-2005-06-nancy-monsefzerka|Monsef Zerka
+ST|17|B|ligue1-2005-06-bordeaux-lilianlaslandes|Lilian Laslandes
+ST|18|B-|ligue1-2005-06-nancy-kim|Kim
+ST|19|C-|ligue1-2005-06-marseille-christiangimenez|Christian Giménez
+CHANGED EXISTING PLAYERS (ID|name|old position/tier/rank -> new position/tier/rank):
+ligue1-2005-06-bordeaux-ulrichrame|Ulrich Ramé|GK/A+/2 -> GK/A/2
+ligue1-2005-06-nancy-gennarobracigliano|Gennaro Bracigliano|GK/B+/7 -> GK/A-/4
+ligue1-2005-06-auxerre-fabiencool|Fabien Cool|GK/B+/4 -> GK/A-/5
+ligue1-2005-06-lille-tonysylva|Tony Sylva|GK/B+/6 -> GK/A-/6
+ligue1-2005-06-lens-charlesitandje|Charles Itandje|GK/B+/5 -> GK/B+/7
+ligue1-2005-06-psg-lionelletizi|Lionel Letizi|GK/B+/8 -> GK/B/8
+ligue1-2005-06-bordeaux-fredericroux|Frédéric Roux|GK/C+/13 -> GK/C/13
+ligue1-2005-06-lyon-remyvercoutre|Rémy Vercoutre|GK/C+/14 -> GK/C/14
+ligue1-2005-06-lens-sebastienchabbert|Sébastien Chabbert|GK/C+/15 -> GK/C/15
+ligue1-2005-06-auxerre-sebastienhamel|Sébastien Hamel|GK/C+/16 -> GK/C/16
+ligue1-2005-06-bordeaux-marcplanus|Marc Planus|CB/A/5 -> CB/A/3
+ligue1-2005-06-lens-adamacoulibaly|Adama Coulibaly|CB/A-/7 -> CB/A-/5
+ligue1-2005-06-psg-davidrozehnal|David Rozehnal|CB/A/3 -> CB/A-/6
+ligue1-2005-06-lyon-claudiocacapa|Cláudio Caçapa|CB/A-/8 -> CB/A-/7
+ligue1-2005-06-nancy-papediakhate|Pape Diakhaté|CB/A-/6 -> CB/A-/8
+ligue1-2005-06-lille-rafaelschmitz|Rafael Schmitz|CB/B+/12 -> CB/A-/9
+ligue1-2005-06-marseille-fredericdehu|Frédéric Déhu|CB/B+/9 -> CB/B+/10
+ligue1-2005-06-auxerre-jeanpascalmignot|Jean-Pascal Mignot|CB/B+/10 -> CB/B+/11
+ligue1-2005-06-lille-stathistavlaridis|Stathis Tavlaridis|CB/B+/11 -> CB/B+/12
+ligue1-2005-06-nancy-cedriclecluse|Cédric Lecluse|CB/B+/15 -> CB/B+/14
+ligue1-2005-06-auxerre-stephanegrichting|Stéphane Grichting|CB/B+/14 -> CB/B+/15
+ligue1-2005-06-nancy-andreluiz|André Luiz|CM/B+/11 -> CB/B+/16
+ligue1-2005-06-bordeaux-henrique|Henrique|CB/B+/16 -> CB/B/17
+ligue1-2005-06-lyon-sylvainmonsoreau|Sylvain Monsoreau|CB/B+/18 -> CB/B/18
+ligue1-2005-06-bordeaux-kodjoafanou|Kodjo Afanou|CB/B+/17 -> CB/B/19
+ligue1-2005-06-lens-nicolasgillet|Nicolas Gillet|CB/B/21 -> CB/B/20
+ligue1-2005-06-lille-nicolasplestan|Nicolas Plestan|CB/B/20 -> CB/B/21
+ligue1-2005-06-marseille-bostjancesar|Boštjan Cesar|CB/B/19 -> CB/B/22
+ligue1-2005-06-auxerre-renebolf|René Bolf|CB/B/23 -> CB/B-/23
+ligue1-2005-06-marseille-renatocivelli|Renato Civelli|CB/B/22 -> CB/C+/24
+ligue1-2005-06-lille-gregorytafforeau|Grégory Tafforeau|LB/B+/4 -> LB/A/2
+ligue1-2005-06-psg-sylvainarmand|Sylvain Armand|LB/A-/2 -> LB/A-/4
+ligue1-2005-06-bordeaux-franckjurietti|Franck Jurietti|LB/B+/7 -> LB/B+/6
+ligue1-2005-06-nancy-fredericbiancalani|Frédéric Biancalani|LB/B+/6 -> LB/B/7
+ligue1-2005-06-auxerre-jeansebastienjaures|Jean-Sébastien Jaurès|LB/B/9 -> LB/B/8
+ligue1-2005-06-lyon-jeremyberthod|Jérémy Berthod|LB/B/10 -> LB/B/9
+ligue1-2005-06-bordeaux-florianmarange|Florian Marange|LB/B/11 -> LB/C+/10
+ligue1-2005-06-psg-paulocesar|Paulo César|LB/B-/12 -> LB/C+/11
+ligue1-2005-06-lens-yoannlachor|Yoann Lachor|LB/C+/13 -> LB/C/12
+ligue1-2005-06-lens-yohandemont|Yohan Demont|RB/B+/4 -> RB/A-/3
+ligue1-2005-06-lyon-anthonyreveillere|Anthony Réveillère|RB/B+/9 -> RB/B+/4
+ligue1-2005-06-psg-bernardmendy|Bernard Mendy|RB/B+/3 -> RB/B+/5
+ligue1-2005-06-auxerre-bacarysagna|Bacary Sagna|RB/B+/8 -> RB/B+/6
+ligue1-2005-06-auxerre-johanradet|Johan Radet|RB/B+/5 -> RB/B+/7
+ligue1-2005-06-lille-matthieuchalme|Matthieu Chalmé|RB/B+/7 -> RB/B+/8
+ligue1-2005-06-nancy-michaelchretien|Michaël Chrétien|RB/B+/6 -> RB/B+/9
+ligue1-2005-06-lille-stephanlichtsteiner|Stephan Lichtsteiner|RB/B+/10 -> RB/B/10
+ligue1-2005-06-lyon-francoisclerc|François Clerc|RB/B/13 -> RB/B/11
+ligue1-2005-06-marseille-demetriusferreira|Demetrius Ferreira|RB/B/11 -> RB/B/13
+ligue1-2005-06-lens-patrickbarul|Patrick Barul|RB/B/14 -> RB/C+/14
+ligue1-2005-06-marseille-lorikcana|Lorik Cana|DM/A/4 -> DM/A-/4
+ligue1-2005-06-nancy-pascalberenguer|Pascal Berenguer|DM/B+/8 -> DM/B/8
+ligue1-2005-06-nancy-landrynguemo|Landry N'Guémo|DM/B/10 -> DM/C+/11
+ligue1-2005-06-lyon-jeremyclement|Jérémy Clément|DM/B-/11 -> DM/C+/12
+ligue1-2005-06-lens-seydoukeita|Seydou Keita|CM/A/3 -> CM/A/2
+ligue1-2005-06-lyon-tiago|Tiago|CM/A/4 -> CM/A/3
+ligue1-2005-06-auxerre-benoitcheyrou|Benoît Cheyrou|CM/A/2 -> CM/A/4
+ligue1-2005-06-lyon-benoitpedretti|Benoît Pedretti|CM/B+/13 -> CM/B+/7
+ligue1-2005-06-psg-edouardcisse|Édouard Cissé|CM/B+/7 -> CM/B+/8
+ligue1-2005-06-marseille-wilsonoruma|Wilson Oruma|CM/B+/8 -> CM/B+/9
+ligue1-2005-06-nancy-benjamingavanon|Benjamin Gavanon|CM/B+/9 -> CM/B/10
+ligue1-2005-06-nancy-emmanuelduchemin|Emmanuel Duchemin|RW/B+/10 -> CM/B/11
+ligue1-2005-06-lille-yohancabaye|Yohan Cabaye|CM/B+/12 -> CM/B/12
+ligue1-2005-06-bordeaux-brunocheyrou|Bruno Cheyrou|CM/B+/10 -> CM/B/13
+ligue1-2005-06-lille-mathieubodmer|Mathieu Bodmer|CAM/A/2 -> CAM/A/1
+ligue1-2005-06-auxerre-thomaskahlenberg|Thomas Kahlenberg|CAM/A/1 -> CAM/A/2
+ligue1-2005-06-lens-ericcarriere|Éric Carrière|CAM/B+/5 -> CAM/B+/3
+ligue1-2005-06-bordeaux-vladimirsmicer|Vladimír Šmicer|CAM/B+/3 -> CAM/B/4
+ligue1-2005-06-lille-milenkoacimovic|Milenko Ačimović|CAM/B/6 -> CAM/B/5
+ligue1-2005-06-marseille-samirnasri|Samir Nasri|CAM/B+/4 -> CAM/B/6
+ligue1-2005-06-marseille-mamadouniang|Mamadou Niang|LW/A-/2 -> LW/A/2
+ligue1-2005-06-lens-olivierthomert|Olivier Thomert|LW/B+/4 -> LW/A-/4
+ligue1-2005-06-bordeaux-denilson|Denílson|LW/B+/6 -> LW/B/6
+ligue1-2005-06-nancy-jonathanbrison|Jonathan Brison|LB/B+/8 -> LW/B/7
+ligue1-2005-06-nancy-carlossarkissian|Carlos Sarkissian|LW/B/7 -> LW/B/9
+ligue1-2005-06-lille-hichamaboucherouane|Hicham Aboucherouane|LW/B/10 -> LW/C+/10
+ligue1-2005-06-lyon-hatembenarfa|Hatem Ben Arfa|LW/C+/11 -> LW/C/11
+ligue1-2005-06-psg-cristianrodriguez|Cristian Rodríguez|LW/C+/12 -> LW/C/12
+ligue1-2005-06-lyon-sylvainwiltord|Sylvain Wiltord|RW/A/2 -> RW/A+/2
+ligue1-2005-06-lyon-sidneygovou|Sidney Govou|RW/B+/6 -> RW/A-/3
+ligue1-2005-06-lens-jussie|Jussiê|RW/A-/3 -> RW/A-/5
+ligue1-2005-06-lille-kaderkeita|Kader Keïta|RW/A-/5 -> RW/B+/6
+ligue1-2005-06-lille-mathieudebuchy|Mathieu Debuchy|RW/B+/9 -> RW/B+/7
+ligue1-2005-06-psg-vikashdhorasoo|Vikash Dhorasoo|RW/B+/7 -> RW/B+/9
+ligue1-2005-06-marseille-toifiloumaoulida|Toifilou Maoulida|RW/B+/11 -> RW/B+/10
+ligue1-2005-06-lens-jeromeleroy|Jérôme Leroy|LW/B/9 -> RW/B/11
+ligue1-2005-06-bordeaux-alejandroalonso|Alejandro Alonso|RW/B/13 -> RW/C+/13
+ligue1-2005-06-psg-pauleta|Pauleta|ST/S/1 -> ST/A+/1
+ligue1-2005-06-lyon-fred|Fred|ST/A/4 -> ST/A+/2
+ligue1-2005-06-lille-peterodemwingie|Peter Odemwingie|ST/A+/2 -> ST/A/3
+ligue1-2005-06-lens-danielcousin|Daniel Cousin|ST/A/3 -> ST/A/4
+ligue1-2005-06-auxerre-peguyluyindula|Péguy Luyindula|ST/A-/5 -> ST/A/5
+ligue1-2005-06-psg-bonaventurekalou|Bonaventure Kalou|ST/A-/7 -> ST/A/6
+ligue1-2005-06-auxerre-luigipieroni|Luigi Pieroni|ST/A-/6 -> ST/A-/7
+ligue1-2005-06-bordeaux-jeanclaudedarcheville|Jean-Claude Darcheville|ST/A-/8 -> ST/B+/8
+ligue1-2005-06-marseille-mickaelpagis|Mickaël Pagis|ST/B+/14 -> ST/B+/10
+ligue1-2005-06-lyon-johncarew|John Carew|ST/B+/10 -> ST/B+/11
+ligue1-2005-06-lens-pierrealainfrau|Pierre-Alain Frau|ST/B/15 -> ST/B+/12
+ligue1-2005-06-lens-arunadindane|Aruna Dindane|ST/B+/11 -> ST/B/13
+ligue1-2005-06-nancy-elikroupi|Éli Kroupi|ST/B+/13 -> ST/B/14
+ligue1-2005-06-lille-mattmoussilou|Matt Moussilou|ST/B/16 -> ST/B/15
+ligue1-2005-06-nancy-monsefzerka|Monsef Zerka|ST/B+/12 -> ST/B/16
+ligue1-2005-06-nancy-kim|Kim|ST/B/18 -> ST/B-/18
+ligue1-2005-06-marseille-christiangimenez|Christian Giménez|ST/B-/19 -> ST/C-/19
+POSITION CORRECTIONS:
+ligue1-2005-06-nancy-andreluiz|André Luiz|CM -> CB
+ligue1-2005-06-nancy-emmanuelduchemin|Emmanuel Duchemin|RW -> CM
+ligue1-2005-06-nancy-jonathanbrison|Jonathan Brison|LB -> LW
+ligue1-2005-06-lens-jeromeleroy|Jérôme Leroy|LW -> RW
+Position basis: Jérôme Leroy LW→RW (Lens historical database identifies right midfielder/central relay; winter departure does not invalidate first half). André Luiz CM→CB (Nancy league positional data and August match report; Nancy used variable defensive structures; preserve existing candidates as actual different tactical slots/utility coverage rather than deleting a contributor). Jonathan Brison LB→LW (left-sided midfield/left-back hybrid, early Nancy midfield lineup and season profile; retain utility LB secondary). Emmanuel Duchemin RW→CM (central midfield trio with Berenguer and Gavanon, not a touchline winger). Debuchy RW retained as contemporaneous Lille right-midfielder, not later right-back; Paulo César LB retained due documented March 2006 left-back role after return; Dhorasoo RW retained as season's frequent right midfield role despite central usage; Kalou ST retained as supporting forward/second striker (also CAM). Ribéry RW retained as season representative wide creative role, also played central midfield in late 4-3-3; Wiltord RW primary distinct from XI second striker slot. No unsupported mass left/right relabeling.
+ADDED CANDIDATE: {"id":"ligue1-2005-06-lille-stephanedumont","name":"Stéphane Dumont","nameOriginal":"Stéphane Dumont","nameKo":"스테판 뒤몽","born":"1982-09-06","club":"lille","clubNameOriginal":"Lille OSC","position":"DM","originalTacticalRole":"DM","role":"backup","season":"2005-06","leagueAppearances":9,"leagueStarts":8,"starts":8,"leagueMinutes":761,"leagueGoals":1,"leagueAssists":null,"appearanceScope":"domestic_league_only","sources":["https://www.bdfutbol.com/en/j/j83559.html","https://www.lequipe.fr/fiche/stephane-dumont/121850","https://www.20minutes.fr/sport/70727-20060223-sport-odemwingie-en-pointe-cabaye-et-chalme-a-la-recuperation"],"threeSeasonReview":{"assessmentSeasons":["2003-04","2004-05","2005-06"],"records":{"2003-04":{"appearances":6,"starts":2,"minutes":234,"goals":0},"2004-05":{"appearances":32,"starts":29,"minutes":2538,"goals":3},"2005-06":{"appearances":9,"starts":8,"minutes":761,"goals":1}}},"tier":"B","displayTier":"B","rank":10,"candidateStatus":"approved","evaluationStatus":"independent_final","review":"approved"}
+Dumont is an actual defensive/central midfield backup missing from Lille's double-pivot coverage, 9 games/8 starts and 761 minutes current year, 32/29 and 2538 prior; injury/availability limits grade B despite prior strong contribution. Preserve all original 142; no exclusions. Benjani and Diatta reviewed against available slot competitors; current eligible team appearances/starts lower and not clear omission; Curbelo not superior to existing Nancy forwards.
+FORMATION: 4-4-2, historically representative, not claimed empirically modal. DM+CM central pair, wide Malouda and Ribéry, Wiltord supporting Pauleta with interchange. This maximizes contemporary elite contributors and is tactically coherent. Abidal over Tafforeau on three-season individual ceiling and defensive balance; Jemmali over Beye/Demont; Wiltord over Odemwingie/Fred for complementary movement and creation rather than second pure No.9. All 11 unique.
+Best XI (slot|playerId|name):
+GK|ligue1-2005-06-lyon-gregorycoupet|Grégory Coupet
+CB|ligue1-2005-06-lyon-cris|Cris
+CB|ligue1-2005-06-psg-marioyepes|Mario Yepes
+LB|ligue1-2005-06-lyon-ericabidal|Éric Abidal
+RB|ligue1-2005-06-bordeaux-davidjemmali|David Jemmali
+DM|ligue1-2005-06-lyon-mahamadoudiarra|Mahamadou Diarra
+CM|ligue1-2005-06-lyon-juninhopernambucano|Juninho Pernambucano
+LW|ligue1-2005-06-lyon-florentmalouda|Florent Malouda
+RW|ligue1-2005-06-marseille-franckribery|Franck Ribéry
+ST|ligue1-2005-06-psg-pauleta|Pauleta
+ST|ligue1-2005-06-lyon-sylvainwiltord|Sylvain Wiltord
+BestXI JSON: [{"position":"GK","playerId":"ligue1-2005-06-lyon-gregorycoupet"},{"position":"CB","playerId":"ligue1-2005-06-lyon-cris"},{"position":"CB","playerId":"ligue1-2005-06-psg-marioyepes"},{"position":"LB","playerId":"ligue1-2005-06-lyon-ericabidal"},{"position":"RB","playerId":"ligue1-2005-06-bordeaux-davidjemmali"},{"position":"DM","playerId":"ligue1-2005-06-lyon-mahamadoudiarra"},{"position":"CM","playerId":"ligue1-2005-06-lyon-juninhopernambucano"},{"position":"LW","playerId":"ligue1-2005-06-lyon-florentmalouda"},{"position":"RW","playerId":"ligue1-2005-06-marseille-franckribery"},{"position":"ST","playerId":"ligue1-2005-06-psg-pauleta"},{"position":"ST","playerId":"ligue1-2005-06-lyon-sylvainwiltord"}]
+MANAGERS (rank|tier|id|team|name|games|points|old integrated tier/rank|reason):
+1|A+|m-ligue1-history-ricardogomes|bordeaux|Ricardo Gomes|38|69|A+/1|보르도: 38경기 69점, 전 시즌 15위에서 2위. 25실점의 안정적 조직과 중원·수비 자원의 효율적 활용이 기대치 대비 가장 큰 리그 성과. 공격 생산성 한계는 감안.
+2|A+|m-club-4479d918cbdff9f7|lyon|Gérard Houllier|38|84|A+/2|리옹: 84점, 73득점, 15점 격차. 강한 자원과 기존 조직을 감안해도 4-3-3 기반 중원 통제와 다양한 공격 기여, 장기 안정성이 탁월.
+3|A+|m-club-71cbef14cf230c08|lille|Claude Puel|38|62|A/3|릴: 62점, 3위. 압박과 유기적 로테이션, 마쿤·보드메르·오뎀윙기 등 발전과 전력 효율성이 뛰어남. 실제 UNFP 최우수 감독; 보르도의 기대치 대비 반등과 리옹의 지배력을 근소하게 앞에 둠.
+4|A-|m-ligue1-history-pablocorrea|nancy|Pablo Correa|38|48|A-/4|낭시: 승격팀 48점 12위, 37실점. 수비 조직과 중원 근면성으로 잔류 기대를 초과. 컵 성과 자체는 평가에 포함하지 않음.
+5|A-|m-club-ace308a9c9c5a616|lens|Francis Gillot|38|60|A-/5|랑스: 60점 4위, 6패. 디아라-케이타 중원과 공격 전개에 강점; 18무는 승리 전환의 한계.
+6|B+|m-ligue1-history-jeanfernandez|marseille|Jean Fernandez|38|60|B+/6|마르세유: 60점 5위. 리베리와 카나의 정착, 후반기 4-3-3 정비는 긍정적이나 시즌 전체 공격 생산성과 안정성은 최상위에 미달.
+7|B+|m-ligue1-history-jacquessantini|auxerre|Jacques Santini|38|59|B+/7|오세르: 59점 6위, 칼렌베르 중심 공격과 기존 중원 유지. 상위권 경쟁에도 13패와 수비 편차가 한계.
+8|B+|m-ligue1-history-laurentfournier|psg|Laurent Fournier|19|31|B+/8|PSG: 19경기 31점. 전반기 6위 및 2위와 근소한 격차, 공격 자원의 활용은 양호했으나 중원 조합과 경기력 안정성 문제.
+9|B-|m-ligue1-history-guylacombe|psg|Guy Lacombe|19|21|B-/9|PSG: 19경기 21점, 4승 9무 6패. 리그 순위 하락과 승리 전환 부진; 컵 우승은 제외.
+Best Manager: m-ligue1-history-ricardogomes (Ricardo Gomes, Bordeaux) A+ rank 1. Manager arrays: use identical rankings in both files, status approved/finalDecision true, bestManager true only for rank 1. Existing match rows, IDs, source evidence and World Manager unchanged. Tactic field may use season-level qualitative description from reason, no invented per-match formation. Sources use league table, pinned matches and contemporary sources listed below.
+Competition Top Class and World Collection source candidate eligibility: all S/A+/A/A- are qualified. Existing draft baseline top count 44 -> 50. No existing Ligue 1 source eligibility map for this season on pinned main; delta relative to old source player tiers. Newly qualified source IDs: ["ligue1-2005-06-nancy-gennarobracigliano","ligue1-2005-06-auxerre-fabiencool","ligue1-2005-06-lille-tonysylva","ligue1-2005-06-lille-rafaelschmitz","ligue1-2005-06-lille-gregorytafforeau","ligue1-2005-06-lens-yohandemont","ligue1-2005-06-lens-olivierthomert","ligue1-2005-06-lyon-sidneygovou"]. Removed source eligibility IDs: ["ligue1-2005-06-lille-kaderkeita","ligue1-2005-06-bordeaux-jeanclaudedarcheville"]. These removals concern this competition only, never remove World ratings or other qualifying sources. Final eligible source rows (ID|club|position|tier|rank|exact existing World identity match or pending):
+ligue1-2005-06-lyon-gregorycoupet|lyon|GK|A+|1|world-gregorycoupet-1972-12-31
+ligue1-2005-06-bordeaux-ulrichrame|bordeaux|GK|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-marseille-fabienbarthez|marseille|GK|A|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-nancy-gennarobracigliano|nancy|GK|A-|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-auxerre-fabiencool|auxerre|GK|A-|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-lille-tonysylva|lille|GK|A-|6|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-cris|lyon|CB|A+|1|world-cris-1977-06-03
+ligue1-2005-06-psg-marioyepes|psg|CB|A+|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-bordeaux-marcplanus|bordeaux|CB|A|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-vitorinohilton|lens|CB|A|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-adamacoulibaly|lens|CB|A-|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-psg-davidrozehnal|psg|CB|A-|6|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-claudiocacapa|lyon|CB|A-|7|PENDING_IDENTITY_LINK
+ligue1-2005-06-nancy-papediakhate|nancy|CB|A-|8|PENDING_IDENTITY_LINK
+ligue1-2005-06-lille-rafaelschmitz|lille|CB|A-|9|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-ericabidal|lyon|LB|A|1|world-ericabidal-1979-09-11
+ligue1-2005-06-lille-gregorytafforeau|lille|LB|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-benoitassouekotto|lens|LB|A-|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-psg-sylvainarmand|psg|LB|A-|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-bordeaux-davidjemmali|bordeaux|RB|A|1|PENDING_IDENTITY_LINK
+ligue1-2005-06-marseille-habibbeye|marseille|RB|A-|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-yohandemont|lens|RB|A-|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-mahamadoudiarra|lyon|DM|A+|1|PENDING_IDENTITY_LINK
+ligue1-2005-06-lille-jeaniimakoun|lille|DM|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-aloudiarra|lens|DM|A|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-marseille-lorikcana|marseille|DM|A-|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-bordeaux-riomavuba|bordeaux|DM|A-|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-juninhopernambucano|lyon|CM|S|1|world-juninhopernambucano-1975-01-30
+ligue1-2005-06-lens-seydoukeita|lens|CM|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-tiago|lyon|CM|A|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-auxerre-benoitcheyrou|auxerre|CM|A|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-bordeaux-fernandomenegazzo|bordeaux|CM|A-|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-lille-mathieubodmer|lille|CAM|A|1|PENDING_IDENTITY_LINK
+ligue1-2005-06-auxerre-thomaskahlenberg|auxerre|CAM|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-florentmalouda|lyon|LW|A+|1|PENDING_IDENTITY_LINK
+ligue1-2005-06-marseille-mamadouniang|marseille|LW|A|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-psg-jeromerothen|psg|LW|A-|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-olivierthomert|lens|LW|A-|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-marseille-franckribery|marseille|RW|A+|1|world-franckribery-1983-04-07
+ligue1-2005-06-lyon-sylvainwiltord|lyon|RW|A+|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-sidneygovou|lyon|RW|A-|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-bordeaux-julienfaubert|bordeaux|RW|A-|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-jussie|lens|RW|A-|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-psg-pauleta|psg|ST|A+|1|PENDING_IDENTITY_LINK
+ligue1-2005-06-lyon-fred|lyon|ST|A+|2|PENDING_IDENTITY_LINK
+ligue1-2005-06-lille-peterodemwingie|lille|ST|A|3|PENDING_IDENTITY_LINK
+ligue1-2005-06-lens-danielcousin|lens|ST|A|4|PENDING_IDENTITY_LINK
+ligue1-2005-06-auxerre-peguyluyindula|auxerre|ST|A|5|PENDING_IDENTITY_LINK
+ligue1-2005-06-psg-bonaventurekalou|psg|ST|A|6|PENDING_IDENTITY_LINK
+ligue1-2005-06-auxerre-luigipieroni|auxerre|ST|A-|7|PENDING_IDENTITY_LINK
+Source-only synchronization: existing exact world name+DOB identity matches above are informational, not new ratings. For unmatched rows, keep qualified source IDs and pending identity linkage; use existing player-master verified mapping when available; do not fabricate world ID or drop qualified source candidates. Recompute meta candidateCount, leagueTopClassCount, worldClassCount (legacy S/A+ domestic summary), provisionalTierCounts, formation, bestXiReview and review status from final values. Preserve factual statistics, standings and qualifiers. No independent World changes.
+Sources actually consulted (web):
+https://www.rsssf.org/tablesf/fran06.html
+https://www.lequipe.fr/Football/ligue-1/saison-2005-2006/page-classement-equipes/general
+https://www.uefa.com/news-media/news/01b7-0e6d93f2feee-e17daa0fbf34-1000--first-eleven-picked-for-uefa-cup/
+https://www.staderennais.com/actualites/equipe-pro/trophee-unfp-pas-de-rennais-recompense
+https://www.leparisien.fr/sports/le-triomphe-de-juninho-08-05-2006-2006966221.php
+https://www.eurosport.fr/football/ligue-1/2005-2006/_sto880862/story.shtml
+https://m.maxifoot.fr/football/article-2993.htm
+https://m.maxifoot.fr/football/article-3010.htm
+https://fbref.com/en/comps/13/2005-2006/stats/2005-2006-Ligue-1-Stats
+https://www.staderennais.com/actualites/equipe-pro/alex-frei-dans-lequipe-type-de-ligue-1
+https://pari-et-gagne.com/saison200405.html
+https://fbref.com/en/players/5e0f7b89/Tiago-Mendes
+https://www.uefa.com/uefaeuropaleague/news/01ab-0ea7dad5885e-4569aa6eebb3-1000--kahlenberg-makes-auxerre-move/
+https://fbref.com/en/players/a8cbbc88/all_comps/Thomas-Kahlenberg-Stats---All-Competitions
+https://www.bdfutbol.com/en/j/j83559.html
+https://www.lequipe.fr/fiche/stephane-dumont/121850
+https://www.20minutes.fr/sport/70727-20060223-sport-odemwingie-en-pointe-cabaye-et-chalme-a-la-recuperation
+https://www.20minutes.fr/sport/63192-20051025-sport-lille-se-retrouve-des-ailes
+https://lensdatabase.fr/fr/joueur/jerome-leroy
+https://www.20minutes.fr/sport/58027-20050823-sport-les-sang-et-or-aux-portes-de-la-coupe-uefa
+https://fbref.com/en/squads/e88fc6e5/2005-2006/Nancy-Stats
+https://www.11v11.com/matches/nancy-v-rc-lens-13-august-2005-220683/
+https://www.estrepublicain.fr/sport/2021/12/07/aviez-vous-reconnu-l-ancien-joueur-de-l-as-nancy-lorraine-emmanuel-duchemin
+https://www.sitercl.com/Avtmatch/2005-06/20050813.htm
+https://www.ogcnice.com/fr/article/2893/nancy-nice-compo-des-equipes.html
+https://www.20minutes.fr/sport/76190-20060322-sport-psg-paulo-cesar-la-bonne-surprise-du-mercato
+https://www.leparisien.fr/sports/la-tactique-30-10-2005-2006426898.php
+https://www.leparisien.fr/sports/le-casse-tete-kalou-dhorasoo-26-09-2005-2006327084.php
+https://footmarseille.com/edito/om-3-0-rennes-la-tactique-et-les-joueurs
+https://www.20minutes.fr/sport/81201-20060418-sport-ligue-1-l-attaque-olympienne-va-droit-au-but
+https://ligue1.com/fr/articles/l1_article_286-trophees-unfp-palmares-des-meilleurs-entraineurs-l1
+https://fbref.com/en/squads/cb188c0c/2005-2006/Lille-Stats
+https://fbref.com/en/squads/d53c0b06/2005-2006/Lyon-Stats
+https://fbref.com/en/squads/5ae09109/2005-2006/Auxerre-Stats
+https://www.bdfutbol.com/en/t/t2005-064009.html
+https://www.bdfutbol.com/en/t/t2005-064017.html
+https://www.bdfutbol.com/en/t/t2005-064025.html
+https://www.bdfutbol.com/en/t/t2005-064026.html
+Pinned repository statistical inputs (read):
+https://github.com/wjdduddlf112/footballarch/blob/859e5a23170a53b6cf44c426d805724b2c2b4208/data/ligue1-2005-06.json
+https://github.com/wjdduddlf112/footballarch/blob/859e5a23170a53b6cf44c426d805724b2c2b4208/data/managers/ligue1-2005-06.json
+https://github.com/wjdduddlf112/footballarch/blob/859e5a23170a53b6cf44c426d805724b2c2b4208/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/859e5a23170a53b6cf44c426d805724b2c2b4208/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/859e5a23170a53b6cf44c426d805724b2c2b4208/data/world-index.json
+Limitations: no comprehensive historical match ratings or exact league-wide formation frequency; prior records for some international transfers and lower-profile players are incomplete. Qualitative judgments remain final at the requested reasonable level, not exact statistical reconstruction. No user approval of service writes implied.
+MODIFIER INSTRUCTIONS: 1. Compare latest main with pinned decisions. 2. Apply only these exact final values; no reevaluation. 3. Sync relevant season and source eligibility metadata. 4. Protect other competitions and existing normal data, especially independent World assessments. 5. Verify data integrity, tier labels, per-position ranks, XI and manager arrays. 6. Run tests. 7. Commit and create PR. 8. Merge main. 9. Deploy with existing GitHub Pages pipeline. 10. Verify actual applied and deployed result. This evaluator is authorized only to save this JSON, not those modifier actions.
