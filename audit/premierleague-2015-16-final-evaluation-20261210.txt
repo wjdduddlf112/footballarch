@@ -1,0 +1,283 @@
+STATUS: COMPLETE
+대회: Premier League | competition=premierleague | season=2015-16
+Repository: https://github.com/wjdduddlf112/footballarch
+기준 main SHA: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+실제 수정 경로: data/premierleague-2015-16.json (players, bestXi, meta); data/managers/premierleague-2015-16.json (evaluations); data/manager-assessments.json (editions.premierleague-2015-16); data/world-index.json (meta.pendingCompetitionCandidateSync.premierleague-2015-16 및 기존 방식의 후보 자격 연결만). 기존 파생 선수 검색/프로필 데이터는 저장소의 실제 생성 방식에 따라 동기화. 독립 World 등급 압축 파일 world-candidate-ratings.json.gz 및 World Class/XI/Hall/World Manager 변경 금지.
+기존 선수 131명 전원 검토, 추가 2명, 최종 133명 평가 완료 133명. 유지(티어·순위·포지션 모두 동일) 33, 변경 98, 추가 2, 제외 0, 미평가 0. 감독 7/7 완료, 시즌 평가 배열 신규 7개; 기존 통합 평가와 비교 아래 참조.
+적격팀: UCL Leicester, Arsenal, Tottenham, Man City(플레이오프 포함); UEL Man United(FA Cup), Southampton(컵 승계), West Ham(예선 실제 참가, 본선 실패도 자격 인정). Liverpool 미참가. Intertoto 폐지, UECL 미창설.
+평가 방식: 2015-16 60%, 2014-15 30%, 2013-14 10% 정성적 가중 판단. 등록 리그 선발/득점/도움/시간, 당시 결산·개인상·전술과 이전 시즌 실제 성과 비교. 팀 우승 자체 개인 가산 없음. 모든 후보를 평가했으나 경기별 선발 위치 전수 조사, 3시즌 전원의 개별 평점 원자료 확인은 하지 않았으며 수치 추정 없음. 실제 주 포지션은 전술 역할 및 확인 가능한 활용 기준의 정성 분류. 모호한 겸임은 명시하고 positionMajorityVerified=true로 일괄 변경하지 말 것.
+대표 포메이션 4-2-3-1: main formationCoverage 760/760 중 363회, 4-4-2 129회. 기존 formationNote의 미확인 표현은 실제 집계에 맞춰 수정.
+[전체 최종 선수 평가 및 변경 대조]
+열: ID | 이름 | 최종 포지션 | 최종 티어 | 최종 포지션 순위 | 기존 포지션/티어/순위 또는 NEW | 구분
+pl-2015-16-manutd-01 | David de Gea | GK | S | 1 | GK/A+/1 | CHANGE
+pl-2015-16-arsenal-01 | Petr Čech | GK | A+ | 2 | GK/A+/2 | KEEP
+pl-2015-16-tottenham-01 | Hugo Lloris | GK | A+ | 3 | GK/A+/3 | KEEP
+pl-2015-16-mancity-01 | Joe Hart | GK | A | 4 | GK/A/4 | KEEP
+pl-2015-16-leicester-01 | Kasper Schmeichel | GK | A | 5 | GK/A/5 | KEEP
+pl-2015-16-southampton-01 | Fraser Forster | GK | A- | 6 | GK/A-/6 | KEEP
+pl-2015-16-westham-01 | Adrián | GK | B+ | 7 | GK/B+/7 | KEEP
+pl-2015-16-arsenal-02 | David Ospina | GK | B+ | 8 | GK/B/8 | CHANGE
+pl-2015-16-southampton-02 | Maarten Stekelenburg | GK | B | 9 | GK/B/9 | KEEP
+pl-2015-16-manutd-02 | Sergio Romero | GK | B- | 10 | GK/B-/11 | CHANGE
+pl-2015-16-westham-02 | Darren Randolph | GK | B- | 11 | GK/B-/10 | CHANGE
+pl-2015-16-tottenham-02 | Michel Vorm | GK | C+ | 12 | GK/C+/12 | KEEP
+pl-2015-16-mancity-02 | Willy Caballero | GK | C+ | 13 | GK/C+/13 | KEEP
+pl-2015-16-tottenham-03 | Toby Alderweireld | CB | A+ | 1 | CB/A+/1 | KEEP
+pl-2015-16-arsenal-03 | Laurent Koscielny | CB | A+ | 2 | CB/A+/2 | KEEP
+pl-2015-16-southampton-03 | Virgil van Dijk | CB | A | 3 | CB/A+/3 | CHANGE
+pl-2015-16-manutd-03 | Chris Smalling | CB | A | 4 | CB/A/5 | CHANGE
+pl-2015-16-tottenham-04 | Jan Vertonghen | CB | A | 5 | CB/A/4 | CHANGE
+pl-2015-16-leicester-02 | Wes Morgan | CB | A | 6 | CB/A-/6 | CHANGE
+pl-2015-16-leicester-03 | Robert Huth | CB | A- | 7 | CB/A-/7 | KEEP
+pl-2015-16-southampton-04 | José Fonte | CB | A- | 8 | CB/A-/8 | KEEP
+pl-2015-16-mancity-05 | Vincent Kompany | CB | A- | 9 | CB/B+/15 | CHANGE
+pl-2015-16-mancity-03 | Nicolás Otamendi | CB | A- | 10 | CB/A-/9 | CHANGE
+pl-2015-16-arsenal-04 | Per Mertesacker | CB | B+ | 11 | CB/B+/10 | CHANGE
+pl-2015-16-manutd-04 | Daley Blind | CB | B+ | 12 | CB/B+/11 | CHANGE
+pl-2015-16-westham-03 | Winston Reid | CB | B+ | 13 | CB/B+/12 | CHANGE
+pl-2015-16-westham-04 | Angelo Ogbonna | CB | B+ | 14 | CB/B+/13 | CHANGE
+pl-2015-16-westham-05 | James Collins | CB | B | 15 | CB/B/17 | CHANGE
+pl-2015-16-arsenal-05 | Gabriel Paulista | CB | B | 16 | CB/B/16 | KEEP
+pl-2015-16-southampton-05 | Maya Yoshida | CB | B | 17 | CB/B/18 | CHANGE
+pl-2015-16-mancity-demichelis | Martín Demichelis | CB | B | 18 | NEW | ADD
+pl-2015-16-mancity-04 | Eliaquim Mangala | CB | B- | 19 | CB/B-/19 | KEEP
+pl-2015-16-tottenham-05 | Kevin Wimmer | CB | B- | 20 | CB/B+/14 | CHANGE
+pl-2015-16-manutd-05 | Phil Jones | CB | B- | 21 | CB/B-/20 | CHANGE
+pl-2015-16-leicester-04 | Marcin Wasilewski | CB | C | 22 | CB/C+/21 | CHANGE
+pl-2015-16-arsenal-06 | Nacho Monreal | LB | A | 1 | LB/A-/1 | CHANGE
+pl-2015-16-tottenham-06 | Danny Rose | LB | A | 2 | LB/A-/2 | CHANGE
+pl-2015-16-southampton-06 | Ryan Bertrand | LB | A- | 3 | LB/A-/3 | KEEP
+pl-2015-16-westham-06 | Aaron Cresswell | LB | A- | 4 | LB/A-/5 | CHANGE
+pl-2015-16-leicester-05 | Christian Fuchs | LB | A- | 5 | LB/A-/4 | CHANGE
+pl-2015-16-mancity-06 | Aleksandar Kolarov | LB | B+ | 6 | LB/B+/6 | KEEP
+pl-2015-16-mancity-07 | Gaël Clichy | LB | B | 7 | LB/B/7 | KEEP
+pl-2015-16-tottenham-07 | Ben Davies | LB | B | 8 | LB/B/8 | KEEP
+pl-2015-16-arsenal-07 | Kieran Gibbs | LB | B- | 9 | LB/B-/9 | KEEP
+pl-2015-16-southampton-07 | Matt Targett | LB | B- | 10 | LB/B-/11 | CHANGE
+pl-2015-16-manutd-06 | Marcos Rojo | LB | B- | 11 | LB/B-/10 | CHANGE
+pl-2015-16-manutd-07 | Cameron Borthwick-Jackson | LB | C+ | 12 | LB/C+/13 | CHANGE
+pl-2015-16-arsenal-08 | Héctor Bellerín | RB | A | 1 | RB/A-/1 | CHANGE
+pl-2015-16-tottenham-08 | Kyle Walker | RB | A- | 2 | RB/A-/2 | KEEP
+pl-2015-16-mancity-08 | Bacary Sagna | RB | A- | 3 | RB/B+/3 | CHANGE
+pl-2015-16-southampton-08 | Cédric Soares | RB | B+ | 4 | RB/B+/5 | CHANGE
+pl-2015-16-leicester-06 | Danny Simpson | RB | B+ | 5 | RB/B+/4 | CHANGE
+pl-2015-16-mancity-09 | Pablo Zabaleta | RB | B+ | 6 | RB/B/9 | CHANGE
+pl-2015-16-manutd-08 | Matteo Darmian | RB | B | 7 | RB/B/8 | CHANGE
+pl-2015-16-manutd-09 | Antonio Valencia | RB | B | 8 | RB/B-/11 | CHANGE
+pl-2015-16-audit-proposed-westham-49413 | James Tomkins | RB | B | 9 | RB/B/7 | CHANGE
+pl-2015-16-westham-07 | Carl Jenkinson | RB | B- | 10 | RB/B/6 | CHANGE
+pl-2015-16-tottenham-09 | Kieran Trippier | RB | B- | 11 | RB/B-/10 | CHANGE
+pl-2015-16-southampton-09 | Cuco Martina | RB | B- | 12 | RB/B-/12 | KEEP
+pl-2015-16-leicester-de-laet | Ritchie De Laet | RB | B- | 13 | NEW | ADD
+pl-2015-16-leicester-07 | N'Golo Kanté | DM | A+ | 1 | DM/S/1 | CHANGE
+pl-2015-16-mancity-10 | Fernandinho | DM | A | 2 | DM/A/2 | KEEP
+pl-2015-16-tottenham-10 | Eric Dier | DM | A- | 3 | DM/A-/3 | KEEP
+pl-2015-16-southampton-10 | Victor Wanyama | DM | A- | 4 | DM/A-/4 | KEEP
+pl-2015-16-manutd-10 | Morgan Schneiderlin | DM | B+ | 5 | DM/B+/7 | CHANGE
+pl-2015-16-arsenal-09 | Francis Coquelin | DM | B+ | 6 | DM/B+/5 | CHANGE
+pl-2015-16-manutd-11 | Michael Carrick | DM | B+ | 7 | DM/B+/8 | CHANGE
+pl-2015-16-westham-09 | Cheikhou Kouyaté | DM | B+ | 8 | DM/B+/6 | CHANGE
+pl-2015-16-southampton-11 | Oriol Romeu | DM | B | 9 | DM/B+/9 | CHANGE
+pl-2015-16-mancity-11 | Fernando | DM | B | 10 | DM/B/10 | KEEP
+pl-2015-16-westham-10 | Pedro Obiang | DM | B- | 11 | DM/B/11 | CHANGE
+pl-2015-16-arsenal-10 | Mathieu Flamini | DM | C+ | 12 | DM/B-/12 | CHANGE
+pl-2015-16-tottenham-11 | Nabil Bentaleb | DM | C+ | 13 | DM/C+/13 | KEEP
+pl-2015-16-mancity-12 | Yaya Touré | CM | A | 1 | CM/B+/7 | CHANGE
+pl-2015-16-tottenham-12 | Mousa Dembélé | CM | A | 2 | CM/A+/1 | CHANGE
+pl-2015-16-arsenal-12 | Santi Cazorla | CM | A | 3 | CM/B+/8 | CHANGE
+pl-2015-16-arsenal-11 | Aaron Ramsey | CM | A- | 4 | CM/A-/3 | CHANGE
+pl-2015-16-leicester-08 | Danny Drinkwater | CM | A- | 5 | CM/A-/4 | CHANGE
+pl-2015-16-westham-11 | Mark Noble | CM | A- | 6 | CM/A-/2 | CHANGE
+pl-2015-16-southampton-12 | Steven Davis | CM | B+ | 7 | CM/B+/5 | CHANGE
+pl-2015-16-manutd-12 | Ander Herrera | CM | B+ | 8 | CM/B+/6 | CHANGE
+pl-2015-16-southampton-15 | James Ward-Prowse | CM | B | 9 | CAM/B/11 | CHANGE
+pl-2015-16-manutd-13 | Bastian Schweinsteiger | CM | B | 10 | CM/B-/13 | CHANGE
+pl-2015-16-southampton-13 | Jordy Clasie | CM | B | 11 | CM/B/11 | KEEP
+pl-2015-16-manutd-15 | Marouane Fellaini | CM | B | 12 | CAM/B/10 | CHANGE
+pl-2015-16-leicester-09 | Andy King | CM | B- | 13 | CM/B/9 | CHANGE
+pl-2015-16-tottenham-13 | Ryan Mason | CM | B- | 14 | CM/B/10 | CHANGE
+pl-2015-16-mancity-13 | Fabian Delph | CM | B- | 15 | CM/B-/14 | CHANGE
+pl-2015-16-westham-12 | Alex Song | CM | B- | 16 | CM/B-/12 | CHANGE
+pl-2015-16-arsenal-13 | Mesut Özil | CAM | S | 1 | CAM/S/1 | KEEP
+pl-2015-16-westham-13 | Dimitri Payet | CAM | A+ | 2 | CAM/A+/2 | KEEP
+pl-2015-16-mancity-15 | Kevin De Bruyne | CAM | A+ | 3 | CAM/A/6 | CHANGE
+pl-2015-16-mancity-14 | David Silva | CAM | A+ | 4 | CAM/A/5 | CHANGE
+pl-2015-16-tottenham-14 | Dele Alli | CAM | A | 5 | CAM/A+/3 | CHANGE
+pl-2015-16-westham-14 | Manuel Lanzini | CAM | B+ | 6 | CAM/B+/8 | CHANGE
+pl-2015-16-tottenham-15 | Nacer Chadli | CAM | B | 7 | CAM/B/9 | CHANGE
+pl-2015-16-arsenal-14 | Alexis Sánchez | LW | A+ | 1 | LW/A+/1 | KEEP
+pl-2015-16-tottenham-16 | Christian Eriksen | LW | A+ | 2 | LW/A/2 | CHANGE
+pl-2015-16-southampton-16 | Dušan Tadić | LW | A | 3 | LW/A-/4 | CHANGE
+pl-2015-16-manutd-16 | Anthony Martial | LW | A- | 4 | LW/A-/3 | CHANGE
+pl-2015-16-mancity-16 | Raheem Sterling | LW | A- | 5 | LW/B+/6 | CHANGE
+pl-2015-16-leicester-10 | Marc Albrighton | LW | B+ | 6 | LW/B+/5 | CHANGE
+pl-2015-16-leicester-11 | Jeffrey Schlupp | LW | B | 7 | LB/B-/12 | CHANGE
+pl-2015-16-manutd-17 | Memphis Depay | LW | B | 8 | LW/B-/9 | CHANGE
+pl-2015-16-mancity-17 | Samir Nasri | LW | B | 9 | LW/C+/10 | CHANGE
+pl-2015-16-westham-15 | Victor Moses | LW | B- | 10 | LW/B/8 | CHANGE
+pl-2015-16-arsenal-15 | Alex Iwobi | LW | C+ | 11 | LW/B/7 | CHANGE
+pl-2015-16-leicester-12 | Riyad Mahrez | RW | A+ | 1 | RW/S/1 | CHANGE
+pl-2015-16-southampton-14 | Sadio Mané | RW | A | 2 | CAM/A/4 | CHANGE
+pl-2015-16-manutd-14 | Juan Mata | RW | A- | 3 | CAM/B+/7 | CHANGE
+pl-2015-16-tottenham-18 | Erik Lamela | RW | A- | 4 | RW/B+/2 | CHANGE
+pl-2015-16-westham-16 | Michail Antonio | RW | B+ | 5 | RW/B+/3 | CHANGE
+pl-2015-16-mancity-18 | Jesús Navas | RW | B+ | 6 | RW/B/6 | CHANGE
+pl-2015-16-tottenham-17 | Son Heung-Min | RW | B | 7 | RW/B/7 | KEEP
+pl-2015-16-arsenal-16 | Joel Campbell | RW | B | 8 | RW/B/5 | CHANGE
+pl-2015-16-manutd-18 | Jesse Lingard | RW | B- | 9 | RW/B/8 | CHANGE
+pl-2015-16-arsenal-17 | Alex Oxlade-Chamberlain | RW | B- | 10 | RW/B-/9 | CHANGE
+pl-2015-16-leicester-13 | Nathan Dyer | RW | C | 11 | RW/C+/10 | CHANGE
+pl-2015-16-mancity-19 | Sergio Agüero | ST | S | 1 | ST/A+/3 | CHANGE
+pl-2015-16-tottenham-19 | Harry Kane | ST | S | 2 | ST/S/2 | KEEP
+pl-2015-16-leicester-14 | Jamie Vardy | ST | A+ | 3 | ST/S/1 | CHANGE
+pl-2015-16-arsenal-18 | Olivier Giroud | ST | A | 4 | ST/A-/4 | CHANGE
+pl-2015-16-manutd-19 | Wayne Rooney | ST | A- | 5 | ST/B+/7 | CHANGE
+pl-2015-16-southampton-18 | Graziano Pellè | ST | A- | 6 | ST/B+/8 | CHANGE
+pl-2015-16-southampton-17 | Shane Long | ST | B+ | 7 | RW/B+/4 | CHANGE
+pl-2015-16-mancity-20 | Kelechi Iheanacho | ST | B+ | 8 | ST/B+/9 | CHANGE
+pl-2015-16-westham-17 | Andy Carroll | ST | B+ | 9 | ST/B+/5 | CHANGE
+pl-2015-16-leicester-15 | Shinji Okazaki | ST | B+ | 10 | ST/B+/6 | CHANGE
+pl-2015-16-westham-18 | Diafra Sakho | ST | B | 11 | ST/B/13 | CHANGE
+pl-2015-16-leicester-16 | Leonardo Ulloa | ST | B | 12 | ST/B/11 | CHANGE
+pl-2015-16-arsenal-19 | Theo Walcott | ST | B | 13 | ST/B/12 | CHANGE
+pl-2015-16-manutd-20 | Marcus Rashford | ST | B | 14 | ST/B+/10 | CHANGE
+pl-2015-16-southampton-19 | Charlie Austin | ST | B | 15 | ST/B-/14 | CHANGE
+[포지션 수정]
+pl-2015-16-southampton-15 James Ward-Prowse: CAM → CM. 세트피스와 중앙 연결을 담당한 CM, 우측·공격형 미드필드 겸임.
+pl-2015-16-manutd-15 Marouane Fellaini: CAM → CM. 공중볼·침투형 중앙 미드필더, 10번과 중앙 8번 겸임. CM 분류.
+pl-2015-16-leicester-11 Jeffrey Schlupp: LB → LW. 시즌 초 LB 이후 왼쪽 미드필더 기용. 알브라이턴의 LW 백업으로 분류하되 LB 겸임.
+pl-2015-16-southampton-14 Sadio Mané: CAM → RW. 오른쪽에서 안쪽 침투하는 공격 미드필더. 중앙/좌측도 활용되었으나 RW 분류.
+pl-2015-16-manutd-14 Juan Mata: CAM → RW. 판 할의 우측 인사이드 플레이메이커. 10번 역할도 했지만 해당 시즌 RW로 분류.
+pl-2015-16-southampton-17 Shane Long: RW → ST. 펠레와 병용하면 측면이나 후반기 중앙 스트라이커 활용, ST 분류.
+기존 Son RW 유지(당시 양쪽 및 CF, 주로 우측이라는 Sky 자료). Antonio RW 유지(후반기 RB 겸임); Tomkins RB 유지(센터백 겸임). 캉테 DM은 4-4-2의 볼 회수 중심 중앙미드필더를 아카이브 기능상 분류한 것. Chadli CAM은 좌측 겸임; Payet CAM은 좌측에서 중앙으로 이동하는 창조자. 실제 주 포지션과 XI 슬롯 혼동 금지.
+[신규 후보]
+{"id":"pl-2015-16-leicester-de-laet","club":"leicester","clubNameOriginal":"Leicester City FC","name":"Ritchie De Laet","nameOriginal":"Ritchie De Laet","nameKo":"리치 더라트","born":"1988-11-28","position":"RB","role":"backup","season":"2015-16","leagueStarts":7,"starts":7,"leagueAppearances":12,"leagueGoals":1,"leagueAssists":0,"leagueMinutes":657,"sources":["https://fbref.com/en/players/dc234f98/Ritchie-De-Laet","https://www.skysports.com/transfer/news/10152530/ritchie-de-laet-loaned-to-middlesbrough-by-leicester-city"],"candidateRationale":"시즌 전반 7선발·12경기 실제 RB 경쟁자. 2월 임대 이전 레스터 리그 기여와 전년도 역할을 평가.","tier":"B-","rank":13}
+{"id":"pl-2015-16-mancity-demichelis","club":"mancity","clubNameOriginal":"Manchester City","name":"Martín Demichelis","nameOriginal":"Martín Demichelis","nameKo":"마르틴 데미첼리스","born":"1980-12-20","position":"CB","role":"backup","season":"2015-16","leagueStarts":10,"starts":10,"leagueAppearances":20,"leagueGoals":0,"leagueMinutes":1021,"sources":["https://fbref.com/en/players/e9c7102a/Martin-Demichelis","https://www.mancity.com/news/first-team/first-team-news/2015/march/martin-demichelis-stats-appreciation-1012"],"candidateRationale":"CB 네 번째 전술 후보. 10선발·20경기 및 이전 두 시즌의 실질 주전 활약. 현재 시즌 기동력 저하 반영.","tier":"B","rank":18}
+[제외] 없음. Dyer·Bentaleb·Vorm 등 기존 유효 후보의 적은 출전은 개인 평가에 반영하되 등록 자체를 무효화하지 않음. Ashley Young, Enner Valencia, Chambers 등은 기존 슬롯에 대체 가능한 후보가 이미 있고 전체 선수단 재구축 금지에 따라 신규 추가하지 않음. 두 신규 선수는 기존 빈 RB 및 CB 후보 슬롯의 명백한 보완. 구단별 후보수 {"leicester":17,"arsenal":19,"tottenham":19,"mancity":21,"manutd":20,"southampton":19,"westham":18}, 모두 22명 이하.
+[Best XI: 4-2-3-1]
+GK | pl-2015-16-manutd-01 | David de Gea | actualPosition=GK | S #1
+RB | pl-2015-16-arsenal-08 | Héctor Bellerín | actualPosition=RB | A #1
+RCB | pl-2015-16-tottenham-03 | Toby Alderweireld | actualPosition=CB | A+ #1
+LCB | pl-2015-16-arsenal-03 | Laurent Koscielny | actualPosition=CB | A+ #2
+LB | pl-2015-16-arsenal-06 | Nacho Monreal | actualPosition=LB | A #1
+DM | pl-2015-16-leicester-07 | N'Golo Kanté | actualPosition=DM | A+ #1
+CM | pl-2015-16-mancity-12 | Yaya Touré | actualPosition=CM | A #1
+RW | pl-2015-16-leicester-12 | Riyad Mahrez | actualPosition=RW | A+ #1
+CAM | pl-2015-16-arsenal-13 | Mesut Özil | actualPosition=CAM | S #1
+LW | pl-2015-16-arsenal-14 | Alexis Sánchez | actualPosition=LW | A+ #1
+ST | pl-2015-16-mancity-19 | Sergio Agüero | actualPosition=ST | S #1
+XI 근거: De Gea의 3시즌 연속 최상급 선방, Bellerin의 오른쪽 전진, Alderweireld의 빌드업·커버와 Koscielny의 장기 안정성, Monreal의 공수 균형, Kanté의 볼 회수와 Yaya Touré의 깊은 위치 패스·전진, Özil의 찬스 생산, Mahrez의 우측 개인 창조성, Alexis의 좌측 득점·압박, Agüero의 박스 결정력. Yaya는 현재 시즌 기동성 저하에도 과거 2시즌의 강한 생산력으로 CM 1위; Kanté와 수비 분담. Kane·Vardy를 억지로 측면에 배치하지 않음. 배열 슬롯 RB/RCB/LCB/LB 등은 전술 위치이며 데이터 position은 기존 스키마에 따라 RB/CB/CB/LB로, displayPosition 또는 별도 슬롯 필드에 좌우 표시.
+[감독 최종 — 전원 38경기, 11경기 기준 충족]
+m-club-c5c7e10942082e2b | leicester | Claudio Ranieri | rank=1 | tier=S | 기존 통합=S/1 | tactic=4-4-2 | bestManager=true | 예상 강등권 전력을 81점으로 이끈 압축 수비·빠른 전환, 역할 일관성 및 체력 관리. 결과가 아니라 기대치 대비 전술 구현까지 압도.
+m-club-8f6fa5cf54f4eea7 | tottenham | Mauricio Pochettino | rank=2 | tier=A+ | 기존 통합=A+/2 | tactic=4-2-3-1 | bestManager=false | 70점, 35실점, 젊은 선수의 발전과 전방 압박·다이어의 중원 재배치. 마지막 4경기 부진은 감안.
+m-club-b8369adebb0986b1 | westham | Slaven Bilic | rank=3 | tier=A | 기존 통합=A/4 | tactic=4-2-3-1 / 4-3-3 | bestManager=false | 62점 7위, 65득점, 파예 중심의 창조성과 다변화된 전환, 기존 중위권 전력 대비 강한 성과. 51실점과 수비 안정성 한계.
+m-club-dab4ccc67276bdd4 | southampton | Ronald Koeman | rank=4 | tier=A | 기존 통합=A/3 | tactic=4-2-3-1 / 4-3-3 | bestManager=false | 63점 6위, 중원·센터백 자원 손실 이후에도 안정된 조직과 후반기 회복. 비슷한 성적이나 기대 대비 빌리치보다 근소하게 아래.
+m-club-2ef183724fd883c1 | arsenal | Arsène Wenger | rank=5 | tier=A- | 기존 통합=A/5 | tactic=4-2-3-1 | bestManager=false | 71점 준우승과 수비 안정에도 우승 가능 시즌에서 결정력과 중원 부상 대처 미흡. 기대 수준 대비 감점.
+m-club-b58012053fbca744 | mancity | Manuel Pellegrini | rank=6 | tier=B | 기존 통합=B+/6 | tactic=4-2-3-1 | bestManager=false | 71득점으로 공격력 유지했으나 66점 4위, 강한 선수층 대비 수비·중원 전환과 리그 일관성 부족. 다른 대회 성과 제외.
+m-fjelstul-444 | manutd | Louis van Gaal | rank=7 | tier=B- | 기존 통합=B-/7 | tactic=4-2-3-1 | bestManager=false | 66점 5위, 35실점·유소년 기용은 긍정적이나 49득점과 느린 점유 공격, 기대 대비 UCL권 실패. FA컵 우승은 가산하지 않음.
+Best Manager: m-club-c5c7e10942082e2b Claudio Ranieri (S #1). 감독 시즌 파일 evaluations 신규 생성, manager-assessments.editions의 7개 동일 값 동기화. 기존 world 감독 등급 유지.
+[Competition Top Class]
+최종 54명 (기존 45명). 전체 자격 ID: pl-2015-16-manutd-01, pl-2015-16-arsenal-01, pl-2015-16-tottenham-01, pl-2015-16-mancity-01, pl-2015-16-leicester-01, pl-2015-16-southampton-01, pl-2015-16-tottenham-03, pl-2015-16-arsenal-03, pl-2015-16-southampton-03, pl-2015-16-manutd-03, pl-2015-16-tottenham-04, pl-2015-16-leicester-02, pl-2015-16-leicester-03, pl-2015-16-southampton-04, pl-2015-16-mancity-05, pl-2015-16-mancity-03, pl-2015-16-arsenal-06, pl-2015-16-tottenham-06, pl-2015-16-southampton-06, pl-2015-16-westham-06, pl-2015-16-leicester-05, pl-2015-16-arsenal-08, pl-2015-16-tottenham-08, pl-2015-16-mancity-08, pl-2015-16-leicester-07, pl-2015-16-mancity-10, pl-2015-16-tottenham-10, pl-2015-16-southampton-10, pl-2015-16-mancity-12, pl-2015-16-tottenham-12, pl-2015-16-arsenal-12, pl-2015-16-arsenal-11, pl-2015-16-leicester-08, pl-2015-16-westham-11, pl-2015-16-arsenal-13, pl-2015-16-westham-13, pl-2015-16-mancity-15, pl-2015-16-mancity-14, pl-2015-16-tottenham-14, pl-2015-16-arsenal-14, pl-2015-16-tottenham-16, pl-2015-16-southampton-16, pl-2015-16-manutd-16, pl-2015-16-mancity-16, pl-2015-16-leicester-12, pl-2015-16-southampton-14, pl-2015-16-manutd-14, pl-2015-16-tottenham-18, pl-2015-16-mancity-19, pl-2015-16-tottenham-19, pl-2015-16-leicester-14, pl-2015-16-arsenal-18, pl-2015-16-manutd-19, pl-2015-16-southampton-18
+신규 자격 9: pl-2015-16-mancity-05 Vincent Kompany B+→A-; pl-2015-16-mancity-08 Bacary Sagna B+→A-; pl-2015-16-mancity-12 Yaya Touré B+→A; pl-2015-16-arsenal-12 Santi Cazorla B+→A; pl-2015-16-mancity-16 Raheem Sterling B+→A-; pl-2015-16-manutd-14 Juan Mata B+→A-; pl-2015-16-tottenham-18 Erik Lamela B+→A-; pl-2015-16-manutd-19 Wayne Rooney B+→A-; pl-2015-16-southampton-18 Graziano Pellè B+→A-
+제외 자격 0: 없음
+[World Collection 후보 자격 변경 — 독립 World 평가 변경 금지]
+pl-2015-16-manutd-01 | David de Gea | 1990-11-07 | GK | S #1 | retained | worldId=world-daviddegea-1990-11-07 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-arsenal-01 | Petr Čech | 1982-05-20 | GK | A+ #2 | retained | worldId=world-petrcech-1982-05-20 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-01 | Hugo Lloris | 1986-12-26 | GK | A+ #3 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-01 | Joe Hart | 1987-04-19 | GK | A #4 | retained | worldId=world-joehart-1987-04-19 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-01 | Kasper Schmeichel | 1986-11-05 | GK | A #5 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-01 | Fraser Forster | 1988-03-17 | GK | A- #6 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-03 | Toby Alderweireld | 1989-03-02 | CB | A+ #1 | retained | worldId=world-tobyalderweireld-1989-03-02 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-arsenal-03 | Laurent Koscielny | 1985-09-10 | CB | A+ #2 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-03 | Virgil van Dijk | 1991-07-08 | CB | A #3 | retained | worldId=world-virgilvandijk-1991-07-08 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-manutd-03 | Chris Smalling | 1989-11-22 | CB | A #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-04 | Jan Vertonghen | 1987-04-24 | CB | A #5 | retained | worldId=world-janvertonghen-1987-04-24 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-02 | Wes Morgan | 1984-01-21 | CB | A #6 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-03 | Robert Huth | 1984-08-18 | CB | A- #7 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-04 | José Fonte | 1983-12-22 | CB | A- #8 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-05 | Vincent Kompany | 1986-04-10 | CB | A- #9 | newlyEligible | worldId=world-vincentkompany-1986-04-10 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-03 | Nicolás Otamendi | 1988-02-12 | CB | A- #10 | retained | worldId=world-nicolasotamendi-1988-02-12 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-arsenal-06 | Nacho Monreal | 1986-02-26 | LB | A #1 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-06 | Danny Rose | 1990-07-02 | LB | A #2 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-06 | Ryan Bertrand | 1989-08-05 | LB | A- #3 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-westham-06 | Aaron Cresswell | 1989-12-15 | LB | A- #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-05 | Christian Fuchs | 1986-04-07 | LB | A- #5 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-arsenal-08 | Héctor Bellerín | 1995-03-19 | RB | A #1 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-08 | Kyle Walker | 1990-05-28 | RB | A- #2 | retained | worldId=world-kylewalker-1990-05-28 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-08 | Bacary Sagna | 1983-02-14 | RB | A- #3 | newlyEligible | worldId=world-bacarysagna-1983-02-14 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-07 | N'Golo Kanté | 1991-03-29 | DM | A+ #1 | retained | worldId=world-ngolokante-1991-03-29 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-mancity-10 | Fernandinho | 1985-05-04 | DM | A #2 | retained | worldId=world-fernandinho-1985-05-04 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-10 | Eric Dier | 1994-01-15 | DM | A- #3 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-10 | Victor Wanyama | 1991-06-25 | DM | A- #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-12 | Yaya Touré | 1983-05-13 | CM | A #1 | newlyEligible | worldId=world-yayatoure-1983-05-13 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-12 | Mousa Dembélé | 1987-07-16 | CM | A #2 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-arsenal-12 | Santi Cazorla | 1984-12-13 | CM | A #3 | newlyEligible | worldId=world-santicazorla-1984-12-13 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-arsenal-11 | Aaron Ramsey | 1990-12-26 | CM | A- #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-08 | Danny Drinkwater | 1990-03-05 | CM | A- #5 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-westham-11 | Mark Noble | 1987-05-08 | CM | A- #6 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-arsenal-13 | Mesut Özil | 1988-10-15 | CAM | S #1 | retained | worldId=world-mesutozil-1988-10-15 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-westham-13 | Dimitri Payet | 1987-03-29 | CAM | A+ #2 | retained | worldId=world-dimitripayet-1987-03-29 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-mancity-15 | Kevin De Bruyne | 1991-06-28 | CAM | A+ #3 | retained | worldId=world-kevindebruyne-1991-06-28 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-14 | David Silva | 1986-01-08 | CAM | A+ #4 | retained | worldId=world-davidsilva-1986-01-08 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-14 | Dele Alli | 1996-04-11 | CAM | A #5 | retained | worldId=world-delealli-1996-04-11 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-arsenal-14 | Alexis Sánchez | 1988-12-19 | LW | A+ #1 | retained | worldId=world-alexissanchez-1988-12-19 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-tottenham-16 | Christian Eriksen | 1992-02-14 | LW | A+ #2 | retained | worldId=world-christianeriksen-1992-02-14 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-16 | Dušan Tadić | 1988-11-20 | LW | A #3 | retained | worldId=world-dusantadic-1988-11-20 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-manutd-16 | Anthony Martial | 1995-12-05 | LW | A- #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-16 | Raheem Sterling | 1994-12-08 | LW | A- #5 | newlyEligible | worldId=world-raheemsterling-1994-12-08 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-leicester-12 | Riyad Mahrez | 1991-02-21 | RW | A+ #1 | retained | worldId=world-riyadmahrez-1991-02-21 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-southampton-14 | Sadio Mané | 1992-04-10 | RW | A #2 | retained | worldId=world-sadiomane-1992-04-10 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-manutd-14 | Juan Mata | 1988-04-28 | RW | A- #3 | newlyEligible | worldId=world-juanmata-1988-04-28 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-tottenham-18 | Erik Lamela | 1992-03-04 | RW | A- #4 | newlyEligible | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-mancity-19 | Sergio Agüero | 1988-06-02 | ST | S #1 | retained | worldId=world-sergioaguero-1988-06-02 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-tottenham-19 | Harry Kane | 1993-07-28 | ST | S #2 | retained | worldId=world-harrykane-1993-07-28 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-leicester-14 | Jamie Vardy | 1987-01-11 | ST | A+ #3 | retained | worldId=world-jamievardy-1987-01-11 | existing_2015-16_index_candidate_link_unchanged
+pl-2015-16-arsenal-18 | Olivier Giroud | 1986-09-30 | ST | A #4 | retained | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-manutd-19 | Wayne Rooney | 1985-10-24 | ST | A- #5 | newlyEligible | worldId=world-waynerooney-1985-10-24 | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+pl-2015-16-southampton-18 | Graziano Pellè | 1985-07-15 | ST | A- #6 | newlyEligible | identity_review | existing_compressed_world_grade_presence_unverified; check exact identity/season, link unchanged if present, otherwise pending_independent_world_rating
+
+World 후보 메타 갱신 시 현재 시즌 독립 World grade를 생성/재평가하지 말 것. 압축 원본의 시즌 등급 존재 여부는 이 평가에서 직접 확인하지 않았으므로 수정 전담의 기계적 exact identity/season 대조만 요구. 독립 경기력 평가 위임 아님.
+[주요 평가 근거]
+- De Gea: 당해 및 전년 PFA, 2013-14부터 높은 개인 영향. Čech의 Golden Glove와 Lloris의 적극적 커버도 A+; Hart의 안정적 이전 시즌을 반영.
+- Alderweireld·Koscielny A+: 전자는 Southampton 시절부터 상승, 38경기 토트넘 후방 리딩, 후자는 3시즌 일관성. Van Dijk는 Celtic에서 활약했지만 이후 Liverpool 커리어를 배제하여 A. Smalling·Morgan의 당해 강세 반영, Morgan의 이전 상위권 개인 실적 제한. Kompany는 당해 부상과 13선발, 이전 강점을 합쳐 A-.
+- Bellerin과 Monreal A: 당해 PFA RB와 Monreal의 전년 강세. Rose A, Walker와 Sagna A-; Cédric 첫 시즌 강점에도 전년 리그·출전 차 반영 B+.
+- Kanté A+: 2015-16 볼 회수 압도, Caen의 활약은 고려하되 3년 전체 세계 최정상이라는 S 기준보다 보수적. Fernandinho A, Dier·Wanyama A-. CM Touré A(2013-14 20골 및 전년 10골, 현재 하락), Dembélé A(당해 압박 탈출), Cazorla A(전년 창조·후방 전개, 당해 부상), Ramsey·Drinkwater·Noble A-.
+- Özil S: 19도움 및 3시즌 창조적 영향. Payet A+: Marseille의 전년도 창조력과 당해 9골 12도움, 독보적 세트피스. De Bruyne A+: 2014-15 독일 올해의 선수 10골 21도움, 당해 7골 9도움에도 부상. Silva A+: 전년도 최상급과 현재 11도움. Alli A: 당해 10골 9도움, 이전 하부리그 성과와 표본 차. 이후 명성 무관.
+- Alexis A+: 2014-15 PFA 및 Barcelona 직전 시즌, 현재 13골. Eriksen A+: 3시즌 창조·세트피스, 당해 13도움; Tadić A(7골 12도움과 이전 생산), Martial A- 및 Sterling A-는 현 시즌 기여와 각각 Monaco/Liverpool 이전 실적 고려. Son B: Leverkusen 시절 성과와 적응 첫 시즌 제한, 훗날 득점왕 성과 제외.
+- Mahrez A+: 당해 17골 11도움 PFA 최우수, 이전 두 시즌 세계 최정상 지속성 부족. Mané A(11골 6도움과 전년도 10골 및 Salzburg 배경). Mata와 Lamela A-; Antonio B+는 8골 및 양 포지션 기여. Dyer C: 214분 제한 및 이전 Swansea 기여.
+- Agüero S: 24골/2374분, 전년 26골 득점왕, 2013-14 17골/제한 출전. Kane S: 25골 및 직전 21골, 현 시즌 38경기; Agüero의 3시즌 기량·분당 득점 우위. Vardy A+: 24골, 압박과 침투, 전년 5골·Championship 활약을 포함하면 장기 최정상 지속성에서 두 명보다 낮음. Giroud A(16골 6도움, 이전 두 시즌 안정), Rooney A- (8골 6도움과 이전 강세, 당해 포지션 전환), Pellè A- (당해 11골 6도움, 전년과 Feyenoord), Long B+ (10골 4도움과 압박). Rashford B: 데뷔 표본 11경기, 5골; 미래 커리어 미반영.
+- 팀별 중·하위 후보는 실제 출전 안정성, 역할과 직전 활약을 기준으로 차등. 전년도 기여가 강한 Cazorla·Ospina·Zabaleta·Kompany·Nasri·Depay·Austin 등은 당해 적은 출전/하락을 60% 우선 반영하여 배정. D 티어는 현저한 개인 부진을 입증할 일관된 충분한 근거 없어 미사용.
+[실제 확인 출처]
+https://www.uefa.com/uefachampionsleague/news/022f-0e957e3f5075-64f6c5b413e2-1000--2016-17-champions-league-all-you-need-to-know/
+https://www.uefa.com/uefaeuropaleague/news/0230-0e94a2baa751-7c404fb11d25-1000--2016-17-uefa-europa-league-list-of-participants/
+https://www.premierleague.com/es/news/693680
+https://fbref.com/en/comps/9/2015-2016/stats/2015-2016-Premier-League-Stats
+https://fbref.com/en/comps/9/2014-2015/stats/2014-2015-Premier-League-Stats
+https://fbref.com/en/comps/9/2013-2014/stats/2013-2014-Premier-League-Stats
+https://www.thepfa.com/news/2015/4/26/premier-league-team-of-the-year-2015
+https://www.thepfa.com/news/2016/5/19/mahrez-wins-pfa-fans-premier-league-player-of-the-season
+https://www.fourfourtwo.com/news/tottenham-leicester-dominate-pfa-team-year-ozil-aguero-miss-out
+https://www.theguardian.com/football/who-scored-blog/2016/may/18/premier-league-team-season-2015-16
+https://www.theguardian.com/football/who-scored-blog/2015/may/27/premier-league-team-season-2014-2015
+https://www.theguardian.com/football/blog/2016/may/16/premier-league-2015-16-review-player-of-the-season
+https://www.theguardian.com/football/blog/2016/may/16/premier-league-2015-16-review-manager-of-the-season
+https://www.skysports.com/football/news/10284977/201516-premier-league-managerial-grades-danny-higginbotham-offers-his-verdict
+https://www.premierleague.com/en/news/2748139
+https://www.fourfourtwo.com/features/stats-zone-premier-league-player-201516-ngolo-kante
+https://www.uefa.com/uefachampionsleague/news/0253-0d80616df4a0-be8f91b10740-1000--de-bruyne-named-player-of-the-year-in-germany/
+https://www.skysports.com/football/news/11096/11211085/heung-min-son-s-consistent-form-at-tottenham-in-stats
+https://www.ibtimes.co.uk/manchester-united-louis-van-gaal-gives-reason-not-playing-juan-mata-no-10-role-1516136
+https://www.fantasyfootballscout.co.uk/2016/05/10/lineup-lessons-gameweek-37-part-two?hc_page=9
+https://www.lcfc.com/media-article/Academy-Graduate-Jeffrey-Schlupp-Departs
+https://www.skysports.com/football/news/10281425/slaven-bilic-backs-west-ham-winger-michail-antonio-for-england
+https://fbref.com/en/players/dc234f98/Ritchie-De-Laet
+https://fbref.com/en/players/e9c7102a/Martin-Demichelis
+https://fbref.com/en/players/be927d03/Ashley-Young
+https://fbref.com/en/squads/7c21e445/2015-2016/c9/West-Ham-United-Stats-Premier-League
+기준 저장소 원본: https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/premierleague-2015-16.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2015-16.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/world-index.json
+[수정 전담 실행 지시]
+1. 최신 main과 확정 수정사항 대조. 2. 확정 평가값만 반영(선수 추가 ID 충돌 시 실제 동일인 검증 및 참조 일관성 유지). 3. 관련 파생 데이터를 기존 방식으로 동기화. 4. 다른 대회/기존 정상 데이터/독립 World Class·XI·Hall·World Manager 보호. 5. 선수 수, 포지션별 연속 순위, 티어, XI 및 감독 정합성 검증. 6. 테스트. 7. 커밋 및 PR. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 결과 확인. 본 평가 브랜치는 보관 전용, main 변경 없음.

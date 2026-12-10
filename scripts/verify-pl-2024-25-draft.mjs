@@ -1,8 +1,10 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Structural DRAFT validator for Premier League 2024-25; not proof of player match histories.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import { readFileSync } from "node:fs";
 const read=path=>JSON.parse(readFileSync(path,"utf8"));
+if(hasFinalSource("2024-25")){verifyFinalSource("2024-25");process.exit(0);}
 const d=read("data/premierleague-2024-25.json");
 const clubs=["liverpool","arsenal","mancity","chelsea","newcastle","tottenham","astonvilla","nottingham","crystalpalace"];
 const pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

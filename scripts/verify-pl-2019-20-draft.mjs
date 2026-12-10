@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Premier League 2019-20 STRUCTURAL DRAFT test; individual historical match starts and roles are NOT verified.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2019-20")){verifyFinalSource("2019-20");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2019-20.json","utf8"));
 const clubs=["liverpool","mancity","manutd","chelsea","leicester","tottenham","arsenal"];
 const roles=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

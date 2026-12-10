@@ -1,8 +1,10 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2022-23 DRAFT structural validator — not historical player proof.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import { readFileSync } from "node:fs";
 const get = p => JSON.parse(readFileSync(p, "utf8"));
+if(hasFinalSource("2022-23")){verifyFinalSource("2022-23");process.exit(0);}
 const d = get("data/premierleague-2022-23.json");
 const clubs = ["mancity","arsenal","manutd","newcastle","liverpool","brighton","astonvilla","westham"];
 const positions = ["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

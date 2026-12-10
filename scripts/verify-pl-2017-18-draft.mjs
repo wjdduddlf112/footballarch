@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2017-18: structural DRAFT validator only, not a historical audit of 3-year individual performance.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2017-18")){verifyFinalSource("2017-18");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2017-18.json","utf8"));
 const eligible=["mancity","manutd","tottenham","liverpool","chelsea","arsenal","burnley"];
 const order=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

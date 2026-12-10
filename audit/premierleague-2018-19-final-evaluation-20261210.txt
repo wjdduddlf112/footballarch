@@ -1,0 +1,367 @@
+STATUS: COMPLETE
+Competition: premierleague / Premier League 2018-19
+Repository: https://github.com/wjdduddlf112/footballarch
+baseCommitSha: ce36b44bf40c6d1451b8ba3a426c9dfb1460c612
+실제 수정 대상: data/premierleague-2018-19.json; data/managers/premierleague-2018-19.json; data/manager-assessments.json (editions.premierleague-2018-19); data/world-index.json (해당 시즌 sourceEligibilityByCompetition 및 meta.pendingCompetitionCandidateSync 해당 대회만). data/manager-master.json은 신원 참조, 변경 없음. 기존 선수 파생 인덱스/프로필은 저장소 기존 생성기로 해당 시즌만 동기화.
+선수: 기존 124명 전원 평가 + 신규 2명 = 126명 대상 / 126명 완료. 유지 66, 변경 58 (티어/순위/포지션 중 하나 이상), 추가 2, 제외 0, 미평가 0. 티어 변경 26; 포지션 변경 2.
+감독: 8/8 완료, 경기파일 기존 evaluations 0 -> 8 최초 입력; 통합 edition 기존 8명 중 티어/순위 변경 5, 유지 3, 제외/미평가 0. 모든 감독 근거와 정책 재작성.
+적격 구단 7: 맨시티·리버풀·첼시·토트넘 UCL, 아스널·맨유 UEL 본선, 울브스 UEL 2차 예선. City 컵 우승 및 Chelsea UEL 우승으로 확정. 차기 시즌 성과는 미반영. 기존 후보 유지 원칙 및 시즌 중 이적·부상 교체 예외 적용. 모든 팀 22명 이하.
+평가: 당해 60/직전 30/2년 전 10의 정성 비교. 기록은 main 검증 집계와 공통 통계 및 당시 수상/평가 자료, 이전 활약은 당시 수상 및 축구 전문 지식 종합. 개인별 이전 시즌 평점·정확한 가중 수치 및 매치별 포지션 전수 검증은 하지 않았으므로 해당 검증 플래그를 true로 위조하지 말 것. 티어는 최종 독립 정성 판단. 팀 성적 직접 가산 없음. 순위는 포지션 내부에서 1부터 연속.
+전체 평가 ID / 이름 / 실제 포지션 / 티어 / 순위 (확정):
+pl-2018-19-liverpool-01 | Alisson Becker | GK | A+ | 1
+pl-2018-19-mancity-01 | Ederson | GK | A+ | 2
+pl-2018-19-manutd-01 | David de Gea | GK | A | 3
+pl-2018-19-tottenham-01 | Hugo Lloris | GK | A- | 4
+pl-2018-19-arsenal-01 | Bernd Leno | GK | A- | 5
+pl-2018-19-chelsea-01 | Kepa Arrizabalaga | GK | B+ | 6
+pl-2018-19-wolves-01 | Rui Patrício | GK | B+ | 7
+pl-2018-19-arsenal-02 | Petr Čech | GK | C+ | 8
+pl-2018-19-tottenham-02 | Paulo Gazzaniga | GK | C+ | 9
+pl-2018-19-liverpool-02 | Virgil van Dijk | CB | S | 1
+pl-2018-19-mancity-02 | Aymeric Laporte | CB | A+ | 2
+pl-2018-19-tottenham-03 | Toby Alderweireld | CB | A | 3
+pl-2018-19-tottenham-04 | Jan Vertonghen | CB | A | 4
+pl-2018-19-chelsea-03 | Antonio Rüdiger | CB | A- | 5
+pl-2018-19-chelsea-02 | David Luiz | CB | A- | 6
+pl-2018-19-wolves-02 | Conor Coady | CB | A- | 7
+pl-2018-19-wolves-03 | Willy Boly | CB | A- | 8
+pl-2018-19-mancity-19 | Nicolás Otamendi | CB | A- | 9
+pl-2018-19-liverpool-03 | Joël Matip | CB | B+ | 10
+pl-2018-19-mancity-03 | John Stones | CB | B+ | 11
+pl-2018-19-liverpool-04 | Joe Gomez | CB | B+ | 12
+pl-2018-19-tottenham-05 | Davinson Sánchez | CB | B+ | 13
+pl-2018-19-manutd-02 | Victor Lindelöf | CB | B+ | 14
+pl-2018-19-mancity-04 | Vincent Kompany | CB | B+ | 15
+pl-2018-19-arsenal-05 | Laurent Koscielny | CB | B+ | 16
+pl-2018-19-arsenal-03 | Sokratis Papastathopoulos | CB | B+ | 17
+pl-2018-19-manutd-03 | Chris Smalling | CB | B | 18
+pl-2018-19-liverpool-17 | Dejan Lovren | CB | B | 19
+pl-2018-19-wolves-04 | Ryan Bennett | CB | B | 20
+pl-2018-19-chelsea-04 | Andreas Christensen | CB | B- | 21
+pl-2018-19-manutd-04 | Phil Jones | CB | B- | 22
+pl-2018-19-arsenal-04 | Shkodran Mustafi | CB | B- | 23
+pl-2018-19-liverpool-05 | Andrew Robertson | LB | A+ | 1
+pl-2018-19-chelsea-05 | Marcos Alonso | LB | A- | 2
+pl-2018-19-manutd-05 | Luke Shaw | LB | A- | 3
+pl-2018-19-tottenham-06 | Danny Rose | LB | B+ | 4
+pl-2018-19-wolves-05 | Jonny | LB | B+ | 5
+pl-2018-19-mancity-05 | Oleksandr Zinchenko | LB | B+ | 6
+pl-2018-19-tottenham-07 | Ben Davies | LB | B+ | 7
+pl-2018-19-arsenal-06 | Sead Kolašinac | LB | B+ | 8
+pl-2018-19-arsenal-07 | Nacho Monreal | LB | B | 9
+pl-2018-19-chelsea-06 | Emerson Palmieri | LB | B | 10
+pl-2018-19-mancity-06 | Benjamin Mendy | LB | B | 11
+pl-2018-19-wolves-06 | Rúben Vinagre | LB | C+ | 12
+pl-2018-19-liverpool-06 | Trent Alexander-Arnold | RB | A+ | 1
+pl-2018-19-chelsea-07 | César Azpilicueta | RB | A | 2
+pl-2018-19-mancity-07 | Kyle Walker | RB | A | 3
+pl-2018-19-wolves-07 | Matt Doherty | RB | A- | 4
+pl-2018-19-tottenham-08 | Kieran Trippier | RB | B+ | 5
+pl-2018-19-arsenal-08 | Héctor Bellerín | RB | B+ | 6
+pl-2018-19-manutd-06 | Ashley Young | RB | B | 7
+pl-2018-19-mancity-08 | Danilo | RB | B | 8
+pl-2018-19-arsenal-09 | Ainsley Maitland-Niles | RB | B | 9
+pl-2018-19-tottenham-09 | Serge Aurier | RB | B- | 10
+pl-2018-19-manutd-07 | Diogo Dalot | RB | C+ | 11
+pl-2018-19-mancity-09 | Fernandinho | DM | A+ | 1
+pl-2018-19-liverpool-07 | Fabinho | DM | A | 2
+pl-2018-19-liverpool-10 | Jordan Henderson | DM | A- | 3
+pl-2018-19-wolves-08 | Rúben Neves | DM | A- | 4
+pl-2018-19-chelsea-08 | Jorginho | DM | A- | 5
+pl-2018-19-manutd-08 | Nemanja Matić | DM | B+ | 6
+pl-2018-19-arsenal-10 | Lucas Torreira | DM | B+ | 7
+pl-2018-19-tottenham-10 | Harry Winks | DM | B | 8
+pl-2018-19-tottenham-11 | Eric Dier | DM | B | 9
+pl-2018-19-tottenham-13 | Victor Wanyama | DM | C+ | 10
+pl-2018-19-mancity-12 | Bernardo Silva | CM | A+ | 1
+pl-2018-19-mancity-10 | David Silva | CM | A+ | 2
+pl-2018-19-chelsea-09 | N'Golo Kanté | CM | A+ | 3
+pl-2018-19-manutd-11 | Paul Pogba | CM | A | 4
+pl-2018-19-mancity-13 | Kevin De Bruyne | CM | A | 5
+pl-2018-19-wolves-09 | João Moutinho | CM | A | 6
+pl-2018-19-liverpool-08 | Georginio Wijnaldum | CM | A- | 7
+pl-2018-19-mancity-11 | İlkay Gündoğan | CM | A- | 8
+pl-2018-19-tottenham-12 | Moussa Sissoko | CM | B+ | 9
+pl-2018-19-manutd-09 | Ander Herrera | CM | B+ | 10
+pl-2018-19-arsenal-11 | Granit Xhaka | CM | B+ | 11
+pl-2018-19-liverpool-09 | James Milner | CM | B+ | 12
+pl-2018-19-chelsea-11 | Mateo Kovačić | CM | B+ | 13
+pl-2018-19-chelsea-10 | Ruben Loftus-Cheek | CM | B+ | 14
+pl-2018-19-liverpool-11 | Naby Keïta | CM | B+ | 15
+pl-2018-19-wolves-10 | Leander Dendoncker | CM | B | 16
+pl-2018-19-arsenal-12 | Matteo Guendouzi | CM | B | 17
+pl-2018-19-chelsea-12 | Ross Barkley | CM | B | 18
+pl-2018-19-manutd-10 | Fred | CM | B- | 19
+pl-2018-19-wolves-11 | Morgan Gibbs-White | CM | C+ | 20
+pl-2018-19-tottenham-14 | Christian Eriksen | CAM | A+ | 1
+pl-2018-19-tottenham-15 | Dele Alli | CAM | A | 2
+pl-2018-19-arsenal-14 | Aaron Ramsey | CAM | A- | 3
+pl-2018-19-arsenal-13 | Mesut Özil | CAM | B+ | 4
+pl-2018-19-manutd-12 | Andreas Pereira | CAM | C+ | 5
+pl-2018-19-chelsea-13 | Eden Hazard | LW | S | 1
+pl-2018-19-liverpool-12 | Sadio Mané | LW | S | 2
+pl-2018-19-tottenham-16 | Son Heung-min | LW | A+ | 3
+pl-2018-19-mancity-14 | Leroy Sané | LW | A | 4
+pl-2018-19-manutd-13 | Anthony Martial | LW | B+ | 5
+pl-2018-19-arsenal-15 | Alex Iwobi | LW | B | 6
+pl-2018-19-manutd-14 | Alexis Sánchez | LW | B- | 7
+pl-2018-19-wolves-12 | Ivan Cavaleiro | LW | C+ | 8
+pl-2018-19-liverpool-13 | Mohamed Salah | RW | S | 1
+pl-2018-19-mancity-15 | Raheem Sterling | RW | S | 2
+pl-2018-19-mancity-16 | Riyad Mahrez | RW | A- | 3
+pl-2018-19-tottenham-17 | Lucas Moura | RW | B+ | 4
+pl-2018-19-chelsea-15 | Pedro | RW | B+ | 5
+pl-2018-19-chelsea-14 | Willian | RW | B+ | 6
+pl-2018-19-liverpool-14 | Xherdan Shaqiri | RW | B+ | 7
+pl-2018-19-arsenal-16 | Henrikh Mkhitaryan | RW | B | 8
+pl-2018-19-manutd-15 | Jesse Lingard | RW | B | 9
+pl-2018-19-manutd-16 | Juan Mata | RW | B | 10
+pl-2018-19-tottenham-18 | Erik Lamela | RW | B- | 11
+pl-2018-19-wolves-13 | Hélder Costa | RW | C+ | 12
+pl-2018-19-wolves-16 | Adama Traoré | RW | C+ | 13
+pl-2018-19-mancity-17 | Sergio Agüero | ST | S | 1
+pl-2018-19-arsenal-17 | Pierre-Emerick Aubameyang | ST | S | 2
+pl-2018-19-tottenham-19 | Harry Kane | ST | S | 3
+pl-2018-19-arsenal-18 | Alexandre Lacazette | ST | A | 4
+pl-2018-19-liverpool-15 | Roberto Firmino | ST | A | 5
+pl-2018-19-wolves-14 | Raúl Jiménez | ST | A- | 6
+pl-2018-19-manutd-18 | Romelu Lukaku | ST | A- | 7
+pl-2018-19-manutd-17 | Marcus Rashford | ST | B+ | 8
+pl-2018-19-wolves-15 | Diogo Jota | ST | B+ | 9
+pl-2018-19-mancity-18 | Gabriel Jesus | ST | B+ | 10
+pl-2018-19-chelsea-18 | Olivier Giroud | ST | B | 11
+pl-2018-19-chelsea-16 | Gonzalo Higuaín | ST | B | 12
+pl-2018-19-chelsea-17 | Álvaro Morata | ST | B- | 13
+pl-2018-19-tottenham-20 | Fernando Llorente | ST | C+ | 14
+pl-2018-19-liverpool-16 | Daniel Sturridge | ST | C+ | 15
+변경 선수 (기존 포지션/티어/순위 -> 확정):
+pl-2018-19-arsenal-02 | Petr Čech | GK/B-/8 -> GK/C+/8
+pl-2018-19-mancity-19 | Nicolás Otamendi | CB/A-/10 -> CB/A-/9
+pl-2018-19-liverpool-03 | Joël Matip | CB/A-/9 -> CB/B+/10
+pl-2018-19-mancity-03 | John Stones | CB/B+/13 -> CB/B+/11
+pl-2018-19-tottenham-05 | Davinson Sánchez | CB/B+/11 -> CB/B+/13
+pl-2018-19-manutd-02 | Victor Lindelöf | CB/B+/16 -> CB/B+/14
+pl-2018-19-mancity-04 | Vincent Kompany | CB/B+/17 -> CB/B+/15
+pl-2018-19-arsenal-05 | Laurent Koscielny | CB/B+/14 -> CB/B+/16
+pl-2018-19-arsenal-03 | Sokratis Papastathopoulos | CB/B+/15 -> CB/B+/17
+pl-2018-19-tottenham-07 | Ben Davies | LB/B/8 -> LB/B+/7
+pl-2018-19-arsenal-06 | Sead Kolašinac | LB/B+/7 -> LB/B+/8
+pl-2018-19-arsenal-07 | Nacho Monreal | LB/B/10 -> LB/B/9
+pl-2018-19-chelsea-06 | Emerson Palmieri | LB/B/9 -> LB/B/10
+pl-2018-19-mancity-06 | Benjamin Mendy | LB/B-/11 -> LB/B/11
+pl-2018-19-wolves-06 | Rúben Vinagre | LB/B-/12 -> LB/C+/12
+pl-2018-19-tottenham-08 | Kieran Trippier | RB/B/8 -> RB/B+/5
+pl-2018-19-arsenal-08 | Héctor Bellerín | RB/B+/5 -> RB/B+/6
+pl-2018-19-manutd-06 | Ashley Young | RB/B-/9 -> RB/B/7
+pl-2018-19-mancity-08 | Danilo | RB/B/7 -> RB/B/8
+pl-2018-19-arsenal-09 | Ainsley Maitland-Niles | RB/B/6 -> RB/B/9
+pl-2018-19-tottenham-09 | Serge Aurier | RB/B-/11 -> RB/B-/10
+pl-2018-19-manutd-07 | Diogo Dalot | RB/B-/10 -> RB/C+/11
+pl-2018-19-liverpool-10 | Jordan Henderson | CM/B+/12 -> DM/A-/3
+pl-2018-19-wolves-08 | Rúben Neves | DM/A-/3 -> DM/A-/4
+pl-2018-19-chelsea-08 | Jorginho | DM/A-/4 -> DM/A-/5
+pl-2018-19-manutd-08 | Nemanja Matić | DM/B+/7 -> DM/B+/6
+pl-2018-19-arsenal-10 | Lucas Torreira | DM/B+/5 -> DM/B+/7
+pl-2018-19-tottenham-10 | Harry Winks | DM/B+/6 -> DM/B/8
+pl-2018-19-tottenham-11 | Eric Dier | DM/B-/8 -> DM/B/9
+pl-2018-19-tottenham-13 | Victor Wanyama | CM/B-/22 -> DM/C+/10
+pl-2018-19-mancity-13 | Kevin De Bruyne | CM/A-/6 -> CM/A/5
+pl-2018-19-wolves-09 | João Moutinho | CM/A/5 -> CM/A/6
+pl-2018-19-tottenham-12 | Moussa Sissoko | CM/A-/9 -> CM/B+/9
+pl-2018-19-liverpool-09 | James Milner | CM/B+/13 -> CM/B+/12
+pl-2018-19-chelsea-11 | Mateo Kovačić | CM/B+/14 -> CM/B+/13
+pl-2018-19-chelsea-10 | Ruben Loftus-Cheek | CM/B+/16 -> CM/B+/14
+pl-2018-19-liverpool-11 | Naby Keïta | CM/B+/17 -> CM/B+/15
+pl-2018-19-wolves-10 | Leander Dendoncker | CM/B+/15 -> CM/B/16
+pl-2018-19-arsenal-12 | Matteo Guendouzi | CM/B/19 -> CM/B/17
+pl-2018-19-manutd-10 | Fred | CM/B-/20 -> CM/B-/19
+pl-2018-19-wolves-11 | Morgan Gibbs-White | CM/B-/21 -> CM/C+/20
+pl-2018-19-tottenham-15 | Dele Alli | CAM/A-/2 -> CAM/A/2
+pl-2018-19-arsenal-14 | Aaron Ramsey | CAM/B+/3 -> CAM/A-/3
+pl-2018-19-manutd-12 | Andreas Pereira | CAM/B-/5 -> CAM/C+/5
+pl-2018-19-tottenham-16 | Son Heung-min | LW/A/3 -> LW/A+/3
+pl-2018-19-manutd-13 | Anthony Martial | LW/B+/6 -> LW/B+/5
+pl-2018-19-arsenal-15 | Alex Iwobi | LW/B+/5 -> LW/B/6
+pl-2018-19-manutd-14 | Alexis Sánchez | LW/B-/8 -> LW/B-/7
+pl-2018-19-wolves-12 | Ivan Cavaleiro | LW/B/7 -> LW/C+/8
+pl-2018-19-arsenal-16 | Henrikh Mkhitaryan | RW/B/9 -> RW/B/8
+pl-2018-19-manutd-15 | Jesse Lingard | RW/B/10 -> RW/B/9
+pl-2018-19-manutd-16 | Juan Mata | RW/B/11 -> RW/B/10
+pl-2018-19-tottenham-18 | Erik Lamela | RW/B-/12 -> RW/B-/11
+pl-2018-19-wolves-13 | Hélder Costa | RW/B/8 -> RW/C+/12
+pl-2018-19-chelsea-16 | Gonzalo Higuaín | ST/B-/14 -> ST/B/12
+pl-2018-19-chelsea-17 | Álvaro Morata | ST/B-/11 -> ST/B-/13
+pl-2018-19-tottenham-20 | Fernando Llorente | ST/B-/13 -> ST/C+/14
+pl-2018-19-liverpool-16 | Daniel Sturridge | ST/B-/12 -> ST/C+/15
+포지션 수정: Henderson CM -> DM (시즌 전반과 중반 6번/후반 8번; 직전 두 시즌 피벗 역할도 참조); Wanyama CM -> DM (수비형 미드필더). Tottenham의 Wanyama는 부상 복귀 로테이션으로 보존, 피벗/다이아몬드 복수 슬롯. Doherty RB, Jonny LB는 각각 우측/좌측 윙백 등록. Sterling 좌우 균등 사용 StatsBomb 근거로 RW 유지(직전 시즌 우측 및 전술 양쪽 가능), Bernardo CM(당해 우측 8번 약 2/3 및 RW), Kanté CM(Sarri 우측 8번), Eriksen CAM(중앙/우측 공격 조율), Jota ST(후반 투톱), Aubameyang ST(중앙/좌측 혼용), Rashford ST(후반 중앙), Sissoko CM. Ramsey CAM(10번과 8번 혼용), Winks DM(깊은 배급).
+신규 후보 데이터 (정확한 기존 ID 형식으로 부여, 기존 ID와 충돌 없음):
+{"id":"pl-2018-19-wolves-16","club":"wolves","clubNameOriginal":"Wolverhampton Wanderers","season":"2018-19","name":"Adama Traoré","nameOriginal":"Adama Traoré","nameKo":"아다마 트라오레","born":"1996-01-25","position":"RW","role":"backup","leagueStarts":8,"leagueAppearances":29,"leagueGoals":1,"leagueAssists":1,"sources":["https://www.premierleague.com/en/news/1646739","https://fbref.com/en/players/9a28eba4/Adama-Traore"],"reason":"오른쪽 공격 교체 및 윙백 대안, 29경기 8선발; 직전 Middlesbrough 돌파 기여 참고하되 당해 최종 생산성 낮음.","tier":"C+","rank":13,"review":"approved","rankStatus":"approved"}
+{"id":"pl-2018-19-chelsea-18","club":"chelsea","clubNameOriginal":"Chelsea","season":"2018-19","name":"Olivier Giroud","nameOriginal":"Olivier Giroud","nameKo":"올리비에 지루","born":"1986-09-30","position":"ST","role":"backup","leagueStarts":7,"leagueAppearances":27,"leagueGoals":2,"leagueAssists":4,"sources":["https://fbref.com/en/squads/cff3d9bb/2018-2019/Chelsea-Stats","https://www.statmuse.com/fc/ask/olivier-giroud-premier-league-appearances-for-chelsea"],"reason":"모라타와 이과인은 시즌 전후반 교체 주전, 지루는 양 기간 공통 후보로 27경기. 2인 슬롯 원칙은 동일 기간 기준으로 적용; 이전 Arsenal/Chelsea 연계와 득점 참고. 유로파 득점은 직접 가산하지 않음.","tier":"B","rank":11,"review":"approved","rankStatus":"approved"}
+제외 후보: 없음. 기존 City/Liverpool 센터백 후보는 실제 복수 슬롯; Chelsea 전후반 ST 주전 교대 예외. Liverpool Origi, Chelsea Hudson-Odoi 등 낮은 선발 표본은 추가하지 않음; Wolves Traoré는 29경기 교체 대안으로 명확히 포함.
+감독: 당해 100% (전력 대비 30/결과25/전술20/발전15/운영10), World Manager 값 불변. 기존 edition의 잘못된 60/30/10 컨텍스트와 seasonWeights를 100/0/0으로 수정. 실제 적격 감독 8명 전원 11경기 이상. 임시 대행 제외 대상 없음.
+{"id":"m-club-a2e5ad4310bd6613","team":"liverpool","tier":"S","rank":1,"reason":"97점, 30승 7무 1패. 풀백 전진과 수비 밸런스, 압박 강도 조절로 전력 기대를 크게 초과. 우승 여부와 별개로 1위.","bestManager":true,"name":"Jürgen Klopp","matches":38,"tactic":"4-3-3 Attacking 24경기, 4-2-3-1 9경기, 4-4-2 double 6 4경기","oldTier":"S","oldRank":2,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-3870b7abfbd3d914","team":"mancity","tier":"S","rank":2,"reason":"98점, 32승 2무 4패. 14연승 마무리, KDB 부상 속 베르나르두·귄도안 등 역할 재배치 및 높은 재현성. 클롭과 근소 차.","bestManager":false,"name":"Pep Guardiola","matches":38,"tactic":"4-3-3 Attacking 27경기, 4-1-4-1 5경기, 4-2-3-1 4경기","oldTier":"S","oldRank":1,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-e5f8eaf9613cb28c","team":"wolves","tier":"A+","rank":3,"reason":"승격팀 57점 7위. 3백/윙백·역습, 투톱 전환, 상위권 상대 경쟁력과 전력 대비 성취.","bestManager":false,"name":"Nuno Espírito Santo","matches":38,"tactic":"5-4-1 13경기, 3-5-2 flat 8경기, 3-5-2 7경기","oldTier":"A+","oldRank":3,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-8f6fa5cf54f4eea7","team":"tottenham","tier":"A","rank":4,"reason":"71점 4위. 영입 없이 부상과 경기장 이전에 대응, 다이아몬드 및 공격 조합 변형. 후반 리그 부진 감점.","bestManager":false,"name":"Mauricio Pochettino","matches":38,"tactic":"4-2-3-1 9경기, 4-4-2 Diamond 9경기, 4-3-2-1 3경기","oldTier":"A+","oldRank":4,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-8a9ae4ae753784b4","team":"chelsea","tier":"A-","rank":5,"reason":"72점 3위. 4-3-3 단일 피벗 도입과 점유 구조, 초기 성과와 후반 회복. 전환 수비와 대안 부족 감점.","bestManager":false,"name":"Maurizio Sarri","matches":38,"tactic":"4-3-3 Attacking 38경기","oldTier":"A","oldRank":5,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-35634173c3db28c9","team":"arsenal","tier":"B+","rank":6,"reason":"70점 5위. 전술 변형 및 투톱 생산성, 수비와 원정 운영 불안 및 막판 4위 경쟁 실패.","bestManager":false,"name":"Unai Emery","matches":38,"tactic":"4-2-3-1 17경기, 3-4-2-1 5경기, 4-3-1-2 5경기","oldTier":"B+","oldRank":6,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-162412c160c8bc71","team":"manutd","tier":"B","rank":7,"reason":"21경기 12승 4무 5패. 공격 전환과 초기 분위기 개선, 후반 체력·전술 정체 및 하락.","bestManager":false,"name":"Ole Gunnar Solskjær","matches":21,"tactic":"4-3-1-2 7경기, 4-3-3 Attacking 5경기, 4-2-3-1 4경기","oldTier":"B+","oldRank":7,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+{"id":"m-club-b66b6977e5e3ad7d","team":"manutd","tier":"B-","rank":8,"reason":"17경기 7승 5무 5패, 26점. 전력 대비 부진, 수비 조직과 경기 운영 불안, 경질.","bestManager":false,"name":"José Mourinho","matches":17,"tactic":"4-3-3 Attacking 5경기, 4-2-3-1 4경기, 4-1-4-1 3경기","oldTier":"B-","oldRank":8,"status":"approved","sources":["https://www.premierleague.com/en/news/1228169","https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json"]}
+대표 포메이션: 4-3-3. Best XI 전술 슬롯 (CB 두 명, CM 두 명):
+{"playerId":"pl-2018-19-liverpool-01","position":"GK","actualPosition":"GK","displayPosition":"GK","name":"Alisson Becker"}
+{"playerId":"pl-2018-19-liverpool-02","position":"CB","actualPosition":"CB","displayPosition":"CB","name":"Virgil van Dijk"}
+{"playerId":"pl-2018-19-mancity-02","position":"CB","actualPosition":"CB","displayPosition":"CB","name":"Aymeric Laporte"}
+{"playerId":"pl-2018-19-liverpool-05","position":"LB","actualPosition":"LB","displayPosition":"LB","name":"Andrew Robertson"}
+{"playerId":"pl-2018-19-liverpool-06","position":"RB","actualPosition":"RB","displayPosition":"RB","name":"Trent Alexander-Arnold"}
+{"playerId":"pl-2018-19-mancity-09","position":"DM","actualPosition":"DM","displayPosition":"DM","name":"Fernandinho"}
+{"playerId":"pl-2018-19-mancity-12","position":"CM","actualPosition":"CM","displayPosition":"CM","name":"Bernardo Silva"}
+{"playerId":"pl-2018-19-chelsea-09","position":"CM","actualPosition":"CM","displayPosition":"CM","name":"N'Golo Kanté"}
+{"playerId":"pl-2018-19-chelsea-13","position":"LW","actualPosition":"LW","displayPosition":"LW","name":"Eden Hazard"}
+{"playerId":"pl-2018-19-liverpool-13","position":"RW","actualPosition":"RW","displayPosition":"RW","name":"Mohamed Salah"}
+{"playerId":"pl-2018-19-mancity-17","position":"ST","actualPosition":"ST","displayPosition":"ST","name":"Sergio Agüero"}
+Best Manager: Jürgen Klopp | m-club-a2e5ad4310bd6613 | liverpool | S | rank 1
+Competition Top Class: 51명. 신규 진입 2명, 이탈 2명. 전체 명단:
+pl-2018-19-liverpool-01 | Alisson Becker | GK A+ #1
+pl-2018-19-mancity-01 | Ederson | GK A+ #2
+pl-2018-19-manutd-01 | David de Gea | GK A #3
+pl-2018-19-tottenham-01 | Hugo Lloris | GK A- #4
+pl-2018-19-arsenal-01 | Bernd Leno | GK A- #5
+pl-2018-19-liverpool-02 | Virgil van Dijk | CB S #1
+pl-2018-19-mancity-02 | Aymeric Laporte | CB A+ #2
+pl-2018-19-tottenham-03 | Toby Alderweireld | CB A #3
+pl-2018-19-tottenham-04 | Jan Vertonghen | CB A #4
+pl-2018-19-chelsea-03 | Antonio Rüdiger | CB A- #5
+pl-2018-19-chelsea-02 | David Luiz | CB A- #6
+pl-2018-19-wolves-02 | Conor Coady | CB A- #7
+pl-2018-19-wolves-03 | Willy Boly | CB A- #8
+pl-2018-19-mancity-19 | Nicolás Otamendi | CB A- #9
+pl-2018-19-liverpool-05 | Andrew Robertson | LB A+ #1
+pl-2018-19-chelsea-05 | Marcos Alonso | LB A- #2
+pl-2018-19-manutd-05 | Luke Shaw | LB A- #3
+pl-2018-19-liverpool-06 | Trent Alexander-Arnold | RB A+ #1
+pl-2018-19-chelsea-07 | César Azpilicueta | RB A #2
+pl-2018-19-mancity-07 | Kyle Walker | RB A #3
+pl-2018-19-wolves-07 | Matt Doherty | RB A- #4
+pl-2018-19-mancity-09 | Fernandinho | DM A+ #1
+pl-2018-19-liverpool-07 | Fabinho | DM A #2
+pl-2018-19-liverpool-10 | Jordan Henderson | DM A- #3
+pl-2018-19-wolves-08 | Rúben Neves | DM A- #4
+pl-2018-19-chelsea-08 | Jorginho | DM A- #5
+pl-2018-19-mancity-12 | Bernardo Silva | CM A+ #1
+pl-2018-19-mancity-10 | David Silva | CM A+ #2
+pl-2018-19-chelsea-09 | N'Golo Kanté | CM A+ #3
+pl-2018-19-manutd-11 | Paul Pogba | CM A #4
+pl-2018-19-mancity-13 | Kevin De Bruyne | CM A #5
+pl-2018-19-wolves-09 | João Moutinho | CM A #6
+pl-2018-19-liverpool-08 | Georginio Wijnaldum | CM A- #7
+pl-2018-19-mancity-11 | İlkay Gündoğan | CM A- #8
+pl-2018-19-tottenham-14 | Christian Eriksen | CAM A+ #1
+pl-2018-19-tottenham-15 | Dele Alli | CAM A #2
+pl-2018-19-arsenal-14 | Aaron Ramsey | CAM A- #3
+pl-2018-19-chelsea-13 | Eden Hazard | LW S #1
+pl-2018-19-liverpool-12 | Sadio Mané | LW S #2
+pl-2018-19-tottenham-16 | Son Heung-min | LW A+ #3
+pl-2018-19-mancity-14 | Leroy Sané | LW A #4
+pl-2018-19-liverpool-13 | Mohamed Salah | RW S #1
+pl-2018-19-mancity-15 | Raheem Sterling | RW S #2
+pl-2018-19-mancity-16 | Riyad Mahrez | RW A- #3
+pl-2018-19-mancity-17 | Sergio Agüero | ST S #1
+pl-2018-19-arsenal-17 | Pierre-Emerick Aubameyang | ST S #2
+pl-2018-19-tottenham-19 | Harry Kane | ST S #3
+pl-2018-19-arsenal-18 | Alexandre Lacazette | ST A #4
+pl-2018-19-liverpool-15 | Roberto Firmino | ST A #5
+pl-2018-19-wolves-14 | Raúl Jiménez | ST A- #6
+pl-2018-19-manutd-18 | Romelu Lukaku | ST A- #7
+진입: pl-2018-19-liverpool-10 Jordan Henderson A-; pl-2018-19-arsenal-14 Aaron Ramsey A-
+이탈: pl-2018-19-liverpool-03 Joël Matip B+; pl-2018-19-tottenham-12 Moussa Sissoko B+
+World Collection: 위 Top Class 전체가 이번 대회의 후보 자격. 아래는 기존 2018-19 World candidate ID와 원어명/생년월일 정규화 일치로 대조한 소스 기록. 불일치는 신규 독립 World 등급을 만들지 말고 identity/rating pending으로 기록, 기존 타대회 자격 유지. 이탈은 PL source 자격만 제거; 기존 독립 World 평가, World Class, World XI, Hall of Fame, World Manager 및 다른 대회 출처 변경 금지. 압축 World 등급 파일 변경 금지.
+{"id":"pl-2018-19-liverpool-01","position":"GK","tier":"A+","rank":1,"nameOriginal":"Alisson Becker","born":"1992-10-02","worldId":"world-alissonbecker-1992-10-02","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-01","position":"GK","tier":"A+","rank":2,"nameOriginal":"Ederson","born":"1993-08-17","worldId":"world-ederson-1993-08-17","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-manutd-01","position":"GK","tier":"A","rank":3,"nameOriginal":"David de Gea","born":"1990-11-07","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-tottenham-01","position":"GK","tier":"A-","rank":4,"nameOriginal":"Hugo Lloris","born":"1986-12-26","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-arsenal-01","position":"GK","tier":"A-","rank":5,"nameOriginal":"Bernd Leno","born":"1992-03-04","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-02","position":"CB","tier":"S","rank":1,"nameOriginal":"Virgil van Dijk","born":"1991-07-08","worldId":"world-virgilvandijk-1991-07-08","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-02","position":"CB","tier":"A+","rank":2,"nameOriginal":"Aymeric Laporte","born":"1994-05-27","worldId":"world-aymericlaporte-1994-05-27","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-tottenham-03","position":"CB","tier":"A","rank":3,"nameOriginal":"Toby Alderweireld","born":"1989-03-02","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-tottenham-04","position":"CB","tier":"A","rank":4,"nameOriginal":"Jan Vertonghen","born":"1987-04-24","worldId":"world-janvertonghen-1987-04-24","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-chelsea-03","position":"CB","tier":"A-","rank":5,"nameOriginal":"Antonio Rüdiger","born":"1993-03-03","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-chelsea-02","position":"CB","tier":"A-","rank":6,"nameOriginal":"David Luiz","born":"1987-04-22","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-02","position":"CB","tier":"A-","rank":7,"nameOriginal":"Conor Coady","born":"1993-02-25","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-03","position":"CB","tier":"A-","rank":8,"nameOriginal":"Willy Boly","born":"1991-02-03","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-mancity-19","position":"CB","tier":"A-","rank":9,"nameOriginal":"Nicolás Otamendi","born":"1988-02-12","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-05","position":"LB","tier":"A+","rank":1,"nameOriginal":"Andrew Robertson","born":"1994-03-11","worldId":"world-andrewrobertson-1994-03-11","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-chelsea-05","position":"LB","tier":"A-","rank":2,"nameOriginal":"Marcos Alonso","born":"1990-12-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-manutd-05","position":"LB","tier":"A-","rank":3,"nameOriginal":"Luke Shaw","born":"1995-07-12","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-06","position":"RB","tier":"A+","rank":1,"nameOriginal":"Trent Alexander-Arnold","born":"1998-10-07","worldId":"world-trentalexanderarnold-1998-10-07","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-chelsea-07","position":"RB","tier":"A","rank":2,"nameOriginal":"César Azpilicueta","born":"1989-08-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-mancity-07","position":"RB","tier":"A","rank":3,"nameOriginal":"Kyle Walker","born":"1990-05-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-07","position":"RB","tier":"A-","rank":4,"nameOriginal":"Matt Doherty","born":"1992-01-16","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-mancity-09","position":"DM","tier":"A+","rank":1,"nameOriginal":"Fernandinho","born":"1985-05-04","worldId":"world-fernandinho-1985-05-04","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-liverpool-07","position":"DM","tier":"A","rank":2,"nameOriginal":"Fabinho","born":"1993-10-23","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-10","position":"DM","tier":"A-","rank":3,"nameOriginal":"Jordan Henderson","born":"1990-06-17","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-08","position":"DM","tier":"A-","rank":4,"nameOriginal":"Rúben Neves","born":"1997-03-13","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-chelsea-08","position":"DM","tier":"A-","rank":5,"nameOriginal":"Jorginho","born":"1991-12-20","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-mancity-12","position":"CM","tier":"A+","rank":1,"nameOriginal":"Bernardo Silva","born":"1994-08-10","worldId":"world-bernardosilva-1994-08-10","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-10","position":"CM","tier":"A+","rank":2,"nameOriginal":"David Silva","born":"1986-01-08","worldId":"world-davidsilva-1986-01-08","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-chelsea-09","position":"CM","tier":"A+","rank":3,"nameOriginal":"N'Golo Kanté","born":"1991-03-29","worldId":"world-ngolokante-1991-03-29","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-manutd-11","position":"CM","tier":"A","rank":4,"nameOriginal":"Paul Pogba","born":"1993-03-15","worldId":"world-paulpogba-1993-03-15","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-13","position":"CM","tier":"A","rank":5,"nameOriginal":"Kevin De Bruyne","born":"1991-06-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-09","position":"CM","tier":"A","rank":6,"nameOriginal":"João Moutinho","born":"1986-09-08","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-08","position":"CM","tier":"A-","rank":7,"nameOriginal":"Georginio Wijnaldum","born":"1990-11-11","worldId":"world-georginiowijnaldum-1990-11-11","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-11","position":"CM","tier":"A-","rank":8,"nameOriginal":"İlkay Gündoğan","born":"1990-10-24","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-tottenham-14","position":"CAM","tier":"A+","rank":1,"nameOriginal":"Christian Eriksen","born":"1992-02-14","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-tottenham-15","position":"CAM","tier":"A","rank":2,"nameOriginal":"Dele Alli","born":"1996-04-11","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-arsenal-14","position":"CAM","tier":"A-","rank":3,"nameOriginal":"Aaron Ramsey","born":"1990-12-26","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-chelsea-13","position":"LW","tier":"S","rank":1,"nameOriginal":"Eden Hazard","born":"1991-01-07","worldId":"world-edenhazard-1991-01-07","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-liverpool-12","position":"LW","tier":"S","rank":2,"nameOriginal":"Sadio Mané","born":"1992-04-10","worldId":"world-sadiomane-1992-04-10","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-tottenham-16","position":"LW","tier":"A+","rank":3,"nameOriginal":"Son Heung-min","born":"1992-07-08","worldId":"world-sonheungmin-1992-07-08","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-14","position":"LW","tier":"A","rank":4,"nameOriginal":"Leroy Sané","born":"1996-01-11","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-13","position":"RW","tier":"S","rank":1,"nameOriginal":"Mohamed Salah","born":"1992-06-15","worldId":"world-mohamedsalah-1992-06-15","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-15","position":"RW","tier":"S","rank":2,"nameOriginal":"Raheem Sterling","born":"1994-12-08","worldId":"world-raheemsterling-1994-12-08","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-mancity-16","position":"RW","tier":"A-","rank":3,"nameOriginal":"Riyad Mahrez","born":"1991-02-21","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-mancity-17","position":"ST","tier":"S","rank":1,"nameOriginal":"Sergio Agüero","born":"1988-06-02","worldId":"world-sergioaguero-1988-06-02","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-arsenal-17","position":"ST","tier":"S","rank":2,"nameOriginal":"Pierre-Emerick Aubameyang","born":"1989-06-18","worldId":"world-pierreemerickaubameyang-1989-06-18","status":"linked_existing_world_rating_unchanged"}
+{"id":"pl-2018-19-tottenham-19","position":"ST","tier":"S","rank":3,"nameOriginal":"Harry Kane","born":"1993-07-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-arsenal-18","position":"ST","tier":"A","rank":4,"nameOriginal":"Alexandre Lacazette","born":"1991-05-28","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-liverpool-15","position":"ST","tier":"A","rank":5,"nameOriginal":"Roberto Firmino","born":"1991-10-02","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-wolves-14","position":"ST","tier":"A-","rank":6,"nameOriginal":"Raúl Jiménez","born":"1991-05-05","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"id":"pl-2018-19-manutd-18","position":"ST","tier":"A-","rank":7,"nameOriginal":"Romelu Lukaku","born":"1993-05-13","worldId":null,"status":"pending_world_identity_or_rating_review"}
+{"sourceId":"pl-2018-19-liverpool-03","qualified":false,"competitionTier":"B+","competitionRank":10,"nameOriginal":"Joël Matip","born":"1991-08-08"}
+{"sourceId":"pl-2018-19-tottenham-12","qualified":false,"competitionTier":"B+","competitionRank":9,"nameOriginal":"Moussa Sissoko","born":"1989-08-16"}
+핵심 판단: GK Alisson은 Roma의 직전 활약과 당해 21클린시트·선방, Ederson은 38경기 빌드업/스위핑과 직전 안정성; De Gea는 당해 막판 불안으로 A. CB Van Dijk는 PFA/PL 수상과 제공권·커버·전진배급, Laporte는 지속적 빌드업 핵심. Liverpool 풀백은 공격 폭과 찬스 창출, Azpilicueta/Walker는 이전 지속성을 반영. Coady/Boly는 당해 38/36선발 및 수비 조직. Otamendi는 당해 로테이션이나 이전 PFA 시즌 반영; Matip은 17선발로 B+.
+CM Fernandinho는 단일 피벗 수비 및 전진, Bernardo는 KDB 공백에서 압박·운반·창조, David Silva는 직전 우수 시즌 및 당해 조율. KDB는 976분에도 직전 최정상 기여로 A, 단 당해 출전 부족 때문에 A+ 제외. Kanté는 당해 새로운 8번 역할 및 앞선 두 시즌 최고 수준으로 A+; Best XI에서 Bernardo와 상호보완 (Kanté의 커버, Bernardo의 볼 전진). Pogba는 13골 9도움과 PFA 선정에도 경기 변동성 및 PK 비중을 감안 A. Moutinho는 38경기와 8도움, 구단 수상; Eriksen은 8골 12도움 및 지속성으로 CAM 1위, XI에서는 실제 8번 적합성과 수비 균형 때문에 Kanté 선택. Alli는 이전 2년 우수와 당해 하락을 함께 고려, Ramsey는 당해 제한 출전에도 전진 기여 및 이전 우수 시즌.
+공격: Hazard 16골15도움과 독보적 창조성, Salah 22골에 직전 32골, Sterling 17골10도움과 17-18 생산성, Mané 22골 및 압박·침투. Son 12골6도움/이전 꾸준함 A+, Sané 10골10도움 및 출전 제한 A. Aguero 21골8도움과 득점 효율, Aubameyang 22골5도움 및 Dortmund 시절 득점력, Kane 17골4도움·부상 및 이전 30/29골로 세 명 S. Firmino의 연계/압박, Lacazette의 연계/13골8도움 A, Jimenez 13골7도움 및 포스트플레이 A-. Lukaku 당해 하락에도 이전 Everton/United 활약 A-; Rashford B+는 이전 생산성 및 당해 기복. Sanchez는 이전 Arsenal 성과 때문에 D 아닌 B-. 회전 선수는 부상/제한 출전과 실제 기여를 분리해 판단, 과거 명성으로 올리지 않음. 2018-19 이후 경력은 직접 평가하지 않음.
+출처 (실제 웹 검색에서 확인한 자료와 기준 저장소 파일):
+https://www.premierleague.com/en/news/1173904
+https://www.premierleague.com/en/news/1228169
+https://www.premierleague.com/en/news/1214766
+https://www.thepfa.com/news/2019/4/25/premier-league-team-of-the-year
+https://www.thepfa.com/news/2017/4/20/pfa-premier-league-team-of-the-year
+https://www.si.com/soccer/2018/04/18/new-champions-manchester-city-dominate-201718-pfa-premier-league-team-year
+https://www.theguardian.com/football/2019/may/14/premier-league-2018-19-season-review-our-writers-best-and-worst
+https://www.skysports.com/football/news/11720523/premier-league-201819-review-your-team8217s-season-in-stats
+https://fbref.com/en/comps/9/2018-2019/stats/2018-2019-Premier-League-Stats
+https://fbref.com/en/comps/9/2017-2018/stats/2017-2018-Premier-League-Stats
+https://fbref.com/en/comps/9/2016-2017/stats/2016-2017-Premier-League-Stats
+https://www.fotmob.com/leagues/47/overview/premier-league/players?season=2018-2019
+https://www.theguardian.com/football/2019/may/12/manchester-city-title-player-ratings-2018-19
+https://www.independent.co.uk/sport/football/premier-league/man-city-news-season-player-ratings-2019-bernardo-silva-sterling-laporte-a8928651.html
+https://www.thisisanfield.com/2019/05/2018-19-liverpool-fc-player-ratings-ranking-the-reds-from-best-to-worst/
+https://www.independent.co.uk/sport/football/premier-league/tottenham-2018-19-season-player-ratings-pochettino-kane-son-a8921826.html
+https://www.independent.co.uk/sport/football/premier-league/chelsea-season-player-ratings-grades-2019-eden-hazard-sarri-a8920256.html
+https://paininthearsenal.com/2019/06/05/arsenal-complete-2018-19-season-player-ratings/
+https://www.the-independent.com/sport/football/premier-league/manchester-united-season-player-ratings-2019-pogba-sanchez-lukaku-solskjaer-a8924646.html
+https://fbref.com/en/squads/8cec06e1/2018-2019/Wolverhampton-Wanderers-Stats
+https://www.wolves.co.uk/news/club/20190514-special-year-celebrated-at-end-of-season-awards/
+https://blogarchive.statsbomb.com/articles/soccer/manchester-city-2019-20-season-preview/
+https://www.fantasyfootballscout.co.uk/2019/08/01/man-city-a-sterling-choice?hc_page=-1
+https://www.premierleague.com/en/news/1646739
+https://fbref.com/en/squads/cff3d9bb/2018-2019/Chelsea-Stats
+https://fbref.com/en/players/9a28eba4/Adama-Traore
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/premierleague-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/managers/premierleague-2018-19.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-master.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/manager-assessments.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/data/world-index.json
+https://github.com/wjdduddlf112/footballarch/blob/ce36b44bf40c6d1451b8ba3a426c9dfb1460c612/scripts/verify-world-integration.mjs
+수정 전담 GPT 실행 지시: 1. 최신 main과 확정 수정사항 및 baseCommitSha를 대조, 동일 평가가 적용되었는지 확인. 2. 확정값만 적용하고 후보 추가 및 모든 ID별 포지션·티어·순위와 4-3-3 XI 반영; 모든 평가 완료자의 review/rankStatus를 저장소 승인 스키마에 맞게 갱신. 3. 감독 evaluations와 edition rankings 동기화, 기존 소스 경기·신원 보존, 파생 선수/World 후보 출처 동기화. 4. 기존 정상 데이터/다른 대회 및 독립 World 평가 보호. 5. 데이터 정합성, 티어·순위·XI·감독 검증. 6. 테스트 수행. 7. 커밋 및 PR 생성. 8. main 병합. 9. 기존 GitHub Pages 배포. 10. 실제 반영 및 배포 확인. 경기력 재평가 금지.

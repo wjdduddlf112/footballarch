@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2021-22 structural DRAFT validation; independent historical proof NOT claimed.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2021-22")){verifyFinalSource("2021-22");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2021-22.json","utf8"));
 const clubs=["mancity","liverpool","chelsea","tottenham","arsenal","manutd","westham"],positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],grades=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],caps={"GK":2,"CB":4,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":2};
 assert.equal(d.meta.season,"2021-22");

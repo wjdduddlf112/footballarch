@@ -1,7 +1,9 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // PL 2020-21: structural DRAFT validator. Do not interpret passing tests as independent personal historical proof.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
+if(hasFinalSource("2020-21")){verifyFinalSource("2020-21");process.exit(0);}
 const d=JSON.parse(readFileSync("data/premierleague-2020-21.json","utf8"));
 const clubs=["mancity","manutd","liverpool","chelsea","leicester","westham","tottenham"];
 const roles=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];

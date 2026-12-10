@@ -1,8 +1,10 @@
+import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Structural-only validator of Premier League 2025-26 player DRAFT, not match-by-match historical proof.
 import assert from "node:assert/strict";
 import {assertAuditedLeagueStats,assertAuditedSnapshot,assertAuditedFormation} from "./verify-pl-segment3-audit.mjs";
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
+if(hasFinalSource("2025-26")){verifyFinalSource("2025-26");process.exit(0);}
 const d=read("data/premierleague-2025-26.json");
 const clubs=["arsenal","mancity","manutd","astonvilla","liverpool","bournemouth","sunderland","brighton","crystalpalace"];
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
