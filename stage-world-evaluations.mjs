@@ -9,7 +9,7 @@ const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const write=(p,x)=>{mkdirSync(p.slice(0,p.lastIndexOf('/')),{recursive:true});writeFileSync(p,JSON.stringify(x,null,2)+'\n')};
 const git=(...a)=>execFileSync('git',a,{encoding:'utf8',maxBuffer:64*1024*1024}).trim();
 const base='30ee33b2dc9e95e1ff36692a33065b184bae6f29';
-assert.equal(git('rev-parse','HEAD'),base);
+assert.equal(git('rev-parse','HEAD'),'dd7dc725e5bcf220e295a63492f4e75b3026d317');
 const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
 const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
 const norm=t=>({A0:'A',B0:'B',C0:'C'}[t]??t);
@@ -45,7 +45,8 @@ const stage=(s,c,e,source)=>{
  const ev=new Map(e.playerEvaluations.map(x=>[x.canonicalPlayerId,x]));
  for(const x of ev.values()){assert(positions.includes(x.position));assert(tiers.includes(norm(x.tier)));assert.equal(x.worldClass,top(x.tier));assert(x.reason);assert(x.rank===null&&!x.worldClass||Number.isInteger(x.rank)&&x.rank>0);assert(profiles[x.canonicalPlayerId], 'canonical profile absent '+x.canonicalPlayerId);}
  const ranking=[];
- for(const [p,rows] of Object.entries(e.worldClassRankings)){assert(positions.includes(p));rows.forEach((r,i)=>{let x=ev.get(r.canonicalPlayerId);assert(x&&x.worldClass);assert.equal(x.position,p);assert.equal(norm(x.tier),norm(r.tier));assert.equal(x.rank,r.rank);assert.equal(r.rank,i+1);ranking.push({p,r});});}
+ const grouped=Array.isArray(e.worldClassRankings)?Object.groupBy(e.worldClassRankings,x=>x.position):e.worldClassRankings;
+ for(const [p,rows] of Object.entries(grouped)){assert(positions.includes(p));rows.forEach((r,i)=>{let x=ev.get(r.canonicalPlayerId);assert(x&&x.worldClass);assert.equal(x.position,p);assert.equal(norm(x.tier),norm(r.tier));assert.equal(x.rank,r.rank);assert.equal(r.rank,i+1);ranking.push({p,r});});}
  eq(ranking.map(x=>x.r.canonicalPlayerId),[...ev.values()].filter(x=>x.worldClass).map(x=>x.canonicalPlayerId),'WC rows');
  assert.equal(ranking.length,e.worldClassCount);
  const expected=new Map();
@@ -64,7 +65,7 @@ const stage=(s,c,e,source)=>{
  }
  const xi=e.bestXi.players, layout=layouts[e.bestXi.formation];assert(layout&&xi.length===11);assert.equal(new Set(ids(xi)).size,11);
  const slots=new Map();const generic={CB:['RCB','LCB'],CM:e.bestXi.formation==='4-3-3'?['RCM','LCM']:['LDM'],DM:['RDM']};
- for(const x of xi){let p=ev.get(x.canonicalPlayerId);assert(p?.worldClass);assert.equal(x.position,p.position);if(x.tier!=null)assert.equal(norm(x.tier),norm(p.tier));if(x.rank!=null)assert.equal(x.rank,p.rank);let slot=x.slot;
+ for(const x of xi){let p=ev.get(x.canonicalPlayerId);assert(p?.worldClass);if(x.position!=null)assert.equal(x.position,p.position);if(x.primaryPosition!=null)assert.equal(x.primaryPosition,p.position);if(x.tier!=null)assert.equal(norm(x.tier),norm(p.tier));if(x.rank!=null)assert.equal(x.rank,p.rank);let slot=x.slot;
    if(!layout.flat().includes(slot)){if(slot==='RW')slot='RAM';else if(slot==='LW')slot='LAM';else if(slot==='LS'||slot==='ST-L')slot='LST';else if(slot==='RS'||slot==='ST-R')slot='RST';else {slot=(generic[slot]??[]).find(k=>!slots.has(k));}}
    assert(slot&&layout.flat().includes(slot)&&!slots.has(slot),'XI slot '+x.slot);assert.equal(slot==='GK',p.position==='GK');slots.set(slot,{playerId:x.canonicalPlayerId,sourceSlot:x.slot,slot,position:slot,primaryPosition:p.position,club:clubs.get(x.canonicalPlayerId)});
  }
@@ -99,11 +100,11 @@ for(const s of allSeasons){
  }catch(err){result.push({season:s,status:'HELD',reason:err.message,location:err.stack?.split('\n').slice(1,4),source});}
 }
 console.log(JSON.stringify(result,null,2));assert(applied.length,'No applicable seasons');
-world.meta.independentWorldEvaluation={status:'partial_integration',applied:applied.map(x=>x.season),pending:result.filter(x=>x.status!=='STAGED'&&x.status!=='ALREADY_APPLIED').map(x=>x.season)};
+world.meta.independentWorldEvaluation={status:'partial_integration',applied:[...new Set([...(oldWorld.meta.independentWorldEvaluation?.applied??[]),...applied.map(x=>x.season)])].sort(),pending:result.filter(x=>x.status!=='STAGED'&&x.status!=='ALREADY_APPLIED').map(x=>x.season)};
 world.meta.legacyAssessmentCounts??=structuredClone(oldWorld.meta.assessmentCounts);
 const counts=world.meta.assessmentCounts;counts.candidateRows=Object.values(grades.seasons).reduce((n,r)=>n+r.length,0);counts.comparativeEstimates=Object.values(grades.seasons).flat().filter(x=>x[4]!==null).length;counts.directlyReviewed=counts.candidateRows-counts.comparativeEstimates;counts.worldClassRows=Object.values(world.seasons).reduce((n,x)=>n+x.worldClass.rankings.length,0);counts.worldClassPlayers=new Set(Object.values(world.seasons).flatMap(x=>x.worldClass.rankings.map(r=>r.playerId))).size;counts.hallOfFamePlayers=hof.result.inducted.length;
 write('data/world-index.json',world);write('data/manager-assessments.json',managers);writeFileSync('data/world-candidate-ratings.json.gz',gzipSync(JSON.stringify(grades)+'\n',{level:9}));
-const patch=(p,a,b)=>{let v=readFileSync(p,'utf8');assert(v.includes(a),'patch anchor '+p+' '+a);writeFileSync(p,v.replace(a,b));};
+const patch=(p,a,b)=>{let v=readFileSync(p,'utf8');if(v.includes(b))return;assert(v.includes(a),'patch anchor '+p+' '+a);writeFileSync(p,v.replace(a,b));};
 patch('assets/hall-of-fame.mjs',"'C-', 'D'];","'C-', 'D', 'A', 'B', 'C'];\nexport const isWorldClassTier = t => worldClassTiers.includes(t === 'A' ? 'A0' : t);");
 patch('assets/hall-of-fame.mjs','worldClassTiers.includes(row.worldTier)','isWorldClassTier(row.worldTier)');
 patch('assets/hall-of-fame.mjs','tiers[entry.tier]++;',"tiers[entry.tier === 'A' ? 'A0' : entry.tier]++;");
@@ -133,5 +134,5 @@ run('node','scripts/build-player-directory.mjs');run('node','scripts/build-manag
 run('node','scripts/verify-world-integration.mjs');run('node','--test','scripts/test-archive-2.mjs','scripts/test-manager-archive.mjs','scripts/test-hall-of-fame.mjs');
 const files=[...new Set([...git('diff','--name-only','HEAD').split('\n'),...git('ls-files','--others','--exclude-standard').split('\n')].filter(Boolean))];for(const p of files)assert(/^(data\/(?:world-index\.json|world-candidate-ratings\.json\.gz|manager-assessments\.json|players\/|managers\/index\.json)|audit\/(?:world-candidate-evidence|evaluation-verified-source\/world-)|assets\/(?:hall-of-fame|manager-world|managers\.mjs)|scripts\/(?:verify-world-integration|test-manager-archive|audit-world-candidate-evidence|build-player-directory))/.test(p),'Protected path changed '+p);
 for(const x of applied){const p='audit/evaluation-applied/world-'+x.season+'.json';write(p,{schema:'football-archive-applied-v1',sourceSchema:x.sourceSchema,sourceStatus:x.sourceStatus,competition:'world',season:x.season,sourceBranch:'archive-eval/world-'+x.season,sourcePath:'audit/evaluation-inbox/world-'+x.season+'.json',sourceBlobSha:x.source.blob,sourceCommitSha:x.source.commit,baseCommitSha:x.baseCommitSha,collectionBlobSha:x.collectionBlobSha,status:'APPLIED',limitations:x.limitations,verificationSummary:{...x.counts,sourceValues:'exact, only tier label and XI presentation normalization',existingTests:'actual core unit tests and world verifier passed',hallOfFame:'preserved stale snapshot',deployment:'not asserted'},changedPaths:[...files,p].sort()});}
-write('audit/world-evaluation-integration-20261211.json',{baseCommitSha:base,results:result,staged:applied.map(x=>x.season),status:'STAGED_TESTED',hallOfFame:'preserved pending final re-selection'});
+write('audit/world-evaluation-integration-20261211.json',{baseCommitSha:base,results:result,staged:world.meta.independentWorldEvaluation.applied,status:'STAGED_TESTED',hallOfFame:'preserved pending final re-selection'});
 console.log('STAGED_TESTED '+applied.map(x=>x.season).join(','));

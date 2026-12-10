@@ -24,7 +24,7 @@ jobs:
           git fetch --no-tags --depth=1 origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/apply/world-evaluations-20261211:refs/remotes/origin/apply/world-evaluations-20261211' '+refs/heads/archive-eval/world-*:refs/remotes/origin/archive-eval/world-*'
           test "$(git rev-parse origin/main)" = "30ee33b2dc9e95e1ff36692a33065b184bae6f29"
           git switch --detach origin/apply/world-evaluations-20261211
-          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          test "$(git rev-parse HEAD)" = "dd7dc725e5bcf220e295a63492f4e75b3026d317"
           cp "$RUNNER_TEMP/stage-world-evaluations.mjs" stage-world-evaluations.mjs
           echo '/stage-world-evaluations.mjs' >> .git/info/exclude
           node stage-world-evaluations.mjs
