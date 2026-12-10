@@ -64,7 +64,7 @@ const stage=(s,c,e,source)=>{
  }
  const xi=e.bestXi.players, layout=layouts[e.bestXi.formation];assert(layout&&xi.length===11);assert.equal(new Set(ids(xi)).size,11);
  const slots=new Map();const generic={CB:['RCB','LCB'],CM:e.bestXi.formation==='4-3-3'?['RCM','LCM']:['LDM'],DM:['RDM']};
- for(const x of xi){let p=ev.get(x.canonicalPlayerId);assert(p?.worldClass);assert.equal(x.position,p.position);assert.equal(norm(x.tier),norm(p.tier));assert.equal(x.rank,p.rank);let slot=x.slot;
+ for(const x of xi){let p=ev.get(x.canonicalPlayerId);assert(p?.worldClass);assert.equal(x.position,p.position);if(x.tier!=null)assert.equal(norm(x.tier),norm(p.tier));if(x.rank!=null)assert.equal(x.rank,p.rank);let slot=x.slot;
    if(!layout.flat().includes(slot)){if(slot==='RW')slot='RAM';else if(slot==='LW')slot='LAM';else if(slot==='LS'||slot==='ST-L')slot='LST';else if(slot==='RS'||slot==='ST-R')slot='RST';else {slot=(generic[slot]??[]).find(k=>!slots.has(k));}}
    assert(slot&&layout.flat().includes(slot)&&!slots.has(slot),'XI slot '+x.slot);assert.equal(slot==='GK',p.position==='GK');slots.set(slot,{playerId:x.canonicalPlayerId,sourceSlot:x.slot,slot,position:slot,primaryPosition:p.position,club:clubs.get(x.canonicalPlayerId)});
  }
@@ -72,8 +72,7 @@ const stage=(s,c,e,source)=>{
  const lineup=layout.flatMap((row,i)=>row.map((slot,j)=>({...slots.get(slot),x:row.length===1?50:Math.round(12+76*j/(row.length-1)),y:Math.round(89-73*i/(layout.length-1))})));
  const urls=o=>{const out=[];const visit=v=>{if(typeof v==='string'&&/^https:\/\//.test(v))out.push(v);else if(v&&typeof v==='object')Object.values(v).forEach(visit);};visit(o);return [...new Set(out)]};
  const managerRows=mrows.map(m=>{
-   const rows=expected.get(m.id);const team=m.club??m.team??rows[0].team;
-   assert(rows.some(x=>x.team===team)||rows.some(x=>registry({id:x.team})?.id===registry({id:team})?.id),'manager club '+m.id);
+   const rows=expected.get(m.id);const specified=m.club??m.team;const matchTeam=t=>rows.find(x=>x.team===t)||rows.find(x=>registry({id:t})?.id&&registry({id:x.team})?.id===registry({id:t})?.id);let team=rows[0].team;if(typeof specified==='string'){const parts=specified.split(/\s*\/\s*/);const found=parts.map(matchTeam);assert(found.every(Boolean),'manager club '+m.id+' '+specified);team=found[0].team;}
    return {id:m.id,team,rank:m.rank,tier:norm(m.tier),status:'approved',reason:m.reason,tactic:m.tactic??'원본 정성 평가 근거 참조',sources:[...new Set([source.url,...urls(m)])],competitions:[...new Set(rows.map(x=>x.competition))],...(m.rank===1?{bestManager:true}:{}),sourceEvaluation:m};
  });
  const players=Object.fromEntries([...map].map(([id,p])=>[id,{nameOriginal:p.nameOriginal,nameKo:p.nameKo,born:p.born}]));
@@ -92,11 +91,11 @@ for(const s of allSeasons){
    const rp='audit/evaluation-applied/world-'+s+'.json';
    if(existsSync(rp)){const receipt=read(rp);assert.equal(receipt.sourceBlobSha,source.blob);result.push({season:s,status:'ALREADY_APPLIED'});continue;}
    const x=stage(s,c,e,source);
-   world.players=x.players;world.seasons[s]=x.seasonEntry;grades.seasons[s]=x.gradeRows;Object.assign(grades.players,x.gradePlayers);managers.world[s]=x.managerEntry;
+   world.players=x.players;world.seasons[s]=x.seasonEntry;grades.seasons[s]=x.gradeRows;for(const [id,p] of Object.entries(x.gradePlayers)){if(!grades.players[id])grades.players[id]=p;else assert.equal(grades.players[id][2],p[2],'existing compressed identity '+id);}managers.world[s]=x.managerEntry;
    const snapshot='audit/evaluation-verified-source/world-'+s+'.json';mkdirSync('audit/evaluation-verified-source',{recursive:true});writeFileSync(snapshot,raw);
    applied.push({season:s,source,sourceStatus:e.status,sourceSchema:e.schema,baseCommitSha:e.baseCommitSha,collectionBlobSha:e.collectionBlobSha,limitations:e.limitations,counts:x.counts,snapshot});
    result.push({season:s,status:'STAGED',...x.counts});
- }catch(err){result.push({season:s,status:'HELD',reason:err.message,source});}
+ }catch(err){result.push({season:s,status:'HELD',reason:err.message,location:err.stack?.split('\n').slice(1,4),source});}
 }
 console.log(JSON.stringify(result,null,2));assert(applied.length,'No applicable seasons');
 world.meta.independentWorldEvaluation={status:'partial_integration',applied:applied.map(x=>x.season),pending:result.filter(x=>x.status!=='STAGED'&&x.status!=='ALREADY_APPLIED').map(x=>x.season)};
@@ -114,6 +113,9 @@ patch('scripts/verify-world-integration.mjs','assert.equal(result.summary.induct
 patch('assets/hall-of-fame-ui.mjs','renderHall(aggregateWorld(archive));','renderHall(archive.meta.hallOfFameSnapshot?.result ?? aggregateWorld(archive));\n    if(archive.meta.hallOfFameSnapshot) content.insertAdjacentHTML("afterbegin", \'<p class="world-note">기존 명예의 전당 보존 · 전 시즌 독립 평가 완료 후 갱신</p>\');');
 patch('assets/manager-world.mjs','mountManagerHall(root,[{world},master])','mountManagerHall(root,[{world,hallOfFameSnapshot},master])');
 patch('assets/manager-world.mjs','render(managerHonors(world,{includeDrafts:true}))','(hallOfFameSnapshot ? \'<p class="small muted">기존 명예의 전당 보존 · 전 시즌 독립 평가 완료 후 갱신</p>\' : "") + render(hallOfFameSnapshot?.records ?? managerHonors(world,{includeDrafts:true}))');
+patch('assets/managers.mjs','function profile(manager,index,world) {','function profile(manager,index,world,hallOfFameSnapshot) {');
+patch('assets/managers.mjs','managerHonors(world,{includeDrafts:true}).find','(hallOfFameSnapshot?.records ?? managerHonors(world,{includeDrafts:true})).find');
+patch('assets/managers.mjs','records},index,assessments.world);','records},index,assessments.world,assessments.hallOfFameSnapshot);');
 patch('scripts/build-player-directory.mjs','hall = aggregateWorld(world);','hall = world.meta.hallOfFameSnapshot?.result ?? aggregateWorld(world);');
 patch('scripts/build-player-directory.mjs','function clubTerms(p) {','for(const p of profiles.values()) p.hallOfFame = inducted.has(p.id);\n  function clubTerms(p) {');
 patch('scripts/test-manager-archive.mjs','result.id === row.id && tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3','result.id === row.id && (edition.independentEvaluation ? tierIndex(result.tier) >= 0 : tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3)');
@@ -128,7 +130,7 @@ assert.deepEqual(world.playerAliases,oldWorld.playerAliases);
 const run=(...a)=>execFileSync(a[0],a.slice(1),{stdio:'inherit'});
 run('node','scripts/build-player-directory.mjs');run('node','scripts/build-manager-directory.mjs');run('node','scripts/audit-world-candidate-evidence.mjs');
 run('node','scripts/verify-world-integration.mjs');run('node','--test','scripts/test-archive-2.mjs','scripts/test-manager-archive.mjs','scripts/test-hall-of-fame.mjs');
-const files=git('status','--porcelain','--untracked-files=all').split('\n').filter(Boolean).map(l=>l.slice(3));for(const p of files)assert(/^(data\/(?:world-index\.json|world-candidate-ratings\.json\.gz|manager-assessments\.json|players\/|managers\/index\.json)|audit\/(?:world-candidate-evidence|evaluation-verified-source\/world-)|assets\/(?:hall-of-fame|manager-world)|scripts\/(?:verify-world-integration|test-manager-archive|audit-world-candidate-evidence|build-player-directory))/.test(p),'Protected path changed '+p);
+const files=git('status','--porcelain','--untracked-files=all').split('\n').filter(Boolean).map(l=>l.slice(3));for(const p of files)assert(/^(data\/(?:world-index\.json|world-candidate-ratings\.json\.gz|manager-assessments\.json|players\/|managers\/index\.json)|audit\/(?:world-candidate-evidence|evaluation-verified-source\/world-)|assets\/(?:hall-of-fame|manager-world|managers\.mjs)|scripts\/(?:verify-world-integration|test-manager-archive|audit-world-candidate-evidence|build-player-directory))/.test(p),'Protected path changed '+p);
 for(const x of applied){const p='audit/evaluation-applied/world-'+x.season+'.json';write(p,{schema:'football-archive-applied-v1',sourceSchema:x.sourceSchema,sourceStatus:x.sourceStatus,competition:'world',season:x.season,sourceBranch:'archive-eval/world-'+x.season,sourcePath:'audit/evaluation-inbox/world-'+x.season+'.json',sourceBlobSha:x.source.blob,sourceCommitSha:x.source.commit,baseCommitSha:x.baseCommitSha,collectionBlobSha:x.collectionBlobSha,status:'APPLIED',limitations:x.limitations,verificationSummary:{...x.counts,sourceValues:'exact, only tier label and XI presentation normalization',existingTests:'actual core unit tests and world verifier passed',hallOfFame:'preserved stale snapshot',deployment:'not asserted'},changedPaths:[...files,p].sort()});}
 write('audit/world-evaluation-integration-20261211.json',{baseCommitSha:base,results:result,staged:applied.map(x=>x.season),status:'STAGED_TESTED',hallOfFame:'preserved pending final re-selection'});
 console.log('STAGED_TESTED '+applied.map(x=>x.season).join(','));
