@@ -89,7 +89,35 @@ if(process.argv[2]==="--baseline"){
   if(r.error)throw r.error;assert.equal(r.status,0,"separate UECL co-target verification");
  }
  const untouched=files.filter(f=>!seasons.some(s=>f==="uel-"+s+".json")&&!(joint&&ueclTargets.includes(f)));let rendered=0;
- for(const f of untouched){const before=read(base,f),after=read(cwd,f);checkSeasonDobDelta(f,withPlayerStatisticsDelta(f.slice(0,-5),before,stats),after);checkUefaDisplay(after);rendered++}
+ // A newly applied UCL edition is a declared co-target only if its exact-source
+ // manifest and application receipt agree. Every other edition retains the original regression.
+ for(const f of untouched){
+  const before=read(base,f),after=read(cwd,f),eid=f.slice(0,-5);
+  const manifest=path.join(cwd,"audit/evaluation-verified-source",f),receipt=path.join(cwd,"audit/evaluation-applied",f);
+  const isAppliedUcl=f.startsWith("ucl-")&&before.meta.status!=="approved"&&after.meta.status==="approved"&&fs.existsSync(manifest)&&fs.existsSync(receipt);
+  if(isAppliedUcl){
+   const m=JSON.parse(fs.readFileSync(manifest,"utf8")),r=JSON.parse(fs.readFileSync(receipt,"utf8"));
+   assert.equal(r.schema,"football-archive-applied-v1");assert.equal(r.status,"APPLIED");assert.equal(r.competition,"ucl");assert.equal(r.season,after.meta.season);
+   assert.equal(r.sourceBlobSha,m.sourceBlobSha);assert.equal(r.sourceCommitSha,m.sourceCommitSha);assert.equal(after.meta.independentFinalEvaluation.sourceBlobSha,m.sourceBlobSha);
+   for(const k of Object.keys(before).filter(k=>!["meta","audit","players","bestXi"].includes(k)))assert.deepEqual(after[k],before[k],eid+" preserved "+k);
+   const oldIds=new Set(before.players.map(p=>p.id)),newIds=new Set(after.players.map(p=>p.id));
+   assert.deepEqual([...newIds].filter(id=>!oldIds.has(id)).sort(),[...m.added].sort());
+   assert.deepEqual([...oldIds].filter(id=>!newIds.has(id)).sort(),[...m.removed].sort());
+   assert.equal(after.players.length,Object.keys(m.players).length);assert.equal(newIds.size,after.players.length);
+   for(const p of after.players){
+    assert.deepEqual([p.position,p.tier,p.rank],m.players[p.id],p.id);
+    assert.equal(p.review,"approved");assert.equal(p.displayTier,p.tier);assert(after.evaluatedClubs.includes(p.club));
+    const original=before.players.find(x=>x.id===p.id),facts=original?m.oldFacts[p.id]:m.newFacts[p.id];
+    assert(facts,p.id);for(const [k,v] of Object.entries(facts))assert.deepEqual(p[k]??null,v??null,p.id+" "+k);
+    if(original)for(const k of ["club","born","nameOriginal","nameKo","appearances","starts","goals","assists","minutes"])assert.deepEqual(p[k]??null,original[k]??null,p.id+" original "+k);
+   }
+   assert.equal(after.meta.formation,m.formation);
+   assert.deepEqual(after.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
+   assert(after.bestXi.every(x=>x.status==="approved"&&newIds.has(x.playerId)));
+   assert.deepEqual(after.qualifiers,m.qualifiers);
+  }else checkSeasonDobDelta(f,withPlayerStatisticsDelta(eid,before,stats),after);
+  checkUefaDisplay(after);rendered++;
+ }
  function bestXi(dir){const r=spawnSync(process.execPath,["scripts/verify-uefa-best-xi-completeness.mjs"],{cwd:dir,encoding:"utf8",maxBuffer:16*1024*1024});if(r.error)throw r.error;const report=JSON.parse((r.status===0?r.stdout:r.stderr).trim());assert.equal(report.totalFiles,61);return report.errors||[];}
  const baseline=bestXi(base),current=bestXi(cwd),remaining=new Map();
  for(const e of baseline)remaining.set(e,(remaining.get(e)||0)+1);
