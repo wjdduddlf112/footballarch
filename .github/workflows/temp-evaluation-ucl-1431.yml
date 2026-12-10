@@ -1,0 +1,22 @@
+name: Verify and stage pinned UCL evaluation batch 1431
+on:
+  push:
+    branches: ['apply/evaluation-batch-20261210-1431-ucl']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/temp-evaluation-ucl-1431.py
