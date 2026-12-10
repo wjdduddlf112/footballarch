@@ -10,7 +10,7 @@ import {validateSeason} from "./uel-historical-patch-core.mjs";
 const seasons=["2008-09","2009-10","2010-11","2011-12","2012-13","2013-14","2014-15","2015-16","2016-17"];
 const ready=[615,624,432,596,555,664,620,537,717],held=[38,40,4,1,20,2,14,71,37],excluded=[0,1,1,0,2,3,0,0,0];
 const read=(s)=>JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8"));
-let total=0,totalRows=0,totalActive=0,totalReady=0,totalHeld=0;
+let total=0,totalRows=0,totalActive=0,totalReady=0,totalHeld=0,finalRowDelta=0,finalActiveDelta=0;
 const results=[];
 for(const [i,s] of seasons.entries()){
  const d=read(s),a=d.audit.uelHistoricalPatch,v=validateSeason(d);
@@ -18,6 +18,16 @@ for(const [i,s] of seasons.entries()){
  assert.equal(a.baselineCommit,"f8e339ce94330f38e6f245e90322fec68f06821a");
  assert.equal(a.recordsStatus,"verified_ready_fields");
  assert.equal(a.status,"draft_unapproved");
+ if(d.meta.status==="approved"){
+  const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/uel-"+s+".json","utf8"));
+  assert.equal(d.meta.independentFinalEvaluation.sourceBlobSha,f.sourceBlobSha);
+  assert.equal(d.players.length,f.historicalPlayerCount+f.added.length);
+  const active=d.players.filter(p=>!/^(not_eligible|ineligible)/.test(String(p.eligibilityStatus||"")));
+  assert.equal(active.length,Object.keys(f.players).length);
+  for(const p of active)assert.deepEqual([p.position,p.tier,p.rank],f.players[p.id]);
+  assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),f.xi);
+  finalRowDelta+=d.players.length-f.historicalPlayerCount;finalActiveDelta+=active.length-f.historicalActiveCount;
+ }
  assert.equal(a.readyChanges,ready[i]);assert.equal(a.applied+a.already,ready[i]);assert.equal(a.held.length,held[i]);
  assert.equal(new Set(a.confirmedChangeIds).size,ready[i]);assert.equal(a.excludedCandidateIds.length,excluded[i]);assert.equal(v.excluded,excluded[i]);
  const sourceFields=Object.values(a.fieldSources).flatMap(x=>Object.values(x));
@@ -61,7 +71,7 @@ for(const [i,s] of seasons.entries()){
  total+=ids.length;totalRows+=d.players.length;totalActive+=v.active;totalReady+=a.readyChanges;totalHeld+=a.held.length;
  results.push({season:s,matches:ids.length,groups:groupRows.length,groupMatches:v.groupMatches,active:v.active,xi:v.xi,ready:a.readyChanges,held:a.held.length});
 }
-assert.deepEqual([total,totalRows,totalActive,totalReady,totalHeld],[1861,1184,1177,5360,227]);
+assert.deepEqual([total,totalRows,totalActive,totalReady,totalHeld],[1861,1184+finalRowDelta,1177+finalActiveDelta,5360,227]);
 console.log(JSON.stringify({passed:true,total,totalRows,totalActive,totalReady,totalHeld,results},null,2));
 if(process.argv[2]==="--baseline"){
  const baseline=path.resolve(process.argv[3]),current=process.cwd();

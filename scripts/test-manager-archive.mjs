@@ -328,20 +328,35 @@ test("All competition editions and populated world seasons obey manager assessme
   const top = new Set(tiers.slice(0,4));
   for (const [season,entry] of Object.entries(assessments.world)) {
     assert(years.includes(season),season);
-    const candidates = new Set(clubCompetitions.flatMap(c=>(assessments.editions[c+"-"+season]?.rankings || []).filter(r=>top.has(r.tier)).map(r=>r.id)));
+    const candidateSet=(replacements={})=>new Set(clubCompetitions.flatMap(c=>(replacements[c]||(assessments.editions[c+"-"+season]?.rankings||[])).filter(r=>top.has(r.tier)).map(r=>r.id)));
+    const candidates=candidateSet();
     const selected=entry.rankings, rejected=entry.notSelected || [], held=entry.held || [];
     const all=[...selected,...rejected,...held];
     assert.equal(new Set(all.map(r=>r.id)).size,all.length,season+" duplicate candidate");
     const retained=entry.retainedIndependentSourceEligibility||{};
     const manifestPath=new URL("../audit/evaluation-verified-source/ucl-"+season+".json",import.meta.url);
     const manifest=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath)):null;
+    const uelPath=new URL("../audit/evaluation-verified-source/uel-"+season+".json",import.meta.url);
+    const uel=existsSync(uelPath)?JSON.parse(readFileSync(uelPath)):null;
+    const oldUel=uel?.historicalManagerRankings;
     let independentCandidates=candidates;
+    if(uel?.managerSourceEligibility){
+      const oldCandidates=candidateSet({uel:oldUel});
+      assert.deepEqual(uel.managerSourceEligibility.newlyQualified,[...candidates].filter(id=>!oldCandidates.has(id)).sort(),season+" UEL new source qualification");
+      assert.deepEqual(uel.managerSourceEligibility.formerlyQualified,[...oldCandidates].filter(id=>!candidates.has(id)).sort(),season+" UEL former source qualification");
+      const final=assessments.editions["uel-"+season].rankings.map(({id,team,tier,rank})=>({id,team,tier,rank}));
+      assert.deepEqual(final,uel.managers,season+" exact UEL source ranks");
+      independentCandidates=oldCandidates;
+    }
     if(manifest?.managerSourceEligibility){
       const oldUcl=manifest.historicalManagerRankings;
-      const oldCandidates=new Set(clubCompetitions.flatMap(c=>(c==="ucl"?oldUcl:(assessments.editions[c+"-"+season]?.rankings||[])).filter(r=>top.has(r.tier)).map(r=>r.id)));
-      assert.deepEqual(manifest.managerSourceEligibility.newlyQualified,[...candidates].filter(id=>!oldCandidates.has(id)).sort(),season+" new source qualification");
-      assert.deepEqual(manifest.managerSourceEligibility.formerlyQualified,[...oldCandidates].filter(id=>!candidates.has(id)).sort(),season+" former source qualification");
-      independentCandidates=oldCandidates;
+      // UCL eligibility was recorded before the later UEL evaluation. Verify its original
+      // delta against that historical UEL snapshot, not a newly regraded candidate set.
+      const beforeUcl=candidateSet({ucl:oldUcl,...(oldUel?{uel:oldUel}:{})});
+      const afterUcl=candidateSet(oldUel?{uel:oldUel}:{});
+      assert.deepEqual(manifest.managerSourceEligibility.newlyQualified,[...afterUcl].filter(id=>!beforeUcl.has(id)).sort(),season+" UCL new source qualification");
+      assert.deepEqual(manifest.managerSourceEligibility.formerlyQualified,[...beforeUcl].filter(id=>!afterUcl.has(id)).sort(),season+" UCL former source qualification");
+      independentCandidates=beforeUcl;
     }
     for(const [id,record] of Object.entries(retained)){
       assert(!independentCandidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
