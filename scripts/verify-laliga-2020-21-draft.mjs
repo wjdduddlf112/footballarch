@@ -1,5 +1,16 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+if(hasFinalSource("2020-21")) {
+ verifyFinalSource("2020-21");
+ const final=JSON.parse(readFileSync("data/laliga-2020-21.json","utf8"));
+ const canonical=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
+ assert.deepEqual(final.clubs,canonical.clubs);
+ assert.deepEqual(final.standings,canonical.seasons["2020-21"].standings);
+ assert.deepEqual(Object.fromEntries(final.qualifiers.map(q=>[q.club,q.competition])),canonical.seasons["2020-21"].europeanParticipation);
+ assert.equal(final.meta.status,"draft");assert.equal(final.meta.userApproved,false);assert.equal(final.meta.historicalFactVerification,false);assert.equal(final.meta.bestXiStatus,"proposed_unapproved");
+ console.log("PASS exact final source, canonical club eligibility, standings and historical approval limits; obsolete draft-specific totals apply only to the draft.");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2020-21.json","utf8"));
 const src=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const p=d.players,pos=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"],caps={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3};
@@ -15,3 +26,5 @@ check("Same-position 1..N ranks, tier-order monotonic",()=>{for(const po of pos)
 check("4-4-2 Best XI has true eleven unique player IDs and representative positions",()=>{const need={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:0,LW:1,RW:1,ST:2};assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);assert.equal(d.meta.formation,"4-4-2");for(const po of pos)assert.equal(d.bestXi.filter(x=>x.position===po).length,need[po]);for(const x of d.bestXi)assert.equal(p.find(y=>y.id===x.playerId)?.position,x.position)});
 check("Provisional tiers and missing DOB marked transparently",()=>{assert.equal(p.filter(x=>["S","A+"].includes(x.tier)).length,16);assert.equal(p.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,48);assert.equal(p.filter(x=>x.born===null).length,0);assert.equal(d.meta.candidateAudit.birthdateIndependentlyVerifiedCount,0);assert.equal(d.meta.historicalFactVerification,false)});
 console.log(JSON.stringify({result:"PASS",checks:tests,nominees:128,starters:77,backups:51,note:"STRUCTURAL ONLY - historical positions, 3-year qualities and birthdates not independently certified"},null,2));
+
+}

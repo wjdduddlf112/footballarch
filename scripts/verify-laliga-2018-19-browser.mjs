@@ -1,3 +1,7 @@
+import {existsSync,readFileSync} from "node:fs";
+const finalPath="audit/evaluation-verified-source/laliga-2018-19.json";
+const finalSource=existsSync(finalPath)?JSON.parse(readFileSync(finalPath,"utf8")):null;
+const expectedCount=finalSource?Object.keys(finalSource.players).length:128;
 import {chromium} from "playwright";
 import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
@@ -12,8 +16,8 @@ page.on("pageerror",e=>errors.push(String(e)));
 page.on("response",r=>{if(r.url().startsWith("http://127.0.0.1:8765/")&&r.status()>=400)responses.push([r.url(),r.status()])});
 try{
  await page.goto("http://127.0.0.1:8765/?league=laliga&season=2018-19&view=overview",{waitUntil:"networkidle",timeout:60000});
- const source=await page.evaluate(async()=>{const r=await fetch("./data/laliga-2018-19.json",{cache:"no-store"});const j=await r.json();return{http:r.status,count:j.players?.length,status:j.meta?.status}});
- assert.deepEqual(source,{http:200,count:128,status:"draft"});
+ const source=await page.evaluate(async()=>{const r=await fetch("./data/laliga-2018-19.json",{cache:"no-store"});const j=await r.json();return{http:r.status,count:j.players?.length,status:j.meta?.status,sourceBlobSha:j.meta?.independentFinalEvaluation?.sourceBlobSha??null}});
+ assert.deepEqual(source,{http:200,count:expectedCount,status:"draft",sourceBlobSha:finalSource?.sourceBlobSha??null});
  const tabs=["overview","formation","top","table","stats"];let checks=[];
  for(const tab of tabs){
   await page.locator('button[data-tab="'+tab+'"]').click();

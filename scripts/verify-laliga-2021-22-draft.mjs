@@ -1,5 +1,16 @@
 import { readFileSync } from "node:fs";
 import { strict as assert } from "node:assert";
+import {hasFinalSource,verifyFinalSource} from "./verify-final-laliga-source.mjs";
+if(hasFinalSource("2021-22")) {
+ verifyFinalSource("2021-22");
+ const final=JSON.parse(readFileSync("data/laliga-2021-22.json","utf8"));
+ const canonical=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
+ assert.deepEqual(final.clubs,canonical.clubs);
+ assert.deepEqual(final.standings,canonical.seasons["2021-22"].standings);
+ assert.deepEqual(Object.fromEntries(final.qualifiers.map(q=>[q.club,q.competition])),canonical.seasons["2021-22"].europeanParticipation);
+ assert.equal(final.meta.status,"draft");assert.equal(final.meta.userApproved,false);assert.equal(final.meta.historicalFactVerification,false);assert.equal(final.meta.bestXiStatus,"proposed_unapproved");
+ console.log("PASS exact final source, canonical club eligibility, standings and historical approval limits; obsolete draft-specific totals apply only to the draft.");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2021-22.json","utf8"));
 const source=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players, positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"], tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"], caps={"GK":2,"CB":3,"LB":2,"RB":2,"DM":2,"CM":3,"CAM":2,"LW":2,"RW":2,"ST":3};
@@ -15,3 +26,5 @@ check("1..N tier monotonic positional ranking",()=>{for(const k of positions){co
 check("Best XI 4-4-2 unique 11 & true player original position matches",()=>{const need={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:0,LW:1,RW:1,ST:2};assert.equal(d.meta.formation,"4-4-2");assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);for(const k of positions)assert.equal(d.bestXi.filter(x=>x.position===k).length,need[k]);for(const x of d.bestXi)assert.equal(P.find(p=>p.id===x.playerId)?.position,x.position);});
 check("Provisional tier counts and transparent DOB blanks",()=>{assert.equal(P.filter(p=>["S","A+"].includes(p.tier)).length,8);assert.equal(P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,49);assert.equal(P.filter(p=>p.born===null).length,0);assert.equal(d.meta.historicalFactVerification,false);});
 console.log(JSON.stringify({result:"PASS",checks:n,nominees:P.length,starters:77,backups:54,note:"STRUCTURAL ONLY; second-source league stats, actual main positions, DOB and 3-year form audit still incomplete"},null,2));
+
+}
