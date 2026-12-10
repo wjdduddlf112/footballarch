@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2014-15")) {
+ verifyFinalLaLigaGate("2014-15");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2014-15.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players,positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"],caps={GK:2,CB:3,LB:2,RB:2,DM:2,CM:3,CAM:2,LW:2,RW:2,ST:3};
@@ -16,3 +20,5 @@ check("positional ranking contiguous, and sorted top-to-bottom by tier",()=>{for
 check("4-2-3-1 XI exactly eleven unique current-2014-15 players and correct slots",()=>{assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);const expected={GK:1,CB:2,LB:1,RB:1,DM:1,CM:1,CAM:1,LW:1,RW:1,ST:1};assert.deepEqual(Object.fromEntries(positions.map(pos=>[pos,d.bestXi.filter(x=>x.position===pos).length])),expected);for(const row of d.bestXi){const p=P.find(p=>p.id===row.playerId);assert.ok(p,row.playerId);assert.equal(p.position,row.position,p.name)}});
 check("historical and leaguewide modal unverified warnings persisted",()=>{assert.match(d.meta.candidateAudit.formationStatus,/not_done/);assert.match(d.meta.candidateAudit.primaryPositionAudit,/not_verified/);assert.equal(d.meta.browserValidation,false);assert.equal(d.meta.userApproved,false)});
 console.log(JSON.stringify({passCount:passed,candidates:P.length,starters:77,backups:53,worldClass:P.filter(p=>["S","A+"].includes(p.tier)).length,leagueTop:P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,warning:"STRUCTURAL FORMAT ONLY; 130-player historic DOB, 3-season individual quality, primary match positions, and modal formation NOT independently certified."},null,2));
+
+}

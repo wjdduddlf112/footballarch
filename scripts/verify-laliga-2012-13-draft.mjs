@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2012-13")) {
+ verifyFinalLaLigaGate("2012-13");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2012-13.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=d.players, POS=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
@@ -94,3 +98,5 @@ console.log(JSON.stringify({
  leagueTop:P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,
  warning:"STRUCTURE AND FORMAT ONLY. No proof of second-source all-player stats/DOB, 3-season form, predominant positions, most common formation or user approval."
 },null,2));
+
+}

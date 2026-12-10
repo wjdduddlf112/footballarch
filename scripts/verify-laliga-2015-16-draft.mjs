@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2015-16")) {
+ verifyFinalLaLigaGate("2015-16");
+} else {
 const d=JSON.parse(readFileSync("data/laliga-2015-16.json","utf8"));
 const archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"], tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-"];
@@ -22,3 +26,5 @@ check("4-3-3 XI eleven unique players and exact actual positions",()=>{assert.eq
 check("16 world class and 45 league top provisional labels",()=>{assert.equal(P.filter(p=>["S","A+"].includes(p.tier)).length,16);assert.equal(P.filter(p=>["S","A+","A","A-"].includes(p.tier)).length,45)});
 check("no false claims of historic all-player or 380-match certification",()=>{assert.match(d.meta.candidateAudit.formationStatus,/not_done/);assert.match(d.meta.candidateAudit.primaryPositionAudit,/not_verified/);assert.equal(d.meta.browserValidation,true);assert.equal(d.meta.historicalFactVerification,false);assert.equal(d.meta.userApproved,false)});
 console.log(JSON.stringify({checks,players:P.length,starters:77,backups:58,warning:"STRUCTURAL TEST ONLY: no independent proof of all original BDFutbol transcriptions, historic DOB cross-checks, tactical primary positions, three-season performance, or 380-match modal formation"},null,2));
+
+}

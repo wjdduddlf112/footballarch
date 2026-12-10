@@ -1,5 +1,9 @@
 import {readFileSync} from "node:fs";
 import {strict as assert} from "node:assert";
+import {isFinalLaLiga,verifyFinalLaLigaGate} from "./verify-laliga-final-gate.mjs";
+if(isFinalLaLiga("2010-11")) {
+ verifyFinalLaLigaGate("2010-11");
+} else {
 const data=JSON.parse(readFileSync("data/laliga-2010-11.json","utf8")),archive=JSON.parse(readFileSync("data/laliga-standings-verified-1999-2026.json","utf8"));
 const P=data.players,positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"],tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],cap={GK:2,CB:4,LB:2,RB:2,DM:2,CM:3,CAM:2,LW:2,RW:2,ST:3};let passes=0;
 function check(name,fn){fn();passes++;console.log("PASS "+name)}
@@ -16,3 +20,4 @@ check("11 unique XI candidates with tactical slots distinct from primary positio
 check("specific XI changes",()=>{assert.equal(data.bestXi.find(x=>x.position==="GK").playerId,"laliga-201011-barca-01");assert.equal(data.bestXi.find(x=>x.position==="CAM").playerId,"laliga-201011-barca-12")});
 check("unverified historical and format caveats explicitly marked",()=>{assert.equal(data.meta.candidateAudit.birthdayMissingCount,0);assert.equal(data.meta.candidateAudit.dobKnownUnresolvedConflicts.length,2);assert.equal(data.meta.candidateAudit.priorTwoSeasonAudit,"previous_DRAFT_pointer_not_independent_verification");assert.equal(data.meta.candidateAudit.formationStatus,"2010_11_leaguewide_frequency_unverified");assert.equal(data.meta.browserValidation,false);assert.equal(data.meta.userApproved,false)});
 console.log(JSON.stringify({passCount:passes,candidates:P.length,starters:P.filter(x=>x.role==="starter").length,backups:P.filter(x=>x.role==="backup").length,missingBirthday:P.filter(x=>!x.born).length,worldClass:P.filter(x=>["S","A+"].includes(x.tier)).length,leagueTop:P.filter(x=>["S","A+","A","A-"].includes(x.tier)).length,warning:"STRUCTURAL AND FORMAT VALIDATION ONLY; NOT INDEPENDENT THREE-SEASON FORM OR MATCH-POSITION VALIDATION."},null,2));
+}
