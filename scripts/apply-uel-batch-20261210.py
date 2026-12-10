@@ -22,7 +22,7 @@ def read_source(ref,k):
 root=load("audit/uel-batch-pinned-input-20261210.json")
 main=root["main"]
 check(git("rev-parse","origin/main")==main,"main advanced; rebase/revalidate required")
-report={"main":main,"existing":{},"applied":{},"held":{}}
+report=load("audit/uel-batch-application-report-20261210.json") if Path("audit/uel-batch-application-report-20261210.json").exists() else {"main":main,"existing":{},"applied":{},"held":{}}
 for r in root["snapshot"]:
     k=r["branch"].split("/",1)[1]
     if k.startswith("uel-"): continue
@@ -118,7 +118,16 @@ def apply(s,q):
     check([m["rank"] for m in mgrs]==list(range(1,len(mgrs)+1)),"manager rank continuity")
     check(all(m["tier"] in tiers for m in mgrs),"manager tier")
     check(len(set(key(m) for m in mgrs))==len(mgrs),"duplicate manager")
-    check(set(key(m) for m in mgrs)==set(olds),"manager eligibility changed; requires exact exclusion/appointment reconciliation")
+    removed_mgrs=set(olds)-set(key(m) for m in mgrs)
+    check(set(key(m) for m in mgrs)<=set(olds),"unknown manager appointment")
+    excluded_mgrs=list(cur.get("excluded",[]))
+    if s=="2010-11":
+        check(removed_mgrs=={("m-uel-historical-olehluzhnyi","dynamo-kyiv")},"unexpected manager exclusion")
+        mid,team=next(iter(removed_mgrs))
+        attributed=[m for m in local["matches"] if any(m[side].get("team")==team and mid in m[side].get("managers",[]) for side in ("home","away"))]
+        check(len(attributed)==4,"caretaker attribution count")
+        excluded_mgrs.append({"id":mid,"team":team,"matches":4,"category":"caretaker","reason":"Source decision: confirmed caretaker 2010-10-01 to 2010-12, not permanent substantive appointment; preserve four match attributions, remove ranking only.","sources":["https://www.uefa.com/uefaeuropaleague/news/01ec-0e76be570d2f-0330e380d46a-1000--semin-returns-to-dynamo-kyiv-helm/","https://fcdynamo.com/en/news/oleh_luzhnyy_named_caretaker_coach",src]})
+    else:check(not removed_mgrs,"manager eligibility changed; requires exact exclusion/appointment reconciliation")
     for m in mgrs:
         z=copy.deepcopy(olds[key(m)])
         check(m["id"] in master,"unknown manager "+m["id"])
@@ -145,6 +154,7 @@ def apply(s,q):
     save("audit/evaluation-verified-source/"+k+".json",mf)
     save(path,d)
     central["editions"][k]=dict(cur,status="approved",rankings=mrows)
+    if excluded_mgrs:central["editions"][k]["excluded"]=excluded_mgrs
     if s in ("1999-00","2000-01","2001-02","2002-03","2005-06","2006-07"):
         local["evaluations"]=mrows;save(mp,local)
     report["applied"][k]={"sourceBlobSha":sha,"sourceCommitSha":q["sourceCommitSha"],"baseCommitSha":q["baseCommitSha"],"players":len(final),"managers":len(mrows),"bestXi":11,"topClass":len(top),"bestManager":mrows[0]["id"]}
@@ -152,8 +162,12 @@ def apply(s,q):
 changes={}
 for s,q in sorted(root["seasons"].items()):
     k="uel-"+s
+    if k in report["applied"]:
+        rec=load("audit/evaluation-applied/"+k+".json");check(rec["sourceBlobSha"]==q["sourceBlobSha"],"previous applied receipt mismatch")
+        continue
     try:
         changes[k]=apply(s,q)
+        report["held"].pop(k,None)
     except Exception as e:
         report["held"][k]=str(e);print("HELD",k,str(e),flush=True)
 check(changes,"No season passed source validation")
