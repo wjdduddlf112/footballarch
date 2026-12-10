@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {verifyFinalLigue1Season} from './verify-ligue1-final.mjs';
+if(verifyFinalLigue1Season('2014-15'))process.exit(0);
 import {readFileSync} from "node:fs";
 import {verifiedKeeperGoals} from "./check-verified-league-goals.mjs";
 const d=JSON.parse(readFileSync(new URL("../data/ligue1-2014-15.json",import.meta.url)));
