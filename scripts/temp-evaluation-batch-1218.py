@@ -2,7 +2,7 @@ import json, re, subprocess, pathlib, unicodedata, collections, copy, gzip, sys
 from pathlib import Path
 
 BASE = "616aebc746038357c6b7006ae29c95d01087fc8d"
-SOURCE_BASE = "a0581bb45914cabb65169b83f5e9566788335aa5"
+SOURCE_BASE = "082e3dd7f5edc2baf64b464006184e0a726ddecc"
 BRANCH = "apply/evaluation-batch-20261210-1218-seriea"
 ROOT = "https://github.com/wjdduddlf112/footballarch"
 SPECS = {"2008-09":["6f97152d60c160ae4498b8ef36ab56c8506f40d8","172a5b5517db89a0a8cbaaace687a828e10bf1ed",130,2,0,7,"4-3-1-2"],"2009-10":["fc46c62c764f0515a1f24979d03d45e6c91f63f9","4082f89ce0b2c15de32f4a71efa16b92ed952339",129,6,0,9,"4-2-3-1"],"2010-11":["a21179dbdd7a78f8ac13b3e3405ce240696e56c2","01d049cccd648a716601dc433b75e02f16ff0e59",132,3,0,9,"4-3-1-2"],"2011-12":["468cd2bafd5c800db294d7857cfee1b832aae941","1b23eb0be805b4876ed1f6aae449b1b86c5b3970",113,5,1,6,"3-5-2"],"2012-13":["260a08c97c33051ef6ea127014085c816580d094","596551ad136c3f89e855aab307777c7ab32970be",104,2,0,6,"3-5-2"],"2013-14":["84a812e4df9cd321a07941561cd48253e1553267","97ab5b5576d13a44a35ba7d287c043aec3e108aa",105,0,1,6,"3-5-2"],"2014-15":["1c65ee0138bf3aa9affb6c99926389892e1c346c","ff2deae18505a3cc6acb0e1857a353c97268ffdd",116,1,0,6,"4-3-3"],"2015-16":["c8d9189abe98dd65dcdd62df458c52916d88a72c","4ee84d35debdbd87ae8e29ee569377212f9a40ae",117,2,1,7,"4-3-3"],"2016-17":["3a5bfac0b0b91f5209f465050a7d940266b75473","499a5ec7f702e96b836019a8e39b01d19964c1e2",109,3,0,6,"4-3-3"]}
@@ -359,6 +359,13 @@ def main():
    status=j["status"]
    if receipt.exists():
     r=read(receipt);status="EXISTING_RECEIPT_MATCH" if r.get("sourceBlobSha")==blob and r.get("status")=="APPLIED" else "RECEIPT_CONFLICT"
+    manifest=Path("audit/evaluation-verified-source/"+eid+".json")
+    target=Path("data/"+eid+".json")
+    if status=="EXISTING_RECEIPT_MATCH" and manifest.exists() and target.exists():
+     m=read(manifest); d=read(target); expected=m.get("players")
+     if isinstance(expected,dict) and all(isinstance(v,list) and len(v)==3 for v in expected.values()):
+      actual={x["id"]:[x["position"],x["tier"],x["rank"]] for x in d["players"]}
+      print(json.dumps(dict(existingData=eid,playersExact=expected==actual),ensure_ascii=False),flush=True)
    print(json.dumps(dict(inbox=eid,commit=sha,blob=blob,status=status,source=ROOT+"/blob/"+sha+"/"+path),ensure_ascii=False),flush=True)
   except Exception as e:print(json.dumps(dict(inbox=eid,status="INVALID",reason=str(e)),ensure_ascii=False),flush=True)
  check(cmd("git","ls-remote","origin","refs/heads/main").stdout.split()[0]==BASE,"main advanced before execution")
