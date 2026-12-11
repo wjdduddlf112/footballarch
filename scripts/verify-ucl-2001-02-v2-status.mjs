@@ -15,15 +15,16 @@ export function verifyUclV2(){
  const top=d.players.filter(x=>['S','A+','A','A-'].includes(x.tier));assert.equal(top.length,103);
  const alias=Object.assign({},...readdirSync('data/players/aliases').filter(x=>x.endsWith('.json')).map(x=>read('data/players/aliases/'+x)));
  assert.equal(new Set(d.players.map(x=>alias[key+':'+x.id])).size,311);assert(d.players.every(x=>alias[key+':'+x.id]));
- assert.equal(m.evaluations.length,19);
+ assert.equal(m.evaluations.length,19);assert.deepEqual(m.evaluations.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager===true]),v.managers);
  const source=w.sourceVerification[key+'.json'];assert.equal(source.receiptPath,receipt);assert.equal(source.receiptBlobSha,hash(receipt));assert.equal(source.sourceBlobSha,hash(p));assert.equal(source.evaluationSourceBlobSha,r.sourceBlobSha);
  assert.deepEqual(w.candidates.flatMap(x=>x.records.filter(y=>y.competition==='ucl'&&y.qualified).map(y=>y.sourceId)).sort(),top.map(x=>x.id).sort());
  assert.equal(w.candidateCount,334);assert.equal(w.evaluationStatus,'READY');assert.equal(w.editionRefresh.priorCandidateCount,329);assert.equal(w.editionRefresh.newlyEligibleCanonicalIds.length,6);assert.equal(w.editionRefresh.noLongerEligibleCanonicalIds.length,1);
  const result={version:2,status:'APPLIED',players:311,managers:19,topClass:103,worldCandidates:334,sourceBlobSha:r.sourceBlobSha,receipt};
- console.log(JSON.stringify(result));return {result,paths:[p,mp,wp,'data/world-collection/index.json','data/manager-assessments.json','data/player-master.json']};
+ return {result,paths:[p,mp,wp,'data/world-collection/index.json','data/manager-assessments.json','data/player-master.json']};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const {result,paths}=verifyUclV2();
+ console.log(JSON.stringify(result));
  if(process.argv.includes('--live')){
   for(const file of paths){const url=new URL(file,'https://wjdduddlf112.github.io/footballarch/');url.searchParams.set('v2verify',Date.now());const res=await fetch(url,{headers:{'Cache-Control':'no-cache'}});assert.equal(res.status,200,file);assert(readFileSync(file).equals(Buffer.from(await res.arrayBuffer())),file+' differs');}
   console.log(JSON.stringify({...result,status:'DEPLOYED',matchingLiveFiles:paths.length}));
