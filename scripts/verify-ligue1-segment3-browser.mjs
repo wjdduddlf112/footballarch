@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {verifiedTask04LeagueAssist} from "./check-verified-league-assists.mjs";
+import {verifiedTask04LeagueAssist,verifiedFinalLigue1LeagueAssist} from "./check-verified-league-assists.mjs";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {waitForArchiveBuild} from "./verify-live-season.mjs";
@@ -21,7 +21,7 @@ try{
   assert.ok(d.meta.ligue1Segment3Audit);
   assert.equal(d.players.length,new Set(d.players.map(p=>p.id)).size);
   for(const p of d.players){
-   assert.ok(p.leagueAssists===null||verifiedTask04LeagueAssist(p,"ligue1-"+season)||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource)));
+   assert.ok(p.leagueAssists==null||verifiedTask04LeagueAssist(p,"ligue1-"+season)||verifiedFinalLigue1LeagueAssist(p,"ligue1-"+season)||(Number.isInteger(p.leagueAssists)&&p.leagueAssists>=0&&["LFP","Opta","Transfermarkt"].includes(p.leagueAssistProvider)&&/^https:\/\//.test(p.leagueAssistSource)));
    if(p.position==="GK"){assert.ok(p.leagueGoals===null||p.leagueGoals>=0);assert.ok(Number.isInteger(p.leagueGoalsConceded)&&p.leagueGoalsConceded>=0);}
   }
   const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];

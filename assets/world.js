@@ -12,7 +12,6 @@ const selector = document.getElementById("world-season");
 const seasonButtons = [...document.querySelectorAll("[data-world-season-step]")];
 let availableSeasons = [];
 let db, teams, season, view, position = "ALL";
-let worldClassReview, worldClassReview2, worldClassReview3;
 const club = label => teams[normalizeName(label)] || {id:label,name:label};
 const team = label => teamMarkup(club(label), season,{link:true});
 const person = id => db.players[id] || {};
@@ -30,7 +29,7 @@ function loadTeams() {
 }
 
 function loadManagers(target,selectedSeason,options) {
-  import("./manager-world.mjs?v=20261209-tier").then(({mountWorldManagers}) => {
+  import("./manager-world.mjs?v=20261212-final-world").then(({mountWorldManagers}) => {
     if (target.isConnected) return mountWorldManagers(target,selectedSeason,options);
   }).catch(() => { target.textContent = "세계 감독 평가를 불러올 수 없습니다."; }).finally(() => {
     if (target.isConnected) content.setAttribute("aria-busy","false");
@@ -92,13 +91,9 @@ function draw() {
     loadManagers(content.querySelector("[data-world-manager-award]"),season,{awardOnly:true});
     return;
   }
-  const review = worldClassReview?.seasons?.[season] ?? worldClassReview2?.seasons?.[season] ?? worldClassReview3?.seasons?.[season];
-  const classRankings = review?.rankings ?? worldClass.rankings;
-  const className = row => review
-    ? (db.players[row.playerId] ? name(row.playerId) : escape(originalLabel(row.nameOriginal)))
-    : name(row.playerId);
-  const classBorn = row => review ? row.born : person(row.playerId).born;
-  const reviewNotice = review ? '<p class="small muted">독립 평가 단계별 반영 · World Class만 갱신 · Best XI 및 명예의 전당은 기존 자료 유지</p>' : '';
+  const classRankings = worldClass.rankings;
+  const className = row => name(row.playerId);
+  const classBorn = row => person(row.playerId).born;
   const controls = `<div class="pills world-filter" aria-label="포지션 필터">${["ALL",...positions].map(pos =>
     `<button type="button" class="pill ${pos === position ? "active" : ""}" data-world-pos="${pos}" aria-pressed="${pos === position}">${pos === "ALL" ? "전체" : pos}</button>`).join("")}</div>`;
   const groups = (position === "ALL" ? positions : [position]).map(pos => {
@@ -106,17 +101,14 @@ function draw() {
     return !rows.length ? "" : `<section class="panel"><h2>${pos}</h2>${gridTable(["순위","선수","세계 티어","구단","생년월일"],
       rows.map(row => [escape(row.rank),className(row),tierBadge(row.tier),team(row.club),escape(classBorn(row) ?? "—")]),{fixed:true})}</section>`;
   }).join("");
-  showContent(reviewNotice + controls + (groups || '<p class="empty">선정 기록 없음</p>'));
+  showContent(controls + (groups || '<p class="empty">선정 기록 없음</p>'));
 }
 
 try {
   const managerView = new URLSearchParams(location.search).get("view") === "managers";
   // A manager deep link can fetch its data alongside the season selector.
-  if (managerView) import("./manager-world.mjs?v=20261209-tier").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
-  [db, worldClassReview, worldClassReview2, worldClassReview3] = await Promise.all([readJson("./data/world-index.json"),readJson("./data/world-class-review.json").catch(() => null),readJson("./data/world-class-review-2.json").catch(() => null),readJson("./data/world-class-review-3.json").catch(() => null),managerView || loadTeams(),loadEmblems()]);
-  if (worldClassReview?.schema !== "football-archive-world-class-review-v1") worldClassReview = null;
-  if (worldClassReview2?.schema !== "football-archive-world-class-review-v1") worldClassReview2 = null;
-  if (worldClassReview3?.schema !== "football-archive-world-class-review-v1") worldClassReview3 = null;
+  if (managerView) import("./manager-world.mjs?v=20261212-final-world").then(({loadWorldManagerData}) => loadWorldManagerData()).catch(() => {});
+  [db] = await Promise.all([readJson("./data/world-index.json"),managerView || loadTeams(),loadEmblems()]);
   availableSeasons = Object.keys(db.seasons).sort();
   selector.innerHTML = availableSeasons.slice().reverse().map(s => `<option value="${escape(s)}">${escape(s.replace("-","–"))}</option>`).join("");
   selector.addEventListener("change",() => navigate(selector.value,view));

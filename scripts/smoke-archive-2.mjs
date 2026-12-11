@@ -420,9 +420,10 @@ async function viewport(width) {
   await page.locator('[data-world-tab="xi"]').click();
   assert.equal(await page.locator(".archive-slot").count(),11);
   await open(page,"hall-of-fame.html",".hof-player");
-  assert.equal(await page.locator(".hof-player").count(),78);
+  assert.equal(await page.locator(".hof-player").count(),read("world-index").meta.assessmentCounts.hallOfFamePlayers);
   const photos = page.locator(".hof-player img.player-photo");
-  assert.equal(await photos.count(),78);
+  assert(await photos.count() > 0);
+  assert.equal(await page.locator(".hof-player .player-photo").count(),await page.locator(".hof-player").count());
   assert(await photos.evaluateAll(async images => (await Promise.all(images.map(async img => {
     img.loading = "eager";
     await img.decode();

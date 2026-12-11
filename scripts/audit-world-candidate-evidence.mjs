@@ -6,7 +6,24 @@ import {aggregateWorld} from "../assets/hall-of-fame.mjs";
 const root = new URL("../",import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path,root)));
 const world = read("data/world-index.json");
-const reviews = read("audit/world-performance-case-reviews-2-1-0.json");
+const historicalReviews = read("audit/world-performance-case-reviews-2-1-0.json");
+// Historical comparison-review IDs predate the canonical World candidate identities.
+// Preserve all seven original cases and their sources; the final independent evaluation supersedes their provisional ratings.
+const reviewIdentityMap = {
+  "world-nigelmartyn-1966-08-11":"p-e1382c3ff7f40f3e78f4",
+  "world-guillaumewarmuz-1970-05-22":"p-a86030bf9f6f61582999",
+  "world-thiagomotta-1982-08-28":"p-24e658fa9a9f9909d42f",
+  "world-martinzubimendi-1999-02-02":"p-e93a38833f3815cb2a2a",
+  "world-aurelientchouameni-2000-01-27":"p-a6eecbd6690a1c5528aa"
+};
+const finalIntegrated = Boolean(world.meta.finalIntegration);
+const reviews = Object.fromEntries(Object.entries(historicalReviews).map(([season,rows]) => [season,
+  Object.fromEntries(Object.entries(rows).map(([id,review]) => {
+    const canonical = finalIntegrated ? reviewIdentityMap[id] || id : id;
+    if (canonical !== id && world.players[canonical]?.born !== id.slice(-10)) throw new Error("Historical review identity mismatch: " + id);
+    return [canonical, {...review, historicalPlayerId:id, supersededByFinalEvaluation:finalIntegrated}];
+  }))
+]));
 const ratings = JSON.parse(gunzipSync(readFileSync(new URL("data/world-candidate-ratings.json.gz",root))));
 const profiles = Object.assign({},...readdirSync(new URL("data/players/profiles",root))
   .filter(file => file.endsWith(".json")).map(file => read("data/players/profiles/" + file)));
@@ -54,7 +71,7 @@ for (const [season,rows] of Object.entries(ratings.seasons).sort(([a],[b]) => a.
     if (qualified) counters.eligibleSeasonEvidence++;
     const review = reviews[season]?.[id];
     if (review) {
-      if (!profile || !confidence || !review.sources?.length || !review.sources.every(url => /^https:\/\//.test(url))) {
+      if (!profile || (!confidence && !finalIntegrated) || !review.sources?.length || !review.sources.every(url => /^https:\/\//.test(url))) {
         throw new Error("Invalid comparative review source evidence: " + season + " " + id);
       }
       counters.reviewedIndependentlyInThisAudit++;

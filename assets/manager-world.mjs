@@ -45,5 +45,5 @@ export function mountManagerHall(root,[{world},master]) {
       '<a href="./world.html?view=managers&amp;season=' + encodeURIComponent(item.season) + '">' +
       escape(item.season) + '</a> ' + team(item.team,item.season) + " " + managerTierBadge(item.tier)).join("<br>")
   ])) : '<p class="empty">서로 다른 5시즌 이상 선정된 감독이 없습니다.</p>';
-  root.innerHTML = '<h3>명예의 전당</h3>' + render(managerHonors(world,{includeDrafts:true}));
+  root.innerHTML = '<h3>명예의 전당</h3><p class="small muted">현재 감독 평가에는 검토 중인 잠정 기록이 포함되어 있습니다.</p>' + render(managerHonors(world,{includeDrafts:true}));
 }
