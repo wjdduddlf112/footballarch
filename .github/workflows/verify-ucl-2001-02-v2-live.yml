@@ -12,12 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 82fdc9dabe52ea3522bc12da53253a8d417cd618
+          ref: acd8a6a2a7e7d3bcea5778d2ac2b50bfb83dbf55
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate active v2 against published data
         run: |
+          node scripts/verify-uefa-best-xi-completeness.mjs
           for i in $(seq 1 30); do
             if node scripts/verify-ucl-2001-02-v2-status.mjs --live; then exit 0; fi
             sleep 10
