@@ -35,9 +35,22 @@ export function verifyFinalSource(s){
  for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);assert(p);assert.equal(x.actualPosition,p.position);assert.equal(x.displayPosition,x.position);}
  const ed=read("data/manager-assessments.json").editions[eid],md=read("data/managers/"+eid+".json");
  // Preserve the pinned historical manifest; apply the explicitly approved 10-match eligibility supplement (#377).
- const managerExpected=s==="2007-08"?[...m.managers,["m-club-1da07c9719411df2","tottenham","C-",10,false]]:m.managers;
+ const supplements={
+  "2007-08":["m-club-1da07c9719411df2","tottenham","C-",10,false],
+  "2021-22":["m-club-e5f8eaf9613cb28c","tottenham","C+",7,false],
+ };
+ const supplement=supplements[s];
+ const managerExpected=m.managers.map(r=>[...r]);
+ if(supplement){
+  const [id,team,,rank]=supplement;
+  assert(!managerExpected.some(r=>r[0]===id&&r[1]===team));
+  assert(rank>=1&&rank<=managerExpected.length+1);
+  for(const row of managerExpected)if(row[3]>=rank)row[3]++;
+  managerExpected.splice(rank-1,0,supplement);
+  const matches=md.matches.filter(m=>[m.home,m.away].some(t=>t.team===team&&t.managers.includes(id)));
+  assert.equal(matches.length,10);
+ }
  assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),managerExpected);assert.deepEqual(md.evaluations,ed.rankings);
- if(s==="2007-08"){const id="m-club-1da07c9719411df2";const matches=md.matches.filter(m=>[m.home,m.away].some(t=>t.team==="tottenham"&&t.managers.includes(id)));assert.equal(matches.length,10);}
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
  const w=read("data/world-index.json"),top=d.players.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
