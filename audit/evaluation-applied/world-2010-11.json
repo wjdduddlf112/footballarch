@@ -1,0 +1,65 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2010-11",
+  "sourceBranch": "archive-eval/world-2010-11",
+  "sourcePath": "audit/evaluation-inbox/world-2010-11.json",
+  "sourceBlobSha": "f0a15d9169033344654b2aed1c87662f83a86ba9",
+  "sourceCommitSha": "bc73877ec04a2a3b7f344e5b9eafc5b0167f0f62",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "243b82f68bbff4611d942a251ca244bbbdb45bbb",
+  "status": "APPLIED",
+  "limitations": [
+    "압축 world-candidate-ratings.json.gz는 UTF-8 조회 실패; Collection existingWorldRatings 및 world-index로 비교.",
+    "원천별 개별 링크 전수 재열람 또는 경기별 포메이션 재구축은 하지 않음. 실제 확인한 공통 외부 출처와 Collection 기록 및 전문가 판단을 구분.",
+    "국내 11경기 미만 및 일시적 대행은 기존 감독 적격 기준에 따라 제외; 유럽 대회 적격 감독 및 기존 World 보류/미선정 명단 포함.",
+    "포지션은 단일 시즌 역할에 대한 편집적 분류이며 윙백과 세컨드 스트라이커는 가장 가까운 허용 포지션으로 매핑. 일부 멀티포지션의 정확한 선발 빈도 미확인.",
+    "World Cup 보조 증거는 Collection에 연결된 것만 사용; 해당 시즌 연결 없음.",
+    "개별 대회 기존 티어는 산정에 사용하지 않음. 일부 기록이 이적 후 구단에 한정된 경우 시즌 전체 전문적 판단으로 보완."
+  ],
+  "managerCoverage": {
+    "status": "COMPLETE_AFTER_ELIGIBILITY_FILTER",
+    "missing": [],
+    "excluded": [
+      "m-uel-historical-olehluzhnyi"
+    ],
+    "sourceCount": 48,
+    "eligibleCount": 47,
+    "appliedCount": 47,
+    "rankChanges": [
+      {
+        "id": "m-club-0cd8e948df55f6bc",
+        "from": 45,
+        "to": 44
+      },
+      {
+        "id": "m-club-c5c7e10942082e2b",
+        "from": 46,
+        "to": 45
+      },
+      {
+        "id": "m-club-3c642ee6594eb715",
+        "from": 47,
+        "to": 46
+      },
+      {
+        "id": "m-uel-historical-valeriygazzaev",
+        "from": 48,
+        "to": 47
+      }
+    ],
+    "policy": "Keep source tier and reason; remove only IDs absent from current competition manager rankings, compress ranks in original order; if any eligible ID is missing, do not replace World Manager data."
+  },
+  "verificationSummary": {
+    "players": 288,
+    "worldClass": 173,
+    "managers": 47,
+    "bestXi": 11,
+    "bestManager": "m-club-3870b7abfbd3d914",
+    "sourceValues": "player tier/rank exact; XI display normalized; manager ineligible IDs removed with order preserved, or manager data untouched if missing",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}

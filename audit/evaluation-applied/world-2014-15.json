@@ -1,0 +1,53 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2014-15",
+  "sourceBranch": "archive-eval/world-2014-15",
+  "sourcePath": "audit/evaluation-inbox/world-2014-15.json",
+  "sourceBlobSha": "e79a1df48712b8ce570ae3e63ad7c79767ea1c83",
+  "sourceCommitSha": "5f675bea4e7c756c6948fa6d1b0102ef6b4a73a2",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "5991038689190cd787159565576cacc1c0cac7d5",
+  "status": "PARTIAL_APPLIED",
+  "limitations": [
+    "기존 gzip은 base64로 접근했으나 이 실행 환경에서 압축 해제하지 못함. Collection의 existingWorldRatings와 world-index 비교값 사용.",
+    "일부 대회 원천에는 도움·실점·세부 전술 자료가 없고 후보별 공식 경기 로그 전체를 독립 재검증하지 않음. 일반 후보의 판단 근거는 확인된 시즌 기록과 전문가 정성 비교이며, 동일 포지션 내 순서는 판단값.",
+    "월드컵 연결 증거는 보조 근거로만 유지. 해당 시즌 Collection에 있는 7개 클럽 대회 원천 기록 사용.",
+    "감독 적격 범위는 기존 World rankings/notSelected/held에 개별 대회 A- 이상 신규 감독을 합집합으로 추가. 대회 원천 전체의 비적격 감독은 포함하지 않음.",
+    "복수 역할 후보는 주 포지션 정성 판정. Koke는 시즌 좌측 미드필더 역할을 LW 분류로 유지; Cavani는 좌측 공격 역할 유지."
+  ],
+  "managerCoverage": {
+    "status": "HELD_MISSING_EVALUATIONS",
+    "missing": [
+      "m-club-09ed24bf1978051d",
+      "m-club-11fe1de95efd296c",
+      "m-club-285c04315bab2933",
+      "m-club-5df32d8787b852d4",
+      "m-club-864773268b4356a8",
+      "m-club-9f6179830f365c04",
+      "m-club-a2e5ad4310bd6613",
+      "m-club-b8df051bbeb94786",
+      "m-club-c4d65dd0966510cf",
+      "m-club-e185d4710d0d18d2",
+      "m-fjelstul-444"
+    ],
+    "excluded": [],
+    "sourceCount": 31,
+    "eligibleCount": 42,
+    "appliedCount": 0,
+    "rankChanges": [],
+    "policy": "Keep source tier and reason; remove only IDs absent from current competition manager rankings, compress ranks in original order; if any eligible ID is missing, do not replace World Manager data."
+  },
+  "verificationSummary": {
+    "players": 287,
+    "worldClass": 115,
+    "managers": 0,
+    "bestXi": 11,
+    "bestManager": null,
+    "sourceValues": "player tier/rank exact; XI display normalized; manager ineligible IDs removed with order preserved, or manager data untouched if missing",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}
