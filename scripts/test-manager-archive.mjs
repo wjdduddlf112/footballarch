@@ -315,10 +315,15 @@ test("All competition editions and populated world seasons obey manager assessme
       assert(record && record.matches===row.matches && row.sources?.length && !row.tier && !row.rank,key);
       assert(!edition.rankings.some(r=>r.id===row.id && r.team===row.team),key);
       assert(!index.records[row.id].find(r=>r.competition+"-"+r.season===key && r.team===row.team)?.assessment,key);
-      if (domestic) assert(record.matches<=10 && row.category==="short_tenure",key);
+      if (domestic) assert(record.matches<assessments.policy.eligibility.domesticMinimumMatches && row.category==="short_tenure",key);
       else assert(row.category==="temporary_assignment",key);
     }
-    if (domestic) for (const row of edition.rankings) assert(actualRecords.find(r=>r.id===row.id && r.team===row.team)?.matches>10,key);
+    if (domestic) for (const row of edition.rankings) assert(actualRecords.find(r=>r.id===row.id && r.team===row.team)?.matches>=assessments.policy.eligibility.domesticMinimumMatches,key);
+    if (domestic) for (const row of edition.held || []) {
+      const record = actualRecords.find(r=>r.id===row.id && r.team===row.team);
+      assert(record && record.matches>=assessments.policy.eligibility.domesticMinimumMatches && row.sources?.length && !row.tier && !row.rank,key);
+      assert(!edition.rankings.some(r=>r.id===row.id && r.team===row.team),key);
+    }
     for (const record of managerCompetitionRecords(read("managers/"+key+".json")).filter(r=>r.eligible))
       assert(covered.has(record.id+":"+record.team),key+" missing "+record.id+":"+record.team);
     for (const row of edition.rankings) {
