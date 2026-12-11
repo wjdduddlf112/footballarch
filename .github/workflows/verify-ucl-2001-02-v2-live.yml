@@ -1,0 +1,25 @@
+name: Verify UCL 2001-02 v2 on production
+on:
+  push:
+    branches: [verify/ucl-2001-02-v2-live]
+    paths: ['.github/workflows/verify-ucl-2001-02-v2-live.yml']
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 82fdc9dabe52ea3522bc12da53253a8d417cd618
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate active v2 against published data
+        run: |
+          for i in $(seq 1 30); do
+            if node scripts/verify-ucl-2001-02-v2-status.mjs --live; then exit 0; fi
+            sleep 10
+          done
+          exit 1
