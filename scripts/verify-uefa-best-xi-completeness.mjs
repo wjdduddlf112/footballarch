@@ -2,6 +2,7 @@
 // 1999-00 through 2004-05 have strict position/formation checks after 2026-11-14 repair.
 import fs from "node:fs";
 import path from "node:path";
+import {evaluationPaths} from "./evaluation-version.mjs";
 import {expected as auditedSeasons,validateUclAudit} from "./verify-ucl-2008-09-2016-17-audit.mjs";
 const dir="data",files=fs.readdirSync(dir).filter(f=>/^(ucl|uel|uecl)-\d{4}-\d{2}\.json$/.test(f)).sort();
 const exactYears=new Set(["1999-00","2000-01","2001-02","2002-03","2003-04","2004-05"]);
@@ -18,7 +19,7 @@ for(const file of files){
  chk(new Set(xi.map(p=>p.playerId)).size===xi.length,file+": duplicate best XI player IDs");
  for(const pick of xi)chk(idSet.has(pick.playerId),file+": unknown XI player ID "+pick.playerId);
  if(competition==="ucl"&&d.meta?.status==="approved"&&d.meta?.independentFinalEvaluation?.sourceBlobSha){
-  const f=JSON.parse(fs.readFileSync("audit/evaluation-verified-source/ucl-"+season+".json","utf8"));
+  const f=JSON.parse(fs.readFileSync(evaluationPaths("ucl-"+season,d).verified,"utf8"));
   approvedUclSeasons.add(season);
   chk(d.meta.formation===f.formation,file+": final formation");
   chk(JSON.stringify(xi.map(x=>[x.tacticalSlot,x.playerId]))===JSON.stringify(f.xi),file+": exact final XI");
