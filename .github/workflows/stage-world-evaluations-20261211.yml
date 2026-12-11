@@ -47,7 +47,15 @@ jobs:
             }
             assert.deepEqual([...all.map(r=>r.id),...Object.keys(verifiedAliases)].sort(),(entry.independentEvaluation ?'''
           assert s.count(old)==1
-          p.write_text(s.replace(old,new))
+          s=s.replace(old,new)
+          old2='''assert(row.competitions.every(competition => index.records[row.id].some(record =>
+                  record.competition === competition && record.season === year && record.eligible)));'''
+          new2='''const evidenceIds=[row.id,...Object.entries(edition.verifiedSourceAliases||{}).filter(([alias,canonical])=>canonical===row.id).map(([alias])=>alias)];
+                assert(row.competitions.every(competition => evidenceIds.some(id=>index.records[id]?.some(record =>
+                  record.competition === competition && record.season === year && record.eligible))));'''
+          assert s.count(old2)==1
+          s=s.replace(old2,new2)
+          p.write_text(s)
           PY
       - name: Apply and validate World data in isolated working tree
         run: |
