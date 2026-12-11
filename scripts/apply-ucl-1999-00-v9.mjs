@@ -24,8 +24,11 @@ d.players=p.players.map(v=>{
  if(old)assert.equal(old.born,v.born,v.name+' existing DOB');
  if(old)assert.equal(old.club,v.club,v.name+' existing club');
  const priorId=old?oldAlias(v.id):null;
- const existingId=priorId||(matches.size===1?[...matches][0]:null);
- if(matches.size>1&&!priorId)throw Error('Ambiguous exact identity: '+v.name);
+ const verifiedChoices={'ucl-1999-00-sparta-vladimir-labant':'p-45d56d70f24500bbfef7'};
+ const explicit=verifiedChoices[v.id];
+ if(explicit)assert(matches.has(explicit)&&master[explicit]?.born===v.born,'Verified identity choice no longer valid');
+ const existingId=priorId||explicit||(matches.size===1?[...matches][0]:null);
+ if(matches.size>1&&!priorId&&!explicit)throw Error('Ambiguous exact identity: '+v.name);
  const person=profiles.get(existingId);
  if(person)assert.equal(person.born,v.born,v.name+' profile DOB');
  const row={...(old||{}),id:v.id,name:old?.name||person?.nameOriginal||v.name,nameOriginal:old?.nameOriginal||person?.nameOriginal||v.name,nameKo:old?.nameKo||person?.nameKo||v.name,born:v.born,club:v.club,clubId:v.club,clubNameOriginal:old?.clubNameOriginal||clubs.get(v.club)?.nameOriginal||clubs.get(v.club)?.name||v.club,position:v.position,tacticalSlot:v.slot,season,role:old?.role||'candidate_verified_appearance',tier:v.tier,displayTier:v.tier,proposedTier:v.tier,rank:v.rank,review:'approved',candidateStatus:'approved',evaluationStatus:'approved',rankStatus:'independent_final_editorial_order',tierReview:'V9 bounded editorial reassessment',tierReason:v.editorialReview.basis,tierRationale:v.editorialReview.basis,finalEvaluationSource:source,threeSeasonAssessment:{seasons:['1997-98','1998-99','1999-00'],weighting:[10,30,60],review:'bounded_editorial_reassessment',independentUCLThreeSeasonAuditComplete:false,records:v.history,limitations:v.evidenceLimitations},sources:[...new Set([...(old?.sources||[]),source,...p.sources.slice(0,3).map(x=>x.url)])],currentSeasonStatsStatus:'existing verified facts preserved; V9 source data estimates where missing',statsScope:'UEFA Champions League main competition only',verificationStatus:'partially_verified'};
@@ -34,8 +37,13 @@ d.players=p.players.map(v=>{
  if(existingId&&person&&(!old||!priorId)){
   // Reuse canonical names for normalized exact identity. Existing master bindings are never rewritten.
   row.verifiedAliases=[...new Set([...(row.verifiedAliases||[]),v.name])];
+  if(!old&&existingId.startsWith('p-')){
+   const entry=master[existingId]??={nameKo:person.nameKo,nameOriginal:person.nameOriginal,born:person.born,previousIds:[]};
+   assert.equal(entry.born,v.born,'Master binding date mismatch');
+   entry.sourceKeys=[...new Set([...(entry.sourceKeys||[]),key+':'+v.id])];
+  }
  }
- identityAudit.push({id:v.id,existingId:existingId??null,match:priorId?'prior_source_alias':existingId?'exact_name_dob':'new_source_identity'});
+ identityAudit.push({id:v.id,existingId:existingId??null,match:priorId?'prior_source_alias':explicit?'verified_master_choice_existing_same_name_dob_profiles':existingId?'exact_name_dob':'new_source_identity'});
  counts[v.club]=(counts[v.club]||0)+1;const sk=v.club+'/'+v.slot;slotCounts[sk]=(slotCounts[sk]||0)+1;
  return row;
 });
@@ -45,7 +53,7 @@ d.bestXi=p.summary.xi.map(v=>({...oldXi.get(v.id),playerId:v.id,tacticalSlot:v.s
 assert.equal(new Set(d.bestXi.map(v=>v.playerId)).size,11);
 const tierCounts=p.summary.tierCounts;d.meta={...d.meta,candidateCount:324,label:'1999-00 UEFA Champions League · 324명 V9 최종 평가 반영',playerSelectionStatus:'16 clubs; 324 selected candidates, V9 editorial evaluation complete; historical evidence limitations retained',tierProposal:{status:'independent_final_evaluation',candidateCount:324,tierAssigned:324,rankAssigned:324},provisionalTierCounts:tierCounts,independentFinalEvaluation:{status:'complete_bounded_editorial_review',sourceBlobSha:sourceBlob,sourceCommitSha:sourceCommit,evaluated:324,added:254,excluded:0,source},bestXiReview:{...d.meta.bestXiReview,status:'approved',source,sourceBasis:'V9 editorial relative evaluation',caveat:'Historical match-level evidence and exact tactical role limitations retained.',size:11},verification:{...d.meta.verification,playerRosterComplete:false,playerTierValidated:324,playerHistoricalValidationPending:true,playerCandidateCount:324,finalEvaluatedCandidates:324,rankedFinalCandidates:324,provisionalTiers:324,unratedCandidates:0,rankedProvisionalCandidates:324,birthDatesPresent:324,birthDatesMissing:0,bestXiStatus:'approved_V9_editorial'}};
 d.audit={...d.audit,v9:{source,sourceBlob,scope:p.method.completion,boundaryReview:p.candidateBoundaryReview,limitations:p.method.limitations,identityAudit}};
-write(path,d);
+write(path,d);write('data/player-master.json',master);
 const mp='data/managers/'+key+'.json',ap='data/manager-assessments.json',m=read(mp),a=read(ap);const prior=new Map(m.evaluations.map(v=>[v.id,v]));assert.equal(prior.size,18);const managers=p.managers.map(v=>{const old=prior.get(v.id);assert(old&&old.team===v.team);return {...old,tier:v.tier,rank:v.rank,reason:v.reason,bestManager:v.bestManager,status:'approved',finalDecision:true,sources:[...new Set([...(old.sources||[]),source])]}});m.evaluations=managers;a.editions[key]={...a.editions[key],rankings:managers,context:'V9 bounded editorial evaluation; current UCL campaign only, tenure limitations retained.'};write(mp,m);write(ap,a);
 const vp='audit/evaluation-verified-source/'+key+'.json',vf=read(vp),rawHash=createHash('sha256').update(raw).digest('hex');
 for(const [k,v] of Object.entries(vf.fixtures))assert.deepEqual(d[k],v,'Historical fixture drift '+k);
