@@ -1,0 +1,35 @@
+name: Stage UCL 1999-00 V9 integration
+on:
+  push:
+    branches: [apply/ucl-1999-00-v9]
+    paths:
+      - scripts/apply-ucl-1999-00-v9.mjs
+      - .github/workflows/stage-ucl-1999-00-v9.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply pinned source and rebuild derived files
+        run: node scripts/apply-ucl-1999-00-v9.mjs
+      - name: Validate existing checks
+        run: |
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-held-same-date-groups.mjs
+          node scripts/verify-uefa-best-xi-completeness.mjs
+          node scripts/verify-world-integration.mjs
+      - name: Commit validated changes to staging branch only
+        run: |
+          node -e "const fs=require('fs');const f='audit/evaluation-applied/ucl-1999-00-v9.json';const j=JSON.parse(fs.readFileSync(f));j.status='APPLIED';j.verificationSummary.existingTests='stage checks passed';fs.writeFileSync(f,JSON.stringify(j,null,2)+'\n');"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ucl-1999-00.json data/managers data/manager-assessments.json data/world-index.json data/players audit/evaluation-applied/ucl-1999-00-v9.json audit/evaluation-verified-source/ucl-1999-00.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --cached --quiet || git commit -m "Apply UCL 1999-00 V9 324-player evaluation and regenerate indexes"
+          git push origin HEAD:refs/heads/apply/ucl-1999-00-v9
