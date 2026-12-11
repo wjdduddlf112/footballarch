@@ -20,7 +20,7 @@ const method = '<p class="muted small">연장전 스코어는 포함합니다. �
 const sourceLink = (url,text) => /^https:\/\//.test(url || "") ?
   `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(text)}</a>` : escape(text);
 
-function profile(manager,index,world) {
+function profile(manager,index,world,hallOfFameSnapshot) {
   const portrait = manager.portrait;
   const photo = portrait?.image?.startsWith("./assets/") ?
     `<img class="player-photo" src="${escape(portrait.image)}" width="120" height="120" fetchpriority="high" decoding="async" alt="" data-image-fallback="">` :
@@ -47,7 +47,7 @@ function profile(manager,index,world) {
   ]))) : "";
   const ranked = Object.entries(world).flatMap(([season,entry]) => entry.rankings
     .filter(row => row.id === manager.id).map(row => ({...row,season})));
-  const inducted = managerHonors(world,{includeDrafts:true}).find(row => row.id === manager.id);
+  const inducted = (hallOfFameSnapshot?.records ?? managerHonors(world,{includeDrafts:true})).find(row => row.id === manager.id);
   const worldHonors = ranked.length ? panel("World Managers",gridTable(["시즌","구단","티어","순위","수상"],ranked.map(row => [
     escape(row.season),team({...row,teamType:"club"}),managerTierBadge(row.tier),row.rank,
     row.bestManager ? "World Best Manager" : "—"
@@ -188,7 +188,7 @@ Promise.all([loadManagerMaster(),loadManagerDirectory(),comparing || managerId ?
   if (comparing) comparison(managerSearchRows(master,index.records),assessments.world);
   else if (params.has("id")) {
     const records = index.records[managerId];
-    if (Object.hasOwn(master,managerId) && records?.length) profile({id:managerId,...master[managerId],records},index,assessments.world);
+    if (Object.hasOwn(master,managerId) && records?.length) profile({id:managerId,...master[managerId],records},index,assessments.world,assessments.hallOfFameSnapshot);
     else content.innerHTML = '<p class="empty">감독 기록을 찾을 수 없습니다.</p>';
   } else directory(managerSearchRows(master,index.records));
 }).catch(() => { content.innerHTML = '<p class="empty">감독 기록을 불러올 수 없습니다.</p>'; }).finally(() => {

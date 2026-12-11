@@ -39,11 +39,11 @@ export async function mountWorldManagers(root,season,{awardOnly = false} = {}) {
   }
 }
 
-export function mountManagerHall(root,[{world},master]) {
+export function mountManagerHall(root,[{world,hallOfFameSnapshot},master]) {
   const render = rows => rows.length ? gridTable(["감독","선정 시즌 수","S","A+","A","A-","World Best Manager","선정 기록"],rows.map(row => [
     label(master,row.id),row.seasons.length,row.tiers.S,row.tiers["A+"],row.tiers.A,row.tiers["A-"],row.bestManager,row.seasons.map(item =>
       '<a href="./world.html?view=managers&amp;season=' + encodeURIComponent(item.season) + '">' +
       escape(item.season) + '</a> ' + team(item.team,item.season) + " " + managerTierBadge(item.tier)).join("<br>")
   ])) : '<p class="empty">서로 다른 5시즌 이상 선정된 감독이 없습니다.</p>';
-  root.innerHTML = '<h3>명예의 전당</h3>' + render(managerHonors(world,{includeDrafts:true}));
+  root.innerHTML = '<h3>명예의 전당</h3>' + (hallOfFameSnapshot ? '<p class="small muted">기존 명예의 전당 보존 · 전 시즌 독립 평가 완료 후 갱신</p>' : "") + render(hallOfFameSnapshot?.records ?? managerHonors(world,{includeDrafts:true}));
 }

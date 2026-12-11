@@ -122,10 +122,11 @@ test("manager assessments preserve scope, rankings, source citations and indepen
     assert.equal(new Set(edition.rankings.map(row => row.id)).size,edition.rankings.length,year);
     for (const row of edition.rankings) {
       assert(row.competitions.length > 0 && !row.competitions.includes("worldcup"));
-      assert(row.competitions.every(competition => index.records[row.id].some(record =>
-        record.competition === competition && record.season === year && record.eligible)));
+      const evidenceIds=[row.id,...Object.entries(edition.verifiedSourceAliases||{}).filter(([alias,canonical])=>canonical===row.id).map(([alias])=>alias)];
+      assert(row.competitions.every(competition => evidenceIds.some(id=>index.records[id]?.some(record =>
+        record.competition === competition && record.season === year && record.eligible))));
       assert(row.competitions.some(competition => assessments.editions[competition+"-"+year]?.rankings.some(result =>
-        result.id === row.id && tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3)));
+        result.id === row.id && (edition.independentEvaluation ? tierIndex(result.tier) >= 0 : tierIndex(result.tier) >= 0 && tierIndex(result.tier) <= 3))));
     }
   }
   for (const edition of [...Object.values(assessments.editions),...Object.values(assessments.world)]) {
@@ -362,7 +363,16 @@ test("All competition editions and populated world seasons obey manager assessme
       assert(!independentCandidates.has(id)&&record.reason&&record.source?.startsWith("https://"),season+" retained source eligibility "+id);
       assert([...selected,...rejected,...held].some(r=>r.id===id),season+" retained independent record missing");
     }
-    assert.deepEqual(all.map(r=>r.id).sort(),[...independentCandidates,...Object.keys(retained)].sort(),season+" candidate coverage");
+    const verifiedAliases=entry.verifiedSourceAliases||{};
+  for (const [alias,canonical] of Object.entries(verifiedAliases)) {
+    assert.equal(alias,"m-club-4693f3c5138ebd5d");
+    assert.equal(canonical,"m-club-dc08e845475c3ef0");
+    assert(["2021-22","2023-24"].includes(season));
+    assert.equal(managers[alias].born,managers[canonical].born);
+    assert.equal(managers[alias].nameOriginal,managers[canonical].nameOriginal);
+    assert(all.some(r=>r.id===canonical)&&!all.some(r=>r.id===alias));
+  }
+  assert.deepEqual([...all.map(r=>r.id),...Object.keys(verifiedAliases)].sort(),(entry.independentEvaluation ? [...new Set(clubCompetitions.flatMap(c=>(assessments.editions[c+"-"+season]?.rankings||[]).map(r=>r.id)))] : [...independentCandidates,...Object.keys(retained)]).sort(),season+" candidate coverage");
     assert.equal(selected.filter(r=>r.bestManager).length,1,season);
     assert(selected[0].bestManager,season);
     assert(selected.every(r=>top.has(r.tier)),season);

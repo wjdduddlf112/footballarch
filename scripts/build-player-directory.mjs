@@ -17,7 +17,7 @@ const write = (file,value) => writeFileSync(new URL(file, out), JSON.stringify(v
 for (const dir of ["aliases","profiles"]) mkdirSync(new URL(dir,out), {recursive:true});
 
 function buildDirectory() {
-  const world = read("world-index.json"), hall = aggregateWorld(world);
+  const world = read("world-index.json"), hall = world.meta.hallOfFameSnapshot?.result ?? aggregateWorld(world);
   const worldAliases = world.playerAliases || {};
   const profiles = new Map(), known = new Map(), aliases = new Map(), stats = {seasonFiles:0, records:0, withoutBirthDate:0, ambiguous:0};
   const nameOf = p => p.nameOriginal || p.originalName || p.name;
@@ -162,6 +162,7 @@ function buildDirectory() {
     }
   }
 
+  for(const p of profiles.values()) p.hallOfFame = inducted.has(p.id);
   function clubTerms(p) {
     return [...[...p.records,...(p.archivedRecords || [])].flatMap(r => {
       const club = r.competition === "worldcup" ? null : clubFor({id:r.teamId,name:r.team});

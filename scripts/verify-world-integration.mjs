@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {aggregateWorld, worldClassTiers, worldTiers} from '../assets/hall-of-fame.mjs';
+import {aggregateWorld, worldClassTiers, worldTiers, isWorldClassTier} from '../assets/hall-of-fame.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const expected = Array.from({length: 27}, (_, index) => {
@@ -96,8 +96,8 @@ if (base.meta.candidateRatingsFile) {
       assert.ok(Object.hasOwn(grades.players, id) && !ids.has(id), season + ' candidate identity ' + id);
       ids.add(id);
       assert.ok(worldTiers.includes(tier), season + ' candidate tier ' + id);
-      assert.ok(position === null ? rank === null : Number.isInteger(rank) && rank > 0);
-      if (worldClassTiers.includes(tier)) selected.add(id);
+      assert.ok(position === null ? rank === null : (Number.isInteger(rank) && rank > 0) || (entry.independentEvaluation && rank === null && !isWorldClassTier(tier)));
+      if (isWorldClassTier(tier)) selected.add(id);
       if (confidence !== null) {
         assert.ok(['limited', 'moderate'].includes(confidence) && !selected.has(id));
         estimateCount++;
@@ -116,7 +116,7 @@ if (base.meta.candidateRatingsFile) {
   assert.equal(estimates, base.meta.assessmentCounts.comparativeEstimates);
   assert.equal(result.summary.worldClassSeasons, publishedSeasons.length);
   assert.equal(result.summary.bestXiSelections, publishedSeasons.length * 11);
-  assert.equal(result.summary.inducted, base.meta.assessmentCounts.hallOfFamePlayers);
+  assert.equal(base.meta.hallOfFameSnapshot?.result.inducted.length ?? result.summary.inducted, base.meta.assessmentCounts.hallOfFamePlayers);
 }
 console.log(JSON.stringify({publishedSource: report(result)}, null, 2));
 
