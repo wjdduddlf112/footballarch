@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {eligible,normalizeName,normalizeTier,playerStats,validDate} from '../assets/archive.mjs';
+import {evaluationPaths} from './evaluation-version.mjs';
 
 const BASE='67996b44e8c53b33d47828e71ef76ef59867d497';
 const REPO='wjdduddlf112/footballarch';
@@ -79,11 +80,12 @@ async function rawReceipt(receipt){
 }
 const expectedFiles=seasons.flatMap(s=>competitions.filter(c=>c!=='uecl'||s>='2021-22').map(c=>c+'-'+s+'.json')).concat(cupYears.map(y=>'worldcup-'+y+'.json')).sort();
 assert.equal(expectedFiles.length,201);
-assert.deepEqual(files('audit/evaluation-applied'),expectedFiles);
+assert(expectedFiles.every(n=>files('audit/evaluation-applied').includes(n)));
 const checkedRaw=[];
 for(const name of expectedFiles){
-  const receiptPath='audit/evaluation-applied/'+name,sourcePath='data/'+name,verifiedPath='audit/evaluation-verified-source/'+name;
-  const receipt=read(receiptPath),doc=read(sourcePath);
+  const sourcePath='data/'+name,doc=read(sourcePath);
+  const {receipt:receiptPath,verified:verifiedPath}=evaluationPaths(name.slice(0,-5),doc);
+  const receipt=read(receiptPath);
   const competition=receipt.competition,season=String(receipt.season);
   assert.equal(name,competition+'-'+season+'.json');assert.equal(receipt.status,'APPLIED');
   assert.match(receipt.sourceBlobSha,/^[a-f0-9]{40}$/);
