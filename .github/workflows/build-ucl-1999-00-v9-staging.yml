@@ -1,0 +1,35 @@
+name: Build UCL 1999-00 V9 application
+on:
+  push:
+    branches: [archive-apply/ucl-1999-00-v9-build]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify isolated application
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp scripts/apply-ucl-1999-00-v9-staging.mjs /tmp/apply-v9.mjs
+          git fetch origin refs/heads/archive-eval/ucl-1999-00-v2
+          git show 0369cb83679415f854295653c50afdc4c3e4e017:audit/evaluation-inbox/ucl-1999-00.json > /tmp/v9.json
+          git switch -c archive-apply/ucl-1999-00-v9 916dda7c5cfc80b44991a4f9c5179287e8d6f65b
+          cp /tmp/apply-v9.mjs scripts/apply-ucl-1999-00-v9-staging.mjs
+          node scripts/apply-ucl-1999-00-v9-staging.mjs /tmp/v9.json
+          rm scripts/apply-ucl-1999-00-v9-staging.mjs
+          git add data audit
+          git diff --cached --exit-code -- data/world-candidate-ratings.json.gz
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply UCL 1999-00 V9 evaluation and regenerate indexes"
+          git push origin HEAD:refs/heads/archive-apply/ucl-1999-00-v9
