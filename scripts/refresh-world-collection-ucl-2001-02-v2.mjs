@@ -7,7 +7,7 @@ import {evaluationPaths} from './evaluation-version.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8')),write=(p,v)=>writeFileSync(p,JSON.stringify(v)+'\n');
 const sha=p=>execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim();
 const season='2001-02',key='ucl-'+season,path='data/world-collection/'+season+'.json';
-const old=read(path),world=read('data/world-index.json'),redirects=read('data/players/redirects.json'),aliases=Object.assign({},...readdirSync('data/players/aliases').filter(x=>x.endsWith('.json')).map(x=>read('data/players/aliases/'+x))),profiles=Object.assign({},...readdirSync('data/players/profiles').filter(x=>x.endsWith('.json')).map(x=>read('data/players/profiles/'+x)));
+const old=JSON.parse(execFileSync('git',['show','916dda7c5cfc80b44991a4f9c5179287e8d6f65b:'+path],{encoding:'utf8',maxBuffer:20*1024*1024})),world=read('data/world-index.json'),redirects=read('data/players/redirects.json'),aliases=Object.assign({},...readdirSync('data/players/aliases').filter(x=>x.endsWith('.json')).map(x=>read('data/players/aliases/'+x))),profiles=Object.assign({},...readdirSync('data/players/profiles').filter(x=>x.endsWith('.json')).map(x=>read('data/players/profiles/'+x)));
 function resolve(id){const seen=new Set();while(id&&(redirects[id]||world.playerAliases?.[id]?.playerId)){assert(!seen.has(id));seen.add(id);id=redirects[id]||world.playerAliases[id].playerId;}return id;}
 const top=t=>['S','A+','A','A-'].includes(normalizeTier(t));
 const all=new Map(),cups=new Map(),sourceVerification={...old.sourceVerification};
