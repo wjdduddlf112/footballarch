@@ -156,9 +156,42 @@ function readBestXi(season, bestXi, resolve, issues) {
   return selections;
 }
 
+// Induction still requires five seasons; rank by the number of selections at each higher tier first.
+export function compareHallTierCounts(a, b) {
+  const counts = (row, tier) => row.tiers[tier] ?? (tier === 'A0' ? row.tiers.A : 0) ?? 0;
+  for (const tier of worldClassTiers) {
+    const difference = counts(b, tier) - counts(a, tier);
+    if (difference) return difference;
+  }
+  return 0;
+}
+
+export function hallTierCount(tier, count) {
+  const grade = {S:'s', 'A+':'a-plus', A0:'a', A:'a', 'A-':'a-minus'}[tier];
+  const value = Number(count) || 0;
+  return value ? '<span class="tier hof-tier-count tier-grade-' + grade + '">' + value + '</span>' :
+    '<span class="hof-tier-zero">0</span>';
+}
+
+// Native dialog backdrop taps must close even on mobile; internal padding and scroll gestures must not.
+export function bindHallDialog(dialog) {
+  let beganOutside = false;
+  const outside = event => {
+    const r = dialog.getBoundingClientRect();
+    return event.target === dialog &&
+      (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom);
+  };
+  dialog.addEventListener('pointerdown', event => { beganOutside = outside(event); });
+  dialog.addEventListener('pointercancel', () => { beganOutside = false; });
+  dialog.addEventListener('click', event => {
+    if (beganOutside && outside(event) && dialog.open) dialog.close();
+    beganOutside = false;
+  });
+}
+
 export function rankHallRecords(a, b) {
-  return b.worldClassCount - a.worldClassCount ||
-    b.tiers.S - a.tiers.S || b.tiers['A+'] - a.tiers['A+'] || b.tiers.A0 - a.tiers.A0 ||
+  return compareHallTierCounts(a, b) ||
+    b.worldClassCount - a.worldClassCount ||
     b.bestXiCount - a.bestXiCount ||
     a.nameOriginal.localeCompare(b.nameOriginal, 'en', {sensitivity: 'base'}) || a.id.localeCompare(b.id);
 }
@@ -239,7 +272,7 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
   }).sort(rankHallRecords);
   const worldClassPlayers = records.filter(record => record.worldClassCount);
   const inducted = worldClassPlayers.filter(record => record.qualified);
-  const worldClassTop = worldClassPlayers.slice(0, 20);
+  const worldClassTop = [...worldClassPlayers].sort((a, b) => b.worldClassCount - a.worldClassCount || rankHallRecords(a, b)).slice(0, 20);
   const bestXiTop = records.filter(record => record.bestXiCount)
     .sort((a, b) => b.bestXiCount - a.bestXiCount || rankHallRecords(a, b)).slice(0, 20);
   const countBy = (list, property) => list.reduce((counts, record) => {

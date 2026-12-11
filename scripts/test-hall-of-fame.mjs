@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {aggregateWorld, rankHallRecords} from '../assets/hall-of-fame.mjs';
+import {aggregateWorld, rankHallRecords, compareHallTierCounts, hallTierCount, bindHallDialog} from '../assets/hall-of-fame.mjs';
 
 const bio = (nameOriginal, born = '1988-01-20') => ({nameOriginal, nameKo: nameOriginal, born});
 const season = year => `${year}-${String((year + 1) % 100).padStart(2, '0')}`;
@@ -99,7 +99,7 @@ test('separates selected tiers, excluded tiers and unresolved grades', () => {
   assert.ok(aggregateWorld(db).issues.some(issue => issue.code === 'missing_world_class_selection'));
 });
 
-test('default order uses totals, tier counts, XI and original name', () => {
+test('default order uses higher tier counts, then totals, XI and original name', () => {
   const entry = (id, nameOriginal, wc, tiers, bestXiCount) => ({
     id, nameOriginal, worldClassCount: wc, tiers: {S: tiers[0], 'A+': tiers[1], A0: tiers[2]}, bestXiCount,
   });
@@ -109,5 +109,25 @@ test('default order uses totals, tier counts, XI and original name', () => {
     entry('xi', 'Z', 5, [0, 0, 0], 3), entry('z', 'Zulu', 5, [0, 0, 0], 0),
     entry('alex', 'Álex', 5, [0, 0, 0], 0),
   ];
-  assert.deepEqual(entries.reverse().sort(rankHallRecords).map(r => r.id), ['wc', 's', 'a+', 'a0', 'xi', 'alex', 'z']);
+  assert.deepEqual(entries.reverse().sort(rankHallRecords).map(r => r.id), ['s', 'a+', 'a0', 'wc', 'xi', 'alex', 'z']);
+});
+
+test('one S plus four A- outranks five A0, regardless of XI count', () => {
+  const a = {id:'a',nameOriginal:'A',worldClassCount:5,tiers:{S:1,'A+':0,A0:0,'A-':4},bestXiCount:0};
+  const b = {id:'b',nameOriginal:'B',worldClassCount:5,tiers:{S:0,'A+':0,A0:5,'A-':0},bestXiCount:5};
+  assert.ok(rankHallRecords(a,b)<0);
+  assert.ok(compareHallTierCounts({tiers:{S:0,'A+':0,A:2,'A-':3}},{tiers:{S:0,'A+':0,A:1,'A-':4}})<0);
+  assert.match(hallTierCount('S',2),/tier-grade-s">2</);
+  assert.match(hallTierCount('A0',2),/tier-grade-a">2</);
+  assert.match(hallTierCount('A-',0),/hof-tier-zero">0</);
+});
+test('backdrop tap closes, inside click and drag do not', () => {
+  const events = {};
+  const dialog = {open:true, getBoundingClientRect:()=>({left:20,right:300,top:20,bottom:400}),
+    addEventListener:(name,fn)=>events[name]=fn, close(){this.open=false;}};
+  bindHallDialog(dialog);
+  const inside={target:dialog,clientX:50,clientY:50}, outside={target:dialog,clientX:5,clientY:5};
+  events.pointerdown(inside); events.click(inside); assert.equal(dialog.open,true);
+  events.pointerdown(inside); events.click(outside); assert.equal(dialog.open,true);
+  events.pointerdown(outside); events.click(outside); assert.equal(dialog.open,false);
 });
