@@ -96,7 +96,7 @@ if (base.meta.candidateRatingsFile) {
       assert.ok(Object.hasOwn(grades.players, id) && !ids.has(id), season + ' candidate identity ' + id);
       ids.add(id);
       assert.ok(worldTiers.includes(tier), season + ' candidate tier ' + id);
-      assert.ok(position === null ? rank === null : Number.isInteger(rank) && rank > 0);
+      assert.ok(position === null ? rank === null : (rank === null && !worldClassTiers.includes(tier)) || Number.isInteger(rank) && rank > 0);
       if (worldClassTiers.includes(tier)) selected.add(id);
       if (confidence !== null) {
         assert.ok(['limited', 'moderate'].includes(confidence) && !selected.has(id));

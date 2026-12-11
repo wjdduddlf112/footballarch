@@ -136,7 +136,7 @@ try {
     document.getElementById("hall-criterion").textContent = "World Class Manager 누적 5시즌 이상 선정 감독";
     const data = import('./manager-data.mjs?v=20261205-stability').then(({loadManagerAssessments,loadManagerMaster}) =>
       Promise.all([loadManagerAssessments(),loadManagerMaster()]));
-    const [{mountManagerHall},records] = await Promise.all([import('./manager-world.mjs?v=20261209-tier'),data,loadEmblems()]);
+    const [{mountManagerHall},records] = await Promise.all([import('./manager-world.mjs?v=20261212-final-world'),data,loadEmblems()]);
     await mountManagerHall(content,records);
   } else {
     const [archive, clubs] = await Promise.all([
