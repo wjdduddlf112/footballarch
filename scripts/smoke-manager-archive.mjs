@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const expectedWorld2023=JSON.parse(readFileSync(new URL("../data/manager-assessments.json",import.meta.url))).world["2023-24"];
 const {chromium,webkit} = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const engine = process.env.PLAYWRIGHT_ENGINE === "webkit" ? webkit : chromium;
 const browser = await engine.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE});
@@ -133,10 +135,10 @@ try {
     await world.locator("tbody").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
     await world.locator("[data-world-manager-award]").getByRole("link",{name:/Xabi Alonso|사비 알론소/}).waitFor();
     assert.match(await world.locator("[data-world-manager-award] .player-original").innerText(),/사비 알론소/);
-    assert.equal(await world.locator("[data-world-selected] tbody tr").count(),23);
+    assert.equal(await world.locator("[data-world-selected] tbody tr").count(),expectedWorld2023.rankings.length);
     const rejected = world.locator("[data-world-not-selected]");
     assert.equal(await rejected.getAttribute("open"),null);
-    assert.equal(await rejected.locator("tbody tr").count(),13);
+    assert.equal(await rejected.locator("tbody tr").count(),expectedWorld2023.notSelected.length);
     await rejected.locator(":scope > summary").click();
     assert(await rejected.locator("tbody tr").first().isVisible());
     await rejected.locator("tbody tr").first().locator("summary").click();
