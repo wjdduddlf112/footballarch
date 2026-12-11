@@ -1,0 +1,53 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2008-09",
+  "sourceBranch": "archive-eval/world-2008-09",
+  "sourcePath": "audit/evaluation-inbox/world-2008-09.json",
+  "sourceBlobSha": "2d4ee19f2ba19c492c8a0f38e16f8f7a29862c2e",
+  "sourceCommitSha": "1d4584ab35d7d57f97c3c159001064297eba0d7b",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "aaa4bc6871cac420ae2568c95167f4fb6d576664",
+  "status": "PARTIAL_APPLIED",
+  "limitations": [
+    "Collection의 대회별 원천 기록 및 확인된 공통 외부 자료와 전문적 판단에 기반; 모든 선수의 경기별 영상·평점과 모든 감독의 세부 교체는 전수 검증하지 않음.",
+    "압축 기존 평점 파일은 base64 조회 및 blob 확인까지, 압축 해제하지 못함. Collection의 existingWorldRatings를 비교 대상으로 사용.",
+    "일부 후보의 리그 기록은 원천 범위 밖으로 누락되어 있으며 (Robinho, Given, D'Agostino 등) 미확인 수치 생성 없이 정성 판단.",
+    "Misimović Collection 리그 6골과 Bundesliga 공식 회고 7골 불일치; 원천 보존하고 창조적 역할 평가에 반영. Karagounis의 LW 원천과 실제 중앙 공격 역할, Zabaleta의 CM 원천과 풀백 활용은 판단에 의해 수정. Ronaldo의 RW/free-forward 주포지션과 XI LW 분리.",
+    "감독 적격 집합은 기존 World rankings/notSelected/held 및 개별 대회 S~A-의 합집합이며, 월드컵 제외. 원천 전체 지휘 기록과 중복 ID 대조. 개별 대회 비적격 감독은 추가하지 않음."
+  ],
+  "managerCoverage": {
+    "status": "HELD_MISSING_EVALUATIONS",
+    "missing": [
+      "m-bdfutbol-316",
+      "m-club-34fba14154090280",
+      "m-club-630b206aa0acfe91",
+      "m-club-636df809fcb52448",
+      "m-club-71cbef14cf230c08",
+      "m-club-77d65880ec332c35",
+      "m-fjelstul-006",
+      "m-fjelstul-036",
+      "m-fjelstul-218",
+      "m-fjelstul-389",
+      "m-seriea-delio-rossi"
+    ],
+    "excluded": [],
+    "sourceCount": 33,
+    "eligibleCount": 44,
+    "appliedCount": 0,
+    "rankChanges": [],
+    "policy": "Keep source tier and reason; remove only IDs absent from current competition manager rankings, compress ranks in original order; if any eligible ID is missing, do not replace World Manager data."
+  },
+  "verificationSummary": {
+    "players": 312,
+    "worldClass": 152,
+    "managers": 0,
+    "bestXi": 11,
+    "bestManager": null,
+    "sourceValues": "player tier/rank exact; XI display normalized; manager ineligible IDs removed with order preserved, or manager data untouched if missing",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}

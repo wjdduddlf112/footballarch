@@ -1,0 +1,32 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2012-13",
+  "sourceBranch": "archive-eval/world-2012-13",
+  "sourcePath": "audit/evaluation-inbox/world-2012-13.json",
+  "sourceBlobSha": "05e7b8b563813c8917c8fb6184cf2e59f0354c9e",
+  "sourceCommitSha": "716f0492e55ae08d524c63e36f4a1afea9385c90",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "dbcc15c16ebf8f2c1186feab79b696ad17179ba2",
+  "status": "APPLIED",
+  "limitations": [
+    "기존 gzip 파일은 base64로 실제 확보했으나 실행 환경에서 압축 해제하지 못하여 비교는 Collection의 existingWorldRatings와 world-index의 시즌 자료를 사용.",
+    "후보 원천 기록은 시즌 전체 출전 기록이 아니라 대회별 후보 레코드의 범위이므로 누락 출전을 0으로 취급하지 않았음. 모든 선수의 경기별 라인업과 세부 지표를 개별 외부 재검증한 것은 아님.",
+    "시즌 실제 경기력 100%의 독립 정성 판단. 대회 원천 tier/rank는 산정에 사용하지 않음. 자료가 제한된 선수는 confidence limited로 구분하고 임의 평점 미생성.",
+    "기존 감독 원천의 적격 49 ID를 모두 포함; 공동 감독 Hyypiä/Lewandowski 개인 기여의 구분은 불가, 인접 순위는 편집상 정렬.",
+    "David Silva 중앙 창조 역할에 따라 RW에서 CAM으로 변경, 복수 포지션 후보는 리그 비중에 따라 결정; Bale·Aubameyang의 유동적 역할은 기록된 측면을 기준. XI 슬롯과 시즌 주 포지션은 분리.",
+    "해당 시즌에 연결된 월드컵 기록 없음. 외부 자료는 공통 수상·대회 기록 중심으로 확인."
+  ],
+  "verificationSummary": {
+    "players": 286,
+    "worldClass": 112,
+    "managers": 49,
+    "bestXi": 11,
+    "bestManager": "m-club-4ed5b9af43f601d9",
+    "sourceValues": "preserved; XI display slots and tier labels normalized",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}

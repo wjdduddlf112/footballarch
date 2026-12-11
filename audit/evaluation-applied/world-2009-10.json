@@ -1,0 +1,32 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2009-10",
+  "sourceBranch": "archive-eval/world-2009-10",
+  "sourcePath": "audit/evaluation-inbox/world-2009-10.json",
+  "sourceBlobSha": "b97dbddf2618ba81fbd7aedbe1c39b6fcb63f5cc",
+  "sourceCommitSha": "8df69484d05eefde2e726c8e2e71e0ede56683f4",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "355973f582e3c456c0305644484b746c58385c26",
+  "status": "APPLIED",
+  "limitations": [
+    "기존 world-candidate-ratings.json.gz blob 43cccd1299a9fc084888382d950be57e833940bb의 base64 원문은 조회했으나 압축 내용 자체는 해제하지 못함. Collection 내 기존 World rating 참조를 비교에 사용.",
+    "Collection에 없는 후보(예: PFA GK Joe Hart)는 사용자 지시대로 추가하지 않음. 후보군은 전 세계 전체 선수가 아니라 고정 Collection임.",
+    "개인 전 경기 위치 빈도, 수비 상세 지표, 일부 리그 외 선수의 국내 기록과 모든 외부 원천 링크는 별도 직접 검증하지 않음. 원천 JSON 및 Collection의 증거를 이용했으며 외부 직접 확인 링크는 externalVerifiedSources로 분리.",
+    "비월드클래스 일부 선수의 상대적 판단은 개인 칼럼 대신 기록·역할·동시대 상대 비교를 이용한 제한적 신뢰도 판단임. 통계 누락은 0으로 대체하지 않았고 기존 대회 티어 또는 점수 평균을 이용하지 않음.",
+    "감독 후보는 기존 적격 대회 평가와 실제 manager match 파일을 교차 확인한 범위. 월드컵 감독 제외. 원천 파일에 포함된 경기만 감독 실적 집계; 모든 국내 컵 경기의 세부 전술을 전수 조사하지 않음.",
+    "월드컵 기록은 보조 증거이며 참가 여부나 팀 성적 자체로 자동 가감하지 않음. 순위는 전체 후보에 연속 부여하고 World Class 순위는 선정자 부분집합."
+  ],
+  "verificationSummary": {
+    "players": 315,
+    "worldClass": 121,
+    "managers": 49,
+    "bestXi": 11,
+    "bestManager": "m-club-b66b6977e5e3ad7d",
+    "sourceValues": "preserved; XI display slots and tier labels normalized",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}

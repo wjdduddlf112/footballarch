@@ -1,0 +1,75 @@
+name: Stage independent World evaluations against current main
+on:
+  push:
+    branches: [stage/world-all-20261211]
+    paths:
+      - scripts/stage-world-evaluations-20261211.mjs
+      - .github/workflows/stage-world-evaluations-20261211.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve pinned prior staging and evaluation refs
+        run: |
+          git fetch origin '+refs/heads/archive-eval/world-*:refs/remotes/origin/archive-eval/world-*' '+refs/heads/apply/world-evaluations-20261211:refs/remotes/origin/apply/world-evaluations-20261211'
+          test "$(git rev-parse refs/remotes/origin/main)" = "ad92969e7b784949a7bb27d5023d69bbf540cf47"
+      - name: Reuse previous World-only integration code without overwriting later edits
+        run: |
+          base=30ee33b2dc9e95e1ff36692a33065b184bae6f29
+          prior=98247bf3078b9a4d5bd85def583b9846a24de69b
+          for p in assets/hall-of-fame-ui.mjs assets/hall-of-fame.mjs assets/manager-world.mjs assets/managers.mjs scripts/audit-world-candidate-evidence.mjs scripts/build-player-directory.mjs scripts/test-manager-archive.mjs scripts/verify-world-integration.mjs; do
+            git show "$prior:$p" > /tmp/world-theirs
+            git show "$base:$p" > /tmp/world-base
+            git merge-file "$p" /tmp/world-base /tmp/world-theirs
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/test-manager-archive.mjs')
+          s=p.read_text()
+          old='assert.deepEqual(all.map(r=>r.id).sort(),(entry.independentEvaluation ?'
+          new='''const verifiedAliases=entry.verifiedSourceAliases||{};
+            for (const [alias,canonical] of Object.entries(verifiedAliases)) {
+              assert.equal(alias,"m-club-4693f3c5138ebd5d");
+              assert.equal(canonical,"m-club-dc08e845475c3ef0");
+              assert(["2021-22","2023-24"].includes(season));
+              assert.equal(managers[alias].born,managers[canonical].born);
+              assert.equal(managers[alias].nameOriginal,managers[canonical].nameOriginal);
+              assert(all.some(r=>r.id===canonical)&&!all.some(r=>r.id===alias));
+            }
+            assert.deepEqual([...all.map(r=>r.id),...Object.keys(verifiedAliases)].sort(),(entry.independentEvaluation ?'''
+          assert s.count(old)==1
+          s=s.replace(old,new)
+          old2='''assert(row.competitions.every(competition => index.records[row.id].some(record =>
+                  record.competition === competition && record.season === year && record.eligible)));'''
+          new2='''const evidenceIds=[row.id,...Object.entries(edition.verifiedSourceAliases||{}).filter(([alias,canonical])=>canonical===row.id).map(([alias])=>alias)];
+                assert(row.competitions.every(competition => evidenceIds.some(id=>index.records[id]?.some(record =>
+                  record.competition === competition && record.season === year && record.eligible))));'''
+          assert s.count(old2)==1
+          s=s.replace(old2,new2)
+          p.write_text(s)
+          PY
+      - name: Apply and validate World data in isolated working tree
+        run: |
+          node scripts/stage-world-evaluations-20261211.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/verify-world-integration.mjs
+          node scripts/verify-player-integration.mjs
+      - name: Stage only generated and tested changes
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const p="audit/world-evaluation-integration-20261211-rebased.json";const v=JSON.parse(fs.readFileSync(p));v.status="STAGED_TESTED";fs.writeFileSync(p,JSON.stringify(v,null,2)+"\n")'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/hall-of-fame-ui.mjs assets/hall-of-fame.mjs assets/manager-world.mjs assets/managers.mjs scripts/audit-world-candidate-evidence.mjs scripts/build-player-directory.mjs scripts/test-manager-archive.mjs scripts/verify-world-integration.mjs data/world-index.json data/world-candidate-ratings.json.gz data/manager-assessments.json data/players audit/evaluation-applied audit/evaluation-verified-source audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/world-evaluation-integration-20261211-rebased.json
+          git diff --cached --quiet || git commit -m 'Stage verified independent World evaluations without reverting later competition changes'
+          git push origin HEAD:refs/heads/stage/world-all-20261211

@@ -1,0 +1,55 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2006-07",
+  "sourceBranch": "archive-eval/world-2006-07",
+  "sourcePath": "audit/evaluation-inbox/world-2006-07.json",
+  "sourceBlobSha": "4e5093202c42eefdcdd2c6c7492c3ff77ab21454",
+  "sourceCommitSha": "1a824276902f1ccb9ac093043c7e5def5831b989",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "c033f4eb855b34be42368d6b9a13351ba3dce876",
+  "status": "PARTIAL_APPLIED",
+  "limitations": [
+    "기존 gzip blob 43cccd1299a9fc084888382d950be57e833940bb의 base64 접근은 성공, 압축 해제 원문은 미확인. Collection 내 기존값과 world-index 메타를 비교 근거로 사용.",
+    "개별 경기·전술·전문가 평점 전수 독립 재검증을 하지 않았으며 자료는 Collection 원천 기록 및 공통 외부 자료와 축구 전문 정성 판단을 이용. 중하위 후보의 근거는 출전·득점 및 포지션 역할 중심이며 confidence limited 표시.",
+    "포지션별 선발 시간 전수 검증 미실시. 복수 역할과 역할 재분류는 판단이며 Ramos CB/RB 불일치 등 보존.",
+    "기존 기록의 null은 그대로 유지하며 추정 수치 미생성. 리켈메의 보카 등 Collection 외 국내 대회 정량자료 제한.",
+    "감독 원천은 실제 지휘 기록의 기존 귀속을 이용했으며 개별 경기 감독석·전술 재검증 미실시. World 후보 자격을 기존 World 및 대회 A- 이상 합집합으로 해석."
+  ],
+  "managerCoverage": {
+    "status": "HELD_MISSING_EVALUATIONS",
+    "missing": [
+      "m-bundesliga-history-felixmagath",
+      "m-club-2ef183724fd883c1",
+      "m-club-4bdb73a378d56441",
+      "m-club-630b206aa0acfe91",
+      "m-club-ace308a9c9c5a616",
+      "m-dfb-michael-skibbe-1965-08-04",
+      "m-dfb-thomas-doll-1966-04-09",
+      "m-fjelstul-006",
+      "m-fjelstul-170",
+      "m-fjelstul-377",
+      "m-ligue1-history-ricardogomes",
+      "m-seriea-walter-novellino",
+      "m-ucl-historical-jesualdoferreira"
+    ],
+    "excluded": [],
+    "sourceCount": 35,
+    "eligibleCount": 48,
+    "appliedCount": 0,
+    "rankChanges": [],
+    "policy": "Keep source tier and reason; remove only IDs absent from current competition manager rankings, compress ranks in original order; if any eligible ID is missing, do not replace World Manager data."
+  },
+  "verificationSummary": {
+    "players": 354,
+    "worldClass": 210,
+    "managers": 0,
+    "bestXi": 11,
+    "bestManager": null,
+    "sourceValues": "player tier/rank exact; XI display normalized; manager ineligible IDs removed with order preserved, or manager data untouched if missing",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}

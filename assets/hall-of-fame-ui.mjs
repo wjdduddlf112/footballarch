@@ -143,7 +143,8 @@ try {
       readJson('./data/world-index.json'), readJson('./data/players/world-teams.json').catch(() => ({})),loadEmblems(),loadPhotos()
     ]);
     clubIndex = clubs;
-    renderHall(aggregateWorld(archive));
+    renderHall(archive.meta.hallOfFameSnapshot?.result ?? aggregateWorld(archive));
+    if(archive.meta.hallOfFameSnapshot) content.insertAdjacentHTML("afterbegin", '<p class="world-note">기존 명예의 전당 보존 · 전 시즌 독립 평가 완료 후 갱신</p>');
   }
 } catch (error) {
   content.textContent = 'Hall of Fame 기록을 불러올 수 없습니다.';

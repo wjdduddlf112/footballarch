@@ -1,0 +1,38 @@
+name: Stage remaining eligible World player and manager evaluations
+on:
+  push:
+    branches: [stage/world-remainder-20261211]
+    paths:
+      - scripts/stage-world-remainder-20261211.mjs
+      - .github/workflows/stage-world-remainder-20261211.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact source refs
+        run: git fetch origin '+refs/heads/archive-eval/world-*:refs/remotes/origin/archive-eval/world-*' '+refs/heads/apply/world-evaluations-20261211:refs/remotes/origin/apply/world-evaluations-20261211'
+      - name: Apply verified player records and deterministic manager eligibility corrections
+        run: |
+          node scripts/stage-world-remainder-20261211.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node scripts/verify-world-integration.mjs
+          node scripts/verify-player-integration.mjs
+      - name: Stage only tested changes
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const p="audit/world-evaluation-integration-20261211-followup.json";const v=JSON.parse(fs.readFileSync(p));v.status="STAGED_TESTED";fs.writeFileSync(p,JSON.stringify(v,null,2)+"\n")'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/world-index.json data/world-candidate-ratings.json.gz data/manager-assessments.json data/players audit/evaluation-applied audit/evaluation-verified-source audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/world-evaluation-integration-20261211-followup.json
+          git diff --cached --quiet || git commit -m 'Stage six additional verified World player evaluations and three manager eligibility corrections'
+          git push origin HEAD:refs/heads/stage/world-remainder-20261211

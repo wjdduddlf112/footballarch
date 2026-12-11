@@ -1,0 +1,32 @@
+{
+  "schema": "football-archive-applied-v1",
+  "sourceSchema": "football-archive-world-evaluation-v1",
+  "sourceStatus": "COMPLETE",
+  "competition": "world",
+  "season": "2024-25",
+  "sourceBranch": "archive-eval/world-2024-25",
+  "sourcePath": "audit/evaluation-inbox/world-2024-25.json",
+  "sourceBlobSha": "790633ab37a76385fc158c269a5fef18a945b52d",
+  "sourceCommitSha": "e04d75d7816c006299325d21ea613dac1c5919ae",
+  "baseCommitSha": "30ee33b2dc9e95e1ff36692a33065b184bae6f29",
+  "collectionBlobSha": "a41c352ba7062e7dc98d163c128e4d062b1fd471",
+  "status": "APPLIED",
+  "limitations": [
+    "기존 world-candidate-ratings.json.gz UTF-8 접근 실패; Collection의 existingWorldRatings 및 world-index 비교값 이용.",
+    "429명 수동 티어·선정자 순위 판단. 낮은 티어 사유는 포지션 기준과 개인별 원천 기록을 결합한 간략형. 선수별 모든 외부 원문·경기 로그 재검증은 미실시; 원천은 재구성 시 검증된 Collection 수치와 실제 PL 원천 확인에 기반.",
+    "공통 외부 출처는 실제 열람 검색 결과이며 해당 선수의 직접 등재를 보장하지 않음. 출전 포지션은 원천과 축구 지식에 의한 정성 판단, 경기별 포지션 전수 검증 미실시.",
+    "원천 후보에 없는 선수(예: 레인더르스)는 추가하지 않음. 연결된 월드컵만 보조; 별도 클럽 월드컵/다음 시즌 제외.",
+    "감독 원천 8개 대회 matches 및 manager-assessments 적격 ID 합집합 대조. 제외 단기 지휘는 기존 대회 적격 정책 유지. 공동 감독의 기록 제한.",
+    "기존 대회 티어와 World tier를 합산하거나 복사하지 않음. 선정자만 rank 부여, 미선정자는 null."
+  ],
+  "verificationSummary": {
+    "players": 429,
+    "worldClass": 174,
+    "managers": 58,
+    "bestXi": 11,
+    "bestManager": "m-fjelstul-116",
+    "sourceValues": "preserved; XI display slots and tier labels normalized",
+    "hallOfFame": "preserved pending full re-selection",
+    "deployment": "not asserted"
+  }
+}
