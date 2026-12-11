@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {evaluationPaths} from "./evaluation-version.mjs";
+import {verifyUclV2} from "./verify-ucl-2001-02-v2-status.mjs";
 import {expected as auditedSeasons,validateUclAudit} from "./verify-ucl-2008-09-2016-17-audit.mjs";
 const dir="data",files=fs.readdirSync(dir).filter(f=>/^(ucl|uel|uecl)-\d{4}-\d{2}\.json$/.test(f)).sort();
 const exactYears=new Set(["1999-00","2000-01","2001-02","2002-03","2003-04","2004-05"]);
@@ -20,6 +21,7 @@ for(const file of files){
  for(const pick of xi)chk(idSet.has(pick.playerId),file+": unknown XI player ID "+pick.playerId);
  if(competition==="ucl"&&d.meta?.status==="approved"&&d.meta?.independentFinalEvaluation?.sourceBlobSha){
   const f=JSON.parse(fs.readFileSync(evaluationPaths("ucl-"+season,d).verified,"utf8"));
+  if(season==="2001-02"&&d.meta.independentFinalEvaluation.version===2)verifyUclV2();
   approvedUclSeasons.add(season);
   chk(d.meta.formation===f.formation,file+": final formation");
   chk(JSON.stringify(xi.map(x=>[x.tacticalSlot,x.playerId]))===JSON.stringify(f.xi),file+": exact final XI");
