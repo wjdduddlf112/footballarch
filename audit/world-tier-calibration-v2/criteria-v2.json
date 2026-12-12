@@ -1,0 +1,314 @@
+{
+  "schema": "football-archive-world-tier-calibration-criteria-v2",
+  "step": 2,
+  "status": "COMPLETE",
+  "approvalStatus": "PILOT_REFERENCE_ONLY",
+  "baselineCheckpointBlob": "4365d47a89570be465562eb07d72b87df89b4959",
+  "scope": "Fixed World Collection; only World player tier, World Class flag and positional order. No manager or competition edits. Season-only 100%.",
+  "weights": {
+    "performance": 30,
+    "positionRecords": 25,
+    "tacticalContribution": 20,
+    "contemporaryAssessment": 15,
+    "consistencyAvailability": 10
+  },
+  "tiers": {
+    "S": "Exceptional season, credible world-best overall, demonstrably dominant versus elite peers",
+    "A+": "World positional elite, sustained exceptional influence",
+    "A": "Clearly established world-class season",
+    "A-": "Positive evidence of world-level individual performance across meaningful sample, role-specific impact and credible separation from B+",
+    "B+": "High-level season without sufficient positive evidence for world class",
+    "B": "Strong credible major-competition season below B+",
+    "B-": "Good but less sustained contribution",
+    "C+": "Above ordinary candidate level",
+    "C": "Ordinary candidate level",
+    "C-": "Below ordinary level",
+    "D": "Insufficient demonstrated performance"
+  },
+  "allowedTiers": [
+    "S",
+    "A+",
+    "A",
+    "A-",
+    "B+",
+    "B",
+    "B-",
+    "C+",
+    "C",
+    "C-",
+    "D"
+  ],
+  "legacyAliases": {
+    "A0": "A",
+    "B0": "B",
+    "C0": "C"
+  },
+  "worldClassTiers": [
+    "S",
+    "A+",
+    "A",
+    "A-"
+  ],
+  "positions": {
+    "GK": "shot stopping, command, distribution, errors, workload context",
+    "CB": "duels, coverage, buildup, line control and errors",
+    "LB": "left flank defensive reliability, progression, crossing/creation and system context",
+    "RB": "right flank defensive reliability, progression, crossing/creation and system context",
+    "DM": "screening, transitions, pressure resistance, progression, positional discipline",
+    "CM": "tempo, progression, ball recovery, two-way influence and consistency",
+    "CAM": "chance creation, between-line play, pressure resistance, final-third impact",
+    "LW": "left flank creation, dribbles, scoring, off-ball and availability",
+    "RW": "right flank creation, dribbles, scoring, off-ball and availability",
+    "ST": "scoring, chance quality, movement, link play, pressing, sustained contribution"
+  },
+  "gates": [
+    "Compare actual same-season role peers before using historical examples.",
+    "A- requires explicit evidence of world-level performance, enough actual contribution, and distinction from B+; no reputation or team trophy bonus.",
+    "No fixed minutes cutoff; missing values unknown, not zero. Do not extrapolate peaks or award potential.",
+    "Rank all affected position peers before final tier/flag/rank approval; null old rank is not a last place.",
+    "S scarcity checked across positions, especially 2023-24 existing 20 S; no quota.",
+    "One excellent tournament alone is not enough if wider season evidence fails; a strong non-top-five league season can qualify with context and credible international evidence.",
+    "Missing evidence is unknown, not zero; flag confidence and obtain extra sources for material ambiguity instead of automatically downgrading.",
+    "No automatic promotion from competition tier, no quota, no automatic demotion for injury or team outcome.",
+    "Within-position compare role, quality, continuity and individual influence. Rank by tier first, then explicit same-season peer comparison; ties resolved by documented evidence, not career reputation.",
+    "No fabricated numeric scores when evidence is incomplete; weights are qualitative priorities.",
+    "Step 9 cross-season approval remains mandatory before remaining 21 seasons; no main merge or deployment before approval."
+  ],
+  "boundaryCases": [
+    {
+      "season": "2000-01",
+      "playerId": "world-davidbeckham-1975-05-02",
+      "name": "David Beckham",
+      "position": "RW",
+      "oldTier": "A+",
+      "referenceTier": "A+",
+      "reason": "31 league games, 29 starts, 9 goals, 12 assists; season-long creation and UCL contribution; keep alongside Figo/Mendieta, not career reputation.",
+      "evidence": [
+        "https://fbref.com/en/squads/19538871/2000-2001/Manchester-United-Stats",
+        "https://fbref.com/en/squads/19538871/2000-2001/roster/Manchester-United-Roster-Details"
+      ]
+    },
+    {
+      "season": "2000-01",
+      "playerId": "world-filippoinzaghi-1973-08-09",
+      "name": "Filippo Inzaghi",
+      "position": "ST",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "28 league matches, 11 goals; European 5 goals in 6 games are a strong counterargument but overall season less convincing than Crespo, Shevchenko, Chiesa and Hasselbaink. Boundary proposal, not final.",
+      "evidence": [
+        "https://www.transfermarkt.com/serie-a/torschuetzenliste/pokalwettbewerb/IT1/saison_id/2000",
+        "https://en.wikipedia.org/wiki/Filippo_Inzaghi"
+      ]
+    },
+    {
+      "season": "2006-07",
+      "playerId": "world-clarenceseedorf-1976-04-01",
+      "name": "Clarence Seedorf",
+      "position": "CM",
+      "oldTier": "A+",
+      "referenceTier": "A+",
+      "reason": "Sustained elite midfield influence, decisive creation and goals in Bayern and Manchester United knockout games. Keep high tier as performance, not title bonus.",
+      "evidence": [
+        "https://www.uefa.com/uefachampionsleague/news/01c0-0ea8ab2a6b14-08d7e687b0c8-1000--seedorf-sows-seeds-of-success/",
+        "https://www.uefa.com/uefachampionsleague/news/0254-0d7ba0a5ca0e-6cb64bf6356a-1000--rampant-milan-reach-athens-final/"
+      ]
+    },
+    {
+      "season": "2006-07",
+      "playerId": "world-davidbeckham-1975-05-02",
+      "name": "David Beckham",
+      "position": "RW",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "23 league appearances, 14 starts, about 1420 minutes, 3 goals and 7 assists. Late title-race impact and delivery strong; limited season breadth versus Ronaldo, Messi, Joaquín. No automatic minutes cutoff.",
+      "evidence": [
+        "https://fbref.com/en/squads/53a2f082/2006-2007/c12/Real-Madrid-Stats-La-Liga"
+      ]
+    },
+    {
+      "season": "2015-16",
+      "playerId": "p-459420fac157c420498d",
+      "name": "Willian",
+      "position": "RW",
+      "oldTier": "A-",
+      "referenceTier": "A-",
+      "reason": "Chelsea fans and players' player of year, strong set pieces and two-way contribution despite team's weak season. Retain at boundary subject to Hulk/Salah comparison.",
+      "evidence": [
+        "https://www.chelseafc.com/en/news/article/willian-s-chelsea-career-"
+      ]
+    },
+    {
+      "season": "2015-16",
+      "playerId": "p-1058e5941fa48ecfb90a",
+      "name": "Hulk",
+      "position": "RW",
+      "oldTier": "B+",
+      "referenceTier": "A-",
+      "reason": "27 Russian league matches, 17 goals, 16 assists per Opta; 4 UCL goals, 7 full matches and decisive creation documented by UEFA. Stronger combined season evidence than existing B+ suggests; competition strength accounted for, not automatic goal threshold.",
+      "evidence": [
+        "https://theanalyst.com/players/18980/hulk/career",
+        "https://www.statbunker.com/competitions/PlayersGoalsByMonth?club_id=801&comp_id=540",
+        "https://www.uefa.com/uefachampionsleague/news/0227-0e926f78d673-6ecaa20ee9f3-1000/",
+        "https://fbref.com/en/squads/98ce363d/2015-2016/c8/Zenit-Stats-Champions-League"
+      ]
+    },
+    {
+      "season": "2015-16",
+      "playerId": "p-49edb632ea1f7f210fa2",
+      "name": "Olivier Giroud",
+      "position": "ST",
+      "oldTier": "B+",
+      "referenceTier": "B+",
+      "reason": "38 league appearances, 26 starts, 16 goals and 6 assists; significant contribution but long scoring drought and weaker sustained impact than Suárez, Higuaín, Kane and other top strikers.",
+      "evidence": [
+        "https://fbref.com/en/squads/18bb7c10/2015-2016/c9/Arsenal-Stats-Premier-League",
+        "https://statbunker.com/competitions/PlayersGoalsByMonth?club_id=5&comp_id=515"
+      ]
+    },
+    {
+      "season": "2018-19",
+      "playerId": "p-459420fac157c420498d",
+      "name": "Willian",
+      "position": "RW",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "Strong Europa League contributions but league production and consistency below elite RW peers Messi, Salah, Sancho, Ziyech. UEL form alone not sufficient for full season WC.",
+      "evidence": [
+        "https://www.chelseafc.com/en/news/article/europa-league-and-premier-league-stats-in-2018-19",
+        "https://fbref.com/en/squads/cff3d9bb/2018-2019/c19/Chelsea-Stats-Europa-League"
+      ]
+    },
+    {
+      "season": "2018-19",
+      "playerId": "p-49edb632ea1f7f210fa2",
+      "name": "Olivier Giroud",
+      "position": "ST",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "Europa League 11 goals is elite tournament evidence; only 2 league goals and non-regular league starting role limit full-season claim against Jiménez, Ben Yedder, Werner. Retain excellent tournament achievement without transferring its tier.",
+      "evidence": [
+        "https://www.chelseafc.com/en/news/article/europa-league-and-premier-league-stats-in-2018-19"
+      ]
+    },
+    {
+      "season": "2018-19",
+      "playerId": "p-cbe6367b720d2fab837d",
+      "name": "Thomas Partey",
+      "position": "DM",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "32 league appearances, 22 starts, about 2066 minutes, 3 goals and 4 assists; meaningful rotation/starting role, but insufficient demonstrated season-long superiority to Rodri, Fernandinho, Fabinho and Brozović. No injury presumption.",
+      "evidence": [
+        "https://theanalyst.com/players/3786/thomas-partey/career",
+        "https://www.statmuse.com/fc/ask?q=thomas+partey+stats+with+atl%C3%A9tico+madrid"
+      ]
+    },
+    {
+      "season": "2023-24",
+      "playerId": "p-49edb632ea1f7f210fa2",
+      "name": "Olivier Giroud",
+      "position": "ST",
+      "oldTier": "A-",
+      "referenceTier": "A-",
+      "reason": "35 league games, 15 goals and 8 assists; sustained scoring and link play warrant boundary consideration unlike 2018-19. Retain provisionally against Morata, Vlahović and Undav; full ST ordering pending.",
+      "evidence": [
+        "https://theanalyst.com/players/6371/olivier-giroud/career"
+      ]
+    },
+    {
+      "season": "2023-24",
+      "playerId": "p-9d58d8a35103bbc0a3b1",
+      "name": "James Maddison",
+      "position": "CAM",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "28 league matches, 26 starts, 4 goals, 9 assists; creative peak but interrupted season and weaker sustained impact than Ødegaard, Wirtz, Bellingham, Isco. Not an automatic injury penalty.",
+      "evidence": [
+        "https://www.tottenhamhotspur.com/player/172780/james-maddison/biography",
+        "https://theanalyst.com/players/4300/james-maddison/career"
+      ]
+    },
+    {
+      "season": "2023-24",
+      "playerId": "p-a68413cb09a99f5df31d",
+      "name": "Wataru Endo",
+      "position": "DM",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "29 league matches, 20 starts, 1722 minutes; valuable defensive contribution but less sustained influence than Rodri, Rice, Xhaka and Zubimendi.",
+      "evidence": [
+        "https://fbref.com/en/squads/822bd0ba/2023-2024/c9/Liverpool-Stats-Premier-League"
+      ]
+    },
+    {
+      "season": "2025-26",
+      "playerId": "p-fa818177eb847d7f64aa",
+      "name": "Adrien Rabiot",
+      "position": "CM",
+      "oldTier": "A-",
+      "referenceTier": "A-",
+      "reason": "29 league games, 28 starts, 2550 minutes, 6 goals, 4 assists. Consistent two-way contribution supports boundary consideration; compare with Stiller, Tolisso and Tielemans before finalizing.",
+      "evidence": [
+        "https://fbref.com/en/players/8794e251/Adrien-Rabiot",
+        "https://www.legaseriea.it/players/adrien-rabiot/statistics"
+      ]
+    },
+    {
+      "season": "2017-18",
+      "playerId": "p-cbe6367b720d2fab837d",
+      "name": "Thomas Partey",
+      "position": "DM",
+      "oldTier": "A-",
+      "referenceTier": "B+",
+      "reason": "33 league appearances, 28 starts, about 2380 minutes plus European use. Breakthrough season, but world-level role and consistency not as convincingly established as Busquets, Casemiro, Fernandinho and Fabinho. Not a low minutes claim.",
+      "evidence": [
+        "https://www.statmuse.com/fc/ask?q=thomas+partey+stats+with+atl%C3%A9tico+madrid",
+        "https://www.statmuse.com/fc/player/thomas-partey-6210/career-stats"
+      ]
+    },
+    {
+      "season": "2019-20",
+      "playerId": "p-cbe6367b720d2fab837d",
+      "name": "Thomas Partey",
+      "position": "DM",
+      "oldTier": "A",
+      "referenceTier": "A",
+      "reason": "35 league games, 29 starts, about 2550 minutes; strong ball progression, defensive contribution and UCL displays against Liverpool recognized in Premier League analysis. Retain provisionally; A vs A- needs full peer calibration.",
+      "evidence": [
+        "https://www.statmuse.com/fc/ask?q=thomas+partey+stats+with+atl%C3%A9tico+madrid",
+        "https://www.premierleague.com/en/news/1857922"
+      ]
+    },
+    {
+      "season": "2022-23",
+      "playerId": "p-cbe6367b720d2fab837d",
+      "name": "Thomas Partey",
+      "position": "DM",
+      "oldTier": "A-",
+      "referenceTier": "A-",
+      "reason": "33 league games, 28 starts, about 2483 minutes; major midfield role despite late decline. Below Rodri and Rice but sufficient boundary case; not a season lost to injuries.",
+      "evidence": [
+        "https://fbref.com/tiny/SyZ41",
+        "https://fbref.com/en/squads/18bb7c10/2022-2023/all_comps/Arsenal-Stats-All-Competitions"
+      ]
+    },
+    {
+      "season": "2024-25",
+      "playerId": "p-cbe6367b720d2fab837d",
+      "name": "Thomas Partey",
+      "position": "DM",
+      "oldTier": "A-",
+      "referenceTier": "A-",
+      "reason": "35 league games, 2797 minutes, 12 UCL games, 897 minutes, 52 total appearances; ample season availability. Elite competition contribution supports A- provisionally below Vitinha/Caicedo/Gravenberch.",
+      "evidence": [
+        "https://fbref.com/en/squads/18bb7c10/2024-2025/roster/Arsenal-Roster-Details"
+      ]
+    }
+  ],
+  "completionDefinition": "Criteria and reference cases documented; reference tiers are calibration hypotheses, not final player decisions. Each pilot season must independently review every candidate, including unchanged players, and verify identity, tier, flags and ranks.",
+  "limitations": [
+    "Cross-season validation and user approval are step 9, not implied by step 2 completion.",
+    "Reference cases inherited from prior checkpoint; no final rank is implied."
+  ]
+}
