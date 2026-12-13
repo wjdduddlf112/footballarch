@@ -1,0 +1,53 @@
+name: Stage La Liga 2020-23 tier v3 (work branch only)
+on:
+  push:
+    branches: [archive-eval/laliga-tier-v3-2020-21-2022-23]
+    paths:
+      - .github/workflows/stage-laliga-2020-2023-tier-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: laliga-2020-2023-tier-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/laliga-tier-v3-2020-21-2022-23'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate latest main without discarding parallel changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Apply exact reviewed decisions
+        run: node scripts/laliga-2020-2023-tier-v3.mjs --apply
+      - name: Rebuild derived evidence and protect immutable assets
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Verify historical pins and regression tests
+        run: |
+          node scripts/verify-final-laliga-source.mjs 2020-21
+          node scripts/verify-final-laliga-source.mjs 2021-22
+          node scripts/verify-final-laliga-source.mjs 2022-23
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated changes to work branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/laliga-tier-v3-2020-21-2022-23
+          git add data/laliga-2020-21.json data/laliga-2021-22.json data/laliga-2022-23.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/laliga-2020-2023-application.json scripts/verify-final-laliga-source.mjs scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git commit -m "Apply La Liga 2020-23 v3 decisions and synchronize current source eligibility"
+          git push origin HEAD:refs/heads/archive-eval/laliga-tier-v3-2020-21-2022-23
+
