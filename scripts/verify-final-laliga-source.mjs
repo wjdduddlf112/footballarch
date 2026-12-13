@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {hasLaLiga1114V3,verifyLaLiga1114V3,verifyApprovedLaLigaManagerReceipt} from "./laliga-2011-2014-tier-v3.mjs";
 import {hasLaLiga0811V3,verifyLaLiga0811V3} from "./laliga-2008-2011-tier-v3.mjs";
 import {hasLaLiga1417V3,verifyLaLiga1417V3} from "./laliga-2014-2017-tier-v3.mjs";
 import {hasLaLiga9902V3,verifyLaLiga9902V3} from "./laliga-1999-2002-tier-v3.mjs";
@@ -21,7 +22,7 @@ export function verifyFinalSource(s){
  if("birthdatesPopulatedCount" in d.meta)assert.equal(d.meta.birthdatesPopulatedCount,d.players.filter(p=>p.born).length);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(hasLaLiga0811V3(s))verifyLaLiga0811V3(s,m,d);else if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else if(hasLaLiga0811V3(s))verifyLaLiga0811V3(s,m,d);else if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
@@ -43,7 +44,7 @@ export function verifyFinalSource(s){
  const ed=read("data/manager-assessments.json").editions[eid],md=read("data/managers/"+eid+".json");
  // PR #377, merged d31988d570c9b4f0ed74f65df891cbebc2e38e11: the approved 10-match manager rule added Antonio Alvarez at rank 6 in 2009-10 only. Preserve the earlier receipt and apply the exact approved delta.
  const expectedManagers=s==="2009-10"?(()=>{const original=m.managers;assert.equal(original.length,8);assert.deepEqual(original.slice(5).map(r=>[r[0],r[3]]),[["m-laliga-manuel-jimenez",6],["m-bdfutbol-692",7],["m-club-5df32d8787b852d4",8]]);assert(!original.some(r=>r[0]==="m-laliga-antonio-alvarez"));return [...original.slice(0,5),["m-laliga-antonio-alvarez","sevilla","B+",6,false],...original.slice(5).map(([id,team,tier,rank,best])=>[id,team,tier,rank+1,best])];})():m.managers;
- assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),expectedManagers);assert.deepEqual(md.evaluations,ed.rankings);
+ verifyApprovedLaLigaManagerReceipt(s,m,ed,md);assert.deepEqual(md.evaluations,ed.rankings);
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
  const w=read("data/world-index.json"),top=d.players.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
