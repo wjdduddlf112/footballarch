@@ -1,13 +1,14 @@
 {
   "schema": "competition-tier-reclassification-v3",
   "season": "2001-02",
-  "status": "INCOMPLETE_HOLD_AND_RANK_REVIEW",
+  "status": "INCOMPLETE_EVIDENCE_HOLDS",
   "baseCommitSha": "3eb6f7e926ff82310c88c7ba3b89d2cf6cfd7232",
   "sourceBlob": "12fbd2ef910f61d29122686cc182cd379ecb8832",
   "sourceFiles": [
     "audit/premierleague-2001-02-final-evaluation-20261210.txt",
     "audit/PL_1999_2002_FULL_REJUDGMENT_2026-12-07.json",
-    "audit/PL_2001_02_FINAL_EVALUATION_2026-12-08.json"
+    "audit/PL_2001_02_FINAL_EVALUATION_2026-12-08.json",
+    "audit/PL_1999_2002_SECOND_PASS_2026-12-07.json"
   ],
   "weights": {
     "time": [
@@ -24,23 +25,37 @@
     ]
   },
   "notes": [
-    "No new external research or calculated scores. Prior evidence and confidence unchanged.",
-    "New judgments are checkpoint only; rank review, hold resolution and all service writes deferred."
+    "No new external research or calculated scores. Original evidence/confidence untouched.",
+    "Rank proposals ordered by independently adjudicated tiers; original within-tier relative order preserved except recorded comparisons. Held players provisionally retain old tier for ordering only.",
+    "Audit only; no production edits or World changes."
   ],
   "stats": {
     "records": 188,
     "judged": 185,
+    "linked": 0,
     "hold": 3,
     "unchanged": 128,
     "up": 14,
     "down": 43,
     "majorChanges": 15,
     "subChanges": 42,
+    "rankChanges": 51,
     "topAdded": [
       "Graeme Le Saux"
     ],
     "topRemoved": [
       "David Seaman"
+    ],
+    "topInternal": [
+      "Juan Sebastián Verón",
+      "Frank Lampard",
+      "Edwin van der Sar",
+      "Fabien Barthez",
+      "Laurent Robert",
+      "Nolberto Solano",
+      "Sylvain Wiltord",
+      "Ruud van Nistelrooy",
+      "Ole Gunnar Solskjær"
     ]
   },
   "matrix": {
@@ -73,7 +88,8 @@
     "B-": {
       "B-": 8,
       "C+": 11,
-      "B": 4
+      "B": 4,
+      "HOLD": 1
     },
     "C+": {
       "C+": 12,
@@ -85,6 +101,7 @@
       "A+": 1
     },
     "C": {
+      "HOLD": 2,
       "C+": 1
     }
   },
@@ -99,7 +116,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "18선발 2골 2도움, 이전 6골 6도움·5골 8도움의 창조 기여 포함"
+      "reason": "18선발 2골 2도움, 이전 6골 6도움·5골 8도움의 창조 기여 포함",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-final-audit-liverpool-jari-litmanen",
@@ -111,7 +129,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "8선발 21경기 4골, 공격 연결은 있으나 당해 주전 경쟁 하단"
+      "reason": "8선발 21경기 4골, 공격 연결은 있으나 당해 주전 경쟁 하단",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-final-audit-astonvilla-mustapha-hadji",
@@ -123,7 +142,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "17선발 2골과 기존 Coventry 개인 경쟁력, 주전 수준"
+      "reason": "17선발 2골과 기존 Coventry 개인 경쟁력, 주전 수준",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-liverpool-03",
@@ -135,7 +155,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "PFA XI, 38·35·37선발과 수비 조율의 지속"
+      "reason": "PFA XI, 38·35·37선발과 수비 조율의 지속",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-leeds-02",
@@ -147,7 +168,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "PFA XI, 31선발 및 다년 커버와 후방 전개"
+      "reason": "PFA XI, 31선발 및 다년 커버와 후방 전개",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-arsenal-03",
@@ -159,7 +181,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "29선발과 Tottenham부터 이어진 개인 수비력 및 Arsenal 중심 역할"
+      "reason": "29선발과 Tottenham부터 이어진 개인 수비력 및 Arsenal 중심 역할",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-chelsea-03",
@@ -171,7 +194,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "24선발, 직전 34선발 및 수비 중심 평가, 가동 감소"
+      "reason": "24선발, 직전 34선발 및 수비 중심 평가, 가동 감소",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-liverpool-04",
@@ -183,7 +207,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "37선발과 이전 29·32선발, 수비 조직 조합의 지속"
+      "reason": "37선발과 이전 29·32선발, 수비 조직 조합의 지속",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-chelsea-04",
@@ -195,7 +220,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "32선발, 직전 22경기에서 수비 성장, 현재 탑급 하단"
+      "reason": "32선발, 직전 22경기에서 수비 성장, 현재 탑급 하단",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-chelsea-05",
@@ -207,7 +233,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "27선발 30경기와 기존 개인 활약 판단, 이전 가중 자료 제한"
+      "reason": "27선발 30경기와 기존 개인 활약 판단, 이전 가중 자료 제한",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-arsenal-04",
@@ -219,7 +246,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "21선발 및 이전 27·28경기의 수비 주전 영향"
+      "reason": "21선발 및 이전 27·28경기의 수비 주전 영향",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-blackburn-02",
@@ -231,7 +259,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "34선발과 1골 2도움, 직전 1경기 대비 회복"
+      "reason": "34선발과 1골 2도움, 직전 1경기 대비 회복",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-04",
@@ -243,7 +272,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "32선발 1도움, 기존 주전 수비 상위 판단"
+      "reason": "32선발 1도움, 기존 주전 수비 상위 판단",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-newcastle-02",
@@ -255,7 +285,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "33선발 3골, 주전 수비와 공격 기여, 개인 우위 추가 근거 제한"
+      "reason": "33선발 3골, 주전 수비와 공격 기여, 개인 우위 추가 근거 제한",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-leeds-03",
@@ -267,7 +298,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "32선발 및 이전 32·30경기, 수비 유틸리티의 지속"
+      "reason": "32선발 및 이전 32·30경기, 수비 유틸리티의 지속",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-fulham-03",
@@ -279,7 +311,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "32선발 및 이전 14·19경기, 주전 수비 성장"
+      "reason": "32선발 및 이전 14·19경기, 주전 수비 성장",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-fulham-02",
@@ -291,7 +324,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "35선발 수비 고정 기여, 탑급 개인 우위 근거 제한"
+      "reason": "35선발 수비 고정 기여, 탑급 개인 우위 근거 제한",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-fresh-newcastle-03",
@@ -303,7 +337,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "31선발 2골 및 이전 36·27경기, 주전 수비 지속"
+      "reason": "31선발 2골 및 이전 36·27경기, 주전 수비 지속",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-fresh-manutd-03",
@@ -315,7 +350,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "29선발 및 기존 Inter 맥락, 주전 상위이나 현재 탑급 우위 불명"
+      "reason": "29선발 및 기존 Inter 맥락, 주전 상위이나 현재 탑급 우위 불명",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-blackburn-03",
@@ -327,7 +363,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "21선발 22경기, 주전 수비 수준"
+      "reason": "21선발 22경기, 주전 수비 수준",
+      "proposedRank": 19
     },
     {
       "id": "pl-2001-02-fresh-manutd-04",
@@ -339,7 +376,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "15선발로 가동 감소, 직전 PFA XI 수비 기여 포함"
+      "reason": "15선발로 가동 감소, 직전 PFA XI 수비 기여 포함",
+      "proposedRank": 18
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-05",
@@ -351,7 +389,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "30선발 3도움, 직전 12·15경기에서 주전 역할 확대"
+      "reason": "30선발 3도움, 직전 12·15경기에서 주전 역할 확대",
+      "proposedRank": 20
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-03",
@@ -363,7 +402,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "14선발과 전년 33선발, 경쟁력 있는 주전 기여 감소"
+      "reason": "14선발과 전년 33선발, 경쟁력 있는 주전 기여 감소",
+      "proposedRank": 21
     },
     {
       "id": "pl-2001-02-fresh-newcastle-04",
@@ -375,7 +415,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "20선발 28경기, 수비 주전 경쟁"
+      "reason": "20선발 28경기, 수비 주전 경쟁",
+      "proposedRank": 22
     },
     {
       "id": "pl-2001-02-fresh-leeds-04",
@@ -387,7 +428,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "11선발 13경기, 34→14→13경기로 가동·영향 감소"
+      "reason": "11선발 13경기, 34→14→13경기로 가동·영향 감소",
+      "proposedRank": 24
     },
     {
       "id": "pl-2001-02-fresh-arsenal-05",
@@ -399,7 +441,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "10선발, 직전 21·26선발의 수비 영향 포함"
+      "reason": "10선발, 직전 21·26선발의 수비 영향 포함",
+      "proposedRank": 25
     },
     {
       "id": "pl-2001-02-fresh-ipswich-03",
@@ -411,7 +454,9 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "29선발 1골 8도움 및 직전 3골, 세트피스 생산 포함 주전 상위"
+      "reason": "29선발 1골 8도움 및 직전 3골, 세트피스 생산 포함 주전 상위",
+      "rankComparison": "29선발·8도움과 15선발 및 직전 PFA 근거 비교",
+      "proposedRank": 17
     },
     {
       "id": "pl-2001-02-fresh-ipswich-04",
@@ -423,7 +468,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "27선발 1골 1도움, 직전 28경기와 주전 지속"
+      "reason": "27선발 1골 1도움, 직전 28경기와 주전 지속",
+      "proposedRank": 23
     },
     {
       "id": "pl-2001-02-fresh-ipswich-05",
@@ -435,7 +481,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "16선발, 전년 26경기 대비 기여 감소"
+      "reason": "16선발, 전년 26경기 대비 기여 감소",
+      "proposedRank": 26
     },
     {
       "id": "pl-2001-02-final-audit-arsenal-matthew-upson",
@@ -447,7 +494,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "10선발 14경기, 제한적 교대 수비 기여"
+      "reason": "10선발 14경기, 제한적 교대 수비 기여",
+      "proposedRank": 27
     },
     {
       "id": "pl-2001-02-fresh-blackburn-04",
@@ -459,7 +507,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "12선발 19경기, 기존 주전 하단과 제한된 교대 역할"
+      "reason": "12선발 19경기, 기존 주전 하단과 제한된 교대 역할",
+      "proposedRank": 28
     },
     {
       "id": "pl-2001-02-fresh-manutd-05",
@@ -471,7 +520,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "9선발 1골과 이전 3·11경기의 교대 지속"
+      "reason": "9선발 1골과 이전 3·11경기의 교대 지속",
+      "proposedRank": 29
     },
     {
       "id": "pl-2001-02-fresh-fulham-04",
@@ -483,7 +533,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "8선발 10경기, 교대 수비 기여"
+      "reason": "8선발 10경기, 교대 수비 기여",
+      "proposedRank": 30
     },
     {
       "id": "pl-2001-02-fresh-arsenal-09",
@@ -495,7 +546,8 @@
       "major": "S",
       "newTier": "S",
       "status": "JUDGED",
-      "reason": "3시즌 PFA XI와 중원 장악 지속, 35선발의 지배력"
+      "reason": "3시즌 PFA XI와 중원 장악 지속, 35선발의 지배력",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-manutd-13",
@@ -507,7 +559,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "8골 5도움과 직전 9·6골 및 중원 전진의 지속"
+      "reason": "8골 5도움과 직전 9·6골 및 중원 전진의 지속",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-liverpool-09",
@@ -519,7 +572,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "3골 8도움과 전년 7골, 활동량·전진 기여"
+      "reason": "3골 8도움과 전년 7골, 활동량·전진 기여",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-manutd-12",
@@ -531,7 +585,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "24선발 5골 1도움, 기존 개인 상위 평가이나 현재 영향 제한"
+      "reason": "24선발 5골 1도움, 기존 개인 상위 평가이나 현재 영향 제한",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-newcastle-08",
@@ -543,7 +598,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "28선발 4골과 이전 9·5골, 지속적인 중앙 공격 기여"
+      "reason": "28선발 4골과 이전 9·5골, 지속적인 중앙 공격 기여",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-chelsea-11",
@@ -555,7 +611,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "34선발 5골 3도움과 West Ham 두 시즌 7골씩, 중앙 생산 지속"
+      "reason": "34선발 5골 3도움과 West Ham 두 시즌 7골씩, 중앙 생산 지속",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-blackburn-10",
@@ -567,7 +624,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "32선발 3골 3도움, 기존 중앙 조율 상위 평가"
+      "reason": "32선발 3골 3도움, 기존 중앙 조율 상위 평가",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-blackburn-11",
@@ -579,7 +637,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "26선발 7골 5도움, 전진·득점 상위 기여"
+      "reason": "26선발 7골 5도움, 전진·득점 상위 기여",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-ipswich-09",
@@ -591,7 +650,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "38선발 3골 3도움과 직전 3골 5도움, 주전 상위"
+      "reason": "38선발 3골 3도움과 직전 3골 5도움, 주전 상위",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-arsenal-10",
@@ -603,7 +663,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "25선발 무득점 무도움, 이전 4골 1도움과 연결 기여"
+      "reason": "25선발 무득점 무도움, 이전 4골 1도움과 연결 기여",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-newcastle-09",
@@ -615,7 +676,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "15선발 3골 4도움 및 직전 5골 5도움, 가동 감소"
+      "reason": "15선발 3골 4도움 및 직전 5골 5도움, 가동 감소",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-10",
@@ -627,7 +689,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "16선발 3도움과 이전 수비 역할, 중앙 주전 경쟁"
+      "reason": "16선발 3도움과 이전 수비 역할, 중앙 주전 경쟁",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-liverpool-11",
@@ -639,7 +702,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "14선발 4도움, 이전 11·5골 대비 현재 공격 영향 감소"
+      "reason": "14선발 4도움, 이전 11·5골 대비 현재 공격 영향 감소",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-11",
@@ -651,7 +715,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "25선발 2골 3도움, 직전 6골 5도움의 중원 기여"
+      "reason": "25선발 2골 3도움, 직전 6골 5도움의 중원 기여",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-leeds-10",
@@ -663,7 +728,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "20선발 2골 1도움, 3시즌 유사한 주전 기여"
+      "reason": "20선발 2골 1도움, 3시즌 유사한 주전 기여",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-fresh-fulham-08",
@@ -675,7 +741,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "29선발, 이전 35경기 2골 1도움, 중원 주전 수준"
+      "reason": "29선발, 이전 35경기 2골 1도움, 중원 주전 수준",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-fulham-09",
@@ -687,7 +754,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "25선발 30경기 1도움, 주전 경쟁력"
+      "reason": "25선발 30경기 1도움, 주전 경쟁력",
+      "proposedRank": 17
     },
     {
       "id": "pl-2001-02-fresh-chelsea-12",
@@ -699,7 +767,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "16선발 4골, 직전 29경기 2골 3도움, 득점형 중원 경쟁"
+      "reason": "16선발 4골, 직전 29경기 2골 3도움, 득점형 중원 경쟁",
+      "proposedRank": 18
     },
     {
       "id": "pl-2001-02-fresh-arsenal-11",
@@ -711,7 +780,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "13선발 21경기 1골, 제한된 현재 중원 역할"
+      "reason": "13선발 21경기 1골, 제한된 현재 중원 역할",
+      "proposedRank": 20
     },
     {
       "id": "pl-2001-02-fresh-newcastle-10",
@@ -723,7 +793,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "15선발 1골 2도움, 직전 21선발과 현재 역할 감소"
+      "reason": "15선발 1골 2도움, 직전 21선발과 현재 역할 감소",
+      "proposedRank": 21
     },
     {
       "id": "pl-2001-02-final-audit-arsenal-edu-gaspar",
@@ -735,7 +806,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "8선발 14경기 1골, 제한된 중원 교대 기여"
+      "reason": "8선발 14경기 1골, 제한된 중원 교대 기여",
+      "proposedRank": 26
     },
     {
       "id": "pl-2001-02-fresh-ipswich-10",
@@ -747,7 +819,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "16선발 1도움과 직전 32선발 5도움, 역할 감소"
+      "reason": "16선발 1도움과 직전 32선발 5도움, 역할 감소",
+      "proposedRank": 22
     },
     {
       "id": "pl-2001-02-fresh-ipswich-11",
@@ -759,7 +832,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "16선발 3골 2도움, 주전 경쟁 하단"
+      "reason": "16선발 3골 2도움, 주전 경쟁 하단",
+      "proposedRank": 23
     },
     {
       "id": "pl-2001-02-fresh-leeds-12",
@@ -771,7 +845,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "양 구단 21경기와 이전 36·30경기, 주전급 기여"
+      "reason": "양 구단 21경기와 이전 36·30경기, 주전급 기여",
+      "proposedRank": 19
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-12",
@@ -783,7 +858,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "7선발 3골 1도움, 직전 5·4골 및 현재 교대 영향"
+      "reason": "7선발 3골 1도움, 직전 5·4골 및 현재 교대 영향",
+      "proposedRank": 24
     },
     {
       "id": "pl-2001-02-final-audit-blackburn-craig-hignett",
@@ -795,7 +871,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "4선발 20경기 4골, 제한된 교대 득점 기여"
+      "reason": "4선발 20경기 4골, 제한된 교대 득점 기여",
+      "proposedRank": 27
     },
     {
       "id": "pl-2001-02-final-audit-fulham-lee-clark",
@@ -807,7 +884,8 @@
       "major": null,
       "newTier": null,
       "status": "HOLD",
-      "reason": "5선발 9경기 외 구체적 질적 근거 부족, B/C 판단 보류"
+      "reason": "5선발 9경기 외 구체적 질적 근거 부족, B/C 판단 보류",
+      "proposedRank": 25
     },
     {
       "id": "pl-2001-02-final-audit-newcastle-jermaine-jenas",
@@ -819,7 +897,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "6선발 12경기, 초기 교대 중원 기여, 이후 명성 제외"
+      "reason": "6선발 12경기, 초기 교대 중원 기여, 이후 명성 제외",
+      "proposedRank": 28
     },
     {
       "id": "pl-2001-02-fresh-manutd-10",
@@ -831,7 +910,8 @@
       "major": "S",
       "newTier": "S",
       "status": "JUDGED",
-      "reason": "3시즌 PFA XI, 중원 통제·압박과 3골 5도움"
+      "reason": "3시즌 PFA XI, 중원 통제·압박과 3골 5도움",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-liverpool-08",
@@ -843,7 +923,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "31선발 4도움과 이전 28·30경기, 홀딩 기여 지속"
+      "reason": "31선발 4도움과 이전 28·30경기, 홀딩 기여 지속",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-chelsea-09",
@@ -855,7 +936,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "26선발 1골 3도움과 이전 상위 빌드업 기여"
+      "reason": "26선발 1골 3도움과 이전 상위 빌드업 기여",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-09",
@@ -867,7 +949,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "37선발 및 이전 33경기씩, 수비 중원 주전 상위"
+      "reason": "37선발 및 이전 33경기씩, 수비 중원 주전 상위",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-manutd-11",
@@ -879,7 +962,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "20선발 1골 1도움과 다년 수비 중원 기여"
+      "reason": "20선발 1골 1도움과 다년 수비 중원 기여",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-leeds-09",
@@ -891,7 +975,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "16선발에서 가동 감소, 직전 33선발 3골 3도움 반영"
+      "reason": "16선발에서 가동 감소, 직전 33선발 3골 3도움 반영",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-leeds-08",
@@ -903,7 +988,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "30선발 2도움, 이전 16경기씩에서 역할 회복"
+      "reason": "30선발 2도움, 이전 16경기씩에서 역할 회복",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-fulham-07",
@@ -915,7 +1001,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "30선발 3골 1도움, 수비 중원 주전 기여"
+      "reason": "30선발 3골 1도움, 수비 중원 주전 기여",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-blackburn-09",
@@ -927,7 +1014,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "26선발 1골 2도움, 주전 수준의 중원 기여"
+      "reason": "26선발 1골 2도움, 주전 수준의 중원 기여",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-final-audit-arsenal-gilles-grimandi",
@@ -939,7 +1027,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "11선발 26경기, 직전 28선발 수비 유틸과 현재 감소"
+      "reason": "11선발 26경기, 직전 28선발 수비 유틸과 현재 감소",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-final-audit-newcastle-clarence-acuna",
@@ -951,7 +1040,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "10선발 3골, 직전 23선발의 주전 기여 및 현재 제한"
+      "reason": "10선발 3골, 직전 23선발의 주전 기여 및 현재 제한",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-chelsea-10",
@@ -963,7 +1053,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "12선발 20경기, 이전 7선발과 교대 수비 중원 역할"
+      "reason": "12선발 20경기, 이전 7선발과 교대 수비 중원 역할",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-newcastle-01",
@@ -975,7 +1066,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "PFA XI, 38선발의 높은 수비 부담과 골문 기여"
+      "reason": "PFA XI, 38선발의 높은 수비 부담과 골문 기여",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-liverpool-01",
@@ -987,7 +1079,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "35선발 및 동시대 Guardian 결산의 골문 안정 인정"
+      "reason": "35선발 및 동시대 Guardian 결산의 골문 안정 인정",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-fulham-01",
@@ -999,7 +1092,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "37선발과 기존 개인 골키핑 평가, A 상단 우위 근거 제한"
+      "reason": "37선발과 기존 개인 골키핑 평가, A 상단 우위 근거 제한",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-leeds-01",
@@ -1011,7 +1105,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "38경기 18클린시트와 직전 PFA XI 맥락, Given과 차이"
+      "reason": "38경기 18클린시트와 직전 PFA XI 맥락, Given과 차이",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-chelsea-01",
@@ -1023,7 +1118,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "27선발 및 직전 23선발, 기존 상위 골문 기여 평가"
+      "reason": "27선발 및 직전 23선발, 기존 상위 골문 기여 평가",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-manutd-01",
@@ -1035,7 +1131,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "32선발이나 당해 기복, 직전 PFA XI 반영"
+      "reason": "32선발이나 당해 기복, 직전 PFA XI 반영",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-blackburn-01",
@@ -1047,7 +1144,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "36선발 및 기존 골문 상위 판단, 이전 2경기 등 지속성 제한"
+      "reason": "36선발 및 기존 골문 상위 판단, 이전 2경기 등 지속성 제한",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-arsenal-01",
@@ -1059,7 +1157,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "17선발로 감소, 직전 두 시즌 24선발씩, 주전 상위"
+      "reason": "17선발로 감소, 직전 두 시즌 24선발씩, 주전 상위",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-01",
@@ -1071,7 +1170,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "29선발 1골 및 기존 주전 골키핑 평가, 명성 가산 제외"
+      "reason": "29선발 1골 및 기존 주전 골키핑 평가, 명성 가산 제외",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-ipswich-01",
@@ -1083,7 +1183,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "25선발, 기존 골문 주전 기여, 상위권 우위 불명"
+      "reason": "25선발, 기존 골문 주전 기여, 상위권 우위 불명",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-arsenal-02",
@@ -1095,7 +1196,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "12선발과 직전 36선발, 당해 가동 감소"
+      "reason": "12선발과 직전 36선발, 당해 가동 감소",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-02",
@@ -1107,7 +1209,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "9선발과 1999-00 10경기, 골문 교대의 경쟁력"
+      "reason": "9선발과 1999-00 10경기, 골문 교대의 경쟁력",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-chelsea-02",
@@ -1119,7 +1222,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "6선발, 이전 37·15경기에서 역할 감소, 교대 상위"
+      "reason": "6선발, 이전 37·15경기에서 역할 감소, 교대 상위",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-ipswich-02",
@@ -1131,7 +1235,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "13선발, 기존 골문 교대 기여, 주전급 우위 불명"
+      "reason": "13선발, 기존 골문 교대 기여, 주전급 우위 불명",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-fresh-manutd-02",
@@ -1143,7 +1248,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "6선발 7경기, 제한된 골문 교대 기여"
+      "reason": "6선발 7경기, 제한된 골문 교대 기여",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-final-audit-blackburn-alan-kelly",
@@ -1155,7 +1261,8 @@
       "major": null,
       "newTier": null,
       "status": "HOLD",
-      "reason": "2경기 외 개인 경기력 및 가중 근거 부족"
+      "reason": "2경기 외 개인 경기력 및 가중 근거 부족",
+      "proposedRank": 17
     },
     {
       "id": "pl-2001-02-final-audit-fulham-maik-taylor",
@@ -1167,7 +1274,8 @@
       "major": null,
       "newTier": null,
       "status": "HOLD",
-      "reason": "1경기 외 개인 경기력 및 가중 근거 부족"
+      "reason": "1경기 외 개인 경기력 및 가중 근거 부족",
+      "proposedRank": 18
     },
     {
       "id": "pl-2001-02-fresh-liverpool-02",
@@ -1179,7 +1287,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "당해 1경기이나 직전 23경기 기존 기록, 교대 상위"
+      "reason": "당해 1경기이나 직전 23경기 기존 기록, 교대 상위",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-leeds-05",
@@ -1191,7 +1300,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "5골 4도움과 직전 6·7골, 세트피스와 공급 지속, 수비 고려"
+      "reason": "5골 4도움과 직전 6·7골, 세트피스와 공급 지속, 수비 고려",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-liverpool-05",
@@ -1203,7 +1313,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "34선발 7골 3도움, 공격형 측면 탑급 현재 기여"
+      "reason": "34선발 7골 3도움, 공격형 측면 탑급 현재 기여",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-arsenal-06",
@@ -1215,7 +1326,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "29선발 2골 3도움, 측면 수비·공격의 성장과 기존 상위 판단"
+      "reason": "29선발 2골 3도움, 측면 수비·공격의 성장과 기존 상위 판단",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-manutd-06",
@@ -1227,7 +1339,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "31선발 5도움과 이전 31·30경기, 측면 탑급 하단"
+      "reason": "31선발 5도움과 이전 31·30경기, 측면 탑급 하단",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-chelsea-07",
@@ -1239,7 +1352,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "26선발 7도움, 측면 공급의 탑급 현재 영향, 과거 가동 제한"
+      "reason": "26선발 7도움, 측면 공급의 탑급 현재 영향, 과거 가동 제한",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-ipswich-06",
@@ -1251,7 +1365,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "38선발 1골 1도움, 주전 수비 상위"
+      "reason": "38선발 1골 1도움, 주전 수비 상위",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-fulham-05",
@@ -1263,7 +1378,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "34선발 3도움, 주전 측면 기여 상위"
+      "reason": "34선발 3도움, 주전 측면 기여 상위",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-06",
@@ -1275,7 +1391,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "23선발 1도움 및 이전 32·36경기, 주전 영향 감소"
+      "reason": "23선발 1도움 및 이전 32·36경기, 주전 영향 감소",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-chelsea-06",
@@ -1287,7 +1404,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "18선발 1도움 및 직전 5도움, 주전 경쟁력"
+      "reason": "18선발 1도움 및 직전 5도움, 주전 경쟁력",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-manutd-07",
@@ -1299,7 +1417,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "10선발, 직전 25·21경기의 공수 기여 반영"
+      "reason": "10선발, 직전 25·21경기의 공수 기여 반영",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-blackburn-05",
@@ -1311,7 +1430,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "23선발 1도움, 주전 측면 기여"
+      "reason": "23선발 1도움, 주전 측면 기여",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-newcastle-05",
@@ -1323,7 +1443,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "26선발 1골 4도움, 공격·수비 주전 기여"
+      "reason": "26선발 1골 4도움, 공격·수비 주전 기여",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-ipswich-07",
@@ -1335,7 +1456,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "22선발 2골 2도움과 전년 35경기 3도움, 주전 경쟁"
+      "reason": "22선발 2골 2도움과 전년 35경기 3도움, 주전 경쟁",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-blackburn-06",
@@ -1347,7 +1469,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "14선발 20경기, 주전 경쟁 하단"
+      "reason": "14선발 20경기, 주전 경쟁 하단",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-07",
@@ -1359,7 +1482,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "17선발 3도움, 전년 3경기에서 성장한 주전 경쟁"
+      "reason": "17선발 3도움, 전년 3경기에서 성장한 주전 경쟁",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-fresh-newcastle-06",
@@ -1371,7 +1495,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "4선발 16경기 3골, 교대 공격 기여 우수"
+      "reason": "4선발 16경기 3골, 교대 공격 기여 우수",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-final-audit-fulham-jon-harley",
@@ -1383,7 +1508,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "5선발 10경기, 제한된 교대 측면 수비 역할"
+      "reason": "5선발 10경기, 제한된 교대 측면 수비 역할",
+      "proposedRank": 17
     },
     {
       "id": "pl-2001-02-fresh-arsenal-12",
@@ -1395,7 +1521,8 @@
       "major": "S",
       "newTier": "S",
       "status": "JUDGED",
-      "reason": "FWA 및 PFA XI, 9골 15도움과 부상 전 공격 조율의 압도적 영향"
+      "reason": "FWA 및 PFA XI, 9골 15도움과 부상 전 공격 조율의 압도적 영향",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-manutd-14",
@@ -1407,7 +1534,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "PFA XI, 7골 12도움과 직전 12·8도움, 제한 가동 포함"
+      "reason": "PFA XI, 7골 12도움과 직전 12·8도움, 제한 가동 포함",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-newcastle-11",
@@ -1419,7 +1547,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "8골 11도움의 측면 전진·킥, 동시대 기존 평가의 상위 창조 기여"
+      "reason": "8골 11도움의 측면 전진·킥, 동시대 기존 평가의 상위 창조 기여",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-blackburn-12",
@@ -1431,7 +1560,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "구단 시즌 최우수와 7골 6도움, 동시대 경기 평가"
+      "reason": "구단 시즌 최우수와 7골 6도움, 동시대 경기 평가",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-leeds-13",
@@ -1443,7 +1573,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "8골 3도움과 이전 10골 및 부상기 2골, 공격 회복"
+      "reason": "8골 3도움과 이전 10골 및 부상기 2골, 공격 회복",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-liverpool-12",
@@ -1455,7 +1586,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "12선발 1골 2도움과 이전 9·2골, 현재 창조 영향 감소"
+      "reason": "12선발 1골 2도움과 이전 9·2골, 현재 창조 영향 감소",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-fulham-10",
@@ -1467,7 +1599,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "15선발 1골 1도움, 기존 주전 경쟁력이나 공격 생산 제한"
+      "reason": "15선발 1골 1도움, 기존 주전 경쟁력이나 공격 생산 제한",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-final-audit-astonvilla-hassan-kachloul",
@@ -1479,7 +1612,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "17선발 2골, 기존 측면 주전 기여"
+      "reason": "17선발 2골, 기존 측면 주전 기여",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-chelsea-13",
@@ -1491,7 +1625,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "13선발 3골 2도움, 측면 주전 경쟁"
+      "reason": "13선발 3골 2도움, 측면 주전 경쟁",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-ipswich-12",
@@ -1503,7 +1638,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "18선발 1골 4도움 및 직전 6골, 측면 주전 경쟁"
+      "reason": "18선발 1골 4도움 및 직전 6골, 측면 주전 경쟁",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-final-audit-manutd-quinton-fortune",
@@ -1515,7 +1651,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "8선발 14경기 1골, 제한된 교대 공격 기여"
+      "reason": "8선발 14경기 1골, 제한된 교대 공격 기여",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-final-audit-blackburn-alan-mahon",
@@ -1527,7 +1664,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "10선발 13경기 1골, 측면 교대 수준"
+      "reason": "10선발 13경기 1골, 측면 교대 수준",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-leeds-14",
@@ -1539,7 +1677,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "4선발 13경기 1도움 및 이전 20·17경기, 역할 축소"
+      "reason": "4선발 13경기 1도움 및 이전 20·17경기, 역할 축소",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-fulham-06",
@@ -1551,7 +1690,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "전 경기 선발 PFA XI 및 동시대 풀백 기량 인정"
+      "reason": "전 경기 선발 PFA XI 및 동시대 풀백 기량 인정",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-manutd-08",
@@ -1563,7 +1703,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "31선발 3도움 및 기존 다년 수비 평가, 탑급 지속"
+      "reason": "31선발 3도움 및 기존 다년 수비 평가, 탑급 지속",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-liverpool-06",
@@ -1575,7 +1716,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "33선발 및 이전 36·34경기, 측면 수비 안정"
+      "reason": "33선발 및 이전 36·34경기, 측면 수비 안정",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-arsenal-07",
@@ -1587,7 +1729,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "27선발 2골, 기존 측면 전술 기여와 주전 정착"
+      "reason": "27선발 2골, 기존 측면 전술 기여와 주전 정착",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-chelsea-08",
@@ -1599,7 +1742,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "35선발 2골과 전년 31경기 3도움, 주전 상위"
+      "reason": "35선발 2골과 전년 31경기 3도움, 주전 상위",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-newcastle-07",
@@ -1611,7 +1755,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "34선발 4도움 및 전년 35경기, 공수 주전 기여 상위"
+      "reason": "34선발 4도움 및 전년 35경기, 공수 주전 기여 상위",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-leeds-06",
@@ -1623,7 +1768,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "28선발 1골 2도움과 앞선 17·23경기, 주전 성장"
+      "reason": "28선발 1골 2도움과 앞선 17·23경기, 주전 성장",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-blackburn-07",
@@ -1635,7 +1781,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "31선발 1골 1도움, 측면 주전 상위 기존 판단"
+      "reason": "31선발 1골 1도움, 측면 주전 상위 기존 판단",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-leeds-07",
@@ -1647,7 +1794,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "19선발 3도움과 이전 측면 수비 기여, 당해 가동 감소"
+      "reason": "19선발 3도움과 이전 측면 수비 기여, 당해 가동 감소",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-manutd-09",
@@ -1659,7 +1807,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "21선발 2골 및 이전 29경기씩, 수비 유틸 상위"
+      "reason": "21선발 2골 및 이전 29경기씩, 수비 유틸 상위",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-08",
@@ -1671,7 +1820,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "30선발 및 이전 28·19경기, 주전 기여 회복"
+      "reason": "30선발 및 이전 28·19경기, 주전 기여 회복",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-arsenal-08",
@@ -1683,7 +1833,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "15선발 1도움과 이전 21·19경기, 주전 경쟁"
+      "reason": "15선발 1도움과 이전 21·19경기, 주전 경쟁",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-ipswich-08",
@@ -1695,7 +1846,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "30선발 및 다년 33·34경기, 수비 주전 지속"
+      "reason": "30선발 및 다년 33·34경기, 수비 주전 지속",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-liverpool-07",
@@ -1707,7 +1859,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "두 구단 합산 22경기 1골 2도움, 주전 경쟁력"
+      "reason": "두 구단 합산 22경기 1골 2도움, 주전 경쟁력",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-final-audit-ipswich-fabian-wilnis",
@@ -1719,7 +1872,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "6선발 14경기와 직전 측면 주전 경험, 현재 교대 영향 제한"
+      "reason": "6선발 14경기와 직전 측면 주전 경험, 현재 교대 영향 제한",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-fresh-blackburn-08",
@@ -1731,7 +1885,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "10선발과 전전년 1경기, 제한 교대 수비"
+      "reason": "10선발과 전전년 1경기, 제한 교대 수비",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-manutd-15",
@@ -1743,7 +1898,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "11골 8도움과 이전 15·12도움, 당해 가동 감소로 S와 구분"
+      "reason": "11골 8도움과 이전 15·12도움, 당해 가동 감소로 S와 구분",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-arsenal-13",
@@ -1755,7 +1911,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "리그 올해의 선수·12골 4도움, 침투와 좌측 이동 영향"
+      "reason": "리그 올해의 선수·12골 4도움, 침투와 좌측 이동 영향",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-newcastle-12",
@@ -1767,7 +1924,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "37선발 7골 9도움 및 이전 15·10도움, 반복적 측면 창조 우위"
+      "reason": "37선발 7골 9도움 및 이전 15·10도움, 반복적 측면 창조 우위",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-liverpool-10",
@@ -1779,7 +1937,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "31선발 6골 8도움, 전년 4골 3도움 대비 창조적 상위 성장"
+      "reason": "31선발 6골 8도움, 전년 4골 3도움 대비 창조적 상위 성장",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-leeds-11",
@@ -1791,7 +1950,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "24선발 5골 5도움과 직전 9골 5도움, 전진 기여"
+      "reason": "24선발 5골 5도움과 직전 9골 5도움, 전진 기여",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-fulham-11",
@@ -1803,7 +1963,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "8골 8도움 및 동시대 Fulham 평가, 현재 공격 탑급 하단"
+      "reason": "8골 8도움 및 동시대 Fulham 평가, 현재 공격 탑급 하단",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-arsenal-14",
@@ -1815,7 +1976,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "10골 7도움과 직전 8골 5도움, 공격 기여 상위"
+      "reason": "10골 7도움과 직전 8골 5도움, 공격 기여 상위",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-blackburn-13",
@@ -1827,7 +1989,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "21선발 2골 4도움, 측면 주전 경쟁"
+      "reason": "21선발 2골 4도움, 측면 주전 경쟁",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-chelsea-14",
@@ -1839,7 +2002,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "18선발 1골 2도움과 직전 8선발 2골, 주전 경쟁"
+      "reason": "18선발 1골 2도움과 직전 8선발 2골, 주전 경쟁",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-liverpool-13",
@@ -1851,7 +2015,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "13선발 4골 6도움 및 전년 9도움, 창조적 주전 상위"
+      "reason": "13선발 4골 6도움 및 전년 9도움, 창조적 주전 상위",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-14",
@@ -1863,7 +2028,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "14선발 1골 4도움, 직전 33선발 2골 2도움, 주전 경쟁"
+      "reason": "14선발 1골 4도움, 직전 33선발 2골 2도움, 주전 경쟁",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-chelsea-15",
@@ -1875,7 +2041,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "11선발 3도움, 제한된 측면 가동"
+      "reason": "11선발 3도움, 제한된 측면 가동",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-ipswich-14",
@@ -1887,7 +2054,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "21선발 6골 2도움, 경쟁력 있는 측면 득점 기여"
+      "reason": "21선발 6골 2도움, 경쟁력 있는 측면 득점 기여",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-ipswich-13",
@@ -1899,7 +2067,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "24선발 1골, 전년 2골 3도움보다 공격 영향 감소"
+      "reason": "24선발 1골, 전년 2골 3도움보다 공격 영향 감소",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-final-audit-fulham-bjarne-goldbaek",
@@ -1911,7 +2080,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "8선발 13경기 1골, 기존 주전 하단의 제한 가동"
+      "reason": "8선발 13경기 1골, 기존 주전 하단의 제한 가동",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-final-audit-manutd-luke-chadwick",
@@ -1923,7 +2093,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "5선발 8경기 무득점, 제한 측면 교대"
+      "reason": "5선발 8경기 무득점, 제한 측면 교대",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-arsenal-15",
@@ -1935,7 +2106,8 @@
       "major": "S",
       "newTier": "S",
       "status": "JUDGED",
-      "reason": "골든부트·Opta 시즌 최우수, 24골 5도움과 17골 두 시즌"
+      "reason": "골든부트·Opta 시즌 최우수, 24골 5도움과 17골 두 시즌",
+      "proposedRank": 1
     },
     {
       "id": "pl-2001-02-fresh-chelsea-16",
@@ -1947,7 +2119,8 @@
       "major": "S",
       "newTier": "S",
       "status": "JUDGED",
-      "reason": "연속 23골 및 9·6도움, 공격 마무리·연계의 지속적 최정상"
+      "reason": "연속 23골 및 9·6도움, 공격 마무리·연계의 지속적 최정상",
+      "proposedRank": 2
     },
     {
       "id": "pl-2001-02-fresh-manutd-16",
@@ -1959,7 +2132,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "PFA 올해의 선수 23골 4도움, 직전 부상 및 공격 상위군 경쟁 감안"
+      "reason": "PFA 올해의 선수 23골 4도움, 직전 부상 및 공격 상위군 경쟁 감안",
+      "proposedRank": 3
     },
     {
       "id": "pl-2001-02-fresh-liverpool-14",
@@ -1971,7 +2145,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "19골 및 이전 11·16골, 제한 가동에도 득점 지속"
+      "reason": "19골 및 이전 11·16골, 제한 가동에도 득점 지속",
+      "proposedRank": 4
     },
     {
       "id": "pl-2001-02-fresh-newcastle-13",
@@ -1983,7 +2158,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "23골 4도움과 전전년 23골 7도움, 직전 부상 감점"
+      "reason": "23골 4도움과 전전년 23골 7도움, 직전 부상 감점",
+      "proposedRank": 5
     },
     {
       "id": "pl-2001-02-fresh-manutd-17",
@@ -1995,7 +2171,8 @@
       "major": "A",
       "newTier": "A+",
       "status": "JUDGED",
-      "reason": "17골 9도움 및 12·10골의 높은 움직임·연계·효율"
+      "reason": "17골 9도움 및 12·10골의 높은 움직임·연계·효율",
+      "proposedRank": 6
     },
     {
       "id": "pl-2001-02-fresh-arsenal-16",
@@ -2007,7 +2184,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "9골 12도움 및 기존 연계 창조력, 직전 3골 3도움 반영"
+      "reason": "9골 12도움 및 기존 연계 창조력, 직전 3골 3도움 반영",
+      "proposedRank": 7
     },
     {
       "id": "pl-2001-02-fresh-chelsea-17",
@@ -2019,7 +2197,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "14골 6도움 및 Hasselbaink와 상호 보완, 직전 PL 기여"
+      "reason": "14골 6도움 및 Hasselbaink와 상호 보완, 직전 PL 기여",
+      "proposedRank": 8
     },
     {
       "id": "pl-2001-02-fresh-newcastle-14",
@@ -2031,7 +2210,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "PFA 신인상, 속도·Shearer와 상호보완, 기록 공급자 차이 유지"
+      "reason": "PFA 신인상, 속도·Shearer와 상호보완, 기록 공급자 차이 유지",
+      "proposedRank": 9
     },
     {
       "id": "pl-2001-02-fresh-leeds-16",
@@ -2043,7 +2223,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "두 구단 합산 15골 4도움, 직전 8골에서 공격 영향 회복"
+      "reason": "두 구단 합산 15골 4도움, 직전 8골에서 공격 영향 회복",
+      "proposedRank": 10
     },
     {
       "id": "pl-2001-02-fresh-blackburn-15",
@@ -2055,7 +2236,8 @@
       "major": "A",
       "newTier": "A",
       "status": "JUDGED",
-      "reason": "두 구단 합산 13골 5도움 및 이전 19·9골, 득점 기여 지속"
+      "reason": "두 구단 합산 13골 5도움 및 이전 19·9골, 득점 기여 지속",
+      "proposedRank": 11
     },
     {
       "id": "pl-2001-02-fresh-leeds-15",
@@ -2067,7 +2249,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "11골 7도움 및 전년 17골 4도움, 포스트플레이·연계"
+      "reason": "11골 7도움 및 전년 17골 4도움, 포스트플레이·연계",
+      "proposedRank": 12
     },
     {
       "id": "pl-2001-02-fresh-liverpool-15",
@@ -2079,7 +2262,8 @@
       "major": "A",
       "newTier": "A-",
       "status": "JUDGED",
-      "reason": "9골 7도움과 전년 14골, 전방 연결과 다년 기여"
+      "reason": "9골 7도움과 전년 14골, 전방 연결과 다년 기여",
+      "proposedRank": 13
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-15",
@@ -2091,7 +2275,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "12골 3도움, 직전 1골에서 회복한 주전 상위"
+      "reason": "12골 3도움, 직전 1골에서 회복한 주전 상위",
+      "proposedRank": 14
     },
     {
       "id": "pl-2001-02-fresh-astonvilla-16",
@@ -2103,7 +2288,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "12골 2도움 및 이전 0·4골, 현재 공격 성장"
+      "reason": "12골 2도움 및 이전 0·4골, 현재 공격 성장",
+      "proposedRank": 15
     },
     {
       "id": "pl-2001-02-fresh-blackburn-14",
@@ -2115,7 +2301,8 @@
       "major": "B",
       "newTier": "B+",
       "status": "JUDGED",
-      "reason": "34선발 10골 5도움, 전방 주전 상위"
+      "reason": "34선발 10골 5도움, 전방 주전 상위",
+      "proposedRank": 16
     },
     {
       "id": "pl-2001-02-fresh-fulham-12",
@@ -2127,7 +2314,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "28선발 8골 1도움, 경쟁력 있는 주전 공격 기여"
+      "reason": "28선발 8골 1도움, 경쟁력 있는 주전 공격 기여",
+      "proposedRank": 17
     },
     {
       "id": "pl-2001-02-fresh-chelsea-18",
@@ -2139,7 +2327,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "3골 4도움 및 직전 9골 4도움, 현재 창조 영향 감소"
+      "reason": "3골 4도움 및 직전 9골 4도움, 현재 창조 영향 감소",
+      "proposedRank": 18
     },
     {
       "id": "pl-2001-02-fresh-leeds-17",
@@ -2151,7 +2340,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "19선발 4골 3도움과 직전 11골 6도움, 현재 주전 경쟁"
+      "reason": "19선발 4골 3도움과 직전 11골 6도움, 현재 주전 경쟁",
+      "proposedRank": 19
     },
     {
       "id": "pl-2001-02-final-audit-leeds-robbie-keane",
@@ -2163,7 +2353,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "16선발 25경기 3골, 이전 득점 효율 대비 현재 감소"
+      "reason": "16선발 25경기 3골, 이전 득점 효율 대비 현재 감소",
+      "proposedRank": 20
     },
     {
       "id": "pl-2001-02-fresh-liverpool-16",
@@ -2175,7 +2366,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "13선발 4골 2도움, 단기 공격 주전 경쟁력"
+      "reason": "13선발 4골 2도움, 단기 공격 주전 경쟁력",
+      "proposedRank": 21
     },
     {
       "id": "pl-2001-02-final-audit-astonvilla-dion-dublin",
@@ -2187,7 +2379,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "9선발 21경기 4골, 이전 주전 생산성과 현재 제한"
+      "reason": "9선발 21경기 4골, 이전 주전 생산성과 현재 제한",
+      "proposedRank": 26
     },
     {
       "id": "pl-2001-02-fresh-arsenal-17",
@@ -2199,7 +2392,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "9선발 3골 1도움 및 이전 12·3골, 현재 역할 감소"
+      "reason": "9선발 3골 1도움 및 이전 12·3골, 현재 역할 감소",
+      "proposedRank": 27
     },
     {
       "id": "pl-2001-02-fresh-ipswich-17",
@@ -2211,7 +2405,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "20선발 6골 4도움과 전년 19골, 주전 공격 기여 감소"
+      "reason": "20선발 6골 4도움과 전년 19골, 주전 공격 기여 감소",
+      "proposedRank": 22
     },
     {
       "id": "pl-2001-02-fresh-manutd-18",
@@ -2223,7 +2418,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "4선발 1골, 이전 20·9골을 반영하되 현재 영향 매우 제한"
+      "reason": "4선발 1골, 이전 20·9골을 반영하되 현재 영향 매우 제한",
+      "proposedRank": 28
     },
     {
       "id": "pl-2001-02-fresh-fulham-13",
@@ -2235,7 +2431,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "27선발 8골 3도움, 공격 주전 수준"
+      "reason": "27선발 8골 3도움, 공격 주전 수준",
+      "proposedRank": 23
     },
     {
       "id": "pl-2001-02-fresh-ipswich-15",
@@ -2247,7 +2444,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "22선발 9골 및 이적 전 9경기, 주전 공격 기여"
+      "reason": "22선발 9골 및 이적 전 9경기, 주전 공격 기여",
+      "proposedRank": 24
     },
     {
       "id": "pl-2001-02-fresh-fulham-14",
@@ -2259,7 +2457,8 @@
       "major": "B",
       "newTier": "B",
       "status": "JUDGED",
-      "reason": "21선발 6골 3도움, 공격 주전 경쟁력"
+      "reason": "21선발 6골 3도움, 공격 주전 경쟁력",
+      "proposedRank": 25
     },
     {
       "id": "pl-2001-02-fresh-ipswich-16",
@@ -2271,7 +2470,8 @@
       "major": "B",
       "newTier": "B-",
       "status": "JUDGED",
-      "reason": "21선발 4골과 직전 7골, 득점 영향 감소"
+      "reason": "21선발 4골과 직전 7골, 득점 영향 감소",
+      "proposedRank": 29
     },
     {
       "id": "pl-2001-02-final-audit-astonvilla-peter-crouch",
@@ -2283,7 +2483,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "7선발 2골, 제한된 교대 득점 기여"
+      "reason": "7선발 2골, 제한된 교대 득점 기여",
+      "proposedRank": 30
     },
     {
       "id": "pl-2001-02-final-audit-newcastle-lomana-lualua",
@@ -2295,7 +2496,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "4선발 20경기 3골, 교대 득점 기여"
+      "reason": "4선발 20경기 3골, 교대 득점 기여",
+      "proposedRank": 31
     },
     {
       "id": "pl-2001-02-final-audit-chelsea-mikael-forssell",
@@ -2307,7 +2509,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "2선발 22경기 4골, 교대 마무리 기여 상위"
+      "reason": "2선발 22경기 4골, 교대 마무리 기여 상위",
+      "proposedRank": 32
     },
     {
       "id": "pl-2001-02-final-audit-blackburn-corrado-grabbi",
@@ -2319,7 +2522,8 @@
       "major": "C",
       "newTier": "C-",
       "status": "JUDGED",
-      "reason": "10선발 14경기 1골, 교대 공격 영향 낮음, D 단정 불가"
+      "reason": "10선발 14경기 1골, 교대 공격 영향 낮음, D 단정 불가",
+      "proposedRank": 35
     },
     {
       "id": "pl-2001-02-final-audit-blackburn-mark-hughes",
@@ -2331,7 +2535,8 @@
       "major": "C",
       "newTier": "C+",
       "status": "JUDGED",
-      "reason": "4선발 21경기 1골, 제한 교대와 기존 전방 연결 기여"
+      "reason": "4선발 21경기 1골, 제한 교대와 기존 전방 연결 기여",
+      "proposedRank": 33
     },
     {
       "id": "pl-2001-02-fresh-newcastle-15",
@@ -2343,7 +2548,167 @@
       "major": "C",
       "newTier": "C",
       "status": "JUDGED",
-      "reason": "4선발 15경기 무득점, 전년 2골 2도움에서 교대 영향 감소"
+      "reason": "4선발 15경기 무득점, 전년 2골 2도움에서 교대 영향 감소",
+      "proposedRank": 34
     }
-  ]
+  ],
+  "oldDistribution": {
+    "B+": 40,
+    "B": 47,
+    "A+": 14,
+    "A": 21,
+    "A-": 19,
+    "B-": 24,
+    "C+": 14,
+    "S": 6,
+    "C": 3
+  },
+  "proposedDistribution": {
+    "B+": 32,
+    "B-": 22,
+    "B": 44,
+    "A+": 17,
+    "A": 19,
+    "A-": 19,
+    "C+": 25,
+    "S": 5,
+    "HOLD": 3,
+    "C-": 1,
+    "C": 1
+  },
+  "sourceEligibilityDeltas": [
+    {
+      "season": "2001-02",
+      "id": "pl-2001-02-fresh-arsenal-01",
+      "name": "David Seaman",
+      "club": "arsenal",
+      "oldTier": "A-",
+      "newTier": "B+",
+      "action": "REMOVE",
+      "scope": "premierleague source only; other competition eligibility preserved"
+    },
+    {
+      "season": "2001-02",
+      "id": "pl-2001-02-fresh-chelsea-07",
+      "name": "Graeme Le Saux",
+      "club": "chelsea",
+      "oldTier": "B+",
+      "newTier": "A-",
+      "action": "ADD",
+      "scope": "premierleague source only; other competition eligibility preserved"
+    }
+  ],
+  "bestXi": {
+    "decision": "KEEP",
+    "formation": "4-4-2",
+    "players": [
+      {
+        "playerId": "pl-2001-02-fresh-newcastle-01",
+        "position": "GK",
+        "displayPosition": "GK",
+        "actualPosition": "GK",
+        "seasonPrimaryPosition": "GK",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A+"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-leeds-05",
+        "position": "LB",
+        "displayPosition": "LB",
+        "actualPosition": "LB",
+        "seasonPrimaryPosition": "LB",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-leeds-02",
+        "position": "CB",
+        "displayPosition": "CB",
+        "actualPosition": "CB",
+        "seasonPrimaryPosition": "CB",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A+"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-liverpool-03",
+        "position": "CB",
+        "displayPosition": "CB",
+        "actualPosition": "CB",
+        "seasonPrimaryPosition": "CB",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A+"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-fulham-06",
+        "position": "RB",
+        "displayPosition": "RB",
+        "actualPosition": "RB",
+        "seasonPrimaryPosition": "RB",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A+"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-arsenal-12",
+        "position": "LW",
+        "displayPosition": "LW",
+        "actualPosition": "LW",
+        "seasonPrimaryPosition": "LW",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "S"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-arsenal-09",
+        "position": "CM",
+        "displayPosition": "CM",
+        "actualPosition": "CM",
+        "seasonPrimaryPosition": "CM",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "S"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-manutd-10",
+        "position": "CM",
+        "displayPosition": "CM",
+        "actualPosition": "DM",
+        "seasonPrimaryPosition": "DM",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "S"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-manutd-15",
+        "position": "RW",
+        "displayPosition": "RW",
+        "actualPosition": "RW",
+        "seasonPrimaryPosition": "RW",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "A+"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-arsenal-15",
+        "position": "ST",
+        "displayPosition": "ST",
+        "actualPosition": "ST",
+        "seasonPrimaryPosition": "ST",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "S"
+      },
+      {
+        "playerId": "pl-2001-02-fresh-chelsea-16",
+        "position": "ST",
+        "displayPosition": "ST",
+        "actualPosition": "ST",
+        "seasonPrimaryPosition": "ST",
+        "reason": "독립 최종 평가 원문의 확정 Best XI: audit/premierleague-2001-02-final-evaluation-20261210.txt",
+        "newTier": "S"
+      }
+    ]
+  },
+  "validation": {
+    "sourceBlobMatched": true,
+    "candidateCountMatched": true,
+    "allIdsTierRankPositionMatched": true,
+    "rankContinuityAndTierOrder": true,
+    "bestXiUniqueAndTop": true,
+    "productionApplied": false
+  }
 }
