@@ -26,7 +26,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git merge --no-edit origin/main
+          if test -f audit/competition-tier-v3/premierleague-2020-2023-application.json; then
+            if ! git merge --no-commit --no-ff origin/main; then
+              git rev-parse --verify MERGE_HEAD
+              git diff --name-only --diff-filter=U | while IFS= read -r file; do
+                case "$file" in
+                  data/players/*|data/world-index.json|audit/world-candidate-evidence-2-1-0.json.gz|audit/world-candidate-evidence-summary-2-1-0.json|scripts/verify-final-pl-source.mjs|scripts/deferred-pl-v3-world-source.mjs|scripts/test-archive-2.mjs) ;;
+                  *) echo "Unexpected conflict: $file"; exit 1 ;;
+                esac
+              done
+            fi
+            # Start derived outputs and shared verifiers from the exact latest main.
+            # Reapply only the pinned 2020-23 judgments after preserving its other changes.
+            git restore --source=origin/main --staged --worktree -- data/premierleague-2020-21.json data/premierleague-2021-22.json data/premierleague-2022-23.json data/players data/world-index.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json scripts/verify-final-pl-source.mjs scripts/deferred-pl-v3-world-source.mjs scripts/test-archive-2.mjs
+            git rm audit/competition-tier-v3/premierleague-2020-2023-application.json
+            test -z "$(git diff --name-only --diff-filter=U)"
+            git commit -m "Integrate concurrent main changes before scoped PL 2020-23 regeneration"
+          else
+            git merge --no-edit origin/main
+          fi
       - name: Install strictly scoped receipt verification hooks
         run: node scripts/stage-pl-2020-2023-tier-v3.mjs
       - name: Apply pinned decisions and synchronize current World source eligibility
