@@ -1,6 +1,6 @@
 {
-  "finished": "2026-12-13T06:01:33.475953+00:00",
-  "started": "2026-12-13T05:59:54+00:00",
+  "finished": "2026-12-13T21:51:08.296673+00:00",
+  "started": "2026-12-13T21:48:52+00:00",
   "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
@@ -31,24 +31,24 @@
       },
       "priorityPhotos": {
         "hallOfFame": {
-          "total": 284,
-          "withPhoto": 284
+          "total": 286,
+          "withPhoto": 286
         },
         "worldBestXi": {
-          "total": 149,
-          "withPhoto": 149
+          "total": 151,
+          "withPhoto": 151
         },
         "worldClass": {
-          "total": 1347,
-          "withPhoto": 1297
+          "total": 1507,
+          "withPhoto": 1434
         },
         "competitionBestXi": {
-          "total": 868,
-          "withPhoto": 854
+          "total": 869,
+          "withPhoto": 855
         },
         "competitionTopClass": {
-          "total": 3278,
-          "withPhoto": 2820
+          "total": 3199,
+          "withPhoto": 2762
         }
       }
     },
@@ -142,7 +142,7 @@
       "candidateCount": 9134,
       "gradedCount": 9134,
       "ungradedCount": 0,
-      "worldClassCount": 4072,
+      "worldClassCount": 4330,
       "estimatedCount": 0
     },
     "managerPriorityPhotos": {
@@ -181,12 +181,12 @@
       "remoteDecoded": null,
       "browserFallbackRows": null
     },
-    "inductedPlayers": 284
+    "inductedPlayers": 286
   },
-  "run": "49074305732",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/49074305732",
+  "run": "49168299406",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/49168299406",
   "event": "schedule",
-  "status": "SUCCESS_NO_CHANGES",
+  "status": "PARTIAL_SUCCESS",
   "collect": "success",
   "validate": "success",
   "publish": "skipped",
@@ -200,7 +200,9 @@
     "added": 0,
     "apply": true,
     "attempted": 40,
-    "blockedProviders": [],
+    "blockedProviders": [
+      "www.wikidata.org"
+    ],
     "capacity": 40,
     "coverage": {
       "all": {
@@ -208,55 +210,60 @@
         "withPhoto": 5699
       },
       "competitionBestXi": {
-        "total": 868,
-        "withPhoto": 830
+        "total": 869,
+        "withPhoto": 831
       },
       "competitionTopClass": {
-        "total": 3278,
-        "withPhoto": 2788
+        "total": 3199,
+        "withPhoto": 2730
       },
       "hallOfFame": {
-        "total": 284,
-        "withPhoto": 284
+        "total": 286,
+        "withPhoto": 286
       },
       "worldBestXi": {
-        "total": 149,
-        "withPhoto": 147
+        "total": 151,
+        "withPhoto": 149
       },
       "worldClass": {
-        "total": 1347,
-        "withPhoto": 1281
+        "total": 1507,
+        "withPhoto": 1415
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-13T06:00:55+00:00",
+    "finished": "2026-12-13T21:50:21+00:00",
     "imageIssues": [],
-    "missing": 452,
+    "missing": 431,
     "module": "player-portraits",
     "nextCapacity": null,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "discovery": 23,
-      "fallback": 23,
-      "primary": 40,
+      "discovery": 40,
+      "fallback": 40,
+      "primary": 5,
       "reviewed": 40
     },
-    "providerErrors": [],
+    "providerErrors": [
+      {
+        "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 7\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "route": "primary"
+      }
+    ],
     "providerYield": {
       "discovery": {
         "fraction": 0.0,
-        "identitiesAttempted": 23,
+        "identitiesAttempted": 40,
         "photosStaged": 0
       },
       "fallback": {
         "fraction": 0.0,
-        "identitiesAttempted": 23,
+        "identitiesAttempted": 40,
         "photosStaged": 0
       },
       "primary": {
         "fraction": 0.0,
-        "identitiesAttempted": 40,
+        "identitiesAttempted": 5,
         "photosStaged": 0
       },
       "reviewed": {
@@ -267,39 +274,31 @@
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "birth_date_mismatch": 8,
-      "club_not_corroborated": 6,
-      "commons_depicts_a_different_subject": 6,
-      "external_candidates_manual_review": 9,
-      "image_subject_not_corroborated": 2,
-      "license_or_attribution_unconfirmed": 1,
-      "nationality_conflict": 2,
-      "no_free_profile_image": 4,
-      "no_matching_wikimedia_person": 1,
-      "reviewed_archive_identity_mismatch": 1
+      "external_candidates_manual_review": 12,
+      "fallback_identity_unconfirmed": 28
     },
     "scope": "competitionTopClass_excluding_competitionBestXi",
     "scopeAfter": {
-      "eligibleForCollection": 452,
-      "excludedBestXi": 868,
+      "eligibleForCollection": 431,
+      "excludedBestXi": 869,
       "heldRegisteredIds": [],
-      "missing": 452,
-      "total": 2410,
+      "missing": 431,
+      "total": 2330,
       "unverifiedExternalReferences": 8,
-      "withVerifiedPhoto": 1958
+      "withVerifiedPhoto": 1899
     },
     "scopeBefore": {
-      "eligibleForCollection": 452,
-      "excludedBestXi": 868,
+      "eligibleForCollection": 431,
+      "excludedBestXi": 869,
       "heldRegisteredIds": [],
-      "missing": 452,
-      "total": 2410,
+      "missing": 431,
+      "total": 2330,
       "unverifiedExternalReferences": 8,
-      "withVerifiedPhoto": 1958
+      "withVerifiedPhoto": 1899
     },
     "selected": 40,
-    "sourceCommit": "890a3e61f5f9403571a43ef802babe3477460e65",
-    "started": "2026-12-13T05:59:54+00:00",
+    "sourceCommit": "44f533828ed98270379d261831b5293fda6b11f8",
+    "started": "2026-12-13T21:48:52+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },

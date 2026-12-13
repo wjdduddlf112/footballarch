@@ -1798,5 +1798,111 @@
     "started": "2026-12-13T05:59:54+00:00",
     "stopReason": null,
     "testStatus": "not_run"
+  },
+  {
+    "added": 0,
+    "apply": true,
+    "attempted": 40,
+    "blockedProviders": [
+      "www.wikidata.org"
+    ],
+    "capacity": 40,
+    "coverage": {
+      "all": {
+        "total": 8132,
+        "withPhoto": 5699
+      },
+      "competitionBestXi": {
+        "total": 869,
+        "withPhoto": 831
+      },
+      "competitionTopClass": {
+        "total": 3199,
+        "withPhoto": 2730
+      },
+      "hallOfFame": {
+        "total": 286,
+        "withPhoto": 286
+      },
+      "worldBestXi": {
+        "total": 151,
+        "withPhoto": 149
+      },
+      "worldClass": {
+        "total": 1507,
+        "withPhoto": 1415
+      }
+    },
+    "deployment": "not_run",
+    "finished": "2026-12-13T21:50:21+00:00",
+    "imageIssues": 0,
+    "missing": 431,
+    "module": "player-portraits",
+    "nextCapacity": null,
+    "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
+    "notAttempted": 0,
+    "providerAttempts": {
+      "discovery": 40,
+      "fallback": 40,
+      "primary": 5,
+      "reviewed": 40
+    },
+    "providerErrors": [
+      {
+        "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 7\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "route": "primary"
+      }
+    ],
+    "providerYield": {
+      "discovery": {
+        "fraction": 0.0,
+        "identitiesAttempted": 40,
+        "photosStaged": 0
+      },
+      "fallback": {
+        "fraction": 0.0,
+        "identitiesAttempted": 40,
+        "photosStaged": 0
+      },
+      "primary": {
+        "fraction": 0.0,
+        "identitiesAttempted": 5,
+        "photosStaged": 0
+      },
+      "reviewed": {
+        "fraction": 0.0,
+        "identitiesAttempted": 40,
+        "photosStaged": 0
+      }
+    },
+    "requestLimitPerBatch": 60,
+    "results": {
+      "external_candidates_manual_review": 12,
+      "fallback_identity_unconfirmed": 28
+    },
+    "scope": "competitionTopClass_excluding_competitionBestXi",
+    "scopeAfter": {
+      "eligibleForCollection": 431,
+      "excludedBestXi": 869,
+      "heldRegisteredIds": [],
+      "missing": 431,
+      "total": 2330,
+      "unverifiedExternalReferences": 8,
+      "withVerifiedPhoto": 1899
+    },
+    "scopeBefore": {
+      "eligibleForCollection": 431,
+      "excludedBestXi": 869,
+      "heldRegisteredIds": [],
+      "missing": 431,
+      "total": 2330,
+      "unverifiedExternalReferences": 8,
+      "withVerifiedPhoto": 1899
+    },
+    "selected": 40,
+    "sourceCommit": "44f533828ed98270379d261831b5293fda6b11f8",
+    "started": "2026-12-13T21:48:52+00:00",
+    "stopReason": null,
+    "testStatus": "not_run"
   }
 ]
