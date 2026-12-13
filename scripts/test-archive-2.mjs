@@ -1,4 +1,4 @@
-import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
+import {hasFinalSource,verifyFinalSource,hasTierV3} from "./verify-final-pl-source.mjs";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
@@ -519,7 +519,8 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
     const source=read("data/world-index.json").seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
     for(const x of source.candidates){
       const p=active.find(p=>p.id===x.sourceId);
-      assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
+      const prior=hasTierV3("2007-08")?read("audit/evaluation-verified-source/premierleague-2007-08.json").players[p.id]:null;
+      assert.equal(x.rank,prior?prior[2]:p.rank);assert.equal(x.tier,prior?prior[1]:p.tier);
       const key=context+":"+p.id;
       assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
     }
