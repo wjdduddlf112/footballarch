@@ -3,6 +3,13 @@ import {chromium} from "playwright";
 import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from "./verify-seriea-final-source.mjs";
+// Expected coverage comes from the pinned historical receipt and exact approved v3 ledger.
+assert.equal(verifyFinalSerieA("2025-26"),true);
+const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/seriea-2025-26.json",import.meta.url),"utf8"));
+const expectedPlayers=Object.keys(manifest.players).length;
+const expectedRows=JSON.parse(readFileSync(new URL("../data/seriea-2025-26.json",import.meta.url),"utf8")).players.map(p=>[p.id,p.position,p.tier,p.rank]).sort((a,b)=>a[0].localeCompare(b[0]));
 const url="https://wjdduddlf112.github.io/footballarch/?league=seriea&season=2025-26";
 await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","seriea-2025-26");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -19,13 +26,15 @@ try{
   const d=await r.json();
   return {http:r.status,season:d.meta.season,players:d.players.length,qualifiers:d.qualifiers.length,status:d.meta.status,xi:d.bestXi.length};
   });
-  if(source.players===130&&source.season==="2025-26")break;
+  if(source.players===expectedPlayers&&source.season==="2025-26")break;
   } catch (e) {source=null;}
   if(attempt===11)throw Error("Public deployment propagation incomplete: "+JSON.stringify(source));
   await page.waitForTimeout(5000);
   await page.reload({waitUntil:"domcontentloaded"});
  }
- assert.deepEqual(source,{http:200,season:"2025-26",players:130,qualifiers:7,status:"draft_unapproved",xi:11});
+ assert.deepEqual(source,{http:200,season:"2025-26",players:expectedPlayers,qualifiers:7,status:"draft_unapproved",xi:11});
+ const actualRows=await page.evaluate(async()=>{const r=await fetch("./data/seriea-2025-26.json",{cache:"no-store"});const d=await r.json();return d.players.map(p=>[p.id,p.position,p.tier,p.rank]).sort((a,b)=>a[0].localeCompare(b[0]));});
+ assert.deepEqual(actualRows,expectedRows,"Exact verified historical + v3 player IDs, positions, tiers and ranks");
  await page.waitForSelector('button[data-tab="overview"]',{timeout:30000});
  for(const tab of ["overview","formation","top","tiers","table","stats"]){
    const button=page.locator('button[data-tab="'+tab+'"]');
