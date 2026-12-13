@@ -1,0 +1,9 @@
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync} from "node:fs";
+const patch=(p,needle,repl)=>{const s=readFileSync(p,"utf8");assert.equal(s.split(needle).length,2,p+" anchor");writeFileSync(p,s.replace(needle,repl));};
+patch("scripts/verify-final-pl-source.mjs",'import {hasPL2017V3,verifyPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";','import {hasPL2017V3,verifyPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";\nimport {hasPL2020V3,verifyPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";');
+patch("scripts/verify-final-pl-source.mjs",'else if(hasPL2017V3(s))verifyPL2017V3(s,m,d);','else if(hasPL2017V3(s))verifyPL2017V3(s,m,d);else if(hasPL2020V3(s))verifyPL2020V3(s,m,d);');
+patch("scripts/deferred-pl-v3-world-source.mjs",'import {verifiedPL2017WorldSnapshotTiers} from "./verify-pl-2017-2020-tier-v3.mjs";','import {verifiedPL2017WorldSnapshotTiers} from "./verify-pl-2017-2020-tier-v3.mjs";\nimport {verifiedPL2020WorldSnapshotTiers} from "./verify-pl-2020-2023-tier-v3.mjs";');
+patch("scripts/deferred-pl-v3-world-source.mjs",'  for(const [key,tier] of verifiedPL2017WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}','  for(const [key,tier] of verifiedPL2017WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  for(const [key,tier] of verifiedPL2020WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}');
+patch("scripts/test-archive-2.mjs",'import {hasPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";','import {hasPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";\nimport {hasPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";');
+patch("scripts/test-archive-2.mjs",'  for(const s of ["2017-18","2018-19","2019-20"])if(hasPL2017V3(s))verifyFinalSource(s);','  for(const s of ["2017-18","2018-19","2019-20"])if(hasPL2017V3(s))verifyFinalSource(s);\n  for(const s of ["2020-21","2021-22","2022-23"])if(hasPL2020V3(s))verifyFinalSource(s);');
