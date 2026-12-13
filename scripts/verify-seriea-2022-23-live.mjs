@@ -3,6 +3,12 @@ import {chromium} from "playwright";
 import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {waitForPublishedSeason} from "./wait-for-published-season.mjs";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from "./verify-seriea-final-source.mjs";
+// The independently verified historical manifest, not the current data or obsolete draft count, defines expected coverage.
+assert.equal(verifyFinalSerieA("2022-23"),true);
+const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/seriea-2022-23.json",import.meta.url),"utf8"));
+const expectedPlayers=Object.keys(manifest.players).length;
 const url="https://wjdduddlf112.github.io/footballarch/?league=seriea&season=2022-23";
 await waitForPublishedSeason("https://wjdduddlf112.github.io/footballarch/","seriea-2022-23");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -17,7 +23,7 @@ try{
   const d=await r.json();
   return {http:r.status,season:d.meta.season,players:d.players.length,qualifiers:d.qualifiers.length,status:d.meta.status,xi:d.bestXi.length};
  });
- assert.deepEqual(source,{http:200,season:"2022-23",players:132,qualifiers:7,status:"draft_unapproved",xi:11});
+ assert.deepEqual(source,{http:200,season:"2022-23",players:expectedPlayers,qualifiers:7,status:"draft_unapproved",xi:11});
  await page.waitForSelector('button[data-tab="overview"]',{timeout:30000});
  for(const tab of ["overview","formation","top","tiers","table","stats"]){
    const button=page.locator('button[data-tab="'+tab+'"]');
