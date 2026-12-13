@@ -32,6 +32,23 @@ function verifiedTierV3(s,m,d){
  for(const pos of new Set(Object.values(expected).map(x=>x[0]))){
   Object.entries(expected).filter(([,x])=>x[0]===pos).sort(([,a],[,b])=>tiers.indexOf(a[1])-tiers.indexOf(b[1])||a[2]-b[2]).forEach(([,x],i)=>{x[2]=i+1;});
  }
+ // A follow-up overlay is independently checked against the immutable v3 result.
+ const followup=tierV3Dir+"premierleague-2005-2008-holds-applied.json";
+ if(existsSync(followup)){
+  const f=read(followup),e=read(tierV3Dir+"premierleague-2005-2008-holds-fresh-research-20261213.json");
+  assert.equal(f.status,"APPLIED_ON_WORK_BRANCH");assert.equal(e.status,"EDITORIAL_DECISIONS_COMPLETE_NOT_APPLIED");
+  const seasonEvidence=e.rows.filter(x=>x.season===s),priorHolds=new Set(a.holds.map(x=>x.id));
+  assert.equal(seasonEvidence.length,priorHolds.size);assert.equal(new Set(seasonEvidence.map(x=>x.id)).size,priorHolds.size);
+  const next=structuredClone(expected);
+  for(const x of seasonEvidence){assert(priorHolds.has(x.id)&&x.status==="EDITORIAL_DECISION"&&x.rationale&&x.externalSources.length&&tiers.includes(x.recommendedTier),x.id);assert.deepEqual([x.position,x.oldTier,x.oldRank],expected[x.id]);next[x.id][1]=x.recommendedTier;}
+  for(const pos of new Set(Object.values(next).map(x=>x[0]))){Object.entries(next).filter(([,x])=>x[0]===pos).sort(([,a],[,b])=>tiers.indexOf(a[1])-tiers.indexOf(b[1])||a[2]-b[2]).forEach(([,x],i)=>{x[2]=i+1;});}
+  assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),next);
+  const entry=f.seasons[s],changed=d.players.filter(p=>p.tier!==expected[p.id][1]||p.rank!==expected[p.id][2]);
+  assert.equal(entry.reviewed,seasonEvidence.length);assert.equal(entry.changes.length,changed.length);assert.equal(new Set(entry.changes.map(x=>x.id)).size,changed.length);
+  for(const p of changed){const x=entry.changes.find(x=>x.id===p.id);assert(x);assert.deepEqual([x.oldTier,x.oldRank,x.tier,x.rank],[expected[p.id][1],expected[p.id][2],p.tier,p.rank]);}
+  // Check the original v3 application against its own reconstructed state, not the new overlay.
+  d={...d,players:d.players.map(p=>({...p,tier:expected[p.id][1],rank:expected[p.id][2]}))};
+ }
  assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),expected);
  const changes=d.players.filter(p=>p.tier!==m.players[p.id][1]||p.rank!==m.players[p.id][2]);
  assert.equal(a.changes.length,changes.length);

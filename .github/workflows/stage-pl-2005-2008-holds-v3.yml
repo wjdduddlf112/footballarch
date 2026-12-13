@@ -1,0 +1,44 @@
+name: Stage researched PL 2005-08 holds (work branch only)
+on:
+  push:
+    branches: [archive-eval/pl-2005-2008-holds-research-v3]
+    paths:
+      - .github/workflows/stage-pl-2005-2008-holds-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: pl-2005-2008-holds-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/pl-2005-2008-holds-research-v3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply researched editorial decisions
+        run: node scripts/apply-pl-2005-2008-holds-v3.mjs
+      - name: Rebuild derived data
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-index.json data/world-candidate-ratings.json.gz data/managers
+      - name: Validate all relevant data
+        run: |
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated results
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/pl-2005-2008-holds-research-v3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/premierleague-2005-06.json data/premierleague-2006-07.json data/premierleague-2007-08.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-reclassification-v3/premierleague-2005-2008-holds-applied.json
+          git commit -m "Apply 49 researched PL hold decisions and rebuild derived data"
+          git push origin HEAD:refs/heads/archive-eval/pl-2005-2008-holds-research-v3
