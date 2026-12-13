@@ -125,7 +125,8 @@ function wire(){
  function add(p,needle,replacement){const old=readFileSync(p,"utf8");assert.equal(old.split(needle).length,2,p+" unique insertion");assert(!old.includes(replacement),p+" already wired");writeFileSync(p,old.replace(needle,replacement));}
  add("scripts/verify-final-laliga-source.mjs",'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {hasLaLiga1114V3,verifyLaLiga1114V3,verifyApprovedLaLigaManagerReceipt} from "./laliga-2011-2014-tier-v3.mjs";');
  const vp="scripts/verify-final-laliga-source.mjs",v=readFileSync(vp,"utf8"); const anchor=/^ if\(hasLaLiga\w+V3\(s\)\)/m;assert(anchor.test(v), "existing versioned dispatch missing");writeFileSync(vp,v.replace(anchor,m=>" if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else "+m.trimStart()));
- add("scripts/verify-final-laliga-source.mjs",'assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),m.managers);','verifyApprovedLaLigaManagerReceipt(s,m,ed,md);');
+ const managerAnchor=readFileSync(vp,"utf8").includes("]),expectedManagers);")?'assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),expectedManagers);':'assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),m.managers);';
+ add(vp,managerAnchor,'verifyApprovedLaLigaManagerReceipt(s,m,ed,md);');
  add("scripts/deferred-pl-v3-world-source.mjs",'import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {verifiedLaLiga1114WorldSnapshotTiers} from "./laliga-2011-2014-tier-v3.mjs";');
  add("scripts/deferred-pl-v3-world-source.mjs",'  return out;','  for(const [key,tier] of verifiedLaLiga1114WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;');
 }
