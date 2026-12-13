@@ -1,7 +1,8 @@
 export const positions = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'CAM', 'LW', 'RW', 'ST'];
-export const worldClassTiers = ['S', 'A+', 'A0', 'A-'];
-export const worldTiers = [...worldClassTiers, 'B+', 'B0', 'B-', 'C+', 'C0', 'C-', 'D'];
+export const worldClassTiers = ['S', 'A+', 'A', 'A-'];
+export const worldTiers = [...worldClassTiers, 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D'];
 const minimum = 5;
+const normalizeWorldTier = tier => typeof tier === 'string' ? tier.replace(/^([ABC])0$/, '$1') : tier;
 const formations = {
   '4-4-2': ['LB LCB RCB RB', 'LM LCM RCM RM', 'LST RST'],
   '4-3-1-2': ['LB LCB RCB RB', 'LCM DM RCM', 'CAM', 'LST RST'],
@@ -85,7 +86,7 @@ function readWorldClass(season, entry, resolve, issues, requireComplete) {
       invalid = true;
       continue;
     }
-    if (!pending && (!worldTiers.includes(row.worldTier) || row.worldClass !== worldClassTiers.includes(row.worldTier))) {
+    if (!pending && (!worldTiers.includes(normalizeWorldTier(row.worldTier)) || row.worldClass !== worldClassTiers.includes(normalizeWorldTier(row.worldTier)))) {
       issues.push({code: 'invalid_candidate_evaluation', season, playerId: row?.playerId});
       invalid = true;
     }
@@ -95,7 +96,7 @@ function readWorldClass(season, entry, resolve, issues, requireComplete) {
   for (const row of worldClass.rankings) {
     const id = resolve(row?.playerId);
     const candidate = evaluated.get(id);
-    if (!id || !candidate?.worldClass || candidate.worldTier !== row.tier ||
+    if (!id || !candidate?.worldClass || normalizeWorldTier(candidate.worldTier) !== normalizeWorldTier(row.tier) ||
         candidate.primaryPosition !== row.position || !positions.includes(row.position) ||
         typeof row.club !== 'string' || !row.club.trim()) {
       issues.push({code: 'invalid_world_class_selection', season, playerId: row?.playerId});
@@ -104,7 +105,7 @@ function readWorldClass(season, entry, resolve, issues, requireComplete) {
       issues.push({code: 'duplicate_world_class_selection', season, playerId: id});
       invalid = true;
     } else {
-      selections.set(id, {season, tier: row.tier, position: row.position, club: row.club});
+      selections.set(id, {season, tier: normalizeWorldTier(row.tier), position: row.position, club: row.club});
     }
   }
   for (const [id, row] of evaluated) {
@@ -158,7 +159,7 @@ function readBestXi(season, bestXi, resolve, issues) {
 
 // Induction still requires five seasons; rank by the number of selections at each higher tier first.
 export function compareHallTierCounts(a, b) {
-  const counts = (row, tier) => row.tiers[tier] ?? (tier === 'A0' ? row.tiers.A : 0) ?? 0;
+  const counts = (row, tier) => row.tiers[tier] ?? (tier === 'A' ? row.tiers.A0 : 0) ?? 0;
   for (const tier of worldClassTiers) {
     const difference = counts(b, tier) - counts(a, tier);
     if (difference) return difference;
@@ -191,7 +192,6 @@ export function bindHallDialog(dialog) {
 
 export function rankHallRecords(a, b) {
   return compareHallTierCounts(a, b) ||
-    b.worldClassCount - a.worldClassCount ||
     b.bestXiCount - a.bestXiCount ||
     a.nameOriginal.localeCompare(b.nameOriginal, 'en', {sensitivity: 'base'}) || a.id.localeCompare(b.id);
 }
@@ -272,7 +272,7 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
   }).sort(rankHallRecords);
   const worldClassPlayers = records.filter(record => record.worldClassCount);
   const inducted = worldClassPlayers.filter(record => record.qualified);
-  const worldClassTop = [...worldClassPlayers].sort((a, b) => b.worldClassCount - a.worldClassCount || rankHallRecords(a, b)).slice(0, 20);
+  const worldClassTop = [...worldClassPlayers].sort((a,b) => b.worldClassCount - a.worldClassCount || rankHallRecords(a,b)).slice(0, 20);
   const bestXiTop = records.filter(record => record.bestXiCount)
     .sort((a, b) => b.bestXiCount - a.bestXiCount || rankHallRecords(a, b)).slice(0, 20);
   const countBy = (list, property) => list.reduce((counts, record) => {

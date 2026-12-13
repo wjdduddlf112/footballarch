@@ -47,7 +47,7 @@ test('counts five distinct seasons across a gap and keeps XI independent', () =>
   assert.equal(alex.id, 'a');
   assert.equal(alex.worldClassCount, 7);
   assert.equal(alex.bestXiCount, 2);
-  assert.deepEqual(alex.tiers, {S: 3, 'A+': 0, A0: 0, 'A-': 4});
+  assert.deepEqual(alex.tiers, {S: 3, 'A+': 0, A: 0, 'A-': 4});
   assert.equal(alex.first, '2017-18');
   assert.equal(alex.last, '2024-25');
   assert.equal(alex.induction, '2022-23');
@@ -99,9 +99,9 @@ test('separates selected tiers, excluded tiers and unresolved grades', () => {
   assert.ok(aggregateWorld(db).issues.some(issue => issue.code === 'missing_world_class_selection'));
 });
 
-test('default order uses higher tier counts, then totals, XI and original name', () => {
+test('default order uses S, A+, A, A- then XI and original name', () => {
   const entry = (id, nameOriginal, wc, tiers, bestXiCount) => ({
-    id, nameOriginal, worldClassCount: wc, tiers: {S: tiers[0], 'A+': tiers[1], A0: tiers[2]}, bestXiCount,
+    id, nameOriginal, worldClassCount: wc, tiers: {S: tiers[0], 'A+': tiers[1], A: tiers[2], 'A-': wc - tiers[0] - tiers[1] - tiers[2]}, bestXiCount,
   });
   const entries = [
     entry('wc', 'Z', 7, [0, 0, 0], 0), entry('s', 'Z', 5, [1, 0, 0], 0),

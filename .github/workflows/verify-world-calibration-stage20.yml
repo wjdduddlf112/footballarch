@@ -1,0 +1,49 @@
+name: Verify World calibration stage 20
+on:
+  push:
+    branches: [archive-eval/world-tier-calibration-v2]
+    paths:
+      - '.github/workflows/verify-world-calibration-stage20.yml'
+      - 'scripts/verify-world-calibration-stage20.mjs'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'audit/world-tier-calibration-v2/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate final HEAD data and protected paths
+        run: node scripts/verify-world-calibration-stage20.mjs
+      - name: Verify original stage 19 application without applying it again
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/stage19" c0aeced700601f6f2da8b535283c01087624dc15
+          (cd "$RUNNER_TEMP/stage19" && STAGE19_BROWSER_RESULT=PASS node scripts/verify-world-calibration-stage19.mjs)
+          git worktree remove --force "$RUNNER_TEMP/stage19"
+      - name: Integration and evidence audit
+        run: |
+          node scripts/verify-world-integration.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- audit/world-candidate-evidence-summary-2-1-0.json
+      - name: Node regression
+        run: node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-world-history.mjs scripts/test-manager-archive.mjs
+      - name: Browser regression
+        run: |
+          npm install --prefix "$RUNNER_TEMP/stage20-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/stage20-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/stage20-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/stage20-browser/node_modules/playwright/index.mjs" node scripts/smoke-archive-2.mjs

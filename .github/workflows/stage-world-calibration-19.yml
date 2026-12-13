@@ -1,0 +1,56 @@
+name: Apply World calibration stage 19 (work branch only)
+on:
+  push:
+    branches: [archive-eval/world-tier-calibration-v2]
+    paths:
+      - scripts/apply-world-calibration-stage19.mjs
+      - scripts/verify-world-calibration-stage19.mjs
+      - .github/workflows/stage-world-calibration-19.yml
+permissions:
+  contents: write
+concurrency:
+  group: world-calibration-stage19
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/archive-eval/world-tier-calibration-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply immutable evaluation pins and editorial XI choices
+        run: node scripts/apply-world-calibration-stage19.mjs
+      - name: Regenerate player selections and evidence
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+      - name: Repository data and regression tests
+        run: |
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-world-history.mjs scripts/test-manager-archive.mjs
+      - name: Browser regression
+        run: |
+          npm install --prefix "$RUNNER_TEMP/stage19-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/stage19-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/stage19-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/stage19-browser/node_modules/playwright/index.mjs" node scripts/smoke-archive-2.mjs
+      - name: Validate generated service data and protected fields
+        env:
+          STAGE19_BROWSER_RESULT: PASS
+        run: node scripts/verify-world-calibration-stage19.mjs
+      - name: Commit verified data to work branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/world-tier-calibration-v2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/world-index.json data/world-candidate-ratings.json.gz data/players/profiles data/players/world-teams.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/world-tier-calibration-v2/stage19-application-final.json
+          git commit -m "Apply verified World calibration v2 and regenerate XI and Hall of Fame"
+          git push origin HEAD:refs/heads/archive-eval/world-tier-calibration-v2

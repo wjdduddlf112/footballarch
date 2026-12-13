@@ -2,7 +2,7 @@ import {readJson} from './json-data.mjs?v=20261205-perf';
 import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel, tierBadge} from './archive.mjs?v=20261205-stability';
 import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-stability';
 import {teamMarkup} from './season.mjs?v=20261205-stability';
-import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers, hallTierCount, bindHallDialog} from './hall-of-fame.mjs?v=20261212-hof-ui';
+import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers, hallTierCount, bindHallDialog} from './hall-of-fame.mjs?v=20261213-tier-v2';
 
 const content = document.getElementById('world-content');
 let clubIndex = {};
