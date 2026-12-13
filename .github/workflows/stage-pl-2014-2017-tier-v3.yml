@@ -1,0 +1,48 @@
+name: Stage PL 2014-17 tier v3 (work branch only)
+on:
+  push:
+    branches: [archive-eval/competition-tier-v3-pl-2014-17]
+    paths:
+      - .github/workflows/stage-pl-2014-2017-tier-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: pl-2014-2017-tier-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/competition-tier-v3-pl-2014-17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply pinned individual v3 decisions and synchronize current World eligibility
+        run: node scripts/apply-pl-2014-2017-tier-v3.mjs
+      - name: Rebuild derived evidence and verify protected datasets
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Verify exact historical pins, current eligibility and full regression tests
+        run: |
+          node scripts/verify-final-pl-source.mjs 2014-15
+          node scripts/verify-final-pl-source.mjs 2015-16
+          node scripts/verify-final-pl-source.mjs 2016-17
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit verified changes to work branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/competition-tier-v3-pl-2014-17
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/premierleague-2014-15.json data/premierleague-2015-16.json data/premierleague-2016-17.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/premierleague-2014-2017-application.json
+          git diff --cached --check
+          git commit -m "Apply PL 2014-17 v3 decisions and synchronize current source eligibility"
+          git push origin HEAD:refs/heads/archive-eval/competition-tier-v3-pl-2014-17

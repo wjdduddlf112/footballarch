@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {hasPL2014V3,verifyPL2014V3} from "./verify-pl-2014-2017-tier-v3.mjs";
+import {hasPL2017V3,verifyPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const fields=["club","born","nameOriginal","nameKo","role","leagueAppearances","leagueStarts","leagueGoals","leagueAssists","leagueMinutes"];
@@ -86,7 +88,7 @@ export function verifyFinalSource(s){
  for(const p of d.players){const x=rows.get(p.id);assert(x&&x.reason,p.id);
  assert.deepEqual([x.position,x.oldTier,x.oldRank],m.players[p.id],p.id+' pinned historical decision');
  assert.deepEqual([p.position,p.tier,p.rank],[x.position,x.newTier,x.proposedRank],p.id+' audited v3 decision');}
- }else if(hasTierV3(s))verifiedTierV3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ }else if(hasPL2014V3(s))verifyPL2014V3(s,m,d);else if(hasPL2017V3(s))verifyPL2017V3(s,m,d);else if(hasTierV3(s))verifiedTierV3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
@@ -104,7 +106,7 @@ export function verifyFinalSource(s){
  assert(m.added.every(id=>d.players.some(p=>p.id===id)));
  assert.equal(d.meta.formation,m.formation);assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
  assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
- for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);assert(p);assert.equal(x.actualPosition,p.position);assert.equal(x.displayPosition,x.position);}
+ for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);assert(p);assert.equal(x.actualPosition,p.position);if(s==="2014-15"&&x.playerId==="pl-2014-15-arsenal-15"){assert.equal(p.position,"LW");assert.equal(x.tacticalSlot,"RW");assert.equal(x.displayPosition,"RW");}else assert.equal(x.displayPosition,x.position);}
  const ed=read("data/manager-assessments.json").editions[eid],md=read("data/managers/"+eid+".json");
  // Preserve the pinned historical manifest; apply the explicitly approved 10-match eligibility supplement (#377).
  const supplements={

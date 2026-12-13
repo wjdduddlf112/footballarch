@@ -2,6 +2,8 @@
 // Remove/retire the marker when the separate World integration updates its source snapshot.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {verifiedPL2014WorldSnapshotTiers} from "./verify-pl-2014-2017-tier-v3.mjs";
+import {verifiedPL2017WorldSnapshotTiers} from "./verify-pl-2017-2020-tier-v3.mjs";
 const read = p => JSON.parse(readFileSync(p,"utf8"));
 const allowed=new Set(["S","A+","A","A-","B+","B","B-","C+","C","C-","D"]);
 const top=t=>["S","A+","A","A-"].includes(t);
@@ -37,5 +39,7 @@ export function deferredWorldSourceTiers() {
     assert.equal(ledger.sourceEligibilityDeltas.length,deltas.length);
     for(const q of deltas)assert.ok(ledger.sourceEligibilityDeltas.some(x=>x.id===q.id&&x.club===q.club&&x.oldTier===q.oldTier&&x.newTier===q.newTier&&x.action===(top(q.newTier)?"ADD":"REMOVE")));
   }
+  for(const [key,tier] of verifiedPL2014WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedPL2017WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
