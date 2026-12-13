@@ -15,7 +15,8 @@ function normalizeCheckpoint(raw){
  const j=JSON.parse(raw);assert.equal(j.status,"JUDGMENTS_COMPLETE_NOT_APPLIED");
  assert.equal(j.counts.held,0);assert.equal(j.counts.decided,j.rows.length);
  const decisions=j.rows.map(q=>({id:q.playerId,position:q.position,before:q.before,after:{tier:q.after.tier,group:q.after.major,rank:q.after.rank},reason:q.reason,status:q.status}));
- return {...j,decisions,summary:{topGained:decisions.filter(q=>!top(q.before.tier)&&top(q.after.tier)).map(q=>q.id),topLost:decisions.filter(q=>top(q.before.tier)&&!top(q.after.tier)).map(q=>q.id)}};
+ const season=j.rows[0].season;assert.ok(j.rows.every(q=>q.season===season));
+ return {...j,season,decisions,summary:{topGained:decisions.filter(q=>!top(q.before.tier)&&top(q.after.tier)).map(q=>q.id),topLost:decisions.filter(q=>top(q.before.tier)&&!top(q.after.tier)).map(q=>q.id)}};
 }
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+"\n");
