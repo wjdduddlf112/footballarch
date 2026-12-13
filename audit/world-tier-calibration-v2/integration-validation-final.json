@@ -6,7 +6,7 @@
   "validationHead": "82e04d949d8ad5c6312e2c827173f23e5f95a3b0",
   "criteriaBlobSha": "de98461c36a69e2ba0a681a525d773c27642959f",
   "crossSeasonBlobSha": "3a834afcee5f1b181ed0963aa181b1fcba29dcb4",
-  "scope": "Independent programmatic checks completed in four batches for all 27 evaluation files and candidate collections; candidate ID sets, new tier validity, new WC flags, contiguous positional ranks and monotonic tiers. Counts and groups transcribed from actual batch outputs and independently reconciled. Not completed: primary position comparison against original integration rows, original stats and old-tier/flag field reconciliation, individual reason coverage, complete tier/confidence distributions, substantive qualitative adjudication.",
+  "scope": "Independent programmatic checks completed in four batches for all 27 evaluation files and candidate collections; candidate ID sets, new tier validity, new WC flags, contiguous positional ranks and monotonic tiers. Counts and groups transcribed from actual batch outputs and independently reconciled. Not completed: primary position comparison against original integration rows, original stats and old-tier/flag field reconciliation, individual reason coverage, complete tier/confidence distributions, substantive qualitative adjudication. Subsequent independent checks reconcile primary positions, old tiers (legacy aliases normalized), old WC flags, old positional ranks, and competition record stats against main for all 9134 rows; five documented assists discrepancies verified against original competition files. All tier/confidence matrices and 1080 threshold slots extracted. Targeted external evidence review remains partial.",
   "sourceProtection": {
     "mainCollectionTree": "8db9d8811918a64865eff4bf2c019911d0bcd384",
     "branchCollectionTree": "8db9d8811918a64865eff4bf2c019911d0bcd384",
@@ -2819,9 +2819,91 @@
   ],
   "corrections": [],
   "unresolved": [
-    "Complete remaining structural checks and old/new tier and confidence matrices.",
-    "Review identified A-/B+ boundary risks using affirmative role-specific world-level evidence and same-season peers; no quota or bulk downgrade.",
-    "Verify substantive tier boundaries at all four thresholds before declaring COMPLETE."
+    "Complete substantive review of threshold peers, especially high selection rate seasons and generic workload-only notes.",
+    "Finish outstanding limited-confidence entrants and other material ambiguous cases without arbitrary quotas.",
+    "Apply only documented tier/rank changes and revalidate before stage 19."
   ],
-  "stage19Eligible": false
+  "stage19Eligible": false,
+  "additionalValidation": {
+    "path": "audit/world-tier-calibration-v2/stage18-additional-validation.json",
+    "blobSha": "6a7348d89b1e35186cc9a71ff97ff85e830fba74",
+    "commit": "e4ae7961edbd38411fae9153e3a22f742e61565d",
+    "originalReconciliation": "COMPLETE_WITH_VERIFIED_EXCEPTIONS",
+    "boundaryRegister": {
+      "groups": 270,
+      "thresholdSlots": 1080,
+      "applicable": 951,
+      "notApplicable": 129,
+      "applicablePairsWithMissingNotes": 0,
+      "status": "EXTRACTED_NOT_ALL_SUBSTANTIVELY_ADJUDICATED"
+    },
+    "limitedPromotions": {
+      "total": 44,
+      "externalEvidenceReviewed": 7,
+      "supportedRetention": 4,
+      "requiresFurtherRoleComparison": 3,
+      "notExternallyReviewed": 37
+    },
+    "sourceExceptions": {
+      "status": "RESOLVED",
+      "count": 5,
+      "details": [
+        {
+          "id": "p-28286945f3028017611b",
+          "name": "Joško Gvardiol",
+          "detail": {
+            "k": "data/ucl-2025-26.json|ucl-2025-26-mancity-250127284",
+            "f": "assists",
+            "source": null,
+            "evaluation": 0
+          }
+        },
+        {
+          "id": "p-6b41bb4a36f89be0be74",
+          "name": "Romain Perraud",
+          "detail": {
+            "k": "data/uel-2025-26.json|uel-2025-26-betis-romain-perraud-1997-09-22",
+            "f": "assists",
+            "source": null,
+            "evaluation": 0
+          }
+        },
+        {
+          "id": "p-9425dd16ad6d37dc95fc",
+          "name": "Elliot Anderson",
+          "detail": {
+            "k": "data/uel-2025-26.json|uel-2025-26-nottinghamforest-elliot-anderson-2002-11-06",
+            "f": "assists",
+            "source": null,
+            "evaluation": 1
+          }
+        },
+        {
+          "id": "p-4ee713a0c670a042394c",
+          "name": "Rodrigo Zalazar",
+          "detail": {
+            "k": "data/uel-2025-26.json|uel-2025-26-braga-rodrigo-zalazar-1999-08-12",
+            "f": "assists",
+            "source": null,
+            "evaluation": 1
+          }
+        },
+        {
+          "id": "p-579fa6af549bd5df08d4",
+          "name": "Samu Aghehowa",
+          "detail": {
+            "k": "data/uel-2025-26.json|uel-2025-26-porto-samu-aghehowa-2004-05-05",
+            "f": "assists",
+            "source": null,
+            "evaluation": 0
+          }
+        }
+      ],
+      "originalBlobShas": {
+        "ucl": "b7e39ce8d2e4fa7d094cee908dd1171d816b1d18",
+        "uel": "511a24c8575f796d67f6d055a444553d05ad3870"
+      },
+      "resolution": "All five values independently verified against pinned original competition files; collection snapshot nulls do not invalidate correctly adjudicated values. No source file edited."
+    }
+  }
 }
