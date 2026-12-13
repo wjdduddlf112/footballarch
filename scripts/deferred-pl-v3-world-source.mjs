@@ -1,0 +1,41 @@
+// Temporary, strictly scoped snapshot bridge for PL tier v3.
+// Remove/retire the marker when the separate World integration updates its source snapshot.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read = p => JSON.parse(readFileSync(p,"utf8"));
+const allowed=new Set(["S","A+","A","A-","B+","B","B-","C+","C","C-","D"]);
+const top=t=>["S","A+","A","A-"].includes(t);
+const scoped=["1999-00","2000-01","2001-02"];
+export function deferredWorldSourceTiers() {
+  const out=new Map();
+  for(const season of scoped){
+    const file="data/premierleague-"+season+".json", doc=read(file);
+    const marker=doc.meta.competitionTierReclassificationV3;
+    if(marker?.status!=="judgments_applied_world_sync_deferred") continue;
+    const audit="audit/competition-tier-v3/premierleague-"+season+".json";
+    assert.equal(marker.source,audit);
+    const ledger=read(audit);
+    assert.equal(ledger.status,"APPLIED_PENDING_WORLD_SYNC");
+    assert.equal(ledger.season,season);
+    assert.equal(ledger.baseCommitSha,marker.baseCommitSha);
+    assert.equal(ledger.rows.length,doc.players.length);
+    assert.equal(ledger.stats.hold,0);
+    const rows=new Map(ledger.rows.map(r=>[r.id,r]));
+    assert.equal(rows.size,doc.players.length);
+    const keys=new Set();
+    for(const p of doc.players){
+      const q=rows.get(p.id);
+      assert.ok(q && ["JUDGED","LINKED_TRANSFER"].includes(q.status));
+      assert.equal(p.club,q.club);assert.equal(p.position,q.position);
+      assert.equal(p.tier,q.newTier);assert.equal(p.rank,q.proposedRank);
+      assert.ok(allowed.has(q.oldTier)&&allowed.has(q.newTier));
+      const key=[file,p.id,p.club].join("\t");
+      assert.ok(!keys.has(key));keys.add(key);
+      if(q.oldTier!==q.newTier)out.set(key,q.oldTier);
+    }
+    const deltas=ledger.rows.filter(q=>top(q.oldTier)!==top(q.newTier));
+    assert.equal(ledger.sourceEligibilityDeltas.length,deltas.length);
+    for(const q of deltas)assert.ok(ledger.sourceEligibilityDeltas.some(x=>x.id===q.id&&x.club===q.club&&x.oldTier===q.oldTier&&x.newTier===q.newTier&&x.action===(top(q.newTier)?"ADD":"REMOVE")));
+  }
+  return out;
+}
