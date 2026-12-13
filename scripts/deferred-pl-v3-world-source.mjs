@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {verifiedPL2014WorldSnapshotTiers} from "./verify-pl-2014-2017-tier-v3.mjs";
 import {verifiedPL2017WorldSnapshotTiers} from "./verify-pl-2017-2020-tier-v3.mjs";
+import {verifiedPL2011WorldSnapshotTiers} from "./verify-pl-2011-2014-tier-v3.mjs";
 const read = p => JSON.parse(readFileSync(p,"utf8"));
 const allowed=new Set(["S","A+","A","A-","B+","B","B-","C+","C","C-","D"]);
 const top=t=>["S","A+","A","A-"].includes(t);
@@ -41,5 +42,6 @@ export function deferredWorldSourceTiers() {
   }
   for(const [key,tier] of verifiedPL2014WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedPL2017WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedPL2011WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
