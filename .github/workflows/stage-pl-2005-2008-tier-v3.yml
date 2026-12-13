@@ -1,0 +1,45 @@
+name: Stage PL 2005-08 tier v3 (work branch only)
+on:
+  push:
+    branches: [archive-eval/pl-2005-2008-tier-v3]
+    paths:
+      - scripts/apply-pl-2005-2008-tier-v3.mjs
+      - .github/workflows/stage-pl-2005-2008-tier-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: pl-2005-2008-tier-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/pl-2005-2008-tier-v3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply pinned editorial decisions
+        run: node scripts/apply-pl-2005-2008-tier-v3.mjs
+      - name: Rebuild derived data without altering World evaluations
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-index.json data/world-candidate-ratings.json.gz data/managers
+      - name: Validate source data and regression tests
+        run: |
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit verified application to work branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/pl-2005-2008-tier-v3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/premierleague-2005-06.json data/premierleague-2006-07.json data/premierleague-2007-08.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-reclassification-v3/premierleague-2005-2008-application.json
+          git commit -m "Apply PL 2005-08 tier v3 and regenerate derived service data"
+          git push origin HEAD:refs/heads/archive-eval/pl-2005-2008-tier-v3
