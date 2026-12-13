@@ -12,7 +12,9 @@ const manifestPins={"2020-21":"cd340fdc6dfca89a360eab5d3248b0ad5f3cf005","2021-2
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],top=t=>tiers.slice(0,4).includes(t);
 const read=p=>JSON.parse(readFileSync(p,"utf8")),save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+"\n");
 const hash=v=>createHash("sha256").update(JSON.stringify(v)).digest("hex"),blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
-const gitRead=(ref,p)=>execFileSync("git",["show",ref+":"+p],{maxBuffer:128*1024*1024});
+// PR CI checks out a shallow merge tree. Fetch only the immutable, pinned historical base when its tree is absent; all blob and receipt checks remain mandatory.
+let fetchedPinnedBase=false;
+const gitRead=(ref,p)=>{if(ref===base&&!fetchedPinnedBase){try{execFileSync("git",["cat-file","-e",base+"^{tree}"],{stdio:"ignore"});}catch{execFileSync("git",["fetch","--no-tags","--depth=1","origin",base],{stdio:"inherit"});execFileSync("git",["cat-file","-e",base+"^{tree}"],{stdio:"ignore"});}fetchedPinnedBase=true;}return execFileSync("git",["show",ref+":"+p],{maxBuffer:128*1024*1024});};
 const protect=({tier,rank,...rest})=>rest;
 const protectedSeason=d=>{const {players,meta,...rest}=d;const {worldClassCount,leagueTopClassCount,...other}=meta;return {...rest,meta:other};};
 const profileFor=(eid,p)=>{const key=eid+":"+p.id;const id=read("data/players/aliases/"+playerBucket(key)+".json")[key];assert(id,key+" missing alias");const profile=read("data/players/profiles/"+playerBucket(id)+".json")[id];assert(profile,key+" missing profile");const rec=profile.records.find(r=>r.competition==="laliga"&&r.season===p.season&&r.sourceId===p.id)||profile.records.find(r=>r.competition==="laliga"&&r.sourceId===p.id);assert.deepEqual([rec?.tier,rec?.rank,rec?.position,rec?.top],[p.tier,p.rank,p.position,top(p.tier)],key+" profile record");return profile;};
