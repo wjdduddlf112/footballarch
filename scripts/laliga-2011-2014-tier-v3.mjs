@@ -108,10 +108,24 @@ export function verifyLaLiga1114V3(s,manifest,d,world=read("data/world-index.jso
  assert.equal(r.worldEligibilityChanges.filter(x=>x.season===s).length,summary.gained.length+summary.lost.length);assert.deepEqual(a.worldSync,{eligible:cur.length,linked:sync.linked.length,pending:sync.pending.length,removed:summary.lost.length,added:summary.gained.length,sourceSnapshotCommit:world.meta.baselineCommit});return out;
 }
 export function verifiedLaLiga1114WorldSnapshotTiers(){const out=new Map();if(!existsSync(reportPath))return out;const world=read("data/world-index.json");for(const s of seasons)for(const [k,v] of verifyLaLiga1114V3(s,manifestFor(s),read(sourceFile(s)),world)){assert(!out.has(k));out.set(k,v);}return out;}
+// PR #377, merged d31988d570c9b4f0ed74f65df891cbebc2e38e11, approved ten-match manager eligibility.
+const approvedManagerPins={"2009-10":"70b994d01b96e4d08ce610260ded9f2627b36a5a","2012-13":"796cd841c187b88264471f6c3bd1f93463eac92e","2018-19":"0c597fe3c12b3e4be7fd21eab4fb523b2001ed81","2021-22":"39c2e09fd1a88aecc308f0458b62080310c82add"};
+export function verifyApprovedLaLigaManagerReceipt(s,m,ed,md){
+ const current=ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]);
+ if(!approvedManagerPins[s]){assert.deepEqual(current,m.managers);return;}
+ const raw=readFileSync("data/managers/laliga-"+s+".json");
+ assert.equal(blob(raw),approvedManagerPins[s],"exact approved PR #377 manager record "+s);
+ assert.deepEqual(md.evaluations,ed.rankings);
+ assert.equal(current.length,m.managers.length+1,"exact one approved added manager");
+ const ids=new Set(m.managers.map(r=>r[0]));
+ assert.deepEqual(current.filter(r=>ids.has(r[0])).map(([id,team,tier,rank,best])=>[id,team,tier,best]),m.managers.map(([id,team,tier,rank,best])=>[id,team,tier,best]),"historical manager order and grades retained");
+ current.forEach((r,i)=>assert.equal(r[3],i+1));
+}
 function wire(){
  function add(p,needle,replacement){const old=readFileSync(p,"utf8");assert.equal(old.split(needle).length,2,p+" unique insertion");assert(!old.includes(replacement),p+" already wired");writeFileSync(p,old.replace(needle,replacement));}
- add("scripts/verify-final-laliga-source.mjs",'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {hasLaLiga1114V3,verifyLaLiga1114V3} from "./laliga-2011-2014-tier-v3.mjs";');
+ add("scripts/verify-final-laliga-source.mjs",'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {hasLaLiga1114V3,verifyLaLiga1114V3,verifyApprovedLaLigaManagerReceipt} from "./laliga-2011-2014-tier-v3.mjs";');
  const vp="scripts/verify-final-laliga-source.mjs",v=readFileSync(vp,"utf8"); const anchor=/^ if\(hasLaLiga\w+V3\(s\)\)/m;assert(anchor.test(v), "existing versioned dispatch missing");writeFileSync(vp,v.replace(anchor,m=>" if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else "+m.trimStart()));
+ add("scripts/verify-final-laliga-source.mjs",'assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),m.managers);','verifyApprovedLaLigaManagerReceipt(s,m,ed,md);');
  add("scripts/deferred-pl-v3-world-source.mjs",'import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {verifiedLaLiga1114WorldSnapshotTiers} from "./laliga-2011-2014-tier-v3.mjs";');
  add("scripts/deferred-pl-v3-world-source.mjs",'  return out;','  for(const [key,tier] of verifiedLaLiga1114WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;');
 }
