@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {hasLaLiga9902V3,verifyLaLiga9902V3} from "./laliga-1999-2002-tier-v3.mjs";
 import {hasLaLiga0205V3,verifyLaLiga0205V3} from "./laliga-2002-2005-tier-v3.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
@@ -18,7 +19,7 @@ export function verifyFinalSource(s){
  if("birthdatesPopulatedCount" in d.meta)assert.equal(d.meta.birthdatesPopulatedCount,d.players.filter(p=>p.born).length);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
