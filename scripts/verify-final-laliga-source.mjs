@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {hasLaLiga1114V3,verifyLaLiga1114V3,verifyApprovedLaLigaManagerReceipt} from "./laliga-2011-2014-tier-v3.mjs";
 import {hasLaLiga1417V3,verifyLaLiga1417V3} from "./laliga-2014-2017-tier-v3.mjs";
 import {hasLaLiga9902V3,verifyLaLiga9902V3} from "./laliga-1999-2002-tier-v3.mjs";
 import {hasLaLiga0205V3,verifyLaLiga0205V3} from "./laliga-2002-2005-tier-v3.mjs";
@@ -20,7 +21,7 @@ export function verifyFinalSource(s){
  if("birthdatesPopulatedCount" in d.meta)assert.equal(d.meta.birthdatesPopulatedCount,d.players.filter(p=>p.born).length);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
@@ -40,7 +41,7 @@ export function verifyFinalSource(s){
  assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
  for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);assert(p);assert.equal(x.actualPosition,p.position);assert.equal(x.displayPosition,m.xiDisplay?.[x.playerId]??x.position);assert.equal(x.displayPosition,x.position);}
  const ed=read("data/manager-assessments.json").editions[eid],md=read("data/managers/"+eid+".json");
- assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),m.managers);assert.deepEqual(md.evaluations,ed.rankings);
+ verifyApprovedLaLigaManagerReceipt(s,m,ed,md);assert.deepEqual(md.evaluations,ed.rankings);
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
  const w=read("data/world-index.json"),top=d.players.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
