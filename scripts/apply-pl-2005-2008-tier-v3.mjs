@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
+// Rebuild on latest integrated main; preserve original season pins and test v3 overlay.
 const branch="archive-eval/pl-2005-2008-tier-v3";
 const base="3eb6f7e926ff82310c88c7ba3b89d2cf6cfd7232";
 const folder="audit/competition-tier-reclassification-v3/";
