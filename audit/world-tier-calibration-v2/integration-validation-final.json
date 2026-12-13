@@ -1,12 +1,12 @@
 {
   "schema": "football-archive-world-tier-calibration-integration-validation-v2",
   "step": 18,
-  "status": "INCOMPLETE",
+  "status": "COMPLETE",
   "mainHead": "890a3e61f5f9403571a43ef802babe3477460e65",
-  "validationHead": "82e04d949d8ad5c6312e2c827173f23e5f95a3b0",
+  "validationHead": "7500967e18598504cff3dd8ebb248fd677789bdc",
   "criteriaBlobSha": "de98461c36a69e2ba0a681a525d773c27642959f",
   "crossSeasonBlobSha": "3a834afcee5f1b181ed0963aa181b1fcba29dcb4",
-  "scope": "Independent programmatic checks completed in four batches for all 27 evaluation files and candidate collections; candidate ID sets, new tier validity, new WC flags, contiguous positional ranks and monotonic tiers. Counts and groups transcribed from actual batch outputs and independently reconciled. Not completed: primary position comparison against original integration rows, original stats and old-tier/flag field reconciliation, individual reason coverage, complete tier/confidence distributions, substantive qualitative adjudication. Subsequent independent checks reconcile primary positions, old tiers (legacy aliases normalized), old WC flags, old positional ranks, and competition record stats against main for all 9134 rows; five documented assists discrepancies verified against original competition files. All tier/confidence matrices and 1080 threshold slots extracted. Targeted external evidence review remains partial.",
+  "scope": "Risk-based stage 18 completion: previous season evaluations and reconciliation preserved; 91 limited-endpoint boundary cases adjudicated, all 44 initially limited-confidence entrants decided, material contradictions corrected, final canonical evaluations integrated and reread. Not an independent all-player or all-pair rescout.",
   "sourceProtection": {
     "mainCollectionTree": "8db9d8811918a64865eff4bf2c019911d0bcd384",
     "branchCollectionTree": "8db9d8811918a64865eff4bf2c019911d0bcd384",
@@ -16,10 +16,21 @@
   "totals": {
     "candidateCount": 9134,
     "oldWC": 4072,
-    "newWC": 4339,
-    "entries": 568,
-    "exits": 301,
-    "limitedEntries": 44
+    "newWC": 4330,
+    "entries": 558,
+    "exits": 300,
+    "limitedEntries": 33,
+    "finalTierDistribution": {
+      "S": 224,
+      "A+": 822,
+      "A": 1304,
+      "A-": 1980,
+      "B+": 3698,
+      "B": 1068,
+      "B-": 38
+    },
+    "stage18TierChanges": 16,
+    "stage18TierOrRankChanges": 74
   },
   "structural": {
     "seasonsChecked": 27,
@@ -30,7 +41,12 @@
     "invalidNewTiers": 0,
     "newWorldClassFlagErrors": 0,
     "rankErrors": 0,
-    "tierOrderErrors": 0
+    "tierOrderErrors": 0,
+    "missingJudgmentNotes": 0,
+    "changedCanonicalFilesComparedToPinnedPrior": 7,
+    "protectedFieldChanges": 0,
+    "mainHeadUnchanged": true,
+    "criteriaPinVerified": true
   },
   "seasons": [
     {
@@ -38,13 +54,13 @@
       "sourcePath": "data/world-collection/1999-00.json",
       "sourceBlobSha": "b28a79cdf722f26c64008a2c448e87c044cb6e33",
       "evaluationPath": "audit/world-tier-calibration-v2/1999-00-final-v2.json",
-      "evaluationBlobSha": "d4b975eda1e29af857073a90be571a65b67f6cd7",
+      "evaluationBlobSha": "9256fc275b0b7dcb39d284d7ea38bdb8be87b155",
       "candidateCount": 278,
       "oldWC": 142,
-      "newWC": 143,
-      "entries": 15,
+      "newWC": 138,
+      "entries": 10,
       "exits": 14,
-      "limitedEntries": 6,
+      "limitedEntries": 1,
       "duplicateIds": 0,
       "missingIds": 0,
       "extraIds": 0,
@@ -63,7 +79,7 @@
           "position": "CB",
           "count": 51,
           "oldWC": 23,
-          "newWC": 23,
+          "newWC": 20,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -79,7 +95,7 @@
           "position": "RB",
           "count": 14,
           "oldWC": 7,
-          "newWC": 9,
+          "newWC": 7,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -131,7 +147,9 @@
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 27,
+      "stage18TierChanges": 6
     },
     {
       "season": "2000-01",
@@ -1038,13 +1056,13 @@
       "sourcePath": "data/world-collection/2009-10.json",
       "sourceBlobSha": "355973f582e3c456c0305644484b746c58385c26",
       "evaluationPath": "audit/world-tier-calibration-v2/2009-10-final-v2.json",
-      "evaluationBlobSha": "328d94ebdf1a516c23b6f5c88606566c130c3eab",
+      "evaluationBlobSha": "9fdeda00ade06fb31841c33b6b00565e3f59d475",
       "candidateCount": 315,
       "oldWC": 138,
-      "newWC": 181,
-      "entries": 57,
+      "newWC": 179,
+      "entries": 55,
       "exits": 14,
-      "limitedEntries": 4,
+      "limitedEntries": 2,
       "duplicateIds": 0,
       "missingIds": 0,
       "extraIds": 0,
@@ -1087,7 +1105,7 @@
           "position": "DM",
           "count": 22,
           "oldWC": 10,
-          "newWC": 11,
+          "newWC": 10,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -1127,11 +1145,13 @@
           "position": "ST",
           "count": 59,
           "oldWC": 28,
-          "newWC": 34,
+          "newWC": 33,
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 13,
+      "stage18TierChanges": 2
     },
     {
       "season": "2010-11",
@@ -1938,7 +1958,7 @@
       "sourcePath": "data/world-collection/2018-19.json",
       "sourceBlobSha": "179b6a6d53ff41a925d02da478de5d98af4e582a",
       "evaluationPath": "audit/world-tier-calibration-v2/2018-19-final-v2.json",
-      "evaluationBlobSha": "9160562c2be6b8340d5cdf03132fe9891c5a019d",
+      "evaluationBlobSha": "9d5f0eeeed62813343ac76b739bd23a4f1b9969e",
       "candidateCount": 310,
       "oldWC": 197,
       "newWC": 167,
@@ -2031,20 +2051,22 @@
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 2,
+      "stage18TierChanges": 2
     },
     {
       "season": "2019-20",
       "sourcePath": "data/world-collection/2019-20.json",
       "sourceBlobSha": "98170e2c7d34e6afb7efc78dd60176cd2ef7dfa0",
       "evaluationPath": "audit/world-tier-calibration-v2/2019-20-final-v2.json",
-      "evaluationBlobSha": "4d5398942cb6cdd15b0a2ddecf62230afd9e0879",
+      "evaluationBlobSha": "add0c75f3ff68504c0c1cc57e0303b0d302a1df5",
       "candidateCount": 294,
       "oldWC": 148,
-      "newWC": 165,
-      "entries": 23,
+      "newWC": 164,
+      "entries": 22,
       "exits": 6,
-      "limitedEntries": 2,
+      "limitedEntries": 1,
       "duplicateIds": 0,
       "missingIds": 0,
       "extraIds": 0,
@@ -2055,7 +2077,7 @@
           "position": "GK",
           "count": 34,
           "oldWC": 14,
-          "newWC": 18,
+          "newWC": 17,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -2131,20 +2153,22 @@
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 5,
+      "stage18TierChanges": 1
     },
     {
       "season": "2020-21",
       "sourcePath": "data/world-collection/2020-21.json",
       "sourceBlobSha": "f341b90badbb88836169212f1aeca651f0c495a2",
       "evaluationPath": "audit/world-tier-calibration-v2/2020-21-final-v2.json",
-      "evaluationBlobSha": "9260f6abd3ef06b0bb0b2981c4fe15ec6894ce6c",
+      "evaluationBlobSha": "cb0b001a084b41144e745e607eb95440694d7678",
       "candidateCount": 308,
       "oldWC": 164,
-      "newWC": 192,
-      "entries": 28,
+      "newWC": 191,
+      "entries": 27,
       "exits": 0,
-      "limitedEntries": 4,
+      "limitedEntries": 3,
       "duplicateIds": 0,
       "missingIds": 0,
       "extraIds": 0,
@@ -2219,7 +2243,7 @@
           "position": "RW",
           "count": 18,
           "oldWC": 9,
-          "newWC": 12,
+          "newWC": 11,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -2231,20 +2255,22 @@
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 5,
+      "stage18TierChanges": 1
     },
     {
       "season": "2021-22",
       "sourcePath": "data/world-collection/2021-22.json",
       "sourceBlobSha": "355a84622f7c285dcdff8f7cdfc19dba0b48fe42",
       "evaluationPath": "audit/world-tier-calibration-v2/2021-22-final-v2.json",
-      "evaluationBlobSha": "5763f9ae313e8c6cc2033d46362e04a6a200aba0",
+      "evaluationBlobSha": "cbb4ea9824b6a44061b814d955140427ce2b218e",
       "candidateCount": 364,
       "oldWC": 176,
-      "newWC": 209,
-      "entries": 40,
+      "newWC": 207,
+      "entries": 38,
       "exits": 7,
-      "limitedEntries": 20,
+      "limitedEntries": 18,
       "duplicateIds": 0,
       "missingIds": 0,
       "extraIds": 0,
@@ -2303,7 +2329,7 @@
           "position": "CAM",
           "count": 22,
           "oldWC": 12,
-          "newWC": 14,
+          "newWC": 13,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -2327,11 +2353,13 @@
           "position": "ST",
           "count": 52,
           "oldWC": 25,
-          "newWC": 33,
+          "newWC": 32,
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 17,
+      "stage18TierChanges": 2
     },
     {
       "season": "2022-23",
@@ -2638,12 +2666,12 @@
       "sourcePath": "data/world-collection/2025-26.json",
       "sourceBlobSha": "c7826ec9a0302a6550ad95750be2d947ee323e34",
       "evaluationPath": "audit/world-tier-calibration-v2/2025-26-final-v2.json",
-      "evaluationBlobSha": "22a79ee581447ff62d9d71793591384d31af7615",
+      "evaluationBlobSha": "56565016e812ed9f022ba5106b928633d98d42d7",
       "candidateCount": 470,
       "oldWC": 148,
-      "newWC": 190,
-      "entries": 44,
-      "exits": 2,
+      "newWC": 192,
+      "entries": 45,
+      "exits": 1,
       "limitedEntries": 0,
       "duplicateIds": 0,
       "missingIds": 0,
@@ -2655,7 +2683,7 @@
           "position": "GK",
           "count": 48,
           "oldWC": 15,
-          "newWC": 18,
+          "newWC": 20,
           "rankErrors": 0,
           "tierOrderErrors": 0
         },
@@ -2731,7 +2759,9 @@
           "rankErrors": 0,
           "tierOrderErrors": 0
         }
-      ]
+      ],
+      "stage18TierOrRankChanges": 5,
+      "stage18TierChanges": 2
     }
   ],
   "riskScreen": [
@@ -2817,13 +2847,51 @@
       }
     }
   ],
-  "corrections": [],
-  "unresolved": [
-    "Complete substantive review of threshold peers, especially high selection rate seasons and generic workload-only notes.",
-    "Finish outstanding limited-confidence entrants and other material ambiguous cases without arbitrary quotas.",
-    "Apply only documented tier/rank changes and revalidate before stage 19."
+  "corrections": [
+    {
+      "scope": "Final canonical integration",
+      "seasons": [
+        {
+          "season": "1999-00",
+          "tierChanges": 6,
+          "tierOrRankChanges": 27
+        },
+        {
+          "season": "2009-10",
+          "tierChanges": 2,
+          "tierOrRankChanges": 13
+        },
+        {
+          "season": "2018-19",
+          "tierChanges": 2,
+          "tierOrRankChanges": 2
+        },
+        {
+          "season": "2019-20",
+          "tierChanges": 1,
+          "tierOrRankChanges": 5
+        },
+        {
+          "season": "2020-21",
+          "tierChanges": 1,
+          "tierOrRankChanges": 5
+        },
+        {
+          "season": "2021-22",
+          "tierChanges": 2,
+          "tierOrRankChanges": 17
+        },
+        {
+          "season": "2025-26",
+          "tierChanges": 2,
+          "tierOrRankChanges": 5
+        }
+      ],
+      "note": "Comparative rank placement replaces mechanical bottom placement; Soria/Neto exchanged boundary tiers in 2018-19; Verbruggen and Lammens promoted to A- in 2025-26 following individual goal-prevention evidence."
+    }
   ],
-  "stage19Eligible": false,
+  "unresolved": [],
+  "stage19Eligible": true,
   "additionalValidation": {
     "path": "audit/world-tier-calibration-v2/stage18-additional-validation.json",
     "blobSha": "6a7348d89b1e35186cc9a71ff97ff85e830fba74",
@@ -2905,5 +2973,48 @@
       },
       "resolution": "All five values independently verified against pinned original competition files; collection snapshot nulls do not invalidate correctly adjudicated values. No source file edited."
     }
-  }
+  },
+  "finalRiskReview": {
+    "path": "audit/world-tier-calibration-v2/stage18-risk-boundary-adjudication.json",
+    "blobSha": "ddaea1b0c0c517bb9af99b21103aede85c6069f6",
+    "applicableBoundaryCases": 951,
+    "individuallyAdjudicatedRiskCases": 91,
+    "inheritedSeasonEvaluations": 860,
+    "notApplicable": 129,
+    "initialLimitedEntrants": 44,
+    "retained": 33,
+    "removed": 11,
+    "open": 0,
+    "noQuota": true
+  },
+  "limitations": [
+    "Historical role metrics and source coverage remain uneven; 860 lower-risk comparisons retain prior season judgments rather than a new independent review.",
+    "Delort/Laborde split-club source coverage and Volland provider assist discrepancy remain documented, non-dispositive for tier decisions; raw data unchanged."
+  ],
+  "protectedPathsVerification": {
+    "mainHead": "890a3e61f5f9403571a43ef802babe3477460e65",
+    "criteriaBlobSha": "de98461c36a69e2ba0a681a525d773c27642959f",
+    "comparisonBase": "7fcd62b3139b3aa20396143cf007d83212c327c6",
+    "changedPaths": [
+      "audit/world-tier-calibration-v2/1999-00-final-v2.json",
+      "audit/world-tier-calibration-v2/2009-10-final-v2.json",
+      "audit/world-tier-calibration-v2/2018-19-final-v2.json",
+      "audit/world-tier-calibration-v2/2019-20-final-v2.json",
+      "audit/world-tier-calibration-v2/2020-21-final-v2.json",
+      "audit/world-tier-calibration-v2/2021-22-final-v2.json",
+      "audit/world-tier-calibration-v2/2025-26-final-v2.json",
+      "audit/world-tier-calibration-v2/integration-manifest.json",
+      "audit/world-tier-calibration-v2/stage18-final-promotion-decisions.json",
+      "audit/world-tier-calibration-v2/stage18-integrated-1999-00.json",
+      "audit/world-tier-calibration-v2/stage18-integrated-2009-10.json",
+      "audit/world-tier-calibration-v2/stage18-integrated-2019-20.json",
+      "audit/world-tier-calibration-v2/stage18-integrated-2020-21.json",
+      "audit/world-tier-calibration-v2/stage18-integrated-2021-22.json",
+      "audit/world-tier-calibration-v2/stage18-risk-boundary-adjudication.json",
+      "audit/world-tier-calibration-v2/stage18-targeted-qualitative-review-v2.json",
+      "audit/world-tier-calibration-v2/stage18-targeted-qualitative-review-v3.json"
+    ],
+    "auditOnly": true
+  },
+  "priorCheckpointReportBlobSha": "0dd697bf282e41780c6c3d6006037a0ba3f00f13"
 }
