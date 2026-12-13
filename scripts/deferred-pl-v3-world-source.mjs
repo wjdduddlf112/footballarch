@@ -2,6 +2,7 @@
 // Remove/retire the marker when the separate World integration updates its source snapshot.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {verifiedSerieA2326WorldSnapshotTiers} from "./seriea-2023-2026-tier-v3.mjs";
 import {verifiedSerieA2023WorldSnapshotTiers} from "./seriea-2020-2023-tier-v3.mjs";
 import {verifiedSerieA1114WorldSnapshotTiers} from "./seriea-2011-2014-tier-v3.mjs";
 import {verifiedSerieA0811WorldSnapshotTiers} from "./seriea-2008-2011-tier-v3.mjs";
@@ -69,5 +70,6 @@ export function deferredWorldSourceTiers() {
   for(const [key,tier] of verifiedSerieA0811WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedSerieA1114WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedSerieA2023WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedSerieA2326WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
