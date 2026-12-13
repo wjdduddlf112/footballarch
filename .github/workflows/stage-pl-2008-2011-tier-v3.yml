@@ -1,0 +1,52 @@
+name: Stage PL 2008-11 tier v3 (work branch only)
+on:
+  push:
+    branches: [archive-eval/pl-2008-2011-tier-v3]
+    paths:
+      - .github/workflows/stage-pl-2008-2011-tier-v3.yml
+      - scripts/apply-pl-2008-2011-tier-v3.mjs
+permissions:
+  contents: write
+concurrency:
+  group: pl-2008-2011-tier-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/pl-2008-2011-tier-v3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate latest main without overwriting parallel changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Apply and verify exact editorial decisions
+        run: node scripts/apply-pl-2008-2011-tier-v3.mjs
+      - name: Rebuild evidence and check protected files
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Required regression checks
+        run: |
+          node scripts/verify-final-pl-source.mjs 2008-09
+          node scripts/verify-final-pl-source.mjs 2010-11
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit tested work branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/pl-2008-2011-tier-v3
+          git add data/premierleague-2008-09.json data/premierleague-2009-10.json data/premierleague-2010-11.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-reclassification-v3/premierleague-2008-2011-application.json scripts/verify-final-pl-source.mjs scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git commit -m "Apply PL 2008-11 tier v3 and sync current World source eligibility"
+          git push origin HEAD:refs/heads/archive-eval/pl-2008-2011-tier-v3
