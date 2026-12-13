@@ -5,6 +5,12 @@ import {checkPlayerProfile} from "./check-player-profile-browser.mjs";
 import {spawn} from "node:child_process";
 import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {verifyFinalSerieA} from "./verify-seriea-final-source.mjs";
+// The independently verified historical manifest, not the current data or obsolete draft count, defines expected coverage.
+assert.equal(verifyFinalSerieA("2022-23"),true);
+const manifest=JSON.parse(readFileSync(new URL("../audit/evaluation-verified-source/seriea-2022-23.json",import.meta.url),"utf8"));
+const expectedPlayers=Object.keys(manifest.players).length;
 const server=spawn("python3",["-m","http.server","8766","--bind","127.0.0.1"],{stdio:"ignore"});
 await sleep(1000);
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
@@ -15,7 +21,7 @@ page.on("response",r=>{if(r.url().startsWith("http://127.0.0.1:8766/")&&r.status
 try{
  await page.goto("http://127.0.0.1:8766/?league=seriea&season=2022-23",{waitUntil:"networkidle",timeout:60000});
  const data=await page.evaluate(async()=>{const response=await fetch("./data/seriea-2022-23.json",{cache:"no-store"});const obj=await response.json();return{http:response.status,players:obj.players.length,qualifiers:obj.qualifiers.length,xi:obj.bestXi.length,status:obj.meta.status}});
- assert.deepEqual(data,{http:200,players:132,qualifiers:7,xi:11,status:"draft_unapproved"});
+ assert.deepEqual(data,{http:200,players:expectedPlayers,qualifiers:7,xi:11,status:"draft_unapproved"});
  for(const tab of ["overview","formation","top","tiers","table","stats"]){
   const locator=page.locator('button[data-tab="'+tab+'"]');
   assert.ok(await locator.count(),"Missing "+tab+" nav tab");
