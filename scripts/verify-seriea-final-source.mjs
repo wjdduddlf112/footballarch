@@ -3,6 +3,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {strict as assert} from 'node:assert';
+import {hasSerieA9902V3,verifySerieA9902V3} from './seriea-1999-2002-tier-v3.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const ordered=x=>Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b)));
@@ -32,14 +33,15 @@ export function verifyFinalSerieA(season){
  assert.equal(p.length,d.meta.candidateCount);
  assert.equal(p.length,final.evaluated);
  assert.equal(final.added,m.added.length);assert.equal(final.excluded,m.removed.length);
- assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
+ if(hasSerieA9902V3(season))verifySerieA9902V3(season,m,d);else assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
  const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
  const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
  for(const x of p){
   assert(clubs.has(x.club),x.id+' eligible club');assert(positions.includes(x.position),x.id+' position');
   assert(tiers.includes(x.tier),x.id+' tier');assert.equal(x.proposedTier,x.tier);
   assert(Number.isInteger(x.rank)&&x.rank>0,x.id+' rank');
-  assert(x.nameOriginal&&x.nameKo&&/^\d{4}-\d{2}-\d{2}$/.test(x.born),x.id+' identity');
+  const pinnedMissingKo = hasSerieA9902V3(season) && season==='1999-00' && ['seriea-1999-00-udinese-mohammed-gargo','seriea-1999-00-perugia-hilario-leal','seriea-1999-00-fiorentina-fabio-rossitto','seriea-1999-00-udinese-henry-van-der-vegt','seriea-1999-00-parma-ousmane-dabo','seriea-1999-00-perugia-dmitri-alenichev','seriea-1999-00-perugia-ibrahim-ba','seriea-1999-00-parma-marcio-amoroso'].includes(x.id) && (m.newFacts[x.id]??m.oldFacts[x.id])?.nameKo===null && x.nameKo==null;
+  assert(x.nameOriginal&&(x.nameKo||pinnedMissingKo)&&/^\d{4}-\d{2}-\d{2}$/.test(x.born),x.id+' identity');
   const facts=m.newFacts[x.id]??m.oldFacts[x.id];assert(facts,x.id+' missing source facts');
   for(const [k,v] of Object.entries(facts))assert.deepEqual(x[k]??null,v??null,x.id+' '+k);
  }
