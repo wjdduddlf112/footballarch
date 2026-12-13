@@ -1,9 +1,8 @@
 {
   "schema": "competition-tier-reclassification-v3-manifest",
   "competition": "premierleague",
-  "status": "INCOMPLETE",
+  "status": "SOURCE_APPLIED_PENDING_CI_AND_WORLD_SYNC",
   "baseCommitSha": "3eb6f7e926ff82310c88c7ba3b89d2cf6cfd7232",
-  "mainAtManifest": "3eb6f7e926ff82310c88c7ba3b89d2cf6cfd7232",
   "seasons": [
     "1999-00",
     "2000-01",
@@ -11,15 +10,15 @@
   ],
   "totals": {
     "records": 487,
-    "judged": 483,
+    "judged": 486,
     "linked": 1,
-    "hold": 3,
-    "unchanged": 356,
-    "up": 24,
-    "down": 103,
-    "majorChanges": 42,
-    "subChanges": 85,
-    "rankChanges": 124,
+    "hold": 0,
+    "unchanged": 357,
+    "up": 25,
+    "down": 104,
+    "majorChanges": 43,
+    "subChanges": 86,
+    "rankChanges": 126,
     "topAdded": 4,
     "topRemoved": 14,
     "topInternal": 15
@@ -44,10 +43,9 @@
     "B+": 110,
     "B": 92,
     "B-": 60,
-    "C+": 54,
-    "C": 8,
-    "C-": 2,
-    "HOLD": 3
+    "C+": 56,
+    "C": 9,
+    "C-": 2
   },
   "matrix": {
     "A": {
@@ -81,11 +79,10 @@
       "B+": 4
     },
     "B-": {
-      "C+": 18,
+      "C+": 19,
       "B-": 29,
       "B": 6,
-      "C": 1,
-      "HOLD": 1
+      "C": 1
     },
     "C+": {
       "C+": 30,
@@ -93,58 +90,14 @@
       "C-": 1
     },
     "C": {
-      "C": 3,
-      "C+": 2,
-      "HOLD": 2
+      "C": 4,
+      "C+": 3
     },
     "C-": {
       "C-": 1
     }
   },
-  "holds": [
-    {
-      "season": "2001-02",
-      "id": "pl-2001-02-final-audit-fulham-lee-clark",
-      "name": "Lee Clark",
-      "club": "fulham",
-      "position": "CM",
-      "oldRank": 27,
-      "oldTier": "B-",
-      "major": null,
-      "newTier": null,
-      "status": "HOLD",
-      "reason": "5선발 9경기 외 구체적 질적 근거 부족, B/C 판단 보류",
-      "proposedRank": 25
-    },
-    {
-      "season": "2001-02",
-      "id": "pl-2001-02-final-audit-blackburn-alan-kelly",
-      "name": "Alan Kelly",
-      "club": "blackburn",
-      "position": "GK",
-      "oldRank": 16,
-      "oldTier": "C",
-      "major": null,
-      "newTier": null,
-      "status": "HOLD",
-      "reason": "2경기 외 개인 경기력 및 가중 근거 부족",
-      "proposedRank": 17
-    },
-    {
-      "season": "2001-02",
-      "id": "pl-2001-02-final-audit-fulham-maik-taylor",
-      "name": "Maik Taylor",
-      "club": "fulham",
-      "position": "GK",
-      "oldRank": 17,
-      "oldTier": "C",
-      "major": null,
-      "newTier": null,
-      "status": "HOLD",
-      "reason": "1경기 외 개인 경기력 및 가중 근거 부족",
-      "proposedRank": 18
-    }
-  ],
+  "holds": [],
   "sourceEligibilityDeltas": [
     {
       "season": "1999-00",
@@ -327,20 +280,15 @@
       "scope": "premierleague source only; other competition eligibility preserved"
     }
   ],
-  "worldPolicy": "Only PL source-specific additions/removals proposed; other eligible competition sources must remain; overall World membership not recomputed.",
-  "bestXi": "KEEP all three existing XI",
+  "worldPolicy": "World selection/ratings unchanged; exact PL source tier changes listed in season ledgers. Source eligibility delta does not imply loss of other competition eligibility.",
+  "bestXi": "KEEP all three",
   "validation": {
     "auditSourceIdentityAndRanks": "PASS",
     "auditBestXi": "PASS",
+    "protectedSourceFields": "PASS",
     "productionTests": "NOT_RUN",
     "mainMerge": "NOT_DONE",
-    "pages": "NOT_DEPLOYED",
-    "productionFilesChanged": []
+    "pages": "NOT_DEPLOYED"
   },
-  "blockers": [
-    "Three player major tiers remain undetermined from existing evidence.",
-    "Production profile/index synchronization and repository-wide CI not run.",
-    "World source consistency checks require narrowly scoped handling of the authorized temporary deferral before production merge. No global validation bypass made."
-  ],
-  "notes": "Distributions and transition matrix count 487 records including linked Heskey; judged counts exclude linked transfer. HOLD is not a new tier. No production data changed."
+  "notes": "All 486 individual decisions complete, 487 rows including linked transfer. Source files staged on PR branch only."
 }
