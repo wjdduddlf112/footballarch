@@ -2,7 +2,7 @@ import {readJson} from './json-data.mjs?v=20261205-perf';
 import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel} from './archive.mjs?v=20261205-stability';
 import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-stability';
 import {teamMarkup} from './season.mjs?v=20261205-stability';
-import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261203-r5';
+import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers} from './hall-of-fame.mjs?v=20261213-tier-v2';
 
 const content = document.getElementById('world-content');
 let clubIndex = {};
@@ -71,7 +71,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     select('hof-club', '소속 구단', [...fullList, ...clubList]) +
     select('hof-wc', 'World Class', [...fullList, ...counts('worldClassCount')]) +
     select('hof-xi', 'Best XI', [...fullList, ...counts('bestXiCount')]) +
-    select('hof-sort', '정렬', [['', 'World Class 누적'], ...worldClassTiers.map(tier => [tier, normalizeTier(tier) + ' 선정 횟수'])]) +
+    select('hof-sort', '정렬', [['', '고티어 우선'], ...worldClassTiers.map(tier => [tier, normalizeTier(tier) + ' 선정 횟수'])]) +
     '</div><div id="hof-results" aria-live="polite"></div></section>' +
     '<dialog id="hof-detail" aria-labelledby="hof-detail-title"><div class="hof-detail-head"><h2 id="hof-detail-title"></h2>' +
     '<form method="dialog"><button class="pill" type="submit">닫기</button></form></div><div id="hof-detail-body"></div></dialog>';
