@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {aggregateWorld, worldClassTiers, worldTiers} from '../assets/hall-of-fame.mjs';
 
+import {deferredWorldSourceTiers} from './deferred-pl-v3-world-source.mjs';
+
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const expected = Array.from({length: 27}, (_, index) => {
   const year = 1999 + index;
@@ -40,6 +42,7 @@ function report(result) {
 }
 
 const competitions = ['premierleague', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'uecl'];
+const deferredSourceTiers = deferredWorldSourceTiers();
 const competitionTiers = new Set(['S', 'A+', 'A', 'A0', 'A-']);
 function verifySourceReferences(season, candidates) {
   assert.ok(Array.isArray(candidates) && candidates.length, season + ' candidates required');
@@ -54,8 +57,10 @@ function verifySourceReferences(season, candidates) {
     const clubs = new Set(doc.clubs.map(row => row.id));
     for (const row of doc.players) {
       const key = baseKey(file, row);
-      source.set(key, {tier: row.tier, club: row.club, clubKnown: clubs.has(row.club)});
-      if (competitionTiers.has(row.tier)) expectedQualified.set(key, row);
+      // Validate the frozen World snapshot only for explicitly checked pending PL source changes.
+      const snapshotTier = deferredSourceTiers.get(key) ?? row.tier;
+      source.set(key, {tier: snapshotTier, club: row.club, clubKnown: clubs.has(row.club)});
+      if (competitionTiers.has(snapshotTier)) expectedQualified.set(key, row);
     }
   }
   for (const entry of candidates) {
