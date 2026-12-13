@@ -1,7 +1,7 @@
 name: Stage Serie A 2005-08 tier v3 (work branch only)
 on:
   push:
-    branches: [archive-eval/seriea-tier-v3-1999-2002]
+    branches: [archive-eval/seriea-tier-v3-2005-2008]
     paths:
       - .github/workflows/stage-seriea-2005-2008-tier-v3.yml
 permissions:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    if: github.ref == 'refs/heads/archive-eval/seriea-tier-v3-1999-2002'
+    if: github.ref == 'refs/heads/archive-eval/seriea-tier-v3-2005-2008'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -43,10 +43,10 @@ jobs:
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
       - name: Commit validated changes to work branch only
         run: |
-          test "$GITHUB_REF" = refs/heads/archive-eval/seriea-tier-v3-1999-2002
+          test "$GITHUB_REF" = refs/heads/archive-eval/seriea-tier-v3-2005-2008
           git add data/seriea-2005-06.json data/seriea-2006-07.json data/seriea-2007-08.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/seriea-2005-2008-application.json scripts/verify-seriea-final-source.mjs scripts/deferred-pl-v3-world-source.mjs
           git diff --cached --check
           git commit -m "Apply Serie A 2005-08 v3 decisions and synchronize current source eligibility"
-          git push origin HEAD:refs/heads/archive-eval/seriea-tier-v3-1999-2002
+          git push origin HEAD:refs/heads/archive-eval/seriea-tier-v3-2005-2008
 
 # Apply pinned individually reviewed 2005-08 decisions only.
