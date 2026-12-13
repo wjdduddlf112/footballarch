@@ -1,8 +1,9 @@
+import {preV3} from "./ucl-tier-v3.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 
 // DRAFT data structural verification, NOT proof of historical completion.
-const d=JSON.parse(fs.readFileSync("data/ucl-2007-08.json","utf8"));
+const d=preV3(JSON.parse(fs.readFileSync("data/ucl-2007-08.json","utf8")));
 const positions=["GK","CB","LB","RB","DM","CM","CAM","LW","RW","ST"];
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"];
 const clubIds=new Set(d.clubs.map(x=>x.id));

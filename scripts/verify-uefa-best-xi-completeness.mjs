@@ -1,3 +1,4 @@
+import {preV3} from "./ucl-tier-v3.mjs";
 // Guardrail: no UEFA season with a nominated player pool can silently ship an empty Best XI.
 // 1999-00 through 2004-05 have strict position/formation checks after 2026-11-14 repair.
 import fs from "node:fs";
@@ -15,6 +16,7 @@ function chk(value,label){if(!value)errors.push(label)}
 for(const file of files){
  const d=JSON.parse(fs.readFileSync(path.join(dir,file),"utf8")), season=d.meta?.season, competition=d.meta?.competitionId;
  if(!d.players?.length){results.push({file,players:0,xi:d.bestXi?.length||0,skipped:true});continue;}
+ if(competition==="ucl"&&Number(season.slice(0,4))>=1999&&Number(season.slice(0,4))<=2025)Object.assign(d,preV3(d));
  const xi=d.bestXi||[];const idSet=new Set((d.players||[]).map(p=>p.id));
  chk(xi.length===11,file+": Best XI must have 11; actual "+xi.length);
  chk(new Set(xi.map(p=>p.playerId)).size===xi.length,file+": duplicate best XI player IDs");

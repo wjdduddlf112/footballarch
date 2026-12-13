@@ -1,5 +1,7 @@
+import {preV3} from "./ucl-tier-v3.mjs";
 import fs from "node:fs";
 export function pinnedFinalErrors(d,f){
+ d=preV3(d);
  const errors=[],check=(v,k)=>{if(!v)errors.push(k)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pids=new Map(d.players.map(p=>[p.id,p]));
  check(d.meta.formation===f.formation,"pinned formation");
