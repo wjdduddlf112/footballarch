@@ -1,3 +1,4 @@
+import {verifiedPL2008WorldSnapshotTiers} from "./apply-pl-2008-2011-tier-v3.mjs";
 // Temporary, strictly scoped snapshot bridge for PL tier v3.
 // Remove/retire the marker when the separate World integration updates its source snapshot.
 import assert from "node:assert/strict";
@@ -38,6 +39,7 @@ export function deferredWorldSourceTiers() {
     assert.equal(ledger.sourceEligibilityDeltas.length,deltas.length);
     for(const q of deltas)assert.ok(ledger.sourceEligibilityDeltas.some(x=>x.id===q.id&&x.club===q.club&&x.oldTier===q.oldTier&&x.newTier===q.newTier&&x.action===(top(q.newTier)?"ADD":"REMOVE")));
   }
+  for(const [key,tier] of verifiedPL2008WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedPL2014WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
