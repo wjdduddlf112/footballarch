@@ -6,7 +6,7 @@ import {playerBucket} from "../assets/player-data.mjs";
 const base="c190fc3ccd4b21133ced33927b3c379f5388ec20";
 const seasons=["2023-24","2024-25","2025-26"],folder="audit/competition-tier-v3/";
 const reportPath=folder+"seriea-2023-2026-application.json";
-const sourcePins={"2023-24":"c1e550d8b84e9613bf88d14226730638527e6d83","2024-25":"fde88361ab08961081bf6fd7a5c42918db7a58f3","2025-26":"3fe2fd209b265d4321236e6fb92484085af"};
+const sourcePins={"2023-24":"c1e550d8b84e9613bf88d14226730638527e6d83","2024-25":"fde88361ab08961081bf6fd7a5c42918db7a58f3","2025-26":"3fe2fd209b265d4321236e6ec8e6fb92484085af"};
 const checkpointPins=Object.fromEntries(seasons.map(s=>[s,"181312f93396019932948404b8ede460ad635f66"]));
 const tiers=["S","A+","A","A-","B+","B","B-","C+","C","C-","D"],top=t=>tiers.slice(0,4).includes(t);
 const read=p=>JSON.parse(readFileSync(p,"utf8")),save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+"\n");
