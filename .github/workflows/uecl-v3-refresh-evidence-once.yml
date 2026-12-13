@@ -1,0 +1,33 @@
+name: Refresh UECL v3 World candidate evidence once
+on:
+  push:
+    branches:
+      - apply/uecl-tier-reclassification-v3
+    paths:
+      - .github/workflows/uecl-v3-refresh-evidence-once.yml
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apply/uecl-tier-reclassification-v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate and verify derived evidence only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/audit-world-candidate-evidence.mjs
+          git add audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate World candidate evidence from UECL v3 tiers"
+          git push origin HEAD:refs/heads/apply/uecl-tier-reclassification-v3
