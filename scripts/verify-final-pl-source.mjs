@@ -63,7 +63,13 @@ export function verifyFinalSource(s){
  assert.deepEqual(d.standings,m.standings);assert.deepEqual(d.qualifiers,m.qualifiers);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(hasTierV3(s))verifiedTierV3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ if(s==='2004-05'&&existsSync('audit/competition-tier-v3/premierleague-2004-05-checkpoint.json')){
+ const cp=read('audit/competition-tier-v3/premierleague-2004-05-checkpoint.json');
+ const rows=new Map(cp.rows.map(x=>[x.id,x]));assert.equal(rows.size,d.players.length);
+ for(const p of d.players){const x=rows.get(p.id);assert(x&&x.reason,p.id);
+ assert.deepEqual([x.position,x.oldTier,x.oldRank],m.players[p.id],p.id+' pinned historical decision');
+ assert.deepEqual([p.position,p.tier,p.rank],[x.position,x.newTier,x.proposedRank],p.id+' audited v3 decision');}
+ }else if(hasTierV3(s))verifiedTierV3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);

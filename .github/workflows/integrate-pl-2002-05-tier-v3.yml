@@ -1,0 +1,51 @@
+name: Integrate PL 2002-05 tier v3
+on:
+  push:
+    branches: [archive-eval/competition-tier-v3-pl-2002-05]
+    paths: ['.github/workflows/integrate-pl-2002-05-tier-v3.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pl-2002-05-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Merge latest main preserving all other competition changes
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-commit --no-ff origin/main || {
+            git diff --name-only --diff-filter=U > /tmp/conflicts
+            test -s /tmp/conflicts
+            if grep -Ev '^data/players/profiles/[0-9a-f]{2}\.json$' /tmp/conflicts; then exit 1; fi
+            while IFS= read -r f; do git checkout --theirs -- "$f"; git add "$f"; done < /tmp/conflicts
+          }
+      - name: Synchronize competition source metadata and preserve World evaluations
+        run: |
+          node scripts/integrate-pl-2002-05-tier-v3.mjs
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff origin/main --exit-code -- data/world-candidate-ratings.json.gz data/managers
+      - name: Validate full archive
+        run: |
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit and push verified work branch
+        run: |
+          git add data/world-index.json data/players scripts/verify-final-pl-source.mjs audit/competition-tier-v3/premierleague-2002-05-integration-result.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json
+          git diff --exit-code
+          git commit -m "Integrate PL 2002-05 v3 with latest main and synchronize World source eligibility"
+          git push origin HEAD:refs/heads/archive-eval/competition-tier-v3-pl-2002-05
