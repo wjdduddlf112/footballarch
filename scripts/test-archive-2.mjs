@@ -1,6 +1,7 @@
 import {hasFinalSource,verifyFinalSource,hasTierV3} from "./verify-final-pl-source.mjs";
 import {hasPL2014V3} from "./verify-pl-2014-2017-tier-v3.mjs";
 import {hasPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";
+import {hasPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {existsSync, readdirSync, readFileSync} from "node:fs";
@@ -604,5 +605,6 @@ test("Pinned Premier League final sources preserve exact decisions and factual e
   for(const s of ["2004-05","2005-06","2006-07","2008-09","2010-11","2011-12","2012-13","2013-14","2014-15"])if(hasFinalSource(s))verifyFinalSource(s);
   for(const s of ["2015-16","2016-17"])if(hasPL2014V3(s))verifyFinalSource(s);
   for(const s of ["2017-18","2018-19","2019-20"])if(hasPL2017V3(s))verifyFinalSource(s);
+  for(const s of ["2020-21","2021-22","2022-23"])if(hasPL2020V3(s))verifyFinalSource(s);
   if(hasFinalSource("2011-12")){const id="p-4ba0f59db2fab5ba8a91";const p=read("data/players/profiles/"+playerBucket(id)+".json")[id];assert.equal(p.records.length,0);assert.equal(p.archivedRecords.length,1);assert.equal(p.archivedRecords[0].sourceId,"pl-2011-12-arsenal-15");assert(read("data/portraits.json")[id]);}
 });
