@@ -1,0 +1,51 @@
+name: Stage Serie A 2008-11 tier v3 (work branch only)
+on:
+  push:
+    branches: [archive-eval/seriea-tier-v3-2008-2011]
+    paths:
+      - .github/workflows/stage-seriea-2008-2011-tier-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: seriea-2008-2011-tier-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-eval/seriea-tier-v3-2008-2011'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate latest main without discarding parallel changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Apply exact reviewed decisions
+        run: node scripts/seriea-2008-2011-tier-v3.mjs --apply
+      - name: Rebuild derived evidence and protect immutable assets
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Verify historical pins and regression tests
+        run: |
+          node --input-type=module -e 'import {verifyFinalSerieA} from "./scripts/verify-seriea-final-source.mjs"; for(const s of ["2008-09","2009-10","2010-11"]) if(!verifyFinalSerieA(s)) throw Error(s)'
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated changes to work branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive-eval/seriea-tier-v3-2008-2011
+          git add data/seriea-2008-09.json data/seriea-2009-10.json data/seriea-2010-11.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/seriea-2008-2011-application.json scripts/verify-seriea-final-source.mjs scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git commit -m "Apply Serie A 2008-11 v3 decisions and synchronize current source eligibility"
+          git push origin HEAD:refs/heads/archive-eval/seriea-tier-v3-2008-2011
+
