@@ -3,6 +3,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {strict as assert} from 'node:assert';
+import {hasSerieA2023V3,verifySerieA2023V3} from './seriea-2020-2023-tier-v3.mjs';
 import {hasSerieA1114V3,verifySerieA1114V3} from './seriea-2011-2014-tier-v3.mjs';
 import {hasSerieA0811V3,verifySerieA0811V3} from './seriea-2008-2011-tier-v3.mjs';
 import {hasSerieA0508V3,verifySerieA0508V3} from './seriea-2005-2008-tier-v3.mjs';
@@ -36,7 +37,7 @@ export function verifyFinalSerieA(season){
  assert.equal(p.length,d.meta.candidateCount);
  assert.equal(p.length,final.evaluated);
  assert.equal(final.added,m.added.length);assert.equal(final.excluded,m.removed.length);
- if(hasSerieA0508V3(season))verifySerieA0508V3(season,m,d);else if(hasSerieA0811V3(season))verifySerieA0811V3(season,m,d);else if(hasSerieA9902V3(season))verifySerieA9902V3(season,m,d);else if(hasSerieA1114V3(season))verifySerieA1114V3(season,m,d);else assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
+ if(hasSerieA0508V3(season))verifySerieA0508V3(season,m,d);else if(hasSerieA0811V3(season))verifySerieA0811V3(season,m,d);else if(hasSerieA9902V3(season))verifySerieA9902V3(season,m,d);else if(hasSerieA1114V3(season))verifySerieA1114V3(season,m,d);else if(hasSerieA2023V3(season))verifySerieA2023V3(season,m,d);else assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
  const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
  const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
  for(const x of p){
