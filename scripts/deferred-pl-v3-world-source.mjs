@@ -1,3 +1,4 @@
+import {verifiedBundesligaWorldSnapshotTiers as pendingBundesligaTiers} from "./bundesliga-pending-nine-tier-v3.mjs";
 import {historicalUclTiers} from "./ucl-tier-v3.mjs";
 import {verifiedBundesliga0508WorldSnapshotTiers} from "./bundesliga-2005-2008-tier-v3.mjs";
 import {verifiedBundesliga0205WorldSnapshotTiers} from "./bundesliga-2002-2005-tier-v3.mjs";
@@ -79,5 +80,6 @@ export function deferredWorldSourceTiers() {
   for(const [key,tier] of verifiedBundesliga0508WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedBundesligaWorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of historicalUclTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of pendingBundesligaTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
