@@ -93,7 +93,11 @@ def run():
     counts = meta.get("tierSummary",{})
     for t in GRADES:
         alias = {"A":"A0","B":"B0","C":"C0"}.get(t,t)
-        if counts.get(alias,0) != tiers[t]:
+        # Both the legacy A0/B0/C0 keys and canonical v3 A/B/C keys
+        # encode the same exact totals; reject conflicting duplicate keys.
+        if alias != t and alias in counts and t in counts and counts[alias] != counts[t]:
+            errors.append(f"{t}: conflicting legacy and canonical tier totals")
+        if counts.get(t, counts.get(alias,0)) != tiers[t]:
             errors.append(f"{t}: tier total mismatch")
     if meta.get("worldClassCount") != tiers["S"] + tiers["A+"]:
         errors.append("World Class count mismatch")
