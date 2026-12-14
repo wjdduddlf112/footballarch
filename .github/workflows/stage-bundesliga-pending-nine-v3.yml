@@ -1,0 +1,80 @@
+name: Stage nine reviewed Bundesliga v3 seasons
+on:
+  push:
+    branches: [integrate/bundesliga-v3-pending-20261214]
+    paths: [.github/workflows/stage-bundesliga-pending-nine-v3.yml]
+permissions:
+  contents: write
+concurrency:
+  group: bundesliga-pending-nine-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate current main and reviewed evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+          for scope in 1999-00-2001-02 2011-12-2013-14 2014-15-2016-17; do
+            git fetch origin "archive-eval/competition-tier-v3-parallel-bl-$scope"
+            git checkout FETCH_HEAD -- "audit/competition-tier-v3/parallel/bl-$scope"
+          done
+      - name: Compose exact verifiers without replacing existing overlays
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/verify-bundesliga-final-source.mjs')
+          s=p.read_text()
+          old=' if(!verifyBundesligaV3(d,f))assert('
+          assert s.count(old)==1
+          s='import {hasBundesligaV3 as hasPending,verifyBundesligaV3 as verifyPending} from "./bundesliga-pending-nine-tier-v3.mjs";\n'+s
+          s=s.replace(old,' if(hasPending(d.meta.season))verifyPending(d,f);else if(!verifyBundesligaV3(d,f))assert(')
+          s=s.replace('return verifyBundesligaV3(d,f)?','return (hasPending(d.meta.season)||verifyBundesligaV3(d,f))?')
+          p.write_text(s)
+          p=Path('scripts/deferred-pl-v3-world-source.mjs')
+          s=p.read_text()
+          assert s.count('  return out;')==1
+          s='import {verifiedBundesligaWorldSnapshotTiers as pendingBundesligaTiers} from "./bundesliga-pending-nine-tier-v3.mjs";\n'+s
+          s=s.replace('  return out;','  for(const [key,tier] of pendingBundesligaTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;')
+          p.write_text(s)
+          for season in ['1999-00','2000-01','2001-02']:
+            p=Path('scripts/verify-bundesliga-'+season+'-draft.mjs')
+            s=p.read_text()
+            old=' if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha||sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");'
+            assert s.count(old)==1
+            s='import {hasBundesligaV3 as hasPending,verifyBundesligaV3 as verifyPending} from "./bundesliga-pending-nine-tier-v3.mjs";\n'+s
+            s=s.replace(old,' if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha)throw Error("Final source blob mismatch");\n if(hasPending(d.meta.season))verifyPending(d,finalSource);else if(sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");')
+            p.write_text(s)
+          PY
+      - name: Apply pinned decisions and rebuild derived data
+        run: |
+          node scripts/bundesliga-pending-nine-tier-v3.mjs --apply
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Run exact source, World and regression checks
+        run: |
+          node scripts/verify-bundesliga-1999-00-draft.mjs
+          node scripts/verify-bundesliga-2000-01-draft.mjs
+          node scripts/verify-bundesliga-2001-02-draft.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated changes on integration branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/integrate/bundesliga-v3-pending-20261214
+          git add data/bundesliga-1999-00.json data/bundesliga-2000-01.json data/bundesliga-2001-02.json data/bundesliga-2011-12.json data/bundesliga-2012-13.json data/bundesliga-2013-14.json data/bundesliga-2014-15.json data/bundesliga-2015-16.json data/bundesliga-2016-17.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/bundesliga-pending-nine-application.json scripts/verify-bundesliga-final-source.mjs scripts/deferred-pl-v3-world-source.mjs scripts/verify-bundesliga-1999-00-draft.mjs scripts/verify-bundesliga-2000-01-draft.mjs scripts/verify-bundesliga-2001-02-draft.mjs
+          git diff --cached --check
+          git commit -m "Apply nine previously unmerged Bundesliga v3 seasons"
+          git push origin HEAD:refs/heads/integrate/bundesliga-v3-pending-20261214
