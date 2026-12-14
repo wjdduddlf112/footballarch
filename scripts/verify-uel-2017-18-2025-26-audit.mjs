@@ -1,3 +1,4 @@
+import {preV3} from "./ucl-tier-v3.mjs";
 // Modern Europa League factual audit; no provisional player ratings are promoted.
 import fs from "node:fs";
 import path from "node:path";
@@ -105,6 +106,10 @@ if(process.argv[2]==="--baseline"){
  // manifest and application receipt agree. Every other edition retains the original regression.
  for(const f of untouched){
   const before=read(base,f),after=read(cwd,f),eid=f.slice(0,-5);
+  if(/^ucl-\d{4}-\d{2}\.json$/.test(f) && before.meta.status==="approved" && !fs.existsSync(path.join(base,"audit/ucl-tier-v3/checksums.sha256")) && Number(f.slice(4,8))<=2025){
+   assert.deepEqual(preV3(after),before,eid+" exact pre-v3 source including facts and XI");
+   checkUefaDisplay(after);rendered++;continue;
+  }
   const manifest=path.join(cwd,"audit/evaluation-verified-source",f),receipt=path.join(cwd,"audit/evaluation-applied",f);
   const isAppliedUcl=f.startsWith("ucl-")&&before.meta.status!=="approved"&&after.meta.status==="approved"&&fs.existsSync(manifest)&&fs.existsSync(receipt);
   if(isAppliedUcl){
