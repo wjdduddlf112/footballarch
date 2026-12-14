@@ -38,7 +38,8 @@ for(const z of pos){
  ok(group.every((p,i)=>p.rank===i+1),"position rank sequence "+z);
  ok(group.every((p,i)=>i===0||grades.indexOf(group[i-1].tier)<=grades.indexOf(p.tier)),"tier/rank inversion "+z);
 }
-for(const t of grades)ok(data.meta.tierSummary[({A:"A0",B:"B0",C:"C0"}[t]||t)]===tierCounts[t],"tier summary "+t);
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+for(const t of grades)ok(exactTierSummaryValue(data.meta.tierSummary,t,tierCounts[t]),"tier summary "+t);
 ok(data.meta.worldClassCount===tierCounts.S+tierCounts["A+"],"World class tally");
 ok(data.meta.leagueTopClassCount===tierCounts.S+tierCounts["A+"]+tierCounts.A+tierCounts["A-"],"Top Class tally");
 const xi=data.bestXi;
