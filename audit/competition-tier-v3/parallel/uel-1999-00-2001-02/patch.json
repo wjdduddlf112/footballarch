@@ -4,7 +4,7 @@
   "baseCommitSha": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
   "status": "PARTIAL_HELD",
   "applyAllowed": false,
-  "note": "Planning only; no application authorized. Partial ranks and eligibility provisional until held decisions resolved. Preserve all other data and competition sources; single integration owner regenerates derived files and runs CI.",
+  "note": "Planning only. Sole remaining hold is a candidate eligibility conflict, not an unresolved performance comparison. Preserve the original candidate ID until integration owner resolves eligibility; do not assign a tier solely from zero appearances. Remaining affected LW rank and XI plan pending. Single integration owner regenerates derived files and runs CI.",
   "seasons": [
     {
       "season": "1999-00",
@@ -814,9 +814,24 @@
             "displayTier": {
               "before": "B+",
               "after": "B"
+            },
+            "rank": {
+              "before": 5,
+              "after": 6
             }
           },
           "reason": "안정적 측면 수비, 우위 근거 부족"
+        },
+        {
+          "playerId": "uel-1999-00-slavia-praha-lukas-dosek",
+          "pointer": "/players/106",
+          "fields": {
+            "rank": {
+              "before": 6,
+              "after": 5
+            }
+          },
+          "reason": "오른쪽 윙백 지속성, 공격 영향의 증거 제한"
         },
         {
           "playerId": "uel-1999-00-celta-juan-velasco",
@@ -832,6 +847,21 @@
             }
           },
           "reason": "주전 경쟁과 출전, 뚜렷한 우위 없음"
+        },
+        {
+          "playerId": "uel-1999-00-galatasaray-fatih-akyel",
+          "pointer": "/players/121",
+          "fields": {
+            "tier": {
+              "before": "B",
+              "after": "B-"
+            },
+            "displayTier": {
+              "before": "B",
+              "after": "B-"
+            }
+          },
+          "reason": "기존 본선 3경기 2선발 188분과 검색 색인의 독립 확인, 당해 국내 17경기 및 당시 대표 경기 관여를 함께 보조 검토. 경쟁력 있는 수비 옵션이지만 본선에서의 수비 영향 및 지속성이 같은 B 그룹 상위보다 제한적. 주전 여부만으로 판정하지 않음."
         },
         {
           "playerId": "uel-1999-00-arsenal-oleh-luzhnyi",
@@ -1158,99 +1188,8 @@
           "reason": "두 교체 43분의 제한적 관여"
         }
       ],
-      "held": [
-        {
-          "id": "uel-1999-00-galatasaray-fatih-akyel",
-          "name": "Fatih Akyel",
-          "reason": "기존 평가 외 개별 경기력 설명·근거 부족"
-        }
-      ],
-      "pendingPositionRanks": [
-        {
-          "id": "uel-1999-00-arsenal-lee-dixon",
-          "position": "RB",
-          "before": 1,
-          "proposed": 1,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-leeds-gary-kelly",
-          "position": "RB",
-          "before": 2,
-          "proposed": 2,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-galatasaray-capone",
-          "position": "RB",
-          "before": 3,
-          "proposed": 3,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-lens-eric-sikora",
-          "position": "RB",
-          "before": 4,
-          "proposed": 4,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-mallorca-javier-olaizola",
-          "position": "RB",
-          "before": 5,
-          "proposed": 6,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-slavia-praha-lukas-dosek",
-          "position": "RB",
-          "before": 6,
-          "proposed": 5,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-celta-juan-velasco",
-          "position": "RB",
-          "before": 7,
-          "proposed": 8,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-galatasaray-fatih-akyel",
-          "position": "RB",
-          "before": 8,
-          "proposed": 7,
-          "held": true
-        },
-        {
-          "id": "uel-1999-00-arsenal-oleh-luzhnyi",
-          "position": "RB",
-          "before": 9,
-          "proposed": 9,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-leeds-danny-mills",
-          "position": "RB",
-          "before": 10,
-          "proposed": 10,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-werder-bremen-mike-barten",
-          "position": "RB",
-          "before": 11,
-          "proposed": 11,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-lens-ferdinand-coly",
-          "position": "RB",
-          "before": 12,
-          "proposed": 12,
-          "held": false
-        }
-      ],
+      "held": [],
+      "pendingPositionRanks": [],
       "topClassPlan": {
         "before": 43,
         "provisionalAfter": 39,
@@ -2205,7 +2144,8 @@
         {
           "id": "uel-2000-01-porto-antoniofolha",
           "name": "António Folha",
-          "reason": "8강 한 경기 선발 외 대회 전체 영향 판단 근거 부족"
+          "reason": "후보 자격 충돌: 기존 8강 2차전 선발 주장은 포르투 시즌 아카이브의 10경기 출전 명단과 상충. 해당 아카이브 24명 전체 출전자 목록에 Folha 없음; 8강 양 경기 라인업에도 없음. 대회 경기력 판정 불가능. 후보군 변경 금지에 따라 ID 유지 및 통합 담당에 자격 정정 검토 요청.",
+          "holdType": "CANDIDATE_ELIGIBILITY_CONFLICT"
         }
       ],
       "pendingPositionRanks": [
@@ -3030,9 +2970,24 @@
             "displayTier": {
               "before": "B+",
               "after": "B"
+            },
+            "rank": {
+              "before": 5,
+              "after": 6
             }
           },
           "reason": "좌측 수비·중원 역할과 안정성, 공격 차별성 제한"
+        },
+        {
+          "playerId": "uel-2001-02-inter-andres-guglielminpietro",
+          "pointer": "/players/40",
+          "fields": {
+            "rank": {
+              "before": 6,
+              "after": 5
+            }
+          },
+          "reason": "전 경기급 측면 관여 및 득점"
         },
         {
           "playerId": "uel-2001-02-psv-giorgi-gakhokidze",
@@ -3384,181 +3339,8 @@
           "reason": "547분 전방 기여에도 무득점, 현저한 부진을 확정할 추가 근거 부족"
         }
       ],
-      "held": [
-        {
-          "id": "uel-2001-02-feyenoord-leonardo",
-          "name": "Leonardo",
-          "reason": "두 주요 경기 교체 외 본선 전체 개인 기여 근거 부족"
-        },
-        {
-          "id": "uel-2001-02-hapoel-tel-aviv-ilan-bachar",
-          "name": "Ilan Bachar",
-          "reason": "밀란 두 경기 출전 외 개인 수비 수준을 확정할 근거 부족"
-        }
-      ],
-      "pendingPositionRanks": [
-        {
-          "id": "uel-2001-02-milan-serginho",
-          "position": "LW",
-          "before": 1,
-          "proposed": 1,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-valencia-vicente-rodriguez",
-          "position": "LW",
-          "before": 2,
-          "proposed": 2,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-valencia-kily-gonzalez",
-          "position": "LW",
-          "before": 3,
-          "proposed": 3,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-feyenoord-robin-van-persie",
-          "position": "LW",
-          "before": 4,
-          "proposed": 4,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-psv-wilfred-bouma",
-          "position": "LW",
-          "before": 5,
-          "proposed": 6,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-inter-andres-guglielminpietro",
-          "position": "LW",
-          "before": 6,
-          "proposed": 5,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-inter-stephane-dalmat",
-          "position": "LW",
-          "before": 7,
-          "proposed": 7,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-psv-giorgi-gakhokidze",
-          "position": "LW",
-          "before": 8,
-          "proposed": 8,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-slovan-liberec-martin-zboncak",
-          "position": "LW",
-          "before": 9,
-          "proposed": 9,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-hapoel-tel-aviv-salim-toama",
-          "position": "LW",
-          "before": 10,
-          "proposed": 10,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-dortmund-otto-addo",
-          "position": "LW",
-          "before": 11,
-          "proposed": 11,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-feyenoord-leonardo",
-          "position": "LW",
-          "before": 12,
-          "proposed": 12,
-          "held": true
-        },
-        {
-          "id": "uel-2001-02-inter-javier-zanetti",
-          "position": "RB",
-          "before": 1,
-          "proposed": 1,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-feyenoord-brett-emerton",
-          "position": "RB",
-          "before": 2,
-          "proposed": 2,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-milan-cosmin-contra",
-          "position": "RB",
-          "before": 3,
-          "proposed": 3,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-valencia-curro-torres",
-          "position": "RB",
-          "before": 4,
-          "proposed": 4,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-dortmund-evanilson",
-          "position": "RB",
-          "before": 5,
-          "proposed": 5,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-psv-kasper-b-gelund",
-          "position": "RB",
-          "before": 6,
-          "proposed": 6,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-hapoel-tel-aviv-ilan-bachar",
-          "position": "RB",
-          "before": 7,
-          "proposed": 7,
-          "held": true
-        },
-        {
-          "id": "uel-2001-02-slovan-liberec-bohuslav-pilny",
-          "position": "RB",
-          "before": 8,
-          "proposed": 8,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-milan-thomas-helveg",
-          "position": "RB",
-          "before": 9,
-          "proposed": 9,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-feyenoord-christian-gyan",
-          "position": "RB",
-          "before": 10,
-          "proposed": 10,
-          "held": false
-        },
-        {
-          "id": "uel-2001-02-slovan-liberec-pavel-capek",
-          "position": "RB",
-          "before": 11,
-          "proposed": 11,
-          "held": false
-        }
-      ],
+      "held": [],
+      "pendingPositionRanks": [],
       "topClassPlan": {
         "before": 70,
         "provisionalAfter": 59,
