@@ -2,6 +2,7 @@ import {verifiedBundesliga0205WorldSnapshotTiers} from "./bundesliga-2002-2005-t
 // Temporary, strictly scoped snapshot bridge for PL tier v3.
 // Remove/retire the marker when the separate World integration updates its source snapshot.
 import assert from "node:assert/strict";
+import {verifiedBundesliga1114WorldSnapshotTiers} from "./integrate-bundesliga-2011-2014-v3.mjs";
 import {readFileSync} from "node:fs";
 import {verifiedSerieA2326WorldSnapshotTiers} from "./seriea-2023-2026-tier-v3.mjs";
 import {verifiedSerieA2023WorldSnapshotTiers} from "./seriea-2020-2023-tier-v3.mjs";
@@ -73,5 +74,6 @@ export function deferredWorldSourceTiers() {
   for(const [key,tier] of verifiedSerieA2023WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedSerieA2326WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedBundesliga0205WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedBundesliga1114WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
