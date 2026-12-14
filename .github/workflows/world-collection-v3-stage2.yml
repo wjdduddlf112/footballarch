@@ -1,0 +1,46 @@
+name: World Collection v3 stage 2 ledger
+on:
+  push:
+    branches: [audit/world-collection-v3-stage2-20261214]
+    paths:
+      - 'audit/world-collection-v3-stage2/rebuild.mjs'
+      - '.github/workflows/world-collection-v3-stage2.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve pinned main and stage1 inputs
+        run: |
+          git fetch --no-tags --depth=1 origin 545b02f34771deb3e1e577f89a438848dc2632ec
+          git fetch --no-tags --depth=1 origin b0423b736b2d87bcc8d11b9d8a23a58317b4d523
+          git diff --exit-code 545b02f34771deb3e1e577f89a438848dc2632ec -- data assets
+      - name: Build and validate all candidate ledgers
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node audit/world-collection-v3-stage2/rebuild.mjs
+      - name: Persist computed results
+        if: always()
+        run: |
+          test "$GITHUB_REF" = refs/heads/audit/world-collection-v3-stage2-20261214
+          test -f audit/world-collection-v3-stage2/index.json
+          git diff --exit-code 545b02f34771deb3e1e577f89a438848dc2632ec -- data assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/world-collection-v3-stage2
+          git diff --cached --check
+          git diff --cached --quiet || git commit -m "Store executed stage 2 candidate and evaluation ledgers"
+          git push origin HEAD:refs/heads/audit/world-collection-v3-stage2-20261214
+      - name: Existing archive regression
+        run: |
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          node -e "const a=require('./audit/world-collection-v3-stage2/validation.json');if(a.status!=='COMPLETE')process.exit(1)"
