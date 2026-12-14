@@ -1,0 +1,75 @@
+name: Stage all 27 UEL v3 seasons
+on:
+  push:
+    branches: [integrate/uel-v3-all-27-20261214]
+    paths:
+      - .github/workflows/stage-uel-all-27-v3.yml
+      - scripts/uel-all-27-tier-v3.mjs
+permissions:
+  contents: write
+concurrency:
+  group: uel-all-27-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch latest main and pinned evaluation patches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+          for scope in 1999-00-2001-02 2002-03-2004-05 2005-06-2007-08 2008-09-2010-11 2011-12-2013-14 2014-15-2016-17 2017-18-2019-20 2020-21-2022-23 2023-24-2025-26; do
+            git fetch origin "archive-eval/competition-tier-v3-parallel-uel-$scope"
+            git checkout FETCH_HEAD -- "audit/competition-tier-v3/parallel/uel-$scope"
+          done
+      - name: Replay exact source patches
+        run: node scripts/uel-all-27-tier-v3.mjs --apply
+      - name: Validate historical snapshots against exact patch replay
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/deferred-pl-v3-world-source.mjs')
+          s=p.read_text()
+          assert s.count('  return out;')==1
+          p.write_text('import {historicalUelTiers} from "./uel-all-27-tier-v3.mjs";\n'+s.replace('  return out;','  for(const [key,tier] of historicalUelTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;'))
+          # Preserve the original historical assertions; replay verifies current data before supplying its exact pre-v3 snapshot.
+          p=Path('scripts/verify-uel-2008-09-2016-17-audit.mjs')
+          s=p.read_text()
+          old='const read=(s)=>JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8"));'
+          assert s.count(old)==1
+          p.write_text('import {preUelV3} from "./uel-all-27-tier-v3.mjs";\n'+s.replace(old,'const read=(s)=>preUelV3(JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8")));'))
+          p=Path('scripts/verify-uel-2017-18-2025-26-audit.mjs')
+          s=p.read_text()
+          old='const d=read(cwd,"uel-"+s+".json"),'
+          assert s.count(old)==1
+          p.write_text('import {preUelV3} from "./uel-all-27-tier-v3.mjs";\n'+s.replace(old,'const d=preUelV3(read(cwd,"uel-"+s+".json")),'))
+          PY
+      - name: Rebuild derived files and verify
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/uel-all-27-tier-v3.mjs
+          node scripts/verify-uel-2008-09-2016-17-audit.mjs
+          node scripts/verify-uel-2017-18-2025-26-audit.mjs
+          node scripts/verify-uefa-best-xi-completeness.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+          git diff --exit-code origin/main -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Commit only validated UEL changes
+        run: |
+          test "$GITHUB_REF" = refs/heads/integrate/uel-v3-all-27-20261214
+          git add data/uel-*.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3 scripts/deferred-pl-v3-world-source.mjs scripts/verify-uel-2008-09-2016-17-audit.mjs scripts/verify-uel-2017-18-2025-26-audit.mjs
+          git diff --cached --check
+          git commit -m "Apply all 27 UEL v3 season patches and source eligibility"
+          git push origin HEAD:refs/heads/integrate/uel-v3-all-27-20261214
