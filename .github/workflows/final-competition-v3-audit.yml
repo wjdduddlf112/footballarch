@@ -18,8 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Pin original cross-competition validation snapshots
-        run: node scripts/prepare-competition-v3-history.mjs
       - name: Verify all 194 exact data sources and sync remaining eligibility
         run: node scripts/final-competition-v3-audit.mjs
       - name: Update derived source evidence
