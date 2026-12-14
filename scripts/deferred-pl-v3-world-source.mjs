@@ -1,3 +1,4 @@
+import {verifiedLaLiga0508WorldSnapshotTiers} from "./laliga-2005-2008-tier-v3.mjs";
 import {historicalUelTiers} from "./uel-all-27-tier-v3.mjs";
 import {verifiedLaLiga1720WorldSnapshotTiers} from "./laliga-2017-2020-tier-v3.mjs";
 import {verifiedSerieA1720WorldSnapshotTiers} from "./seriea-2017-2020-tier-v3.mjs";
@@ -97,5 +98,6 @@ export function deferredWorldSourceTiers() {
   for(const [key,tier] of verifiedSerieA1720WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedLaLiga1720WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of historicalUelTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedLaLiga0508WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }
