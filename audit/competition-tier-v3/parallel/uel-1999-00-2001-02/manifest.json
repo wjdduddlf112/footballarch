@@ -37,12 +37,12 @@
   ],
   "total": {
     "candidates": 375,
-    "decided": 371,
-    "held": 4,
+    "decided": 374,
+    "held": 1,
     "up": 17,
-    "down": 150,
-    "keep": 204,
-    "rankChanged": 90
+    "down": 151,
+    "keep": 206,
+    "rankChanged": 94
   },
   "seasonStats": [
     {
@@ -58,12 +58,12 @@
       },
       "stats": {
         "candidates": 123,
-        "decided": 122,
-        "held": 1,
+        "decided": 123,
+        "held": 0,
         "up": 12,
-        "down": 49,
+        "down": 50,
         "keep": 61,
-        "rankChanged": 35
+        "rankChanged": 37
       },
       "topClass": {
         "before": 43,
@@ -80,13 +80,13 @@
         ],
         "heldRetainBefore": true
       },
-      "status": "PARTIAL_HELD",
+      "status": "READY_FOR_INTEGRATION",
       "validation": {
         "idCoverage": true,
         "oldTopClassMatches": true,
         "allowedTiers": true,
         "originalDataUntouched": true,
-        "heldPositionRanksProvisional": true,
+        "heldPositionRanksProvisional": false,
         "sourceBeforeExact": true,
         "sourceIdCoverage": true,
         "sourcePositionUnchanged": true,
@@ -96,7 +96,9 @@
         "sourceWeightMetadataDistribution": {
           "[15,25,60]": 121,
           "null": 2
-        }
+        },
+        "targetedHoldReview": true,
+        "targetedExternalVerificationOnlyForPreviouslyHeld": true
       }
     },
     {
@@ -147,7 +149,9 @@
         "sourceWeightMetadataDistribution": {
           "[15,25,60]": 116,
           "null": 10
-        }
+        },
+        "targetedHoldReview": true,
+        "targetedExternalVerificationOnlyForPreviouslyHeld": true
       }
     },
     {
@@ -163,12 +167,12 @@
       },
       "stats": {
         "candidates": 126,
-        "decided": 124,
-        "held": 2,
+        "decided": 126,
+        "held": 0,
         "up": 0,
         "down": 59,
-        "keep": 65,
-        "rankChanged": 24
+        "keep": 67,
+        "rankChanged": 26
       },
       "topClass": {
         "before": 70,
@@ -189,13 +193,13 @@
         ],
         "heldRetainBefore": true
       },
-      "status": "PARTIAL_HELD",
+      "status": "READY_FOR_INTEGRATION",
       "validation": {
         "idCoverage": true,
         "oldTopClassMatches": true,
         "allowedTiers": true,
         "originalDataUntouched": true,
-        "heldPositionRanksProvisional": true,
+        "heldPositionRanksProvisional": false,
         "sourceBeforeExact": true,
         "sourceIdCoverage": true,
         "sourcePositionUnchanged": true,
@@ -205,17 +209,19 @@
         "sourceWeightMetadataDistribution": {
           "[15,25,60]": 123,
           "null": 3
-        }
+        },
+        "targetedHoldReview": true,
+        "targetedExternalVerificationOnlyForPreviouslyHeld": true
       }
     }
   ],
   "results": {
     "path": "audit/competition-tier-v3/parallel/uel-1999-00-2001-02/results.json",
-    "blobSha": "57a166586fc0b178a3e1ced72c0f627eee42f7c1"
+    "blobSha": "775191e37c828a9b86e9c95db91de8c8c3d8992e"
   },
   "patch": {
     "path": "audit/competition-tier-v3/parallel/uel-1999-00-2001-02/patch.json",
-    "blobSha": "705f7cd28432e4c39bc886a9d7c180737835eedc"
+    "blobSha": "c599bc1b6c2661a38978033283e3a7aa13060061"
   },
   "transitionMatrix": {
     "A+": {
@@ -233,19 +239,17 @@
       "B+": 18
     },
     "B+": {
-      "B+": 61,
+      "B+": 62,
       "B-": 12,
       "B": 37,
       "A-": 2,
-      "C+": 4,
-      "HELD": 1
+      "C+": 4
     },
     "B": {
       "B": 17,
-      "B-": 40,
+      "B-": 41,
       "B+": 3,
       "C+": 13,
-      "HELD": 1,
       "C": 1
     },
     "B-": {
@@ -253,9 +257,9 @@
     },
     "C+": {
       "C": 3,
-      "C+": 10,
+      "C+": 11,
       "C-": 1,
-      "HELD": 2
+      "HELD": 1
     },
     "S": {
       "S": 3
@@ -336,28 +340,11 @@
   ],
   "held": [
     {
-      "season": "1999-00",
-      "id": "uel-1999-00-galatasaray-fatih-akyel",
-      "name": "Fatih Akyel",
-      "reason": "기존 평가 외 개별 경기력 설명·근거 부족"
-    },
-    {
       "season": "2000-01",
       "id": "uel-2000-01-porto-antoniofolha",
       "name": "António Folha",
-      "reason": "8강 한 경기 선발 외 대회 전체 영향 판단 근거 부족"
-    },
-    {
-      "season": "2001-02",
-      "id": "uel-2001-02-feyenoord-leonardo",
-      "name": "Leonardo",
-      "reason": "두 주요 경기 교체 외 본선 전체 개인 기여 근거 부족"
-    },
-    {
-      "season": "2001-02",
-      "id": "uel-2001-02-hapoel-tel-aviv-ilan-bachar",
-      "name": "Ilan Bachar",
-      "reason": "밀란 두 경기 출전 외 개인 수비 수준을 확정할 근거 부족"
+      "reason": "후보 자격 충돌: 기존 8강 2차전 선발 주장은 포르투 시즌 아카이브의 10경기 출전 명단과 상충. 해당 아카이브 24명 전체 출전자 목록에 Folha 없음; 8강 양 경기 라인업에도 없음. 대회 경기력 판정 불가능. 후보군 변경 금지에 따라 ID 유지 및 통합 담당에 자격 정정 검토 요청.",
+      "holdType": "CANDIDATE_ELIGIBILITY_CONFLICT"
     }
   ],
   "validation": {
@@ -371,7 +358,8 @@
     "originalSourceFilesUnchangedOnBranch": true,
     "sourceMainBlobsUnchanged": true,
     "fullCI": "integration only; not executed",
-    "qualitativeLimits": "Legacy metadata differs from requested time weights; prior independent evaluations used qualitative 60/30/10. No scores recalculated. Some historical detail incomplete. No external new research. Operating Guide v2 and Master Control Prompt v3 exact titles not retrieved by repo search; explicit supplied instructions and docs/WORLD_ARCHIVE_SCHEMA.md used."
+    "qualitativeLimits": "Legacy weight metadata differs; no recomputation. Prior audit limitations preserved. Targeted external verification confined to four held cases. One candidate eligibility conflict remains.",
+    "targetedExternalVerificationForFourHolds": true
   },
-  "integration": "No PR, merge, service data changes or deployment performed. Do not apply until holds resolved and final source comparison verified."
+  "integration": "1999-00 and 2001-02 ready individually. 2000-01 requires resolution of Folha candidate eligibility (no candidate removal authorized in this task); affected LW rank and XI plan pending. No PR, merge, service data changes or deployment."
 }
