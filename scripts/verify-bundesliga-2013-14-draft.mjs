@@ -39,7 +39,8 @@ for(const z of pos){
  ok(orders.every((v,i)=>i===0||orders[i-1]<=v),"grade/rank inversion "+z);
 }
 const counts=Object.fromEntries(tiers.map(t=>[t,p.filter(x=>x.tier===t).length]));
-for(const t of tiers)ok(d.meta.tierSummary[({A:"A0",B:"B0",C:"C0"}[t]||t)]===counts[t],"tier tally "+t);
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+for(const t of tiers)ok(exactTierSummaryValue(d.meta.tierSummary,t,counts[t]),"tier tally "+t);
 ok(d.meta.worldClassCount===counts.S+counts["A+"],"World Class count");
 ok(d.meta.leagueTopClassCount===counts.S+counts["A+"]+counts.A+counts["A-"],"Top Class count");
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"XI distinct");
