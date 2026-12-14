@@ -46,7 +46,8 @@ for(const position of positions){
 }
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"11 distinct Best XI");
 for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","Best XI registered position "+x.playerId)}
-for(const t of tiers)ok(d.meta.tierSummary[({A:"A0",B:"B0",C:"C0"})[t]||t]===dist[t],"tier distribution "+t);
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+for(const t of tiers)ok(exactTierSummaryValue(d.meta.tierSummary,t,dist[t]),"tier distribution "+t);
 ok(d.meta.worldClassCount===dist.S+dist["A+"],"world class count");
 ok(d.meta.leagueTopClassCount===dist.S+dist["A+"]+dist.A+dist["A-"],"league top count");
 for(const year of years)ok(d.meta.verificationSummary.priorSeasonRecordCounts[year]===d.players.filter(p=>p.threeSeasonReview.records[year].appearances!==null).length,"history counts "+year);
