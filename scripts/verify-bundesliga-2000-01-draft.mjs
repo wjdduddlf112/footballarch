@@ -1,3 +1,4 @@
+import {hasBundesliga9902V3,verifyBundesliga9902V3} from "./bundesliga-1999-2002-tier-v3.mjs";
 // node scripts/verify-bundesliga-2000-01-draft.mjs
 // Structural validation is not proof that every historic biographical/tactical claim was independently sourced.
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,8 @@ if(finalSource){
  const facts={...finalSource.oldFacts,...finalSource.newFacts};
  const actual=Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]]));
  const sorted=o=>JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
- if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha||sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");
+ if(finalSource.sourceBlobSha!==d.meta.independentFinalEvaluation.sourceBlobSha)throw Error("Final source blob mismatch");
+ if(hasBundesliga9902V3(d.meta.season))verifyBundesliga9902V3(d,finalSource);else if(sorted(actual)!==sorted(finalSource.players))throw Error("Final source exact player mismatch");
  if(d.players.some(p=>!facts[p.id]||p.role!==facts[p.id].role||p.club!==facts[p.id].club||p.born!==facts[p.id].born))throw Error("Final source candidate roles/identity mismatch");
  if(d.meta.formation!==finalSource.formation||JSON.stringify(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]))!==JSON.stringify(finalSource.xi)||d.bestXi.some(x=>x.position!==finalSource.xiDisplay[x.playerId]||x.actualPosition!==finalSource.players[x.playerId][0]||x.seasonPrimaryPosition!==x.actualPosition))throw Error("Final source XI tactical/primary position mismatch");
  const mgr=JSON.parse(readFileSync("data/managers/bundesliga-"+d.meta.season+".json","utf8")).evaluations;
