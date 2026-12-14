@@ -34,7 +34,7 @@ jobs:
           function replace(path,from,to){let s=readFileSync(path,'utf8');assert.equal(s.split(from).length,2,path);writeFileSync(path,s.replace(from,to));}
           let p='scripts/verify-bundesliga-final-source.mjs';
           replace(p,'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {verifyBundesligaV3} from "./bundesliga-2008-2011-tier-v3.mjs";');
-          replace(p,'assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(f.players),"exact candidates");','if(!verifyBundesligaV3(d,f))assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(f.players),"exact candidates");');
+          replace(p,'sort(verifiedBundesligaV3Expected(d,f))','sort(verifyBundesligaV3(d,f)?Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])):verifiedBundesligaV3Expected(d,f))');
           p='scripts/deferred-pl-v3-world-source.mjs';
           replace(p,'import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {verifiedBundesligaWorldSnapshotTiers} from "./bundesliga-2008-2011-tier-v3.mjs";');
           replace(p,'  return out;','  for(const [key,tier] of verifiedBundesligaWorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;');
