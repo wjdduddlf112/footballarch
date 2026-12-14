@@ -107,6 +107,12 @@ if(process.argv[2]==="--baseline"){
  // manifest and application receipt agree. Every other edition retains the original regression.
  for(const f of untouched){
   const before=read(base,f),after=read(cwd,f),eid=f.slice(0,-5);
+  // All 27 UEL tier-v3 editions are explicit co-targets. Validate the exact
+  // patch and historical projection rather than accepting a generic data delta.
+  if(f.startsWith("uel-") && !fs.existsSync(path.join(base,"audit/competition-tier-v3/uel-all-27-application.json")) && fs.existsSync(path.join(cwd,"audit/competition-tier-v3/uel-all-27-application.json"))){
+   assert.deepEqual(preUelV3(after),before,eid+" exact pre-v3 source including facts and XI");
+   checkUefaDisplay(after);rendered++;continue;
+  }
   if(/^ucl-\d{4}-\d{2}\.json$/.test(f) && before.meta.status==="approved" && !fs.existsSync(path.join(base,"audit/ucl-tier-v3/checksums.sha256")) && Number(f.slice(4,8))<=2025){
    assert.deepEqual(preV3(after),before,eid+" exact pre-v3 source including facts and XI");
    checkUefaDisplay(after);rendered++;continue;
