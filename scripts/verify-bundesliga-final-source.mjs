@@ -1,3 +1,4 @@
+import {hasBundesligaV3,verifyBundesligaV3} from "./bundesliga-remaining-twelve-tier-v3.mjs";
 import {verifiedBundesliga0508Expected} from "./bundesliga-2005-2008-tier-v3.mjs";
 import {verifiedBundesligaV3Expected} from "./bundesliga-2002-2005-tier-v3.mjs";
 import {readFileSync} from "node:fs";
@@ -10,7 +11,7 @@ export function verifyFinalSource(d){
  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  assert(f.sourceBlobSha===d.meta.independentFinalEvaluation.sourceBlobSha,"source blob");
  assert(createHash("sha256").update(readFileSync(f.sourceAudit)).digest("hex")===f.auditSha256,"audit digest");
- assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(verifiedBundesliga0508Expected(d,f,verifiedBundesligaV3Expected(d,f))),"exact candidates");
+ if(hasBundesligaV3(d.meta.season))verifyBundesligaV3(d,f);else assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(verifiedBundesliga0508Expected(d,f,verifiedBundesligaV3Expected(d,f))),"exact candidates");
  const facts={...f.oldFacts,...f.newFacts};
  for(const p of d.players){assert(facts[p.id]&&Object.entries(facts[p.id]).every(([k,v])=>eq(p[k]??null,v??null)),"candidate facts "+p.id)}
  for(const c of new Set(d.players.map(p=>p.club)))assert(d.players.filter(p=>p.club===c).length<=(d.meta.season==="2022-23"&&c==="bayern"&&Object.values(f.oldFacts).filter(x=>x.club===c).length===23?23:22),"club cap "+c);
