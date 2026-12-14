@@ -1,6 +1,6 @@
 {
-  "finished": "2026-12-13T21:51:08.296673+00:00",
-  "started": "2026-12-13T21:48:52+00:00",
+  "finished": "2026-12-14T14:25:23.401246+00:00",
+  "started": "2026-12-14T14:21:22+00:00",
   "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
@@ -43,12 +43,12 @@
           "withPhoto": 1434
         },
         "competitionBestXi": {
-          "total": 869,
-          "withPhoto": 855
+          "total": 871,
+          "withPhoto": 854
         },
         "competitionTopClass": {
-          "total": 3199,
-          "withPhoto": 2762
+          "total": 3076,
+          "withPhoto": 2668
         }
       }
     },
@@ -67,9 +67,9 @@
       },
       "ratedPlayerRows": {
         "total": 32808,
-        "registered": 32784,
-        "missing": 24,
-        "percent": 99.93
+        "registered": 32782,
+        "missing": 26,
+        "percent": 99.92
       },
       "playerRowsWithSources": {
         "total": 32808,
@@ -183,8 +183,8 @@
     },
     "inductedPlayers": 286
   },
-  "run": "49168299406",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/49168299406",
+  "run": "49307458335",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/49307458335",
   "event": "schedule",
   "status": "PARTIAL_SUCCESS",
   "collect": "success",
@@ -210,12 +210,12 @@
         "withPhoto": 5699
       },
       "competitionBestXi": {
-        "total": 869,
-        "withPhoto": 831
+        "total": 871,
+        "withPhoto": 830
       },
       "competitionTopClass": {
-        "total": 3199,
-        "withPhoto": 2730
+        "total": 3076,
+        "withPhoto": 2637
       },
       "hallOfFame": {
         "total": 286,
@@ -231,9 +231,9 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-13T21:50:21+00:00",
+    "finished": "2026-12-14T14:23:03+00:00",
     "imageIssues": [],
-    "missing": 431,
+    "missing": 399,
     "module": "player-portraits",
     "nextCapacity": null,
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
@@ -246,7 +246,7 @@
     },
     "providerErrors": [
       {
-        "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 7\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 191.11666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 191.11666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 11467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 13.1 seconds lagged.', 'host': 'wdqs1021', 'lag': 13.1, 'type': 'wikibase-queryservice', 'queryserviceLag': 786, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 13.1 seconds lagged.', 'host': 'wdqs1021', 'lag': 13.1, 'type': 'wikibase-queryservice', 'queryserviceLag': 786, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
         "route": "primary"
       }
     ],
@@ -274,31 +274,31 @@
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "external_candidates_manual_review": 12,
-      "fallback_identity_unconfirmed": 28
+      "external_candidates_manual_review": 7,
+      "fallback_identity_unconfirmed": 33
     },
     "scope": "competitionTopClass_excluding_competitionBestXi",
     "scopeAfter": {
-      "eligibleForCollection": 431,
-      "excludedBestXi": 869,
+      "eligibleForCollection": 399,
+      "excludedBestXi": 868,
       "heldRegisteredIds": [],
-      "missing": 431,
-      "total": 2330,
-      "unverifiedExternalReferences": 8,
-      "withVerifiedPhoto": 1899
+      "missing": 399,
+      "total": 2208,
+      "unverifiedExternalReferences": 7,
+      "withVerifiedPhoto": 1809
     },
     "scopeBefore": {
-      "eligibleForCollection": 431,
-      "excludedBestXi": 869,
+      "eligibleForCollection": 399,
+      "excludedBestXi": 868,
       "heldRegisteredIds": [],
-      "missing": 431,
-      "total": 2330,
-      "unverifiedExternalReferences": 8,
-      "withVerifiedPhoto": 1899
+      "missing": 399,
+      "total": 2208,
+      "unverifiedExternalReferences": 7,
+      "withVerifiedPhoto": 1809
     },
     "selected": 40,
-    "sourceCommit": "44f533828ed98270379d261831b5293fda6b11f8",
-    "started": "2026-12-13T21:48:52+00:00",
+    "sourceCommit": "9fb8860e03fc1860c9b34033232ec6683925ed95",
+    "started": "2026-12-14T14:21:22+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
