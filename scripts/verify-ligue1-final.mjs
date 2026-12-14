@@ -1,3 +1,4 @@
+import {hasLigue1V3,verifyLigue1V3,originalLigue1V3} from "./ligue1-all-tier-v3.mjs";
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -15,9 +16,10 @@ export function verifyFinalLigue1Season(season) {
  assert.equal(d.meta.season,season);assert.equal(d.meta.formation,f.formation);
  assert.equal(d.meta.bestXiReview.status,'approved');
  assert.deepEqual(d.standings,f.standings);assert.deepEqual(d.qualifiers,f.qualifiers);
+ const v3=hasLigue1V3(season);if(v3)verifyLigue1V3(d,f);const historical=v3?originalLigue1V3(season):d;
  const ps=d.players, clubs=new Set(d.qualifiers.map(q=>q.club));
  assert.equal(ps.length,Object.keys(f.players).length);assert.equal(new Set(ps.map(p=>p.id)).size,ps.length);
- assert.deepEqual(Object.fromEntries(ps.map(p=>[p.id,[p.position,p.tier,p.rank]])),f.players);
+ assert.deepEqual(Object.fromEntries(historical.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),f.players);
  for(const p of ps){
   assert(clubs.has(p.club));assert(positions.includes(p.position));assert(tiers.includes(p.tier));
   assert.equal(p.review,'approved');assert.equal(p.displayTier,p.tier);
@@ -30,8 +32,8 @@ export function verifyFinalLigue1Season(season) {
  for(const club of clubs){const rows=ps.filter(p=>p.club===club);assert(rows.length>0&&rows.length<=22);}
  for(const pos of positions){const a=ps.filter(p=>p.position===pos).sort((a,b)=>a.rank-b.rank);assert(a.every((p,i)=>p.rank===i+1&&(!i||tiers.indexOf(a[i-1].tier)<=tiers.indexOf(p.tier))));}
  assert.equal(d.bestXi.length,11);assert.equal(new Set(d.bestXi.map(x=>x.playerId)).size,11);
- assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),f.xi);
- for(const x of d.bestXi){assert.equal(x.position,f.xiDisplay[x.playerId]);assert.equal(x.actualPosition,f.players[x.playerId][0]);assert.equal(x.status,'approved');}
+ assert.deepEqual(historical.bestXi.map(x=>[x.tacticalSlot,x.playerId]),f.xi);
+ for(const x of historical.bestXi){assert.equal(x.position,f.xiDisplay[x.playerId]);assert.equal(x.actualPosition,f.players[x.playerId][0]);assert.equal(x.status,'approved');}
  const a=read('data/manager-assessments.json').editions[id],m=read('data/managers/'+id+'.json');
  assert.equal(a.status,'approved');assert.deepEqual(a.rankings,m.evaluations);
  assert.deepEqual(a.rankings.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),f.managers);

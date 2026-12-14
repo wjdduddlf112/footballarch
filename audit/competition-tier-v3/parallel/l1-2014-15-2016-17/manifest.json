@@ -1,0 +1,155 @@
+{
+  "schema": "competition-tier-v3-parallel-manifest",
+  "workKey": "l1-2014-15-2016-17",
+  "competition": "ligue1",
+  "scope": [
+    "2014-15",
+    "2015-16",
+    "2016-17"
+  ],
+  "baseCommitSha": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
+  "latestMainAtValidation": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
+  "sourceConflicts": [],
+  "branch": "archive-eval/competition-tier-v3-parallel-l1-2014-15-2016-17",
+  "status": "READY_FOR_INTEGRATION",
+  "sources": [
+    {
+      "season": "2014-15",
+      "path": "data/ligue1-2014-15.json",
+      "blobSha": "1628330e854e52e3ca3e63c1061c35913f79f7af",
+      "verifiedSourceBlobSha": "a99748a27ac8a6ca862eb44436799834eca94ee0",
+      "audit": "audit/ligue1-2014-15-final-evaluation-20261210.txt"
+    },
+    {
+      "season": "2015-16",
+      "path": "data/ligue1-2015-16.json",
+      "blobSha": "e1a5508ab6c32875050d70e1b543e386c4c0f057",
+      "verifiedSourceBlobSha": "fb7019fe984ba0a1c524631beff09d96dec5b1b5",
+      "audit": "audit/ligue1-2015-16-final-evaluation-20261210.txt"
+    },
+    {
+      "season": "2016-17",
+      "path": "data/ligue1-2016-17.json",
+      "blobSha": "2289b84fc89e97765b43a03907e28810c2fb85e3",
+      "verifiedSourceBlobSha": "3ccc0ee2fdd60095749e41a28def9852fbb3245b",
+      "audit": "audit/ligue1-2016-17-final-evaluation-20261210.txt"
+    }
+  ],
+  "counts": {
+    "candidates": 347,
+    "judged": 347,
+    "up": 8,
+    "down": 43,
+    "unchanged": 296,
+    "held": 0,
+    "rankChanged": 12,
+    "oldTop": 138,
+    "newTop": 128,
+    "topGained": 0,
+    "topLost": 10
+  },
+  "seasonCounts": [
+    {
+      "season": "2014-15",
+      "candidates": 111,
+      "judged": 111,
+      "up": 4,
+      "down": 18,
+      "unchanged": 89,
+      "held": 0,
+      "rankChanged": 2,
+      "oldTop": 48,
+      "newTop": 42,
+      "topGained": 0,
+      "topLost": 6
+    },
+    {
+      "season": "2015-16",
+      "candidates": 119,
+      "judged": 119,
+      "up": 2,
+      "down": 10,
+      "unchanged": 107,
+      "held": 0,
+      "rankChanged": 4,
+      "oldTop": 42,
+      "newTop": 42,
+      "topGained": 0,
+      "topLost": 0
+    },
+    {
+      "season": "2016-17",
+      "candidates": 117,
+      "judged": 117,
+      "up": 2,
+      "down": 15,
+      "unchanged": 100,
+      "held": 0,
+      "rankChanged": 6,
+      "oldTop": 48,
+      "newTop": 44,
+      "topGained": 0,
+      "topLost": 4
+    }
+  ],
+  "transitionMatrix": {
+    "A+": {
+      "A+": 29,
+      "S": 3,
+      "A": 2
+    },
+    "A": {
+      "A": 38,
+      "A+": 2
+    },
+    "A-": {
+      "B+": 10,
+      "A-": 47,
+      "A": 2
+    },
+    "C+": {
+      "C+": 22,
+      "C": 4
+    },
+    "C-": {
+      "C-": 3
+    },
+    "B+": {
+      "B+": 73,
+      "B": 8
+    },
+    "B": {
+      "B": 52,
+      "B-": 9,
+      "B+": 1
+    },
+    "B-": {
+      "B-": 20,
+      "C+": 9
+    },
+    "C": {
+      "C": 7,
+      "C-": 1
+    },
+    "S": {
+      "S": 5
+    }
+  },
+  "resultsPath": "audit/competition-tier-v3/parallel/l1-2014-15-2016-17/results.json",
+  "patchPath": "audit/competition-tier-v3/parallel/l1-2014-15-2016-17/patch.json",
+  "validation": {
+    "candidateIdsPreserved": true,
+    "existingEvidenceAndRecordsUnchanged": true,
+    "sourceBeforeValuesVerified": true,
+    "rankAndTierValid": true,
+    "bestXiReassessed": true,
+    "managersUnchanged": true,
+    "worldRatingsUnchanged": true,
+    "sourceConflictFree": true,
+    "commonFilesNotModified": true,
+    "fullCI": "integration_only",
+    "remoteCommitVerification": "performed after commit separately"
+  },
+  "method": "Explicit per-player qualitative decision from retrieved three-season records, prior rationale and final audit. Group first, then within-group tier. No new scores or percentile allocations. Existing time weighting 60/30/10 and within-season 30/25/20/15/10 preserved without recomputation. Same-tier relative order kept when no evidence for reversal. Existing incomplete historical rating/position verification is not represented as newly verified.",
+  "integrationPlan": "Apply only before/after tier/displayTier/rank by ID after blob recheck; preserve other source qualifications; update source qualification, rebuild shared derived data/index/profile/gzip/manifest, verify CI and deploy by integrator only."
+}
