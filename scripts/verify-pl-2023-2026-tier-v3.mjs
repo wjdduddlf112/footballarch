@@ -1,3 +1,4 @@
+import {atPriorUel,preUelV3} from "./uel-all-27-tier-v3.mjs";
 import {atPriorUcl,preV3} from "./ucl-tier-v3.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
@@ -79,13 +80,13 @@ function verify(s,manifest,doc,world){
    if(!top(q.before.tier)){
      assert.ok(fr&&!old&&x.newlyEligible&&sync.linked.some(r=>r.sourceId===p.id),p.id+" new qualification");
      const d=report.worldEligibilityChanges.find(r=>r.season===s&&r.id===p.id);
-     const other=profile.records.map(atPriorUcl).filter(r=>r.season===s&&r.competition!=="premierleague"&&r.competition!=="worldcup"&&top(r.tier)).map(r=>({competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank}));
+     const other=profile.records.map(atPriorUcl).map(atPriorUel).filter(r=>r.season===s&&r.competition!=="premierleague"&&r.competition!=="worldcup"&&top(r.tier)).map(r=>({competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank}));
      assert.ok(other.length&&d,p.id+" existing alternative qualification");
      assert.deepEqual(d.before,{tier:q.before.tier,rank:q.before.rank,qualified:false});assert.deepEqual(d.after,{tier:p.tier,rank:p.rank,qualified:true});assert.deepEqual(d.otherQualifiedCompetitionSources,other);assert.equal(d.independentWorldEvaluation,"preserved_for_separate_integration");
    }
   }else{
    const x=sync.removed.find(r=>r.sourceId===p.id),d=report.worldEligibilityChanges.find(r=>r.season===s&&r.id===p.id);
-   const other=profile.records.map(atPriorUcl).filter(r=>r.season===s&&r.competition!=="premierleague"&&r.competition!=="worldcup"&&top(r.tier)).map(r=>({competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank}));
+   const other=profile.records.map(atPriorUcl).map(atPriorUel).filter(r=>r.season===s&&r.competition!=="premierleague"&&r.competition!=="worldcup"&&top(r.tier)).map(r=>({competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank}));
    assert.ok(x&&d,p.id);assert.deepEqual([x.competitionTier,x.competitionRank,x.qualified,x.profileId,x.worldSnapshotId],[p.tier,p.rank,false,profileId,fr.worldId]);assert.deepEqual(x.otherQualifiedCompetitionSources,other);assert.equal(x.retainsOtherCompetitionEligibility,other.length>0);
    assert.deepEqual(d.before,{tier:q.before.tier,rank:q.before.rank,qualified:true});assert.deepEqual(d.after,{tier:p.tier,rank:p.rank,qualified:false});assert.deepEqual(d.otherQualifiedCompetitionSources,other);assert.equal(d.independentWorldEvaluation,"preserved_for_separate_integration");
   }
