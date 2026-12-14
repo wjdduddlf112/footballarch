@@ -43,6 +43,22 @@ jobs:
           s='import {hasBundesligaFinalV3,verifyBundesligaFinalV3} from "./bundesliga-final-eighteen-tier-v3.mjs";\n'+s
           s=s.replace('if(!verifyBundesligaV3(d,f))','const v3=hasBundesligaFinalV3(d.meta.season)?verifyBundesligaFinalV3(d,f):verifyBundesligaV3(d,f);\n if(!v3)')
           s=s.replace('return verifyBundesligaV3(d,f)?','return v3?')
+          old='assert(eq(mgr.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),f.managers),"managers");'
+          assert s.count(old)==1
+          new='''const currentManagers=mgr.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]);
+ const expectedManagers=[...f.managers];
+ if(d.meta.season==="2019-20"){
+   const raw=readFileSync("data/managers/bundesliga-2019-20.json");
+   assert(createHash("sha1").update("blob "+raw.length+"\\0").update(raw).digest("hex")==="09f81f69f72632e9de6d6537d01ea51ed4b4f416","approved manager source blob");
+   const extra=JSON.parse(raw).evaluations.find(x=>x.id==="m-fjelstul-206");
+   assert(extra?.finalDecision===true&&extra.status==="approved","approved manager addition");
+   const tuple=[extra.id,extra.team,extra.tier,extra.rank,extra.bestManager];
+   assert(eq(tuple,["m-fjelstul-206","bayern","B-",8,false]),"approved manager addition exact");
+   assert(!expectedManagers.some(x=>x[0]===extra.id),"unexpected duplicate manager");
+   expectedManagers.push(tuple);
+ }
+ assert(eq(currentManagers,expectedManagers),"managers "+d.meta.season);'''
+          s=s.replace(old,new)
           p.write_text(s)
           p=Path('scripts/deferred-pl-v3-world-source.mjs')
           s=p.read_text()
