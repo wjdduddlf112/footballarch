@@ -95,11 +95,25 @@ jobs:
           node scripts/audit-global-player-structure.mjs
           node scripts/verify-world-integration.mjs
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
-          git diff --exit-code origin/main -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+          git diff --exit-code origin/main -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json audit/evaluation-verified-source
+      - name: Verify only the approved archived Folha identity was added
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const path='data/player-master.json',id='p-ee0a2d775fd3409be1b8';
+          const prev=JSON.parse(execFileSync('git',['show','origin/main:'+path],{encoding:'utf8'}));
+          const next=JSON.parse(readFileSync(path,'utf8'));
+          assert(!Object.hasOwn(prev,id));
+          assert.equal(next[id].archivedRecords[0].sourceId,'uel-2000-01-porto-antoniofolha');
+          assert.deepEqual(next[id].sourceKeys,[]);
+          delete next[id];assert.deepEqual(next,prev);
+          JS
       - name: Commit only validated UEL changes
         run: |
           test "$GITHUB_REF" = refs/heads/integrate/uel-v3-all-27-20261214
-          git add data/uel-*.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3 scripts/deferred-pl-v3-world-source.mjs scripts/verify-uel-2008-09-2016-17-audit.mjs scripts/verify-uel-2017-18-2025-26-audit.mjs scripts/uel-all-27-tier-v3.mjs scripts/*tier-v3.mjs
+          git add data/uel-*.json data/world-index.json data/players data/player-master.json audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3 scripts/deferred-pl-v3-world-source.mjs scripts/verify-uel-2008-09-2016-17-audit.mjs scripts/verify-uel-2017-18-2025-26-audit.mjs scripts/uel-all-27-tier-v3.mjs scripts/*tier-v3.mjs
           git diff --cached --check
           git commit -m "Apply all 27 UEL v3 season patches and source eligibility"
           git push origin HEAD:refs/heads/integrate/uel-v3-all-27-20261214

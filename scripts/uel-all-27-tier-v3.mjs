@@ -34,6 +34,20 @@ function docs(){if(!cache)cache=new Map([...plans()].map(([s,p])=>[s,{...expecte
 export function preUelV3(d){if(!existsSync(reportPath))return d;const a=docs().get(d.meta.season);assert(a);assert.deepEqual(d,a.next,'exact UEL v3 '+d.meta.season);return structuredClone(a.old);}
 export function historicalUelTiers(){const out=new Map();if(!existsSync(reportPath))return out;for(const [s,a] of docs()){preUelV3(read(a.plan.path));const by=new Map(a.next.players.map(p=>[p.id,p]));for(const p of a.old.players)if(p.tier!==by.get(p.id).tier)out.set([a.plan.path,p.id,p.club].join('\t'),p.tier);}return out;}
 function apply(){assert(!existsSync(reportPath));const w=read('data/world-index.json'),oldW=structuredClone(w),report={status:'APPLIED_ON_WORK_BRANCH',base,worldRatingsModified:false,worldSelectionsModified:false,seasons:{}};let count=0;for(const [s,a] of docs()){assert.equal(blob(readFileSync(a.plan.path)),a.plan.sourcePin,s+' current main conflict');save(a.plan.path,a.next);count+=a.active;report.seasons[s]={candidates:a.active,changed:a.changed,source:a.plan.path,sourceBlobSha:a.plan.sourcePin,patch:a.plan.dir+'patch.json',topBefore:a.old.competitionTopClass.length,topAfter:a.next.competitionTopClass.length};}assert.equal(count,3708);
+// Preserve Folha's canonical profile and attributed historical assets, without retaining an active UEL candidate.
+const archivedId='p-ee0a2d775fd3409be1b8',archivedSeason='2000-01',archivedSource='uel-2000-01-porto-antoniofolha';
+const archivedDoc=docs().get(archivedSeason), original=archivedDoc.old.players.find(p=>p.id===archivedSource), excluded=archivedDoc.next.players.find(p=>p.id===archivedSource);
+assert(original&&excluded&&!eligible(excluded));
+const oldProfile=read('data/players/profiles/'+playerBucket(archivedId)+'.json')[archivedId];
+assert(oldProfile&&oldProfile.born===original.born&&oldProfile.records.length===1);
+const oldRecord=oldProfile.records.find(r=>r.competition==='uel'&&r.season===archivedSeason&&r.sourceId===archivedSource);
+assert(oldRecord);
+const exclusion=archivedDoc.plan.q.exclusions.find(e=>id(e)===archivedSource);assert(exclusion&&exclusion.reason);
+const masterPath='data/player-master.json',master=read(masterPath),beforeMaster=structuredClone(master);
+assert(!Object.hasOwn(master,archivedId));
+master[archivedId]={nameKo:original.nameKo,nameOriginal:original.nameOriginal,born:original.born,previousIds:[],sourceKeys:[],archivedRecords:[{...oldRecord,top:false,archiveStatus:'excluded_from_active_candidate_pool',archiveReason:exclusion.reason,archivedSourceKey:'uel-'+archivedSeason+':'+archivedSource,originalSourceRecord:original}]};
+const checkMaster=structuredClone(master);delete checkMaster[archivedId];assert.deepEqual(checkMaster,beforeMaster);
+save(masterPath,master);
 execFileSync('node',['scripts/build-player-directory.mjs'],{stdio:'inherit'});
 const buckets=new Map();function get(dir,key){const path='data/players/'+dir+'/'+playerBucket(key)+'.json';if(!buckets.has(path))buckets.set(path,read(path));return buckets.get(path)[key];}
 w.meta.competitionCandidateSourceSnapshots??={};w.meta.pendingCompetitionCandidateSync??={};
