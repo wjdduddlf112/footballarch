@@ -1,0 +1,49 @@
+name: Stage completed Bundesliga tier v3 (nine seasons)
+on:
+  push:
+    branches: [integrate/bundesliga-v3-ready-nine-seasons]
+    paths:
+      - .github/workflows/stage-bundesliga-ready-nine-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: bundesliga-ready-nine-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/integrate/bundesliga-v3-ready-nine-seasons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate latest main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Apply pinned decisions and source eligibility
+        run: node scripts/bundesliga-ready-nine-tier-v3.mjs --apply
+      - name: Rebuild derived data and protect original evidence
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Run regression and World checks
+        run: |
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated data to integration branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/integrate/bundesliga-v3-ready-nine-seasons
+          git add data/bundesliga-1999-00.json data/bundesliga-2000-01.json data/bundesliga-2001-02.json data/bundesliga-2002-03.json data/bundesliga-2003-04.json data/bundesliga-2004-05.json data/bundesliga-2014-15.json data/bundesliga-2015-16.json data/bundesliga-2016-17.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/bundesliga-ready-nine-application.json
+          git diff --cached --check
+          git commit -m "Apply nine completed Bundesliga v3 seasons and synchronize current eligibility"
+          git push origin HEAD:refs/heads/integrate/bundesliga-v3-ready-nine-seasons
