@@ -4,6 +4,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from verify_bundesliga_final_source import verify_final_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data" / "bundesliga-2010-11.json"
@@ -18,6 +19,7 @@ def run():
         data = json.loads(FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         return [f"Cannot parse file: {exc}"]
+    final = verify_final_source(data, ROOT)
     meta = data.get("meta", {})
     ps = data.get("players", [])
     qualifiers = data.get("qualifiers", [])
@@ -93,7 +95,7 @@ def run():
     counts = meta.get("tierSummary",{})
     for t in GRADES:
         alias = {"A":"A0","B":"B0","C":"C0"}.get(t,t)
-        if counts.get(alias,0) != tiers[t]:
+        if counts.get(t,counts.get(alias,0)) != tiers[t]:
             errors.append(f"{t}: tier total mismatch")
     if meta.get("worldClassCount") != tiers["S"] + tiers["A+"]:
         errors.append("World Class count mismatch")
