@@ -1,3 +1,5 @@
+import {hasLaLiga0508V3,verifyLaLiga0508V3} from "./laliga-2005-2008-tier-v3.mjs";
+import {hasLaLiga1720V3,verifyLaLiga1720V3} from "./laliga-2017-2020-tier-v3.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -24,7 +26,7 @@ export function verifyFinalSource(s){
  if("birthdatesPopulatedCount" in d.meta)assert.equal(d.meta.birthdatesPopulatedCount,d.players.filter(p=>p.born).length);
  assert.equal(d.meta.candidateCount,Object.keys(m.players).length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(new Set(d.players.map(p=>p.id)).size,d.players.length);
- if(hasLaLiga2023V3(s))verifyLaLiga2023V3(s,m,d);else if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else if(hasLaLiga0811V3(s))verifyLaLiga0811V3(s,m,d);else if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else if(hasLaLiga2326V3(s))verifyLaLiga2326V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ if(hasLaLiga2023V3(s))verifyLaLiga2023V3(s,m,d);else if(hasLaLiga1114V3(s))verifyLaLiga1114V3(s,m,d);else if(hasLaLiga0811V3(s))verifyLaLiga0811V3(s,m,d);else if(hasLaLiga0205V3(s))verifyLaLiga0205V3(s,m,d);else if(hasLaLiga9902V3(s))verifyLaLiga9902V3(s,m,d);else if(hasLaLiga1417V3(s))verifyLaLiga1417V3(s,m,d);else if(hasLaLiga2326V3(s))verifyLaLiga2326V3(s,m,d);else if(hasLaLiga1720V3(s))verifyLaLiga1720V3(s,m,d);else if(hasLaLiga0508V3(s))verifyLaLiga0508V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);

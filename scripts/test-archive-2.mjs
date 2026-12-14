@@ -1,3 +1,4 @@
+import {hasPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
 import {hasFinalSource,verifyFinalSource,hasTierV3} from "./verify-final-pl-source.mjs";
 import {hasPL2014V3} from "./verify-pl-2014-2017-tier-v3.mjs";
 import {hasPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";
@@ -522,7 +523,8 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
     for(const x of source.candidates){
       const p=active.find(p=>p.id===x.sourceId);
       const prior=hasTierV3("2007-08")?read("audit/evaluation-verified-source/premierleague-2007-08.json").players[p.id]:null;
-      assert.equal(x.rank,prior?prior[2]:p.rank);assert.equal(x.tier,prior?prior[1]:p.tier);
+      assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
+      if(prior){const historical=read("data/world-index.json").meta.competitionCandidateSourceSnapshots[context].previousEligibility;const old=historical.candidates.find(y=>y.sourceId===p.id);if(old){assert.equal(old.rank,prior[2]);assert.equal(old.tier,prior[1]);}}
       const key=context+":"+p.id;
       assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
     }

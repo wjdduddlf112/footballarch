@@ -1,3 +1,4 @@
+import {preUelV3} from "./uel-all-27-tier-v3.mjs";
 // Factual audit only: retained player evaluations and Best XI remain provisional.
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +10,7 @@ import {spawnSync} from "node:child_process";
 import {validateSeason} from "./uel-historical-patch-core.mjs";
 const seasons=["2008-09","2009-10","2010-11","2011-12","2012-13","2013-14","2014-15","2015-16","2016-17"];
 const ready=[615,624,432,596,555,664,620,537,717],held=[38,40,4,1,20,2,14,71,37],excluded=[0,1,1,0,2,3,0,0,0];
-const read=(s)=>JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8"));
+const read=(s)=>preUelV3(JSON.parse(fs.readFileSync("data/uel-"+s+".json","utf8")));
 let total=0,totalRows=0,totalActive=0,totalReady=0,totalHeld=0,finalRowDelta=0,finalActiveDelta=0;
 const results=[];
 for(const [i,s] of seasons.entries()){

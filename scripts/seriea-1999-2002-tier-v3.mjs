@@ -1,3 +1,4 @@
+import {recordsAt,sourceAt} from "./historical-competition-source.mjs";
 import {atPriorUcl,preV3} from "./ucl-tier-v3.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync,existsSync} from "node:fs";
@@ -50,9 +51,9 @@ function summarize(cp,doc,manifest,phase){
 const sourceFile=s=>"data/seriea-"+s+".json", manifestFor=s=>read("audit/evaluation-verified-source/seriea-"+s+".json");
 function frozenSources(w,s){const out=new Map();for(const c of w.seasons[s].candidates)for(const r of c.records.filter(r=>r.competition==="seriea")){assert(!out.has(r.id),r.id+" duplicate frozen source");out.set(r.id,{row:r,worldId:c.playerId,candidate:c});}return out;}
 const recordCache=new Map();
-function otherSources(profile,s,fr){const out=new Map();for(const r of profile.records.map(atPriorUcl).filter(r=>r.season===s&&r.competition!=="seriea"&&r.competition!=="worldcup"&&top(r.tier))){out.set(r.competition+":"+r.sourceId,{competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank});}
+function otherSources(profile,s,fr){const out=new Map();for(const r of recordsAt("4b19b227516b13f6460ebe4258b6a66817d3d70a",profile).map(atPriorUcl).filter(r=>r.season===s&&r.competition!=="seriea"&&r.competition!=="worldcup"&&top(r.tier))){out.set(r.competition+":"+r.sourceId,{competition:r.competition,sourceId:r.sourceId,clubId:r.teamId,tier:r.tier,rank:r.rank});}
  // Frozen identity matches are checked against the current other competition source, not frozen tier.
- if(fr)for(const r of fr.candidate.records.filter(r=>r.competition!=="seriea"&&r.competition!=="worldcup")){if(!recordCache.has(r.file))recordCache.set(r.file,r.competition==="ucl"?preV3(read(r.file)):read(r.file));const p=recordCache.get(r.file).players.find(x=>x.id===r.id&&x.club===(r.club??r.teamId));assert(p,r.id+" other source missing");if(top(p.tier))out.set(r.competition+":"+p.id,{competition:r.competition,sourceId:p.id,clubId:p.club,tier:p.tier,rank:p.rank});}
+ if(fr)for(const r of fr.candidate.records.filter(r=>r.competition!=="seriea"&&r.competition!=="worldcup")){if(!recordCache.has(r.file))recordCache.set(r.file,r.competition==="ucl"?preV3(sourceAt("4b19b227516b13f6460ebe4258b6a66817d3d70a",r.file)):sourceAt("4b19b227516b13f6460ebe4258b6a66817d3d70a",r.file));const p=recordCache.get(r.file).players.find(x=>x.id===r.id&&x.club===(r.club??r.teamId));assert(p,r.id+" other source missing");if(top(p.tier))out.set(r.competition+":"+p.id,{competition:r.competition,sourceId:p.id,clubId:p.club,tier:p.tier,rank:p.rank});}
  return [...out.values()].sort((a,b)=>(a.competition+":"+a.sourceId).localeCompare(b.competition+":"+b.sourceId));}
 export const hasSerieA9902V3=s=>seasons.includes(s)&&existsSync(reportPath);
 function apply(){
