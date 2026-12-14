@@ -36,7 +36,8 @@ for(let y of ["2015-16","2016-17"]){let r=p.threeSeasonReview.records[y];if(r.ap
 for(let z of positions){let ps=d.players.filter(p=>p.position===z).sort((a,b)=>a.rank-b.rank);for(let i=0;i<ps.length;i++){ok(ps[i].rank===i+1,"rank continuity "+z);if(i)ok(tiers.indexOf(ps[i-1].tier)<=tiers.indexOf(ps[i].tier),"rank/tier order "+z);}}
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"BestXI 11");
 for(let x of d.bestXi){let p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","BestXI position approval "+x.playerId);}
-for(let [t,n] of Object.entries(gradeCount))ok(d.meta.tierSummary[["A","B","C"].includes(t)?t+"0":t]===n,"summary "+t);
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+for(let [t,n] of Object.entries(gradeCount))ok(exactTierSummaryValue(d.meta.tierSummary,t,n),"summary "+t);
 ok(d.meta.worldClassCount===gradeCount.S+gradeCount["A+"],"worldclass count");
 ok(d.meta.leagueTopClassCount===gradeCount.S+gradeCount["A+"]+gradeCount.A+gradeCount["A-"],"league top count");
 for(let yr of ["2015-16","2016-17","2017-18"])ok(d.meta.verificationSummary.priorSeasonRecordCounts[yr]===d.players.filter(p=>p.threeSeasonReview.records[yr].appearances!==null).length,"three year count "+yr);
