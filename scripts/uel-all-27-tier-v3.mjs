@@ -60,3 +60,17 @@ w.meta.pendingCompetitionCandidateSync[eid]={...prev,baselineCommit:base,sourceV
 entry.sourceEligibilityByCompetition??={};entry.sourceEligibilityByCompetition.uel={sourceFile:a.plan.path,status:'competition_tier_v3_current_source_eligibility',sourceBaseCommit:base,sourceApplicationLedger:reportPath,snapshotSourceCommit:w.meta.baselineCommit,candidateCount:candidates.length,newlyQualifiedSourceIds:added,removedQualifiedSourceIds:removed.map(x=>x.sourceId),candidates};report.seasons[s].worldSync={eligible:candidates.length,added:added.length,removed:removed.length,linked:linked.length,pending:pending.length};}
 const check=structuredClone(w);if(oldW.meta.competitionCandidateSourceSnapshots)check.meta.competitionCandidateSourceSnapshots=oldW.meta.competitionCandidateSourceSnapshots;else delete check.meta.competitionCandidateSourceSnapshots;for(const s of docs().keys()){const eid='uel-'+s;if(oldW.meta.pendingCompetitionCandidateSync?.[eid])check.meta.pendingCompetitionCandidateSync[eid]=oldW.meta.pendingCompetitionCandidateSync[eid];else delete check.meta.pendingCompetitionCandidateSync[eid];const o=oldW.seasons[s].sourceEligibilityByCompetition;if(o?.uel)check.seasons[s].sourceEligibilityByCompetition.uel=o.uel;else if(o)delete check.seasons[s].sourceEligibilityByCompetition.uel;else delete check.seasons[s].sourceEligibilityByCompetition;}assert.deepEqual(check,oldW,'unrelated World changed');save('data/world-index.json',w);save(reportPath,report);for(const [s,a] of docs())preUelV3(read(a.plan.path));console.log(JSON.stringify(report));}
 if(process.argv[1]?.endsWith('uel-all-27-tier-v3.mjs')){if(process.argv.includes('--apply'))apply();else {for(const [s,a] of docs())preUelV3(read(a.plan.path));console.log('27 exact UEL v3 season patches verified');}}
+
+const validatedHistoricalUel=new Map();
+export function atPriorUel(r){
+  if(r.competition!=='uel'||!existsSync(reportPath))return r;
+  const a=docs().get(r.season);assert(a,r.season);
+  if(!validatedHistoricalUel.has(r.season)){
+    preUelV3(read(a.plan.path));
+    validatedHistoricalUel.set(r.season,new Map(a.old.players.map(p=>[p.id,p])));
+  }
+  const old=validatedHistoricalUel.get(r.season).get(r.sourceId),now=a.next.players.find(p=>p.id===r.sourceId);
+  assert(old&&now,r.sourceId);
+  assert.deepEqual([r.tier,r.rank,r.position,r.teamId],[now.tier,now.rank,now.position,now.club],r.sourceId+' current UEL profile');
+  return {...r,tier:old.tier,rank:old.rank};
+}

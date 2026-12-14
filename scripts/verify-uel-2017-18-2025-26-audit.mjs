@@ -1,3 +1,4 @@
+import {preUelV3} from "./uel-all-27-tier-v3.mjs";
 import {preV3} from "./ucl-tier-v3.mjs";
 // Modern Europa League factual audit; no provisional player ratings are promoted.
 import fs from "node:fs";
@@ -27,7 +28,7 @@ function table(rows,ms,size){
  }
 }
 for(const [i,s] of seasons.entries()){
- const d=read(cwd,"uel-"+s+".json"),a=d.audit.uelHistoricalPatch,y=+s.slice(0,4),ms=d.matches,ps=d.players,xi=d.bestXi;
+ const d=preUelV3(read(cwd,"uel-"+s+".json")),a=d.audit.uelHistoricalPatch,y=+s.slice(0,4),ms=d.matches,ps=d.players,xi=d.bestXi;
  assert.equal(d.meta.season,s);
  if(d.meta.status==="approved"){
   const f=JSON.parse(fs.readFileSync(path.join(cwd,"audit/evaluation-verified-source","uel-"+s+".json"),"utf8"));
