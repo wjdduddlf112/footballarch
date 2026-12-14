@@ -1,0 +1,46 @@
+name: Final competition source audit and historical verification
+on:
+  push:
+    branches: [integrate/competition-tier-v3-final-20261214]
+    paths:
+      - '.github/workflows/final-competition-v3-audit.yml'
+      - 'scripts/final-competition-v3-audit.mjs'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin original cross-competition validation snapshots
+        run: node scripts/prepare-competition-v3-history.mjs
+      - name: Verify all 194 exact data sources and sync remaining eligibility
+        run: node scripts/final-competition-v3-audit.mjs
+      - name: Update derived source evidence
+        run: |
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --check
+      - name: Save integration audit and exact source fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/world-index.json audit/competition-tier-v3 audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json scripts/
+          git diff --cached --check
+          git commit -m "Audit 194 exact season sources and synchronize remaining eligibility; preserve historical verification"
+          git push origin HEAD:refs/heads/integrate/competition-tier-v3-final-20261214
+      - name: Full regression validation
+        run: |
+          node scripts/verify-world-integration.mjs
+          node scripts/verify-uel-2008-09-2016-17-audit.mjs
+          node scripts/verify-uel-2017-18-2025-26-audit.mjs
+          node scripts/verify-uefa-best-xi-completeness.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Require final audit exactness
+        run: |
+          node --input-type=module -e "import assert from 'node:assert/strict';import fs from 'node:fs';const {summary:s}=JSON.parse(fs.readFileSync('audit/competition-tier-v3/final-integration-audit-20261214.json'));for(const k of ['exactSources','rankChecks','xiChecks','worldCandidateSync'])assert.equal(s[k],194,k)"

@@ -130,8 +130,8 @@ export function verifyFinalSource(s){
  }
  assert.deepEqual(ed.rankings.map(r=>[r.id,r.team,r.tier,r.rank,r.bestManager]),managerExpected);assert.deepEqual(md.evaluations,ed.rankings);
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
- // World source qualification remains the historical snapshot until its separate review.
- const sourceRows=hasTierV3(s)?d.players.map(p=>({...p,tier:m.players[p.id][1],rank:m.players[p.id][2]})):d.players;
+ // Current source qualification is checked separately from the frozen World snapshot.
+ const sourceRows=d.players;
  const w=read("data/world-index.json"),top=sourceRows.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
  const linked=[...sync.linked,...sync.pending];assert.equal(linked.length,top.length);assert.equal(new Set(linked.map(x=>x.sourceId)).size,top.length);
