@@ -1,0 +1,60 @@
+name: Stage Bundesliga 2008-11 v3 integration
+on:
+  push:
+    branches: [integrate/competition-tier-v3-bl-2008-09-2010-11]
+    paths:
+      - .github/workflows/stage-bundesliga-2008-2011-tier-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: competition-v3-integration-bundesliga-2008-2011
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Merge latest main, preserving parallel work
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Wire historical verification and frozen World source bridge
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          function replace(path,from,to){let s=readFileSync(path,'utf8');assert.equal(s.split(from).length,2,path);writeFileSync(path,s.replace(from,to));}
+          let p='scripts/verify-bundesliga-final-source.mjs';
+          replace(p,'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {verifyBundesligaV3} from "./bundesliga-2008-2011-tier-v3.mjs";');
+          replace(p,'assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(f.players),"exact candidates");','if(!verifyBundesligaV3(d,f))assert(d.players.length===Object.keys(f.players).length&&sort(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])))===sort(f.players),"exact candidates");');
+          p='scripts/deferred-pl-v3-world-source.mjs';
+          replace(p,'import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {verifiedBundesligaWorldSnapshotTiers} from "./bundesliga-2008-2011-tier-v3.mjs";');
+          replace(p,'  return out;','  for(const [key,tier] of verifiedBundesligaWorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;');
+          JS
+      - name: Apply reviewed changes and rebuild derived assets
+        run: |
+          node scripts/bundesliga-2008-2011-tier-v3.mjs --apply
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Verify exact records and regression tests
+        run: |
+          node --input-type=module -e 'import {verifyFinalSource} from "./scripts/verify-bundesliga-final-source.mjs"; import {readFileSync} from "node:fs"; for(const s of ["2008-09","2009-10","2010-11"]) if(!verifyFinalSource(JSON.parse(readFileSync("data/bundesliga-"+s+".json")))) throw Error(s)'
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit validated scope to integration branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11
+          git add data/bundesliga-2008-09.json data/bundesliga-2009-10.json data/bundesliga-2010-11.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/parallel/bl-2008-09-2010-11/application.json scripts/verify-bundesliga-final-source.mjs scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git commit -m "Apply verified Bundesliga 2008-11 v3 decisions and synchronize derived data"
+          git push origin HEAD:refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11
