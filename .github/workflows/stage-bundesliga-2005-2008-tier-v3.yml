@@ -1,0 +1,58 @@
+name: Stage Bundesliga 2005-08 tier v3 (integration branch only)
+on:
+  push:
+    branches: [integrate/bundesliga-tier-v3-2005-2008]
+    paths:
+      - .github/workflows/stage-bundesliga-2005-2008-tier-v3.yml
+      - scripts/bundesliga-2005-2008-tier-v3.mjs
+permissions:
+  contents: write
+concurrency:
+  group: football-archive-bundesliga-2005-2008-v3-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/integrate/bundesliga-tier-v3-2005-2008'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin latest main and protect parallel work
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+      - name: Apply exact reviewed decisions
+        run: |
+          node scripts/bundesliga-2005-2008-tier-v3.mjs --install-validator-overlay
+          node scripts/bundesliga-2005-2008-tier-v3.mjs --apply
+      - name: Regenerate derived files
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Validate target editions and regression tests
+        run: |
+          node scripts/verify-bundesliga-2005-06-draft.mjs
+          node scripts/verify-bundesliga-2006-07-draft.mjs
+          node scripts/verify-bundesliga-2007-08-draft.mjs
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit only validated changes
+        run: |
+          test "$GITHUB_REF" = refs/heads/integrate/bundesliga-tier-v3-2005-2008
+          git add data/bundesliga-2005-06.json data/bundesliga-2006-07.json data/bundesliga-2007-08.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/bundesliga-2005-2008-application.json scripts/verify-bundesliga-final-source.mjs scripts/verify-bundesliga-2005-06-draft.mjs scripts/verify-bundesliga-2006-07-draft.mjs scripts/verify-bundesliga-2007-08-draft.mjs scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git diff --exit-code
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD
+          git commit -m "Apply Bundesliga 2005-08 v3 decisions and synchronize current source eligibility"
+          git push origin HEAD:refs/heads/integrate/bundesliga-tier-v3-2005-2008
