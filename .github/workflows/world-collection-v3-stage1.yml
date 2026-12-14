@@ -1,0 +1,33 @@
+name: World Collection v3 stage 1 audit
+on:
+  push:
+    branches: [audit/world-collection-v3-stage1-20261214]
+    paths:
+      - audit/world-collection-v3/rebuild.mjs
+      - .github/workflows/world-collection-v3-stage1.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild candidate audit
+        run: node audit/world-collection-v3/rebuild.mjs
+      - name: Store completed audit only
+        if: always()
+        run: |
+          test "$GITHUB_REF" = refs/heads/audit/world-collection-v3-stage1-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset
+          git add audit/world-collection-v3
+          git diff --cached --check
+          git diff --cached --quiet || git commit -m "Store executed World Collection v3 stage 1 candidate audit"
+          git push origin HEAD:refs/heads/audit/world-collection-v3-stage1-20261214
