@@ -1,3 +1,10 @@
+import {historicalUelTiers} from "./uel-all-27-tier-v3.mjs";
+import {verifiedLaLiga1720WorldSnapshotTiers} from "./laliga-2017-2020-tier-v3.mjs";
+import {verifiedSerieA1720WorldSnapshotTiers} from "./seriea-2017-2020-tier-v3.mjs";
+import {verifiedSerieA1417WorldSnapshotTiers} from "./seriea-2014-2017-tier-v3.mjs";
+import {verifiedSerieA0205WorldSnapshotTiers} from "./seriea-2002-2005-tier-v3.mjs";
+import {verifiedPL2020WorldSnapshotTiers} from "./verify-pl-2020-2023-tier-v3.mjs";
+import {verifiedPL2008WorldSnapshotTiers} from "./apply-pl-2008-2011-tier-v3.mjs";
 import {verifiedLigue1WorldSnapshotTiers} from "./ligue1-all-tier-v3.mjs";
 import {verifiedBundesligaFinalWorldSnapshotTiers} from "./bundesliga-final-eighteen-tier-v3.mjs";
 import {historicalUclTiers} from "./ucl-tier-v3.mjs";
@@ -83,5 +90,12 @@ export function deferredWorldSourceTiers() {
   for(const [key,tier] of historicalUclTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedBundesligaFinalWorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   for(const [key,tier] of verifiedLigue1WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedPL2008WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedPL2020WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedSerieA0205WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedSerieA1417WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedSerieA1720WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of verifiedLaLiga1720WorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}
+  for(const [key,tier] of historicalUelTiers()){assert.ok(!out.has(key));out.set(key,tier);}
   return out;
 }

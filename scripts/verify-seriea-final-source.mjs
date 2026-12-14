@@ -1,3 +1,6 @@
+import {hasSerieA1720V3,verifySerieA1720V3} from "./seriea-2017-2020-tier-v3.mjs";
+import {hasSerieA1417V3,verifySerieA1417V3} from "./seriea-2014-2017-tier-v3.mjs";
+import {hasSerieA0205V3,verifySerieA0205V3} from "./seriea-2002-2005-tier-v3.mjs";
 // Independent final editorial evaluations are verified against the pinned source manifest,
 // not the obsolete draft nominations. Approval state is intentionally separate.
 import {readFileSync,existsSync} from 'node:fs';
@@ -33,12 +36,12 @@ export function verifyFinalSerieA(season){
  assert.deepEqual(d.standings,m.standings,'standings');
  const p=d.players, ids=new Set(p.map(x=>x.id)), clubs=new Set(d.qualifiers.map(x=>x.club));
  assert.equal(ids.size,p.length,'unique IDs');
- if(season==='2021-22'){assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born+'|'+x.club)).size,p.length,'unique club-stint identities');const dup=p.filter((x,i)=>p.findIndex(y=>y.nameOriginal===x.nameOriginal&&y.born===x.born)!==i);assert(dup.every(x=>/vlahovi/i.test(x.id)),'unexpected same-season duplicate');}else assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born)).size,p.length,'unique season identities');
+ if(season==='2021-22'){assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born+'|'+x.club)).size,p.length,'unique club-stint identities');const dup=p.filter((x,i)=>p.findIndex(y=>y.nameOriginal===x.nameOriginal&&y.born===x.born)!==i);assert(dup.every(x=>/vlahovi/i.test(x.id)),'unexpected same-season duplicate');}else if(season==='2004-05'&&hasSerieA0205V3(season)){assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born+'|'+x.club)).size,p.length,'unique club-stint identities');const dup=p.filter((x,i)=>p.some((y,j)=>j!==i&&y.nameOriginal===x.nameOriginal&&y.born===x.born));assert.deepEqual(dup.map(x=>x.id).sort(),['seriea-2004-05-lazio-fabiobazzani','seriea-2004-05-sampdoria-fabiobazzani'],'exact archived Bazzani stints');for(const x of dup){const facts=m.newFacts[x.id]??m.oldFacts[x.id];assert.equal(facts.nameOriginal,x.nameOriginal);assert.equal(facts.born,x.born);assert.equal(facts.club,x.club);}}else assert.equal(new Set(p.map(x=>x.nameOriginal+'|'+x.born)).size,p.length,'unique season identities');
  assert.equal(p.length,Object.keys(m.players).length);
  assert.equal(p.length,d.meta.candidateCount);
  assert.equal(p.length,final.evaluated);
  assert.equal(final.added,m.added.length);assert.equal(final.excluded,m.removed.length);
- if(hasSerieA0508V3(season))verifySerieA0508V3(season,m,d);else if(hasSerieA0811V3(season))verifySerieA0811V3(season,m,d);else if(hasSerieA9902V3(season))verifySerieA9902V3(season,m,d);else if(hasSerieA1114V3(season))verifySerieA1114V3(season,m,d);else if(hasSerieA2023V3(season))verifySerieA2023V3(season,m,d);else if(hasSerieA2326V3(season))verifySerieA2326V3(season,m,d);else assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
+ if(hasSerieA0508V3(season))verifySerieA0508V3(season,m,d);else if(hasSerieA0811V3(season))verifySerieA0811V3(season,m,d);else if(hasSerieA9902V3(season))verifySerieA9902V3(season,m,d);else if(hasSerieA1114V3(season))verifySerieA1114V3(season,m,d);else if(hasSerieA2023V3(season))verifySerieA2023V3(season,m,d);else if(hasSerieA2326V3(season))verifySerieA2326V3(season,m,d);else if(hasSerieA0205V3(season))verifySerieA0205V3(season,m,d);else if(hasSerieA1417V3(season))verifySerieA1417V3(season,m,d);else if(hasSerieA1720V3(season))verifySerieA1720V3(season,m,d);else assert.deepEqual(ordered(Object.fromEntries(p.map(x=>[x.id,[x.position,x.tier,x.rank]]))),ordered(m.players),'exact player positions/tiers/ranks');
  const positions=['GK','CB','LB','RB','DM','CM','CAM','LW','RW','ST'];
  const tiers=['S','A+','A','A-','B+','B','B-','C+','C','C-','D'];
  for(const x of p){
@@ -57,7 +60,7 @@ export function verifyFinalSerieA(season){
  assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi,'exact Best XI');
  for(const x of d.bestXi){assert(ids.has(x.playerId));assert.equal(x.displayPosition,m.xiDisplay[x.playerId]);assert.equal(x.actualPosition,p.find(y=>y.id===x.playerId).position);}
  const managers=read('data/managers/'+eid+'.json'), e=managers.evaluations;
- assert.deepEqual(e.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),m.managers,'exact managers and Best Manager');
+ if(season==='2004-05'&&hasSerieA0205V3(season)){const actual=e.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]);assert.deepEqual(actual,[...m.managers,['m-seriea-bruno-conti','roma','C-',11,false]],'exact historical managers plus approved ten-match Conti addition (PR #377)');assert.deepEqual(managers,JSON.parse(readFileSync('data/managers/seriea-2004-05.json','utf8')));assert.equal(createHash('sha1').update('blob '+readFileSync('data/managers/seriea-2004-05.json').length+'\0').update(readFileSync('data/managers/seriea-2004-05.json')).digest('hex'),'31e7292760168add17135b44ff3abf6b4e9195ed','pinned approved manager source');}else assert.deepEqual(e.map(x=>[x.id,x.team,x.tier,x.rank,x.bestManager]),m.managers,'exact managers and Best Manager');
  assert.equal(e.filter(x=>x.bestManager).length,1);
  assert.deepEqual(read('data/manager-assessments.json').editions[eid].rankings,e,'manager archive parity');
  console.log('PASS '+eid+' independent final source: '+p.length+' players, '+e.length+' managers, 11 XI; approval unchanged.');

@@ -1,3 +1,4 @@
+import {hasPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
 import {hasFinalSource,verifyFinalSource,hasTierV3} from "./verify-final-pl-source.mjs";
 import {hasPL2014V3} from "./verify-pl-2014-2017-tier-v3.mjs";
 import {hasPL2017V3} from "./verify-pl-2017-2020-tier-v3.mjs";

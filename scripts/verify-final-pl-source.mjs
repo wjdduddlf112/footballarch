@@ -1,3 +1,5 @@
+import {hasPL2020V3,verifyPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
+import {hasPL2008V3,verifyPL2008V3} from "./apply-pl-2008-2011-tier-v3.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -90,7 +92,7 @@ export function verifyFinalSource(s){
  for(const p of d.players){const x=rows.get(p.id);assert(x&&x.reason,p.id);
  assert.deepEqual([x.position,x.oldTier,x.oldRank],m.players[p.id],p.id+' pinned historical decision');
  assert.deepEqual([p.position,p.tier,p.rank],[x.position,x.newTier,x.proposedRank],p.id+' audited v3 decision');}
- }else if(hasPL2011V3(s))verifyPL2011V3(s,m,d);else if(hasPL2014V3(s))verifyPL2014V3(s,m,d);else if(hasPL2017V3(s))verifyPL2017V3(s,m,d);else if(hasPL2023V3(s))verifyPL2023V3(s,m,d);else if(hasTierV3(s))verifiedTierV3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
+ }else if(hasPL2011V3(s))verifyPL2011V3(s,m,d);else if(hasPL2014V3(s))verifyPL2014V3(s,m,d);else if(hasPL2017V3(s))verifyPL2017V3(s,m,d);else if(hasPL2023V3(s))verifyPL2023V3(s,m,d);else if(hasTierV3(s))verifiedTierV3(s,m,d);else if(hasPL2008V3(s))verifyPL2008V3(s,m,d);else if(hasPL2020V3(s))verifyPL2020V3(s,m,d);else assert.deepEqual(Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])),m.players);
  const qualified=new Set(d.qualifiers.map(x=>x.club));
  for(const p of d.players){
   assert(qualified.has(p.club));assert(p.nameOriginal&&p.nameKo&&p.sources?.length,p.id+" identity/evidence");assert(/^\d{4}-\d{2}-\d{2}$/.test(p.born),p.id);
