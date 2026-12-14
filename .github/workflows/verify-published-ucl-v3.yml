@@ -1,0 +1,48 @@
+name: Verify published UCL v3 data
+on:
+  push:
+    branches: [main]
+    paths: ['audit/ucl-tier-v3/UCL_TIER_RECLASSIFICATION_V3_COMPLETED_REPORT.md']
+permissions:
+  contents: read
+jobs:
+  public-data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare all 27 served UCL files with the merged editions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          import json, time, os
+          ledger = json.loads(Path('audit/ucl-tier-v3/UCL_TIER_RECLASSIFICATION_V3_COMPLETED_1999_2026.json').read_text())
+          pending = {s['targetPath'] for s in ledger['seasonResults']}
+          assert len(pending) == 27
+          def check(path):
+              url = 'https://wjdduddlf112.github.io/footballarch/' + path + '?revision=' + os.environ['GITHUB_SHA'] + '&attempt=' + str(attempt)
+              try:
+                  with urlopen(url, timeout=25) as response:
+                      return response.status == 200 and response.read() == Path(path).read_bytes()
+              except OSError as error:
+                  print(path, error)
+                  return False
+          for attempt in range(35):
+              paths = sorted(pending)
+              if not check(paths[0]):
+                  time.sleep(20)
+                  continue
+              with ThreadPoolExecutor(max_workers=4) as pool:
+                  pending = {p for p, ok in zip(paths, pool.map(check, paths)) if not ok}
+              if not pending:
+                  print('All 27 public editions match the merge commit')
+                  break
+              time.sleep(20)
+          if pending:
+              raise SystemExit(sorted(pending))
+          PY
