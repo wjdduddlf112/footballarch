@@ -9,8 +9,8 @@
   ],
   "baseCommitSha": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
   "branch": "archive-eval/competition-tier-v3-parallel-uel-1999-00-2001-02",
-  "status": "PARTIAL_HELD",
-  "applyAllowed": false,
+  "status": "READY_FOR_INTEGRATION",
+  "applyAllowed": true,
   "mainObservedAfterEvaluation": "c69c7f80cbadbb52c6256a96d71832e5ea728bb5",
   "sourceDrift": [
     {
@@ -36,13 +36,15 @@
     }
   ],
   "total": {
-    "candidates": 375,
+    "sourceCandidates": 375,
+    "candidates": 374,
+    "excluded": 1,
     "decided": 374,
-    "held": 1,
+    "held": 0,
     "up": 17,
     "down": 151,
     "keep": 206,
-    "rankChanged": 94
+    "rankChanged": 100
   },
   "seasonStats": [
     {
@@ -113,13 +115,15 @@
         }
       },
       "stats": {
-        "candidates": 126,
+        "sourceCandidates": 126,
+        "candidates": 125,
+        "excluded": 1,
         "decided": 125,
-        "held": 1,
+        "held": 0,
         "up": 5,
         "down": 42,
         "keep": 78,
-        "rankChanged": 31
+        "rankChanged": 37
       },
       "topClass": {
         "before": 48,
@@ -131,15 +135,16 @@
           "pl-2000-01-researched-liverpool-05",
           "uel-1999-00-celta-juanfran"
         ],
-        "heldRetainBefore": true
+        "heldRetainBefore": false,
+        "finalAfter": 47
       },
-      "status": "PARTIAL_HELD",
+      "status": "READY_FOR_INTEGRATION",
       "validation": {
         "idCoverage": true,
         "oldTopClassMatches": true,
         "allowedTiers": true,
         "originalDataUntouched": true,
-        "heldPositionRanksProvisional": true,
+        "heldPositionRanksProvisional": false,
         "sourceBeforeExact": true,
         "sourceIdCoverage": true,
         "sourcePositionUnchanged": true,
@@ -151,7 +156,9 @@
           "null": 10
         },
         "targetedHoldReview": true,
-        "targetedExternalVerificationOnlyForPreviouslyHeld": true
+        "targetedExternalVerificationOnlyForPreviouslyHeld": true,
+        "exclusionAuthorized": true,
+        "originalCandidateAuditCoverage": true
       }
     },
     {
@@ -217,11 +224,11 @@
   ],
   "results": {
     "path": "audit/competition-tier-v3/parallel/uel-1999-00-2001-02/results.json",
-    "blobSha": "775191e37c828a9b86e9c95db91de8c8c3d8992e"
+    "blobSha": "c4d9484e78d3c215d75a91154af5468363397396"
   },
   "patch": {
     "path": "audit/competition-tier-v3/parallel/uel-1999-00-2001-02/patch.json",
-    "blobSha": "c599bc1b6c2661a38978033283e3a7aa13060061"
+    "blobSha": "b985185776549180a7005d4849e8c382b491082d"
   },
   "transitionMatrix": {
     "A+": {
@@ -259,7 +266,7 @@
       "C": 3,
       "C+": 11,
       "C-": 1,
-      "HELD": 1
+      "EXCLUDED": 1
     },
     "S": {
       "S": 3
@@ -327,8 +334,8 @@
           "slot": "LW",
           "before": "uel-1999-00-arsenal-marc-overmars",
           "after": "uel-1999-00-celta-gustavo-lopez",
-          "status": "PROVISIONAL_PENDING_LW_POSITION",
-          "reason": "기존 좌측 창조·폭 역할과 동일한 주포지션. López의 본선 8경기 3골 및 3시즌 주전 지속성에 근거한 A+가 Overmars의 A보다 우위; 4-2-3-1 유지. LW 보류 해소 시 최종 확정."
+          "status": "CONFIRMED",
+          "reason": "기존 좌측 창조·폭 역할과 동일한 주포지션. López의 본선 8경기 3골 및 3시즌 주전 지속성에 근거한 A+가 Overmars의 A보다 우위; 4-2-3-1 유지. 후보 자격 정정 및 LW 순위 확정 완료."
         }
       ]
     },
@@ -338,15 +345,7 @@
       "changes": []
     }
   ],
-  "held": [
-    {
-      "season": "2000-01",
-      "id": "uel-2000-01-porto-antoniofolha",
-      "name": "António Folha",
-      "reason": "후보 자격 충돌: 기존 8강 2차전 선발 주장은 포르투 시즌 아카이브의 10경기 출전 명단과 상충. 해당 아카이브 24명 전체 출전자 목록에 Folha 없음; 8강 양 경기 라인업에도 없음. 대회 경기력 판정 불가능. 후보군 변경 금지에 따라 ID 유지 및 통합 담당에 자격 정정 검토 요청.",
-      "holdType": "CANDIDATE_ELIGIBILITY_CONFLICT"
-    }
-  ],
+  "held": [],
   "validation": {
     "sourceBeforeExact": true,
     "coverage": true,
@@ -358,8 +357,18 @@
     "originalSourceFilesUnchangedOnBranch": true,
     "sourceMainBlobsUnchanged": true,
     "fullCI": "integration only; not executed",
-    "qualitativeLimits": "Legacy weight metadata differs; no recomputation. Prior audit limitations preserved. Targeted external verification confined to four held cases. One candidate eligibility conflict remains.",
-    "targetedExternalVerificationForFourHolds": true
+    "qualitativeLimits": "Legacy weight metadata differs; no recalculation. Targeted verification limited to previously held cases; user authorized one candidate eligibility exclusion. Full CI pending integration.",
+    "targetedExternalVerificationForFourHolds": true,
+    "authorizedExclusionCount": 1,
+    "remainingHolds": 0
   },
-  "integration": "1999-00 and 2001-02 ready individually. 2000-01 requires resolution of Folha candidate eligibility (no candidate removal authorized in this task); affected LW rank and XI plan pending. No PR, merge, service data changes or deployment."
+  "integration": "All eligible candidates evaluated. Authorized Folha exclusion recorded in patch. Integration owner applies by stable ID, regenerates derived files, runs CI and deploys. Parallel branch only.",
+  "exclusions": [
+    {
+      "id": "uel-2000-01-porto-antoniofolha",
+      "name": "António Folha",
+      "reason": "사용자 명시 승인에 따른 후보 자격 정정: 포르투의 해당 대회 전체 출전자 명단 및 리버풀 양 경기 기록에서 확인되지 않음. 경기력 D 판정이 아닌 후보 제외. 기존 ID와 원본 기록은 감사 목적으로 보존.",
+      "authorization": "user approved proceeding with exclusion"
+    }
+  ]
 }
