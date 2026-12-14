@@ -2,8 +2,8 @@
   "schema": "football-archive-competition-tier-v3-parallel-results-v1",
   "workKey": "uel-2011-12-2013-14",
   "baseCommitSha": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
-  "status": "PARTIAL_HELD",
-  "method": "Individual qualitative judgments recorded explicitly by position; old final 60/30/10 qualitative assessment retained; initial legacy threeSeasonAudit [15,25,60] is not recalculated; no numeric scores. No new external research. Held only where individual evidence cannot support level. Recovered original final-evaluation candidate records (25 further decisions); sources explicitly referenced per row.",
+  "status": "READY_FOR_INTEGRATION",
+  "method": "Individual qualitative judgments recorded explicitly by position; old final 60/30/10 qualitative assessment retained; initial legacy threeSeasonAudit [15,25,60] is not recalculated; no numeric scores. No new external research. Held only where individual evidence cannot support level. Recovered original final-evaluation candidate records (25 further decisions); sources explicitly referenced per row. Two remaining cases resolved by targeted main-competition records under the permitted exception. Existing source JSON untouched.",
   "seasons": [
     {
       "season": "2011-12",
@@ -16,11 +16,11 @@
       },
       "stats": {
         "candidateCount": 123,
-        "decided": 121,
-        "held": 2,
+        "decided": 123,
+        "held": 0,
         "up": 14,
         "down": 31,
-        "unchanged": 76
+        "unchanged": 78
       },
       "matrix": {
         "A+→A+": 3,
@@ -31,9 +31,9 @@
         "B+→B+": 20,
         "B+→A-": 6,
         "B→B": 21,
-        "B-→B-": 6,
+        "B-→B-": 7,
         "B-→C+": 3,
-        "C+→C+": 1,
+        "C+→C+": 2,
         "C+→C": 4,
         "A→A+": 2,
         "A→B+": 1,
@@ -3535,12 +3535,12 @@
           "path": "data/uel-2011-12.json",
           "blobSha": "ad1981933d183af10c5d2b5ab99de36228182a73",
           "oldTier": "B-",
-          "newTier": null,
-          "majorTier": null,
+          "newTier": "B-",
+          "majorTier": "B",
           "oldRank": 12,
-          "newRank": null,
-          "status": "HELD",
-          "reason": "과거 최종 원문도 역할·예선 포함 기록만 명시; 본선 개인 경기력 수준의 분류 근거 부족. 역할만으로 티어 확정하지 않음.",
+          "newRank": 12,
+          "status": "DECIDED",
+          "reason": "본선 10경기 4선발, 경기별 합산 445분, 무득점. 8강 두 경기 출전(90분·45분)과 직전 UEL 5경기 1골 2도움의 기존 시기 기여를 종합하면 주전급 경쟁력을 보였으나, 현재 대회 공격 생산성과 지속적 주도권은 같은 포지션 B 상위보다 제한적. B그룹 하위. 예선 득점 제외.",
           "evidenceRef": {
             "path": "data/uel-2011-12.json",
             "playerId": "uel-2011-12-az-alkmaar-johannberggumundsson",
@@ -3563,6 +3563,34 @@
               "playerId": "uel-2011-12-az-alkmaar-johannberggumundsson",
               "originalReason": "측면 로테이션, 예선 포함 수치는 본선 수치로 복사 금지",
               "originalSource": "https://www.voetbalstats.nl/listclubjaarec.php?clubid=160&seizoenid=57"
+            },
+            "supplemental": {
+              "scope": "2011-12 main competition only; qualifying matches excluded",
+              "appearances": 10,
+              "starts": 4,
+              "minutes": 445,
+              "goals": 0,
+              "minutesMethod": "sum of last 12 match columns in Eigenrankings table, excluding first four qualifying matches; appearance/starts independently checked using Statbunker; source-specific minute conventions may differ",
+              "priorSeason": {
+                "season": "2010-11",
+                "appearances": 5,
+                "starts": 2,
+                "minutes": 219,
+                "goals": 1,
+                "assists": 2,
+                "source": "https://fbref.com/en/squads/3986b791/2010-2011/c19/AZ-Alkmaar-Stats-Europa-League"
+              },
+              "leagueContext": "2011-12 Eredivisie 30경기 9선발 3골 2도움; 2010-11 23경기 19선발 1골 1도움",
+              "weighting": "60/30/10 qualitative; no numeric scores generated; unavailable prior individual UEL data not imputed",
+              "limitations": "No comprehensive match ratings, assists or 2009-10 UEL individual performance evidence; original source data fields preserved.",
+              "sources": [
+                "https://betl.statbunker.com/competitions/SeasonAppearances?comp_id=362",
+                "https://www.eigenrankings.com/Sheets/Europa_League/2011-12/AZ_Alkmaar.html",
+                "https://fbref.com/en/squads/3986b791/2011-2012/goallogs/c19/AZ-Alkmaar-Goal-Logs-Europa-League",
+                "https://fbref.com/en/squads/3986b791/2011-2012/AZ-Alkmaar-Stats",
+                "https://fbref.com/en/squads/3986b791/2010-2011/AZ-Alkmaar-Stats",
+                "https://fbref.com/en/squads/3986b791/2010-2011/c19/AZ-Alkmaar-Stats-Europa-League"
+              ]
             }
           },
           "provisionalRank": 12
@@ -4032,12 +4060,12 @@
           "path": "data/uel-2011-12.json",
           "blobSha": "ad1981933d183af10c5d2b5ab99de36228182a73",
           "oldTier": "C+",
-          "newTier": null,
-          "majorTier": null,
+          "newTier": "C+",
+          "majorTier": "C",
           "oldRank": 13,
-          "newRank": null,
-          "status": "HELD",
-          "reason": "과거 최종 원문도 역할·예선 포함 기록만 명시; 본선 개인 경기력 수준의 분류 근거 부족. 역할만으로 티어 확정하지 않음.",
+          "newRank": 13,
+          "status": "DECIDED",
+          "reason": "본선 8경기 3선발, 경기별 합산 323분, 무득점. 안더레흐트 두 경기 76분·44분 등 실제 공격 로테이션에 기여했으나 본선 득점 생산성이 없고 주전급 공격 영향력을 뒷받침할 근거가 부족. C그룹 내 상위 보조 공격수. 예선 야블로네츠전 득점 제외; 부진 D로 간주하지 않음.",
           "evidenceRef": {
             "path": "data/uel-2011-12.json",
             "playerId": "uel-2011-12-az-alkmaar-charlisonbenschop",
@@ -4060,6 +4088,31 @@
               "playerId": "uel-2011-12-az-alkmaar-charlisonbenschop",
               "originalReason": "교체 및 선발 공격수, 예선 포함 수치는 본선 수치로 복사 금지",
               "originalSource": "https://www.voetbalstats.nl/listclubjaarec.php?clubid=160&seizoenid=57"
+            },
+            "supplemental": {
+              "scope": "2011-12 main competition only; qualifying matches excluded",
+              "appearances": 8,
+              "starts": 3,
+              "minutes": 323,
+              "goals": 0,
+              "minutesMethod": "sum of last 12 match columns in Eigenrankings table, excluding first four qualifying matches; appearance/starts independently checked using Statbunker; source-specific minute conventions may differ",
+              "priorSeason": {
+                "season": "2010-11",
+                "source": "https://www.eigenrankings.com/Sheets/Europa_League/2010-11/AZ_Alkmaar.html",
+                "note": "출전 1경기는 예선; 본선 출전 없음(경기별 표 기준)."
+              },
+              "leagueContext": "2011-12 Eredivisie 29경기 5골, 2010-11 16경기 1골, 2009-10 31경기 6골(국내 리그 보조 맥락이며 UEL 본선 기록과 분리).",
+              "weighting": "60/30/10 qualitative; no numeric scores generated; unavailable prior individual UEL data not imputed",
+              "limitations": "No comprehensive match ratings, assists or 2009-10 UEL individual performance evidence; original source data fields preserved.",
+              "sources": [
+                "https://betl.statbunker.com/competitions/SeasonAppearances?comp_id=362",
+                "https://www.eigenrankings.com/Sheets/Europa_League/2011-12/AZ_Alkmaar.html",
+                "https://fbref.com/en/squads/3986b791/2011-2012/goallogs/c19/AZ-Alkmaar-Goal-Logs-Europa-League",
+                "https://www.voetbalstats.nl/spelerjaarere.php?persid=10114&seizoenid=57",
+                "https://www.voetbalstats.nl/spelerjaarere.php?persid=10114&seizoenid=56",
+                "https://www.voetbalstats.nl/spelerjaarere.php?persid=10114&seizoenid=55",
+                "https://www.eigenrankings.com/Sheets/Europa_League/2010-11/AZ_Alkmaar.html"
+              ]
             }
           },
           "provisionalRank": 13
@@ -4165,26 +4218,26 @@
             "provisionalRank": 1
           }
         ],
-        "reviewRequired": [
+        "reviewRequired": [],
+        "finalChange": [
           {
             "before": "uel-2011-12-athletic-bilbao-ikermuniain",
             "after": "uel-2011-12-atletico-madrid-adrianlopez",
             "reason": "LW; 8골과 A+ 판정, 기존 측면/세컨드 스트라이커 유연성, 동일 포메이션 내 직접 교체",
             "slot": "LW",
-            "provisional": true
+            "provisional": false
           }
         ],
-        "finalChange": null,
         "proposedChanges": [
           {
             "before": "uel-2011-12-athletic-bilbao-ikermuniain",
             "after": "uel-2011-12-atletico-madrid-adrianlopez",
             "reason": "LW; 8골과 A+ 판정, 기존 측면/세컨드 스트라이커 유연성, 동일 포메이션 내 직접 교체",
             "slot": "LW",
-            "provisional": true
+            "provisional": false
           }
         ],
-        "notes": "Same-tier alternatives retain prior tactical selection. CB pair retained; 2013-14 Mbia DM in CM slot retained for double-pivot fit. No source data modification."
+        "notes": "Final proposal: same-tier tactical choices preserved, two CBs and 2013-14 DM/CM double pivot retained; no source data modification."
       },
       "topClass": {
         "before": 46,
@@ -4211,7 +4264,7 @@
           "uel-2011-12-sporting-cp-joaopereira",
           "uel-2011-12-valencia-robertosoldado"
         ],
-        "heldEligibilityUnchanged": true
+        "heldEligibilityUnchanged": false
       },
       "world": {
         "competition": "uel",
@@ -8793,15 +8846,7 @@
             "provisionalRank": 1
           }
         ],
-        "reviewRequired": [
-          {
-            "before": "uel-2012-13-rubin-cristianansaldi",
-            "after": "uel-2012-13-lazio-stefanradu",
-            "reason": "LB; 1골 2도움과 A- 판정, 동일 주 포지션",
-            "slot": "LB",
-            "provisional": false
-          }
-        ],
+        "reviewRequired": [],
         "finalChange": [
           {
             "before": "uel-2012-13-rubin-cristianansaldi",
@@ -8820,7 +8865,7 @@
             "provisional": false
           }
         ],
-        "notes": "Same-tier alternatives retain prior tactical selection. CB pair retained; 2013-14 Mbia DM in CM slot retained for double-pivot fit. No source data modification."
+        "notes": "Final proposal: same-tier tactical choices preserved, two CBs and 2013-14 DM/CM double pivot retained; no source data modification."
       },
       "topClass": {
         "before": 51,
@@ -8844,7 +8889,7 @@
           "uel-2012-13-chelsea-ashleycole",
           "uel-2012-13-fenerbahce-moussasow"
         ],
-        "heldEligibilityUnchanged": true
+        "heldEligibilityUnchanged": false
       },
       "world": {
         "competition": "uel",
@@ -13804,15 +13849,7 @@
             "provisionalRank": 2
           }
         ],
-        "reviewRequired": [
-          {
-            "before": "uel-2013-14-juventus-carlostevez",
-            "after": "uel-2013-14-valencia-pacoalcacer",
-            "reason": "ST; 본선 7골과 A+ 판정, 중앙 공격 슬롯 유지",
-            "slot": "ST",
-            "provisional": false
-          }
-        ],
+        "reviewRequired": [],
         "finalChange": [
           {
             "before": "uel-2013-14-juventus-carlostevez",
@@ -13831,7 +13868,7 @@
             "provisional": false
           }
         ],
-        "notes": "Same-tier alternatives retain prior tactical selection. CB pair retained; 2013-14 Mbia DM in CM slot retained for double-pivot fit. No source data modification."
+        "notes": "Final proposal: same-tier tactical choices preserved, two CBs and 2013-14 DM/CM double pivot retained; no source data modification."
       },
       "topClass": {
         "before": 66,
@@ -13862,7 +13899,7 @@
           "uel-2013-14-lyon-alexandrelacazette",
           "uel-2013-14-porto-jacksonmartinez"
         ],
-        "heldEligibilityUnchanged": true
+        "heldEligibilityUnchanged": false
       },
       "world": {
         "competition": "uel",
@@ -14181,11 +14218,11 @@
   ],
   "totals": {
     "candidateCount": 404,
-    "decided": 402,
-    "held": 2,
+    "decided": 404,
+    "held": 0,
     "up": 32,
     "down": 174,
-    "unchanged": 196
+    "unchanged": 198
   },
   "transitionMatrix": {
     "A+→A+": 18,
@@ -14196,9 +14233,9 @@
     "B+→B+": 52,
     "B+→A-": 10,
     "B→B": 37,
-    "B-→B-": 7,
+    "B-→B-": 8,
     "B-→C+": 4,
-    "C+→C+": 5,
+    "C+→C+": 6,
     "C+→C": 9,
     "A→A+": 8,
     "A→B+": 6,
