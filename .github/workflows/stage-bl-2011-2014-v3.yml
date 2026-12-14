@@ -1,0 +1,47 @@
+name: Stage Bundesliga 2011-14 v3 integration
+on:
+  push:
+    branches: [archive-integrate/competition-tier-v3-bl-2011-12-2013-14]
+    paths: [.github/workflows/stage-bl-2011-2014-v3.yml]
+permissions:
+  contents: write
+concurrency:
+  group: stage-bl-2011-2014-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/archive-integrate/competition-tier-v3-bl-2011-12-2013-14'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check latest main and apply pinned reviewed decisions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+          node scripts/integrate-bundesliga-2011-2014-v3.mjs --apply
+      - name: Rebuild derived evidence and verify
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          python scripts/validate_bundesliga_2011_12.py
+          python scripts/validate_bundesliga_2012_13.py
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import {verifyFinalSource} from "./scripts/verify-bundesliga-final-source.mjs";for(const s of ["2011-12","2012-13","2013-14"])if(!verifyFinalSource(JSON.parse(readFileSync("data/bundesliga-"+s+".json"))))throw Error(s)'
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Restrict changes and commit only to integration branch
+        run: |
+          git diff --exit-code -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+          git add data/bundesliga-2011-12.json data/bundesliga-2012-13.json data/bundesliga-2013-14.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/bl-2011-12-2013-14-application.json scripts/verify-bundesliga-final-source.mjs scripts/verify_bundesliga_final_source.py scripts/deferred-pl-v3-world-source.mjs
+          git diff --cached --check
+          git diff --exit-code
+          git commit -m "Apply Bundesliga 2011-14 v3 and synchronize source eligibility"
+          git push origin HEAD:refs/heads/archive-integrate/competition-tier-v3-bl-2011-12-2013-14
