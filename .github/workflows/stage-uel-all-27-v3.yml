@@ -41,6 +41,36 @@ jobs:
           s=p.read_text()
           assert s.count('  return out;')==1
           p.write_text('import {historicalUelTiers} from "./uel-all-27-tier-v3.mjs";\n'+s.replace('  return out;','  for(const [key,tier] of historicalUelTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;'))
+          # Validate older cross-competition receipts at their historical UEL revision,
+          # after independently verifying the current UEL data against the pinned patch.
+          p=Path('scripts/uel-all-27-tier-v3.mjs')
+          with p.open('a') as f:
+              f.write("""
+          const validatedHistoricalUel=new Map();
+          export function atPriorUel(r){
+            if(r.competition!=='uel'||!existsSync(reportPath))return r;
+            const a=docs().get(r.season);assert(a,r.season);
+            if(!validatedHistoricalUel.has(r.season)){
+              preUelV3(read(a.plan.path));
+              validatedHistoricalUel.set(r.season,new Map(a.old.players.map(p=>[p.id,p])));
+            }
+            const old=validatedHistoricalUel.get(r.season).get(r.sourceId),now=a.next.players.find(p=>p.id===r.sourceId);
+            assert(old&&now,r.sourceId);
+            assert.deepEqual([r.tier,r.rank,r.position,r.teamId],[now.tier,now.rank,now.position,now.club],r.sourceId+' current UEL profile');
+            return {...r,tier:old.tier,rank:old.rank};
+          }
+          """)
+          for p in Path('scripts').glob('*.mjs'):
+              if p.name in ['uel-all-27-tier-v3.mjs','sync-ucl-v3.mjs']: continue
+              if not (p.name.startswith(('verify-pl-','laliga-','seriea-','bundesliga-')) and 'tier-v3' in p.name): continue
+              s=p.read_text()
+              old=s
+              s=s.replace('profile.records.map(atPriorUcl).filter(', 'profile.records.map(atPriorUcl).map(atPriorUel).filter(')
+              s=s.replace('profile.records.filter(', 'profile.records.map(atPriorUel).filter(') if 'otherSources(profile,s,fr)' in s else s
+              s=s.replace('r.competition==="ucl"?preV3(read(r.file)):read(r.file)', 'r.competition==="ucl"?preV3(read(r.file)):r.competition==="uel"?preUelV3(read(r.file)):read(r.file)')
+              s=s.replace('recordCache.set(r.file,read(r.file))','recordCache.set(r.file,r.competition==="uel"?preUelV3(read(r.file)):read(r.file))')
+              if s!=old:
+                  p.write_text('import {atPriorUel,preUelV3} from "./uel-all-27-tier-v3.mjs";\n'+s)
           # Preserve the original historical assertions; replay verifies current data before supplying its exact pre-v3 snapshot.
           p=Path('scripts/verify-uel-2008-09-2016-17-audit.mjs')
           s=p.read_text()
@@ -69,7 +99,7 @@ jobs:
       - name: Commit only validated UEL changes
         run: |
           test "$GITHUB_REF" = refs/heads/integrate/uel-v3-all-27-20261214
-          git add data/uel-*.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3 scripts/deferred-pl-v3-world-source.mjs scripts/verify-uel-2008-09-2016-17-audit.mjs scripts/verify-uel-2017-18-2025-26-audit.mjs
+          git add data/uel-*.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3 scripts/deferred-pl-v3-world-source.mjs scripts/verify-uel-2008-09-2016-17-audit.mjs scripts/verify-uel-2017-18-2025-26-audit.mjs scripts/uel-all-27-tier-v3.mjs scripts/*tier-v3.mjs
           git diff --cached --check
           git commit -m "Apply all 27 UEL v3 season patches and source eligibility"
           git push origin HEAD:refs/heads/integrate/uel-v3-all-27-20261214
