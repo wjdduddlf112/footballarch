@@ -24,8 +24,19 @@ if (hasBase) {
   }
   paths = git("diff", "--name-only", "--no-renames", "-z", BEFORE_SHA, expected).split("\0").filter(Boolean);
 }
-const files = [...new Set(["index.html", "assets/app.js", ...paths.filter(path => publicFile.test(path))])];
-if (hasBase && !paths.some(path => publicFile.test(path) || monitorFile.test(path))) {
+const finalAuditPath = "audit/competition-tier-v3/final-integration-audit-20261214.json";
+const auditChanged = paths.includes(finalAuditPath) || paths.includes("scripts/ci-verify-pages.mjs");
+let competitionFiles = [];
+if (existsSync(finalAuditPath) && auditChanged) {
+  const audit = JSON.parse(readFileSync(finalAuditPath, "utf8"));
+  assert.equal(audit.rows.length, 194);
+  assert.equal(new Set(audit.rows.map(r => r.mainDataPath)).size, 194);
+  for (const key of ["exactSources","rankChecks","xiChecks","worldCandidateSync"]) assert.equal(audit.summary[key],194,key);
+  competitionFiles = audit.rows.map(r => r.mainDataPath);
+  console.log("All 194 final competition season files will be byte-verified.");
+}
+const files = [...new Set(["index.html", "assets/app.js", ...competitionFiles, ...paths.filter(path => publicFile.test(path))])];
+if (hasBase && !auditChanged && !paths.some(path => publicFile.test(path) || monitorFile.test(path))) {
   console.log("No public archive files changed.");
   process.exit(0);
 }
