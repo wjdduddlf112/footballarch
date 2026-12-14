@@ -1,0 +1,43 @@
+name: Stage exact remaining competition v3 snapshots
+on:
+  push:
+    branches: [integrate/competition-tier-v3-final-20261214]
+    paths:
+      - '.github/workflows/stage-competition-v3-final-20261214.yml'
+      - 'scripts/stage-competition-v3-final-20261214.mjs'
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Integrate pinned source snapshots with exact blob checks
+        run: node scripts/stage-competition-v3-final-20261214.mjs
+      - name: Regenerate derived records
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          node scripts/audit-global-player-structure.mjs
+          git diff --check
+      - name: Save verified scoped data as a staging commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ audit/competition-tier-v3 audit/competition-tier-reclassification-v3 audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json scripts/
+          git diff --cached --check
+          git commit -m "Integrate 45 exact pinned v3 competition season snapshots; full CI pending"
+          git push origin HEAD:refs/heads/integrate/competition-tier-v3-final-20261214
+      - name: Full evaluation and regression validation
+        run: |
+          node scripts/verify-world-integration.mjs
+          node scripts/verify-uel-2008-09-2016-17-audit.mjs
+          node scripts/verify-uel-2017-18-2025-26-audit.mjs
+          node scripts/verify-uefa-best-xi-completeness.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
