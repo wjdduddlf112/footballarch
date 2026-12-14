@@ -1,0 +1,56 @@
+name: Stage all Ligue 1 v3 seasons
+on:
+  push:
+    branches: [integrate/ligue1-tier-v3-all-20261214]
+    paths:
+      - .github/workflows/stage-ligue1-all-v3.yml
+      - scripts/ligue1-all-tier-v3.mjs
+permissions:
+  contents: write
+concurrency:
+  group: ligue1-all-v3
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/integrate/ligue1-tier-v3-all-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch immutable review artifacts and verify base
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD)" = "c69c7f80cbadbb52c6256a96d71832e5ea728bb5"
+          for scope in 1999-00-2001-02 2002-03-2004-05 2005-06-2007-08 2008-09-2010-11 2011-12-2013-14 2014-15-2016-17 2017-18-2019-20 2020-21-2022-23 2023-24-2025-26; do
+            git fetch --no-tags --depth=1 origin "archive-eval/competition-tier-v3-parallel-l1-$scope"
+            git checkout FETCH_HEAD -- "audit/competition-tier-v3/parallel/l1-$scope"
+          done
+      - name: Apply exact reviewed patches
+        run: node scripts/ligue1-all-tier-v3.mjs --apply
+      - name: Rebuild derived data and preserve original evidence
+        run: |
+          node scripts/build-player-directory.mjs
+          node scripts/build-manager-directory.mjs
+          node scripts/audit-world-candidate-evidence.mjs
+          git diff --exit-code c69c7f80cbadbb52c6256a96d71832e5ea728bb5 -- data/world-candidate-ratings.json.gz data/managers data/manager-assessments.json data/manager-master.json data/player-master.json audit/evaluation-verified-source
+      - name: Run exact and regression checks
+        run: |
+          node --input-type=module -e 'import {verifyFinalLigue1Season} from "./scripts/verify-ligue1-final.mjs"; for(let y=1999;y<=2025;y++){const s=y+"-"+String((y+1)%100).padStart(2,"0");if(!verifyFinalLigue1Season(s))throw Error(s);}'
+          node scripts/audit-global-player-structure.mjs
+          node scripts/verify-world-integration.mjs
+          node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
+      - name: Commit only validated integration
+        run: |
+          git fetch --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD)" = "c69c7f80cbadbb52c6256a96d71832e5ea728bb5"
+          git add data/ligue1-*.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3
+          git diff --cached --check
+          git commit -m "Apply 3389 reviewed Ligue 1 v3 decisions across 27 seasons"
+          git push origin HEAD:refs/heads/integrate/ligue1-tier-v3-all-20261214
