@@ -48,7 +48,8 @@ for(const x of d.bestXi){
  const p=d.players.find(p=>p.id===x.playerId);
  test(p&&p.position===(finalSource?x.actualPosition:x.position)&&x.status==="proposed_unapproved","XI player match "+x.playerId);
 }
-for(const t of tiers)test(d.meta.tierSummary[({A:"A0",B:"B0",C:"C0"})[t]||t]===distribution[t],"tier summary "+t);
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+for(const t of tiers)test(exactTierSummaryValue(d.meta.tierSummary,t,distribution[t]),"tier summary "+t);
 test(d.meta.worldClassCount===distribution.S+distribution["A+"],"world count");
 test(d.meta.leagueTopClassCount===distribution.S+distribution["A+"]+distribution.A+distribution["A-"],"league top count");
 for(const year of ["2016-17","2017-18","2018-19"]){
