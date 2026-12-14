@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/final-competition-v3-audit.yml'
       - 'scripts/final-competition-v3-audit.mjs'
+      - 'audit/tier-reclassification-v3/seriea-2014-2017-checkpoint.json'
 permissions:
   contents: write
 jobs:
@@ -30,8 +31,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/world-index.json audit/competition-tier-v3 audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json scripts/
           git diff --cached --check
-          git commit -m "Audit 194 exact season sources and synchronize remaining eligibility; preserve historical verification"
-          git push origin HEAD:refs/heads/integrate/competition-tier-v3-final-20261214
+          if ! git diff --cached --quiet; then
+            git commit -m "Audit 194 exact season sources and synchronize remaining eligibility; preserve historical verification"
+            git push origin HEAD:refs/heads/integrate/competition-tier-v3-final-20261214
+          fi
       - name: Full regression validation
         run: |
           node scripts/verify-world-integration.mjs
