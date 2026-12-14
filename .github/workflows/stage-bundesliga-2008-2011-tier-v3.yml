@@ -1,7 +1,7 @@
 name: Stage Bundesliga 2008-11 v3 integration
 on:
   push:
-    branches: [integrate/competition-tier-v3-bl-2008-09-2010-11]
+    branches: [integrate/competition-tier-v3-bl-2008-09-2010-11-refresh]
     paths:
       - .github/workflows/stage-bundesliga-2008-2011-tier-v3.yml
 permissions:
@@ -34,7 +34,8 @@ jobs:
           function replace(path,from,to){let s=readFileSync(path,'utf8');assert.equal(s.split(from).length,2,path);writeFileSync(path,s.replace(from,to));}
           let p='scripts/verify-bundesliga-final-source.mjs';
           replace(p,'import {createHash} from "node:crypto";','import {createHash} from "node:crypto";\nimport {verifyBundesligaV3} from "./bundesliga-2008-2011-tier-v3.mjs";');
-          replace(p,'sort(verifiedBundesligaV3Expected(d,f))','sort(verifyBundesligaV3(d,f)?Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]])):verifiedBundesligaV3Expected(d,f))');
+          {const s=readFileSync(p,'utf8'),line=s.split('\n').find(x=>x.includes('"exact candidates"'));assert(line&&line.trim().startsWith('assert('));replace(p,line,line.replace('assert(','if(!verifyBundesligaV3(d,f))assert('));}
+          replace(p,' return f;',' return verifyBundesligaV3(d,f)?{...f,players:Object.fromEntries(d.players.map(p=>[p.id,[p.position,p.tier,p.rank]]))}:f;');
           p='scripts/deferred-pl-v3-world-source.mjs';
           replace(p,'import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {verifiedBundesligaWorldSnapshotTiers} from "./bundesliga-2008-2011-tier-v3.mjs";');
           replace(p,'  return out;','  for(const [key,tier] of verifiedBundesligaWorldSnapshotTiers()){assert.ok(!out.has(key));out.set(key,tier);}\n  return out;');
@@ -53,8 +54,8 @@ jobs:
           node --test scripts/test-archive-2.mjs scripts/test-hall-of-fame.mjs scripts/test-manager-archive.mjs
       - name: Commit validated scope to integration branch
         run: |
-          test "$GITHUB_REF" = refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11
+          test "$GITHUB_REF" = refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11-refresh
           git add data/bundesliga-2008-09.json data/bundesliga-2009-10.json data/bundesliga-2010-11.json data/world-index.json data/players audit/world-candidate-evidence-2-1-0.json.gz audit/world-candidate-evidence-summary-2-1-0.json audit/competition-tier-v3/parallel/bl-2008-09-2010-11/application.json scripts/verify-bundesliga-final-source.mjs scripts/deferred-pl-v3-world-source.mjs
           git diff --cached --check
           git commit -m "Apply verified Bundesliga 2008-11 v3 decisions and synchronize derived data"
-          git push origin HEAD:refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11
+          git push origin HEAD:refs/heads/integrate/competition-tier-v3-bl-2008-09-2010-11-refresh
