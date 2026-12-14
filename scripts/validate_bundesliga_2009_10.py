@@ -115,7 +115,7 @@ def validate() -> list[str]:
     mt = meta.get("tierSummary", {})
     for t in TIERS:
         label = {"A": "A0", "B": "B0", "C": "C0"}.get(t, t)
-        if mt.get(label, 0) != tier_counts.get(t, 0):
+        if mt.get(t, mt.get(label, 0)) != tier_counts.get(t, 0):
             errors.append(f"{t}: metadata tier count mismatch")
     if meta.get("worldClassCount") != tier_counts["S"] + tier_counts["A+"]:
         errors.append("World Class count mismatch")
