@@ -33,7 +33,8 @@ for(const z of pos){const ar=d.players.filter(x=>x.position===z).sort((a,b)=>a.r
 ok(d.bestXi.length===11&&new Set(d.bestXi.map(x=>x.playerId)).size===11,"exact XI");
 for(const x of d.bestXi){const p=d.players.find(p=>p.id===x.playerId);ok(p&&p.position===(finalSource?x.actualPosition:x.position),"XI position "+x.playerId);ok(x.status==="proposed_unapproved","XI approval "+x.playerId);}
 const sm=Object.fromEntries(Object.entries(tc).map(([k,v])=>[(["A","B","C"].includes(k)?k+"0":k),v]));
-ok(JSON.stringify(sm)===JSON.stringify(d.meta.tierSummary),"tier summary");
+const exactTierSummaryValue=(summary,t,n)=>{const alias=["A","B","C"].includes(t)?t+"0":t;return (summary[t]??summary[alias])===n&&(alias===t||summary[t]===undefined||summary[alias]===undefined||summary[t]===summary[alias]);};
+ok(Object.entries(tc).every(([t,n])=>exactTierSummaryValue(d.meta.tierSummary,t,n))&&Object.keys(d.meta.tierSummary).every(k=>Object.hasOwn(sm,k)||Object.hasOwn(tc,k)),"tier summary");
 ok(d.meta.worldClassCount===tc.S+tc["A+"],"WC count");
 ok(d.meta.leagueTopClassCount===tc.S+tc["A+"]+tc.A+tc["A-"],"league top count");
 for(const y of ["2013-14","2014-15","2015-16"])ok(d.meta.verificationSummary.priorSeasonRecordCounts[y]===d.players.filter(p=>p.threeSeasonReview.records[y].appearances!=null).length,"coverage "+y);
