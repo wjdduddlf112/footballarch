@@ -2,9 +2,9 @@
   "schema": "competition-tier-v3-parallel-patch-v1",
   "key": "uel-1999-00-2001-02",
   "baseCommitSha": "7eec91d4ac3ad0a9e9d2ac7eb55aa65ba4527d62",
-  "status": "PARTIAL_HELD",
-  "applyAllowed": false,
-  "note": "Planning only. Sole remaining hold is a candidate eligibility conflict, not an unresolved performance comparison. Preserve the original candidate ID until integration owner resolves eligibility; do not assign a tier solely from zero appearances. Remaining affected LW rank and XI plan pending. Single integration owner regenerates derived files and runs CI.",
+  "status": "READY_FOR_INTEGRATION",
+  "applyAllowed": true,
+  "note": "Authorized candidate correction: remove Folha by stable ID after verifying exact before record and applying field changes using stable IDs; regenerate derived views and run CI before merge. No deployment in parallel branch.",
   "seasons": [
     {
       "season": "1999-00",
@@ -1188,6 +1188,7 @@
           "reason": "두 교체 43분의 제한적 관여"
         }
       ],
+      "exclusions": [],
       "held": [],
       "pendingPositionRanks": [],
       "topClassPlan": {
@@ -1911,6 +1912,17 @@
           "reason": "안정적 좌측 수비 관여, 우위 근거 제한"
         },
         {
+          "playerId": "uel-1999-00-arsenal-marc-overmars",
+          "pointer": "/players/43",
+          "fields": {
+            "rank": {
+              "before": 1,
+              "after": 2
+            }
+          },
+          "reason": "좌측 창의성과 전년 대회 생산성, 직접 득점 부족"
+        },
+        {
           "playerId": "uel-1999-00-celta-gustavo-lopez",
           "pointer": "/players/99",
           "fields": {
@@ -1921,6 +1933,10 @@
             "displayTier": {
               "before": "A",
               "after": "A+"
+            },
+            "rank": {
+              "before": 2,
+              "after": 1
             }
           },
           "reason": "3골 및 3시즌 주전 지속성, 대회 공격 생산성"
@@ -1936,9 +1952,24 @@
             "displayTier": {
               "before": "B+",
               "after": "B-"
+            },
+            "rank": {
+              "before": 5,
+              "after": 7
             }
           },
           "reason": "결승 교체 포함 제한된 측면 기여"
+        },
+        {
+          "playerId": "uel-2000-01-alaves-magnomocelin",
+          "pointer": "/players/28",
+          "fields": {
+            "rank": {
+              "before": 6,
+              "after": 5
+            }
+          },
+          "reason": "측면 공격의 두 골과 12경기 기여, 지속성 제한"
         },
         {
           "playerId": "uel-2000-01-psv-joonaskolkka",
@@ -1951,9 +1982,24 @@
             "displayTier": {
               "before": "B",
               "after": "B-"
+            },
+            "rank": {
+              "before": 7,
+              "after": 8
             }
           },
           "reason": "교체 혼용과 측면 기여, 생산성 제한"
+        },
+        {
+          "playerId": "uel-2000-01-rayo-helder",
+          "pointer": "/players/112",
+          "fields": {
+            "rank": {
+              "before": 8,
+              "after": 6
+            }
+          },
+          "reason": "측면 안정적 관여, 차별성 부족"
         },
         {
           "playerId": "laliga-2000-barca-005",
@@ -2140,79 +2186,104 @@
           "reason": "실제 경기 득점과 전방 관여, 생산성·지속성 제한"
         }
       ],
-      "held": [
+      "exclusions": [
         {
           "id": "uel-2000-01-porto-antoniofolha",
           "name": "António Folha",
-          "reason": "후보 자격 충돌: 기존 8강 2차전 선발 주장은 포르투 시즌 아카이브의 10경기 출전 명단과 상충. 해당 아카이브 24명 전체 출전자 목록에 Folha 없음; 8강 양 경기 라인업에도 없음. 대회 경기력 판정 불가능. 후보군 변경 금지에 따라 ID 유지 및 통합 담당에 자격 정정 검토 요청.",
-          "holdType": "CANDIDATE_ELIGIBILITY_CONFLICT"
+          "action": "remove_candidate",
+          "pointer": "/players/73",
+          "before": {
+            "id": "uel-2000-01-porto-antoniofolha",
+            "name": "António Folha",
+            "nameOriginal": "António Folha",
+            "nameKo": "안토니우 폴랴",
+            "born": "1971-05-21",
+            "club": "porto",
+            "clubNameOriginal": "FC Porto",
+            "position": "LW",
+            "role": "candidate",
+            "tier": "C+",
+            "displayTier": "C+",
+            "rank": 9,
+            "review": "approved",
+            "birthDateStatus": "verified_single_source",
+            "eligibilityStatus": "appearance_evidenced_role_pending",
+            "positionStatus": "provisional_not_modal_verified",
+            "appearances": null,
+            "goals": null,
+            "starts": null,
+            "minutes": null,
+            "threeSeasonAudit": {
+              "seasons": [
+                "1998-99",
+                "1999-00",
+                "2000-01"
+              ],
+              "weighting": [
+                15,
+                25,
+                60
+              ],
+              "complete": false,
+              "currentSeason": "8강 2차전 선발",
+              "priorSeasons": "pending"
+            },
+            "assessmentStatus": "final_evaluated",
+            "tierReason": "8강 2차전 선발",
+            "rankStatus": "independent_final_editorial_order",
+            "sources": [
+              "https://soccernostalgia.blogspot.com/2025/02/compendium-to-soccernostalgia-talk_23.html",
+              "https://fcportomemoria.com/2016/02/10/2000-01/?amp=1",
+              "https://www.rsssf.org/ec/ec200001.html",
+              "https://www.uefa.com/uefaeuropaleague/match/67151--liverpool-vs-porto/",
+              "https://www.national-football-teams.com/club/1910/2000/Fc_Porto.html"
+            ],
+            "evidence": [
+              {
+                "claim": "8강 2차전 선발",
+                "sources": [
+                  "https://soccernostalgia.blogspot.com/2025/02/compendium-to-soccernostalgia-talk_23.html",
+                  "https://fcportomemoria.com/2016/02/10/2000-01/?amp=1",
+                  "https://www.rsssf.org/ec/ec200001.html",
+                  "https://www.uefa.com/uefaeuropaleague/match/67151--liverpool-vs-porto/"
+                ]
+              },
+              {
+                "claim": "생년월일 1971-05-21",
+                "sources": [
+                  "https://www.national-football-teams.com/club/1910/2000/Fc_Porto.html"
+                ]
+              }
+            ],
+            "reusedId": false,
+            "rankRationale": "기존 티어 우선; 기존 순위, 비교 가능한 출전시간·선발·출전 및 주전 역할 순으로 비교. 근거가 동률/부족한 경우 기존 후보 순서를 유지한 잠정 배열이며 개인 경기력의 독립 비교가 아님.",
+            "evaluationStatus": "approved",
+            "candidateStatus": "approved",
+            "finalEvaluationSource": "https://github.com/wjdduddlf112/footballarch/blob/6a8acd5d5bd0fa9455b5998152bd1c4da863f1d3/audit/evaluation-inbox/uel-2000-01.json"
+          },
+          "reason": "사용자 명시 승인에 따른 후보 자격 정정: 포르투의 해당 대회 전체 출전자 명단 및 리버풀 양 경기 기록에서 확인되지 않음. 경기력 D 판정이 아닌 후보 제외. 기존 ID와 원본 기록은 감사 목적으로 보존.",
+          "evidence": [
+            {
+              "url": "https://fcportomemoria.com/2016/02/10/2000-01/?amp=1",
+              "claim": "UEFA Cup 10경기 24명 전체 출전자 목록 및 Liverpool 양 경기 라인업에 Folha 없음; 리그 14경기 1골은 별개",
+              "access": "full text lines 819–1027"
+            },
+            {
+              "url": "https://www.skysports.com/football/liverpool-vs-fc-porto/teams/117594",
+              "claim": "8강 2차전 라인업에서 Folha 검색 결과 없음",
+              "access": "full text search"
+            },
+            {
+              "url": "https://www.lfchistory.net/games/2306",
+              "claim": "8강 2차전 경기 기록에서 Folha 검색 결과 없음",
+              "access": "full text search"
+            }
+          ],
+          "authorization": "user approved proceeding with exclusion"
         }
       ],
-      "pendingPositionRanks": [
-        {
-          "id": "uel-1999-00-arsenal-marc-overmars",
-          "position": "LW",
-          "before": 1,
-          "proposed": 2,
-          "held": false
-        },
-        {
-          "id": "uel-1999-00-celta-gustavo-lopez",
-          "position": "LW",
-          "before": 2,
-          "proposed": 1,
-          "held": false
-        },
-        {
-          "id": "uel-2000-01-porto-ljubinkodrulovic",
-          "position": "LW",
-          "before": 3,
-          "proposed": 3,
-          "held": false
-        },
-        {
-          "id": "pl-2000-01-researched-liverpool-11",
-          "position": "LW",
-          "before": 4,
-          "proposed": 4,
-          "held": false
-        },
-        {
-          "id": "pl-2000-01-researched-liverpool-12",
-          "position": "LW",
-          "before": 5,
-          "proposed": 7,
-          "held": false
-        },
-        {
-          "id": "uel-2000-01-alaves-magnomocelin",
-          "position": "LW",
-          "before": 6,
-          "proposed": 5,
-          "held": false
-        },
-        {
-          "id": "uel-2000-01-psv-joonaskolkka",
-          "position": "LW",
-          "before": 7,
-          "proposed": 8,
-          "held": false
-        },
-        {
-          "id": "uel-2000-01-rayo-helder",
-          "position": "LW",
-          "before": 8,
-          "proposed": 6,
-          "held": false
-        },
-        {
-          "id": "uel-2000-01-porto-antoniofolha",
-          "position": "LW",
-          "before": 9,
-          "proposed": 9,
-          "held": true
-        }
-      ],
+      "held": [],
+      "pendingPositionRanks": [],
       "topClassPlan": {
         "before": 48,
         "provisionalAfter": 47,
@@ -2223,7 +2294,8 @@
           "pl-2000-01-researched-liverpool-05",
           "uel-1999-00-celta-juanfran"
         ],
-        "heldRetainBefore": true
+        "heldRetainBefore": false,
+        "finalAfter": 47
       },
       "worldSourcePlan": {
         "sourceKey": "uel-2000-01",
@@ -2241,8 +2313,8 @@
           "slot": "LW",
           "before": "uel-1999-00-arsenal-marc-overmars",
           "after": "uel-1999-00-celta-gustavo-lopez",
-          "status": "PROVISIONAL_PENDING_LW_POSITION",
-          "reason": "기존 좌측 창조·폭 역할과 동일한 주포지션. López의 본선 8경기 3골 및 3시즌 주전 지속성에 근거한 A+가 Overmars의 A보다 우위; 4-2-3-1 유지. LW 보류 해소 시 최종 확정."
+          "status": "CONFIRMED",
+          "reason": "기존 좌측 창조·폭 역할과 동일한 주포지션. López의 본선 8경기 3골 및 3시즌 주전 지속성에 근거한 A+가 Overmars의 A보다 우위; 4-2-3-1 유지. 후보 자격 정정 및 LW 순위 확정 완료."
         }
       ]
     },
@@ -3339,6 +3411,7 @@
           "reason": "547분 전방 기여에도 무득점, 현저한 부진을 확정할 추가 근거 부족"
         }
       ],
+      "exclusions": [],
       "held": [],
       "pendingPositionRanks": [],
       "topClassPlan": {
