@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import {hasPL2020V3,verifyPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
 import {hasPL2008V3,verifyPL2008V3} from "./apply-pl-2008-2011-tier-v3.mjs";
 import assert from "node:assert/strict";
@@ -132,7 +133,7 @@ export function verifyFinalSource(s){
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
  // Current source qualification is checked separately from the frozen World snapshot.
  const sourceRows=d.players;
- const w=read("data/world-index.json"),top=sourceRows.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
+ const w=readHistoricalWorld(),top=sourceRows.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
  const linked=[...sync.linked,...sync.pending];assert.equal(linked.length,top.length);assert.equal(new Set(linked.map(x=>x.sourceId)).size,top.length);
  for(const p of top){const x=linked.find(x=>x.sourceId===p.id);assert(x);assert.deepEqual([x.position,x.competitionTier,x.competitionRank,x.club,x.qualified],[p.position,p.tier,p.rank,p.club,true]);}

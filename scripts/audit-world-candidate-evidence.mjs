@@ -1,3 +1,4 @@
+import {verifyWorldCollectionV3} from "./verify-world-collection-v3.mjs";
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {gzipSync,gunzipSync} from "node:zlib";
 import {normalizeName,normalizeTier} from "../assets/archive.mjs";
@@ -6,6 +7,12 @@ import {aggregateWorld} from "../assets/hall-of-fame.mjs";
 const root = new URL("../",import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path,root)));
 const world = read("data/world-index.json");
+if (world.meta.worldCollectionV3) {
+  // The 2.1.0 evidence files remain historical and may not be regenerated from v3.
+  const result = verifyWorldCollectionV3(world);
+  console.log(JSON.stringify({worldCollectionV3:result,historicalEvidence:"preserved"}));
+  process.exit(0);
+}
 const historicalReviews = read("audit/world-performance-case-reviews-2-1-0.json");
 // Historical comparison-review IDs predate the canonical World candidate identities.
 // Preserve all seven original cases and their sources; the final independent evaluation supersedes their provisional ratings.

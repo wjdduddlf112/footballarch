@@ -1,3 +1,4 @@
+import {verifyWorldCollectionV3} from './verify-world-collection-v3.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -42,7 +43,11 @@ function report(result) {
 }
 
 const competitions = ['premierleague', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'uecl'];
-const deferredSourceTiers = deferredWorldSourceTiers();
+const liveV3 = Boolean(base.meta.worldCollectionV3);
+if (liveV3) console.log(JSON.stringify({worldCollectionV3: verifyWorldCollectionV3(base)}));
+// Legacy draft exports must be checked in their original revision and data context.
+if (liveV3 && process.argv.length>2) throw new Error("Verify legacy drafts in the pre-v3 revision " + base.meta.worldCollectionV3.baseCommit);
+const deferredSourceTiers = !liveV3 ? deferredWorldSourceTiers() : new Map();
 const competitionTiers = new Set(['S', 'A+', 'A', 'A0', 'A-']);
 function verifySourceReferences(season, candidates) {
   assert.ok(Array.isArray(candidates) && candidates.length, season + ' candidates required');
@@ -82,7 +87,7 @@ function verifySourceReferences(season, candidates) {
 const result = aggregateWorld(base);
 verifyTotals(result);
 assert.deepEqual(result.issues, [], 'Approved WORLD structure');
-for (const s of result.seasonStatus) if (s.worldClass === 'approved') verifySourceReferences(s.season, base.seasons[s.season].candidates);
+for (const s of result.seasonStatus) if (!liveV3 && s.worldClass === 'approved') verifySourceReferences(s.season, base.seasons[s.season].candidates);
 if (base.meta.candidateRatingsFile) {
   const grades = JSON.parse(gunzipSync(readFileSync('data/' + base.meta.candidateRatingsFile)));
   assert.equal(grades.schemaVersion, 1);

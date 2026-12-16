@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import {hasLaLiga0508V3,verifyLaLiga0508V3} from "./laliga-2005-2008-tier-v3.mjs";
 import {hasLaLiga1720V3,verifyLaLiga1720V3} from "./laliga-2017-2020-tier-v3.mjs";
 import assert from "node:assert/strict";
@@ -50,7 +51,7 @@ export function verifyFinalSource(s){
  const expectedManagers=s==="2009-10"?(()=>{const original=m.managers;assert.equal(original.length,8);assert.deepEqual(original.slice(5).map(r=>[r[0],r[3]]),[["m-laliga-manuel-jimenez",6],["m-bdfutbol-692",7],["m-club-5df32d8787b852d4",8]]);assert(!original.some(r=>r[0]==="m-laliga-antonio-alvarez"));return [...original.slice(0,5),["m-laliga-antonio-alvarez","sevilla","B+",6,false],...original.slice(5).map(([id,team,tier,rank,best])=>[id,team,tier,rank+1,best])];})():m.managers;
  verifyApprovedLaLigaManagerReceipt(s,m,ed,md);assert.deepEqual(md.evaluations,ed.rankings);
  assert.equal(ed.rankings.filter(r=>r.bestManager).length,1);assert(ed.rankings[0].bestManager);assert.deepEqual(ed.seasonWeights,[100,0,0]);
- const w=read("data/world-index.json"),top=d.players.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
+ const w=readHistoricalWorld(),top=d.players.filter(p=>tiers.slice(0,4).includes(p.tier)),sync=w.meta.pendingCompetitionCandidateSync[eid];
  assert.equal(sync.eligibleSourcePlayers,top.length);
  const linked=[...sync.linked,...sync.pending];assert.equal(linked.length,top.length);assert.equal(new Set(linked.map(x=>x.sourceId)).size,top.length);
  for(const p of top){const x=linked.find(x=>x.sourceId===p.id);assert(x);assert.deepEqual([x.position,x.competitionTier,x.competitionRank,x.club,x.qualified],[p.position,p.tier,p.rank,p.club,true]);}
