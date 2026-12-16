@@ -1,3 +1,4 @@
+import {gunzipSync} from 'node:zlib';
 import {preV3,originalBlob} from "./ucl-tier-v3.mjs";
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -7,8 +8,16 @@ import {evaluationPaths} from './evaluation-version.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const hash=p=>{const b=readFileSync(p);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
 const key='ucl-2001-02',p='data/'+key+'.json',mp='data/managers/'+key+'.json',wp='data/world-collection/2001-02.json';
+// This audit pins the 2001–02 candidate snapshot at the time the UCL v2 receipt was applied.
+function readUclV2WorldReceipt(){
+ const current=read(wp);
+ if(current.evaluationStatus!=='COMPLETE')return current;
+ const raw=gunzipSync(readFileSync('audit/world-collection-v3-integration/world-collection-2001-02-pre-v3.json.gz'));
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'5fcb603203a330c6b3ea442c5372d3cd78661fb8');
+ return JSON.parse(raw);
+}
 export function verifyUclV2(){
- const d=preV3(read(p)),meta=d.meta.independentFinalEvaluation,{receipt,verified}=evaluationPaths(key,d),r=read(receipt),v=read(verified),w=read(wp),m=read(mp);
+ const d=preV3(read(p)),meta=d.meta.independentFinalEvaluation,{receipt,verified}=evaluationPaths(key,d),r=read(receipt),v=read(verified),w=readUclV2WorldReceipt(),m=read(mp);
  assert.equal(meta.version,2);assert.equal(r.status,'APPLIED');assert.equal(hash(r.sourcePath),r.sourceBlobSha);
  assert.equal(d.players.length,311);assert.equal(new Set(d.players.map(x=>x.id)).size,311);
  assert.deepEqual(Object.fromEntries(d.players.map(x=>[x.id,[x.position,x.tier,x.rank]])),v.players);

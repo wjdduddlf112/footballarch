@@ -17,14 +17,14 @@ assert.deepEqual(range(base), expected);
 
 function verifyTotals(result) {
   assert.equal(new Set(result.inducted.map(r => r.id)).size, result.inducted.length);
-  assert.equal(result.inducted.length, result.records.filter(r => r.worldClassCount >= 5).length);
+  assert.equal(result.inducted.length, result.records.filter(r => r.worldClassCount >= result.minimumWorldClassSeasons).length);
   for (const record of result.records) {
     assert.equal(Object.values(record.tiers).reduce((a, b) => a + b, 0), record.worldClassCount);
     assert.equal(new Set(record.entries.map(row => row.season)).size, record.worldClassCount);
     assert.equal(new Set(record.bestXi.map(row => row.season)).size, record.bestXiCount);
     assert.equal(record.first, record.entries[0]?.season ?? null);
     assert.equal(record.last, record.entries.at(-1)?.season ?? null);
-    assert.equal(record.induction, record.entries[4]?.season ?? null);
+    assert.equal(record.induction, record.entries[result.minimumWorldClassSeasons - 1]?.season ?? null);
   }
   assert.equal(result.summary.bestXiSelections, result.summary.bestXiSeasons * 11);
   assert.equal(result.summary.worldClassSelections, result.records.reduce((sum, r) => sum + r.worldClassCount, 0));

@@ -420,7 +420,9 @@ async function viewport(width) {
   await page.locator('[data-world-tab="xi"]').click();
   assert.equal(await page.locator(".archive-slot").count(),11);
   await open(page,"hall-of-fame.html",".hof-player");
-  assert.equal(await page.locator(".hof-player").count(),read("world-index").meta.assessmentCounts.hallOfFamePlayers);
+  const hallMeta = read("world-index").meta;
+  assert.equal(await page.locator(".hof-player").count(),hallMeta.assessmentCounts.hallOfFamePlayers);
+  assert.match(await page.locator("#hall-criterion").innerText(), new RegExp((hallMeta.hallOfFame?.minimumWorldClassSeasons ?? 5) + "시즌 이상"));
   const photos = page.locator(".hof-player img.player-photo");
   assert(await photos.count() > 0);
   assert.equal(await page.locator(".hof-player .player-photo").count(),await page.locator(".hof-player").count());
