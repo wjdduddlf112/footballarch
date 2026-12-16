@@ -1,6 +1,6 @@
 // Structural validation for 2002-03 PROPOSED player tiers; not a complete historical role audit.
 // Run from repo root: node scripts/verify-pl-2002-03-draft.mjs
-import {readFileSync} from "node:fs";
+import {existsSync,readFileSync} from "node:fs";
 const d=JSON.parse(readFileSync("data/premierleague-2002-03.json","utf8"));
 const problems=[];
 const eligible={manutd:"UCL",arsenal:"UCL",newcastle:"UCL",chelsea:"UCL",liverpool:"UEFA Cup",blackburn:"UEFA Cup",southampton:"UEFA Cup",mancity:"UEFA Cup"};
@@ -38,7 +38,20 @@ if(d.bestXi?.length!==11||new Set(d.bestXi.map(x=>x.playerId)).size!==11||d.best
 for(const [position,n] of Object.entries(XI))if(d.bestXi.filter(x=>x.position===position).length!==n)problems.push("Best XI 4-4-2 slot "+position);
 if(d.meta.bestXiReview?.status!=="proposed_unapproved")problems.push("Best XI not tagged unapproved");
 const wc=d.players.filter(p=>["S","A+"].includes(p.tier)).length,lt=d.players.filter(p=>["S","A+","A","A-"].includes(p.tier)).length;
-if(wc!==17||lt!==54)problems.push("Tier count mismatch");
+const application="audit/competition-tier-v3/premierleague-2002-05-integration-result.json";
+if(existsSync(application)){
+ const rows=JSON.parse(readFileSync("audit/competition-tier-v3/premierleague-2002-03-checkpoint.json","utf8")).rows;
+ const review=new Map(rows.map(r=>[r.id,r]));
+ const beforeWC=rows.filter(r=>["S","A+"].includes(r.oldTier)).length;
+ const beforeTop=rows.filter(r=>["S","A+","A","A-"].includes(r.oldTier)).length;
+ if(beforeWC!==17||beforeTop!==54||rows.length!==d.players.length||review.size!==d.players.length)
+  problems.push("Original draft tiers do not match the pinned counts");
+ for(const p of d.players){
+  const r=review.get(p.id);
+  if(!r?.reason||p.position!==r.position||p.tier!==r.newTier||p.rank!==r.proposedRank)
+   problems.push("Applied competition v3 row differs from the audited ruling: "+p.id);
+ }
+}else if(wc!==17||lt!==54)problems.push("Tier count mismatch");
 const r={passed:problems.length===0,scope:"structural_only_historical_3season_and_majority_roles_pending",league:"Premier League",season:"2002-03",candidates:d.players.length,grades:d.players.filter(x=>x.tier!=null).length,ranks:d.players.filter(x=>x.rank!=null).length,leagueStarts:d.players.filter(x=>x.leagueStarts!=null).length,worldClass:wc,leagueTopClass:lt,bestXI:d.bestXi.length,liveBrowser:"not_checked_by_this_script",problems};
 process.stdout.write(JSON.stringify(r,null,2)+"\n");
 if(problems.length)process.exitCode=1;
