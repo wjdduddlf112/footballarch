@@ -132,12 +132,14 @@ export function verifyWorldCollectionV3(w) {
     counts.candidates+=candidateMap.size;counts.worldClass+=ranks.size;counts.sourceRows+=records.size;counts.bestXi+=xiIds.size;
   }
   const hof=aggregateWorld(w);
+  const minimum=hof.minimumWorldClassSeasons;
+  assert.equal(minimum,ledger.hallOfFamePolicy?.minimumWorldClassSeasons ?? 5);
   assert.deepEqual(hof.issues,[]);
   for(const r of hof.inducted){
-    assert(r.entries.length>=5 && r.induction===r.entries[4].season);
+    assert(r.entries.length>=minimum && r.induction===r.entries[minimum-1].season);
     assert.equal(new Set(r.entries.map(x=>x.season)).size,r.entries.length);
   }
-  assert.equal(hof.inducted.length,hof.records.filter(r=>r.entries.length>=5).length);
+  assert.equal(hof.inducted.length,hof.records.filter(r=>r.entries.length>=minimum).length);
   assert.equal(w.meta.assessmentCounts.hallOfFamePlayers,hof.inducted.length);
   assert.equal(w.meta.assessmentCounts.candidateRows,counts.candidates);
   assert.equal(w.meta.assessmentCounts.worldClassRows,counts.worldClass);

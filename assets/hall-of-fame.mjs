@@ -1,7 +1,7 @@
 export const positions = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'CAM', 'LW', 'RW', 'ST'];
 export const worldClassTiers = ['S', 'A+', 'A', 'A-'];
 export const worldTiers = [...worldClassTiers, 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D'];
-const minimum = 5;
+const legacyMinimum = 5;
 const normalizeWorldTier = tier => typeof tier === 'string' ? tier.replace(/^([ABC])0$/, '$1') : tier;
 const formations = {
   '4-4-2': ['LB LCB RCB RB', 'LM LCM RCM RM', 'LST RST'],
@@ -157,7 +157,7 @@ function readBestXi(season, bestXi, resolve, issues) {
   return selections;
 }
 
-// Induction still requires five seasons; rank by the number of selections at each higher tier first.
+// Rank by the number of selections at each higher tier first, independently of qualification.
 export function compareHallTierCounts(a, b) {
   const counts = (row, tier) => row.tiers[tier] ?? (tier === 'A' ? row.tiers.A0 : 0) ?? 0;
   for (const tier of worldClassTiers) {
@@ -213,6 +213,8 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
   if (db?.schemaVersion !== 1 || ![db.seasons, db.players].every(v => v && typeof v === 'object' && !Array.isArray(v))) {
     throw new Error('Invalid WORLD schema');
   }
+  const minimum = db.meta?.hallOfFame?.minimumWorldClassSeasons ?? legacyMinimum;
+  if (!Number.isSafeInteger(minimum) || minimum < 1) throw new Error('Invalid Hall of Fame qualification threshold');
   const issues = [];
   const resolve = readIdentities(db, issues);
   const wc = new Map();
@@ -283,7 +285,7 @@ export function aggregateWorld(db, {includeDrafts = false} = {}) {
   const counted = status => status === 'approved' || status === 'published_review' ||
     (includeDrafts && status === 'draft_unapproved');
   return {
-    records, inducted, worldClassTop, bestXiTop, seasonStatus, issues,
+    minimumWorldClassSeasons: minimum, records, inducted, worldClassTop, bestXiTop, seasonStatus, issues,
     summary: {
       totalSeasons: seasonStatus.length,
       worldClassSeasons: seasonStatus.filter(s => counted(s.worldClass)).length,

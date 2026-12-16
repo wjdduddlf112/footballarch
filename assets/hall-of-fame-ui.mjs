@@ -2,7 +2,7 @@ import {readJson} from './json-data.mjs?v=20261205-perf';
 import {gridTable, normalizeName, normalizeTier, profileLink, originalLabel, tierBadge} from './archive.mjs?v=20261205-stability';
 import {canonicalClub, clubParts, loadEmblems, loadPhotos, playerPhoto, teamName} from './emblems.mjs?v=20261205-stability';
 import {teamMarkup} from './season.mjs?v=20261205-stability';
-import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers, hallTierCount, bindHallDialog} from './hall-of-fame.mjs?v=20261213-tier-v2';
+import {aggregateWorld, normalizeText, positions, rankHallRecords, worldClassTiers, hallTierCount, bindHallDialog} from './hall-of-fame.mjs?v=20261216-hof-six';
 
 const content = document.getElementById('world-content');
 let clubIndex = {};
@@ -40,7 +40,8 @@ function renderDetails(record) {
     }));
 }
 
-function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
+function renderHall({minimumWorldClassSeasons, summary, inducted, worldClassTop, bestXiTop}) {
+  document.getElementById('hall-criterion').textContent = 'World Class 누적 ' + minimumWorldClassSeasons + '시즌 이상 선정 선수';
   const metrics = [
     ['World Class 평가 시즌', summary.worldClassSeasons + ' / ' + summary.totalSeasons],
     ['World Class 선정 선수', summary.worldClassPlayers],
@@ -64,7 +65,7 @@ function renderHall({summary, inducted, worldClassTop, bestXiTop}) {
     .map(count => [count, count + '회']);
   content.innerHTML = '<section class="panel"><div class="cards">' + metrics.map(metric).join('') + '</div>' +
     '<p class="world-note">Best XI ' + summary.bestXiSeasons + ' / ' + summary.totalSeasons +
-    '시즌 · World Class 누적 5시즌 이상을 헌액에 집계합니다.</p>' +
+    '시즌 · World Class 누적 ' + escape(minimumWorldClassSeasons) + '시즌 이상 선정된 선수를 헌액합니다.</p>' +
     '<div class="world-hof-controls">' +
     '<label><span>선수명 검색</span><input id="hof-search" type="search" placeholder="한글명 또는 원어명"></label>' +
     select('hof-position', '포지션', [...fullList, ...positions.map(p => [p, p])]) +
@@ -142,7 +143,7 @@ try {
     await mountManagerHall(content,records);
   } else {
     const [archive, clubs] = await Promise.all([
-      readJson('./data/world-index.json'), readJson('./data/players/world-teams.json').catch(() => ({})),loadEmblems(),loadPhotos()
+      readJson('./data/world-index.json?v=20261216-hof-six'), readJson('./data/players/world-teams.json').catch(() => ({})),loadEmblems(),loadPhotos()
     ]);
     clubIndex = clubs;
     renderHall(aggregateWorld(archive));
