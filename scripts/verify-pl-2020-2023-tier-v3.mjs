@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import {recordsAt,sourceAt} from "./historical-competition-source.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
@@ -101,10 +102,10 @@ function verify(s,manifest,doc,world){
  assert.deepEqual(a.worldSync,{eligible:current.length,linked:sync.linked.length,pending:sync.pending.length,removed:lost.length,added:gained.length,sourceSnapshotCommit:world.meta.baselineCommit});
  return snapshotTiers;
 }
-export function verifyPL2020V3(s,manifest,doc){return verify(s,manifest,doc,read("data/world-index.json"));}
+export function verifyPL2020V3(s,manifest,doc){return verify(s,manifest,doc,readHistoricalWorld());}
 export function verifiedPL2020WorldSnapshotTiers(){
  const out=new Map();if(!existsSync(reportPath))return out;
- const world=read("data/world-index.json");
+ const world=readHistoricalWorld();
  for(const s of seasons){const eid="premierleague-"+s;for(const [key,tier] of verify(s,read("audit/evaluation-verified-source/"+eid+".json"),read("data/"+eid+".json"),world)){assert.ok(!out.has(key));out.set(key,tier);}}
  return out;
 }

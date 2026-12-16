@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import {hasPL2020V3} from "./verify-pl-2020-2023-tier-v3.mjs";
 import {hasFinalSource,verifyFinalSource,hasTierV3} from "./verify-final-pl-source.mjs";
 import {hasPL2014V3} from "./verify-pl-2014-2017-tier-v3.mjs";
@@ -485,7 +486,7 @@ test("PL 2006-07 independent review preserves active candidate and archived iden
   assert(d.bestXi.some(x => x.playerId === "pl-2006-07-fresh-chelsea-04"));
   assert(!d.bestXi.some(x => x.playerId === "pl-2006-07-fresh-manutd-04"));
   assert(d.bestXi.find(x => x.playerId === "pl-2006-07-fresh-manutd-12").reason.includes("램퍼드와 역할 분담"));
-  const sourceEligibility = read("data/world-index.json").seasons["2006-07"].sourceEligibilityByCompetition.premierleague;
+  const sourceEligibility = readHistoricalWorld().seasons["2006-07"].sourceEligibilityByCompetition.premierleague;
   const top = active.filter(p => ["S","A+","A","A-"].includes(p.tier));
   assert.equal(top.length,58);
   assert.equal(sourceEligibility.candidateCount,58);
@@ -519,12 +520,12 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
     assert.equal(active.length,176);
     assert(!active.some(p=>p.id==="pl-2007-08-everton-12"));
     assert(read("data/player-master.json")["p-be2548d2fd421d4cf63a"].archivedRecords.some(x=>x.sourceId==="pl-2007-08-everton-12"));
-    const source=read("data/world-index.json").seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
+    const source=readHistoricalWorld().seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
     for(const x of source.candidates){
       const p=active.find(p=>p.id===x.sourceId);
       const prior=hasTierV3("2007-08")?read("audit/evaluation-verified-source/premierleague-2007-08.json").players[p.id]:null;
       assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);
-      if(prior){const historical=read("data/world-index.json").meta.competitionCandidateSourceSnapshots[context].previousEligibility;const old=historical.candidates.find(y=>y.sourceId===p.id);if(old){assert.equal(old.rank,prior[2]);assert.equal(old.tier,prior[1]);}}
+      if(prior){const historical=readHistoricalWorld().meta.competitionCandidateSourceSnapshots[context].previousEligibility;const old=historical.candidates.find(y=>y.sourceId===p.id);if(old){assert.equal(old.rank,prior[2]);assert.equal(old.tier,prior[1]);}}
       const key=context+":"+p.id;
       assert.equal(read("data/players/aliases/"+playerBucket(key)+".json")[key],x.profileId);
     }
@@ -549,7 +550,7 @@ test("PL 2007-08 independent review preserves active, archived and source eligib
   assert(!active.some(p=>p.id==="pl-2007-08-everton-12"));
   const archived=read("data/player-master.json")["p-be2548d2fd421d4cf63a"].archivedRecords;
   assert(archived.some(x=>x.sourceId==="pl-2007-08-everton-12"));
-  const source=read("data/world-index.json").seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
+  const source=readHistoricalWorld().seasons["2007-08"].sourceEligibilityByCompetition.premierleague;
   assert.equal(source.newlyQualifiedSourceIds.length,6);
   assert.equal(source.candidateCount,76);
   assert.equal(source.candidateCount,active.filter(p=>["S","A+","A","A-"].includes(p.tier)).length);
@@ -594,7 +595,7 @@ test("PL 2008-09 independent review preserves candidate, profile, and World sour
   assert(!d.bestXi.some(x=>x.playerId==="pl-2008-09-manutd-10"));
   const key=context+":pl-2008-09-new-liverpool-hyypia", id=read("data/players/aliases/"+playerBucket(key)+".json")[key];assert.equal(id,"world-samihyypia-1973-10-07");
   const h=read("data/players/profiles/"+playerBucket(id)+".json")[id];assert(h.records.some(x=>x.sourceId==="pl-2008-09-new-liverpool-hyypia"&&x.rank===21&&x.tier==="B+"));
-  const source=read("data/world-index.json").seasons["2008-09"].sourceEligibilityByCompetition.premierleague;
+  const source=readHistoricalWorld().seasons["2008-09"].sourceEligibilityByCompetition.premierleague;
   assert.equal(source.candidateCount,62);assert.equal(source.newlyQualifiedSourceIds.length,5);
   for(const x of source.candidates){const p=active.find(p=>p.id===x.sourceId);assert.equal(x.rank,p.rank);assert.equal(x.tier,p.tier);const k=context+":"+p.id;assert.equal(read("data/players/aliases/"+playerBucket(k)+".json")[k],x.profileId);}
   const matches=read("data/managers/"+context+".json").matches;assert.equal(matches.length,224);assert.equal(new Set(matches.map(x=>x.id)).size,224);

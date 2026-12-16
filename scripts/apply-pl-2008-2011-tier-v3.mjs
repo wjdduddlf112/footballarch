@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
@@ -24,7 +25,7 @@ function expected(s){
  return {m,rows:new Map(rows.map(x=>[x.id,x]))};
 }
 export const hasPL2008V3=s=>seasons.includes(s)&&existsSync(reportPath);
-export function verifyPL2008V3(s,manifest,doc=read("data/"+prefix+s+".json"),world=read("data/world-index.json")){
+export function verifyPL2008V3(s,manifest,doc=read("data/"+prefix+s+".json"),world=readHistoricalWorld()){
  const r=read(reportPath),a=r.seasons[s],{m,rows}=expected(s),eid=prefix+s;
  assert.equal(r.status,"APPLIED_ON_WORK_BRANCH");assert.equal(r.base,base);assert.equal(r.sourcePins[s],pins[s]);
  assert.equal(rows.size,doc.players.length);assert.equal(hash({...doc,players:undefined}),a.protectedSeason);

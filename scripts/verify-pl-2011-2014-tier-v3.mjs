@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
@@ -19,7 +20,7 @@ export function verifyPL2011V3(s,m,d){
  assert.equal(rows.length,map.size);assert.equal(map.size,d.players.length);assert.equal(d.players.length,Object.keys(m.players).length);
  assert.equal(a.protectedSeason,hash({...d,players:undefined}));assert.deepEqual(d.bestXi.map(x=>[x.tacticalSlot,x.playerId]),m.xi);
  const out=new Map(),lost=[],gained=[];
- const world=read("data/world-index.json"),eid="premierleague-"+s,sync=world.meta.pendingCompetitionCandidateSync[eid],hist=world.meta.competitionCandidateSourceSnapshots[eid],elig=world.seasons[s].sourceEligibilityByCompetition.premierleague;
+ const world=readHistoricalWorld(),eid="premierleague-"+s,sync=world.meta.pendingCompetitionCandidateSync[eid],hist=world.meta.competitionCandidateSourceSnapshots[eid],elig=world.seasons[s].sourceEligibilityByCompetition.premierleague;
  assert.equal(sync.sourceApplicationLedger,reportPath);assert.equal(elig.sourceApplicationLedger,reportPath);assert.equal(hist.snapshotSourceCommit,world.meta.baselineCommit);assert.equal(sync.sourceSnapshotCommit,world.meta.baselineCommit);
  const prev=[...hist.previousSync.linked,...hist.previousSync.pending],cur=[...sync.linked,...sync.pending];
  assert.equal(new Set(cur.map(x=>x.sourceId)).size,cur.length);assert.equal(cur.length,sync.eligibleSourcePlayers);assert.equal(elig.candidateCount,cur.length);assert.equal(elig.candidates.length,cur.length);
