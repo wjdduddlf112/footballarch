@@ -348,7 +348,7 @@
     "version": 3
   },
   "p-04c94a6e5d0feea70257": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Slađan Đukić",
@@ -363,9 +363,9 @@
       "routeErrors": []
     },
     "fingerprint": "1dbaf0ca7f8f1c80d318cf60c7edf5cadaa8bce5c0cdbd93dc369048b04dadea",
-    "lastAttempt": "2026-12-09T05:54:18+00:00",
+    "lastAttempt": "2026-12-17T00:15:18+00:00",
     "name": "Slađan Đukić",
-    "nextAttempt": "2026-12-09T08:54:18+00:00",
+    "nextAttempt": "2026-12-17T06:15:18+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -851,7 +851,7 @@
     "version": 3
   },
   "p-0d8fefcadfa95655f651": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Juanmi García",
@@ -866,9 +866,9 @@
       "routeErrors": []
     },
     "fingerprint": "c097d6e7553fd598b168cde97f0c20a7a5c9408b371ebf6b94339e01d8a3ada7",
-    "lastAttempt": "2026-12-09T05:53:37+00:00",
+    "lastAttempt": "2026-12-17T00:15:11+00:00",
     "name": "Juanmi García",
-    "nextAttempt": "2026-12-09T08:53:37+00:00",
+    "nextAttempt": "2026-12-17T06:15:11+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -998,7 +998,7 @@
     "version": 3
   },
   "p-0f943d3813d717246eec": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "René Henriksen",
@@ -1010,12 +1010,17 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
-    "fingerprint": "79f5dacaf5fc0a920a6486d950e084142b70e05a02b54b7b2d43f0162d34d385",
-    "lastAttempt": "2026-12-08T18:40:50+00:00",
+    "fingerprint": "ba63c50d1b7311b25114052fb8505108ed54b7fab1251a7676a251683fad83a3",
+    "lastAttempt": "2026-12-17T00:15:02+00:00",
     "name": "René Henriksen",
-    "nextAttempt": "2026-12-08T21:40:50+00:00",
+    "nextAttempt": "2026-12-17T06:15:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1552,7 +1557,7 @@
     "version": 3
   },
   "p-1499cfa8cc7e8e74e738": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Ao Tanaka",
@@ -1561,17 +1566,12 @@
         "status": "fallback_identity_unconfirmed"
       },
       "previous": {},
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "a0630805ceb2806ca7e53ebfe7366565f247ca6229a2192274fa4c7dcb9bcb2f",
-    "lastAttempt": "2026-12-09T21:13:42+00:00",
+    "lastAttempt": "2026-12-17T00:15:24+00:00",
     "name": "Ao Tanaka",
-    "nextAttempt": "2026-12-10T00:13:42+00:00",
+    "nextAttempt": "2026-12-17T06:15:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1679,7 +1679,7 @@
     "version": 3
   },
   "p-16cfa3e1eed45e6d200d": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sorin Ghionea",
@@ -1694,9 +1694,9 @@
       "routeErrors": []
     },
     "fingerprint": "10414e110599a139689dede037356446a89fe7a8c4a80f48743d42f9e75157d6",
-    "lastAttempt": "2026-12-09T05:54:18+00:00",
+    "lastAttempt": "2026-12-17T00:15:20+00:00",
     "name": "Sorin Ghionea",
-    "nextAttempt": "2026-12-09T08:54:18+00:00",
+    "nextAttempt": "2026-12-17T06:15:20+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1841,7 +1841,7 @@
     "version": 3
   },
   "p-1b2cc3696a58dab3610f": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -1917,17 +1917,12 @@
         "group": "all",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "dc5f5069a3660f32eea2d72885c609a988f6cdb8c7f9b9af259f5e819eeaac85",
-    "lastAttempt": "2026-12-09T21:13:42+00:00",
+    "lastAttempt": "2026-12-17T00:15:24+00:00",
     "name": "Chu-young Park",
-    "nextAttempt": "2026-12-09T23:13:42+00:00",
+    "nextAttempt": "2026-12-17T04:15:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -2560,7 +2555,7 @@
     "version": 3
   },
   "p-24612be7ab5705d21dc1": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sampson Dweh",
@@ -2575,9 +2570,9 @@
       "routeErrors": []
     },
     "fingerprint": "b27e918febaf148eb44d087d3f5babf9558441cf3f4fb92e3731e90f0ac6502a",
-    "lastAttempt": "2026-12-09T05:53:55+00:00",
+    "lastAttempt": "2026-12-17T00:15:14+00:00",
     "name": "Sampson Dweh",
-    "nextAttempt": "2026-12-09T08:53:55+00:00",
+    "nextAttempt": "2026-12-17T06:15:14+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2999,7 +2994,7 @@
     "version": 3
   },
   "p-2cd068eb92fd68f409a4": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Roberto Bonano",
@@ -3014,9 +3009,9 @@
       "routeErrors": []
     },
     "fingerprint": "1eba40753ac85c66301c1262f19074ea439f5c975b9174549c1065099c82bfce",
-    "lastAttempt": "2026-12-08T18:40:59+00:00",
+    "lastAttempt": "2026-12-17T00:15:08+00:00",
     "name": "Roberto Bonano",
-    "nextAttempt": "2026-12-08T21:40:59+00:00",
+    "nextAttempt": "2026-12-17T06:15:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -4128,7 +4123,7 @@
     "version": 3
   },
   "p-3a78f5ad55150d084777": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Svit Sešlar",
@@ -4143,9 +4138,9 @@
       "routeErrors": []
     },
     "fingerprint": "961bdbf38000bdf91e7fafa66ba259f48fa437f076a92a332cbe683e61721f1a",
-    "lastAttempt": "2026-12-09T05:54:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:22+00:00",
     "name": "Svit Sešlar",
-    "nextAttempt": "2026-12-09T08:54:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:22+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -4472,11 +4467,11 @@
     "version": 2
   },
   "p-4091fa873686dd380044": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sven Botman",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -4487,10 +4482,10 @@
       "routeErrors": []
     },
     "fingerprint": "eeaf6f42b295852ca70100bc352f2f2dd03afc9320aaf7e9a0bb2551d630fa0d",
-    "lastAttempt": "2026-12-09T05:54:39+00:00",
+    "lastAttempt": "2026-12-17T00:15:22+00:00",
     "name": "Sven Botman",
-    "nextAttempt": "2026-12-09T08:54:39+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:22+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
@@ -4967,7 +4962,7 @@
     "version": 3
   },
   "p-483b00f6037935f8b838": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -4998,10 +4993,10 @@
       "routeErrors": []
     },
     "fingerprint": "e5cb351791cc3c57c6aba49d6e36e2745f6d9b4a3b6a4913c663fe4e40783ad9",
-    "lastAttempt": "2026-12-09T05:54:10+00:00",
+    "lastAttempt": "2026-12-17T00:15:14+00:00",
     "name": "Sergio González",
-    "nextAttempt": "2026-12-09T07:54:10+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T04:15:14+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
     "version": 3
@@ -5725,7 +5720,7 @@
     "version": 3
   },
   "p-5167d8b65746847e2e1f": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -5775,9 +5770,9 @@
       "routeErrors": []
     },
     "fingerprint": "21a3049fde57152f0656b7bf2b9cce7ddc8a5c1853fa5bdb6aa7ce9f43a664c5",
-    "lastAttempt": "2026-12-08T18:40:59+00:00",
+    "lastAttempt": "2026-12-17T00:15:08+00:00",
     "name": "Roberto",
-    "nextAttempt": "2026-12-08T20:40:59+00:00",
+    "nextAttempt": "2026-12-17T04:15:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -5925,11 +5920,11 @@
     "version": 3
   },
   "p-54fd26098600ec644d33": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sergi Cardona",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -5940,10 +5935,10 @@
       "routeErrors": []
     },
     "fingerprint": "c8960407b1cc128f2b729a380bf49791d633e5066f72e5031221352af2a62e46",
-    "lastAttempt": "2026-12-09T05:54:10+00:00",
+    "lastAttempt": "2026-12-17T00:15:14+00:00",
     "name": "Sergi Cardona",
-    "nextAttempt": "2026-12-09T08:54:10+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:14+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
@@ -6018,7 +6013,7 @@
     "version": 3
   },
   "p-5557638ad8ac17373705": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Andreas Jakobsson",
@@ -6030,17 +6025,12 @@
         "group": "all",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "400a7c3d784d7df953633558944782278f8d63d75db178f9f31c447e9699701b",
-    "lastAttempt": "2026-12-09T21:13:42+00:00",
+    "lastAttempt": "2026-12-17T00:15:24+00:00",
     "name": "Andreas Jakobsson",
-    "nextAttempt": "2026-12-10T00:13:42+00:00",
+    "nextAttempt": "2026-12-17T06:15:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -6592,7 +6582,7 @@
     "version": 3
   },
   "p-5ce4e9f993c413716497": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Rudolf Douala",
@@ -6607,9 +6597,9 @@
       "routeErrors": []
     },
     "fingerprint": "0bfa87a938a2c32a1b94a657a546f9fabd42431bd91a04f42cb3148288bb8a3c",
-    "lastAttempt": "2026-12-09T05:53:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:11+00:00",
     "name": "Rudolf Douala",
-    "nextAttempt": "2026-12-09T08:53:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:11+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -7231,7 +7221,7 @@
     "version": 3
   },
   "p-648f076fc1182dac754d": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -7277,28 +7267,23 @@
         "group": "all",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1033: 7.1833333333333 seconds lagged.', 'host': 'wdqs1033', 'lag': 7.183333333333334, 'type': 'wikibase-queryservice', 'queryserviceLag': 431, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "41f3917a69cbcd7606d079e38071885e73280d2c0cb54a3ba0eb894725b17031",
-    "lastAttempt": "2026-12-09T21:13:42+00:00",
+    "lastAttempt": "2026-12-17T00:15:24+00:00",
     "name": "Jung-woo Kim",
-    "nextAttempt": "2026-12-09T23:13:42+00:00",
+    "nextAttempt": "2026-12-17T04:15:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-65287518bdb008db4c8c": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Rodrigo Moreno",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -7306,19 +7291,24 @@
         "group": "competitionTopClass",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "95392f928bde61323d23e581911292b482c2789a49f3498d8a70c16c496f7d11",
-    "lastAttempt": "2026-12-08T18:40:59+00:00",
+    "lastAttempt": "2026-12-17T00:15:02+00:00",
     "name": "Rodrigo Moreno",
-    "nextAttempt": "2026-12-08T21:40:59+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:02+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-6546c13b354f70360b92": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Teboho Mokoena",
@@ -7333,16 +7323,16 @@
       "routeErrors": []
     },
     "fingerprint": "aa81a93b001cafd7e825d2521dcceb98f2632b4e74c1f6238f2c2c2e66acbe94",
-    "lastAttempt": "2026-12-09T05:54:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:22+00:00",
     "name": "Teboho Mokoena",
-    "nextAttempt": "2026-12-09T08:54:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:22+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-659f65a1ecce6f694d44": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Saša Papac",
@@ -7357,9 +7347,9 @@
       "routeErrors": []
     },
     "fingerprint": "713ca7494b3a195a807f7206e98de78ea159bf29b4fe1f9673465bb2b06a8ed1",
-    "lastAttempt": "2026-12-09T05:53:55+00:00",
+    "lastAttempt": "2026-12-17T00:15:14+00:00",
     "name": "Saša Papac",
-    "nextAttempt": "2026-12-09T08:53:55+00:00",
+    "nextAttempt": "2026-12-17T06:15:14+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -7719,7 +7709,7 @@
     "version": 2
   },
   "p-6c236c13458712475d6d": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sorin Paraschiv",
@@ -7734,9 +7724,9 @@
       "routeErrors": []
     },
     "fingerprint": "4385dc05ed107b19ac20c2ada1e2d525a0d7a1ef0da9b6afa8168d284207c654",
-    "lastAttempt": "2026-12-09T05:54:31+00:00",
+    "lastAttempt": "2026-12-17T00:15:20+00:00",
     "name": "Sorin Paraschiv",
-    "nextAttempt": "2026-12-09T08:54:31+00:00",
+    "nextAttempt": "2026-12-17T06:15:20+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8544,7 +8534,7 @@
     "version": 3
   },
   "p-76b8c4b62e14b3aaf2d3": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -8583,9 +8573,9 @@
       "routeErrors": []
     },
     "fingerprint": "9177715adbec7b8be50dcf86b2f1c159d2e3b1c404e1f9dd78400eebe8dd3033",
-    "lastAttempt": "2026-12-08T18:41:12+00:00",
+    "lastAttempt": "2026-12-17T00:15:08+00:00",
     "name": "Ron Vlaar",
-    "nextAttempt": "2026-12-08T20:41:12+00:00",
+    "nextAttempt": "2026-12-17T04:15:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -8820,11 +8810,11 @@
     "version": 3
   },
   "p-7ab1d685e6a44e546e1b": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sam Beukema",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -8835,10 +8825,10 @@
       "routeErrors": []
     },
     "fingerprint": "d53fb5caea928a7f69b9ab99527143a5ff60b89b20c9ae4722a325cee49f87d3",
-    "lastAttempt": "2026-12-09T05:53:55+00:00",
+    "lastAttempt": "2026-12-17T00:15:11+00:00",
     "name": "Sam Beukema",
-    "nextAttempt": "2026-12-09T08:53:55+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:11+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
@@ -9073,11 +9063,11 @@
     "version": 3
   },
   "p-7d9d34816527416bae68": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Steve McManaman",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -9088,10 +9078,10 @@
       "routeErrors": []
     },
     "fingerprint": "71680900f8aa1910f059ffef30163b66bda9022f81524294929b844aeb84938c",
-    "lastAttempt": "2026-12-09T05:54:39+00:00",
+    "lastAttempt": "2026-12-17T00:15:20+00:00",
     "name": "Steve McManaman",
-    "nextAttempt": "2026-12-09T08:54:39+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:20+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
@@ -9371,7 +9361,7 @@
     "version": 2
   },
   "p-8195bcb45ca191f63433": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Shavit Elimelech",
@@ -9386,9 +9376,9 @@
       "routeErrors": []
     },
     "fingerprint": "173fa9ce9eeda0e963d687eda193b1dcda4a3c59a9f111a3cf80a8bebed2f971",
-    "lastAttempt": "2026-12-09T05:54:10+00:00",
+    "lastAttempt": "2026-12-17T00:15:18+00:00",
     "name": "Shavit Elimelech",
-    "nextAttempt": "2026-12-09T08:54:10+00:00",
+    "nextAttempt": "2026-12-17T06:15:18+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -9826,7 +9816,7 @@
     "version": 3
   },
   "p-89f3eb1fe43dc09442b2": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Seydou Doumbia",
@@ -9841,9 +9831,9 @@
       "routeErrors": []
     },
     "fingerprint": "ed45b57a6cdb85c18c91b61c892d61d9978c2fb75373219f92923df6c9b51499",
-    "lastAttempt": "2026-12-09T05:54:10+00:00",
+    "lastAttempt": "2026-12-17T00:15:18+00:00",
     "name": "Seydou Doumbia",
-    "nextAttempt": "2026-12-09T08:54:10+00:00",
+    "nextAttempt": "2026-12-17T06:15:18+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -9996,7 +9986,7 @@
     "version": 3
   },
   "p-8db1d67a5cf056d88770": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sondre Brunstad Fet",
@@ -10011,9 +10001,9 @@
       "routeErrors": []
     },
     "fingerprint": "ee4cc4e8b335b817e792d4b76e1d83b33e1572ec46fc801851dd72b315126bcf",
-    "lastAttempt": "2026-12-09T05:54:18+00:00",
+    "lastAttempt": "2026-12-17T00:15:18+00:00",
     "name": "Sondre Brunstad Fet",
-    "nextAttempt": "2026-12-09T08:54:18+00:00",
+    "nextAttempt": "2026-12-17T06:15:18+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -10144,7 +10134,7 @@
     "version": 2
   },
   "p-9185f8d6430900a72d99": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Song Jong-gug",
@@ -10159,9 +10149,9 @@
       "routeErrors": []
     },
     "fingerprint": "236bee98b37b573e56b381675c08c5cbdea4d679bd851cc8b584641112d7568f",
-    "lastAttempt": "2026-12-09T05:54:18+00:00",
+    "lastAttempt": "2026-12-17T00:15:20+00:00",
     "name": "Song Jong-gug",
-    "nextAttempt": "2026-12-09T08:54:18+00:00",
+    "nextAttempt": "2026-12-17T06:15:20+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -11736,10 +11726,44 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Roger García",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "NASA",
+              "foreign_landing_url": "https://archive.org/details/HSF-photo-jsc2006e30801",
+              "identifier": "HSF-photo-jsc2006e30801",
+              "title": "photo-jsc2006e30801"
+            },
+            {
+              "creator": "NASA",
+              "foreign_landing_url": "https://archive.org/details/HSF-photo-jsc2006e40682",
+              "identifier": "HSF-photo-jsc2006e40682",
+              "title": "photo-jsc2006e40682"
+            },
+            {
+              "creator": "NASA",
+              "foreign_landing_url": "https://archive.org/details/HSF-photo-jsc2006e40946",
+              "identifier": "HSF-photo-jsc2006e40946",
+              "title": "photo-jsc2006e40946"
+            },
+            {
+              "creator": "NASA",
+              "foreign_landing_url": "https://archive.org/details/HSF-photo-jsc2006e40382",
+              "identifier": "HSF-photo-jsc2006e40382",
+              "title": "photo-jsc2006e40382"
+            },
+            {
+              "creator": "NASA",
+              "foreign_landing_url": "https://archive.org/details/HSF-photo-jsc2006e40681",
+              "identifier": "HSF-photo-jsc2006e40681",
+              "title": "photo-jsc2006e40681"
+            }
+          ],
+          "openverse": []
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "competitionTopClass",
@@ -11748,12 +11772,12 @@
       "routeErrors": []
     },
     "fingerprint": "ad45c22fd0cb1c62a8f6a8f354b2d1d2ef8c590a1d57e67aa2b533689634885d",
-    "lastAttempt": "2026-12-08T18:41:12+00:00",
+    "lastAttempt": "2026-12-17T00:15:08+00:00",
     "name": "Roger García",
-    "nextAttempt": "2026-12-08T21:41:12+00:00",
+    "nextAttempt": "2026-12-17T02:15:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-a381d0ed2409ae80362e": {
@@ -12282,11 +12306,11 @@
     "version": 3
   },
   "p-abf16fc7e859230ec878": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Stefan Beinlich",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -12297,16 +12321,16 @@
       "routeErrors": []
     },
     "fingerprint": "f7b63ec633f8fd5f5411ac2e2fdfea4e2d5cf8db9ea935104130e03c197a1e83",
-    "lastAttempt": "2026-12-09T05:54:31+00:00",
+    "lastAttempt": "2026-12-17T00:15:20+00:00",
     "name": "Stefan Beinlich",
-    "nextAttempt": "2026-12-09T08:54:31+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:20+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-ad05cb51800c14809b74": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Robson Ponte",
@@ -12324,9 +12348,9 @@
       "routeErrors": []
     },
     "fingerprint": "93091aa715e804302ecde49b6cf3e9efd87182407931c62684e8a5b870d24597",
-    "lastAttempt": "2026-12-08T18:40:59+00:00",
+    "lastAttempt": "2026-12-17T00:15:08+00:00",
     "name": "Robson Ponte",
-    "nextAttempt": "2026-12-08T21:40:59+00:00",
+    "nextAttempt": "2026-12-17T06:15:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -12697,7 +12721,7 @@
     "version": 3
   },
   "p-b4b6b026cffd5930c4dd": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Rúben Vinagre",
@@ -12712,9 +12736,9 @@
       "routeErrors": []
     },
     "fingerprint": "8b6f6ca30bc96ce191fc73107e5cd9ee29c991e8500e1352bb7fabea4a567aaa",
-    "lastAttempt": "2026-12-09T05:53:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:11+00:00",
     "name": "Rúben Vinagre",
-    "nextAttempt": "2026-12-09T08:53:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:11+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -13254,11 +13278,11 @@
     "version": 3
   },
   "p-be2548d2fd421d4cf63a": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Thomas Gravesen",
-        "priority": "competitionTopClass",
+        "priority": "worldClass",
         "provider": "wikipedia_commons",
         "status": "fallback_identity_unconfirmed"
       },
@@ -13269,10 +13293,10 @@
       "routeErrors": []
     },
     "fingerprint": "b548ec0433fe420ae1b97d367085cadfd9912f7aa0a12a6ab3890c3ffdf86c07",
-    "lastAttempt": "2026-12-09T21:13:48+00:00",
+    "lastAttempt": "2026-12-17T00:15:24+00:00",
     "name": "Thomas Gravesen",
-    "nextAttempt": "2026-12-10T00:13:48+00:00",
-    "priority": "competitionTopClass",
+    "nextAttempt": "2026-12-17T06:15:24+00:00",
+    "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
@@ -13462,7 +13486,7 @@
     "version": 3
   },
   "p-c2498864224b4489765d": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Salvatore Fresi",
@@ -13477,9 +13501,9 @@
       "routeErrors": []
     },
     "fingerprint": "33ea3b3fc0d730409e9a07f0fdd956fd75a53d54d2f468587474adbb3bab2b04",
-    "lastAttempt": "2026-12-09T05:53:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:11+00:00",
     "name": "Salvatore Fresi",
-    "nextAttempt": "2026-12-09T08:53:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:11+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -13996,7 +14020,7 @@
     "version": 3
   },
   "p-ca195993809ca1a8946d": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Richard Golz",
@@ -14008,12 +14032,17 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "3cffe5c1773944838dc5cef4907db009430d49a8e2f33732c96af09fb337e5e0",
-    "lastAttempt": "2026-12-08T18:40:50+00:00",
+    "lastAttempt": "2026-12-17T00:15:02+00:00",
     "name": "Richard Golz",
-    "nextAttempt": "2026-12-08T21:40:50+00:00",
+    "nextAttempt": "2026-12-17T06:15:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -14871,7 +14900,7 @@
     "version": 3
   },
   "p-d3716360c65ab48c27d0": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Rein van Duijnhoven",
@@ -14883,12 +14912,17 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "7a2a9624d264cdfbf243387805f80bb9e3f4010bf4f1ac3fc847841faec5b14a",
-    "lastAttempt": "2026-12-08T18:40:50+00:00",
+    "lastAttempt": "2026-12-17T00:15:02+00:00",
     "name": "Rein van Duijnhoven",
-    "nextAttempt": "2026-12-08T21:40:50+00:00",
+    "nextAttempt": "2026-12-17T06:15:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -14991,7 +15025,7 @@
     "version": 3
   },
   "p-d58f9dec34adbe92a0da": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -15035,12 +15069,17 @@
         "group": "competitionTopClass",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 5\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 7.4 seconds lagged.', 'host': 'wdqs1022', 'lag': 7.4, 'type': 'wikibase-queryservice', 'queryserviceLag': 444, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "825ea100a1951414ea6f8096b9cd61c021d4a238810d3b8af4b54ad58db8a2ad",
-    "lastAttempt": "2026-12-08T18:40:50+00:00",
+    "lastAttempt": "2026-12-17T00:15:02+00:00",
     "name": "Ricardo López",
-    "nextAttempt": "2026-12-08T20:40:50+00:00",
+    "nextAttempt": "2026-12-17T04:15:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -15355,7 +15394,7 @@
     "version": 3
   },
   "p-d8c36af855d99ec2f370": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Tamar Svetlin",
@@ -15370,9 +15409,9 @@
       "routeErrors": []
     },
     "fingerprint": "098a4b992c7c9921292b5dc53a20877de9bbd2cbbedad20ffe753edff2778e22",
-    "lastAttempt": "2026-12-09T05:54:46+00:00",
+    "lastAttempt": "2026-12-17T00:15:22+00:00",
     "name": "Tamar Svetlin",
-    "nextAttempt": "2026-12-09T08:54:46+00:00",
+    "nextAttempt": "2026-12-17T06:15:22+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15745,7 +15784,7 @@
     "version": 3
   },
   "p-df14b2c95df4842c8bf2": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sergei Clescenco",
@@ -15760,9 +15799,9 @@
       "routeErrors": []
     },
     "fingerprint": "5fefffe5231c9ab4f24cf81204c305b80072a94a9baf251d164fa43177a5871c",
-    "lastAttempt": "2026-12-09T05:53:55+00:00",
+    "lastAttempt": "2026-12-17T00:15:14+00:00",
     "name": "Sergei Clescenco",
-    "nextAttempt": "2026-12-09T08:53:55+00:00",
+    "nextAttempt": "2026-12-17T06:15:14+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17424,7 +17463,7 @@
     "version": 3
   },
   "p-f2f25f938b4aa083104a": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Sergio Asenjo",
@@ -17438,10 +17477,10 @@
       },
       "routeErrors": []
     },
-    "fingerprint": "6118f90bbc8dfbc8a469480e9d88b577f81dcd7f43c95b0e915d7e763d16392d",
-    "lastAttempt": "2026-12-09T05:54:10+00:00",
+    "fingerprint": "2f24052fd3c40279d220cf4901f22d94baf00d10d1b0d5b726726a3c5394cda2",
+    "lastAttempt": "2026-12-17T00:15:18+00:00",
     "name": "Sergio Asenjo",
-    "nextAttempt": "2026-12-09T08:54:10+00:00",
+    "nextAttempt": "2026-12-17T06:15:18+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -18151,7 +18190,7 @@
     "version": 3
   },
   "p-fe98a4df3879b0073e01": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Steve Kapuadi",
@@ -18166,9 +18205,9 @@
       "routeErrors": []
     },
     "fingerprint": "6fb2483ebb95225e4543db006d903ab9d895595314e14989808a32e600bf8f6e",
-    "lastAttempt": "2026-12-09T05:54:39+00:00",
+    "lastAttempt": "2026-12-17T00:15:22+00:00",
     "name": "Steve Kapuadi",
-    "nextAttempt": "2026-12-09T08:54:39+00:00",
+    "nextAttempt": "2026-12-17T06:15:22+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
