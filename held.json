@@ -138,7 +138,7 @@
     "version": 2
   },
   "p-034ed7ff172da23face4": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Miloš Krasić",
@@ -150,17 +150,12 @@
         "group": "competitionTopClass",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "9f36c093c6d0d375248768b0dc4d60265105410ec3499eaa81e5426da14c8cd1",
-    "lastAttempt": "2026-12-22T02:44:10+00:00",
+    "lastAttempt": "2026-12-25T10:44:33+00:00",
     "name": "Miloš Krasić",
-    "nextAttempt": "2026-12-23T02:44:10+00:00",
+    "nextAttempt": "2026-12-27T10:44:33+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -532,64 +527,36 @@
     "version": 3
   },
   "p-0a4c3dd04c8199505933": {
-    "attempts": 3,
+    "attempts": 1,
     "evidence": {
       "outcome": {
-        "candidates": {
-          "internet_archive": [
-            {
-              "creator": "Associação Amapense de Folclore e Cultura Popular (AAFCP)",
-              "foreign_landing_url": "https://archive.org/details/desembarque-da-santa",
-              "identifier": "desembarque-da-santa",
-              "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-              "title": "Desembarque da Santa"
-            },
-            {
-              "creator": "Associação Amapaense de Folclore e Cultura Popular.",
-              "foreign_landing_url": "https://archive.org/details/dsc-07804",
-              "identifier": "dsc-07804",
-              "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-              "title": "Alojamento de Devotos."
-            },
-            {
-              "creator": "Associação Amapaense de Folclore e Cultura Popular (AAFCP)",
-              "foreign_landing_url": "https://archive.org/details/vista-da-comunidade-festeira",
-              "identifier": "vista-da-comunidade-festeira",
-              "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-              "title": "Vista da Comunidade festeira"
-            },
-            {
-              "creator": "Andres Felipe Bejarano",
-              "foreign_landing_url": "https://archive.org/details/candelabro_202305",
-              "identifier": "candelabro_202305",
-              "licenseurl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-              "title": "Candelabro de las figuras de Nazca"
-            },
-            {
-              "foreign_landing_url": "https://archive.org/details/a-influencia-do-pai-a-orientacao-de-cassio-cunha-lima-na-vida-de-vinicius-cunha-lima",
-              "identifier": "a-influencia-do-pai-a-orientacao-de-cassio-cunha-lima-na-vida-de-vinicius-cunha-lima",
-              "title": "A Influência Do Pai A Orientação De Cássio Cunha Lima Na Vida De Vinícius Cunha Lima"
-            }
-          ],
-          "openverse": []
-        },
-        "provider": "openverse_internet_archive",
-        "providerErrors": {},
-        "status": "external_candidates_manual_review"
+        "name": "Lima",
+        "priority": "competitionTopClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
       },
       "previous": {
         "group": "competitionTopClass",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 0\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "dc5acfae05f677cd98278f5134a466fe89f71b48dfe08016ca5d30bcaf83c7cf",
-    "lastAttempt": "2026-12-22T02:43:40+00:00",
+    "lastAttempt": "2026-12-25T10:43:59+00:00",
     "name": "Lima",
-    "nextAttempt": "2026-12-22T10:43:40+00:00",
+    "nextAttempt": "2026-12-25T13:43:59+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "external_candidates_manual_review",
+    "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-0bcdaf4014befd1b4497": {
@@ -843,7 +810,7 @@
     "version": 3
   },
   "p-0e5a666b33be76b4c919": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marc Gual",
@@ -858,9 +825,9 @@
       "routeErrors": []
     },
     "fingerprint": "cff936214b8b96c9a025df58525f5404eeaec681d74bc1b5956ae335eb8b0c6f",
-    "lastAttempt": "2026-12-22T02:43:57+00:00",
+    "lastAttempt": "2026-12-25T10:44:23+00:00",
     "name": "Marc Gual",
-    "nextAttempt": "2026-12-23T02:43:57+00:00",
+    "nextAttempt": "2026-12-27T10:44:23+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2036,7 +2003,7 @@
     "version": 3
   },
   "p-1dc844ca23fdfb2540aa": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Michalis Konstantinou",
@@ -2050,15 +2017,15 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
         }
       ]
     },
     "fingerprint": "22d87957d459f0b9d9d323f095fa881994f7f06ce8842b670b6967ae7e96da41",
-    "lastAttempt": "2026-12-22T10:25:22+00:00",
+    "lastAttempt": "2026-12-25T10:47:36+00:00",
     "name": "Michalis Konstantinou",
-    "nextAttempt": "2026-12-23T10:25:22+00:00",
+    "nextAttempt": "2026-12-27T10:47:36+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2355,7 +2322,7 @@
     "version": 3
   },
   "p-23149295d0366c479afa": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Ladislav Krejčí",
@@ -2367,12 +2334,21 @@
         "group": "competitionTopClass",
         "result": "club_not_corroborated"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 0\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "f6624535169fa79f32b42cada3b034e909d07a141dcd7e8a172b334ffd870864",
-    "lastAttempt": "2026-12-22T02:43:40+00:00",
+    "lastAttempt": "2026-12-25T10:43:59+00:00",
     "name": "Ladislav Krejčí",
-    "nextAttempt": "2026-12-23T02:43:40+00:00",
+    "nextAttempt": "2026-12-27T10:43:59+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2465,7 +2441,7 @@
     "version": 3
   },
   "p-23d2f7f688c1590db8a2": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mark Zabukovnik",
@@ -2480,9 +2456,9 @@
       "routeErrors": []
     },
     "fingerprint": "5b0ec6cb640fb7dbe64c0952e61ecb5a5787df0990810262d7ac448f5fdde0cc",
-    "lastAttempt": "2026-12-22T02:43:59+00:00",
+    "lastAttempt": "2026-12-25T10:44:24+00:00",
     "name": "Mark Zabukovnik",
-    "nextAttempt": "2026-12-23T02:43:59+00:00",
+    "nextAttempt": "2026-12-27T10:44:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2615,7 +2591,7 @@
     "version": 2
   },
   "p-26829dd5b24c6bc72f33": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mika Biereth",
@@ -2627,17 +2603,12 @@
         "group": "competitionTopClass",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "a0ebe552d31b7ddc4fde9836298c4e6ad96c9ba9fb38f41a9bf29807a2f9fd84",
-    "lastAttempt": "2026-12-22T02:44:10+00:00",
+    "lastAttempt": "2026-12-25T10:44:33+00:00",
     "name": "Mika Biereth",
-    "nextAttempt": "2026-12-23T02:44:10+00:00",
+    "nextAttempt": "2026-12-27T10:44:33+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -3799,7 +3770,7 @@
     "version": 3
   },
   "p-385727be2fd9168fd9b6": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Luis Cembranos",
@@ -3811,12 +3782,25 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 9\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "5b74215a984c9468855fec33f9ee5351b29a6478d3c0a2f6b0ee85863a11fccb",
-    "lastAttempt": "2026-12-22T02:43:45+00:00",
+    "lastAttempt": "2026-12-25T10:44:13+00:00",
     "name": "Luis Cembranos",
-    "nextAttempt": "2026-12-23T02:43:45+00:00",
+    "nextAttempt": "2026-12-27T10:44:13+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -4462,7 +4446,7 @@
     "version": 3
   },
   "p-420d4f6f9d333b7ce40c": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Ljubinko Drulović",
@@ -4474,19 +4458,28 @@
         "group": "competitionTopClass",
         "result": "birth_date_mismatch"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 0\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "76c4d0f052dc6d88a3513c6d435d19334e90f3288cdcab56329ea94a598b2e2a",
-    "lastAttempt": "2026-12-22T02:43:40+00:00",
+    "lastAttempt": "2026-12-25T10:43:59+00:00",
     "name": "Ljubinko Drulović",
-    "nextAttempt": "2026-12-23T02:43:40+00:00",
+    "nextAttempt": "2026-12-27T10:43:59+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-42f41fcf14b75692318f": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marco Bode",
@@ -4506,20 +4499,24 @@
         {
           "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
         }
       ]
     },
     "fingerprint": "99995d9be11a14198609a5f664de388b0dbdba478ea2f5ce9d1bc204cb31aa04",
-    "lastAttempt": "2026-12-22T02:43:52+00:00",
+    "lastAttempt": "2026-12-25T10:44:19+00:00",
     "name": "Marco Bode",
-    "nextAttempt": "2026-12-23T02:43:52+00:00",
+    "nextAttempt": "2026-12-27T10:44:19+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-4325093138dc41cfba5a": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marwan Attia",
@@ -4534,9 +4531,9 @@
       "routeErrors": []
     },
     "fingerprint": "04585f4d18b2741dc5772ae32874fd45977c6875696b2aa2f4339e4e989c38fb",
-    "lastAttempt": "2026-12-22T02:44:01+00:00",
+    "lastAttempt": "2026-12-25T10:44:28+00:00",
     "name": "Marwan Attia",
-    "nextAttempt": "2026-12-23T02:44:01+00:00",
+    "nextAttempt": "2026-12-27T10:44:28+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -4654,7 +4651,7 @@
     "version": 3
   },
   "p-457959a00f2f772de115": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mohamed Camara",
@@ -4668,22 +4665,22 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
         }
       ]
     },
     "fingerprint": "524dea5163a02bb16948fe6d5572879f8901086b4aa61865d5f44135b36e0c6e",
-    "lastAttempt": "2026-12-22T10:25:22+00:00",
+    "lastAttempt": "2026-12-25T10:47:36+00:00",
     "name": "Mohamed Camara",
-    "nextAttempt": "2026-12-23T10:25:22+00:00",
+    "nextAttempt": "2026-12-27T10:47:36+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-457dd8d9db3775ea7958": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Luciano",
@@ -4695,12 +4692,25 @@
         "group": "competitionTopClass",
         "result": "birth_date_mismatch"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 9\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "63bda73ba3b75e5f2b589e9dc37f3a8a07a35213d4fa1d835aeac57cb5bd5686",
-    "lastAttempt": "2026-12-22T02:43:45+00:00",
+    "lastAttempt": "2026-12-25T10:44:13+00:00",
     "name": "Luciano",
-    "nextAttempt": "2026-12-23T02:43:45+00:00",
+    "nextAttempt": "2026-12-27T10:44:13+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -5054,7 +5064,7 @@
     "version": 2
   },
   "p-493cd00811240eb9052e": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mehmet Aurélio",
@@ -5068,15 +5078,15 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
         }
       ]
     },
     "fingerprint": "bed92710d815bf29484256be474ce6d655ed5f73785a4bcebe556e7a32e20a44",
-    "lastAttempt": "2026-12-22T10:25:22+00:00",
+    "lastAttempt": "2026-12-25T10:47:36+00:00",
     "name": "Mehmet Aurélio",
-    "nextAttempt": "2026-12-23T10:25:22+00:00",
+    "nextAttempt": "2026-12-27T10:47:36+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -6008,7 +6018,7 @@
     "version": 3
   },
   "p-55b067d3ff884e6eb4ac": {
-    "attempts": 3,
+    "attempts": 4,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -6087,9 +6097,9 @@
       "routeErrors": []
     },
     "fingerprint": "c76aa82f6efd9c5e6ebfde9cb8a54c33d5861d4eac858cc7a87c8f9707ce4278",
-    "lastAttempt": "2026-12-22T02:43:57+00:00",
+    "lastAttempt": "2026-12-25T10:44:23+00:00",
     "name": "Marcelo",
-    "nextAttempt": "2026-12-22T10:43:57+00:00",
+    "nextAttempt": "2026-12-26T02:44:23+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -6527,7 +6537,7 @@
     "version": 3
   },
   "p-5c875305db77c6c6a8b1": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Maximiliano Araújo",
@@ -6541,15 +6551,15 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
         }
       ]
     },
     "fingerprint": "6aee1ebea4d3caab80b35971cbed59640e856a5f1ec95bab2062a7ef8d13e3b5",
-    "lastAttempt": "2026-12-22T10:25:22+00:00",
+    "lastAttempt": "2026-12-25T10:47:36+00:00",
     "name": "Maximiliano Araújo",
-    "nextAttempt": "2026-12-23T10:25:22+00:00",
+    "nextAttempt": "2026-12-27T10:47:36+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -7391,7 +7401,7 @@
     "version": 3
   },
   "p-694c5576a07695a426de": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Lukas Lerager",
@@ -7411,13 +7421,17 @@
         {
           "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
         }
       ]
     },
     "fingerprint": "9c82de279b73c4fe12f7a71015adb8433e46fee57acd015ba3b324c7e1a59519",
-    "lastAttempt": "2026-12-22T02:43:52+00:00",
+    "lastAttempt": "2026-12-25T10:44:19+00:00",
     "name": "Lukas Lerager",
-    "nextAttempt": "2026-12-23T02:43:52+00:00",
+    "nextAttempt": "2026-12-27T10:44:19+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8551,7 +8565,7 @@
     "version": 3
   },
   "p-77dc732f5ffd1b4a0e55": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Massimo Marazzina",
@@ -8566,9 +8580,9 @@
       "routeErrors": []
     },
     "fingerprint": "ed3278ed3b988481e139dbf888448364549ba2e96a91df6c7f51df84fce80082",
-    "lastAttempt": "2026-12-22T02:44:01+00:00",
+    "lastAttempt": "2026-12-25T10:44:28+00:00",
     "name": "Massimo Marazzina",
-    "nextAttempt": "2026-12-23T02:44:01+00:00",
+    "nextAttempt": "2026-12-27T10:44:28+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -9000,7 +9014,7 @@
     "version": 3
   },
   "p-7e391eaa830ade93a193": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mario Hermoso",
@@ -9020,13 +9034,17 @@
         {
           "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
         }
       ]
     },
     "fingerprint": "bad3cef63ff8165ac43073963d1b663f43de6cea5dd8ce4e7f9e63b4102f843b",
-    "lastAttempt": "2026-12-22T02:43:52+00:00",
+    "lastAttempt": "2026-12-25T10:44:19+00:00",
     "name": "Mario Hermoso",
-    "nextAttempt": "2026-12-23T02:43:52+00:00",
+    "nextAttempt": "2026-12-27T10:44:19+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -10032,7 +10050,7 @@
     "version": 3
   },
   "p-90b6cbe7efa8e7bdcb74": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Matías Galarza",
@@ -10047,9 +10065,9 @@
       "routeErrors": []
     },
     "fingerprint": "7468605aa1a2a6c677ecefe6f684ceea7207226f8a350cbec846a1d9d957a518",
-    "lastAttempt": "2026-12-22T02:44:01+00:00",
+    "lastAttempt": "2026-12-25T10:44:28+00:00",
     "name": "Matías Galarza",
-    "nextAttempt": "2026-12-23T02:44:01+00:00",
+    "nextAttempt": "2026-12-27T10:44:28+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -11260,7 +11278,7 @@
     "version": 3
   },
   "p-9ecdb0d5399b6c2547b4": {
-    "attempts": 3,
+    "attempts": 4,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -11359,9 +11377,9 @@
       "routeErrors": []
     },
     "fingerprint": "e2b846c028758a505878130174bcfddec371d5b0d8cefa04fe700bc6bdaa939a",
-    "lastAttempt": "2026-12-22T02:43:59+00:00",
+    "lastAttempt": "2026-12-25T10:44:24+00:00",
     "name": "Mariano Ferreira",
-    "nextAttempt": "2026-12-22T10:43:59+00:00",
+    "nextAttempt": "2026-12-26T02:44:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -11416,7 +11434,7 @@
     "version": 3
   },
   "p-a06f1d2fdf1c693c719e": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marcus Danielson",
@@ -11431,9 +11449,9 @@
       "routeErrors": []
     },
     "fingerprint": "dbb804edd2c6dda3e85a3912e09a9d60f5fb5097b1f9be5a882877bbca5c7d40",
-    "lastAttempt": "2026-12-22T02:43:57+00:00",
+    "lastAttempt": "2026-12-25T10:44:23+00:00",
     "name": "Marcus Danielson",
-    "nextAttempt": "2026-12-23T02:43:57+00:00",
+    "nextAttempt": "2026-12-27T10:44:23+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -11995,29 +12013,45 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Matt Turner",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "FiveThirtyEight",
+              "foreign_landing_url": "https://archive.org/details/fivethirtyeight-image-4b1699241556",
+              "identifier": "fivethirtyeight-image-4b1699241556",
+              "title": "Matt Turner is stopping shots like no other"
+            }
+          ],
+          "openverse": [
+            {
+              "creator": "B Rosen",
+              "foreign_landing_url": "https://www.flickr.com/photos/82763263@N00/3416520701",
+              "license": "by-nd",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "181/365 - buy me some peanuts and cracker jacks.",
+              "url": "https://live.staticflickr.com/3662/3416520701_cea7bcf315_b.jpg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "competitionTopClass",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "2279d72ed1cac09a76185fba52817d1f55f973a5ed69ef32b73b8a163f4fd92a",
-    "lastAttempt": "2026-12-22T02:44:10+00:00",
+    "lastAttempt": "2026-12-25T10:44:33+00:00",
     "name": "Matt Turner",
-    "nextAttempt": "2026-12-22T05:44:10+00:00",
+    "nextAttempt": "2026-12-25T12:44:33+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-a96e0e2ee00b18620114": {
@@ -12334,7 +12368,7 @@
     "version": 2
   },
   "p-afa6a2e319340e0328a8": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marc Roca",
@@ -12349,9 +12383,9 @@
       "routeErrors": []
     },
     "fingerprint": "0aac76b4303a0c7221d4a7467b0fa1268b596093a00ae3451851b6fce3ad4404",
-    "lastAttempt": "2026-12-22T02:43:57+00:00",
+    "lastAttempt": "2026-12-25T10:44:23+00:00",
     "name": "Marc Roca",
-    "nextAttempt": "2026-12-23T02:43:57+00:00",
+    "nextAttempt": "2026-12-27T10:44:23+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -12729,7 +12763,7 @@
     "version": 3
   },
   "p-b7e8b75e7da12fb6a526": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mario Fernandes",
@@ -12744,9 +12778,9 @@
       "routeErrors": []
     },
     "fingerprint": "749321b0ec32ef04f8a5b57ed00ae6fdd6ef87599e9d9294e26038288b5eca86",
-    "lastAttempt": "2026-12-22T02:43:59+00:00",
+    "lastAttempt": "2026-12-25T10:44:24+00:00",
     "name": "Mario Fernandes",
-    "nextAttempt": "2026-12-23T02:43:59+00:00",
+    "nextAttempt": "2026-12-27T10:44:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -13321,7 +13355,7 @@
     "version": 3
   },
   "p-c33eaffa65b9dc4f4e94": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Lukáš Provod",
@@ -13341,160 +13375,57 @@
         {
           "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
         }
       ]
     },
     "fingerprint": "1ca035252e089605b46b08afb3be9fc21a84efd7eab9f00545662008d405b14e",
-    "lastAttempt": "2026-12-22T02:43:52+00:00",
+    "lastAttempt": "2026-12-25T10:44:19+00:00",
     "name": "Lukáš Provod",
-    "nextAttempt": "2026-12-23T02:43:52+00:00",
+    "nextAttempt": "2026-12-27T10:44:19+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-c39e72f08df98ae2f9da": {
-    "attempts": 3,
+    "attempts": 1,
     "evidence": {
       "outcome": {
-        "candidates": {
-          "internet_archive": [
-            {
-              "creator": "PompeoMancini",
-              "foreign_landing_url": "https://archive.org/details/BifDS-A3_24",
-              "identifier": "BifDS-A3_24",
-              "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
-              "title": "Stato attuale dell'Arco di Augusto in Fano veduto dalla parte di Roma"
-            },
-            {
-              "creator": "Non identificato",
-              "foreign_landing_url": "https://archive.org/details/Vinc-Mancini-PHAIDRA_o_3667",
-              "identifier": "Vinc-Mancini-PHAIDRA_o_3667",
-              "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
-              "title": "Vinc. Mancini"
-            },
-            {
-              "creator": "Pompeo Mancini",
-              "foreign_landing_url": "https://archive.org/details/BifDS-A3_18",
-              "identifier": "BifDS-A3_18",
-              "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
-              "title": "Pianta per una metà della parte inferiore, per l'altra metà della superiore dell'edificio"
-            },
-            {
-              "creator": "Pompeo Mancini",
-              "foreign_landing_url": "https://archive.org/details/BifDS-A3_12",
-              "identifier": "BifDS-A3_12",
-              "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
-              "title": "Prospetto della Porta Augustea sulla via Flaminia verso Roma detta l'Arco d'Augusto in Fano"
-            },
-            {
-              "creator": "Pompeo Mancini",
-              "foreign_landing_url": "https://archive.org/details/BifDS-A3_14",
-              "identifier": "BifDS-A3_14",
-              "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
-              "title": "Prospetto della Porta Augustea sulla via Flaminia verso Roma detta l'Arco d'Augusto in Fano"
-            }
-          ],
-          "openverse": [
-            {
-              "creator": "Sánchezgiallorrossi99",
-              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=92832017",
-              "license": "by-sa",
-              "license_version": "4.0",
-              "provider": "wikimedia",
-              "source": "wikimedia",
-              "title": "File:Gianluca Mancini-As Roma 2020.jpg",
-              "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Gianluca_Mancini-As_Roma_2020.jpg"
-            },
-            {
-              "creator": "Francesco Bini",
-              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=142073505",
-              "license": "by-sa",
-              "license_version": "4.0",
-              "provider": "wikimedia",
-              "source": "wikimedia",
-              "title": "Pietro santi bartoli su dis. di j.p. schor, letto da parata per la nascita del primogenito di lorenzo o. colonna e maria mancini, 1663 (roma, ist. c.le per la grafica)",
-              "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pietro_santi_bartoli_su_dis._di_j.p._schor%2C_letto_da_parata_per_la_nascita_del_primogenito_di_lorenzo_o._colonna_e_maria_mancini%2C_1663_%28roma%2C_ist._c.le_per_la_grafica%29.jpg"
-            },
-            {
-              "creator": "Edgardo W. Olivera",
-              "foreign_landing_url": "https://www.flickr.com/photos/124137421@N04/26352037174",
-              "license": "by",
-              "license_version": "2.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "La Francia Victoriosa, París",
-              "url": "https://live.staticflickr.com/7417/26352037174_de463eb31e_b.jpg"
-            },
-            {
-              "creator": "Corscri Daje Tutti! [Cristiano Corsini]",
-              "foreign_landing_url": "https://www.flickr.com/photos/33399095@N00/2229869355",
-              "license": "by-nc-sa",
-              "license_version": "2.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "Ce sei mai stato in mezzo ar traffico de Roma?",
-              "url": "https://live.staticflickr.com/2355/2229869355_e79368303e_b.jpg"
-            },
-            {
-              "creator": "batrax",
-              "foreign_landing_url": "https://www.flickr.com/photos/55232718@N00/2577882765",
-              "license": "by-sa",
-              "license_version": "2.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "a voi romani",
-              "url": "https://live.staticflickr.com/3143/2577882765_ddabeb77a9_b.jpg"
-            },
-            {
-              "creator": "Carlo Raso",
-              "foreign_landing_url": "https://www.flickr.com/photos/70125105@N06/26219693328",
-              "license": "pdm",
-              "license_version": "1.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "'The daughter of the miller' (1872-1873) by Antonio Mancini (Rome 1852-Rome 1930) - Private collection, now at Exhibition 'From De Nittis to Gemito. Napolitain Painters in Paris during the Impressionism' at Zevallos Museum in Naples, up to April 8, 2018",
-              "url": "https://live.staticflickr.com/4663/26219693328_ce8facc67b_b.jpg"
-            },
-            {
-              "creator": "Carlo Raso",
-              "foreign_landing_url": "https://www.flickr.com/photos/70125105@N06/26219711638",
-              "license": "pdm",
-              "license_version": "1.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "'The daughter of the miller' (1872-1873) by Antonio Mancini (Rome 1852-Rome 1930) - Private collection, now at Exhibition 'From De Nittis to Gemito. Napolitain Painters in Paris during the Impressionism' at Zevallos Museum in Naples, up to April 8, 2018",
-              "url": "https://live.staticflickr.com/4741/26219711638_ab8a7a7940_b.jpg"
-            },
-            {
-              "creator": "Gabriele Negri PhotoArt",
-              "foreign_landing_url": "https://www.flickr.com/photos/44099304@N07/5064988662",
-              "license": "by-nc-nd",
-              "license_version": "2.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "This Will Destroy You",
-              "url": "https://live.staticflickr.com/4151/5064988662_a4819bbbf2.jpg"
-            }
-          ]
-        },
-        "provider": "openverse_internet_archive",
-        "providerErrors": {},
-        "status": "external_candidates_manual_review"
+        "name": "Mancini",
+        "priority": "worldClass",
+        "provider": "wikipedia_commons",
+        "status": "fallback_identity_unconfirmed"
       },
       "previous": {
         "group": "competitionTopClass",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 9\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "fac27628e3fe2acbc32ce255b016dbcb2014ab9e7df0ac38f6510c6c8429ad94",
-    "lastAttempt": "2026-12-22T02:43:45+00:00",
+    "lastAttempt": "2026-12-25T10:44:13+00:00",
     "name": "Mancini",
-    "nextAttempt": "2026-12-22T10:43:45+00:00",
+    "nextAttempt": "2026-12-25T13:44:13+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
-    "reason": "external_candidates_manual_review",
+    "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-c41c1a6fdd16c3435b1a": {
@@ -14627,7 +14558,7 @@
     "version": 3
   },
   "p-d2110a637d2fa6af82fe": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Matteo Politano",
@@ -14639,17 +14570,12 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "e41fae9d5025fe4e2753f8ceed346a2331a18547b240b9afb908b189e9fa3dc7",
-    "lastAttempt": "2026-12-22T02:44:10+00:00",
+    "lastAttempt": "2026-12-25T10:44:33+00:00",
     "name": "Matteo Politano",
-    "nextAttempt": "2026-12-23T02:44:10+00:00",
+    "nextAttempt": "2026-12-27T10:44:33+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15042,17 +14968,15 @@
     "version": 3
   },
   "p-d69cec923570bab804fa": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "candidates": {
           "internet_archive": [
             {
-              "creator": "Matheus Augusto Ribeiro Sampaio, 1847 - 1915",
-              "foreign_landing_url": "https://archive.org/details/matheus-augusto-pereira-sampaio-1847-1915-7",
-              "identifier": "matheus-augusto-pereira-sampaio-1847-1915-7",
-              "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
-              "title": "Matheus Augusto Pereira Sampaio , 1847 1915 7"
+              "foreign_landing_url": "https://archive.org/details/d95f2265-f493-4fe2-a347-eeb29ad36935",
+              "identifier": "d95f2265-f493-4fe2-a347-eeb29ad36935",
+              "title": "d95f2265-f493-4fe2-a347-eeb29ad36935"
             },
             {
               "foreign_landing_url": "https://archive.org/details/httpswww.facebook.comlux.crown.52",
@@ -15065,27 +14989,21 @@
               "title": "CEE Políticas Públicas Destinadas às Pessoas em Situação de Rua 11/04/2023 Fotos: Murillo Fernandes"
             },
             {
-              "foreign_landing_url": "https://archive.org/details/470201117-8415650258535068-1994074945504182573-n_202503",
-              "identifier": "470201117-8415650258535068-1994074945504182573-n_202503",
-              "title": "470201117 8415650258535068 1994074945504182573 N"
+              "creator": "Newark (N.J.)",
+              "foreign_landing_url": "https://archive.org/details/JamesBooker561",
+              "identifier": "JamesBooker561",
+              "licenseurl": "https://creativecommons.org/licenses/by-nc/4.0/",
+              "title": "Standard Chartered 2011 event"
             },
             {
-              "foreign_landing_url": "https://archive.org/details/cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-02052023-murillo-fernades",
-              "identifier": "cee-politicas-publicas-destinadas-a-s-pessoas-em-situaca-o-de-rua-02052023-murillo-fernades",
-              "title": "CEE Políticas Públicas Destinadas às Pessoas em Situação de Rua 02/05/2023 Fotos: Murillo Fernandes"
+              "creator": "Capitão Mór, João Rodrigues de França, Escolastica de França, Ricardo de França (rs),",
+              "foreign_landing_url": "https://archive.org/details/capitao-mor",
+              "identifier": "capitao-mor",
+              "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "title": "Capitão Mor João Rodrigues de França - Vovô, da minha bisavó Escolástica Rodrigues de França, só que não! o ramo da nossa familia não é pela Escolastica que não dá no Capitão João Rodrigues de França. Né Cicero? rs! somos primos?"
             }
           ],
           "openverse": [
-            {
-              "creator": "Senado Federal",
-              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38643984356",
-              "license": "by",
-              "license_version": "2.0",
-              "provider": "flickr",
-              "source": "flickr",
-              "title": "Jovem Senador 2017",
-              "url": "https://live.staticflickr.com/4558/38643984356_9ec1b1ecc0_b.jpg"
-            },
             {
               "creator": "Senado Federal",
               "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/37967016244",
@@ -15095,6 +15013,16 @@
               "source": "flickr",
               "title": "Jovem Senador 2017",
               "url": "https://live.staticflickr.com/4551/37967016244_a408e66f0c_b.jpg"
+            },
+            {
+              "creator": "Senado Federal",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38643984356",
+              "license": "by",
+              "license_version": "2.0",
+              "provider": "flickr",
+              "source": "flickr",
+              "title": "Jovem Senador 2017",
+              "url": "https://live.staticflickr.com/4558/38643984356_9ec1b1ecc0_b.jpg"
             },
             {
               "creator": "Senado Federal",
@@ -15148,13 +15076,13 @@
             },
             {
               "creator": "Senado Federal",
-              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38685860671",
+              "foreign_landing_url": "https://www.flickr.com/photos/49143546@N06/38700877061",
               "license": "by",
               "license_version": "2.0",
               "provider": "flickr",
               "source": "flickr",
               "title": "Jovem Senador 2017",
-              "url": "https://live.staticflickr.com/4565/38685860671_5708efceae_b.jpg"
+              "url": "https://live.staticflickr.com/4545/38700877061_37a4c885da_b.jpg"
             }
           ]
         },
@@ -15169,9 +15097,9 @@
       "routeErrors": []
     },
     "fingerprint": "abfc8cd1fe803ce32c6e9c3f7f0077b50467fb7aebcf83fad77f8a4e5fa9530d",
-    "lastAttempt": "2026-12-22T02:44:01+00:00",
+    "lastAttempt": "2026-12-25T10:44:28+00:00",
     "name": "Matheus",
-    "nextAttempt": "2026-12-22T18:44:01+00:00",
+    "nextAttempt": "2026-12-26T10:44:28+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -15330,7 +15258,7 @@
     "version": 3
   },
   "p-d9862f60566a3ca9bc38": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Luigi Pieroni",
@@ -15342,12 +15270,25 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 9\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "61febab374a54c973128850c3b0d68d65b113e55a4a33523b50db314b641a600",
-    "lastAttempt": "2026-12-22T02:43:45+00:00",
+    "lastAttempt": "2026-12-25T10:44:13+00:00",
     "name": "Luigi Pieroni",
-    "nextAttempt": "2026-12-23T02:43:45+00:00",
+    "nextAttempt": "2026-12-27T10:44:13+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15796,7 +15737,7 @@
     "version": 3
   },
   "p-e02d3d1a4c5f94c17f01": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Milan Osterc",
@@ -15810,15 +15751,15 @@
       },
       "routeErrors": [
         {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1022: 11.3 seconds lagged.', 'host': 'wdqs1022', 'lag': 11.3, 'type': 'wikibase-queryservice', 'queryserviceLag': 678, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-35/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
         }
       ]
     },
     "fingerprint": "82d9d99d0dce028a35f0bb13c9c90c9949c05ffbd904a0dfbee0d56b901594ba",
-    "lastAttempt": "2026-12-22T10:25:22+00:00",
+    "lastAttempt": "2026-12-25T10:47:36+00:00",
     "name": "Milan Osterc",
-    "nextAttempt": "2026-12-23T10:25:22+00:00",
+    "nextAttempt": "2026-12-27T10:47:36+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -16144,7 +16085,7 @@
     "version": 3
   },
   "p-e3023ab12e9420daa0d2": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Malick Fofana",
@@ -16159,9 +16100,9 @@
       "routeErrors": []
     },
     "fingerprint": "05f05624b9c684973c3ffcd8e0b6e92c87d4cd0b9c8b0d5833630ede5a2ef1b2",
-    "lastAttempt": "2026-12-22T02:43:57+00:00",
+    "lastAttempt": "2026-12-25T10:44:23+00:00",
     "name": "Malick Fofana",
-    "nextAttempt": "2026-12-23T02:43:57+00:00",
+    "nextAttempt": "2026-12-27T10:44:23+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -16320,29 +16261,48 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Matías Soulé",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [],
+          "openverse": [
+            {
+              "creator": "Original: LittleWhites / Derivative work: Danyele",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=176663733",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Soulé ASRoma 2025 (cropped)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Soul%C3%A9_ASRoma_2025_%28cropped%29.jpeg"
+            },
+            {
+              "creator": "LittleWhites",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=176662517",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Soulé ASRoma 2025",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Soul%C3%A9_ASRoma_2025.jpeg"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "competitionTopClass",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "aa315587f2097b9233e8e9200f90cea4078b441c09d1665f4d7cc677f07e7daa",
-    "lastAttempt": "2026-12-22T02:44:10+00:00",
+    "lastAttempt": "2026-12-25T10:44:33+00:00",
     "name": "Matías Soulé",
-    "nextAttempt": "2026-12-22T05:44:10+00:00",
+    "nextAttempt": "2026-12-25T12:44:33+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-e54e32aa382964ec34f1": {
@@ -16784,7 +16744,7 @@
     "version": 2
   },
   "p-eb22c436e22b36b9ab4a": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Marko Babić",
@@ -16799,9 +16759,9 @@
       "routeErrors": []
     },
     "fingerprint": "7e50701436e675841e1a57b1a59bee7605d6bbe0afd7da045c3974cea89a37c6",
-    "lastAttempt": "2026-12-22T02:43:59+00:00",
+    "lastAttempt": "2026-12-25T10:44:24+00:00",
     "name": "Marko Babić",
-    "nextAttempt": "2026-12-23T02:43:59+00:00",
+    "nextAttempt": "2026-12-27T10:44:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -16867,7 +16827,7 @@
     "version": 3
   },
   "p-eb9d1f35783fe4542302": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Luis Milla",
@@ -16879,12 +16839,21 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 0\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "dd5cf85d71916b42eabfacdea3f78042d3284e65aec8d45708eb3e47c1d8db57",
-    "lastAttempt": "2026-12-22T02:43:40+00:00",
+    "lastAttempt": "2026-12-25T10:43:59+00:00",
     "name": "Luis Milla",
-    "nextAttempt": "2026-12-23T02:43:40+00:00",
+    "nextAttempt": "2026-12-27T10:43:59+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -16915,7 +16884,7 @@
     "version": 3
   },
   "p-ecd9a24a46794b0f21ab": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Luquinhas",
@@ -16935,13 +16904,17 @@
         {
           "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
           "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
         }
       ]
     },
     "fingerprint": "20abffbd7f8b13c329bd688ecec98e9635f712323b71a381d0f7ed8ba29fd6a9",
-    "lastAttempt": "2026-12-22T02:43:52+00:00",
+    "lastAttempt": "2026-12-25T10:44:19+00:00",
     "name": "Luquinhas",
-    "nextAttempt": "2026-12-23T02:43:52+00:00",
+    "nextAttempt": "2026-12-27T10:44:19+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17005,7 +16978,7 @@
     "version": 3
   },
   "p-ed87bc5d2c76c67b64af": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Lilian Laslandes",
@@ -17017,12 +16990,21 @@
         "group": "competitionTopClass",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 3\nWikipedia pages after disambiguation 5\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 0\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "a4976b77ff98a31bfb5a7e92dcdcc48b98941a9d7d22287da7b06cdd59267c74",
-    "lastAttempt": "2026-12-22T02:43:40+00:00",
+    "lastAttempt": "2026-12-25T10:43:59+00:00",
     "name": "Lilian Laslandes",
-    "nextAttempt": "2026-12-23T02:43:40+00:00",
+    "nextAttempt": "2026-12-27T10:43:59+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17193,7 +17175,7 @@
     "version": 2
   },
   "p-efecc792e7092c7f3117": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Mauro Zárate",
@@ -17208,9 +17190,9 @@
       "routeErrors": []
     },
     "fingerprint": "927c4fff2643384955e2071f32c7be4ef7cc0832b1654809493196b725714ca0",
-    "lastAttempt": "2026-12-22T02:44:01+00:00",
+    "lastAttempt": "2026-12-25T10:44:28+00:00",
     "name": "Mauro Zárate",
-    "nextAttempt": "2026-12-23T02:44:01+00:00",
+    "nextAttempt": "2026-12-27T10:44:28+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17391,7 +17373,7 @@
     "version": 3
   },
   "p-f4a70826f3cc8ad6d865": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Lucas Da Cunha",
@@ -17403,12 +17385,25 @@
         "group": "competitionTopClass",
         "result": "club_not_corroborated"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 9\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        },
+        {
+          "error": "Wikipedia primary 1\nWikipedia pages after disambiguation 1\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+          "route": "primary"
+        }
+      ]
     },
     "fingerprint": "c0c3725a02d8f1eb4ca785d32d3abc3a748f2ca76ce1f3a9ad312eb9df3911b2",
-    "lastAttempt": "2026-12-22T02:43:45+00:00",
+    "lastAttempt": "2026-12-25T10:44:13+00:00",
     "name": "Lucas Da Cunha",
-    "nextAttempt": "2026-12-23T02:43:45+00:00",
+    "nextAttempt": "2026-12-27T10:44:13+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17962,7 +17957,7 @@
     "version": 3
   },
   "p-fd2e3da59ae3965ab946": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "name": "Martin Jedlička",
@@ -17977,9 +17972,9 @@
       "routeErrors": []
     },
     "fingerprint": "4d232222ae444552dfee72d6aa89c52ae0bc4813fa530d49678c84e44def373c",
-    "lastAttempt": "2026-12-22T02:43:59+00:00",
+    "lastAttempt": "2026-12-25T10:44:24+00:00",
     "name": "Martin Jedlička",
-    "nextAttempt": "2026-12-23T02:43:59+00:00",
+    "nextAttempt": "2026-12-27T10:44:24+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
