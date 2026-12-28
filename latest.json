@@ -1,6 +1,6 @@
 {
-  "finished": "2026-12-28T01:19:04.586219+00:00",
-  "started": "2026-12-28T01:16:57+00:00",
+  "finished": "2026-12-28T11:47:48.411057+00:00",
+  "started": "2026-12-28T11:42:49+00:00",
   "publishReason": "no_new_changes",
   "inventory": {
     "profiles": {
@@ -183,8 +183,8 @@
     },
     "inductedPlayers": 343
   },
-  "run": "52200912763",
-  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/52200912763",
+  "run": "52287534468",
+  "url": "https://github.com/wjdduddlf112/footballarch/actions/runs/52287534468",
   "event": "schedule",
   "status": "PARTIAL_SUCCESS",
   "collect": "success",
@@ -201,6 +201,7 @@
     "apply": true,
     "attempted": 40,
     "blockedProviders": [
+      "discovery",
       "www.wikidata.org"
     ],
     "capacity": 40,
@@ -231,7 +232,7 @@
       }
     },
     "deployment": "pending_or_disabled",
-    "finished": "2026-12-28T01:17:46+00:00",
+    "finished": "2026-12-28T11:46:39+00:00",
     "imageIssues": [],
     "missing": 394,
     "module": "player-portraits",
@@ -239,21 +240,25 @@
     "nextScheduled": "every three hours at minute 17 UTC (when enabled)",
     "notAttempted": 0,
     "providerAttempts": {
-      "discovery": 40,
+      "discovery": 35,
       "fallback": 40,
       "primary": 5,
       "reviewed": 40
     },
     "providerErrors": [
       {
-        "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 6\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1011: 5.2666666666667 seconds lagged.', 'host': 'wdqs1011', 'lag': 5.266666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 316, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1011: 5.2666666666667 seconds lagged.', 'host': 'wdqs1011', 'lag': 5.266666666666667, 'type': 'wikibase-queryservice', 'queryserviceLag': 316, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
+        "error": "Wikipedia primary 6\nWikipedia pages after disambiguation 8\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 7.7833333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 7.783333333333333, 'type': 'wikibase-queryservice', 'queryserviceLag': 467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 345, in search\n    players = entities_for(sources,ids,\"claims|labels|aliases\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 135, in entities_for\n    payload = sources.query(DATA,action=\"wbgetentities\",ids=\"|\".join(group),props=props,languages=\"en\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=www.wikidata.org: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 7.7833333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 7.783333333333333, 'type': 'wikibase-queryservice', 'queryserviceLag': 467, 'docref': 'See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
         "route": "primary"
+      },
+      {
+        "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-30/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-30/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+        "route": "discovery"
       }
     ],
     "providerYield": {
       "discovery": {
         "fraction": 0.0,
-        "identitiesAttempted": 40,
+        "identitiesAttempted": 35,
         "photosStaged": 0
       },
       "fallback": {
@@ -274,8 +279,9 @@
     },
     "requestLimitPerBatch": 60,
     "results": {
-      "external_candidates_manual_review": 13,
-      "fallback_identity_unconfirmed": 27
+      "external_candidates_manual_review": 6,
+      "fallback_identity_unconfirmed": 33,
+      "reviewed_archive_identity_mismatch": 1
     },
     "scope": "competitionTopClass_excluding_competitionBestXi",
     "scopeAfter": {
@@ -298,7 +304,7 @@
     },
     "selected": 40,
     "sourceCommit": "3b002b3ece6ae26aae07fea9f2cacb8b99c93f02",
-    "started": "2026-12-28T01:16:57+00:00",
+    "started": "2026-12-28T11:42:49+00:00",
     "stopReason": null,
     "testStatus": "passed"
   },
