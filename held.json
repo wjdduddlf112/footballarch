@@ -853,7 +853,7 @@
     "version": 2
   },
   "p-0d22b34ad00335f36299": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Martín Astudillo",
@@ -868,9 +868,9 @@
       "routeErrors": []
     },
     "fingerprint": "5dd579cb24604ed1572f1f226c2417b869cd6bacb7f0d3cbb7be8c300cf28ce0",
-    "lastAttempt": "2026-12-29T23:45:20+00:00",
+    "lastAttempt": "2027-01-01T23:51:09+00:00",
     "name": "Martín Astudillo",
-    "nextAttempt": "2026-12-30T02:45:20+00:00",
+    "nextAttempt": "2027-01-02T05:51:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1395,7 +1395,7 @@
     "version": 3
   },
   "p-122de633943c2c54ff78": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Bendegúz Bolla",
@@ -1416,9 +1416,9 @@
       ]
     },
     "fingerprint": "e2dbc36d9dd6afdd7c9953b1516096598ff185f4fdab815fb857728936948388",
-    "lastAttempt": "2026-12-29T17:21:47+00:00",
+    "lastAttempt": "2027-01-01T23:47:49+00:00",
     "name": "Bendegúz Bolla",
-    "nextAttempt": "2026-12-29T20:21:47+00:00",
+    "nextAttempt": "2027-01-02T05:47:49+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1719,7 +1719,7 @@
     "version": 3
   },
   "p-1464060d4993c41977f2": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "André Bergdølmo",
@@ -1731,12 +1731,17 @@
         "group": "all",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
+        }
+      ]
     },
     "fingerprint": "6476207f655f9c119586458a5075259de47c0ca67f89fb3f5619d24a1fb14006",
-    "lastAttempt": "2026-12-29T17:25:01+00:00",
+    "lastAttempt": "2027-01-01T23:51:04+00:00",
     "name": "André Bergdølmo",
-    "nextAttempt": "2026-12-31T17:25:01+00:00",
+    "nextAttempt": "2027-01-03T23:51:04+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -1870,7 +1875,7 @@
     "version": 3
   },
   "p-162ba7bc27eb80aa588c": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Yann Bisseck",
@@ -1885,9 +1890,9 @@
       "routeErrors": []
     },
     "fingerprint": "e0878639ef82905c17f34c7e12020d1de0f8b93b42be0a36ce1ed70b3c913bf0",
-    "lastAttempt": "2026-12-29T17:21:41+00:00",
+    "lastAttempt": "2027-01-01T23:47:46+00:00",
     "name": "Yann Bisseck",
-    "nextAttempt": "2026-12-29T20:21:41+00:00",
+    "nextAttempt": "2027-01-02T05:47:46+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2269,7 +2274,7 @@
     "version": 2
   },
   "p-1ce2bda5fe54a44855de": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "Erwin Sánchez",
@@ -2281,17 +2286,12 @@
         "group": "all",
         "result": "no_free_profile_image"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "b186ce519ba2f079811f6fa9ada42275aeb59ea0fd2d1764706a17c5a08a0bff",
-    "lastAttempt": "2026-12-29T17:24:53+00:00",
+    "lastAttempt": "2027-01-01T23:47:57+00:00",
     "name": "Erwin Sánchez",
-    "nextAttempt": "2026-12-31T17:24:53+00:00",
+    "nextAttempt": "2027-01-03T23:47:57+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2330,7 +2330,7 @@
     "version": 3
   },
   "p-1d4ff419a4f3e76a64d2": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "Zeki Amdouni",
@@ -2354,9 +2354,9 @@
       ]
     },
     "fingerprint": "674892e37365b55753760d831523a414a778e74dd92c26240aee165735328311",
-    "lastAttempt": "2026-12-29T17:21:47+00:00",
+    "lastAttempt": "2027-01-01T23:47:49+00:00",
     "name": "Zeki Amdouni",
-    "nextAttempt": "2026-12-31T17:21:47+00:00",
+    "nextAttempt": "2027-01-03T23:47:49+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -2517,7 +2517,7 @@
     "version": 3
   },
   "p-2082bdfe6c181166de01": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Al Musrati",
@@ -2532,9 +2532,9 @@
       "routeErrors": []
     },
     "fingerprint": "ac507e33856e636a7c6af2d049134fdb1cebe0f80da41d4b15a8061f00349e79",
-    "lastAttempt": "2026-12-29T17:21:41+00:00",
+    "lastAttempt": "2027-01-01T23:47:46+00:00",
     "name": "Al Musrati",
-    "nextAttempt": "2026-12-29T20:21:41+00:00",
+    "nextAttempt": "2027-01-02T05:47:46+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -4682,7 +4682,7 @@
     "version": 3
   },
   "p-3fc56366acb4003522fe": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Iuri Medeiros",
@@ -4697,9 +4697,9 @@
       "routeErrors": []
     },
     "fingerprint": "91beee7996ce9c40acbbe16f25dfd38096a245595e1f4d7164f0d893ad49ee62",
-    "lastAttempt": "2026-12-29T17:24:55+00:00",
+    "lastAttempt": "2027-01-01T23:48:02+00:00",
     "name": "Iuri Medeiros",
-    "nextAttempt": "2026-12-29T20:24:55+00:00",
+    "nextAttempt": "2027-01-02T05:48:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -6214,7 +6214,7 @@
     "version": 3
   },
   "p-5148efa4691eb3968091": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Javad Nekounam",
@@ -6226,9 +6226,9 @@
       "routeErrors": []
     },
     "fingerprint": "a0529a5341403a1b22bfca13be7d6804cd366eea7e98c2e62be0404497dde7de",
-    "lastAttempt": "2026-12-29T17:24:55+00:00",
+    "lastAttempt": "2027-01-01T23:48:02+00:00",
     "name": "Javad Nekounam",
-    "nextAttempt": "2026-12-29T20:24:55+00:00",
+    "nextAttempt": "2027-01-02T05:48:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -6600,7 +6600,7 @@
     "version": 3
   },
   "p-5566057df84835800ba0": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Ferran Corominas",
@@ -6612,17 +6612,12 @@
         "group": "all",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "15cccf8d3bc5f908fcbf1bce0ff44c62e103b0d45b5955b289c32a9cda341693",
-    "lastAttempt": "2026-12-29T17:24:53+00:00",
+    "lastAttempt": "2027-01-01T23:47:57+00:00",
     "name": "Ferran Corominas",
-    "nextAttempt": "2026-12-29T20:24:53+00:00",
+    "nextAttempt": "2027-01-02T05:47:57+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -7325,7 +7320,7 @@
     "version": 2
   },
   "p-5ecac30fdadbd70e3bbd": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Loïc Lapoussin",
@@ -7340,9 +7335,9 @@
       "routeErrors": []
     },
     "fingerprint": "c846d183b1b4632d19accda35b4b508180514e10835919531adbaa8d633bca76",
-    "lastAttempt": "2026-12-29T23:45:20+00:00",
+    "lastAttempt": "2027-01-01T23:51:09+00:00",
     "name": "Loïc Lapoussin",
-    "nextAttempt": "2026-12-30T02:45:20+00:00",
+    "nextAttempt": "2027-01-02T05:51:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8364,7 +8359,7 @@
     "version": 3
   },
   "p-6adf240aa7f8e8d9e443": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Andreas Skov Olsen",
@@ -8388,9 +8383,9 @@
       ]
     },
     "fingerprint": "610a1864c682aa787aa694d3fb9e6eb7e5c79ecef7abea65fd2cca46b82e4d81",
-    "lastAttempt": "2026-12-29T17:21:47+00:00",
+    "lastAttempt": "2027-01-01T23:47:49+00:00",
     "name": "Andreas Skov Olsen",
-    "nextAttempt": "2026-12-29T20:21:47+00:00",
+    "nextAttempt": "2027-01-02T05:47:49+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8617,7 +8612,7 @@
     "version": 3
   },
   "p-6dd725096a9ee70b6b1b": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Yoo Sang Chul",
@@ -8632,9 +8627,9 @@
       "routeErrors": []
     },
     "fingerprint": "1a24f60d96a0ca490f8d562f5dd7fd15437de7de33c5fa57dbdd3761106c5606",
-    "lastAttempt": "2026-12-29T17:21:41+00:00",
+    "lastAttempt": "2027-01-01T23:47:46+00:00",
     "name": "Yoo Sang Chul",
-    "nextAttempt": "2026-12-29T20:21:41+00:00",
+    "nextAttempt": "2027-01-02T05:47:46+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8738,7 +8733,7 @@
     "version": 2
   },
   "p-6f4a431810a34dbe5d17": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Javi Guerrero",
@@ -8753,9 +8748,9 @@
       "routeErrors": []
     },
     "fingerprint": "78456797e47de5f38d708d3714e48367c8996f77a25d60256f83615d8099ab64",
-    "lastAttempt": "2026-12-29T17:24:55+00:00",
+    "lastAttempt": "2027-01-01T23:48:02+00:00",
     "name": "Javi Guerrero",
-    "nextAttempt": "2026-12-29T20:24:55+00:00",
+    "nextAttempt": "2027-01-02T05:48:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -8943,7 +8938,7 @@
     "version": 3
   },
   "p-7251e3ca492a03c96982": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Leon Avdullahu",
@@ -8958,9 +8953,9 @@
       "routeErrors": []
     },
     "fingerprint": "4933a29a0d7650d461c05c6f09305f7e1c57c8fca6a5cea04d6c376084580a73",
-    "lastAttempt": "2026-12-29T23:45:20+00:00",
+    "lastAttempt": "2027-01-01T23:51:09+00:00",
     "name": "Leon Avdullahu",
-    "nextAttempt": "2026-12-30T02:45:20+00:00",
+    "nextAttempt": "2027-01-02T05:51:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -9344,7 +9339,7 @@
     "version": 2
   },
   "p-772cf3e95f278a603375": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "José Cobos",
@@ -9375,9 +9370,9 @@
       ]
     },
     "fingerprint": "741e94f31fc718a4634c2b221c41807a9fca19d5aacf83cffd361b8cfcda7588",
-    "lastAttempt": "2026-12-29T17:25:07+00:00",
+    "lastAttempt": "2027-01-01T23:51:08+00:00",
     "name": "José Cobos",
-    "nextAttempt": "2026-12-31T17:25:07+00:00",
+    "nextAttempt": "2027-01-03T23:51:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -10109,7 +10104,7 @@
     "version": 3
   },
   "p-7f0bca265fd478aed1cc": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Daniel Hoffmann",
@@ -10121,17 +10116,12 @@
         "group": "all",
         "result": "image_too_small"
       },
-      "routeErrors": [
-        {
-          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
-          "route": "discovery"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "afcfbac5d9ae41fa50bdd616a80e522d92cdf46f88d59e30f10afca200ae9b57",
-    "lastAttempt": "2026-12-29T17:24:49+00:00",
+    "lastAttempt": "2027-01-01T23:47:52+00:00",
     "name": "Daniel Hoffmann",
-    "nextAttempt": "2026-12-29T20:24:49+00:00",
+    "nextAttempt": "2027-01-02T05:47:52+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -10230,7 +10220,7 @@
     "version": 2
   },
   "p-8097abe1203dc3dab126": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Aloísio",
@@ -10242,12 +10232,17 @@
         "group": "all",
         "result": "no_free_profile_image"
       },
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
+        }
+      ]
     },
     "fingerprint": "563e930753657e2dafe53058be365c1163490cea42b511a235cf72ea355a2876",
-    "lastAttempt": "2026-12-29T17:25:01+00:00",
+    "lastAttempt": "2027-01-01T23:51:04+00:00",
     "name": "Aloísio",
-    "nextAttempt": "2026-12-29T20:25:01+00:00",
+    "nextAttempt": "2027-01-02T05:51:04+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -11927,7 +11922,7 @@
     "version": 2
   },
   "p-980a48c9e3ab937f04a8": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Dani de Wit",
@@ -11939,17 +11934,12 @@
         "group": "all",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
-          "route": "discovery"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "f93b98ec4a95e818ead2447b9293c9821996ec86112e95ff6a601d1dcbce0d06",
-    "lastAttempt": "2026-12-29T17:24:49+00:00",
+    "lastAttempt": "2027-01-01T23:47:52+00:00",
     "name": "Dani de Wit",
-    "nextAttempt": "2026-12-29T20:24:49+00:00",
+    "nextAttempt": "2027-01-02T05:47:52+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -12043,7 +12033,7 @@
     "version": 2
   },
   "p-99d2a9887823baad4450": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "Cédric Mionnet",
@@ -12067,9 +12057,9 @@
       ]
     },
     "fingerprint": "9bc2ac1cf67d2a7e4367489e750e5cc3d00cb70dd6153e33eb130f2c518034f5",
-    "lastAttempt": "2026-12-29T17:21:47+00:00",
+    "lastAttempt": "2027-01-01T23:47:49+00:00",
     "name": "Cédric Mionnet",
-    "nextAttempt": "2026-12-31T17:21:47+00:00",
+    "nextAttempt": "2027-01-03T23:47:49+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -12181,7 +12171,7 @@
     "version": 2
   },
   "p-9ca6bfde478a21ab1697": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Marius Măldărășanu",
@@ -12193,16 +12183,16 @@
       "routeErrors": []
     },
     "fingerprint": "70fcf025e5a89f3bf5b9f351c019f1eaa25bc947f28a2fbee42e40fcd5ab4aaf",
-    "lastAttempt": "2026-12-29T23:45:20+00:00",
+    "lastAttempt": "2027-01-01T23:51:09+00:00",
     "name": "Marius Măldărășanu",
-    "nextAttempt": "2026-12-30T02:45:20+00:00",
+    "nextAttempt": "2027-01-02T05:51:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-9d28c92a88a0e5cfa942": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Carlos Martínez",
@@ -12226,9 +12216,9 @@
       ]
     },
     "fingerprint": "7e1f996d1b8d4759f551782b944fc1fb8e28bc138177803c07e4bcafb7db0d31",
-    "lastAttempt": "2026-12-29T17:21:47+00:00",
+    "lastAttempt": "2027-01-01T23:47:49+00:00",
     "name": "Carlos Martínez",
-    "nextAttempt": "2026-12-29T20:21:47+00:00",
+    "nextAttempt": "2027-01-02T05:47:49+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -12996,7 +12986,7 @@
     "version": 3
   },
   "p-a5426d2aff097f08c1f7": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Bent Skammelsrud",
@@ -13005,19 +12995,24 @@
         "status": "fallback_identity_unconfirmed"
       },
       "previous": {},
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
+        }
+      ]
     },
     "fingerprint": "1886f2d544ddf26c2e1b3a45ff4153280e299ab243832d0ed3f6282f2c70035a",
-    "lastAttempt": "2026-12-29T17:25:01+00:00",
+    "lastAttempt": "2027-01-01T23:51:04+00:00",
     "name": "Bent Skammelsrud",
-    "nextAttempt": "2026-12-29T20:25:01+00:00",
+    "nextAttempt": "2027-01-02T05:51:04+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
     "version": 3
   },
   "p-a54dcdca6a6a9e6631f1": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "images": [
@@ -13063,12 +13058,17 @@
         "status": "staged"
       },
       "previous": {},
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
+        }
+      ]
     },
     "fingerprint": "73e9eb4117df7ae8f68fffd51010888daa94ce914eb1ba3ca6d2c0be3ea58368",
-    "lastAttempt": "2026-12-29T17:25:01+00:00",
+    "lastAttempt": "2027-01-01T23:51:04+00:00",
     "name": "Javier Matías Pastore",
-    "nextAttempt": "2026-12-29T20:25:01+00:00",
+    "nextAttempt": "2027-01-02T02:51:04+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "staged",
@@ -13234,7 +13234,7 @@
     "version": 2
   },
   "p-a860875a123e7695cb9c": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Jiří Novotný",
@@ -13259,9 +13259,9 @@
       ]
     },
     "fingerprint": "ad9b034abd7c06c2a319b78d8ddd09ad0bd0f64cf51d5eb8548ae400e43f4d3c",
-    "lastAttempt": "2026-12-29T17:25:07+00:00",
+    "lastAttempt": "2027-01-01T23:51:08+00:00",
     "name": "Jiří Novotný",
-    "nextAttempt": "2026-12-29T20:25:07+00:00",
+    "nextAttempt": "2027-01-02T05:51:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -14130,7 +14130,7 @@
     "version": 3
   },
   "p-b7c026d041e50b0ab41a": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Harry Koch",
@@ -14145,9 +14145,9 @@
       "routeErrors": []
     },
     "fingerprint": "1b9d0ca2ae36cf2728c150f78d3cc7495bf6c21b88c3aa6bfd43b5b8b84be7ee",
-    "lastAttempt": "2026-12-29T17:24:55+00:00",
+    "lastAttempt": "2027-01-01T23:48:02+00:00",
     "name": "Harry Koch",
-    "nextAttempt": "2026-12-29T20:24:55+00:00",
+    "nextAttempt": "2027-01-02T05:48:02+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15199,7 +15199,7 @@
     "version": 3
   },
   "p-c9ae36c86d1e00a2fc68": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "images": [
@@ -15238,19 +15238,24 @@
         "status": "staged"
       },
       "previous": {},
-      "routeErrors": []
+      "routeErrors": [
+        {
+          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-25/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
+          "route": "discovery"
+        }
+      ]
     },
     "fingerprint": "bbaa4844e7f21f746cad5fbe0e908d956112efe7c6282c30e1d368dc3d5cd996",
-    "lastAttempt": "2026-12-29T17:25:01+00:00",
+    "lastAttempt": "2027-01-01T23:51:04+00:00",
     "name": "Jindřich Staněk",
-    "nextAttempt": "2026-12-29T20:25:01+00:00",
+    "nextAttempt": "2027-01-02T02:51:04+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "staged",
     "version": 3
   },
   "p-c9bedbaca4f33d6553f4": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Jonathan Cristaldo",
@@ -15278,9 +15283,9 @@
       ]
     },
     "fingerprint": "60548ba58ed0e86a40bcdfbb617a61d7b66dc28989441e6ff32812f9e61e9694",
-    "lastAttempt": "2026-12-29T17:25:07+00:00",
+    "lastAttempt": "2027-01-01T23:51:08+00:00",
     "name": "Jonathan Cristaldo",
-    "nextAttempt": "2026-12-29T20:25:07+00:00",
+    "nextAttempt": "2027-01-02T05:51:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15355,7 +15360,7 @@
     "version": 3
   },
   "p-ca20e4c35249b979fbb3": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Yira Sor",
@@ -15370,9 +15375,9 @@
       "routeErrors": []
     },
     "fingerprint": "cb128902a6548de49819571e309fc9855d8265ce15fc5d328c6ac4f3fadfe8a1",
-    "lastAttempt": "2026-12-29T17:21:41+00:00",
+    "lastAttempt": "2027-01-01T23:47:46+00:00",
     "name": "Yira Sor",
-    "nextAttempt": "2026-12-29T20:21:41+00:00",
+    "nextAttempt": "2027-01-02T05:47:46+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15651,7 +15656,7 @@
     "version": 3
   },
   "p-ce257777fd8db9d22ea4": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "David Zec",
@@ -15660,17 +15665,12 @@
         "status": "fallback_identity_unconfirmed"
       },
       "previous": {},
-      "routeErrors": [
-        {
-          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
-          "route": "discovery"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "aad992455f594a7480edef71126e4752723b15c6b803a36254c1fb11f5b3b3be",
-    "lastAttempt": "2026-12-29T17:24:49+00:00",
+    "lastAttempt": "2027-01-01T23:47:52+00:00",
     "name": "David Zec",
-    "nextAttempt": "2026-12-29T20:24:49+00:00",
+    "nextAttempt": "2027-01-02T05:47:52+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -15709,29 +15709,55 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Dani García",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "MDickie, BEC - Boxing Entertainment Championship",
+              "foreign_landing_url": "https://archive.org/details/2024-mdickies-bec-boxing-schedule",
+              "identifier": "2024-mdickies-bec-boxing-schedule",
+              "title": "2024 MDickie's BEC Boxing Schedule"
+            },
+            {
+              "creator": "MDickie, BEC - Boxing Entertainment Championship",
+              "foreign_landing_url": "https://archive.org/details/2023-mdickies-bec-boxing-schedule",
+              "identifier": "2023-mdickies-bec-boxing-schedule",
+              "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+              "title": "2023 MDickie's BEC Boxing Schedule"
+            },
+            {
+              "creator": "MDickie, BEC - Boxing Entertainment Championship",
+              "foreign_landing_url": "https://archive.org/details/mdickies-bec-boxing-entertainment-championship-mens",
+              "identifier": "mdickies-bec-boxing-entertainment-championship-mens",
+              "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "title": "MDickie's BEC - Boxing Entertainment Championship - Men's"
+            },
+            {
+              "creator": "MDickie, BEC - Boxing Entertainment Championship",
+              "foreign_landing_url": "https://archive.org/details/boxing-noszka-vs-garcia-august-17-2024",
+              "identifier": "boxing-noszka-vs-garcia-august-17-2024",
+              "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "title": "Boxing: Noszka vs Garcia - August 17, 2024"
+            }
+          ],
+          "openverse": []
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "all",
         "result": "no_free_profile_image"
       },
-      "routeErrors": [
-        {
-          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
-          "route": "discovery"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "a4fe3bb8182c8a5356d83acb16fb4e4b054d7d012c52c454aac1f9e2bfbb38ab",
-    "lastAttempt": "2026-12-29T17:24:49+00:00",
+    "lastAttempt": "2027-01-01T23:47:52+00:00",
     "name": "Dani García",
-    "nextAttempt": "2026-12-29T20:24:49+00:00",
+    "nextAttempt": "2027-01-02T01:47:52+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-ce48cb2606014427717c": {
@@ -15894,10 +15920,84 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Junior Kroupi",
-        "priority": "worldClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [],
+          "openverse": [
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=185410428",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Eli Junior Kroupi",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Eli_Junior_Kroupi.jpg"
+            },
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=185410536",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Vitaly Janelt",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Vitaly_Janelt.jpg"
+            },
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=193524269",
+              "license": "by-sa",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Eli Junior Kroupi (cropped)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Eli_Junior_Kroupi_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+            },
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=181001611",
+              "license": "cc0",
+              "license_version": "1.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Eli Junior Kroupi and Peter Bankes 27122025 (1)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Eli_Junior_Kroupi_and_Peter_Bankes_27122025_%281%29.jpg"
+            },
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=181001612",
+              "license": "cc0",
+              "license_version": "1.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Vitaly Janelt and Eli Junior Kroupi 27122025 (1)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Vitaly_Janelt_and_Eli_Junior_Kroupi_27122025_%281%29.jpg"
+            },
+            {
+              "creator": "Timmy96",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=181001573",
+              "license": "cc0",
+              "license_version": "1.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Eli Junior Kroupi and Antoine Semenyo 27122025 (1)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Eli_Junior_Kroupi_and_Antoine_Semenyo_27122025_%281%29.jpg"
+            },
+            {
+              "creator": "AFC Bournemouth",
+              "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=183712827",
+              "license": "by",
+              "license_version": "4.0",
+              "provider": "wikimedia",
+              "source": "wikimedia",
+              "title": "Jogadores do AFC Bournemouth abraçados (Éli Junior Kroupi)",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Jogadores_do_AFC_Bournemouth_abra%C3%A7ados_%28%C3%89li_Junior_Kroupi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+            }
+          ]
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "all",
@@ -15906,12 +16006,12 @@
       "routeErrors": []
     },
     "fingerprint": "aeccd31d531c973a749611fd76e27380c33f24656a0ccfbac772eb9fd3f162ea",
-    "lastAttempt": "2026-12-29T17:24:55+00:00",
+    "lastAttempt": "2027-01-01T23:48:02+00:00",
     "name": "Junior Kroupi",
-    "nextAttempt": "2026-12-29T20:24:55+00:00",
+    "nextAttempt": "2027-01-02T01:48:02+00:00",
     "priority": "worldClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-d12e3bf747d6905304d9": {
@@ -16540,7 +16640,7 @@
     "version": 3
   },
   "p-d65594d7a5102de41a1c": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Fran González",
@@ -16552,17 +16652,12 @@
         "group": "all",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "b38b59c49a887cf26d005b5ac780fd0fcb3e5a1000bf52a5fb869b90aa27bc64",
-    "lastAttempt": "2026-12-29T17:24:53+00:00",
+    "lastAttempt": "2027-01-01T23:47:57+00:00",
     "name": "Fran González",
-    "nextAttempt": "2026-12-29T20:24:53+00:00",
+    "nextAttempt": "2027-01-02T05:47:57+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17173,7 +17268,7 @@
     "version": 2
   },
   "p-dacc68c0eaa1d34d034c": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Faitout Maouassa",
@@ -17185,17 +17280,12 @@
         "group": "all",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "6b8f29d95c979748219a49685a9f334f72b16b40f0028826b7df55fff0505d48",
-    "lastAttempt": "2026-12-29T17:24:53+00:00",
+    "lastAttempt": "2027-01-01T23:47:57+00:00",
     "name": "Faitout Maouassa",
-    "nextAttempt": "2026-12-29T20:24:53+00:00",
+    "nextAttempt": "2027-01-02T05:47:57+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -17797,29 +17887,60 @@
     "attempts": 1,
     "evidence": {
       "outcome": {
-        "name": "Custódio",
-        "priority": "competitionTopClass",
-        "provider": "wikipedia_commons",
-        "status": "fallback_identity_unconfirmed"
+        "candidates": {
+          "internet_archive": [
+            {
+              "creator": "spanishparaextranjeros",
+              "foreign_landing_url": "https://archive.org/details/indexa-spanishparaextranjeros-inversion-con-criterio",
+              "identifier": "indexa-spanishparaextranjeros-inversion-con-criterio",
+              "title": "Indexa Spanishparaextranjeros Inversión Con Criterio"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/br-mg-ufucdhis-jq-fot-0067",
+              "identifier": "br-mg-ufucdhis-jq-fot-0067",
+              "title": "JQ-FOT-0067 - Custódio da Costa Pereira"
+            },
+            {
+              "creator": "Unknown",
+              "foreign_landing_url": "https://archive.org/details/csbrp_000053",
+              "identifier": "csbrp_000053",
+              "title": "Mr. [Custodio] Silva, of Silva Ranch, San Bruno, 188-?"
+            },
+            {
+              "foreign_landing_url": "https://archive.org/details/br-mg-ufucdhis-jq-fot-0062",
+              "identifier": "br-mg-ufucdhis-jq-fot-0062",
+              "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "title": "JQ-FOT-0062 - Toniquinho Custódio"
+            },
+            {
+              "creator": [
+                "Silva, Custodio",
+                "The San Mateo County Historical Society"
+              ],
+              "foreign_landing_url": "https://archive.org/details/csbrp_000054",
+              "identifier": "csbrp_000054",
+              "title": "Emelia [Mrs. Custodio] Silva, of Silva Ranch, San Bruno, 188-?"
+            }
+          ],
+          "openverse": []
+        },
+        "provider": "openverse_internet_archive",
+        "providerErrors": {},
+        "status": "external_candidates_manual_review"
       },
       "previous": {
         "group": "all",
         "result": "no_matching_wikimedia_person"
       },
-      "routeErrors": [
-        {
-          "error": "TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'scripts/automation-portrait-fallback.py', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery/inventory.json', '.automation-state/wikimedia-cache', '.automation-state/work/batch-15/alternate/alternate/alternate/discovery', '--discovery-only']' timed out after 180 seconds",
-          "route": "discovery"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "b0b4fdb720b03e3a9f0b1fea66a09b42a72559c47ce1df5b5cb8df2416054ad6",
-    "lastAttempt": "2026-12-29T17:24:49+00:00",
+    "lastAttempt": "2027-01-01T23:47:52+00:00",
     "name": "Custódio",
-    "nextAttempt": "2026-12-29T20:24:49+00:00",
+    "nextAttempt": "2027-01-02T01:47:52+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
-    "reason": "fallback_identity_unconfirmed",
+    "reason": "external_candidates_manual_review",
     "version": 3
   },
   "p-e278568dadb43a29a8ac": {
@@ -17852,7 +17973,7 @@
     "version": 2
   },
   "p-e28bf30e113619b83354": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "Kacper Chodyna",
@@ -17877,9 +17998,9 @@
       ]
     },
     "fingerprint": "da69e357114ec56ba285a922d57697b0c04219702f68add11e520b3357ce5ad3",
-    "lastAttempt": "2026-12-29T17:25:07+00:00",
+    "lastAttempt": "2027-01-01T23:51:08+00:00",
     "name": "Kacper Chodyna",
-    "nextAttempt": "2026-12-31T17:25:07+00:00",
+    "nextAttempt": "2027-01-03T23:51:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -18807,7 +18928,7 @@
     "version": 3
   },
   "p-ed8e6136e88f9845b9d9": {
-    "attempts": 4,
+    "attempts": 5,
     "evidence": {
       "outcome": {
         "images": [
@@ -18870,9 +18991,9 @@
       ]
     },
     "fingerprint": "112ed0d37708c368ed8826e048780d6f9e4611a39cfdc4a63c543e3c606f91dc",
-    "lastAttempt": "2026-12-29T17:25:07+00:00",
+    "lastAttempt": "2027-01-01T23:51:08+00:00",
     "name": "João Cancelo",
-    "nextAttempt": "2026-12-29T20:25:07+00:00",
+    "nextAttempt": "2027-01-02T02:51:08+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "staged",
@@ -19460,7 +19581,7 @@
     "version": 3
   },
   "p-f7881e887acc7658b062": {
-    "attempts": 6,
+    "attempts": 7,
     "evidence": {
       "outcome": {
         "name": "Mark Iuliano",
@@ -19475,9 +19596,9 @@
       "routeErrors": []
     },
     "fingerprint": "176d4b2635775586e2d5fd1b8ef632a7e9865095d80ef82b731ba5ae9dc5b41a",
-    "lastAttempt": "2026-12-29T23:45:20+00:00",
+    "lastAttempt": "2027-01-01T23:51:09+00:00",
     "name": "Mark Iuliano",
-    "nextAttempt": "2026-12-31T23:45:20+00:00",
+    "nextAttempt": "2027-01-03T23:51:09+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
@@ -19671,7 +19792,7 @@
     "version": 3
   },
   "p-fa4be7836f59b719dc87": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "candidates": {
@@ -19802,9 +19923,9 @@
       "routeErrors": []
     },
     "fingerprint": "376180c08039b7a194f577429b98c543d92a155cb6d774087279acac2224bca9",
-    "lastAttempt": "2026-12-29T17:21:41+00:00",
+    "lastAttempt": "2027-01-01T23:47:46+00:00",
     "name": "Alan",
-    "nextAttempt": "2026-12-29T19:21:41+00:00",
+    "nextAttempt": "2027-01-02T03:47:46+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "external_candidates_manual_review",
@@ -19863,7 +19984,7 @@
     "version": 3
   },
   "p-fc19e5be3ce4e84f389f": {
-    "attempts": 1,
+    "attempts": 2,
     "evidence": {
       "outcome": {
         "name": "Flavien Tait",
@@ -19875,17 +19996,12 @@
         "group": "all",
         "result": "club_not_corroborated"
       },
-      "routeErrors": [
-        {
-          "error": "Wikipedia primary 4\nWikipedia pages after disambiguation 4\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 105, in query\n    raise ValueError(response[\"error\"])\nValueError: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 562, in <module>\n    plan = search(inventory,sources,read(options.seeds) if options.seeds else {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 387, in search\n    images=list(dict.fromkeys(alternative_files(sources,proof,p[\"nameOriginal\"])+images))[:10]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 307, in alternative_files\n    response=sources.query(COMMONS,action=\"query\",list=\"search\",srnamespace=6,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/footballarch/footballarch/scripts/collect-player-portraits.py\", line 107, in query\n    raise RuntimeError(f\"provider={urlsplit(endpoint).netloc}: {exc}\") from exc\nRuntimeError: provider=commons.wikimedia.org: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}\n",
-          "route": "primary"
-        }
-      ]
+      "routeErrors": []
     },
     "fingerprint": "69007cef8955c1e16eff8e2087244dad7eaa01d6ce2749f92879015f8ee7d46d",
-    "lastAttempt": "2026-12-29T17:24:53+00:00",
+    "lastAttempt": "2027-01-01T23:47:57+00:00",
     "name": "Flavien Tait",
-    "nextAttempt": "2026-12-29T20:24:53+00:00",
+    "nextAttempt": "2027-01-02T05:47:57+00:00",
     "priority": "competitionTopClass",
     "provider": "Wikimedia",
     "reason": "fallback_identity_unconfirmed",
