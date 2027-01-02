@@ -131,3 +131,19 @@ test('backdrop tap closes, inside click and drag do not', () => {
   events.pointerdown(inside); events.click(outside); assert.equal(dialog.open,true);
   events.pointerdown(outside); events.click(outside); assert.equal(dialog.open,false);
 });
+
+test('six-season policy excludes a five-season player and credits the actual sixth selection', () => {
+  const db = fixture();
+  const legacy = aggregateWorld(db);
+  db.meta = {hallOfFame:{minimumWorldClassSeasons:6}};
+  const result = aggregateWorld(db);
+  assert.equal(result.minimumWorldClassSeasons,6);
+  assert.deepEqual(result.inducted.map(r=>r.id),['a']);
+  assert.equal(result.inducted[0].induction,'2023-24');
+  assert.equal(result.inducted[0].afterInduction,1);
+  assert.equal(result.records.find(r=>r.id==='b').induction,null);
+  assert.equal(result.summary.worldClassSelections,legacy.summary.worldClassSelections);
+  assert.equal(result.summary.bestXiSelections,legacy.summary.bestXiSelections);
+  db.meta.hallOfFame.minimumWorldClassSeasons = 0;
+  assert.throws(()=>aggregateWorld(db),/threshold/);
+});

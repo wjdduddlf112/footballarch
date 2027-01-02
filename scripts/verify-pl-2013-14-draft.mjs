@@ -1,3 +1,4 @@
+import {readHistoricalWorld} from "./world-history-snapshot.mjs";
 import {hasFinalSource,verifyFinalSource} from "./verify-final-pl-source.mjs";
 // Premier League 2013-14 DRAFT structural validator — does not independently audit personal 3-year stats.
 import assert from "node:assert/strict";
@@ -103,7 +104,7 @@ assert.deepEqual(d.bestXi,audit.bestXiAfter);
 const ed=JSON.parse(readFileSync("data/manager-assessments.json","utf8")).editions["premierleague-2013-14"];
 assert.deepEqual(ed.seasonWeights,[60,30,10]);assert.deepEqual(ed,additional.manager.after);
 assert.equal(ed.rankings.length,8);assert.equal(ed.rankings.filter(x=>x.bestManager).length,1);assert.equal(ed.rankings[0].id,"m-club-b58012053fbca744");
-const world=JSON.parse(readFileSync("data/world-index.json","utf8"));
+const world=readHistoricalWorld();
 const eligibility=world.seasons["2013-14"].sourceEligibilityByCompetition.premierleague;
 assert.equal(eligibility.candidateCount,52);
 assert.equal(eligibility.candidates.length,52);
